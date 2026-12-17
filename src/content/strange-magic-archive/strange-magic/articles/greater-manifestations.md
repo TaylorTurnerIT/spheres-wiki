@@ -2,6 +2,7 @@
 id: greater-manifestations
 name: Greater Manifestations
 tags: []
+summary: "Introduces optional once-per-day greater manifestations, access feats, and philosophies for ethermagic classes."
 ---
 
 ## What Are They?

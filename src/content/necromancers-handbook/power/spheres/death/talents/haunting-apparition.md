@@ -3,6 +3,7 @@ id: "haunting-apparition"
 name: "Haunting Apparition"
 tier: basic
 tags: []
+summary: "Places a ghost strike trap on 1 adjacent 5-ft. square per 2 CL for 10 minutes/CL (Will negates if no save); stackable active limit via extra picks."
 ---
 
 You may place a ghost strike of your choice onto an adjacent, unoccupied area up to one 5-ft. square per two caster levels (minimum one 5-ft. square), that lashes out at the first creature who enter its area, similar to a haunt.

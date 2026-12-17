@@ -4,6 +4,7 @@ name: "Thread of Life"
 archetypeId: "triple-goddess"
 level: 5
 tags: ["supernatural"]
+summary: "Touch targets (standard, 1/day + 1/4 levels past 5th) for luck (5th), +20 d20 roll (9th), permanent sickened/staggered (13th, Will), or death (17th, Will)."
 ---
 
 Beginning at 5th level, a triple goddess can sense, manipulate and eventually even sever a creature's thread of life. She gains access to the following abilities as she gains levels, and can use the following abilities a total number of times per day equal to 1 + 1 for every 4 hedgewitch levels she possesses beyond 5th.

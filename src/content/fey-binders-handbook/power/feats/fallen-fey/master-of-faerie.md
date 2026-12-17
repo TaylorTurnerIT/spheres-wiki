@@ -4,6 +4,7 @@ name: "Master of Faerie"
 sphere: fallen-fey
 tags: []
 tier: feat
+summary: "Add your forbidden lore bonus to caster level when determining the total Hit Dice of fey you may have summoned at once."
 ---
 
 **Prerequisites:** Fallen Fey sphere, Summon Fairy, forbidden lore class feature.

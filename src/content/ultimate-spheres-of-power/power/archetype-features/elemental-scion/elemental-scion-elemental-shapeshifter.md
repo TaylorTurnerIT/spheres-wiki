@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - shifter-shapeshifter
+summary: "Gain Alteration, Elemental Transformation, and the Beast Soul drawback at 1st level using class level as Alteration CL."
 ---
 
 At first level, the elemental scion gains the Alteration sphere and the Elemental Transformation talent as a bonus magic talents, as well as the Beast Soul drawback.

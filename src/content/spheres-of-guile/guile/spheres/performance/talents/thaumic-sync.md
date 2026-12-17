@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "dance"
   - "supernatural"
+summary: "Let dancers swift-copy 3+ round magic effects for 1 round, count within natural reach for spells/abilities, and immediate-redirect instantaneous damage or healing."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Performance sphere (dance) package.

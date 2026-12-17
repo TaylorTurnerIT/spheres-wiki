@@ -4,8 +4,7 @@ name: Fiendish Transformation
 tags:
   - damnation
 tier: feat
-summary: Gain scaling fiendish physical traits including natural attacks,
-  aligned strikes, and wings, gills, or damage reduction.
+summary: "Gain scaling Damnation physical mutations including natural attacks, a prehensile tail, aligned attacks, and wings, gills, or DR."
 ---
 
 Your form is molded by the dark powers which you serve.

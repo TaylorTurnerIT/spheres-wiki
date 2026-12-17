@@ -4,6 +4,7 @@ name: "Witch Hunt"
 sphere: war
 tags: []
 tier: feat
+summary: "Allies sharing your mandate benefit from your active judgments, though only one ally besides you can do so."
 ---
 
 **Prerequisites:** War sphere, judgment class feature.

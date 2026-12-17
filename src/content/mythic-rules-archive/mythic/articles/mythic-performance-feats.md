@@ -2,6 +2,7 @@
 id: mythic-performance-feats
 name: Mythic Performance Feats
 tags: []
+summary: "Twelve mythic performance combat feats boosting combat maneuvers, intimidation, and weapon displays."
 ---
 
 ## Awe-Inspiring Smash (Combat, Mythic, Performance)

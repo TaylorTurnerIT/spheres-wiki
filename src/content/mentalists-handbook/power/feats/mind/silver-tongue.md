@@ -4,6 +4,7 @@ name: "Silver Tongue"
 sphere: mind
 tags: []
 tier: feat
+summary: "Spend a swift action and 1 spell point after rolling to reroll a Bluff, Diplomacy, or Intimidate check with a +2 enhancement bonus (+1 per 3 CL)."
 ---
 
 **Prerequisite:** Mind sphere.

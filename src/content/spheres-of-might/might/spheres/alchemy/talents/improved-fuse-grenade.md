@@ -4,7 +4,7 @@ name: "Improved Fuse Grenade"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Throw a 60-ft grenade (DC 25, standard) exploding in 1d3 rounds for 2d6 + 1d6/3 ranks each bludgeoning and fire in a 20-ft burst (Reflex half)."
 ---
 
 **Craft DC:** 25

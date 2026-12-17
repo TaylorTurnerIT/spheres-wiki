@@ -5,6 +5,7 @@ sphere: enhancement
 dualSphere: nature
 tags: []
 tier: feat
+summary: "Imbue a creature with a spirit talent whenever you enhance it, and maintain concentration on both effects with a single action."
 ---
 
 **Prerequisites:** Enhancement sphere, Nature sphere.

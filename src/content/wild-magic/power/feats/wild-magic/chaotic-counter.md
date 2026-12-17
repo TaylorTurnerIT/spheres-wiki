@@ -4,6 +4,7 @@ name: "Chaotic Counter"
 edition: "original"
 tags: ["wild-magic"]
 tier: feat
+summary: "Gain +1 MSB to counterspell and secretly increase a countered caster's wild magic chance by 50% (+10% per wild magic feat, max 100%) until their next turn ends."
 ---
 
 **Prerequisites:** Counterspell or the ability to cast dispel magic.

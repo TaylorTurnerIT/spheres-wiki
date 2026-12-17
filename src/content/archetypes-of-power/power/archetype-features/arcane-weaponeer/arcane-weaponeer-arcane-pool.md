@@ -9,6 +9,7 @@ alters:
   - pf1e-arcane-pool
 nonExclusiveTargets:
   - pf1e-arcane-pool
+summary: "At 4th level, spend arcane pool separately to enhance armor or shields (special abilities at 5th), modifying arcane pool and replacing spell recall."
 ---
 
 At 4th level, the arcane weaponeer can use his arcane pool to grant an enhancement bonus to his armor or shield equal to the bonus he could grant to a weapon. He must pay the arcane pool cost separately for each, and each enhancement is a separate action.

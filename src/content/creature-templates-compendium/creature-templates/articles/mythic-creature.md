@@ -2,6 +2,7 @@
 id: mythic-creature
 name: Mythic Creature (CR +2)
 tags: []
+summary: "CR +2 template for folkloric or divinely empowered paragons with regeneration, unrelated to Mythic Adventures."
 ---
 
 **Wiki Note:** This template has no relation to the rules first presented in Paizo's *Mythic Adventures*.

@@ -2,6 +2,7 @@
 id: starlet
 name: Starlet (Archetype)
 tags: []
+summary: "Describes the starlet archetype for cantors and maestros, composing scores with an intro and melodies but no outro."
 ---
 
 **Compatible Classes:** Cantor, Maestro.

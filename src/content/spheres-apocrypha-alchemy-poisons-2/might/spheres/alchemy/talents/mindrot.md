@@ -3,6 +3,7 @@ id: "mindrot"
 name: "Mindrot"
 tier: "advanced"
 tags: []
+summary: "Make a created poison resistible by Will saves instead of Fortitude while still counting as Fortitude for racial immunities."
 ---
 
 **Prerequisites:** Alchemy sphere.

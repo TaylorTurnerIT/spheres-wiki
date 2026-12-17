@@ -7,6 +7,7 @@ replaces:
   - prodigy-improved-adaptation
 tags:
   - supernatural
+summary: "Study a creature within 30 feet (standard action, using a mimicry slot) at 5th level, then assume its likeness (swift) for +10 Disguise and merged gear."
 ---
 
 At 5th level, the mimic's skills allow her to imitate individual creatures with which she is familiar. She may study a creature within 30 feet as a standard action; each creature so studied takes the place of one of her mimicry talents.

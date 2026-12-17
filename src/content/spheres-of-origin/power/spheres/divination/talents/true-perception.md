@@ -3,6 +3,7 @@ id: "true-perception"
 name: "True Perception"
 tier: advanced
 tags: ["sense"]
+summary: "Spend 2 SP for 1 min/CL to perceive through illusions, darkness, blur, invisibility, polymorph, or silence out to 120 ft via one chosen sense."
 ---
 
 **Prerequisites:** Divination sphere (Ghost Sight (sense), Unhooded Sight (sense)), caster level 10th.

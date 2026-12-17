@@ -3,6 +3,7 @@ id: "the-moon"
 name: "The Moon"
 tier: basic
 tags: ["motif"]
+summary: "Grant a motif giving +2 (+1/10 CL) insight to saves vs mind-affecting effects; discharge when targeted by one to force the caster to save or suffer it instead."
 ---
 
 You may grant a motif that protects the target's subconscious and allows them to project their mind onto attackers. The target gains a +2 insight bonus to saving throws against mind-affecting effects. This bonus increases by +1 for every 10 caster levels.

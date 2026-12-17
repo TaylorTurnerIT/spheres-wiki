@@ -2,6 +2,7 @@
 id: schematics
 name: Schematics
 tags: []
+summary: "Original Spheres of Power rules for consumable crafting schematics that grant temporary item-creation prerequisites."
 ---
 
 Schematics are a special type of magic item which provide information on how to construct other magic items. Schematics generally take the form of scrolls or books but may also exist as frescoes, encoded texts, or even an oral tradition. Each schematic corresponds to a specific magic item with a specific caster level. A creature who consults a schematic while crafting is treated as having the feats, spheres, and caster level necessary to craft the schematic's associated magic item (but only for the purpose of crafting this specific item) and gains a +5 competence bonus on skill checks made to craft the item. The character must have access to the schematic for the entire duration of crafting. When using a schematic, the character must still expend resources to craft the magic item as normal.

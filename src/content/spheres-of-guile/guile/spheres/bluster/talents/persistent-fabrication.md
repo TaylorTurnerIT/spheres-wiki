@@ -4,6 +4,7 @@ name: "Persistent Fabrication"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Targets of Fabricate Memory rationalize the lie, requiring an implausible-truth Bluff check (unlikely at best) to convince them otherwise."
 ---
 
 **Prerequisites:** Bluff 5 ranks, Bluster sphere (Fabricate Memory).

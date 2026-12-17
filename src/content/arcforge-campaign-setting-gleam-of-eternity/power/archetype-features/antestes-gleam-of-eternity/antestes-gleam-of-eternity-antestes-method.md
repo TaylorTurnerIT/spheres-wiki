@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-method
+summary: "Unlock collective abilities granting temp SP on transfer wounds, 1 SP MSB/MSD pulses, immediate CL boosts, free [mass], and 1-minute overcharges."
 ---
 
 An antestes gains a unique method focused on the manipulation and amplification of magical energies for her followers. An antestes does not gain a power or knack as part of her method.

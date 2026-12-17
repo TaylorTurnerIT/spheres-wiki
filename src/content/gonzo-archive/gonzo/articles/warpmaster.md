@@ -2,6 +2,7 @@
 id: warpmaster
 name: Warpmaster
 tags: []
+summary: "Lawful d10 martial base class manipulating fourth-dimensional space, euclidean energy, and pocket universes."
 ---
 
 Warpmasters use their mastery of time and space to move in ways other people can't - a fact that can make it very hard for their foes to predict their next action.

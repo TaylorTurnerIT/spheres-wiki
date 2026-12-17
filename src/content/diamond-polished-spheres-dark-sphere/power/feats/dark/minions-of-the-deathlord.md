@@ -6,6 +6,7 @@ dualSphere: death
 tags:
   - dual-sphere
 tier: feat
+summary: "Treat summoned minions as reanimated undead always willing for your abilities; also destroy a corpse for -1 SP to summon one or store minions in your tomb of flesh."
 ---
 
 *Your allies lurk in the most conspicuous place.*  

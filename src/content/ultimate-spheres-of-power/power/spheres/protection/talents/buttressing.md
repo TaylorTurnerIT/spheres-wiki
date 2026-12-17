@@ -3,6 +3,7 @@ id: "buttressing"
 name: "Buttressing"
 tier: basic
 tags: []
+summary: "Repair a barrier for 2x CL HP as a move action (or swift for 1 SP), or spend 1 extra SP on a non-concentration barrier to self-repair 1 + 1/2 CL HP/round."
 ---
 
 You may repair any barrier you created (including those created using Greater Barrier) causing it to regain a number of hit points equal to twice your caster level. This is a move action, or you may spend a spell point to do this as a swift action. You must have line of sight to the barrier to use this talent.

@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-dark"
 name: "Dark Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain 10-30 ft blindsense in darkness (3rd), Shadow Step 30 ft/level per day as a standard action (8th), and fast healing 5 in darkness (20th)."
 ---
 
 **Home in the Dark (Su):** At 3rd level, the incanter gains blindsense 10 feet when within an area of dim light or darkness. This bonus increases by 5 feet per 5 incanter levels he possesses, to a maximum of 30 feet at 20th level.

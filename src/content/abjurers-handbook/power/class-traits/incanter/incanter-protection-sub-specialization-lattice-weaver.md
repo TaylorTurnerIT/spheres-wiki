@@ -4,6 +4,7 @@ name: "Protection Sub-Specialization: Lattice Weaver"
 edition: "original"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Trade Protection abilities for a force lattice creating barriers, critical-negating aegises (5th), force prisons (10th), and spheres (20th)."
 ---
 
 Incanters specialized in Protection have an alternate way they can manifest their abilities. Incanters that choose this sub-specialization still receive Protection as a bonus sphere at 1st level and a +1 bonus to their caster level with the Protection sphere, but do not gain any of the other abilities.

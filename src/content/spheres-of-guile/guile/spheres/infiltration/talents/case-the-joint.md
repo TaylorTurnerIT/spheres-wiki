@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "plan"
   - "utility"
+summary: "Full-round plan produces a negligible item or info from preparation (Stealth check if stolen), plus a free (sabotage) placement if you have Planned Sabotage."
 ---
 
 You are a master at having just the right tools or intelligence for the current infiltration. You can reveal your plan as a full-round action. This plan might turn out to be physically studying an area, sneaking into a low-security area to steal something unattended, or shadowing people with access to the area to spy on them. You can reveal a plan to be one item of negligible value or piece of information you could have reasonably gained from your preparations. These might include having a copy of a key you could have stolen from a common sleeping area at an inn, an architect’s plan of a castle, knowing a password from shadowing a guard talking off-duty, or having one of several copies of a document used by servants you talked to.

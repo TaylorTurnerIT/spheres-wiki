@@ -3,6 +3,7 @@ id: "control-weather"
 name: "Control Weather"
 tier: base
 tags: []
+summary: "Alter wind, temperature, or humidity within medium range up to severity 3 (+1 per 7 CL, max 7) by concentrating or spending 1 SP for 1 minute per CL."
 ---
 
 As a standard action, you may control all weather within medium range, adjusting either the wind, temperature, or precipitation levels. If you are in a confined area such as inside a building, your control only extends to the edge of that space.

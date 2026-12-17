@@ -2,6 +2,7 @@
 id: mythic-inquisitor-options
 name: Mythic Inquisitor Options
 tags: []
+summary: "Eighteen mythic class feature options for inquisitors, enhancing spell lists, domains, judgments, bane, and solo tactics."
 ---
 
 Mythic inquisitors are the feared enforcers and huntsmen of the gods.
@@ -14,7 +15,7 @@ This mythic class feature may be selected more than once. Each time it is select
 
 ## Mythic Domain (Power)
 
-As [the cleric mythic class feature](http://spheresofpower.wikidot.com/mythic-cleric-options#toc4) of the same name.
+As [the cleric mythic class feature](/mythic/articles/mythic-cleric-options/#mythic-domain-power) of the same name.
 
 ## Mythic Domain (Selection)
 

@@ -2,6 +2,7 @@
 id: serpentfolk-cr-5-mr-2
 name: Serpentfolk (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic monstrous humanoid with potent venom, overwhelming suggestion, and disguise."
 ---
 
 This serpentine humanoid has bright scaly skin, a long sinuous tail, and a fanged serpent's head.

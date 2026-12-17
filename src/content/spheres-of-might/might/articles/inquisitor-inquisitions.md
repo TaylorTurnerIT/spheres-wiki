@@ -2,6 +2,7 @@
 id: inquisitor-inquisitions
 name: Inquisitor Inquisitions
 tags: []
+summary: "Conquest and Hunting Party inquisitions available to inquisitors and other classes that grant inquisitions."
 ---
 
 The following are new inquisitions available to inquisitors and other classes which may gain inquisitions:

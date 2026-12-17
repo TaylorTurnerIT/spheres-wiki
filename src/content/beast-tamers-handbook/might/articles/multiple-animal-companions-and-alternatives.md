@@ -2,6 +2,7 @@
 id: "multiple-animal-companions-and-alternatives"
 name: "Sphere-Specific Variant Rule: Multiple Animal Companions and Alternatives"
 source: beast-tamers-handbook
+summary: "Gamemaster variant options for resolving or consolidating characters who gain multiple full-progression animal companions."
 ---
 
 **Reasoning:** Through various means, characters may gain separate class features which independently grant animal companions or mounts, granting them in such a way that the character receives multiple, full-progression animal companions. Multiple animal companions can happen when an animal companion class feature is granted with restrictions, such as a lion shaman druid's restriction to lion animal companions also gaining access to the mount class feature. Restricting the druid to rideable creatures only would grant to separate companions as the effective druid levels for both companions could not combine.

@@ -2,6 +2,7 @@
 id: shub-niggurath-bloodline
 name: Shub-Niggurath Bloodline
 tags: []
+summary: "Sorcerer bloodline granting Heal as a class skill and healing spells that inflict random mutations."
 ---
 
 A terrible taint lingers in your ancestry, derived from the desperate worship of Shub-Niggurath by a distant forebear. Alternatively, this power might manifest because you were born in an area under Shub-Niggurath's influence, regardless of your parents' actions. The Black Goat's influence gives you an unsettling animal magnetism, mutation-causing healing powers, and a fondness for wooded places.

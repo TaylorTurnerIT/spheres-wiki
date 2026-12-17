@@ -5,6 +5,7 @@ level: 2
 tags: []
 replaces:
   - thaumaturge-occult-knowledge
+summary: "Gain fear immunity, strip enemy fear immunity within 10 ft (+4 save instead), and scale a +1/-1 to +4/-4 fear aura from 6th, replacing occult knowledge."
 ---
 
 At 2nd level a knight of willpower gains immunity to fear and any other non-allied creature normally immune to fear loses that immunity while within 10 ft. of the knight of willpower, replacing their usual immunity with a +4 bonus to saves against fear effects.

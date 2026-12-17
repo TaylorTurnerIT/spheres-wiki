@@ -8,6 +8,7 @@ replaces:
   - fey-adept-feytouched
 tags:
   - supernatural
+summary: "At 14th level, impose a temporary minor motivation (Will negates, 24-hour immunity) on illusion targets, escalating to a major motivation at 20th level."
 ---
 
 At 14th level, the auteur learns to deliberately impose engagement upon his audiences. As part of creating an illusion effect or attempting a skill check, the auteur may name a specific motivation (such as wealth, justice, or uncertainty). All creatures targeted by the effect or who observe the illusion are treated as having the named motivation as a minor motivation for one minute per auteur level unless they succeed at a Will save (DC 10 + 1/2 your auteur level + your casting ability modifier). A creature who successfully saves against this ability is immune to this ability for 24 hours. This is a mind-affecting charm effect.

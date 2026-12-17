@@ -4,6 +4,7 @@ name: "Subterfuge"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Subterfuge as a bonus sphere, Improved Feint or rank boost, 1d8-5d8 surprise precision damage, combat Sleight of Hand, and disguise nondetection."
 ---
 
 The professional has mastered the arts of disguise and subtlety. She might be a gambler, an actor, or a spy.

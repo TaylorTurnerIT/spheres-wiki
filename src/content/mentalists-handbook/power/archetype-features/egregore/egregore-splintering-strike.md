@@ -6,6 +6,7 @@ level: 3
 replaces:
   - "symbiat-pushed-movement-su"
 tags: ["supernatural"]
+summary: "Create a 1 hour/level mind splinter as an immediate action on damage within 30 feet, scaling DCs, skill bonuses, awareness, and remote charms."
 ---
 
 At 3rd level, an egregore who successfully deals damage to any enemy within 30 ft. with a weapon or natural attack to a target may, as an immediate action, create a connection to the target's mind. The egregore increases the DC of any mind-affecting abilities they use against the target by 1, and they gain a +1 insight bonus to saving throws against the mind-affecting abilities of the target. These bonuses increase by +1 for every 3 levels after the 3rd, to a maximum of +6 at 18th level.

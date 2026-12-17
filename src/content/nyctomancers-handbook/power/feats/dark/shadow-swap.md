@@ -4,6 +4,7 @@ name: "Shadow Swap"
 sphere: dark
 tags: []
 tier: feat
+summary: "Let creatures under your Step Through Darkness and Shadow Lurk swap places with their shadow lurk as a move action within range, even outside darkness."
 ---
 
 **Prerequisites:** Dark sphere, Shadow Lurk, Step Through Darkness.

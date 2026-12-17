@@ -2,6 +2,7 @@
 id: "martial-deific-talents"
 name: "Martial Deific Talents"
 tags: []
+summary: "High-powered deific talents across eighteen combat spheres granting extraordinary or mythic-scale martial feats."
 ---
 
 ### Alchemy

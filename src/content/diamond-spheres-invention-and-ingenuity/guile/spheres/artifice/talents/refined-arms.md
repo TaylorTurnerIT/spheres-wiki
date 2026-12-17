@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "gear"
+summary: "Apply flourishes to scale weapon damage dice (1d4 up to 1d12 per 6 ranks) or grant armor/shields a 20% (+10% per 3 ranks) chance to negate crits/precision."
 ---
 
 You gain the following *flourishes*:

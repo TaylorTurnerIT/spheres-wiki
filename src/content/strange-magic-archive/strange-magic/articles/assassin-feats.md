@@ -2,6 +2,7 @@
 id: assassin-feats
 name: Assassin Feats
 tags: []
+summary: "Provides feats for Strange Magic assassins that enhance techniques, specializations, spell theft, and toxins."
 ---
 
 The following feats are available for Assassins and help to improve their various techniques and abilities.

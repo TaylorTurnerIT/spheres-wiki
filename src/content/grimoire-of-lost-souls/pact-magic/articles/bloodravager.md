@@ -2,6 +2,7 @@
 id: bloodravager
 name: Bloodravager (Bloodrager Archetype)
 tags: []
+summary: "Non-good, non-lawful bloodrager archetype permanently bound to a parasitic ravager spirit in place of spellcasting."
 ---
 
 **Alignment:** Any non-good and non-lawful.

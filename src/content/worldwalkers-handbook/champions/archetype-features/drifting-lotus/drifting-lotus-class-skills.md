@@ -8,6 +8,7 @@ classOverrides:
     list of class skills and removes Knowledge (history) and Ride from her list
     of class skills.
 tags: []
+summary: "Add Knowledge (arcana) and Knowledge (planes) as class skills while removing Knowledge (history) and Ride."
 ---
 
 A drifting lotus adds Knowledge (arcana), Knowledge (planes) to her list of class skills and removes Knowledge (history) and Ride from her list of class skills.

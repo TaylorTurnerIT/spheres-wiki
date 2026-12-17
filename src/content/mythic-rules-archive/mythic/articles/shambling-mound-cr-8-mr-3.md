@@ -2,6 +2,7 @@
 id: shambling-mound-cr-8-mr-3
 name: Shambling Mound (CR 8/MR 3)
 tags: []
+summary: "Stat block for a CR 8, MR 3 huge giant mythic plant with earth glide, split, and verdant vines."
 ---
 
 A mass of tangled vines and dripping slime rises on two trunk-like legs, reeking of rot and freshly turned earth.

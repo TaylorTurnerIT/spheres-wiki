@@ -2,6 +2,7 @@
 id: how-to-build-an-operative
 name: How To Build An Operative
 tags: []
+summary: "Step-by-step character creation guide walking players through building a first Spheres of Guile operative."
 ---
 
 ## Spheres of Guile

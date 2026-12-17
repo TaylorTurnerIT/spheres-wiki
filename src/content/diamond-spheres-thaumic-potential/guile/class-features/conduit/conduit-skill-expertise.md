@@ -3,6 +3,7 @@ id: "conduit-skill-expertise"
 name: "Skill Expertise (Ex)"
 level: 1
 tags: []
+summary: "Grants Journeyman operative skill spherecasting using Intelligence, Wisdom, or Charisma, with optional martial talents via blended training."
 ---
 
 A conduit may combine skill spheres and talents to perform incredible acts of guile. Conduits are considered Journeyman operatives and choose their Intelligence, Wisdom, or Charisma modifier as their operative ability modifier.

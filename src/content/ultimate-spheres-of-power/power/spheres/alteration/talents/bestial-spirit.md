@@ -3,6 +3,7 @@ id: "bestial-spirit"
 name: "Bestial Spirit"
 tier: basic
 tags: []
+summary: "Grant bestial traits with shapeshift: Ferocity, claw Rend, 30-foot demoralizing Roar, Speak with Animals, or free Trip on natural attack hits."
 ---
 
 You may add the following traits to your forms:

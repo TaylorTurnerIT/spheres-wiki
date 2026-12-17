@@ -3,6 +3,7 @@ id: "bravo-calamity"
 name: "Calamity"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Berserker and Infiltration, sunder-triggered fast sabotage, hardness ignore, max object damage stunts, 2x object damage, and up to 100% miss chance."
 ---
 
 Collateral damage adds such spectacle to the action.

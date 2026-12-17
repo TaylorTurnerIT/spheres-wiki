@@ -3,6 +3,7 @@ id: "eyes-of-the-cabal"
 name: "Eyes Of The Cabal"
 tier: advanced
 tags: []
+summary: "Extend Prying Sight to 1 day/CL at unlimited same-plane range; transfer it as a free action (Will negates), or spend 2 extra SP when casting to copy instead."
 ---
 
 **Prerequisites:** Divination sphere (Prying Sight (sense)), caster level 5th.

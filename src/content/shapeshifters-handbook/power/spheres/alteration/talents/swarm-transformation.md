@@ -3,6 +3,7 @@ id: "swarm-transformation"
 name: "Swarm Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a Tiny swarm form for 1 SP (1d6+Con plus 1d6/5 CL damage, distraction, fortification, area vulnerability), or grant the Divided Self trait."
 ---
 
 You may spend a spell point to grant **the form of a swarm of creatures** with your shapeshift. The swarm can be composed only of Tiny creatures. This size cannot be altered by the Size Change trait, enlarge person, or other effects. The target gains a move speed of 20 ft. plus 5 ft. per 5 caster levels and can move through small holes and openings that are large enough for the individual creatures.

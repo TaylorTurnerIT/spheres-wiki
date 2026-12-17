@@ -8,6 +8,7 @@ replaces:
   - armorist-infinite-arsenal-su
 tags:
   - supernatural
+summary: "Gain +4 Constitution, regeneration 5 (suppressed by piercing or bleed), death-effect and decapitation immunity, and no stagger below 0 HP."
 ---
 
 At 20th level, the bloodbinder becomes virtually immortal. The bloodbinder gains a +4 bonus to her Constitution score and regeneration 5, which is suppressed whenever the bloodbinder takes piercing damage or suffers from bleed damage.

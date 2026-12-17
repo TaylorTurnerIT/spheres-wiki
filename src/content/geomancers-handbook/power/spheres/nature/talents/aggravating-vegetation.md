@@ -3,6 +3,7 @@ id: "aggravating-vegetation"
 name: "Aggravating Vegetation"
 tier: basic
 tags: ["plant"]
+summary: "Use Pummel attacks as mind-affecting antagonize checks against Psychology DC (14+1/2 HD+Wis or 14+Sense Motive) instead of dealing damage."
 ---
 
 Whenever you use the pummel geomancing ability, you may instruct the vegetation to focus on antagonizing its target instead of making a regular attack. The branch or tree makes an attack roll as an antagonize skill check against the target's Psychology DC (14 + 1/2 HD + WIS modifier; or 14 + Sense Motive Bonus, if it is higher). Creatures who are of animal intelligence (1 or 2), or have been previously antagonized gain a +4 bonus to their Psychology DC. Both of these stack. Mindless creatures are immune to the effects of antagonize.

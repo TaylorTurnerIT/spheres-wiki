@@ -4,7 +4,7 @@ name: "Grease"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Apply grease (DC 20, move) for +5 Escape Artist/grapple escape, or throw for -2 Acrobatics/trip-disarm CMD/fire Reflex and prone-stand checks for 2 rnds."
 ---
 
 **Craft DC:** 20

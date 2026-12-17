@@ -7,6 +7,7 @@ tags:
 replaces:
   - pf1e-hero-powers
 mutuallyExclusive: false
+summary: "Gain Expert practitioner combat training using Charisma, Intelligence, or Wisdom, replacing hero powers at 2nd, 6th, 10th, 14th, and 18th levels."
 ---
 
 A mighty morpher is considered an Expert practitioner, gaining spheres and talents as appropriate, and may choose either Charisma, Intelligence, or Wisdom as their practitioner modifier.

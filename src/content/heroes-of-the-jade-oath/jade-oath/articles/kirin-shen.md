@@ -2,6 +2,7 @@
 id: kirin-shen
 name: Kirin Shen
 tags: []
+summary: "Racial class and template for mortal champions blessed by kirin spirits with a rune-carved horn."
 ---
 
 The kirin are a chimeric race of spirits appointed to scour the lands for individuals suitable to champion the ideals of nature, spirits, and compassion. When a kirin finds such an individual, it may bless that individual with supernatural abilities to aid in the individual's capacity to fulfill the above stated ideals.

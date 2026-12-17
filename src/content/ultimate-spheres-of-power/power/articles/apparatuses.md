@@ -2,6 +2,7 @@
 id: "apparatuses"
 name: "Apparatuses (Rods)"
 tags: []
+summary: "Ultimate Spheres of Power pricing and rules for passive magic apparatuses and spellbook enhancements."
 ---
 
 Apparatuses are talent-based magic items that require no activation except to hold, wear, or carry them. They are made with the Craft Apparatus feat.

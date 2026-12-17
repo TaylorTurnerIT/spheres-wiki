@@ -6,8 +6,7 @@ tags:
   - champion
   - gizmo
 tier: feat
-summary: Target your sensory gizmos with Divination divine and sense talents as
-  though they were yourself.
+summary: "Target your sensory gizmos with Divination divine and sense talents as yourself for 1 additional spell point."
 ---
 
 **Prerequisites:** Divination sphere, Tinker sphere (Sensory Set).

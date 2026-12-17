@@ -4,6 +4,7 @@ name: "Counterspelling Strike"
 edition: "original"
 tags: ["combat", "counterspell"]
 tier: feat
+summary: "When you hit with a weapon attack, spend an immediate action and a spell point to attempt a Counterspell dispel on the target."
 ---
 
 **Prerequisites:** Counterspell.

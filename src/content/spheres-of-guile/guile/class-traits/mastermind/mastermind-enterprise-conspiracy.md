@@ -3,6 +3,7 @@ id: "mastermind-enterprise-conspiracy"
 name: "Enterprise Conspiracy"
 featureId: "mastermind-conspiracy"
 tags: []
+summary: "Uses Appraise to expose vulnerability as a swift action, slows retreat (halts at 10th), and knocks foes prone on a miss (Ref or fling weapon)."
 ---
 
 The mastermind knows what everything is worth, and is skilled at figuring out everyone’s price. An enterprise mastermind might be an ambitious merchant, a criminal entrepreneur, or the representative of a mercantile government working for economic alliance or conquest. This conspiracy pairs well with the (supply) package of the Faction sphere.

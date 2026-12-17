@@ -3,6 +3,7 @@ id: "dehydration-pulse"
 name: "Dehydration Pulse"
 tier: advanced
 tags: []
+summary: "In Aridity 2+, spend 2 SP (standard, 1/1d4 rds) in 20 ft. to kill plantlife, drain water, deal 1d6/CL (x2 oozes/plants/water), and stagger 1d4 rds (Fort half/no stagger)."
 ---
 
 **Prerequisites:** Weather sphere (Desert Lord (advanced)), caster level 5th.

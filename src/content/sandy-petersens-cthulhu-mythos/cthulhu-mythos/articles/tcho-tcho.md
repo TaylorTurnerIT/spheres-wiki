@@ -2,6 +2,7 @@
 id: tcho-tcho
 name: Tcho-Tcho
 tags: []
+summary: "Stat blocks for Tcho-Tcho (CR 1/2), Masked Okkator (CR 8), and Okkator Assassin (CR 6) characters."
 ---
 
 ## Tcho-Tcho (CR 1/2)

@@ -5,6 +5,7 @@ level: 20
 tags: ["supernatural"]
 replaces:
   - armorist-infinite-arsenal-su
+summary: "At 20th level, share all combat/magic talents and combat feats with your wielder, replacing infinite arsenal; also lists 11 blade haunts and permanent form."
 ---
 
 At 20th level, the spirit blade and wielder fully share all combat talents, magic talents, and combat feats known with each other.

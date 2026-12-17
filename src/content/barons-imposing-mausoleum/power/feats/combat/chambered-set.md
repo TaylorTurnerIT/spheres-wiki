@@ -4,6 +4,7 @@ name: Chambered Set
 tags:
   - combat
 tier: feat
+summary: "Gain +1 to confirm critical hits and critical damage per different damage die type rolled since your last turn; rolling d4 through d12 auto-confirms threats."
 ---
 
 **Prerequisites:** base attack bonus +6

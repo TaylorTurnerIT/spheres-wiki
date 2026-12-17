@@ -4,6 +4,7 @@ name: "Between Two Worlds"
 sphere: death
 tags: ["necrosis"]
 tier: feat
+summary: "Spend 1 SP as an immediate action to reverse positive and negative energy effects on you for 1 round per necrosis feat, or 24 hours via a full-round action at 4 feats."
 ---
 
 You can reverse the flow of your body's energies, changing what will heal and harm you.

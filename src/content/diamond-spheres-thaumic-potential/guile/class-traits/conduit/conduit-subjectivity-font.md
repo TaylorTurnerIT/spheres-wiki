@@ -3,6 +3,7 @@ id: "conduit-subjectivity-font"
 name: "Subjectivity Font"
 featureId: "conduit-internal-font"
 tags: []
+summary: "Grants Time esoterica, off-turn free action save reroll, 40-ft perfect fly and reroll boost, 1d3+1 round time-stop protoarcanum, and Time/Fate/Telekinesis wonders."
 ---
 
 A font of subjectivity is inherently tied to the vague, hypothetical, and conceptual parts of oneself. This font can be the most varied in its expressions and effects on the conduit, but most always result either in a deep sense of enlightenment or absent-mindedness.

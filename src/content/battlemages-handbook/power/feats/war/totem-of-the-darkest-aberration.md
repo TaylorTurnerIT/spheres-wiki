@@ -4,6 +4,7 @@ name: "Totem of the Darkest Aberration"
 sphere: war
 tags: []
 tier: feat
+summary: "Spend a spell point so allies in the totem gain your forbidden lore on a sphere ability as your immediate action, with backlash affecting only you."
 ---
 
 **Prerequisites:** War sphere, forbidden lore class feature.

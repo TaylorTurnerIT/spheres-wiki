@@ -3,7 +3,7 @@ id: "terrain-trasher"
 name: "Terrain Trasher"
 tier: "advanced"
 tags: []
-
+summary: "Break solid surfaces as a move action to rip out a 1-ft. slab as an improvised weapon/rock, leaving a pit that forces a Reflex save or prone in an adjacent square."
 ---
 
 **Prerequisite:** Brute sphere, base attack bonus +5.

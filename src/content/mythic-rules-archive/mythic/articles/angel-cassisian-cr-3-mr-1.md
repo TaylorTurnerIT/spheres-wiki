@@ -2,6 +2,7 @@
 id: angel-cassisian-cr-3-mr-1
 name: Angel, Cassisian (CR 3/MR 1)
 tags: []
+summary: "Mythic CR 3 tiny winged helm angel stat block featuring cold or fire breath weapon and lesser protective aura."
 ---
 
 This finely crafted golden helm is decorated with intricate filigree, and flutters gracefully through the air on feathered wings.

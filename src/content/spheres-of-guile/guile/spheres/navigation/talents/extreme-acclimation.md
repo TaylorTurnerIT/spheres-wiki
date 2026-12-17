@@ -4,6 +4,7 @@ name: "Extreme Acclimation"
 tier: "basic"
 tags:
   - "acclimation"
+summary: "Grant Environmental Protection (cold or fire resistance equal to ranks, altitude acclimation) or Immunization (+2 + 1/8 ranks vs poison, disease, swarm)."
 ---
 
 You may select the following acclimation benefits:

@@ -3,6 +3,7 @@ id: "mythbleeder"
 name: "Mythbleeder"
 tier: advanced
 tags: []
+summary: "Apply your (expunge) talents' SP penalties, restrictions, and initial SP damage (plus Manathief draining) to mythic power instead of spell points."
 ---
 
 **Prerequisites:** Mana Sphere

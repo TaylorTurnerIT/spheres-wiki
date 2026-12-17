@@ -3,6 +3,7 @@ id: "smith-magical-weapons-and-armor"
 name: "Smith Magical Weapons and Armor"
 tags: ["item-creation"]
 tier: feat
+summary: "Craft magical weapons and armor using your MSB as the crafting limit and possessing the base sphere for any added special qualities."
 ---
 
 *Replaces Craft Magical Arms or Armor.*

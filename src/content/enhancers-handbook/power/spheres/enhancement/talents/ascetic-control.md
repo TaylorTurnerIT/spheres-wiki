@@ -3,6 +3,7 @@ id: "ascetic-control"
 name: "Ascetic Control"
 tier: advanced
 tags: []
+summary: "Spend 10 minutes and 1 SP to suppress bleeding and remove the need to eat, drink, breathe, or sleep for one month."
 ---
 
 **Prerequisites:** Enhancement sphere, 5th CL or higher.

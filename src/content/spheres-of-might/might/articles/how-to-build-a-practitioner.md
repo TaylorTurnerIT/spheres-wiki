@@ -2,6 +2,7 @@
 id: how-to-build-a-practitioner
 name: "How to Build a Practitioner"
 tags: []
+summary: "Step-by-step character creation walkthrough for building a first Spheres of Might martial practitioner."
 ---
 
 Looking for help building your first martial practitioner with Spheres of Might? You're in the right place. This page will walk you through the process of creating a character, including the process of selecting a concept and working to flesh it out. Note that this page assumes you know how to create characters under the normal rules of Pathfinder. If you've never made a character before, ask your GM or a more experienced player to guide you through the process.

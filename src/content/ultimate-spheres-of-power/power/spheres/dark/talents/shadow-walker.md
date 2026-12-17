@@ -3,6 +3,7 @@ id: "shadow-walker"
 name: "Shadow Walker"
 tier: advanced
 tags: ["meld"]
+summary: "Apply a meld in dim light or darkness letting the target travel 50 mph along the Plane of Shadow border, shunted 1d10 x 100 feet upon exit."
 ---
 
 **Prerequisites:** Dark sphere (Step Through Darkness (meld)), caster level 10th.

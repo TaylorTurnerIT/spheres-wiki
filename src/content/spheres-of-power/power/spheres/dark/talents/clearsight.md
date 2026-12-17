@@ -3,6 +3,7 @@ id: "clearsight"
 name: "Clearsight"
 tier: basic
 tags: ["meld"]
+summary: "Spend 1 SP to grant immunity to your darkness negative effects for 1 hour/CL (allowing darkvision in Pure Darkness), plus allies' effects if taken twice."
 ---
 
 You may spend a spell point to grant a target immunity to all negative effects from your (darkness) talents for 1 hour per caster level. This does not grant the target the ability to see in your darkness if it does not already possess the means to do so, but it does allow creatures with Darkvision to see in Pure Darkness.

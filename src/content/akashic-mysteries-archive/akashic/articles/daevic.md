@@ -2,6 +2,7 @@
 id: daevic
 name: Daevic
 tags: []
+summary: "Martial veilweaving base class bound to an emotional daeva spirit, gaining Passions and body-shaped veils."
 ---
 
 Daeva were worshiped by some ancient tribes as gods and feared by others as demons. Beings of pure akasha given substance and purpose by strong emotion, daeva have natures that seem almost dualistic but are really just manifestations of the same emotion taken to different extremes; a wrath daeva may be worshiped by one tribe as a stern bringer of justice, and feared by another as an indiscriminate force of vengeance, while a daeva of desire may be seen as a loving mother figure and fertility goddess or a wanton slave to carnal desires. In truth, most daeva are both of these things simultaneously, and circumstance alone dictates how they are viewed by other beings. Some beings drives and passions are so in sync with the nature of particular daevas that they are sought out by those beings and a powerful symbiotic relationship is formed, creating a daevic, an akashic knight bound in a symbiotic relationship with a daeva whose ideals mirror his own.

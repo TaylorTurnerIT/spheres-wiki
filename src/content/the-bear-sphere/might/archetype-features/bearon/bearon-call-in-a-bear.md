@@ -4,6 +4,7 @@ name: Call In A Bear
 archetypeId: bearon
 level: 1
 tags: []
+summary: "Replace specialist logistics options with bear aides providing doubled out-of-combat healing, Perform/skill checks, daily foraging, or Knowledge checks."
 ---
 
 The bearon's network of contacts stretches beyond the cities and settlements and extends deep into the wilds. The following options replace those granted by the call in a specialist logistics specialty:

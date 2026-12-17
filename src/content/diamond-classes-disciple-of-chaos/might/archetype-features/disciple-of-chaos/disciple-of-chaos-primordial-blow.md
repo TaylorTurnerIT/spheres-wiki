@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-stunning-fist
+summary: "Gain Elemental Might (spending 1 ki for focus) and add +1d6 energy damage at 4th level (+1d6 per 4 levels) on focus-expended attacks."
 ---
 
 At 1st level the disciple of chaos gains the Elemental Might<sup>RW</sup> feat as a bonus feat. The disciple of chaos may spend 1 ki point in place of his martial focus when activating this feat.

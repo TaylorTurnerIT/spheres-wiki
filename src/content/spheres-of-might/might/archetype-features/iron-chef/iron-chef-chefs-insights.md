@@ -3,6 +3,7 @@ id: "iron-chef-chefs-insights"
 name: "Chef's Insights"
 level: 1
 tags: ["extraordinary"]
+summary: "Select Harvester to turn slain foes into rations as an immediate action or fruit, starch, and vegetable side dishes that enhance recipes."
 ---
 
 In addition to the smithing insights available to all blacksmiths, the iron chef may select from any of the following chef's insights whenever he would gain a smithing insight:

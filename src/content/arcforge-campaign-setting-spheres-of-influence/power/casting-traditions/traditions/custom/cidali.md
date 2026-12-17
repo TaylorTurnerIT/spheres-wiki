@@ -11,6 +11,7 @@ drawbacks:
 sphereDrawbacks: []
 boons:
   - id: metamagic-expert
+summary: "Uses Int, Wis, or Cha with skill checks and witchmarked signs, gaining firearm martial training, spheres, and +1 CL on metamagic."
 ---
 
 - **Martial Training:** Equipment: Firearm Training

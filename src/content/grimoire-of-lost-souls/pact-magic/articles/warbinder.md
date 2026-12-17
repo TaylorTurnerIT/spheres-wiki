@@ -2,6 +2,7 @@
 id: warbinder
 name: Warbinder (Fighter Archetype)
 tags: []
+summary: "Fighter archetype that trades the 1st-level bonus feat for pact magic and spirit binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A warbinder may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the warbinder must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A warbinder begins play having completed all four Knowledge Tasks for one 1st-level spirit of his choice.

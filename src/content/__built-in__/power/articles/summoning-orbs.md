@@ -2,6 +2,7 @@
 id: "summoning-orbs"
 name: "Summoning Orbs"
 tags: []
+summary: "Rules for scaling handheld wondrous items that store and summon creatures for spellcasters and Beastmastery practitioners."
 ---
 
 ## Summoning Orbs (Scaling Magic Item)

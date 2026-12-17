@@ -3,6 +3,7 @@ id: "flounder"
 name: "Flounder"
 tier: advanced
 tags: ["curse", "word"]
+summary: "Curse a target (Will negates, new save on confirm) so missed attacks are automatic critical fumble threats while concentrating (1 SP: 1 min/CL)."
 ---
 
 **Prerequisites:** Fate sphere, caster level 5th

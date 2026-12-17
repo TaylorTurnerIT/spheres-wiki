@@ -2,6 +2,7 @@
 id: mythic-enhancement-feats
 name: Mythic Enhancement Feats
 tags: []
+summary: "Eighteen mythic psionic and combat feats enhancing alignment attacks, constructs, autohypnosis, and metapsionic powers."
 ---
 
 ## Aligned Attack (Mythic)

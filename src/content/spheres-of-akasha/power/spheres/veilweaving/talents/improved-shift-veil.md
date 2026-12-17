@@ -3,6 +3,7 @@ id: "improved-shift-veil"
 name: "Improved Shift Veil"
 tier: "advanced"
 tags: []
+summary: "Use Shift Veil without provoking attacks of opportunity and immediately bind the newly shaped veil if its slot is bindable."
 ---
 
 **Prerequisites:** Caster level 10th, Shift Veil, must be able to bind veils to a chakra slot

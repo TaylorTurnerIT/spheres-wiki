@@ -2,6 +2,7 @@
 id: garuda
 name: Garuda
 tags: []
+summary: "Racial lore, traits, and paragon class for the garuda, proud winged avian warriors created by dragons to hunt corruption."
 ---
 
 At some point in the past, the dragons created the garuda. These winged, avian warriors develop abilities to fight against various kinds of corrupting, much like the naga. The naga may be the guardians who protect against corruption, but the garuda are the hunters. Once they purge the world of corruption, the garuda believe that the heavens will grant their race a place to which they can ascend.

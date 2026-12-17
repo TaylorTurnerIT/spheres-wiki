@@ -3,6 +3,7 @@ id: "heightened-magic"
 name: "Heightened Magic"
 tier: basic
 tags: ["amp", "manipulation"]
+summary: "Gain 3 (amp) options: boost healing (1 SP), splash half-CL energy damage to adjacent foes (Ref negates), or trigger free-action trips on force damage (1 SP)."
 ---
 You can push your magical talents to new levels of power.
 

@@ -3,6 +3,7 @@ id: "forceful-jaunt"
 name: "Forceful Jaunt"
 tier: "advanced"
 tags: []
+summary: "Turn foes briefly immaterial during bull rush, drag, overrun, or reposition to pass obstacles; at +10 BAB, shunt them out of solids for 1d6 per 5 ft. traveled (max BAB d6)."
 ---
 
 **Prerequisites:** Brute sphere, base attack bonus +5.

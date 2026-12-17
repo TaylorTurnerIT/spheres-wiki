@@ -4,6 +4,7 @@ name: "Defiant Radiance"
 sphere: light
 tags: []
 tier: feat
+summary: "Add +2 to your MSB and MSD for Light sphere effects, doubled on opposed magic skill checks against magical darkness."
 ---
 
 **Prerequisites:** Light sphere.

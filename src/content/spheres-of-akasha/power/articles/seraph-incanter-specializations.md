@@ -2,6 +2,7 @@
 id: seraph-incanter-specializations
 name: Seraph Incanter Specializations
 tags: []
+summary: "Two 3-point incanter specializations for Spheres of Akasha granting sphereshaper martial prowess or veilweaving."
 ---
 
 ## Might of the Spheres (3 specialization points)

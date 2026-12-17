@@ -3,6 +3,7 @@ id: "detonating-salvo"
 name: "Detonating Salvo"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Blast Salvo for 5-ft explosions (Reflex negates), or 2 extra SP for 10 ft + 5 ft/5 CL bursts (Reflex half); surge hits give -4 save."
 ---
 
 **Prerequisites:** Destruction sphere (Blast Salvo, Explosive Orb).

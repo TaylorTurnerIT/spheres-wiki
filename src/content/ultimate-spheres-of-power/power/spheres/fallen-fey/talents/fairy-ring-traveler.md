@@ -3,6 +3,7 @@ id: "fairy-ring-traveler"
 name: "Fairy Ring Traveler"
 tier: advanced
 tags: ["utility"]
+summary: "Finds the nearest fairy ring (1-round action), opens it in 10 minutes or as a standard action for 1 SP, and spends 2 SP to shift Faerie time rolls."
 ---
 
 **Prerequisites:** 5th caster or higher.

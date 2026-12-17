@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "leap"
   - "run"
+summary: "Always count as having a running start to jump with focus, and spend a move action to store energy for +10 feet speed (+10 per 5 package ranks)."
 ---
 
 As long as you have martial focus, you are always considered to have a running start when attempting an Acrobatics check to jump.

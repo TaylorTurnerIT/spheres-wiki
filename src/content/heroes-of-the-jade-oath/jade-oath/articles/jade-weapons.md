@@ -2,6 +2,7 @@
 id: jade-weapons
 name: Jade Weapons
 tags: []
+summary: "Eastern simple, martial, and exotic weapons, specialized arrows, and new weapon templates."
 ---
 
 ##### New Simple Weapons – Melee

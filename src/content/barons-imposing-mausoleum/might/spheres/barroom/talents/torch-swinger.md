@@ -3,6 +3,7 @@ id: "torch-swinger"
 name: "Torch Swinger"
 tier: "advanced"
 tags: []
+summary: "Deal +1d6 (+1d6 per 6 BAB) matching energy damage with dangerously hot, cold, electrified, or acidic improvised weapons, and ignite objects on pickup with focus."
 ---
 
 **Prerequisites:** Barroom Sphere

@@ -4,6 +4,7 @@ name: "Swift Warrior"
 sphere: time
 tags: ["combat"]
 tier: feat
+summary: "Gain +1 caster level when targeting only yourself with an alter time effect, +1 more at 5 HD and every 4 HD after, capped at your Hit Dice."
 ---
 
 **Prerequisites:** Time sphere.

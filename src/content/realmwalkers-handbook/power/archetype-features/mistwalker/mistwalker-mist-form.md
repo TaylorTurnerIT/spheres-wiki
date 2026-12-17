@@ -7,6 +7,7 @@ replaces:
   - symbiat-psionics-su
 tags:
   - supernatural
+summary: "Assume gaseous mist form as a move action while keeping equipment and speech, unlocking feints, concealment, and attack-of-opportunity blocks."
 ---
 
 At 1st level, the mistwalker gains the ability to assume their mist form. The mistwalker may assume this form as a move action and may return to their normal form as a free action. This ability functions as the Alteration sphere Swarm Shape Gaseous Body trait (Gravecaller's Handbook), using the mistwalker's class level as their Alteration sphere caster level when determining its effects. The mistwalker may only assume their mist form while unencumbered.

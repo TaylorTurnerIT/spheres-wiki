@@ -3,7 +3,7 @@ id: "parry-anything"
 name: "Parry Anything"
 tier: "advanced"
 tags: []
-
+summary: "Parry ranged attacks and attack-roll spells, or substitute Parry And Riposte for Reflex saves to gain evasion-like reduction."
 ---
 
 **Prerequisites:** Fencing sphere, Parry and Riposte, base attack bonus +5.

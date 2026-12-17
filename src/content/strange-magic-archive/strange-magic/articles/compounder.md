@@ -2,6 +2,7 @@
 id: compounder
 name: Compounder
 tags: []
+summary: "Describes the compounder archetype, which medically administers herbalism poisons to cure or inflict ability damage."
 ---
 
 Compounders have the following class features:

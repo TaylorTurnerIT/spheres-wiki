@@ -2,6 +2,7 @@
 id: "tinker-packages"
 name: "Tinker Packages"
 tags: []
+summary: "Overview of the five Tinker sphere base packages and talent types, detailing Augmentation and starter gizmos."
 ---
 
 ### Tinker Packages

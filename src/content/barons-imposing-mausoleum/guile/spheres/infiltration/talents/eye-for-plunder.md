@@ -4,6 +4,7 @@ name: "Eye for Plunder"
 tier: "advanced"
 tags:
   - "utility"
+summary: "While in an Infiltration approach, the GM rolls Random Treasure Tables and item quantity dice twice and lets you choose which result to find."
 ---
 
 **Prerequisites:** Infiltration sphere (any [approach] talent)

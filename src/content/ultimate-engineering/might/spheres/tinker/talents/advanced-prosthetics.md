@@ -3,6 +3,7 @@ id: "advanced-prosthetics"
 name: "Advanced Prosthetics"
 tier: "advanced"
 tags: ["augmentation", "gizmo"]
+summary: "Grant prosthetics +1 secondary function, full natural-limb functionality, natural weapons, and once/round free-action storage retrieval."
 ---
 
 *You learn how to craft the most advanced categories of prosthetics.*

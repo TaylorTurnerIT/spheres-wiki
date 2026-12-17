@@ -2,6 +2,7 @@
 id: loot-tables
 name: Loot Tables
 tags: []
+summary: "Randomized treasure tables organized by price tier and compound type for Spheres magic items."
 ---
 
 If you'd like to randomize rewards for players, you can use the following treasure tables. These lists do not contain every item on this site, but they do contain many of of them. Treasures are split into Minor (0-1,000 gp), Medium (1,001-10,000 gp), Major (10,001-40,000 gp), Superior (40,001-79,999 gp), Grand (80,000+ gp), and Artifact lists. Items on these tables include their item type in parentheses to make the chapter they are contained in easier to find. Superior and Grand items are not sold in most settlements, but may be found in shops located in special or unique locations like planar trading hubs or in the wealthiest cities in a given world.

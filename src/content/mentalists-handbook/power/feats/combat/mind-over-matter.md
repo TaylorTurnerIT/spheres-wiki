@@ -4,6 +4,7 @@ name: "Mind Over Matter"
 sphere: mind
 tags: ["combat"]
 tier: feat
+summary: "Spend spell points as a free action to delay damage equal to 2x caster level per point, or spend 1 point to alter poison, breath, or health checks."
 ---
 
 **Prerequisites:** Mind sphere, 5th caster level or higher, spell pool.

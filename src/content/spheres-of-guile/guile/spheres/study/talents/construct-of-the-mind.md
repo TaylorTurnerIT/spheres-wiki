@@ -4,6 +4,7 @@ name: "Construct Of The Mind"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Concentrate (full-round, blinded/deafened) to enter a Flawless Recall archive (+2 checks, use new senses), or spend 1 skill leverage to archive permanently."
 ---
 
 **Prerequisites:** Associated skill 7 ranks, Study sphere (Flawless Recall).

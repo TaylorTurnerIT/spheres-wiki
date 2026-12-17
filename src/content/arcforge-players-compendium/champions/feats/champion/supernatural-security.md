@@ -5,8 +5,7 @@ tags:
   - champion
   - gizmo
 tier: feat
-summary: Grant magical countermeasures to your gizmos using Protection, Warp,
-  Creation, or Tinker transmission abilities.
+summary: "Add magical countermeasures to your gizmos using Protection, Warp, Creation, or Tinker transmission abilities."
 ---
 
 **Prerequisites:** Tinker sphere (Security Measures), magical skill bonus +3.

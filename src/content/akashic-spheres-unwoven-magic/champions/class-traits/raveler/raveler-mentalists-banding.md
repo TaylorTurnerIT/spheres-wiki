@@ -3,6 +3,7 @@ id: "raveler-mentalists-banding"
 name: "Mentalist’s Banding"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants close-range telepathy (scales to Long); unwoven forms a mental bond (Will negates) tracking direction, distance, HP status, and conditions."
 ---
 
 **Associated School/Sphere:** Enchantment/Mind

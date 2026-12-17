@@ -4,6 +4,7 @@ name: Trickster's Darkness
 tier: basic
 tags:
   - meld
+summary: "Add spread gloom, compression shadow (+1 SP cracks), hidden blot (+1 SP Flat Black), trap-like dormant gloom, or close-range legerdemain meld (+1 SP free action)."
 ---
 
 You gain the following options:

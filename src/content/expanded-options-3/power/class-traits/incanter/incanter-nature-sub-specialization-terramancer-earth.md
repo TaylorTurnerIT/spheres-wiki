@@ -3,6 +3,7 @@ id: "incanter-nature-sub-specialization-terramancer-earth"
 name: "Nature Sub-Specialization: Terramancer (earth)"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Reduce forced movement and forge stone armor for 1 SP (3rd), free-action 30-ft 1d3 Dex damage aura (Fort negates, 8th), and DR/adamantine (20th)."
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

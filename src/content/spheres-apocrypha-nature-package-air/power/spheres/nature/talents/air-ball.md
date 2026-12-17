@@ -3,6 +3,7 @@ id: "air-ball"
 name: "Air Ball"
 tier: basic
 tags: ["air", "spirit"]
+summary: "Ride a concentration sphere of air to ignore <1-ft. difficult terrain, weight triggers, and impose -10 to track, at -10 ft. speed and -4 Acrobatics/Climb/Ride."
 ---
 
 *Requires air.*

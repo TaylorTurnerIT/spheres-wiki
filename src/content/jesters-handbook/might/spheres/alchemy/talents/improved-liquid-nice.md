@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "formulae"
   - "utility"
+summary: "Throw a splash (DC 10) raising targets' disposition by 1 step (max friendly, or straight to friendly at +20 DC) for 1 min/rank (Will negates)."
 ---
 
 **Craft DC:** 10

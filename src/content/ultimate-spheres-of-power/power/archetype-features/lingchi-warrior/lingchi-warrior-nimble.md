@@ -5,6 +5,7 @@ level: 3
 tags: ["extraordinary"]
 replaces:
   - armorist-armor-training-ex
+summary: "Gain up to +5 dodge AC in light or no armor and access to ten arsenal tricks enhancing armory arena weapons, movement, and bursts."
 ---
 
 At 3rd level, a lingchi warrior gains a +1 dodge bonus to AC while wearing light or no armor. Anything that causes the lingchi warrior to lose her Dexterity bonus to AC also causes her to lose this dodge bonus. This bonus increases by 1 for every 4 levels beyond 3rd (to a maximum of +5 at 19th level).

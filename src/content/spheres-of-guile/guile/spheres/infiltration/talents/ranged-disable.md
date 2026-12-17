@@ -4,6 +4,7 @@ name: "Ranged Disable"
 tier: "basic"
 tags:
   - "utility"
+summary: "Disable or apply simple sabotage at range with a proficient ranged weapon (no damage, range penalty applies, +4 DC for traps/locks, cannot hide tampering)."
 ---
 
 You can attempt a Disable Device check with a ranged weapon you are proficient with to render a device inoperative or apply common sabotage.

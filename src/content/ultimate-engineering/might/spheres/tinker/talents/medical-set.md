@@ -3,6 +3,7 @@ id: "medical-set"
 name: "Medical Set"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft body bags, chemalyzers, health monitors, rapid injectors, and prosthetic organs, and use associated skill checks to implant gizmos."
 ---
 
 *You learn to craft varied devices that assist in medical applications.*

@@ -4,6 +4,7 @@ name: "Plummeting Traps"
 tier: "advanced"
 tags:
   - "snare"
+summary: "Expend martial focus when placing this snare to knock failing foes prone and deal 1d6 bludgeoning damage per Craft (traps) rank (Reflex half)."
 ---
 
 **Prerequisites:** Craft (traps) 10 ranks, Trap sphere.

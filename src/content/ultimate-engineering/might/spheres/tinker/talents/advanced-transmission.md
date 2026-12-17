@@ -3,6 +3,7 @@ id: "advanced-transmission"
 name: "Advanced Transmission"
 tier: "advanced"
 tags: ["gizmo", "transmission"]
+summary: "Craft wearable constant sensors, cloud-share routines, extend signals plane-wide, and build danger, trap/illusion, blindsense, tremorsense, and X-ray detectors."
 ---
 
 **Prerequisites**: Tinker sphere ((transmission) package).

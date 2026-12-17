@@ -3,6 +3,7 @@ id: "fleshcraft"
 name: "Fleshcraft"
 tier: advanced
 tags: ["material"]
+summary: "Creates/alters flesh and bone (+1 SP for living targets, Fort negates), sculpting limbs, senses, or 2d6 Con damage with Forge (permanent appearance with Fabricate)."
 ---
 
 **Prerequisites:** Creation sphere (any (material) talent), caster level 10th.

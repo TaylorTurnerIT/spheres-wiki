@@ -3,6 +3,7 @@ id: "aberrant-body"
 name: "Aberrant Body"
 tier: basic
 tags: []
+summary: "Grant aberrant traits with shapeshift: Acid Spit, Gibbering concentration penalty, Many Eyes anti-flank, suffocating Mucus cloud, or Strength-damaging Roper Strands."
 ---
 
 You may add the following additional traits to your forms:

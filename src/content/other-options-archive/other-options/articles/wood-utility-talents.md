@@ -2,6 +2,7 @@
 id: wood-utility-talents
 name: Wood Utility Talents
 tags: []
+summary: "Utility wild talents for the wood element, covering tree teleportation, natural armor, briar growths, and plant animation."
 ---
 
 ## Arboreal Teleport

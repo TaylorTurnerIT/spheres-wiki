@@ -7,6 +7,7 @@ tags:
   - darkness
   - meld
   - shadow
+summary: "Grant observed Stealth meld, shadow-tracking tag (1 hr/CL), sound-muffling darkness (+1 SP speech failure), or gloom blindsense meld (+1 SP blindsight)."
 ---
 
 You gain the following options:

@@ -4,6 +4,7 @@ name: "Stark Smite"
 featureId: "dissident-nuance"
 tags: []
 requires: "Light and Darkness strife, dissident 6"
+summary: "Spends 1 SP (swift action) to smite one target until dead/rest: light adds damage and bypasses DR/darkness, while darkness grants 20% miss chance and stacking bleed."
 ---
 
 The dissident can spend 1 spell point as a swift action to smite a single creature she can see. The effects of the smite are dependent on her current attunement:

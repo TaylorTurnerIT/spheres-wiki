@@ -4,6 +4,7 @@ name: "Mind Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Penalize target saves vs charm and compulsion as an imbue, or spend a standard action to finish by dominating a foe in close range for half sequence rounds."
 ---
 
 **Mind Breaker (imbue):** When the prodigy succeeds on a combat maneuver or deals damage with an attack action, the target takes a -1 penalty to saves against charm and compulsion effects until the end of the prodigy's next turn. This penalty increases by 1 every 7 character levels.

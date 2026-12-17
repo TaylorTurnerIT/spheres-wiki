@@ -3,6 +3,7 @@ id: "tornado-lord"
 name: "Tornado Lord"
 tier: advanced
 tags: []
+summary: "Spend a free action each round to hold a tornado still or steer it up to 250 feet with one 90-degree turn (+1 turn per 5 CL above 10th), including Climate tornadoes."
 ---
 
 **Prerequisites:** Wind Lord, 10th CL or higher.

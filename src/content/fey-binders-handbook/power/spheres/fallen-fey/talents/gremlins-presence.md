@@ -3,6 +3,7 @@ id: "gremlins-presence"
 name: "Gremlin's Presence"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to redirect missed melee attacks (immediate action), curse a foe (Will negates), penalize enemy saves in 30 feet, or stymie channeling."
 ---
 
 You may activate the following abilities as fey-blessings:

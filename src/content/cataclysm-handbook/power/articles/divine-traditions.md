@@ -2,6 +2,7 @@
 id: "divine-traditions"
 name: "Divine Traditions"
 tags: []
+summary: "GM framework for codifying deity capabilities, divine boons, drawbacks, and divine specie resources in a setting."
 ---
 
 Just as spellcasters, warriors, and mythic characters can take on a variety of shapes and traits across various stories, deities can be similarly varied in how they are capable of interacting with the world. In certain settings or campaigns, it may be common for deities to descend to earth and walk amongst mortals. In other settings, the gods may be more distant, perhaps not taking physical form or struggling to communicate their intentions to mortals. In other worlds, the abilities of gods may be asymmetrical, with certain deities having the power to warp reality in manners that others cannot. To account for these distinctions, this book introduces divine traditions to help GMs codify the roles and capabilities of deities within their setting.

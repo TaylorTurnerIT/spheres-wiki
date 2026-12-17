@@ -2,6 +2,7 @@
 id: aether-utility-talents
 name: Aether Utility Talents
 tags: []
+summary: "Utility wild talents for the aether element, offering telekinetic weapon protection, dimensional rips, and spatial tricks."
 ---
 
 ## Aetheric Adaptability

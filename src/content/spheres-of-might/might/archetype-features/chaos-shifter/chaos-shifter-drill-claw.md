@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - striker-tension-techniques
+summary: "Grants tension techniques at 1st level: Swift Mutation (2 tension, move-action mutagen) and Mauling Fang (3 tension, swift -2 natural attack on attack action)."
 ---
 
 At 1st level, a chaos shifter gains the following tension techniques:

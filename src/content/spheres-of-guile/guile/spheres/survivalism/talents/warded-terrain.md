@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "ground"
   - "supernatural"
+summary: "Spend 1 leverage and a refined curse to dredge a half-area alignment ward blocking opposed subtypes, forcing worst-of-2 attacks, and best-of-2 saves vs their effects."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Survivalism sphere (dredge) package, (harvest) package, Cursed Effigy (exceptional).

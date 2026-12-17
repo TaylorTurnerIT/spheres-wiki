@@ -2,6 +2,7 @@
 id: worm-that-walks-cr-17-mr-7
 name: Worm That Walks (CR 17/MR 7)
 tags: []
+summary: "Stat block for a CR 17, MR 7 mythic vermin conjurer plus rules for creating mythic worms that walk."
 ---
 
 Although this robed wizard stands and moves like a man, his body is a writhing mass of squirming, slippery worms.

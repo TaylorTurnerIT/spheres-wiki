@@ -3,6 +3,7 @@ id: "recondite-stimuli"
 name: "Recondite Stimuli"
 tier: advanced
 tags: []
+summary: "Affect plants and oozes, constructs, vermin, or undead with charms and mind-affecting effects, treating mindless ones as Int 1; repeatable for other types."
 ---
 
 **Prerequisites:** Mind sphere, 1st CL or higher.

@@ -4,6 +4,7 @@ name: Pneumatic Box
 tier: basic
 tags:
   - gadget
+summary: "Spend 1 charge/min to inhale a cloud or gaseous creature (Reflex negates) up to 10 ft + 5 ft/5 ranks, expelling it in a 60-ft cone on deactivation."
 ---
 
 You may create a pneumatically sealed box that can manipulate clouds and gaseous forms. When activated, the gadget completely inhales one gas, fog, smoke, mist, or similar cloud-like effect expending charges at the rate of 1 charge each minute. The cloud-like effect can have no larger of a radius than 10 ft. + 5 ft. per 5 ranks in Craft (mechanical). Inhaling the cloud removes it from the area, leaving normal breathable air in its place. Gaseous creatures gain a Reflex save to avoid being inhaled. If the cloud has a duration, the time the cloud is contained within the gadget counts toward that duration (gaseous creatures are immediately and harmlessly expelled from the device, breaking the pneumatic box, should their gaseous form expire).

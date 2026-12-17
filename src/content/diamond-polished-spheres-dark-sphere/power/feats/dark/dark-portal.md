@@ -4,6 +4,7 @@ name: Dark Portal
 sphere: dark
 tags: []
 tier: feat
+summary: "When you teleport with step through darkness, leave a portal in your old square until your next turn that creatures can use to reach squares adjacent to your destination."
 ---
 
 *Boots travel quietly through the night.*  

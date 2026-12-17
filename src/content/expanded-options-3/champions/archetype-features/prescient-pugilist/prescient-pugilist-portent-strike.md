@@ -6,6 +6,7 @@ level: 2
 replaces:
   - pf1e-flurry
 tags: []
+summary: "Make a special attack action or counter punch adding Divination, Open Hand, or Boxing benefits scaling at 8th and 15th level, replacing flurry."
 ---
 
 At 2nd level, the prescient pugilist can make a portent strike with a melee weapon as a special attack action or as part of readying a counter punch. If she performs a portent strike by readying a counter punch, it is considered a special attack action.

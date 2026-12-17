@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - wraith-haunt-path
+summary: "Gain Berserker sphere at 1st level, share rage with hosts at 2nd, Intimidate bonus at 4th, swift possession at 8th, and greater rage at 14th."
 ---
 
 At 1st level, the draugr gains the Berserker sphere as a bonus sphere.

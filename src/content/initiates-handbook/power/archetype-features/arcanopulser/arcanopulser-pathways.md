@@ -5,6 +5,7 @@ archetypeId: arcanopulser
 edition: ultimate
 level: 1
 tags: []
+summary: "Choose among eight elemental and magical pathways (Arcane, Caustic, Corrupt, Eruption, Frostborn, Minstrel, Pure, Storm) for pulse shot, shield, and ascension effects."
 ---
 
 The following pathways are available to an arcanopulser.

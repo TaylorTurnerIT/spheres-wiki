@@ -3,6 +3,7 @@ id: "energetic-touch"
 name: "Energetic Touch"
 tier: "advanced"
 tags: []
+summary: "Add flaming or frost to unarmed/metal weapons, touch for 1d6/5 ranks cold/fire, and shape 1 cu ft/min of low-melting metals or shatter cold glass."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Body Control sphere (Regulate Heat).

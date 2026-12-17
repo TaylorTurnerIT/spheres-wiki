@@ -4,6 +4,7 @@ name: "Ensouled Totem"
 sphere: war
 tags: []
 tier: feat
+summary: "Spend a soul from your bound nexus to make a mobile 30-ft-radius totem lasting 10 minutes per level without concentration, paying the normal spell point cost."
 ---
 
 **Prerequisites:** War sphere, bound nexus class feature.

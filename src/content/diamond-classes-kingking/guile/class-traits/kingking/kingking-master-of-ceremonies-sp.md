@@ -3,6 +3,7 @@ id: "kingking-master-of-ceremonies-sp"
 name: "Master of Ceremonies (Sp)"
 featureId: "kingking-realm-ability"
 tags: ["spell-like"]
+summary: "Grants at-will standard-action ceremony SLA (1/day free augment) usable for custom holidays and granting nobility bonuses to any loyal subject."
 ---
 
 *You are the arbiter, the decider, the one who unites others in joy, judges the wicked, spares the innocent–the celebration and ceremony of your people are done in your name.*

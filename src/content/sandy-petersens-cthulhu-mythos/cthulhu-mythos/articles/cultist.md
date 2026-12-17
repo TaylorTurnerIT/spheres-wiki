@@ -2,6 +2,7 @@
 id: cultist
 name: Cultist (Cleric Archetype)
 tags: []
+summary: "Cleric archetype focused on Mythos rituals and channeling energy to inflict euphoria or dread."
 ---
 
 Cultists are clerics skilled at rituals in service to Great Old Ones and similar entities and at bending the wills of other creatures.

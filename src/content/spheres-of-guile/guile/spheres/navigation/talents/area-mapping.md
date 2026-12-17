@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "plan"
   - "utility"
+summary: "Spend a plan to gain a detailed map of an area and secret Perception or Survival checks for traps, hazards, and secret doors if under 100-ft cube."
 ---
 
 **Prerequisite:** Navigation sphere.

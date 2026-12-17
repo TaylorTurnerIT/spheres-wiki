@@ -4,6 +4,7 @@ name: "Verbal Trap"
 tier: "basic"
 tags:
   - "utility"
+summary: "Regain 1 skill leverage on first motivation invoke vs significant foe, or outwit as a standard action (Bluff vs Sense Motive) to coax a guarded fact."
 ---
 
 You regain 1 use of skill leverage whenever you first invoke a creature’s motivation as part of a successful Bluff or Intimidate check or quip, even in the middle of an encounter. The creature must pose a significant challenge to you in combat or a social encounter (which usually means a challenge rating of at least your level - 2) and you must have never invoked that motivation of that creature before using those skills or this talent. You cannot regain skill leverage in this way again until you regain it from another source.

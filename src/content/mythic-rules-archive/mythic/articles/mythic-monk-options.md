@@ -2,6 +2,7 @@
 id: mythic-monk-options
 name: Mythic Monk Options
 tags: []
+summary: "Eighteen mythic class feature options for monks, enhancing flurry of blows, unarmed strikes, ki pools, and defensive abilities."
 ---
 
 Mythic monks grow to be grand masters who establish their own schools of philosophy and combat.

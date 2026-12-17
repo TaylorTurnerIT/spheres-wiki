@@ -2,6 +2,7 @@
 id: dhole-hatchling
 name: Dhole Hatchling
 tags: []
+summary: "CR 19 Huge blind burrowing magical beast stat block with breath weapon and swallow whole."
 ---
 
 ## Dhole Hatchling (CR 19)

@@ -2,6 +2,7 @@
 id: equipment-runes
 name: Equipment Runes
 tags: []
+summary: "Catalogs least, lesser, greater, and grandmaster runesmith runes inscribed onto armor, weapons, and gear slots."
 ---
 
 ## Runes by Level

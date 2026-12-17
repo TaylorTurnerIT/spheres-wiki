@@ -2,6 +2,7 @@
 id: purple-worm-cr-16-mr-6
 name: Purple Worm (CR 16/MR 6)
 tags: []
+summary: "Stat block for a CR 16, MR 6 colossal giant mythic worm with virulent venom, fast swallow, and tunnel worm."
 ---
 
 This enormous worm is covered with dark purple plates of chitinous armor. Its giant, tooth-filled mouth yawns like the mouth of a cave.

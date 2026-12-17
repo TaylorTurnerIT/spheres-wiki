@@ -5,8 +5,7 @@ tags:
   - champion
   - gizmo
 tier: feat
-summary: House a permanent, self-replenishing Technomancy sprite inside one
-  gizmo you create.
+summary: "House a permanent, self-replenishing Technomancy sprite inside one non-permanent gizmo."
 ---
 
 **Prerequisites:** Technomancy sphere, Tinker sphere (at least one (gizmo) talent).

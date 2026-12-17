@@ -4,6 +4,7 @@ name: "Weapon"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine a DC 20 natural weapon (1d6 primary; Potency: 1d8, -2 secondary penalty) or step up an existing one, or a talisman acting as bleeding armor spikes."
 ---
 
 **Refinement DC:** 20.

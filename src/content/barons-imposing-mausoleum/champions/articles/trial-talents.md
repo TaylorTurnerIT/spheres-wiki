@@ -2,6 +2,7 @@
 id: "trial-talents"
 name: "Trial Talents"
 tags: []
+summary: "Optional GM-approved drawbacks and talents requiring players to complete real-life tasks for in-game benefits."
 ---
 
 [trial] drawbacks and talents are built on a framework of real-life tasks that a player can be expected to complete in order to gain their benefits. The specifics regarding time, repeat attempts, and level of detail are generally left ambiguous when it comes to [trial] options, as they should be adaptable to the knowledge level, age, and general comfort of the players.

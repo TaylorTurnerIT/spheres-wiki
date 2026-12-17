@@ -3,6 +3,7 @@ id: "kingking-architects"
 name: "Architects"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants +1 skill point per kingking level and stacks kingking levels with one chosen non-prestige class feature; may be taken multiple times."
 ---
 
 *They make well laid plans, charts, and diagrams to create the foundations of the kingdom for generations to come.*

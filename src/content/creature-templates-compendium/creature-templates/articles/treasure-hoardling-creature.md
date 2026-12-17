@@ -2,6 +2,7 @@
 id: treasure-hoardling-creature
 name: Treasure Hoardling Creature (CR +0)
 tags: []
+summary: "CR +0 acquired construct template animating a greedy dragon or hoarder's treasure pile into a living body."
 ---
 
 Sometimes the greed and avaricious nature of a being, such as a dragon, becomes a curse upon the treasure it hoards away like a miser, especially when some creatures can brood upon such piles for centuries or even eons. This empathic force sometimes animates the very hoard that it sought to protect, giving it a life of its own. These piles of walking riches are known as treasure hoardlings and do nothing but seek more treasure to add to its own "body."

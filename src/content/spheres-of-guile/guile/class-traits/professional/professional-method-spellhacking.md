@@ -4,6 +4,7 @@ name: "Spellhacking"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Spellhacking as a bonus sphere, temporary +1 to +4 weapon/armor runes or rank boost, immediate-action hack magic, leverage dispel, and spell borrowing."
 ---
 
 The professional is an expert in the finer points of using magical crafts. She might be a treasure hunter, master artisan, or historian of magic.

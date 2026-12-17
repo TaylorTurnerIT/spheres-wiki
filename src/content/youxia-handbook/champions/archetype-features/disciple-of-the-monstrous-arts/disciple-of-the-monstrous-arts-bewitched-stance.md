@@ -7,6 +7,7 @@ tags:
 replaces:
   - reaper-reaper-trophy
   - reaper-favored-prey
+summary: "Meditate 10 minutes to bind self-only concentration sphere effects to stances, casting them as part of a move-action stance entry at class caster level."
 ---
 
 By meditating for 10 minutes, a disciple of the monstrous arts may assign a magical sphere effect they know to each (stance) talent they know. The sphere effect must have a casting time of a standard action, must target only the disciple of the monstrous arts, and must have a duration of concentration.

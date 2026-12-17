@@ -4,6 +4,7 @@ name: "Aligned Object"
 sphere: creation
 tags: []
 tier: feat
+summary: "Grant created animated objects your alignment subtypes, plus the Aligned Weapons damage ability and Heavily Aligned hardness-bypass flaw."
 ---
 
 **Prerequisites:** Animate Object, must not be True Neutral.

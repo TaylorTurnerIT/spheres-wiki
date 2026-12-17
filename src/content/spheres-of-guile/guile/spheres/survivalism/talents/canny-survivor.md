@@ -3,6 +3,7 @@ id: "canny-survivor"
 name: "Canny Survivor"
 tier: "base"
 tags: []
+summary: "Outwit foes with secret movement/kill evidence, start fires in 5 minutes, spot natural poisons/tainted water, and harvest food from corpses."
 ---
 
 You can outwit an opponent by sharing evidence of movements or kills they keep secret. Any killing or presence in a place that they don’t want widely known is suitable as long as you have not shared any evidence from that killing or location with them before and they believe it is not widely known.

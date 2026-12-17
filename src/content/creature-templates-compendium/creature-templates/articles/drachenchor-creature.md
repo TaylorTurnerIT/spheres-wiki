@@ -2,6 +2,7 @@
 id: drachenchor-creature
 name: Drachenchor Creature
 tags: []
+summary: "Acquired CR +3 template for dragon-slayers surrounded by six animated, singing true-dragon heads."
 ---
 
 A drachenchor creature slays dragons, claiming their heads in a foul, soul-stealing ritual, and set facsimiles spinning about its own head, like so many ioun stones. It believes all creatures should be singing its praises—or screaming in fear, it doesn't matter. This self-obsessed creature typically broods in its lair and plots the conquest and destruction of neighboring lands, while the dragon heads serenade it. When confronted, the choir augments its abilities, protects it, and directly combats its foes.

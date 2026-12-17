@@ -4,6 +4,7 @@ name: "Physical Therapeutics"
 tier: "basic"
 tags:
   - "remedy"
+summary: "Stand prone patients as an immediate action (free on dying first aid) and use standard-action Heal to end non-permanent listed conditions."
 ---
 
 Whenever you use a Heal skill use on a creature that is prone, you can spend an immediate action to stand them up, or a free action usable outside of your turn if administering first aid on a dying creature.

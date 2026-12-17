@@ -4,8 +4,7 @@ name: Hybridized Specialty
 tags:
   - practitioner
 tier: feat
-summary: Exchange sphere specialization or professional method abilities for
-  those of another sphere you possess.
+summary: "Exchange sphere specialization or professional method abilities for those of another sphere you possess at the corresponding levels."
 ---
 
 **Prerequisites:** Sphere Specialization or Professional Method class feature

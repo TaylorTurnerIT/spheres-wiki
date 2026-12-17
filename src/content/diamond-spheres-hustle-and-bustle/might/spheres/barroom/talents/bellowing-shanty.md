@@ -4,6 +4,7 @@ name: "Bellowing Shanty"
 tier: "basic"
 tags:
   - "drunk"
+summary: "Gain 1/2 BAB alchemical bonus to Perform while drunk, or expend drunk status free to boost auditory ability range and DC until next turn ends."
 ---
 
 As long as you have the drunk status, you gain an alchemical bonus to Perform (act, comedy, oratory, and sing) checks equal to 1/2 your base attack bonus.

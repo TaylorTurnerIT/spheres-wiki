@@ -2,6 +2,7 @@
 id: jade-spells
 name: Jade Spells
 tags: []
+summary: "Anti-infernal spells and definitions of infernal creatures for clerics, demon hunters, paladins, and arcane casters."
 ---
 
 ## Detect Infernals

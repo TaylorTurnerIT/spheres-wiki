@@ -8,6 +8,7 @@ alters:
   - pf1e-ki-pool
 tags:
   - extraordinary
+summary: "Use Intelligence instead of Wisdom for your AC bonus and ki pool, and use Intelligence for Sense Motive and Investigation analyze checks."
 ---
 
 The erudite soul uses his Intelligence modifier instead of his Wisdom when determining the benefits of his AC bonus and ki pool class features.

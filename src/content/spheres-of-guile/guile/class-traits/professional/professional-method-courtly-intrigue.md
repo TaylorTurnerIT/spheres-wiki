@@ -4,6 +4,7 @@ name: "Courtly Intrigue"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain courtly weapon proficiency/operative atk, cavalier order + challenge, AoO/off-turn interest bonus, free-action mass Diplomacy/Intimidate, and Will save riders."
 ---
 
 The professional knows her way around elegant courtly affairs, perhaps because she is a herald, a courtier, a page, or a royal spy.

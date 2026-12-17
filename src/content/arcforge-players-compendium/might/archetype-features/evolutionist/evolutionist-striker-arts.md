@@ -3,6 +3,7 @@ id: "evolutionist-striker-arts"
 name: "Striker Arts"
 level: 1
 tags: []
+summary: "Gain exclusive access to six evolutionist striker arts covering bestial traits, extended mobility, ranged natural attack splash, and elemental damage swaps."
 ---
 
 The evolutionist gains exclusive access to the following striker arts:

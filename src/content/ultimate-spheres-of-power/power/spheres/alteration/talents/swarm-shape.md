@@ -3,6 +3,7 @@ id: "swarm-shape"
 name: "Swarm Shape"
 tier: basic
 tags: []
+summary: "Grant swarm traits with shapeshift: Divided Self (+4 vs single-target), Gaseous Body mist flight (+1 SP), or Tiny Swarm (+1 SP, 1d6+Con plus 1d6/5 CL, distraction)."
 ---
 
 You may add the following traits to your forms:

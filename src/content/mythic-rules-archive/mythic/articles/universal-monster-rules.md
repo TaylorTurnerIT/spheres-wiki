@@ -2,6 +2,7 @@
 id: universal-monster-rules
 name: Universal Monster Rules
 tags: []
+summary: "Standardized mythic monster abilities referenced across creature stat blocks, from aerial aid through woodland stride."
 ---
 
 The following rules are standard and are referenced (but not repeated) in monster stat blocks. Each rule includes a format guide for how it appears in a monster's listing and its location in the stat block. The Universal Monster Rules referenced here are in addition to those described in the appendices to the Pathfinder Roleplaying Game Bestiary hardbacks, which are also available in online resources such as the Pathfinder Reference Document. Additional mythic Universal Monster Rules are found in Chapter 6 of Pathfinder Roleplaying Game Mythic Adventures, as well as online in the Pathfinder Reference Document.

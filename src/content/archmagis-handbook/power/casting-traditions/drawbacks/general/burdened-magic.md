@@ -1,6 +1,7 @@
 ---
 id: burdened-magic
 name: "Burdened Magic"
+summary: "Effects costing under 2 SP require a concentration check (DC 15 + CL for 0 SP, DC 10 + CL for 1 SP) or fail, with optional scaling burden conditions."
 ---
 Without expending proper energy, it becomes difficult for you to utilize your magic. Whenever you attempt to create a sphere effect that costs less than 2 spell points, you must succeed at a concentration check (DC 15 + your caster level if the effect costs no spell points, or DC 10 + your caster level if it costs 1 spell point) or else the sphere effect fails to manifest and any actions and spell points spent on it are wasted. As part of creating a sphere effect, you may raise the spell point cost of the sphere effect to 2 if it would be lower.
 

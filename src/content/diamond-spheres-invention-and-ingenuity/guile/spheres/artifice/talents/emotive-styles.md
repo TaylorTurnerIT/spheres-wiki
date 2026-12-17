@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "artwork"
+summary: "Create artworks that either force a Will save or invert morale bonuses into penalties, or grant +1 morale (+1 per 10 ranks) to attacks/skills and double morale durations."
 ---
 
 You gain the following *artworks*:

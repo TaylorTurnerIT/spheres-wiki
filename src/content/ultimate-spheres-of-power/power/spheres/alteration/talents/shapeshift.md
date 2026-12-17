@@ -3,6 +3,7 @@ id: "shapeshift"
 name: "Shapeshift"
 tier: base
 tags: []
+summary: "Transform yourself or a touched creature as a standard action for concentration, or spend 1 SP for 1 min/CL, granting Blank Transformation and 1 trait (+1 per 5 CL)."
 ---
 
 As a standard action you may shapeshift yourself or a touched creature, changing their form for as long as you concentrate. If the target is unwilling, this costs a spell point, and they are allowed a Fortitude save to negate. Shapeshifts are subject to spell resistance. You may spend a spell point to allow a shapeshift to remain for 1 minute per caster level without concentration. You may dismiss your shapeshift as a standard action.

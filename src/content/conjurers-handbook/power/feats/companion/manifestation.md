@@ -4,6 +4,7 @@ name: "Manifestation"
 sphere: conjuration
 tags: ["companion"]
 tier: feat
+summary: "Your Shadow Creature companion can manifest or end the effect as a move action, then takes and deals full damage with corporeal creatures."
 ---
 
 **Prerequisites:** Conjuration sphere, Shadow Creature.

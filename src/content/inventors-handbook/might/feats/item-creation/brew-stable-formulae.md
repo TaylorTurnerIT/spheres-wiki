@@ -5,8 +5,7 @@ sphere: alchemy
 tags:
   - item-creation
 tier: feat
-summary: Create permanent Alchemy sphere formulae and poisons that do not
-  decompose or count against your maximum.
+summary: "Create permanent Alchemy sphere formulae and poisons that do not decompose or count toward your maintained formulae limit."
 ---
 
 **Prerequisites:** Alchemy sphere

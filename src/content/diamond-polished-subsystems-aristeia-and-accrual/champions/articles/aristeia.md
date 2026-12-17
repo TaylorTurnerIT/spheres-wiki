@@ -2,6 +2,7 @@
 id: "aristeia"
 name: "Aristeia"
 tags: []
+summary: "Heroic surge subsystem (Diamond-Polished and Ultimate versions) trading hero, accrual, or Aristeia points for peak power."
 ---
 
 ## Diamond-Polished

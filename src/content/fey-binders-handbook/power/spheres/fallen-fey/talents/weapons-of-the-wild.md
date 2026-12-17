@@ -3,6 +3,7 @@ id: "weapons-of-the-wild"
 name: "Weapons of the Wild"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Polymorphs natural weapons onto you as fey-blessings: a 1d6 gore with powerful charge (chaotic or good at 7th CL) or a 1d8 bite (evil at 7th CL)."
 ---
 
 You may activate the following abilities as fey-blessings:

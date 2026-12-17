@@ -4,6 +4,7 @@ name: Sacred Talent
 archetypeId: champion-warpriest
 level: 1
 tags: []
+summary: "Gain one bonus magic sphere at 1st level mapped from one of your deity's domains."
 ---
 
 At 1st level, the champion warpriest gains one magic sphere associated with a domain granted by his deity. The spheres associated with each domain are listed on Table: Domain Spheres.

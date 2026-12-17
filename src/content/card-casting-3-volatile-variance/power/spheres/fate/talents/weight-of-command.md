@@ -3,6 +3,7 @@ id: "weight-of-command"
 name: "Weight of Command"
 tier: advanced
 tags: ["word"]
+summary: "Spend 1 SP on a weapon so excess lethal damage dealt to a subordinate or summoned/called/animated creature transfers once per creature to its master (Will negates)."
 ---
 
 **Prerequisites:** Fate Sphere, caster level 10th

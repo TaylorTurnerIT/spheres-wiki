@@ -4,6 +4,7 @@ name: Akashic Unity
 className: sphere-amplifier
 level: 10
 tags: []
+summary: "Expends 1/2 CL spell points at 10th level for a 1+SP round shell granting DR 5/adamantine, Fast Healing 2, tremorsense 60 ft., +5 Disguise, and auto-Amplify."
 ---
 
 When the sphere amplifier reaches 10th level, they learn how to unify their spheres and veils into a single force. By expending a number of spell points equal to half their caster level (rounded up), the sphere amplify causes their veils to surge with power, transforming them into a single semi-translucent shell around their body (this does not obstruct their vision or other senses, but may obscure their facial features, granting a +5 bonus to disguise checks).

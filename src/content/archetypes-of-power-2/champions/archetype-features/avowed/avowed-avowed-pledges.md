@@ -3,6 +3,7 @@ id: avowed-avowed-pledges
 name: Avowed Pledges
 level: 1
 tags: []
+summary: "Choose one of 13 pledges granting a class skill bonus at 1st level plus scaling auras, smite riders, and 20th-level capstones."
 ---
 
 ## Pledge of Agency

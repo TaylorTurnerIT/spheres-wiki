@@ -2,6 +2,7 @@
 id: phycomid-cr-5-mr-2
 name: Phycomid (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic fungal plant with acrid vapor aura and bursting ranged acid pellets."
 ---
 
 **Mythic Phycomid (CR 5/MR 2)**

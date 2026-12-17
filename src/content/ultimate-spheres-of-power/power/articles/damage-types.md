@@ -2,6 +2,7 @@
 id: "damage-types"
 name: "Damage Types"
 tags: []
+summary: "Reference guide explaining physical, magic, and energy damage types and their weapon and monster trends."
 ---
 
 As a game, Pathfinder has many different types of damage. This guide focuses on the elements that can cause HP damage (not ability-score damage), including both the physical and mental elements.

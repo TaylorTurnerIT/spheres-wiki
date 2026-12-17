@@ -3,6 +3,7 @@ id: "gestures"
 name: "Gestures"
 tier: basic
 tags: ["charm"]
+summary: "Impose somatic failure and ACP skill penalties for CL min (Will negates, conc.); greater trips/blocks somatic, powerful forces AoOs, moves, and remote somatic."
 ---
 
 You mentally pull and tug at the target's muscles and the aspects of its mind that relate to motor functions.

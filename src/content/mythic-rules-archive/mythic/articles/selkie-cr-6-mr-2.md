@@ -2,6 +2,7 @@
 id: selkie-cr-6-mr-2
 name: Selkie (CR 6/MR 2)
 tags: []
+summary: "Stat block for a CR 6, MR 2 mythic aquatic shapechanger with grab, smother, and charm spell-like abilities."
 ---
 
 **Selkie, Mythic (CR 6/MR 2)**

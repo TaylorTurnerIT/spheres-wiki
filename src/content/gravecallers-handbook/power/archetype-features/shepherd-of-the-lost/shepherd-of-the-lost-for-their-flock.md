@@ -5,6 +5,9 @@ archetypeId: shepherd-of-the-lost
 level: 1
 tags:
   - supernatural
+alters:
+  - "soul-weaver-bound-nexus"
+summary: "Gain bound nexus abilities at 4th, 12th, and 16th levels to protect allies, temporarily gain Death talents as a swift action, or save a housed soul."
 ---
 
 The shepherd of the lost gains the following abilities at the indicated levels, granting her new ways to interact with her bound nexus souls or housed soul. These abilities are otherwise treated as additional bound nexus abilities.

@@ -4,6 +4,7 @@ name: "Magical Resonance"
 tier: "base"
 tags:
   - "mishap"
+summary: "Emit a 15-ft dim-light aura for 1 min/rank detecting magic presence and aura strength, allowing standard/move/free actions to identify schools and items."
 ---
 
 The mishap causes magical vibrations to feedback between the source and the magic auras of all creatures, objects, and magical effects within 15 feet. The mishap sheds dim light in its area. You and any creature who spends a move action to study the area by sight are automatically aware of the presence or absence of magic in objects and creatures within the area and the strength of the strongest aura. The area moves with the source of the mishap and lasts for 1 minute per rank in the associated skill you possess. All but the simplest magic traps do not react to this effect.

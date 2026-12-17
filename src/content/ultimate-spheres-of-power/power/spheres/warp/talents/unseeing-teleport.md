@@ -3,6 +3,7 @@ id: "unseeing-teleport"
 name: "Unseeing Teleport"
 tier: basic
 tags: []
+summary: "Spend 1 extra SP to teleport by direction and distance without line of sight; if arriving in a solid object, spend 1 SP to return safely instead of taking shunt damage."
 ---
 
 You may spend an additional spell point when making a teleport to no longer require line of sight to the destination; instead of choosing a spot to appear, you may instead indicate a direction and distance.

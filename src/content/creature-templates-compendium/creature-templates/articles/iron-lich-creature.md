@@ -2,6 +2,7 @@
 id: iron-lich-creature
 name: Iron Lich Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 evil undead template housing a lich's soul and skull in a steam-and-piston mechanical body."
 ---
 
 Some creatures, in order to gain power and immortality, exchange their mortal flesh for a complex mechanical apparatus that sustains their existence. Its soul-powered furnace powers its intricate system of pumps and pistons granting it mobility and massive strength. Only the iron lich's skull, floating inside its metallic hood, betrays its mortal origins, and announces its fell nature.

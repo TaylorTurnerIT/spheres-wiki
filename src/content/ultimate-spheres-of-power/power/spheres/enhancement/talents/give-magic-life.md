@@ -3,6 +3,7 @@ id: "give-magic-life"
 name: "Give Magic Life"
 tier: advanced
 tags: []
+summary: "Spend 2 SP on a non-instantaneous sphere ability to give it the Embodiment of Magic template (dies at end; Bestow Life adds +3 potency and keeps it alive)."
 ---
 
 **Prerequisites:** Enhancement sphere (Bestow Intelligence (enhance)), caster level 10th.

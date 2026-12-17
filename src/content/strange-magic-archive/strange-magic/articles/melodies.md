@@ -2,6 +2,7 @@
 id: melodies
 name: Melodies
 tags: []
+summary: "Catalogs standard and harmonicist melody compositions for breakdancer, cantor, harmonicist, and maestro scores."
 ---
 
 All compositions used by the harmonicist that are not harmonicist exclusive use the following labels:

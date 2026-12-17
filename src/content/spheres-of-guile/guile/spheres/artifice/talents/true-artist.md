@@ -3,6 +3,7 @@ id: "true-artist"
 name: "True Artist"
 tier: "basic"
 tags: []
+summary: "Apply up to two flourishes per object (+1 per additional selection at every 10 ranks) and restrict artwork engagement to chosen creatures."
 ---
 
 You can apply up to two flourishes to an object. Additionally, you can have your artworks only confer its effects to certain creatures (such as a specific creature or those from a certain group or settlement) when it is engaged with. You can change this choice in the same time it takes to provide maintenance.

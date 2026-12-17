@@ -3,6 +3,7 @@ id: musician-musicians-muses
 name: Musician's Muses
 level: 1
 tags: []
+summary: "Defines four muses (Improvisation, Intensity, Harmony, Grandeur) granting scaling passive, spellbound, and crescendo effects from 1st to 20th level."
 ---
 
 ## Improvisation [H&B]

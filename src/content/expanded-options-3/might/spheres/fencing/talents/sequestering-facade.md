@@ -4,6 +4,7 @@ name: "Sequestering Facade"
 tier: "advanced"
 tags:
   - "stance"
+summary: "Replace Master Of Deception's confusion on one foe with 1-round sequestering (only you and it can interact), or maintain a stance until it passes an end-of-turn Will save."
 ---
 
 **Prerequisites:** Bluff 10 ranks, Fencing sphere (Expert Feint, Master Of Deception), base attack bonus +10.

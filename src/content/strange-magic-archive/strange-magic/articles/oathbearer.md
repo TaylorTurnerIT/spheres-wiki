@@ -2,6 +2,7 @@
 id: oathbearer
 name: Oathbearer
 tags: []
+summary: "Spirit-casting archetype swearing an eternal oath to a ward, gaining longevity, spirit pool boosts, and protective abilities."
 ---
 
 ## Class Features

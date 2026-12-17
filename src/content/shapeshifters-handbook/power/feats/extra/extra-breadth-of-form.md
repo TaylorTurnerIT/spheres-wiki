@@ -3,6 +3,7 @@ id: "extra-breadth-of-form"
 name: "Extra Breadth of Form"
 tags: ["extra"]
 tier: feat
+summary: "Gain 2 additional daily uses of your Breadth of Form class feature, stacking if taken multiple times."
 ---
 
 **Prerequisites:** Breadth of Form class feature.

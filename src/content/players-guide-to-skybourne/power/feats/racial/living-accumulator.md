@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Spend a swift action Con modifier times per day to charge a cuazite weapon with electricity, or raise its bonus damage to 1d8 with cuazaj assault."
 ---
 
 By focusing and unleashing your innate electrical powers, you can charge the remains of your kin with lightning.

@@ -2,6 +2,7 @@
 id: leng-spider-cr-18-mr-7
 name: Leng Spider (CR 18/MR 7)
 tags: []
+summary: "Statblock and special abilities for a CR 18/MR 7 mythic Huge extraplanar spider with web strands."
 ---
 
 **Mythic Leng Spider (CR 18/MR 7)**

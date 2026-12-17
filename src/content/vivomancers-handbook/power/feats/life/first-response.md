@@ -4,6 +4,7 @@ name: "First Response"
 sphere: life
 tags: []
 tier: feat
+summary: "Take 10 on concentration checks when using a standard action to cast a Life sphere ability on an ally other than yourself."
 ---
 
 **Prerequisites:** Life sphere.

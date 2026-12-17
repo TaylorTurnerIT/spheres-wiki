@@ -2,6 +2,7 @@
 id: mimic-cr-5-mr-2
 name: Mimic (CR 5/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 5/MR 2 mythic shapechanger with acidic adhesive."
 ---
 
 What appeared to be a chest filled with treasure comes to life as it grows long, glistening tentacles and a number of sharp teeth.

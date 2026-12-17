@@ -2,6 +2,7 @@
 id: universal-path-abilities
 name: Universal Path Abilities
 tags: []
+summary: "New 1st-, 3rd-, and 6th-tier universal path abilities selectable by any mythic hero."
 ---
 
 The following are new path abilities that can be selected by any mythic hero.

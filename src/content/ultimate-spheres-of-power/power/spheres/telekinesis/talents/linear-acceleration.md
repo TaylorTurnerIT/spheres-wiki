@@ -3,6 +3,7 @@ id: "linear-acceleration"
 name: "Linear Acceleration"
 tier: advanced
 tags: []
+summary: "Spend 2 SP (standard) to fling a lifted object up to 5 miles in LoS/LoE for 2x Bludgeon damage plus a 30-ft (+5 ft/5 CL) 1d6/2 CL shockwave (daze, Fort negates)."
 ---
 
 **Prerequisites:** Telekinesis sphere (Acceleration, Greater Speed), caster level 10th.

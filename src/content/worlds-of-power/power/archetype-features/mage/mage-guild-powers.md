@@ -3,6 +3,7 @@ id: "mage-guild-powers"
 name: "Guild Powers"
 level: 2
 tags: []
+summary: "Define guild powers across 20 spheres: minor, lesser, and greater match incanter specializations, while master powers grant advanced talents (or Elemental Defense)."
 ---
 
 Guild powers are identical to the specialization abilities offered in the Incanter class from Spheres of Power; the first specialization ability counts as the minor guild power from the same sphere, the second ability counts as the lesser guild power, and the third counts as the greater guild power. Master guild powers are Advanced Talents. If a master power has prerequisite talents, you also gain these prerequisite talents when you gain the master power.

@@ -3,6 +3,7 @@ id: "resurrection-greater"
 name: "Resurrection, Greater"
 tier: advanced
 tags: []
+summary: "Improve Resurrection to raise creatures dead up to 1 day/CL from any small body piece, restoring their body with 1 permanent negative level."
 ---
 
 **Prerequisites:** Life Sphere, Resuscitate, Resurrection, Regeneration, 15th CL or higher.

@@ -3,6 +3,7 @@ id: "initiates-training"
 name: "Initiate's Training"
 tier: basic
 tags: ["amp", "manipulation"]
+summary: "Gain 2 (amp) options: spend 1+ SP to ignore listed general drawbacks, or spend 1 SP to delay a sphere effect's activation for up to 1 minute/CL."
 ---
 Subtle magics can allow a mage to utilize their powers more easily.
 

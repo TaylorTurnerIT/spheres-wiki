@@ -2,6 +2,7 @@
 id: devil-vengeance-cr-9-mr-3
 name: Devil, Vengeance (CR 9/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 9/MR 3 mythic salikotal assassin devil with death attack."
 ---
 
 **Mythic Vengeance Devil (Salikotal) (CR 9/MR 3)**

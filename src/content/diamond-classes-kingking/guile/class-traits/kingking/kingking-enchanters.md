@@ -3,6 +3,7 @@ id: "kingking-enchanters"
 name: "Enchanters"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants an item creation feat, uses Knowledge (nobility) ranks for crafting CL/checks, and grants armorist boost equipment with a nobility-mod SP pool."
 ---
 
 *The thunder of hammers and the whisper of etchings echo through your court.*

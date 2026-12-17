@@ -3,6 +3,7 @@ id: "atonement"
 name: "Atonement"
 tier: advanced
 tags: ["utility", "word"]
+summary: "Spend 2 SP to reverse a magical alignment change, restore an aligned caster's lost powers/levels, or let a willing creature adopt your alignment."
 ---
 
 **Prerequisites:** Fate sphere, caster level 10th.

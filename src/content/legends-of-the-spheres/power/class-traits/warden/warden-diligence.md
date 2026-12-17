@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Investigation vigil granting Perception/Sense Motive bonuses, remote scrying, immediate analyze, sleep immunity, and 1-SP/leverage truesight."
 ---
 
 A warden of diligence applies harsh scrutiny to those around them, always being unsure as to another person's motives and goals. These wardens are usually protectors of knowledge or important people in a less combative manner, although it would be foolish to think that they lacked in combat due to their focus.

@@ -2,6 +2,7 @@
 id: mythic-combat-n-z-feats
 name: Mythic Combat (N-Z) Feats
 tags: []
+summary: "Collection of mythic combat feats alphabetically from N through Z, with prerequisites and mythic benefits."
 ---
 
 ## Neckbreaker (Combat, Mythic)

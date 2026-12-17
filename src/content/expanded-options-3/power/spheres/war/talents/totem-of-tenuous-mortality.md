@@ -3,6 +3,7 @@ id: "totem-of-tenuous-mortality"
 name: "Totem Of Tenuous Mortality"
 tier: advanced
 tags: ["totem"]
+summary: "Spend 1 SP to force enemies reduced to 0 HP or fewer to pass a Fortitude save or die (death effect) while allies at negative HP gain regeneration."
 ---
 **Prerequisites:** War sphere, caster level 5th.
 

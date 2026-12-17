@@ -2,6 +2,7 @@
 id: hoard-bonded-creature
 name: Hoard-Bonded Creature (CR +2)
 tags: []
+summary: "CR +2 template granting bonus hit points and remote powers tied to a creature's secured treasure hoard."
 ---
 
 A hoard-bonded creature has grown so attached to the treasures it possesses that it gains powers from them as long as they are secure, even if they aren't currently in the creature's possession. While many hoard-bonded creatures are dragons, whose love of treasure and innate magic powers makes the leap to full hoard-bonding easier, other kinds of hoard-bonded creatures exist as well. Mummies who rest in their own tomb often become hoard-bonded to the things buried with them. Vampires and liches may bond to items that were of significance in their living existence. Giants often have a hoard-bonded chieftain who is treated as semi-divine for being able to call upon the clan's greatest relics. Minotaurs who have vast wealth within a labyrinth, and sphinxes with strongholds guarded by trapped riddles are also classic hoard-bonded options.

@@ -3,6 +3,7 @@ id: "shadowy-reach"
 name: "Shadowy Reach"
 tags: ["surreal"]
 tier: feat
+summary: "Extend your shadowmark's range to medium (or long if taken twice), and spend 1 shadow point to double its range."
 ---
 
 **Prerequisites:** Shadowmark.

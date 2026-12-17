@@ -6,6 +6,7 @@ tags:
   - "rapport"
   - "supernatural"
   - "utility"
+summary: "Form a rapport with plants, fungi, or oozes as a standard action, spending 1 skill leverage for 24-hr recall or 1 more for minor movement."
 ---
 
 **Prerequisites:** Knowledge (nature) 7 ranks or Linguistics 7 ranks, Communication sphere.

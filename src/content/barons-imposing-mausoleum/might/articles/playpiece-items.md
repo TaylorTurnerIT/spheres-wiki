@@ -2,6 +2,7 @@
 id: playpiece-items
 name: Playpiece Items
 tags: []
+summary: "Rules and pricing for customizable novelty dice made from varied shapes, materials, and colors."
 ---
 
 ## Novelty Dice

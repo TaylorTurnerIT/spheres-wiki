@@ -3,6 +3,7 @@ id: "pummel-mastery"
 name: "Pummel Mastery"
 tier: basic
 tags: ["plant", "geomancing"]
+summary: "Direct Pummel branches as a free action instead of a move action, or replace attacks to antagonize foes (vs. Psychology DC) or coat them in fatiguing/exhausting sap."
 ---
 
 You may direct your animated branches to attack as a free action instead of a move action. In addition, you may cause a branch to perform any of the following actions instead of making an attack.

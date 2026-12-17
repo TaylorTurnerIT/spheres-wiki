@@ -4,6 +4,7 @@ name: "Potion Supply"
 tier: "basic"
 tags:
   - "supply"
+summary: "Requisition faction-list potions/elixirs up to CL = ranks - 2; taking twice at 10 Appraise ranks lets 2 authorizations buy any potion up to temp budget."
 ---
 
 Your item requisition can be for any alchemical remedy, elixir, potion, or similar single-use consumable item available in your faction’s area. The potions available match the spellcasting services for your faction type. The item’s caster level must be no higher than your associated skill ranks – 2.

@@ -2,6 +2,7 @@
 id: "practitioner-traits"
 name: "Practitioner Traits"
 tags: []
+summary: "Combat, equipment, region, religion, and social character traits tailored for Spheres of Might practitioners."
 ---
 
 ## Combat Traits

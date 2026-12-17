@@ -2,6 +2,7 @@
 id: dhole
 name: Dhole
 tags: []
+summary: "CR 25 Colossal blind burrowing magical beast stat block with devastation, tremor, and swallow whole."
 ---
 
 ## Dhole (CR 25)

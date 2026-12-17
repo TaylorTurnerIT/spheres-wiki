@@ -2,6 +2,7 @@
 id: howler-cr-4-mr-1
 name: Howler (CR 4/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 4/MR 1 mythic abyssal predator with maddening quills."
 ---
 
 This vile predator has a hide as thick and tough as leather. Wicked ebony quills run from its head, tail, and back.

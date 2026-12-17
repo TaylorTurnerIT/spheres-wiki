@@ -6,6 +6,7 @@ level: 1
 replaces:
   - incanter-bonus-feat
 tags: []
+summary: "Spend 1 minute to designate a student, spend 1 SP as a free action to manabond them (two talents at 8th), and share specialization benefits at 4th."
 ---
 
 Starting 1st level, the archmage may select a single willing creature to be considered his student by spending 1 minute of time quickly lecturing them on magical arts. He may change his student once per day after resting to regain spell points. The archmage may create a manabond with his student as a free action by spending 1 spell point, and increases his Mana sphere caster level by 1 when determining the effects of any manabonds or (amp) effects that target his student.

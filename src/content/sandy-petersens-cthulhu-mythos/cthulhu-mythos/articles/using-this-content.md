@@ -2,6 +2,7 @@
 id: using-this-content
 name: Using This Content
 tags: []
+summary: "Introduction to Sandy Petersen's Cthulhu Mythos player options, horror rules, and GM tools."
 ---
 
 This part of the site provides rules for both players and game masters (GMs) to incorporate elements of the venerable Cthulhu Mythos into their Pathfinder Roleplaying Game. Here, you will find tips on how to run fantasy horror games, rules for new playable races, options to customize player characters' class features for cosmic horror games, new rules for dread and insanity in the cosmic horror tradition, new spells and a new ritual magic system, new items and artifacts, and more. Players will find the most use in the races, class options, dread and insanity rules, spells, and items (with the exception of some spells, rituals, and items linked directly to Great Old Ones and Outer Gods).

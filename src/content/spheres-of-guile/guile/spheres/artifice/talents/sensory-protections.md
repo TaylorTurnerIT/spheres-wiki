@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "gear"
+summary: "Apply head or eye flourishes granting +2 circumstance (+1 per 4 ranks) to saves against vapors, gaze/visual effects (with immediate reflection), or sonic effects."
 ---
 
 The following options grant the wearer a +2 circumstance bonus to certain saving throws, depending on the flourish chosen. This bonus increases by 1 per 4 ranks in this package’s associated skill you possess.

@@ -3,6 +3,7 @@ id: "plasma-projection"
 name: "Plasma Projection"
 tier: advanced
 tags: []
+summary: "Spends 1 SP to form a proficient plasma energy sword for 1 round/CL without concentration; spend 1 SP as a swift action to add +1d10+ damage and 10-foot reach."
 ---
 
 **Prerequisites:** Creation sphere, Expanded Materials: Plasma Production, CL 5th or higher.

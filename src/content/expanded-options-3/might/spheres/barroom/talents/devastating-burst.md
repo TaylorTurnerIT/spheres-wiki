@@ -4,6 +4,7 @@ name: "Devastating Burst"
 tier: "advanced"
 tags:
   - "smash"
+summary: "Expend martial focus and break a weapon on an attack action to force a x2 critical threat, with a 1-minute cooldown."
 ---
 
 **Prerequisites:** Barroom sphere (Barroom Expert), base attack bonus +10.

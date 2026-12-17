@@ -3,6 +3,7 @@ id: "greater-planar-zone"
 name: "Greater Planar Zone"
 tier: advanced
 tags: []
+summary: "Expand Manifest Planar Zone to 1 cube/CL for 1 hour/CL for 1 SP, or make it stationary and permanent at CL 10+ for 2 SP."
 ---
 
 **Prerequisites:** Warp Sphere (Manifest Planar Zone (advanced)), caster level 5th

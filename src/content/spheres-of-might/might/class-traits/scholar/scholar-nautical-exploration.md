@@ -4,6 +4,7 @@ name: "Nautical Exploration"
 className: "scholar"
 featureId: "scholar-scholars-knack"
 tags: []
+summary: "Builds a 40-lb submersible (1 hour) carrying 2 + Int mod Medium creatures at 60-foot swim speed (1 hr/level air, acid/lava-proof at 7th level)."
 ---
 
 The scholar has learned how to construct a basic nautical apparatus that can be quickly assembled and disassembled for easy use. It takes the scholar 1 hour to assemble or disassemble the nautical apparatus, and it has a number of hit points equal to the scholar's class level and hardness equal to twice her Intelligence bonus (minimum 2), and weighs a total of 40 lbs. The nautical apparatus is capable of transporting up to 2 + the scholar's Intelligence bonus Medium creatures underwater with a swim speed of 60 ft., and contains enough air to allow up to the maximum number of passengers to breathe for 1 hour per class level. Small creatures take up half the space and air of a Medium creature, while Large creatures take up twice the amount of space and air.

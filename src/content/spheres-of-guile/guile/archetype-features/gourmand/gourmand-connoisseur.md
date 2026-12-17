@@ -5,6 +5,7 @@ level: 3
 tags: ["extraordinary"]
 replaces:
   - vigilant
+summary: "Add 1/2 level to Profession (cook) and poison-detecting Perception at 3rd level, and spend 1 skill leverage to earn double check result in gp."
 ---
 
 At 3rd level, the gourmand adds 1/2 their level as a bonus on Profession (cook) checks, and to Perception checks attempted to detect poison in foodstuffs and drink.

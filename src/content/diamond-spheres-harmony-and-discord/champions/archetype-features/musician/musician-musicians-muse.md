@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-bardic-performance
+summary: "Grants the Performance sphere with a muse-tied package at 1st level, muse abilities every 4 levels from 4th, and a 20th-level 3-SP, 1-leverage crescendo."
 ---
 
 The musician has a thoroughly developed style of performance that acts as an anchor for his creative exploits, At 1st level, the musician chooses this creative style, known as his muse. Once selected, this choice cannot be changed.

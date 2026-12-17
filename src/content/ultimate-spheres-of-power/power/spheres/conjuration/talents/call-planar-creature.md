@@ -3,6 +3,7 @@ id: "call-planar-creature"
 name: "Call Planar Creature"
 tier: advanced
 tags: []
+summary: "Spend 2 SP and 10 min to call up to 3 outsiders (max HD <= MSB, total <= CL) for paid service (allies) or Will save and Cha checks (hostiles)."
 ---
 
 **Prerequisites:** Conjuration sphere, caster level 1st.

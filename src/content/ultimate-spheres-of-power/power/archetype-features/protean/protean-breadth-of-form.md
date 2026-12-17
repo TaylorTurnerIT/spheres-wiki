@@ -7,6 +7,7 @@ replaces:
   - shifter-extended-transformation-sp
   - shifter-greater-transformation-su
   - shifter-quick-transformation
+summary: "Spend a standard action for 1 Alteration talent for 1 minute (3 + 1/2 level/day), scaling to 3 talents and faster actions by 17th level."
 ---
 
 At 1st level, a protean may tap his inner connection to the primordial chaos to unlock forms he has never learned. As a standard action, a protean may grant himself the benefit of any one Alteration sphere magic talent he doesn't possess. The protean must meet the prerequisites for any talent gained with this ability. This effect lasts for 1 minute. A protean may use this ability a number of times per day equal to 3 + 1/2 his class level (minimum from class level 1, total minimum 4).

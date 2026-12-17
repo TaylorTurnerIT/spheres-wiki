@@ -2,6 +2,7 @@
 id: dragon-metallic-brass-cr-9-mr-3
 name: Dragon, Metallic (Brass) (CR 9/MR 3)
 tags: []
+summary: "Statblocks and special abilities for giant and standard CR 9/MR 3 mythic young brass dragons."
 ---
 
 A crest of horns sweeps back from the head of this dragon, leading to a long neck and serpentine brass body.

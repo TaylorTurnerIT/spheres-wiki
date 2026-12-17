@@ -4,7 +4,7 @@ name: Counterspell Mastery
 tags:
   - counterspell
 tier: feat
-summary: "Spend an additional spell point to perform a counterspell as an immediate action and gain a +2 bonus to magical skill checks when using the Counterspell feat."
+summary: "Gain a +2 bonus on Counterspell magic skill checks, and spend 1 extra SP to counterspell an incoming effect as an immediate action."
 ---
 **Prerequisites:** Counterspell, magic skill bonus +7.
 

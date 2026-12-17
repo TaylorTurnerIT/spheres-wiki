@@ -4,6 +4,7 @@ name: "Eye Spy"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Full-round action: perceive through a scouted creature's senses (using your Perception) within miles equal to your Perception ranks."
 ---
 
 **Prerequisites:** Perception 10 ranks, Scout sphere (Great Senses).

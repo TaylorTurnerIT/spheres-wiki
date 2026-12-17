@@ -5,6 +5,7 @@ sphere: light
 dualSphere: creation
 tags: []
 tier: feat
+summary: "Create objects out of hardened light that shine as your glow effect, using any material you can create but at half its normal weight."
 ---
 
 **Prerequisites:** Creation sphere, Light sphere.

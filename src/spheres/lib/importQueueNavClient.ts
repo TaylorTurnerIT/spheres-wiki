@@ -166,7 +166,7 @@ function upsertUpdateBanner(previewHref: string): void {
 
   const text = document.createElement("span");
   text.textContent =
-    "An unverified auto-imported update for this page is awaiting LLM verification.";
+    "An unverified auto-imported update for this page is awaiting verification.";
 
   const link = document.createElement("a");
   link.href = previewHref;

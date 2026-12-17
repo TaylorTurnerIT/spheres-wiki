@@ -2,6 +2,7 @@
 id: the-unbreakable
 name: The Unbreakable
 tags: []
+summary: "First-level human sentinel sample character build focused on shield defense, delayed damage, and challenges."
 ---
 
 The Unbreakable is a first-level sample character for Spheres of Might, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below.

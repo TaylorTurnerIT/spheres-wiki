@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Swim 150 feet backward in a straight line as a full-round action without provoking attacks of opportunity, as the jet ability."
 ---
 
 When the time to withdraw into the depths comes, you are able to retreat with preternatural quickness.

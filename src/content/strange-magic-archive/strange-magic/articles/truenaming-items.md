@@ -2,6 +2,7 @@
 id: truenaming-items
 name: Truenaming Items
 tags: []
+summary: "Provides item creation rules, magic armor and weapon properties, scrolls, and wondrous items for truenaming."
 ---
 
 ## Item Creation

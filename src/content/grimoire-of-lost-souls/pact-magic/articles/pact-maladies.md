@@ -2,6 +2,7 @@
 id: pact-maladies
 name: Pact Maladies
 tags: []
+summary: "Rules, triggers, removal methods, and descriptions for supernatural curses caused by botched rituals or maledict areas."
 ---
 
 Pact maladies are rare and unusual supernatural conditions that typically occur when a binder or a character who is similarly associated with pact magic has a hampering encounter with occult forces. The debilitating effects of a pact malady increase the longer a character is afflicted by it and they cannot be removed by conventional means, save the remove pact malady† spell, though a successful use of remove curse can stop a pact malady from progressing for 24 hours, though this doesn't suppress the pact malady's effects.

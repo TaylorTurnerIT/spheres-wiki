@@ -3,6 +3,7 @@ id: "arcane-calculation"
 name: "Arcane Calculation"
 tier: basic
 tags: ["cognition", "utility"]
+summary: "Measure perceived details with Perception by DC margin, or spend a standard action to roll twice on your first attack against a target within 1 minute."
 ---
 
 When you use Perception to intentionally search for stimuli (typically a move action), you may measure a single aspect of whatever you perceive. You may calculate this aspect with perfect accuracy depending on how your Perception check compares to the DC to perceive it, requiring higher results to estimate from vague or incomplete information (see the table below).

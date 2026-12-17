@@ -2,6 +2,7 @@
 id: freemind
 name: Freemind
 tags: []
+summary: "Base class for cosmic travelers who expend kashoom energy to open gates, slip between planes, and uncover cosmic secrets."
 ---
 
 A freemind is a cosmic traveler obsessed with the secrets of the universe; they have seen a thousand worlds and will see a thousand more before they pass into the great beyond. Their greatest tool is their mastery of cosmic magic; they are adept at opening gates, shifting to other planes, enduring harsh environments, and exploring the unknown. You must be born with the spark to become a freemind - a natural aptitude that allows you to traverse worlds by opening your minds to the secrets of the cosmos. A potential freemind is "awakened" by a mentor who tells them their first secret and from there they develop on their own.

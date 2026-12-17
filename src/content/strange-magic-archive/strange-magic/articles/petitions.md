@@ -2,6 +2,7 @@
 id: petitions
 name: Petitions
 tags: []
+summary: "Catalogs spirit petitions that summon elemental strikes, healing, and battlefield buffs for onmyoji."
 ---
 
 ## Petition Summary

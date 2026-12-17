@@ -2,6 +2,7 @@
 id: denizen-of-leng
 name: Denizen Of Leng
 tags: []
+summary: "CR 1/2 extraplanar humanoid stat block and character details for folk from the plateau of Leng."
 ---
 
 ## Denizen of Leng (CR 1/2)

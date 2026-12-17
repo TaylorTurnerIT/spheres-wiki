@@ -4,6 +4,7 @@ name: "Psionic Vitality"
 sphere: life
 tags: []
 tier: feat
+summary: "Heal yourself or an affected ally for 1d6 hit points whenever you expend a round of your psionics."
 ---
 
 **Prerequisites:** Life sphere, psionics class feature.

@@ -3,6 +3,7 @@ id: "attuned"
 name: "Attuned"
 tier: "base"
 tags: ["approach", "supernatural"]
+summary: "Use associated skill (+1/2 ranks) to detect haunts/incorporeals/possession and exorcise/quell, and deal 50% nonmagical or 75% magical damage to incorporeals."
 ---
 
 You can use your associated skill in place of Perception checks made to detect haunts and incorporeal creatures and Sense Motive checks made to determine whether a creature is possessed, under the effects of an enchantment or curse, or otherwise magically controlled.

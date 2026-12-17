@@ -3,6 +3,7 @@ id: "intrinsic-shuffle"
 name: "Intrinsic Shuffle"
 tier: advanced
 tags: []
+summary: "Add Stability Rewiring (75%+25%/5 CL wild magic chance, no save) and Protective Rewiring (use one chosen save modifier for all magic saves) to Shuffle."
 ---
 **Prerequisites:** Mana sphere (Flexible Shuffle), caster level 10th.
 

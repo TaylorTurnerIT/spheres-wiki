@@ -4,7 +4,7 @@ name: "Monster Breaker"
 tier: "advanced"
 tags:
   - "ride"
-
+summary: "Use Bronco Buster on any suitable mount creature, though Int 3+ creatures save as a free action and can only be directed to move."
 ---
 
 **Prerequisites:** Beastmastery sphere, Broad Skills, Bronco Buster, Ride 7 ranks.

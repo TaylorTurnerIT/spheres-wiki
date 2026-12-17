@@ -3,7 +3,7 @@ id: "cold-iron-call"
 name: "Cold Iron Call"
 tier: "basic"
 tags: []
-
+summary: "Delay spell/SLA effects (CL as damage) in your delayed pool until next turn ends, redirect allies' via AoO, or give challenged foes -2 (-1 per 4 BAB) save DCs vs. others."
 ---
 
 When targeted by a spell or spell-like ability, you may delay the onset of its effects until the end of your next turn as if it were damage. Each effect is treated as if it were an amount of hit point damage equal to its caster level for the purpose of your delayed damage pool. If you do not have enough space remaining in the delayed damage pool, you may not delay the effect.

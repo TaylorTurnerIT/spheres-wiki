@@ -3,6 +3,7 @@ id: "warping-frenzy"
 name: "Warping Frenzy"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP with Segmented Warp and Pouncing Teleport to split your teleport range into 5-ft+ increments after any attack this turn."
 ---
 
 **Prerequisites:** Warp sphere (Pouncing Teleport, Segmented Warp), caster level 5th.

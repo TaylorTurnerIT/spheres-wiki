@@ -4,6 +4,7 @@ name: "Athletics Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Gain a 20-foot climb speed at 3rd and 30-foot swim speed at 8th (matching highest speed), plus +10 feet to all speeds, saves, and ageless physical stats at 20th."
 ---
 
 **Expert Climber (Ex):** Starting at 3rd level, the conscript gains a climb speed of 20 ft. If he has or gains a climb speed from another source, he instead increases his climb speed by 10 ft. (unless that would make his total climb speed less than 20 ft.). Whenever he climbs and uses another movement mode in the same round, treat his speed for both movement modes as being equal to his greatest movement speed.

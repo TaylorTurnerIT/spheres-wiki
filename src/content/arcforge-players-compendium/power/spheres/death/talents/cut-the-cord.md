@@ -3,6 +3,7 @@ id: "cut-the-cord"
 name: "Cut The Cord"
 tier: advanced
 tags: []
+summary: "Severs a dying soul via Soul Trap without a gem, blocking resurrection except via wish/miracle/true resurrection (and requiring location + MSB check at CL 20+)."
 ---
 
 **Prerequisites:** Death sphere (Soul Trap (advanced)), caster level 15th.

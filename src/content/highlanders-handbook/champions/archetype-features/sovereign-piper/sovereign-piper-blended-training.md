@@ -9,6 +9,7 @@ replaces:
   - pf1e-jack-of-all-trades
 tags:
   - extraordinary
+summary: "Grants a combat or magic talent at every class level and uses the casting ability modifier as the practitioner modifier."
 ---
 
 A sovereign piper gains a combat or magic talent every time he gains a class level. A sovereign piper uses his casting ability modifier as his practitioner modifier.

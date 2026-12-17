@@ -4,6 +4,7 @@ name: "Shadowstuff"
 level: 6
 tags: []
 isTraitContainer: true
+summary: "Grants Cha mod + 1/2 level shadow points (min 1) to hurl 1d6-10d6 shadowmarks (-1 to -4 Will) or mimic spheres at 6th level."
 ---
 
 Fey adepts gain a limited ability to wield shadowstuff—the pure essence of shadows. With this power, the fey adept can affect the world around him with his illusions by weaving reality into the images.

@@ -2,6 +2,7 @@
 id: trickster
 name: Trickster
 tags: []
+summary: "Arcane spellcasting chessmaster archetype focused on deceiving enemies rather than aiding allies."
 ---
 
 Tricksters are the chosen few who act as mortal avatars of trickster gods and goddesses. The "trickster god" archetype is wide-ranging and can be found in almost any culture. Coyote (Native American), Loki (Norse), Puck (Celtic), etc. Maybe tricksters are associated with fey or other supernatural creatures who thrive on chaos or mischief.

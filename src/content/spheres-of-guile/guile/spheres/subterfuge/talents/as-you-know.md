@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "approach"
   - "utility"
+summary: "Swift-action approach uses Disguise for researched Knowledge checks; spend 1 leverage to recall broader lore or extract a secret on Diplomacy/Intimidate success."
 ---
 
 You can adopt this approach as a swift action. If you have spent at least 8 hours researching a creature and you are now disguised as that creature, you can use your Disguise modifier in place of the appropriate Knowledge modifier when recalling information for someone else to reinforce your current disguise. You can only recall information this way about the creature you appear unless you spend 1 use of skill leverage. When you spend leverage for this approach, you can attempt to recall other information that an interrogator thinks your apparent identity would know with a Knowledge check using your Disguise modifier. You can outwit on this Knowledge check (to get a 13 on the die instead of rolling).

@@ -4,6 +4,7 @@ name: "Disguise Aura"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Incorporate a target's object and spend 1 skill leverage (reducing max leverage by 1) to mask your aura as theirs and split locating spells 50/50."
 ---
 
 **Prerequisites:** Disguise 10 ranks, Subterfuge sphere.

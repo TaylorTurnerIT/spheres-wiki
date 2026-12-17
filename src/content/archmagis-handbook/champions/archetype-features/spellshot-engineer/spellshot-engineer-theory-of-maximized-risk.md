@@ -6,6 +6,7 @@ level: 1
 replaces:
   - pf1e-nimble
 tags: []
+summary: "Grants Mana sphere (Incongruent) and +1 CL per amp; spend 1 SP at 11th (conditional misfire) or 2 SP at 19th (auto-misfire) to stack 2 or 3 amps."
 ---
 
 At 1st level, the spellshot must select the Mana sphere as their first talent, as well as the Incongruent drawback, picking any one (amp) talent of her choice as the talent chosen from the drawback. If she already possesses the Mana sphere, she instead gains one (amp) talent as a bonus talent and no drawback. If she has a drawback preventing the use of (amp) talents, she buys it off instead. The spellshot uses her class levels in place of her Mana sphere caster level when utilizing (amp) talents, stacking with other sources normally.

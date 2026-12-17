@@ -6,6 +6,7 @@ level: 1
 alters:
   - "symbiat-psionics-su"
 tags: ["supernatural"]
+summary: "Alter psionics with immediate ally concealment (1st), shadow-flanking (6th), 60-foot escalating fear auras (11th), and Will-save stagger/Str-Dex debuffs (16th)."
 ---
 
 An invidian's inner demon empowers him with strength and subtlety far beyond what most casters can achieve. If a blackened psyche effect calls for a saving throw, the DC is is equal to 10 + 1/2 the invidian's level + his Intelligence modifier. This functions and counts as the symbiat's psionics ability, with the following modifications:

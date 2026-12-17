@@ -4,6 +4,7 @@ name: "Weird Defense"
 sphere: illusion
 tags: ["combat"]
 tier: feat
+summary: "Gain a 10% + 5% per 2 caster levels miss chance (max 95%) as a swift action until your next turn or one miss, halved against concealment-ignoring effects."
 ---
 
 **Prerequisites:** Illusion sphere, Blur, Decoy.

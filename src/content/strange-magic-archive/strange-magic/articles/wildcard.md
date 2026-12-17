@@ -2,6 +2,7 @@
 id: wildcard
 name: Wildcard
 tags: []
+summary: "Details the wildcard base class, a martial cartomancer combining frontline combat with portent decks."
 ---
 
 As it turns out, nearly every form of magical expression requires lifelong, exclusive focus in order to wield that power in its truest sense; however, each of these forms of magical expression enables individuals who combine magic with martial prowess. Enter the wildcard, a cartomancer whose training makes it so an enemy's fate is to have its face beaten in.

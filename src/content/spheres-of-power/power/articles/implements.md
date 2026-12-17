@@ -2,6 +2,7 @@
 id: "implements"
 name: "Implements"
 tags: []
+summary: "Original Spheres of Power rules for implements (staves) that boost sphere caster level and minion attacks."
 ---
 
 Just as a weapon can grant enhancement bonuses to its wielder's attack and damage rolls, an implement of power serves as a focus for magical power, adding enhancement bonuses to its wielder's caster level with a particular sphere. These bonuses are always enhancement bonuses, and therefore multiple implements benefiting the same sphere do not stack. These bonuses only apply to the wielder themselves; this bonus does not apply to wands nor other magic items they might be using. Implements of Death and Conjuration do not increase the number or statistics of undead or companions; instead, such implements grant circumstance bonuses to attack rolls and skill checks for controlled companions and undead.

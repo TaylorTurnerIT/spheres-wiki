@@ -3,7 +3,7 @@ id: "falling-mountain"
 name: "Falling Mountain"
 tier: "advanced"
 tags: []
-
+summary: "Trigger Shatter Earth or Earthquake Stomp on a Diving Strike against the ground, expanding area by +5/+10 feet per 1d6/2d6 falling damage."
 ---
 
 **Prerequisites:** Athletics sphere, Diving Strike, either Shatter Earth from the Berserker sphere or Earthquake Stomp from the Brute sphere, base attack bonus +5.

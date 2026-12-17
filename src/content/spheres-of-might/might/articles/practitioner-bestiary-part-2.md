@@ -2,6 +2,7 @@
 id: "practitioner-bestiary-part-2"
 name: "Practitioner Bestiary (Part 2 of 2)"
 tags: []
+summary: "Second half of the practitioner bestiary presenting ready-to-use martial monster stat blocks and templates."
 ---
 
 > This reference is split across 2 parts: [Part 1](@article:practitioner-bestiary) | **Part 2**.

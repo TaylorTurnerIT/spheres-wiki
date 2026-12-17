@@ -4,6 +4,7 @@ name: "Cavalier Training (2 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Gain the Guardian (challenge) package and a cavalier order at 1st level, unlocking its challenge benefit at 3rd and 2nd/8th-level order abilities at 6th and 16th."
 ---
 
 At 1st level, the conscript gains the Guardian sphere (challenge) package as a bonus talent. If the conscript already has the Guardian sphere (challenge) package, he instead gains any talent he qualifies for from the Guardian sphere. In addition, the conscript chooses an order, as the cavalier class feature of the same name, and must follow the edicts of his order. The conscript does not gain his order's additional class skills or skill bonuses, and does not gain his order's challenge benefit until he receives the 3rd level benefit from this specialization.

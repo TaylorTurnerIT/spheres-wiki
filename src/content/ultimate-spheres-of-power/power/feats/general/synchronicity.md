@@ -3,6 +3,7 @@ id: "synchronicity"
 name: "Synchronicity"
 tags: ["general"]
 tier: feat
+summary: "Spend 3 daily uses of a single-target touch emotion power to extend its range to 30 feet and affect up to your casting modifier targets at -2 save DC."
 ---
 
 **Prerequisite:** Emotion class feature.

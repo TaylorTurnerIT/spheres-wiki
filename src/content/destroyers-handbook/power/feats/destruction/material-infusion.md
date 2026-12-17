@@ -4,6 +4,7 @@ name: "Material Infusion"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Have a bludgeoning, piercing, or slashing destructive blast count as cold iron or silver, and at 15th caster level also as adamantine."
 ---
 
 **Prerequisites:** Metal Geomancing or Creation sphere, Destruction sphere

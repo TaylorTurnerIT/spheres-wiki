@@ -3,6 +3,7 @@ id: "aquatic-adept"
 name: "Aquatic Adept"
 tier: basic
 tags: ["geomancing", "spirit", "water"]
+summary: "Gain underwater abilities: Adjust Buoyancy (1 SP), underwater Fog/Gust Of Wind, Deep Adaptation (concentrate or 1 SP), and Echoes of the Sea (1 SP)."
 ---
 You gain several abilities which improve your capacity to operate underwater.
 

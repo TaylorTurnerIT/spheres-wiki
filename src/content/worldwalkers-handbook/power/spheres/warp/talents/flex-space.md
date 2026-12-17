@@ -3,6 +3,7 @@ id: "flex-space"
 name: "Flex Space"
 tier: basic
 tags: ["space"]
+summary: "Contract or expand 3+1/CL 10-ft cubes to halve or double movement costs while concentrating, or spend 1 SP for 1 min/CL."
 ---
 
 You can choose to either contract or expand space in an area equal to three 10-ft. cubes, plus an additional 10- ft. cube per caster level. These cubes must be arranged contiguously, but otherwise may assume any shape.

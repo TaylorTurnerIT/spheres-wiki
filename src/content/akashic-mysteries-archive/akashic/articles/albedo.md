@@ -2,6 +2,7 @@
 id: albedo
 name: Albedo (Fighter Archetype)
 tags: []
+summary: "Fighter archetype that exchanges shield proficiencies and bonus feats for Perihelion Pauldrons veilweaving and skill ranks."
 ---
 
 **Weapon and Armor Proficiency:** The albedo does not gain proficiency with shields or tower shields.

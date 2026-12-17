@@ -3,6 +3,7 @@ id: "conduit-empathy-font"
 name: "Empathy Font"
 featureId: "conduit-internal-font"
 tags: []
+summary: "Grants Life cure esoterica, off-turn free action damage delay at 0 hp, enhancement-to-AC/DR transfer, self-healing protoarcanum, and Protection/Enhancement/Mind/Life wonders."
 ---
 
 A font of empathy is grounded to the innate humanity and emotions of themselves and those around them. These conduit’s fonts are deeply communal and tied to others, allowing them to relate and support others easier than themselves.

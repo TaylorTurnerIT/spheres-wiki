@@ -3,6 +3,7 @@ id: "kingking-courtly-policy"
 name: "Courtly Policy"
 level: [1, 3, 5, 7, 9]
 tags: []
+summary: "Grants Land's Boons/Lavish Lifestyle at 1st, +4 Diplomacy/Intimidate at 3rd, unimpeded movement/unlocking at 5th, Quest Giver at 7th, and immortality at 9th."
 ---
 
 The kingking receives the following abilities at the indicated levels:

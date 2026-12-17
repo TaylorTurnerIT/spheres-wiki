@@ -3,6 +3,7 @@ id: "voidrusher-manifest-shroud"
 name: "Manifest Shroud"
 level: 10
 tags: []
+summary: "At 10th level, spend 2+ tension as a free action to gain your avatar's physical insight bonus while disabling avatar actions."
 ---
 
 The voidrusher learns how to manifest a greater portion of their avatar to directly bolster their own strength, rather than call upon it to serve.

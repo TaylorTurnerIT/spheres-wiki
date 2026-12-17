@@ -3,6 +3,7 @@ id: "advanced-field-projectors"
 name: "Advanced Field Projectors"
 tier: "advanced"
 tags: ["gizmo", "modification"]
+summary: "Craft displacement, gizmo resistance, hardness, and retaliation fields, and upgrade basic personal field projectors."
 ---
 
 **Prerequisites**: Associated skill 5 ranks, Tinker sphere ((modification) package, Personal Field Projector).

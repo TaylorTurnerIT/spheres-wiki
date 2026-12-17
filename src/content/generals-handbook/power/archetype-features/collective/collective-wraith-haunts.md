@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - wraith-wraith-haunts
+summary: "Select Leadership talents and Champion feats as wraith haunts, plus four exclusive haunts for flanking immunity, telepathy, and swift aid."
 ---
 
 The collective may select Leadership sphere talents and Champion feats in place of wraith haunts.

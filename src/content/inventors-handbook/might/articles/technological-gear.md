@@ -2,6 +2,7 @@
 id: technological-gear
 name: Technological Gear
 tags: []
+summary: "Twelve technological items and schematics including batteries, pipe guns, grapple guns, and mechanical or electronic locks."
 ---
 
 **Spontaneous Invention:** Those utilizing the spontaneous invention variant crafting system may utilize the diagram and crafting times listed below. Players otherwise craft the device schematic using the crafting rules found in the Core Rulebook pg 91-93.

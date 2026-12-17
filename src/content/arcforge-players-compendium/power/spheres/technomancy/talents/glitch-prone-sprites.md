@@ -4,6 +4,7 @@ name: "Glitch-Prone Sprites"
 tier: advanced
 edition: "ultimate"
 tags: []
+summary: "Treats any host of your sprites as timeworn, causing it to trigger glitches on the appropriate Glitch table."
 ---
 
 **Prerequisite:** Technomancy sphere.

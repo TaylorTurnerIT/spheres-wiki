@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "function"
   - "gear"
+summary: "Replicate alchemical tools up to Craft DC 15 + ranks (remedies/drugs/poisons with Alchemy/Herbalism), and add a +10 DC Luminous light function."
 ---
 
 **Prerequisites:** Artifice sphere (gear) package.

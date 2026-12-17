@@ -2,6 +2,7 @@
 id: mythic-ninja-options
 name: Mythic Ninja Options
 tags: []
+summary: "Ten mythic class feature options for ninjas, improving poison use, sneak attacks, ki pools, ninja tricks, and stealth."
 ---
 
 A mythic ninja is a shadowy presence many disbelieve even exists, more rumor than legend.

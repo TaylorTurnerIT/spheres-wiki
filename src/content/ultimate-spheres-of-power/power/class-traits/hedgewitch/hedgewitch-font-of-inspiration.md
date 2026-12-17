@@ -3,6 +3,7 @@ id: "hedgewitch-font-of-inspiration"
 name: "Font of Inspiration"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants Divination sphere, a 3 + 1/2 level inspiration pool (free on trained Knowledge/Linguistics/Spellcraft), and move-action studied combat at 5th level."
 ---
 
 The font of inspiration uses magic to enhance their cunning and uncover the secrets of this world.

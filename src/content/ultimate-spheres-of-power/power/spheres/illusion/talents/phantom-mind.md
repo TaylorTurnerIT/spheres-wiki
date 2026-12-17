@@ -3,6 +3,7 @@ id: "phantom-mind"
 name: "Phantom Mind"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP so figments act autonomously without line of sight or actions, scaling realism by CL and resisting casual testing by low-Int foes."
 ---
 
 **Prerequisites:** Illusion sphere (Lingering Illusion, Programmed Illusion), caster level 8th.

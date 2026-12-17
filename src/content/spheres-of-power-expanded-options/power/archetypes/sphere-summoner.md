@@ -3,6 +3,7 @@ id: "sphere-summoner"
 name: "Sphere Summoner"
 className: "summoner"
 tags: []
+summary: "Trades spells and summon monster abilities for Charisma Mid-Casting, the Conjuration sphere, and bonus Conjuration talents."
 ---
 
 The Sphere Summoner is a Spheres of Power archetype for the Summoner class.

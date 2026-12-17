@@ -1,6 +1,7 @@
 ---
 id: madness-mantra
 name: Madness Mantra
+summary: "Spending SP requires a Will save (DC 10 + 1/2 MSB) or you become antagonized toward the nearest creature, needing a Sense Motive check against MSD + mod to end."
 ---
 Your magic fights against you for control. At the end of any round in which you spend 1 or more spell points you must succeed at a Will saving throw with a DC of 10 + 1/2 your magic skill bonus or enter into an enraged state at the beginning of your next turn. While enraged, you gain the antagonized condition, always treating the creature(s) closest to you as your antagonist(s).
 

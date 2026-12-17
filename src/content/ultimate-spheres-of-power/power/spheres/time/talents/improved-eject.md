@@ -3,6 +3,7 @@ id: "improved-eject"
 name: "Improved Eject"
 tier: advanced
 tags: ["time"]
+summary: "Spend 5 SP on a touch to banish a target from space-time (Will negates), or spend 5 SP to return an ejected creature, free maze/imprisonment, or dispel Time."
 ---
 
 **Prerequisites:** Time sphere (Eject (time)), caster level 17th.

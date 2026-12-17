@@ -8,6 +8,7 @@ replaces:
   - elementalist-elemental-movement
 tags:
   - supernatural
+summary: "Spend 3 SP (full-round, standard at 13th) to ascend 1 min with empowered shots and free shields; causes exhaustion and 1-hr cooldown until 13th."
 ---
 
 At 7th level, the arcanopulser learns to utilize his prowess to briefly enter a new state of being. He can spend 3 spell points as a full-round action to begin his ascension, granting himself additional abilities. When he begins his ascension, the arcanopulser gains a +4 dodge bonus to his armor class until the beginning of his next turn, but cannot make attacks of opportunity until his next turn. When ascending this way, the arcanopulser regains his martial focus.

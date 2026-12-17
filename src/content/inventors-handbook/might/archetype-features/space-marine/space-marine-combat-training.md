@@ -10,6 +10,7 @@ replaces:
   - pf1e-menacing-shot
 tags:
   - extraordinary
+summary: "Gain Adept practitioner progression using Wisdom (or grit modifier) as practitioner modifier, replacing martial weapon proficiency and three deeds."
 ---
 
 A space marine is considered an adept practitioner, gaining spheres and talents as appropriate. Space marines use Wisdom as their practitioner modifier; space marines who use an ability modifier other than Wisdom to determine their grit pool instead use that ability modifier.

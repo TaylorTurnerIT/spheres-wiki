@@ -3,6 +3,7 @@ id: "bravo-farce"
 name: "Farce"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Performance (act) and Scoundrel, Dirty Trick outwits and extra maneuvers, Will/Ref-save confusion chains, dodge-pool scenes, and ignore immunity at 20th."
 ---
 
 Ridiculous as you look, you always get the last laugh

@@ -3,6 +3,7 @@ id: "whispering-wind"
 name: "Whispering Wind"
 tier: advanced
 tags: ["air", "geomancing"]
+summary: "Spend 2 SP as a standard action to send a 20+CL-word message or sound on the wind to a familiar spot within 1 mile/CL."
 ---
 
 **Prerequisite:** Nature sphere, CL 1st or higher. (requires air)

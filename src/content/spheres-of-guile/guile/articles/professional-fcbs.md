@@ -2,6 +2,7 @@
 id: professional-fcbs
 name: Professional Favored Class Options
 tags: []
+summary: "Universal, aasimar, and tiefling favored class bonus options for the professional class."
 ---
 
 A professional of any race can choose from the following:

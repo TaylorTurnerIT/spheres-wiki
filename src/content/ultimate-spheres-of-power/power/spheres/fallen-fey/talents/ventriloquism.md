@@ -3,6 +3,7 @@ id: "ventriloquism"
 name: "Ventriloquism"
 tier: basic
 tags: ["fey-blessing", "utility"]
+summary: "Projects your voice and sphere sonic abilities to a point within medium range (long range for 1 extra SP) once per round as a free action (Will disbelieves)."
 ---
 
 As a free action once per round, you can make your voice (or any sound that you can normally make vocally) seem to issue from any location within medium range, or long range if you spend an additional spell point when activating this fey-blessing.

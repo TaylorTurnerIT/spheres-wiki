@@ -2,6 +2,7 @@
 id: mythic-ki-feats
 name: Mythic Ki Feats
 tags: []
+summary: "Eighteen mythic ki feats allowing ki and mythic power interchangeability for attacks, movement, and spiritual defenses."
 ---
 
 ## Aiming at the Target (Ki, Mythic)

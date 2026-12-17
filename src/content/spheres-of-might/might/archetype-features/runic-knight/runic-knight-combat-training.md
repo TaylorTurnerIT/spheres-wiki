@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-spell-combat
+summary: "Gain Proficient practitioner combat training using Intelligence, delaying spell combat to 8th level and improved spell combat to 14th."
 ---
 
 A runic knight is considered a Proficient practitioner, gaining spheres and talents as appropriate. Runic knights use Intelligence as their practitioner modifier.

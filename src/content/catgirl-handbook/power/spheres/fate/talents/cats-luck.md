@@ -3,6 +3,7 @@ id: "cats-luck"
 name: "Cat's Luck"
 tier: advanced
 tags: ["consecration", "word"]
+summary: "Gain Felicity aura (widen nat 20/1 range), immediate Boon word (+1 luck; 1 SP: +2 + 1/10 CL), and immediate Jinx word (-1; 1 SP: -2 - 1/10 CL, Will negates)."
 ---
 
 A white cat and black cat both watched on, as the tall ones quibbled. They laughed, and played, and so the tall ones experienced both fortune and misfortune with a wave of their paws.

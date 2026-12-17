@@ -2,6 +2,7 @@
 id: adaptive-gunner
 name: Adaptive Gunner (Marksman Archetype)
 tags: []
+summary: "Marksman archetype that swaps martial weapon proficiencies for Hand Cannon veilweaving and psionic essence fueling."
 ---
 
 Rather than training in more traditional ranged weaponry, adaptive gunners focus on mastering the powerful Hand Cannon veil, unlocking its true potential. Adaptive gunners learn to recognize an opponent's weakness and target it with exactly the right effect.

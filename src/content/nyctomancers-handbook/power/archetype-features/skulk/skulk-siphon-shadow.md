@@ -6,6 +6,7 @@ level: 6
 alters:
   - "fey-adept-shadowstuff"
 tags: ["supernatural"]
+summary: "Spend a shadow point on a melee touch attack (Will negates) to steal a shadow for 1 temporary SP per 2 shadowmark dice, lasting 1 round per caster level."
 ---
 
 At 6th level the skulk may spend a shadow point to attempt to siphon away a creature's shadow as a melee touch attack. If this attack is successful, the target must make a Will save equal to 10 + 1/2 the skulk's class level + her casting ability modifier or have its shadow stolen.

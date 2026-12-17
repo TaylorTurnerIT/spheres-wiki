@@ -4,6 +4,7 @@ name: "Entrepreneur"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Raise income coins by one step, double Downtime capital spending limits, and convert capital at 2-for-1 (or 1-for-1 with 2 skill leverage; 4-for-1 to Magic)."
 ---
 
 **Prerequisites:** Profession ranks (any) 8 ranks, Vocation sphere (Industrious Worker).

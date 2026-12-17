@@ -5,6 +5,7 @@ level: 3
 tags: []
 replaces:
   - pf1e-armor-training
+summary: "At 3rd level, gain striker tension techniques costing 1–3 tension for save/AC/DR bonuses, swift movement, swift focus, auto-crit confirm, extra attacks, or save rerolls."
 ---
 
 From 3rd level on, the coiled blade gains access to the following tension techniques, as the striker class feature:

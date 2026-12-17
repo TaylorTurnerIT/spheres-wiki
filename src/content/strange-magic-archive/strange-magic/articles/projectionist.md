@@ -2,6 +2,7 @@
 id: projectionist
 name: Projectionist (Runesmith Archetype)
 tags: []
+summary: "Describes the projectionist runesmith archetype, focusing exclusively on projection runes and metaprojection feats."
 ---
 
 Projectionists have the following class features:

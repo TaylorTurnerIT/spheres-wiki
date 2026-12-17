@@ -2,6 +2,7 @@
 id: brain-cylinder
 name: Brain Cylinder
 tags: []
+summary: "CR 1/4 construct stat block, drone control rules, and creation guidelines for Mi-Go brain cylinders."
 ---
 
 ## Human Scholar Brain Cylinder (CR 1/4)

@@ -2,6 +2,7 @@
 id: hag-green-cr-7-mr-3
 name: Hag, Green (CR 7/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 7/MR 3 mythic monstrous humanoid with coven magic."
 ---
 
 Knots of dark, moldering hair spill over the features of this sickly, thin, green-skinned crone.

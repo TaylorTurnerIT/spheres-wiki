@@ -4,6 +4,7 @@ name: "Surveillance"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain vigilante dual identity, scaling hidden strike (+1d6 per method ability), seamless guise, three vigilante social talents, and three vigilante talents."
 ---
 
 The professional is a respected expert at entrenching herself in a community for secret purposes, combining any reputable craft with the use of espionage tactics.

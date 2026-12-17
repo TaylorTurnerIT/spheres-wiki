@@ -2,6 +2,7 @@
 id: kusa
 name: Kusa
 tags: []
+summary: "Stealth and infiltration base class representing eastern spies, scouts, and assassins using sneak attack and jutsu."
 ---
 
 Whether they call themselves kusa, ninja, shinobi-no-mono, kunoichi, yin-shi, lin-kuei, or sulsa, they serve as saboteurs, guerilla fighters, scouts, spies, assassins, and even bodyguards. Whatever role a kusa fulfills, she is a master of stealth and perseverance. There is no place a well-trained kusa cannot infiltrate.

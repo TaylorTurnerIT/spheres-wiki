@@ -2,6 +2,7 @@
 id: "alchemist-discoveries"
 name: "Alchemist Discoveries"
 tags: []
+summary: "Original Spheres of Power alchemist discoveries integrating bombs, blood potions, and Alteration mutagens."
 ---
 
 The following are new Discoveries that can be selected by characters with the Discovery class feature.

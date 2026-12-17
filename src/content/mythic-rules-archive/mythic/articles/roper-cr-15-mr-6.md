@@ -2,6 +2,7 @@
 id: roper-cr-15-mr-6
 name: Roper (CR 15/MR 6)
 tags: []
+summary: "Stat block for a CR 15, MR 6 mythic aberration with Strength-draining strands, shatter weapons, and antimagic glare."
 ---
 
 A huge eye opens in this conical creature's front, just above a toothy mouth. Long strands of fibrous material whip from its sides.

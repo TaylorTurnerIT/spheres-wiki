@@ -5,6 +5,7 @@ tier: advanced
 tags:
   - blot
   - darkness
+summary: "Upgrade glooms with escalating force damage (+2 SP untyped), exit costs, confusion (+1 SP), solid walls (+1 SP), total silence, or full debilitation (+1 SP)."
 ---
 
 You gain the following options:

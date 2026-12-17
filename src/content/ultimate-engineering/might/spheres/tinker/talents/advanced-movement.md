@@ -3,6 +3,7 @@ id: "advanced-movement"
 name: "Advanced Movement"
 tier: "advanced"
 tags: ["gizmo"]
+summary: "Upgrade lifters, mobility gear, and movement/primal prosthetics with faster speeds, hazard immunity, drifting turns, and space-sharing."
 ---
 
 **Prerequisites**: Associated skill 5 ranks, Tinker sphere.

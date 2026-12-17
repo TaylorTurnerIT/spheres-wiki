@@ -3,6 +3,7 @@ id: "morphic-weapon"
 name: "Morphic Weapon"
 tier: basic
 tags: []
+summary: "Grant weapon-limb traits with shapeshift: Amorphous Weaponry damage types and features (CL 5), Graft Weapon into a limb, or Shape Weapon (+1/4 CL, max +5)."
 ---
 
 You may add the following traits to your forms:

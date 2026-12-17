@@ -5,6 +5,7 @@ sphere: telekinesis
 dualSphere: enhancement
 tags: []
 tier: feat
+summary: "Lift and enhance a single object with the same action and concentrate on both effects together."
 ---
 
 **Prerequisites:** Enhancement Sphere, Telekinesis Sphere

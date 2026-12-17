@@ -2,6 +2,7 @@
 id: demon-bodak-cr-10-mr-4
 name: Demon, Bodak (CR 10/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 10/MR 4 mythic extraplanar undead with death gaze and hungry mist."
 ---
 
 **Mythic Bodak (CR 10/MR 4)**

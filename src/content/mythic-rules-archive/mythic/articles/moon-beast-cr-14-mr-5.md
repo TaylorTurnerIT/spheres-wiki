@@ -2,6 +2,7 @@
 id: moon-beast-cr-14-mr-5
 name: Moon-Beast (CR 14/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 14/MR 5 mythic Large aberration with dream stalking."
 ---
 
 **Mythic Moon-Beast (CR 14/MR 5)**

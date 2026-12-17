@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - commander-logistic-specialty
+summary: "Replace call in a specialist options with a level -3 Cultist, Grave Robber, Necromancer, or Vampire to build undead shrines, gather corpses, or lend thralls."
 ---
 
 The dreadlord's network of contacts is a bit… different from that of a normal commander. The following options replace those granted by the call in a specialist logistics specialty:

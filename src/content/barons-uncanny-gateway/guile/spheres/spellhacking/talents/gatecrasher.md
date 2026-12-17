@@ -4,6 +4,7 @@ name: "Gatecrasher"
 tier: "advanced"
 tags:
   - "hack"
+summary: "Hack portals, anti-teleportation effects, or detection glyphs to break seals/redirect/bypass keys (1 skill leverage), attach mishaps, or lock exits."
 ---
 
 **Prerequisites:** Spellhacking Sphere.

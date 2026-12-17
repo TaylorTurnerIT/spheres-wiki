@@ -2,6 +2,7 @@
 id: starchild
 name: Starchild (Druid Archetype)
 tags: []
+summary: "Chaotic good druid archetype replacing nature bond with a psychedelic outsider companion called a dreamchild."
 ---
 
 Peace, love, unity, and spiritual oneness. This is the creed of the starchildren, a subculture of druids who practice a liberated lifestyle and seek to expand their minds through spiritual practices.

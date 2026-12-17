@@ -3,6 +3,7 @@ id: "mark-of-sudden-competence"
 name: "Mark of Sudden Competence"
 tier: advanced
 tags: []
+summary: "Grant 1 listed casting boon for every 2 drawbacks you impose on a creature with Mark of Incompetency."
 ---
 
 **Prerequisites:** Mana Sphere (Mark of Incompetency, Mark of Instability), caster level 5th

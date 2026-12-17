@@ -4,6 +4,7 @@ name: New Scholar Knacks
 archetypeId: harmacist
 level: 1
 tags: []
+summary: "Unlock seven exclusive knacks granting Knowledge bonuses, a self-poisoning nightblade, Heal-based social/scouting checks, and virulent diseases."
 ---
 
 The harmacist gains exclusive access to the following scholar knacks:

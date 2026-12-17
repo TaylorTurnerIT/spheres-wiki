@@ -4,6 +4,7 @@ name: "Mind Wrack"
 sphere: destruction
 tags: ["admixture"]
 tier: feat
+summary: "Spend an extra spell point when using Admixture to target one damaged creature with a Charm you possess, or more with Group Charm."
 ---
 
 **Prerequisites:** Mind sphere, Destruction sphere, Admixture talent

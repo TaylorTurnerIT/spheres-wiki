@@ -8,6 +8,7 @@ alters:
   - shifter-greater-transformation-su
 mutuallyExclusive: false
 tags: []
+summary: "Gain greater transformation at 9th level while still allowing other archetypes to replace greater transformation at its normal level."
 ---
 
 The apex shifter gains greater transformation at level 9.

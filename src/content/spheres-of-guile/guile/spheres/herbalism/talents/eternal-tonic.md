@@ -3,6 +3,7 @@ id: "eternal-tonic"
 name: "Eternal Tonic"
 tier: "advanced"
 tags: []
+summary: "Spend 8 hours and 1 esoteric herb to create a permanent tonic that ignores tonic limits (max 1 permanent tonic per creature)."
 ---
 
 **Prerequisites:** Associated skill 15 ranks, Herbalism sphere (Esoteric Herb).

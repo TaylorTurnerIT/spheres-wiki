@@ -5,8 +5,7 @@ tags:
   - combat
   - playpiece
 tier: feat
-summary: Gain combat maneuver CMD penalties or bonus damage based on the colors
-  of damage dice rolled.
+summary: "Inflict combat maneuver CMD penalties or deal bonus damage on attacks and sphere effects based on the colors of damage dice rolled."
 ---
 
 **Benefit:** Whenever you roll a damage die on an attack or sphere effect, you gain a bonus based on the color of the die. If multiple dice of the same color are rolled, their bonuses are cumulative. If a dice is multiple colors, a single die may count as up to two of its colors for the purpose of this feat's benefits. A penalty against a specific combat maneuver is not cumulative across multiple attacks or effects (it uses only the greatest penalty). If multiple dice grant damage bonuses against a single target, you may divide this additional damage from different dice among different targets.

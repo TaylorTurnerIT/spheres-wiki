@@ -2,6 +2,7 @@
 id: homunculus-cr-2-mr-1
 name: Homunculus (CR 2/MR 1)
 tags: []
+summary: "Statblock, special abilities, and construction rules for a CR 2/MR 1 mythic Tiny construct companion."
 ---
 
 This vaguely humanoid creature is about the size of a cat but looks more like a toothy, winged devil.

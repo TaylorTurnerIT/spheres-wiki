@@ -3,6 +3,7 @@ id: "vector-kinetic-overload"
 name: "Kinetic Overload"
 level: 1
 tags: []
+summary: "Enter kinetic overload as a move action (4 + casting mod rounds/day, +2/level after 1st) to remove telekinetic CMB penalties, link maneuvers, and pummel at range."
 ---
 
 A vector can flood his body with kinetic energy to achieve feats of telekinetic power others can't imagine. A vector may enter kinetic overload as a move action and remain in it for a total number of rounds per day equal to 4 + his casting ability modifier. Every level gained beyond 1st grants him an additional 2 rounds he may remain in kinetic overload.

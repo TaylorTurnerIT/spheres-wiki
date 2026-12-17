@@ -3,6 +3,7 @@ id: "inerrant-scrutiny"
 name: "Inerrant Scrutiny"
 tier: "advanced"
 tags: []
+summary: "Spend 2 skill leverage when adopting scrutinize to see invisible/polymorphed targets, ignore concealment, pierce darkness/illusions, and see Ethereal."
 ---
 
 **Prerequisites:** Perception 15 ranks, Investigation sphere.

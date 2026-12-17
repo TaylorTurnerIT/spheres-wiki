@@ -9,6 +9,7 @@ replaces:
   - agent-ghost
 tags:
   - extraordinary
+summary: "At 8th level and every 4 levels thereafter, gain a vigilante social talent using agent levels as vigilante levels."
 ---
 
 At 8th level and every four levels thereafter, the agent gains a social talent from the vigilante class (Pathfinder Roleplaying Game Ultimate Intrigue), adding their agent level to their vigilante level for the purpose of social talents.

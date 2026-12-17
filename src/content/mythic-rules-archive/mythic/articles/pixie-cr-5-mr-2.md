@@ -2,6 +2,7 @@
 id: pixie-cr-5-mr-2
 name: Pixie (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic fey with invisibility, special arrows, and fey spell-like abilities."
 ---
 
 This tiny, whimsical-looking humanoid darts about swiftly on wildly colored gossamer wings.

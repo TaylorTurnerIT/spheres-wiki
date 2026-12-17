@@ -9,6 +9,7 @@ replaces:
   - pf1e-greater-banner
 tags:
   - extraordinary
+summary: "Choose Mountain Body, Roaring Steel, or Gilded Poet style at 1st level, gaining Body Control, Bluster, or Performance and scaling at 5th and 14th."
 ---
 
 At 1st level, the fabled blade's unique style of using his weapon has become so renowned that the style itself precedes his own renown. The fabled blade chooses one of the following weapon styles, which grant additional benefits at 5th and 14th level.

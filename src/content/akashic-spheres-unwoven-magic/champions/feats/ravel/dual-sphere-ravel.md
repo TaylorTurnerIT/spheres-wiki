@@ -4,8 +4,7 @@ name: Dual-Sphere Ravel
 tags:
   - ravel
 tier: feat
-summary: Associate a chosen ravel with a second magic sphere in addition to its
-  normal sphere.
+summary: "Associate one ravel with a second magic sphere, using the higher of your ravel class level or either sphere's caster level."
 ---
 
 You have learned to infuse the energy of a second sphere of magic into your ravels.

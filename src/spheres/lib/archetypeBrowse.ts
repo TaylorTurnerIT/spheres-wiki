@@ -9,7 +9,7 @@ import {
   type BrowseRow,
   bodyToSearchText,
 } from "@/core/lib/browseRow";
-import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { resolveEntrySummary } from "@/core/lib/entrySummary";
 import {
   buildSystemIdIndex,
   systemCssKey,
@@ -166,7 +166,11 @@ function toBrowseRow(
       origin,
       sourceBook: sourceBookTitle,
     },
-    summary: extractEntrySummary(collEntryFor(arc, collEntriesMap)?.body) ?? "",
+    summary:
+      resolveEntrySummary(
+        arc.summary,
+        collEntryFor(arc, collEntriesMap)?.body,
+      ) ?? "",
     href,
     ...(extraSearch ? { extraSearch } : {}),
   };

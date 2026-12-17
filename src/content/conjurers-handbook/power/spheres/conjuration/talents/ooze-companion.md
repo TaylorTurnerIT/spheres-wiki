@@ -3,6 +3,7 @@ id: "ooze-companion"
 name: "Ooze Companion"
 tier: basic
 tags: ["type"]
+summary: "Treat companion as ooze for spells with moderate fortification and squeezing; taking twice grants heavy fortification and standard-action engulf."
 ---
 
 Your companion mimics the properties of oozes. While it is still an outsider, magical effects and spells that specifically target ooze creatures may affect the companion as if it had the ooze type. Your companion can move through an area as small as one-quarter its space without squeezing or one-eighth its space when squeezing. The companion gains moderate fortification.

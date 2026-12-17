@@ -2,6 +2,7 @@
 id: elemental-familiar-air-cr-2-mr-1
 name: Elemental Familiar (Air) (CR 2/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 2/MR 1 mythic Small air elemental familiar with whirlwind."
 ---
 
 This cloud-like creature has dark hollows reminiscent of eyes and a mouth, and a howling wind whips it into ominous shapes.

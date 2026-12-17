@@ -2,6 +2,7 @@
 id: mythic-armiger-options
 name: Mythic Armiger Options
 tags: []
+summary: "Mythic class feature upgrades for the third-party armiger class covering bulwark and armiger talents."
 ---
 
 The armiger class can be located in The Genius Guide to the Armiger, from Rogue Genius Games, and can also be found online at d20pfsrd.com.

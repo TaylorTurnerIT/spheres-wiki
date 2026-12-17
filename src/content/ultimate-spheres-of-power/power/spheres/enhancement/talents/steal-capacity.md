@@ -3,6 +3,7 @@ id: "steal-capacity"
 name: "Steal Capacity"
 tier: basic
 tags: ["enhance"]
+summary: "Spend 1 SP to rob a creature of speech, another communication mode, or one special movement speed (natural flyers glide safely down)."
 ---
 
 You may spend a spell point to apply an enhancement to a creature, rendering it incapable of performing some action it normally could. This can be used to rob the character of the power of speech, or some other form of communication it possesses, such as telepathy, writing, or performing sign language.

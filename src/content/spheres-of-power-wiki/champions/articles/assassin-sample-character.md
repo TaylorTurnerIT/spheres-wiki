@@ -2,6 +2,7 @@
 id: assassin-sample-character
 name: The Assassin (Sample Character)
 tags: []
+summary: "Level 1 human troubadour sample build with Divination sphere, Blood Magic tradition, stats, and play notes."
 ---
 
 The Assassin is a first-level sample character for Champions of the Spheres, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below. This character was created by the community.

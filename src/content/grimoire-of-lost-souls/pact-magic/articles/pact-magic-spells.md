@@ -2,6 +2,7 @@
 id: pact-magic-spells
 name: Pact Magic Spells
 tags: []
+summary: "Spell lists by class plus rules for the pact descriptor and aging necromancy subschool."
 ---
 
 Many of the spells presented on this page are tailor-made to complement the abilities and talents of the pactmaker and the pact spirits that she bargains with, but just as many have been designed by exorcists and templars seeking to stamp out pact magic as a secret weapon against binders. In a world filled with uncertainty, spells such as these are essential to a spellcaster's repertoire.

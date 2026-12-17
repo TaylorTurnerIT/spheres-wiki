@@ -3,6 +3,7 @@ id: "ascendant-vanguard-ascension-unto-consumption"
 name: "Ascension Unto Consumption"
 featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
+summary: "Grants +1 CMB, daily spell-like boons, 50% healing reduction on hit or failed save, and DR/resistance bypass with Will-negated defense removal for 2d6 rounds."
 ---
 
 **Meditation:** Establish a vision of a world that exists beyond yourself and your surroundings, which will emerge and mature long after you have passed, which will take the place of all that you know, love, and dread without any inkling of what came before.

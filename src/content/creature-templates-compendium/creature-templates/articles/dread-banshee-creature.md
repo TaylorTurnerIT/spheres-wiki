@@ -2,6 +2,7 @@
 id: dread-banshee-creature
 name: Dread Banshee Creature (CR +3)
 tags: []
+summary: "Acquired CR +3 chaotic evil template turning intelligent female creatures into incorporeal, wailing undead."
 ---
 
 Like a normal banshee, a dread banshee is the enraged spirit of a female creature who either betrayed those she loved or was herself betrayed. Maddened by grief, a dread banshee visits her vengeance on all living creatures—innocent or guilty—with her fearsome touch and deadly wails. The appearance of a dread banshee is as varied as that of a standard banshee except she can appear as she did in life, or as a beautiful, ghostly female creature that glides through the air.

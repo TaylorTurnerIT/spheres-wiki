@@ -3,6 +3,7 @@ id: super-soldier-super-soldier-rage-powers
 name: Super Soldier Rage Powers
 level: 1
 tags: []
+summary: "Grants access to fourteen exclusive rage powers enhancing movement, AI, mechanoids, gizmos, and defeat- or rage-round-triggered abilities."
 ---
 
 The super soldier gains access to the following unique rage powers. Many of these rage powers may directly spend rounds of rage (or rounds of the super soldier's current rage).

@@ -2,6 +2,7 @@
 id: projection-runes
 name: Projection Runes
 tags: []
+summary: "Catalogs least, lesser, greater, and grandmaster projection runes for runesmith area and battlefield effects."
 ---
 
 ## Runes by Level

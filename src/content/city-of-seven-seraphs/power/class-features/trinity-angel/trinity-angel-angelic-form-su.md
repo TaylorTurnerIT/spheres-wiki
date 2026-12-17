@@ -4,6 +4,7 @@ name: Angelic Form (Su)
 className: trinity-angel
 level: 1
 tags: []
+summary: "Shapes crystal astral armor or armored magic as a full-round action granting stalwart and base speed + 20 ft fly speed (perfect)."
 ---
 
 At 1st level, a trinity angel with the form astral armor quality gains the following armor form:

@@ -2,6 +2,7 @@
 id: mountebank-skill-unlocks
 name: Skill Unlocks
 tags: []
+summary: "Skill unlock progressions at 5, 10, 15, and 20 ranks for mountebanks, unchained rogues, and Signature Skill users."
 ---
 
 Optionally, a character who reaches 5, 10, 15, or 20 ranks in a skill unlocks various bonuses and abilities unique to that skill. The unchained rogue and mountebank use these rules extensively, but others can gain access to them with a new feat (or through other methods).

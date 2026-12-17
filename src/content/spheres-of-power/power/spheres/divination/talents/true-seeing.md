@@ -3,6 +3,7 @@ id: "true-seeing"
 name: "True Seeing"
 tier: advanced
 tags: ["sense"]
+summary: "Spend 2 SP for 1 min/CL (self only) to see through darkness, magic concealment, invisibility, illusions, and polymorph out to 120 ft."
 ---
 
 **Prerequisites:** Divination sphere, Ghost Sight, True Sight, 10th CL or higher.

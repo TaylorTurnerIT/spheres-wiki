@@ -2,6 +2,7 @@
 id: conduit-fcbs
 name: Conduit Favored Class Options
 tags: []
+summary: "Universal favored class bonus options for the conduit class boosting wonders, spellhacking, and arcane shatter."
 ---
 
 A conduit of any race can choose from the following:

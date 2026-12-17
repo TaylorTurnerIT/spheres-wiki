@@ -9,6 +9,7 @@ rules:
     value: 1
     when:
       drawback: vampiric-casting
+summary: "Counts as 2 drawbacks (3 if taken twice); your CL drops to 1 after resting until you drain blood from creatures, risking berserking if taken twice."
 ---
 Your magic is conjured through the lifeforce of creatures you have consumed. After you rest and regain spell points, your caster level with all spheres you possess is reduced to 1 (after any bonuses, but before penalties are applied). If your caster level with a sphere was already 1 or lower, it instead becomes 0.
 

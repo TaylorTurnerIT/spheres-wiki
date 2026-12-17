@@ -3,6 +3,7 @@ id: "master-builder"
 name: "Master Builder"
 tier: "advanced"
 tags: []
+summary: "Cut first Kingdom building BP by 2 and upgrade Adept Builder: 1-hr build/shape approach, swift (-10) and 1-day construct hacks, or -1 crew and move reload/aim."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Builder (specialty), Expert Builder), Profession (architect, dungeoneer, engineer, or siege engineer) 10 ranks.

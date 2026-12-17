@@ -3,6 +3,7 @@ id: "read-mind"
 name: "Read Mind"
 tier: basic
 tags: ["utility", "charm"]
+summary: "Detect emotions at will (Will negates, no daily limit); greater reads surface thoughts (conc.), powerful extracts a 25-word answer to one specific question."
 ---
 
 You can pull information from a target's mind.

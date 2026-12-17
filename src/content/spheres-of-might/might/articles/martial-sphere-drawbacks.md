@@ -3,6 +3,7 @@ id: "martial-sphere-drawbacks"
 name: "Martial Sphere-Specific Drawbacks"
 tags: 
   - "drawback"
+summary: "Sphere-specific drawbacks for combat spheres that grant bonus talents, plus rules for utility starts."
 ---
 
 Sphere-specific drawbacks must be chosen when a practitioner first gains the associated sphere, and grant the practitioner an extra combat talent in the prerequisite sphere. Drawbacks may be removed in place of gaining a new talent through your class progression or by taking the Extra Combat Talent feat.

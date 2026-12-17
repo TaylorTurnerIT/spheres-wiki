@@ -3,6 +3,7 @@ id: "virtuoso-s-challenge"
 name: "Virtuoso’s Challenge"
 tier: "advanced"
 tags: []
+summary: "Challenge a target within range (Will negates, end-of-turn/damage +4 retry) to compel matching act, dance, lyric, or instrumental actions each round."
 ---
 
 **Prerequisites:** Performance sphere, associated ranks 5.

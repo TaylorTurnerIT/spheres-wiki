@@ -4,6 +4,7 @@ name: "Catalyze Lost Magic"
 tier: "advanced"
 tags:
   - "hack"
+summary: "Hack a failing spell or mishap as a readied or immediate action to replace its effect with one of your mishap talents."
 ---
 
 **Prerequisites:** Spellcraft 7 ranks, Spellhacking sphere, Prepared Hacking.

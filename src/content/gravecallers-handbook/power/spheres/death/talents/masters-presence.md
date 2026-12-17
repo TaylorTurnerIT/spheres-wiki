@@ -3,6 +3,7 @@ id: "masters-presence"
 name: "Master's Presence"
 tier: basic
 tags: ["dominion"]
+summary: "Telepathically orders controlled undead in dominion range, grants 2 + 1/5 CL Handle Animal tricks, and lets you share their senses as a full-round action."
 ---
 You can telepathically order and communicate with undead creatures you control within your dominion range. You do not need line of sight or effect to maintain this connection. Only targets completely under your control are valid; charmed undead are not truly under your control, and as such do not qualify.
 

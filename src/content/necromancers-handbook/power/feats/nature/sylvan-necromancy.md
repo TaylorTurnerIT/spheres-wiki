@@ -5,6 +5,7 @@ sphere: nature
 dualSphere: death
 tags: []
 tier: feat
+summary: "Use plantlife geomancing on corpses and reanimate dead plants as zombies or skeletons with grab (plus Thorns damage on grapples)."
 ---
 
 Plant and animal matter are equally suitable focuses for your magic.

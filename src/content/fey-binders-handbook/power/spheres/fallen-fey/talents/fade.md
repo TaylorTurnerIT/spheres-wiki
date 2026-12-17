@@ -3,6 +3,7 @@ id: "fade"
 name: "Fade"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants concealment from flanked foes and lets you dismiss it as a standard action (or swift action for 1 SP) to Stealth while observed."
 ---
 
 You fade from view while in a creature's peripheral vision. You gain concealment from any creature that you are flanking.

@@ -4,6 +4,7 @@ name: "Weird Assault"
 sphere: illusion
 tags: ["combat"]
 tier: feat
+summary: "Suppress up to two Decoy copies (or end Weirding Defense) as part of an attack action to gain temporary spell points usable only for Mage Feint."
 ---
 
 **Prerequisites:** Illusion sphere, Decoy, Mage Feint, base attack bonus +3.

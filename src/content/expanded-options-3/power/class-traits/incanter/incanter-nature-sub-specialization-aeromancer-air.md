@@ -3,6 +3,7 @@ id: "incanter-nature-sub-specialization-aeromancer-air"
 name: "Nature Sub-Specialization: Aeromancer (air)"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain ranged AC and faster air concentration (3rd), free-action 60-ft fly speed for level min/day (8th), and one permanent air effect (20th)."
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

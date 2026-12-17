@@ -2,6 +2,7 @@
 id: campaigner
 name: Campaigner (Runesmith Archetype)
 tags: []
+summary: "Covers the campaigner runesmith archetype, specializing in utility cloaks, random item pockets, and soldier feats."
 ---
 
 Campaigners have the following class features:

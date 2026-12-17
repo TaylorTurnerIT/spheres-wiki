@@ -3,6 +3,7 @@ id: "caravan"
 name: "Caravan"
 tier: "base"
 tags: []
+summary: "Travel with followers as a 3 mph caravan carrying 100 lbs per Diplomacy rank, adding +2 daily crafting hours and reforming if dispersed."
 ---
 
 Your followers can follow you as you travel, providing cartage. This caravan has an overland movement speed of 3 miles per hour and can travel 32 miles a day. The caravan has wagons and draft animals necessary to carry 100 pounds of objects per rank in Diplomacy in addition to sufficient provisions to sustain themselves in normal conditions. A caravan is assumed to be capable of making Survival checks with a DC of 10 + your ranks in Diplomacy to feed itself and 1 additional Medium creature per 5 followers (Medium creatures count as two Small creatures, Large creatures count as two Medium ones) while moving without affecting speed. In harsher environments, the caravan has supplies for 1 week plus 1 day per rank in Diplomacy that you possess. If their Survival check is not more than 5 below the environment DC, they count as only spending half a day’s supplies.

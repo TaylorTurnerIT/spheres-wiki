@@ -4,6 +4,7 @@ name: Mix
 archetypeId: barista
 level: 1
 tags: []
+summary: "Defines six optional brew mixes unlocked at 4th level that boost effective brewer level, speed, movement, crash delay/negation, or ally sharing."
 ---
 
 Mixing in other ingredients provides an additional twist on the effects of the brew.

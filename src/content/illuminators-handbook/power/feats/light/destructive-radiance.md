@@ -5,6 +5,7 @@ sphere: light
 dualSphere: destruction
 tags: []
 tier: feat
+summary: "Give your destructive blasts the properties of light, bypassing line of effect while blocked by sight obstructions like fog or opaque walls."
 ---
 
 **Prerequisites:** Destruction sphere, Light sphere.

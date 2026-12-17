@@ -3,6 +3,7 @@ id: "speak-and-i-listen"
 name: "Speak And I Listen"
 tier: advanced
 tags: []
+summary: "When Hear Name or Power Of The Name reveals a creature, spend 1 SP as an immediate action to Scry or teleport to it (paying normal SP costs)."
 ---
 
 **Prerequisites:** Divination sphere (Hear Name (advanced)); Divination sphere (Greater Divine [range], Viewing (divine), Scrying (advanced)) or Warp sphere (Distant Teleport, Unseeing Teleport, True Teleport); caster level 10th.

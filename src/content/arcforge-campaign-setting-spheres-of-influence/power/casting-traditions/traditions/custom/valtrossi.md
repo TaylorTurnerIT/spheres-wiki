@@ -10,6 +10,7 @@ drawbacks:
 sphereDrawbacks: []
 boons:
   - id: empowered-abilities
+summary: "Uses Int, Wis, or Cha with required metal weapons and 10% wild magic, gaining martial spheres and low-SP CL bonuses."
 ---
 
 - **Martial Training:** Equipment: Armor Training

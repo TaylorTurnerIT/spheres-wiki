@@ -2,6 +2,7 @@
 id: mythic-spells-q-r
 name: Mythic Spells (Q-R)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from Q to R detailing enhanced effects and augmented mythic options."
 ---
 
 ## Qualm

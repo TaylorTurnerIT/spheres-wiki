@@ -4,6 +4,7 @@ name: "Instant Disaster"
 tier: "basic"
 tags:
   - "sabotage"
+summary: "Allows you to apply disastrous sabotage at the same speed as your usual (sabotage) talents."
 ---
 
 **Target:** any suitable for disastrous sabotage

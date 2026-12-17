@@ -3,6 +3,7 @@ id: "imperfect-recreation"
 name: "Imperfect Recreation"
 tier: advanced
 tags: []
+summary: "Allows Duplicate to create a full-HD living creature from a body part, though it starts indifferent with a secretly rolled random alignment."
 ---
 **Prerequisites:** Creation sphere (Duplicate (advanced), Exquisite Detail, Fleshcraft (advanced, material)), Enhancement sphere (Animate Object (enhance), Bestow Intelligence (enhance), Bestow Life (advanced)), caster level 15th.
 

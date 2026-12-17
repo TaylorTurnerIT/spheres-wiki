@@ -4,6 +4,7 @@ name: Windrunner
 featureId: renowned-warrior-warrior-prowess
 tags:
   - extraordinary
+summary: "Gain +10 ft (+20/+30 at 5th/9th) to all speeds and ignore 5 ft (+5 at 5th/9th) of difficult terrain per round, sharing both with your mount."
 ---
 
 The renowned warrior's back is to the sun, and footsteps trace the winds on their path forward. The renowned warrior gains a +10 feet bonus to each of their movement modes. At 5th level, and again at 9th level, this increases by an additional +10 feet (maximum +30 feet at 9th level). Reductions to the renowned warrior's speed, such as when wearing armor heavier than light armor, still apply as normal.

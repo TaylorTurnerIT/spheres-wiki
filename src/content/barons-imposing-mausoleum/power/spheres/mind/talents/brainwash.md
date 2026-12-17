@@ -3,6 +3,7 @@ id: "brainwash"
 name: "Brainwash"
 tier: basic
 tags: ["charm"]
+summary: "Impose -2 to Will saves, Wis checks, and Diplomacy/Intimidate DCs for 1 min/CL (Will negates); greater scales with CL for 1 hr/CL, powerful 1 day/CL."
 ---
 
 You render the target more susceptible to mental influence.

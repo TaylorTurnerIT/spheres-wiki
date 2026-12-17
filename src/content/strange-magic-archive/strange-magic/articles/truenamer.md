@@ -2,6 +2,7 @@
 id: truenamer
 name: Truenamer
 tags: []
+summary: "Details the truenamer base class, an academic caster shaping reality through Truespeech recitations and inflections."
 ---
 
 **Role:** Though the source of his power is vastly different from that of a wizard, those who are unfamiliar with the intricacies of magic will likely assume that a truenamer is just that: a wizard. Like a wizard, a typical truenamer serves his party best by supporting his allies and eliminating enemies from the back lines.

@@ -2,6 +2,7 @@
 id: eldritch-spawn-creature
 name: Eldritch Spawn Creature (CR +3)
 tags: []
+summary: "CR +3 evil aberration template mutating living creatures with tentacle mouths and spell resistance."
 ---
 
 Lurking in the black spaces between the stars, unspeakable abominations wait and watch. At times, the veil separating them from us grows so thin that dark essences may enter into the seed and souls of earthly creatures. From such unnatural confluences eldritch spawn are born: powerful, evil creatures given to vile rites and dark passions. Eldritch spawn lose any hair, fur, ears, noses, and horns they possessed. Their skin obtains a rubbery, almost fungal, nature. Their eyes become alien in appearance, and their mouth is replaced with tentacles.

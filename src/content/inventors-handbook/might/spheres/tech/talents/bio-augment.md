@@ -3,6 +3,7 @@ id: bio-augment
 name: Bio Augment
 tier: advanced
 tags: []
+summary: "Create creature-specific augments with +5 + ranks Disguise that evade scans, resist polymorph subsumption, and give -5 vs. Remote Control."
 ---
 
 **Prerequisites:** Craft (mechanical) 10 ranks, Disguise 10 ranks, Tech sphere (at least 3 augment talents, Hidden Gadget).

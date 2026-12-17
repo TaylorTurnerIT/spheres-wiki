@@ -5,6 +5,7 @@ sphere: warp
 dualSphere: illusion
 tags: []
 tier: feat
+summary: "Teleport yourself as a move action while invisible under Invisibility and create a 1-round Decoy copy whenever you target yourself with Warp."
 ---
 
 **Prerequisites:** Illusion sphere, Decoy, Invisibility, Warp sphere, 5th caster level or higher.

@@ -3,6 +3,7 @@ id: "the-devil"
 name: "The Devil"
 tier: basic
 tags: ["motif"]
+summary: "Grant a motif to assess an enemy's approximate CR as a free action 1 (+1/5 CL) times/round; discharge for +2 (+1/4 CL) insight AC and attacks vs assessed foes."
 ---
 
 You may grant a motif that allows the target to recognize the greatest threat to their goals. As a free action once per round they may assess an opponent they can see. The target learns the enemy's approximate CR (see table Enemy CR). For every five caster levels, the target may use this an additional time per round.

@@ -3,6 +3,7 @@ id: "professional-contingent-planning"
 name: "Contingent Planning (Ex)"
 level: [7, 15]
 tags: []
+summary: "Earns double income into a 200 gp/level fund (400 gp/level at 15th) during 8-hour work to draw unannounced items as a full-round action 1/day (2/day at 15th)."
 ---
 
 At 7th level, a professional learns to always be prepared for any situation. She knows how to prepare plans in the same manner as [plan] talents. As part of 8 hours spent working to earn income with Profession or a similar skill, she can purchase or otherwise gather goods and equipment to help her during her adventures. She can do this as part of the same action to use her professional interest ability. When she does, she makes twice as much money as usual and places it in a special fund called her contingency fund, which is used to buy useful items.

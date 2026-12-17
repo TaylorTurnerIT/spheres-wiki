@@ -4,6 +4,7 @@ name: "Improved Blanch Bomb"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Throw a 10-ft splash powder reducing chosen DR (by Craft DC 20-35) by 2 + 1/5 ranks for 1 min (Fort negates, affects Fort-immune)."
 ---
 
 You create a single use bag of fine metallic powder you can throw as a ranged touch attack with a range increment of 10 feet that drastically deteriorates the defenses—both manufactured and natural—of those affected. Anyone standing on the square of impact or in adjacent squares must attempt a Fortitude save; targets 10 feet away must also succeed a Fortitude save but gain a +5 circumstance bonus. Creatures who are immune to any effect that requires a Fortitude save (such as constructs and undead) are not immune to the effects of this formulae.

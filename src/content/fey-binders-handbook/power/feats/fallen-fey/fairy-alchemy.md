@@ -4,6 +4,7 @@ name: "Fairy Alchemy"
 sphere: fallen-fey
 tags: []
 tier: feat
+summary: "Use fairy dust as a poison with the Alchemy poison package or as a 5-ft. splash weapon with formulae, using the higher sphere DC."
 ---
 
 **Prerequisites:** Fallen Fey sphere, Fairy Dust, Alchemy sphere.

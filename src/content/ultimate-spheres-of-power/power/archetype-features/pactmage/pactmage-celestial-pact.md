@@ -3,6 +3,7 @@ id: "pactmage-celestial-pact"
 name: "Celestial Pact"
 level: 2
 tags: []
+summary: "Unlock Celestial Pact invocations at 2nd, 6th, and 14th levels granting +1 sacred bonuses, longer blessing temp HP, and 50% stronger healing."
 ---
 
 Your pact is with a good-aligned outsider, such as an angel or azata.

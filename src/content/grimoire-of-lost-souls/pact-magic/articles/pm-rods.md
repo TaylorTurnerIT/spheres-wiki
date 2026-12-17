@@ -2,6 +2,7 @@
 id: pm-rods
 name: Pact Magic Rods
 tags: []
+summary: "Three occult rods and two metamagic rods designed for storing writings, inspiring performances, and modifying spells."
 ---
 
 ## Rods

@@ -2,6 +2,7 @@
 id: dread-revenant-creature
 name: Dread Revenant Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 undead template for sentient beings raised by a deity or driving quest."
 ---
 
 A dread revenant is the animate remains of a sentient creature whose desire to fulfill a special goal is so powerful it allows it to return from beyond the grave. This can also happen when a powerful deity or ethos returns a dead champion from ages past, disturbing the champion's well-earned rest, forcing the dread revenant to go on a quest that no living mortal would dare to undertake. Such a revenant may be just as intelligent as it was in life, but the dread revenant's will is usually bound by the deity or ethos that summons and compels it.

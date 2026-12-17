@@ -4,6 +4,7 @@ name: "Reliable Talent"
 featureId: "dissident-nuance"
 tags: []
 requires: "Unity and Independence strife, dissident 6"
+summary: "Grants a warden vigil while unified and a samurai/cavalier order ability while independent; retakeable at 9th and 15th levels."
 ---
 
 When the dissident gains this nuance, she chooses a single warden vigil (The Warden) and either a samurai order (Pathfinder Roleplaying Game: Ultimate Combat) or a cavalier order (Pathfinder Roleplaying Game: Advanced Player’s Guide).

@@ -5,6 +5,7 @@ level: 3
 tags: ["supernatural"]
 replaces:
   - troubadour-flexible-truth
+summary: "Spend a standard action 1 + 1/5 level times/day to share one trope and persona quirks with an ally (+1 target per 5 levels after 3rd) for 3 + 1/2 level rounds."
 ---
 
 Beginning at 3rd level, whenever the ringmaster is in a persona, as a standard action, he may choose to grant his trope benefit and persona quirks to an ally within medium range as well as to himself. The same standard action can be used to activate both leader of men and master of ceremonies.

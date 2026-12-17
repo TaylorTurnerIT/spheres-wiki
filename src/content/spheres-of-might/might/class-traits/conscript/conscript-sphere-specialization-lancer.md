@@ -4,6 +4,7 @@ name: "Lancer Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Remove impale attack penalties at 3rd, deny swift actions to impaled foes at 8th, and impale on any attack while blocking move actions and martial focus at 20th."
 ---
 
 **Impaling Adept (Ex):** At 3rd level, a conscript no longer takes an attack penalty when attempting to impale a creature.

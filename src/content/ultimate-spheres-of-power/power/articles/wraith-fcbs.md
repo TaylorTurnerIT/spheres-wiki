@@ -2,6 +2,7 @@
 id: wraith-fcbs
 name: Wraith Favored Class Options
 tags: []
+summary: "Lists racial favored class bonuses for the wraith class, improving possession DCs, wraith form, and haunts."
 ---
 
 **Aasimar:** Gain +1/4 sacred bonus on saves against effects that would end possession.

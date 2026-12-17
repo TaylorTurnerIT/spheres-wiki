@@ -11,6 +11,7 @@ replaces:
   - bravo-skirt-death
 tags:
   - extraordinary
+summary: "Spend a swift action (standard for complex) to apply one of seven temporary modifications to an improvised weapon, unlocking higher-tier options up to 17th level."
 ---
 
 The smasher is a master of improvisation, and is capable of turning mundane objects into deadly weaponry. At 1st level, the smasher can spend a swift action to apply an addition from the below list to an improvised weapon he is wielding; alternatively he can spend a standard action to apply the complex version of the addition to the weapon.

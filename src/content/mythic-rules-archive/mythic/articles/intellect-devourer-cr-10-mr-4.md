@@ -2,6 +2,7 @@
 id: intellect-devourer-cr-10-mr-4
 name: Intellect Devourer (CR 10/MR 4)
 tags: []
+summary: "Statblocks and special abilities for a CR 10/MR 4 mythic body-stealing aberration and its psionic variant."
 ---
 
 Devoid of a head, or any features at all save for four short, clawed legs, this creature's body looks like a large, glistening brain.

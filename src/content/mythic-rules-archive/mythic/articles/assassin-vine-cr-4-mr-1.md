@@ -2,6 +2,7 @@
 id: assassin-vine-cr-4-mr-1
 name: Assassin Vine (CR 4/MR 1)
 tags: []
+summary: "Mythic CR 4 large ambush plant stat block featuring lashing ambush, grab, constrict, and entangle."
 ---
 
 This gnarled vine, as thick as a man's arm and bearing hand-shaped leaves, convulses across the ground in an unnatural slither.

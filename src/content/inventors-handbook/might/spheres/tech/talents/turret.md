@@ -5,6 +5,7 @@ tier: basic
 tags:
   - drone
   - gadget
+summary: "Mount a weapon on a 1-HD automated turret (full-round setup, standard action activate, 1 charge/min) scaling weapon size with Craft ranks."
 ---
 
 This gadget takes the function of a automated system of machinery that attaches itself to a pre-existing weapon and allows it to fire without needing to be controlled. You can make a turret out of any weapon with a maximum size based on your ranks in Craft (mechanical), see Table: Turret Size below.

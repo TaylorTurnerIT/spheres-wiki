@@ -4,6 +4,7 @@ name: "Animal Grooming"
 className: "blacksmith"
 featureId: "blacksmith-smithing-insight"
 tags: ["extraordinary"]
+summary: "Gain Beastmastery sphere, apply maintenance to natural weapons, natural armor, or body parts, and maintain one extra subordinate beyond your ally limit."
 ---
 
 The blacksmith gains the Beastmastery sphere as a bonus talent.

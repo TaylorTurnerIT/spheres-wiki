@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-bloodline-power
+summary: "Replace bloodline powers with Bonus Feat, Metamagic Rage (spend 2x rounds), Ragespell (end meditation for full CL), or two barbarian Rage Powers."
 ---
 
 The saturator has learned to deliberately configure their surging power in a variety of ways and gains exclusive access to the following bloodline mutations.

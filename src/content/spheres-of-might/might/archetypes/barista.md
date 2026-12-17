@@ -3,6 +3,7 @@ id: barista
 name: Barista
 className: blacksmith
 tags: []
+summary: "Replaces maintenance and thunderous blows with sneak attack and customizable coffee or tea party buffs."
 ---
 
 **Note:** Open image in a new tab for full size

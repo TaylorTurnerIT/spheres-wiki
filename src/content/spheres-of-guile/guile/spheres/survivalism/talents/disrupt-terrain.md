@@ -5,6 +5,7 @@ tier: "base"
 tags:
   - "package"
   - "ground"
+summary: "Dredge Difficult Terrain (magical at 10 ranks) or Cleared Terrain (spend 1 skill leverage at 10 ranks to dispel magical difficult terrain vs DC 11 + CL)."
 ---
 
 When you use dredge, you can choose one of the following options to apply to the area:

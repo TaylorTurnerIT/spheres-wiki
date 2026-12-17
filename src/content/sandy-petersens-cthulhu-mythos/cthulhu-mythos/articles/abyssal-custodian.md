@@ -2,6 +2,7 @@
 id: abyssal-custodian
 name: Abyssal Custodian
 tags: []
+summary: "CR 18 Gargantuan chaotic evil aberration stat block, portal mechanics, and combat tactics."
 ---
 
 ## Abyssal Custodian (CR 18)

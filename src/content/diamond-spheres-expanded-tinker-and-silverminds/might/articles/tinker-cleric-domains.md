@@ -2,6 +2,7 @@
 id: "tinker-cleric-domains"
 name: "Tinker Cleric Domains"
 tags: []
+summary: "Cleric domains tied to Tinker sphere packages that grant a Tinker tradition, martial focus, and domain talents."
 ---
 
 ## Tinker Cleric Domains

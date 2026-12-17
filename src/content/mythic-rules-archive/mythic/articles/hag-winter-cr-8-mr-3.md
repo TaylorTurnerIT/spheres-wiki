@@ -2,6 +2,7 @@
 id: hag-winter-cr-8-mr-3
 name: Hag, Winter (CR 8/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 8/MR 3 mythic cold hag with blinding breath weapon."
 ---
 
 This woman has frostbitten skin, white hair, and staff of ice decorated with bones and gems.

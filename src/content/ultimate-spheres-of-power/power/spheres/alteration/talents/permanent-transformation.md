@@ -3,6 +3,7 @@ id: "permanent-transformation"
 name: "Permanent Transformation"
 tier: advanced
 tags: []
+summary: "Spend 2 SP to make a shapeshift instantaneous and permanent (undispellable), reversible by another Permanent Transformation, Make Whole, or polymorph any object."
 ---
 
 **Prerequisites:** Alteration sphere (Lingering Transformation), caster level 10th.

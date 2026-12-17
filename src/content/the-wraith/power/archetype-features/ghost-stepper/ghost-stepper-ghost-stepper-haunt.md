@@ -4,6 +4,7 @@ name: "Ghost Stepper Haunt"
 archetypeId: "ghost-stepper"
 level: 1
 tags: []
+summary: "Unlock an exclusive trick or talent granting a spell pool equal to your casting modifier, converting to Extra Spell Points if duplicated."
 ---
 
 The following ninja trick/rogue talent/ slayer talent is available exclusively to the ghost stepper:

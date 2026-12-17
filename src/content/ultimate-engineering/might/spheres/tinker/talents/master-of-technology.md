@@ -3,6 +3,7 @@ id: "master-of-technology"
 name: "Master Of Technology"
 tier: "advanced"
 tags: []
+summary: "Craft gizmos with 1 + 1/2 normal untyped bonuses, and at 20 ranks craft non-project gizmos one complexity step lower."
 ---
 
 *It all just works. After all this time. It. Just. Works.*

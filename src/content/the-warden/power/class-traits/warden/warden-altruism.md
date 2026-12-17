@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Life vigil granting Fort bonuses, Discern Condition, 1-SP patrol fast healing, AoO DR, healing diversion, and ability damage/drain immunity."
 ---
 
 A warden of altruism tries to remain kind and optimistic whenever they can, and are always a beacon of hope and generosity among their allies. These wardens make great healers, always trying their best to prevent pain and anguish wherever they go.

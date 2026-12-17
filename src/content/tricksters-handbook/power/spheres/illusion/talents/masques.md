@@ -3,6 +3,7 @@ id: "masques"
 name: "Masques"
 tier: basic
 tags: ["glamer"]
+summary: "Choose two social skills (all four if taken twice) to aid another as a trick or grant a +1/2 CL enhancement bonus as a glamer (or penalty with Hostile Glamers)."
 ---
 
 Whenever you take this talent select two of the following skills: Bluff, Diplomacy, Intimidate, or Perform.

@@ -2,6 +2,7 @@
 id: "associated-feats-skills"
 name: "Associated Feats and Skills"
 tags: []
+summary: "Reference tables mapping Pathfinder feats and skills to the Spheres of Might base spheres and talents that grant them."
 ---
 
 Spheres of Might associates many feats and skills with its system, either by replacing them as options or outright granting their effects. The tables below list each associated option and where, in Spheres of Might, you can get them. Note that some "Base" options are given to you with abilities granted by the base sphere. "Package" abilities are generally options you can choose from when you first get the sphere, and additional packages are available as combat talents. Some talents need to be taken more than once to be associated with a feat.

@@ -3,6 +3,7 @@ id: "kingking-kings-truths-ex-su"
 name: "King’s Truths (Ex/Su)"
 featureId: "kingking-realm-ability"
 tags: ["extraordinary", "supernatural"]
+summary: "Emanates a constant suppressible zone of truth (24-hr immunity on save) and grants a 2 + 1/2 level bonus on opposed skills after Sense Motive hunches."
 ---
 
 *A noble is brought up to scrutinize and evaluate each individual they come across, determining if they are friend, foe, or distraction. As king, this sense has been honed.*

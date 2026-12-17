@@ -3,6 +3,7 @@ id: "melt-into-shadow"
 name: "Melt into Shadow"
 tier: advanced
 tags: []
+summary: "Spend 2 SP as a standard action for 1 minute/CL to become a blot with climb speed, DR CL/2, darkness-radius reach, and one active blot talent."
 ---
 
 **Prerequisites:** Dark sphere, Animated Shadow, Flowing Darkness, 10th CL or higher.

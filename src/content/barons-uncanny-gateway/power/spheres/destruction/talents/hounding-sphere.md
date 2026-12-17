@@ -3,6 +3,7 @@ id: "hounding-sphere"
 name: "Hounding Sphere"
 tier: advanced
 tags: []
+summary: "Spend 1 SP or +1 step concentration time to make an Energy Sphere auto-pursue a target each turn start (retarget as a standard action)."
 ---
 
 **Prerequisites:** Destruction Sphere (Energy Sphere), caster level 10th

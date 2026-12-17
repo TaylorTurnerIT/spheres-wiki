@@ -3,6 +3,7 @@ id: "hedgewitch-herbology"
 name: "Herbology"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants Distill Compound, poison use, and 3 + 1/2 level daily 1-minute concoctions (Fort negates) that buff abilities/saves, heal 1d6/2 levels, or create poison."
 ---
 
 The herbalist studies the magical nature of plant life, using herbs to harm and heal.

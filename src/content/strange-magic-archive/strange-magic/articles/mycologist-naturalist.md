@@ -2,6 +2,7 @@
 id: mycologist-naturalist
 name: Mycologist (Naturalist)
 tags: []
+summary: "Covers the mycologist naturalist archetype, foraging from a unique fungus forest biome and gaining fungal companion talents."
 ---
 
 ### Find Mushrooms (Ex)

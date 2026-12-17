@@ -3,6 +3,7 @@ id: "craft-implement-of-power"
 name: "Craft Implement of Power"
 tags: ["item-creation"]
 tier: feat
+summary: "Craft implements granting +1 to +5 caster level enhancement bonuses to a sphere, plus optional extra spheres or talents, using MSB for limits."
 ---
 
 *Replaces Craft Staff.*

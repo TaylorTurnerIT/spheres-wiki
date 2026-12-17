@@ -11,6 +11,7 @@ replaces:
   - pf1e-uncanny-dodge
   - pf1e-improved-uncanny-dodge
   - pf1e-bravery
+summary: "Choose Magic, Combat, or Skill Sphere Training (or all three), or trade any two options for Greater Training granting Low-Caster and Virtuoso talents."
 ---
 
 The spheredelver may select one, two, or all three of the Magic Sphere Training, Combat Sphere Training, and Skill Sphere Training features, each of which replaces a certain set of fighter/wizard/rogue class features. If a spheredelver selects exactly two of these options, they may instead exchange the class features taken from both for the Greater Training class feature.

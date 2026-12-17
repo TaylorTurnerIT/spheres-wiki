@@ -4,6 +4,7 @@ name: "Hands-On Handler"
 tier: "basic"
 tags:
   - "handle-animal"
+summary: "Reduce handle or push time by 1 step after taking a trick-like action, and grant handled or pushed animal allies +1 (+1 per 10 Handle Animal ranks) on trick rolls."
 ---
 
 Whenever you take an action that is similar to a Handle Animal trick, the next time you handle or push your animal allies to perform that trick before the end of your next turn, reduce the time required to handle or push those animal allies by 1 step. This reduction stacks with the Rapid Handle talent.

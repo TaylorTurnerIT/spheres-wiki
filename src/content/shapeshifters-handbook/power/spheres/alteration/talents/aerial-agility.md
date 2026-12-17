@@ -3,6 +3,7 @@ id: "aerial-agility"
 name: "Aerial Agility"
 tier: basic
 tags: []
+summary: "Grant flight traits to flying forms with shapeshift: Hover without Fly checks, stackable Improved Maneuverability, or free 180-degree Wingover turns."
 ---
 
 You may add the following additional traits to your forms:

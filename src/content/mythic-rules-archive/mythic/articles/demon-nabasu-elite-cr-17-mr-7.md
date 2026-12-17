@@ -2,6 +2,7 @@
 id: demon-nabasu-elite-cr-17-mr-7
 name: Demon, Nabasu Elite (CR 17/MR 7)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 17/MR 7 mythic elite demon with death shriek and gaze."
 ---
 
 **Mythic Elite Nabasu (CR 17/MR 7)**

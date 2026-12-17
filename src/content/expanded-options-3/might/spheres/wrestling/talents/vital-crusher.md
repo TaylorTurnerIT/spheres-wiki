@@ -3,6 +3,7 @@ id: "vital-crusher"
 name: "Vital Crusher"
 tier: "advanced"
 tags: []
+summary: "Use Limb Ripper on vitals to drop a foe to -1 HP, -4 saves, and 24-hour exhaustion (Fort negates), or kill on a second use or if CR < 1/2 BAB."
 ---
 
 **Prerequisites:** Wrestling sphere (Limb Ripper (slam)), base attack bonus +15.

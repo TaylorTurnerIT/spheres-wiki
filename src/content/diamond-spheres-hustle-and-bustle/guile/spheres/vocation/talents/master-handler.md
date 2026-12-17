@@ -3,6 +3,7 @@ id: "master-handler"
 name: "Master Handler"
 tier: "advanced"
 tags: []
+summary: "Handle/push animals one step faster, spend 1 skill leverage (swift) to grant a trick/purpose for 24 hr, and use standard-action wild empathy plus animal speech."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Handler (specialty), Expert Handler), Profession (farmer, shepherd, or stable master) 10 ranks.

@@ -2,6 +2,7 @@
 id: hedgewitch-fcbs
 name: Hedgewitch Favored Class Options
 tags: []
+summary: "Original Spheres of Power racial favored class bonuses for the hedgewitch class."
 ---
 
 **Aasimar:** Gain a +1/2 bonus to all Use Magic Device checks.

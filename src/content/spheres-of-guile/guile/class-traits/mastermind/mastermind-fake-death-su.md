@@ -3,6 +3,7 @@ id: "mastermind-fake-death-su"
 name: "Fake Death (Su)"
 featureId: "mastermind-mastermind-trick"
 tags: ["supernatural", "plan"]
+summary: "Reveals a faked death as an immediate action on damage to take 20 on Bluff, move and hide, and at 11th level turn invisible with a figment (Will disbelieves)."
 ---
 
 You always have a plan to fake your own death. You can reveal this plan as an immediate action whenever you take damage. When you reveal a faked death, you can automatically get a 20 on a Bluff check to feign injury (new skill use).

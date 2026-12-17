@@ -4,6 +4,7 @@ name: "Destructive Counter"
 sphere: creation
 tags: []
 tier: feat
+summary: "Spend 1 spell point as an immediate action to damage an incoming projectile or, with an MSB check on an alterable spell, cut its damage by 1d6 per CL or lower its DC."
 ---
 
 **Prerequisites:** Creation sphere, Expanded Materials: (Any).

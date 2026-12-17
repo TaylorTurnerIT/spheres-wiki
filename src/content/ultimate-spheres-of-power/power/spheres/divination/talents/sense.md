@@ -3,6 +3,7 @@ id: "sense"
 name: Sense
 tier: base
 tags: []
+summary: "Spend a standard action to gain paranormal senses for 1 hour/CL, starting with Read Magic for 1 SP to decipher magical writings."
 ---
 
 As a standard action, you may grant yourself paranormal senses for 1 hour/caster level. When you gain the Divination sphere, you gain the following sense.

@@ -4,6 +4,7 @@ name: "Assisted Upkeep"
 tier: "basic"
 tags:
   - "utility"
+summary: "Halves Downtime room repair costs, pays repairs and team hiring via permanent resources, and delays capital attrition by 1 month (+1/5 ranks)."
 ---
 
 **Note:** This talent requires you to be running the Downtime rules (Pathfinder Roleplaying Game: Ultimate Campaign) to be taken.

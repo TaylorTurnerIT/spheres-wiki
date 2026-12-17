@@ -3,6 +3,7 @@ id: "manipulate-nature"
 name: "Manipulate Nature"
 tier: basic
 tags: ["geomancing"]
+summary: "Gain package manipulation abilities: Air Geyser (+1 SP double height), Forge Earth (1 SP), Move Fire, Pin-ball (1 SP), Shelter (1 SP), or Wave."
 ---
 
 You may manipulate the elements to take on different shapes. The types and forms you can create are determined by your Nature packages, as outlined below:

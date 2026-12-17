@@ -4,6 +4,7 @@ name: Suppression
 tier: basic
 tags:
   - glamer
+summary: "Suppress vision, sound, touch, or smell as no-save glamers (invisibility, silence/muffle, touchless, odorless), or spend 1 extra SP for a static suppression figment."
 ---
 
 As an illusion, you may create glamers that suppress and eliminate sensation rather than creating their own. Suppressions cannot be negated or disbelieved through a Will save. You may suppress any sense that you can affect when creating illusions, but each such Suppression is considered a separate glamer.

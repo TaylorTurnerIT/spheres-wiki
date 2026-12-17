@@ -2,6 +2,7 @@
 id: mythic-combat-a-m-feats
 name: Mythic Combat (A-M) Feats
 tags: []
+summary: "Collection of mythic combat feats alphabetically from A through M, with prerequisites and mythic benefits."
 ---
 
 ## Adder Strike (Combat, Mythic)

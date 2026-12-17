@@ -3,6 +3,7 @@ id: "create-haunt"
 name: "Create Haunt"
 tier: advanced
 tags: []
+summary: "Spends 1 minute and 5 SP to create a haunt up to CR 1/2 CL sharing your alignment, destroyed by Break Enchantment or curse-countering effects."
 ---
 
 **Prerequisites:** Death sphere (Haunting Apparition), caster level 5th.

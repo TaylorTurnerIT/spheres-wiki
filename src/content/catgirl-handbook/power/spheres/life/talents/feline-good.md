@@ -3,6 +3,7 @@ id: "feline-good"
 name: "Feline Good"
 tier: advanced
 tags: []
+summary: "Use restore (-1 SP, min 0) to place a 1 min/CL mark (+1 SP immediate action for a 1-round mark) that delays a removable condition by 1/4 CL rounds (min 1)."
 ---
 
 The recipients of your life magic are momentarily protected by your affection and care, the harsh effects momentarily stalled as your magic gently caresses them.

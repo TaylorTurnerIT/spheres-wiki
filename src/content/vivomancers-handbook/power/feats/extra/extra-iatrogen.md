@@ -3,6 +3,7 @@ id: "extra-iatrogen"
 name: "Extra Iatrogen"
 tags: ["extra"]
 tier: feat
+summary: "Gain one additional iatrogen for which you meet the prerequisites."
 ---
 
 **Prerequisites:** Iatrogen class feature.

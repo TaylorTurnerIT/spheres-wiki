@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Provide an alchemy lab, +2 (+1 per 8 Diplomacy ranks) Craft (alchemy) aid, daily crafting/Alchemy sphere help, and Magic capital generation."
 ---
 
 When any allied creature is with your followers, the allied creature counts as having access to an alchemy lab. The followers can craft alchemical items with a DC of not greater than 15 + your ranks in Diplomacy, requiring that you pay the normal crafting cost. The followers make 10 gp of progress per rank in Diplomacy per day and can craft masterwork items.

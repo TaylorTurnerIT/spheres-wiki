@@ -3,6 +3,7 @@ id: "vocal-transformation"
 name: "Vocal Transformation"
 tier: basic
 tags: []
+summary: "Grant vocal traits with shapeshift: Gift of Speech, voice Mimicry (+10 Disguise), 30-foot demoralizing Roar, or silencing Vocal Theft."
 ---
 
 You may add the following traits to your forms:

@@ -2,6 +2,7 @@
 id: "vigilante-talents"
 name: "Vigilante Talents"
 tags: []
+summary: "Details spherecasting vigilante talents, mutation abilities, and new social talents and specializations."
 ---
 
 The following talents are available to all spherecasting vigilantes.

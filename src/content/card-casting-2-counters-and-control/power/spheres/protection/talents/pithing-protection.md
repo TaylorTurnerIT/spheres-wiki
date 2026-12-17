@@ -3,6 +3,7 @@ id: "pithing-protection"
 name: "Pithing Protection [Original]"
 tier: advanced
 tags: []
+summary: "Use Spell Selectivity to select individual casting talents or feats (plus all talents and feats requiring them as prerequisites) instead of spheres."
 ---
 **Prerequisites:** Protection sphere (Spell Selectivity, Spell Ward (aegis, ward)), caster level 10th.
 

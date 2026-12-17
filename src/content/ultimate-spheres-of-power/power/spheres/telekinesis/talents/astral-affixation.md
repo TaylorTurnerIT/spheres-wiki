@@ -3,6 +3,7 @@ id: "astral-affixation"
 name: "Astral Affixation"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP with Affix to require a third save or paralyze an affixed creature, raising the break DC to MSD + 10."
 ---
 
 **Prerequisites:** Telekinesis sphere (Affix (advanced), Effortless Telekinesis (advanced), Idle Concentration), caster level 15th.

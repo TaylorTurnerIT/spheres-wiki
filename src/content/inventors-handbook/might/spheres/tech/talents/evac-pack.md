@@ -6,6 +6,7 @@ tags:
   - augment
   - drone
   - gadget
+summary: "Trigger at 0 hp or via creator's immediate action, spending 1 charge/min to stand (if prone) and withdraw the wearer to a long-range extraction point."
 ---
 
 When activated with 1 or more charges, the gadget will remain dormant until a special set of actions that will trigger once the attached creature drops to 0 hit points (or when ordered by its creator as an immediate action).

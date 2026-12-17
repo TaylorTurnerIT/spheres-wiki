@@ -10,6 +10,7 @@ replaces:
   - pf1e-twisting-path
   - pf1e-pathweaving
   - pf1e-eternal-warrior
+summary: "Grants an incanter or conscript specialization at 1st level or seven bonus talents across 1st to 20th level, replacing warrior's path features."
 ---
 
 At 1st level, a miracle soldier selects either an incanter<sup>USoP</sup> sphere specialization or a conscript<sup>SoM</sup> sphere specialization, gaining its benefits as if he was an incanter or conscript of his miracle soldier level. If the miracle soldier possesses levels in either class, he must select the same specialization that he has chosen for that class, but levels in the two classes stack for the purpose of determining the effects of specialization.

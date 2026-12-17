@@ -4,6 +4,7 @@ name: Drawback Alleviator
 tier: advanced
 tags:
   - gadget
+summary: "Negate a specific Tech sphere drawback on a chosen gadget for 1 charge per minute while attached and activated."
 ---
 
 **Prerequisite:** Tech sphere.

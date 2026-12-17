@@ -3,6 +3,7 @@ id: "bravo-audacity"
 name: "Audacity"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Athletics and Bluster, quip via confounding strike (focus free at 5th) or dodges, exploit dodge bonus, take-15/20 movement flow, and 100% miss chance."
 ---
 
 Use your words to cut your opponents down.

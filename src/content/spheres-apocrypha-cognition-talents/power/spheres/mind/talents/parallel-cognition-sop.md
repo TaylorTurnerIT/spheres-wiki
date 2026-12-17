@@ -4,6 +4,7 @@ name: "Parallel Cognition"
 tier: basic
 edition: "original"
 tags: ["cognition"]
+summary: "Divide your focus as a standard action to take both simple physical actions (no Dex to AC, miss AC > 10) and purely mental actions each turn."
 ---
 
 As a standard action you can divide your mental attention to gain two sets of actions each turn, one physical and one mental.

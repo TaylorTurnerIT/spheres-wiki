@@ -3,6 +3,7 @@ id: "void-wielder-soul-blade-requires-void-wielder-4"
 name: "Soul Blade: (requires void wielder 4)"
 level: 1
 tags: []
+summary: "Trap souls in your void blade to block raising (MSB vs MSD), question spirits, and use Summon Spirit rituals."
 ---
 
 Your void blade does not merely capture a part of the target's essence, but instead traps its soul. Attempts to raise a creature whose essence has been retained in your void blade must make an MSB check against the wielder's MSD or have the attempt fail. If this check is successful, the soul is freed and creature is raised as normal. The creature's essence remains retained in the blade to be summoned as usual.

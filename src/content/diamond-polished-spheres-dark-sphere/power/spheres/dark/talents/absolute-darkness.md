@@ -4,6 +4,7 @@ name: Absolute Darkness
 tier: advanced
 tags:
   - darkness
+summary: "Shield shadowed mien from light (+1 SP), use melds outside darkness, expand darkness to extra long (+1 SP; +1 SP 1 mi/2 CL), add free true darkness, or cap senses to 5 ft."
 ---
 
 You gain the following options:

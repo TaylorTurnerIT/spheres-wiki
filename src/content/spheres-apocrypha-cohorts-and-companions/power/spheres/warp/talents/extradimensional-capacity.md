@@ -3,6 +3,7 @@ id: "extradimensional-capacity"
 name: "Extradimensional Capacity"
 tier: advanced
 tags: ["utility"]
+summary: "Increase your Extradimensional Storage capacity by 50 pounds per CL, stacking with itself each time taken."
 ---
 
 **Prerequisites:** Warp sphere (Extradimensional Storage (space)).

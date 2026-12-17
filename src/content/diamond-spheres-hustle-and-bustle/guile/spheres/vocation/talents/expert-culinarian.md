@@ -4,6 +4,7 @@ name: "Expert Culinarian"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Create Adept Culinarian meals/drinks in 10 minutes, and spend 1 skill leverage to add a +2 enhancement bonus to a physical or mental score for 8 hours."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Culinarian (specialty)), Profession (baker, brewer, or cook) 5 ranks.

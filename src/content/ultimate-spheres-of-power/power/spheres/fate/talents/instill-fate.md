@@ -3,6 +3,7 @@ id: "instill-fate"
 name: "Instill Fate"
 tier: basic
 tags: ["instill"]
+summary: "Touch a small container of liquid or food as a standard action to instill a non-concentration, non-immediate motif or word as a potion or oil until rest."
 ---
 
 As a standard action you may touch a small container of liquid and instill a motif or word inside it, which functions as a potion or oil. The word cannot have a duration of concentration, nor have a trigger/normally require an immediate action to activate.

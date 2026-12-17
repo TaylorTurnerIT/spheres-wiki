@@ -2,6 +2,7 @@
 id: faen
 name: Faen
 tags: []
+summary: "Racial history, traits, alternate traits, and paragon class for the faen, a formerly enslaved humanoid race."
 ---
 
 Long ago the faen controlled multiple kingdoms in the southeast that were known for their humane and peaceful ways. The faen citystates never unified, but the more powerful cities often dominated and called for tribute from the lesser cities. War was virtually unknown. Disputes settled through duels by champions or through building competitions. They even wore bombax (silk cotton) instead of actual silk so they would not have to kill silkworms. Crime was punished only by whipping. Jails were unknown, though serious crimes could result in the death penalty. Today, faen life is less idyllic.

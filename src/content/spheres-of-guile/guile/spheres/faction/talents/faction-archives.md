@@ -4,6 +4,7 @@ name: "Faction Archives"
 tier: "basic"
 tags:
   - "utility"
+summary: "Consult faction archives for 1+ hour for a +3 circumstance bonus (+1/4 ranks) on Knowledge/Lore, or spend 1 authorization for a 20 + ranks Knowledge check."
 ---
 
 You gain the following requisition options:

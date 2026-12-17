@@ -4,7 +4,7 @@ name: "Elixir Of Immortality"
 tier: "advanced"
 tags:
   - "formulae"
-
+summary: "Brew an elixir (1 month, 50,000 gp) returning a drinker to young adult age, removing physical age penalties while keeping mental bonuses."
 ---
 
 **Prerequisites:** Alchemy sphere, Craft (alchemy) 12 ranks.

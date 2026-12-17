@@ -5,6 +5,7 @@ sphere: enhancement
 dualSphere: conjuration
 tags: []
 tier: feat
+summary: "Spend one spell point when summoning a companion to apply an enhancement as part of the same standard action, lasting the full summon duration."
 ---
 
 **Prerequisites:** Access to the Conjuration sphere, at least one (enhance) talent.

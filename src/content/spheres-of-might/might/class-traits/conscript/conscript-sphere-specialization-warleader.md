@@ -4,6 +4,7 @@ name: "Warleader Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Share bonus teamwork feats via tactics/shouts at 3rd, let allies aid AC as an immediate action at 0 HP at 8th, and grant allies immediate attacks on criticals at 20th."
 ---
 
 **Born Leader:** At 3rd level and every five levels thereafter, a conscript gains a teamwork feat he qualifies for as a bonus feat. The conscript may share these feats with any ally currently benefiting from one of his tactics or shouts, even if they would not normally qualify for it.

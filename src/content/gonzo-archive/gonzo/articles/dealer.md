@@ -2,6 +2,7 @@
 id: dealer
 name: Dealer
 tags: []
+summary: "d10 gambling switch-hitter class blending melee, thrown cards, and The Sense to alter luck."
 ---
 
 Dealers are the masters of both chaos and order, blending supernatural powers with martial abilities even as they practice various gambling games from both sides of the table.

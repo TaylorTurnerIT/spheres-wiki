@@ -7,6 +7,7 @@ replaces:
   - wraith-wraith-form-mastery
 tags:
   - supernatural
+summary: "Changes type to native outsider with SR 11 plus level and resurrects 7 days after death via MSC if needed, replacing wraith form mastery."
 ---
 
 The matagot becomes a supreme being, ascending beyond their mortal limitations. At 20th level, the matagot's creature type permanently changes to outsider (native) and the matagot gains spell resistance equal to 11 + their wraith level. Whenever the matagot would be affected by a spell, the matagot can allow it to bypass their spell resistance, even when it is not their turn.

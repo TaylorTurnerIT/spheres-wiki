@@ -3,7 +3,7 @@ id: "good-for-what-ails-ya"
 name: "Good For What Ails Ya"
 tier: "advanced"
 tags: []
-
+summary: "Heal hit points equal to your BAB whenever you drink non-magical alcohol, capped at 1/2 max HP (3/4 at +10 BAB)."
 ---
 
 **Prerequisite:** Barroom sphere.

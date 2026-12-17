@@ -6,6 +6,7 @@ tags:
   - "fly"
   - "run"
   - "swim"
+summary: "While maintaining martial focus, squares you move through cost allies half movement for 1 round (+1 round per 5 associated skill ranks)."
 ---
 
 **Prerequisites:** Acrobatics, Fly or Swim 5 ranks, Athletics sphere.

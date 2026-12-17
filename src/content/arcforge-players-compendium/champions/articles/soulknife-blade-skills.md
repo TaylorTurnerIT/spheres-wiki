@@ -2,6 +2,7 @@
 id: "soulknife-blade-skills"
 name: "Soulknife Blade Skills"
 tags: []
+summary: "Champions-compatible soulknife blade skills for delivering sphere touch abilities and forming technological weapons."
 ---
 
 ##### Channeling Blade

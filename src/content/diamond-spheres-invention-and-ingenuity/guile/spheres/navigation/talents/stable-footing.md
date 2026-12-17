@@ -4,6 +4,7 @@ name: "Stable Footing"
 tier: "basic"
 tags:
   - "pathing"
+summary: "Reduce physical forced movement on pathing allies by 5 ft + 5 ft/10 ranks, or double reduction as an immediate action for a 5-ft move if reduced to 0."
 ---
 
 Allies within the area of your *pathing* reduce any forced movement they are subject to from physical sources (such as a bull rush combat maneuver) by 5 feet + 5 feet per 10 associated ranks.

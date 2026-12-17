@@ -6,6 +6,7 @@ tags:
   - "instrumental"
   - "lyric"
   - "supernatural"
+summary: "Grant +2 (+1/4 ranks) vs deafen/sonic/language and sonic resistance (ranks) as instrumental, or +1d6 (+1d6/6 ranks) weapon sonic expending on crit for +1d10/5 ranks."
 ---
 
 **Prerequisites:** Performance sphere (instrumental) package or (lyric) package.

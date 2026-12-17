@@ -2,6 +2,7 @@
 id: "witch-hexes"
 name: "Witch Hexes"
 tags: []
+summary: "Original Spheres of Power witch hexes integrating Death, Illusion, and healing-denial curses."
 ---
 
 The following are new Witch Hexes.

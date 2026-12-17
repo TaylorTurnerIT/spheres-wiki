@@ -2,6 +2,7 @@
 id: father-dagon
 name: Father Dagon
 tags: []
+summary: "Staged Elder Influence, cult profile, and CR 17 stat block for the elder deep one of ocean warfare."
 ---
 
 ## Father Dagon

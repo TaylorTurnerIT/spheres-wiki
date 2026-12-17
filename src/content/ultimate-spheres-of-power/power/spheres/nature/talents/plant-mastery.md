@@ -3,6 +3,7 @@ id: "plant-mastery"
 name: "Plant Mastery"
 tier: basic
 tags: ["plant", "geomancing"]
+summary: "Increase Entangle radius by 5 ft./5 CL, spend 1 extra SP with Pummel to animate 1+1/5 CL extra branches, and add 2/CL 1-hp healing berries to Harvest."
 ---
 
 Your mastery of plantlife becomes even more pronounced. Increase the maximum radius of your Entangle by an additional 5 feet per 5 caster levels.

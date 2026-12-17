@@ -3,6 +3,7 @@ id: "detect-spellcaster"
 name: "Detect Spellcaster"
 tier: basic
 tags: ["divine"]
+summary: "Spend 1 SP to divine a seen creature's spellcasting aura strength, or 1 extra SP to learn its magic type and named casting tradition."
 ---
 
 You may spend a spell point to divine the spellcasting capabilities of a creature you can see within range, utilizing the chart below. Targeted individuals who only have extraordinary and supernatural abilities show up as having no spellcasting aura, whereas those who have sphere casting, spells, or spell-like abilities show an aura depending on the highest effective spell level of an ability they can use. As always, treat a spherecaster's caster level divided by 2 as their effective spell level.

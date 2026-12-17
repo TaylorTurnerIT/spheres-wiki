@@ -4,6 +4,7 @@ name: "Devourer"
 sphere: alteration
 tags: ["combat"]
 tier: feat
+summary: "Use your swallow whole ability as a free action while grappling and gain a +2 competence bonus to swallow whole CMB and CMD."
 ---
 
 **Prerequisites:** Serpentine Transformation talent or swallow whole ability, 10th caster level or higher.

@@ -2,6 +2,7 @@
 id: kineticist-feats
 name: Kineticist Feats
 tags: []
+summary: "Eighteen new feats for kineticists, enhancing burn management, gather power, composite blasts, and wild talent DCs."
 ---
 
 The following are new feats that can be taken by kineticists.

@@ -4,6 +4,7 @@ name: Trickster Alternate Base Ability
 archetypeId: sphere-medium
 level: 1
 tags: []
+summary: "Replaces trickster's edge to grant two skill talents (plus extras at 6th, 11th, and 17th) chosen anew each time the trickster spirit is channeled."
 ---
 
 When channeling the trickster spirit, a medium may choose to benefit from the following ability in place of trickster's edge.

@@ -3,6 +3,7 @@ id: cloak
 name: Cloak
 tier: base
 tags: []
+summary: "Apply a meld or shadow to 1 creature in close range (Will negates) for concentration, or +1 SP for 1 hour/CL (meld) or 1 minute/CL (shadow), plus Darkvision."
 ---
 
 **Descriptor(s):** darkness  

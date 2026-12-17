@@ -4,6 +4,7 @@ name: "Variate Flow"
 tier: "basic"
 tags:
   - "ground"
+summary: "Dredge Rigid Terrain (-1 AC/Reflex, -1 per 6 ranks, no dodge bonuses) or Yielding Terrain (+1 dodge to AC/Reflex, +1 per 6 ranks, keep dodge flat-footed)."
 ---
 
 When you use dredge, you can choose one of the following options to apply to the area:

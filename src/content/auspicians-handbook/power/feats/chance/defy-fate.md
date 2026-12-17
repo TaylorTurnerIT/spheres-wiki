@@ -3,6 +3,7 @@ id: "defy-fate"
 name: "Defy Fate"
 tags: ["chance"]
 tier: feat
+summary: "While you have at least one kismet point, you automatically stabilize and roll twice, taking the better result, against effects that would kill you outright."
 ---
 
 **Prerequisites:** Kismet pool.

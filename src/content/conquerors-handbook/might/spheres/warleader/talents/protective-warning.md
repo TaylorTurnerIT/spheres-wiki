@@ -4,6 +4,7 @@ name: "Protective Warning"
 tier: "basic"
 tags:
   - "shout"
+summary: "Grant allies +2 (+1/5 Diplomacy ranks) competence to saves vs. one known enemy ability; expend focus to use as an immediate action for 1 round."
 ---
 
 You can warn your allies to protect themselves better against an enemy’s specific attack. When you use this shout, choose one specific ability you know an enemy possesses (such as a dragon’s breath weapon, a practitioner ogre’s brutal strike (exertion), or a specific spell or magical sphere effect an enemy uses, but not all spellcasting). All allies in the radius of this shout gain a +2 competence bonus to saving throws against that specific ability, increasing by +1 for every 5 ranks in Diplomacy you possess. You may expend martial focus to use this shout as an immediate action, but the bonuses from this shout end after one round.

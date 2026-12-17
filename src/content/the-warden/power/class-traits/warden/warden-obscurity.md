@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Dark vigil granting 5-ft darkness, Bluff/Stealth bonuses, shadow swaps, patrol Stealth, miss-chance rerolls, and 1-SP invisibility."
 ---
 
 A warden of obscurity is one of misdirection and darkness, typically of the belief that threats are best avoided entirely. These wardens are focused on getting their allies out of a fight, that is, if they cannot avoid it in the first place.

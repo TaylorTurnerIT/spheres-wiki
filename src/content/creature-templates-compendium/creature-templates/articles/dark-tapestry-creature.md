@@ -2,6 +2,7 @@
 id: dark-tapestry-creature
 name: Dark Tapestry Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 chaotic evil template warping creatures touched by cosmic abominations between the stars."
 ---
 
 The ancient, eldritch abominations of the darkness between the stars are beings of immense power that normally show little interest in the mortal world. Yet occasionally insane cultists and power-mad mages contact these cosmic beings in the hopes of controlling the hungering might of the dwellers in the darkness. Yet no mortal can fully control the dwellers' might for their sole existence is an affront to all reason. Dark Tapestry creatures, those touched by this incomprehensible otherworldly incursion, are often the result. Dark Tapestry creatures' eyes are often burnt out by what cannot be unseen, their mouths also take on an alien appearance, seeming more and more like a hungering maw; finally parts of their bodies take on a likeness of the night sky. Their minds, however, have gone far afield.

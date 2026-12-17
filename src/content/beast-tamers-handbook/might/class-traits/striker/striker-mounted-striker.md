@@ -4,6 +4,7 @@ name: "Mounted Striker"
 className: "striker"
 featureId: "striker-striker-art"
 tags: []
+summary: "Gain Beastmastery and Mounted Athlete, count mount's movement for maneuvering momentum, and share movement tension techniques."
 ---
 
 The striker gains the Beastmastery sphere as a bonus talent and Mounted Athlete as a bonus feat, even if she does not have the prerequisites normally required for this feat.

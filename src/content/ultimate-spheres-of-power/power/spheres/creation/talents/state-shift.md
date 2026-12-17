@@ -3,6 +3,7 @@ id: "state-shift"
 name: "State Shift"
 tier: advanced
 tags: ["alter"]
+summary: "Lets Change Material convert objects between solid, liquid, gas, and (with Plasma Production) plasma states."
 ---
 
 **Prerequisites:** Creation sphere (Change Material (alter)), caster level 10th.

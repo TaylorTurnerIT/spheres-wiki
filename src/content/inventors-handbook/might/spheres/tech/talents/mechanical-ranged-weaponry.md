@@ -5,6 +5,7 @@ tier: basic
 tags:
   - gadget
   - moddable
+summary: "Craft exotic crossbows (1st), early firearms (2nd), or advanced firearms (3rd) that can reload with 1 charge as a free action."
 ---
 
 You may select this talent multiple times, each time expanding the list of ranged weapons you may create as a gadget (chosen at time of creation). Unlike normal weapons of their kind, weapons created with this talent have built-in adapters allowing them to use charges (at a one-one ratio) instead of regular ammunition, if so desired. Reloading a weapon with a charge is a free action.

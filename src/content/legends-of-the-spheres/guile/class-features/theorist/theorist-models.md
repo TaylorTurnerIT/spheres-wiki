@@ -4,6 +4,7 @@ name: "Models (Su)"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Selects 2 magic models at 1st level (+1 at 5th and every 5 levels) that grant magical underpinnings and consume matching hypothesis dice for theory bonuses."
 ---
 
 At 1st level, the theorist develops two models of magic which enables them to utilize their hypothesis dice in some way. Each model grants a distinct use for the theorist’s theory bonus as well as a magical underpinning. Magical underpinnings may be applied to any magic sphere effect that the theorist creates. A theorist may apply multiple underpinnings to the same sphere effect.

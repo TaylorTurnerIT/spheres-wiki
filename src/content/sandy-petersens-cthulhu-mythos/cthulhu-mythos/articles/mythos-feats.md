@@ -2,6 +2,7 @@
 id: mythos-feats
 name: Mythos Feats
 tags: []
+summary: "Seventeen Mythos feats for Dreamlands cats, gnorri, ghouls, zoogs, dreamers, and sanity-tested PCs."
 ---
 
 Mythos heroes and villains alike can make use of these feats, many of which are of particular use to Dreamlands cats, gnorri, Mythos ghouls, and zoogs.

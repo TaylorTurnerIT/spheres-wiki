@@ -3,6 +3,7 @@ id: "superintelligence-adaptive-protocols"
 name: "Adaptive Protocols (Ex)"
 level: 1
 tags: []
+summary: "Grants 2 Vocation [trade] talents retrainable on rest at 1st level, plus temporary ranks equal to character level and skill leverage in one chosen skill."
 ---
 
 At 1st level, the superintelligence does not gain class skills or bonus [trade] talents from selecting this prestige class. Instead, the superintelligence gains two bonus Vocation sphere [trade] talents, which they may freely retrain whenever they rest.

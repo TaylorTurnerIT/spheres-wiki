@@ -3,6 +3,7 @@ id: "alternate-divinations-advanced"
 name: "Alternate Divinations, Advanced"
 tier: advanced
 tags: ["sense"]
+summary: "Gain advanced sense abilities (Lifesense, See in Darkness, Spirit Sense, Storm Vision, Thoughtsense, or Touchsight) for 1-2 SP based on other spheres."
 ---
 
 **Prerequisites:** Divination sphere, 1st CL or higher.

@@ -2,6 +2,7 @@
 id: mythic-metamagic-feats
 name: Mythic Metamagic Feats
 tags: []
+summary: "Eighteen mythic metamagic feats from Ashen Spell to Familiar Spell that amplify spell duration, damage, and rider effects."
 ---
 
 ## Ashen Spell (Metamagic, Mythic)

@@ -2,6 +2,7 @@
 id: slime-mold-cr-3-mr-1
 name: Slime Mold (CR 3/MR 1)
 tags: []
+summary: "Stat block for a CR 3, MR 1 large mythic ooze with fungal rot disease, engulf, and fungal contagion."
 ---
 
 **Mythic Slime Mold (CR 3/MR 1)**

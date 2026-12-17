@@ -7,6 +7,7 @@ replaces:
   - mageknight-resist-magic-ex
   - mageknight-mystic-combat-su
 tags: []
+summary: "Gain Virulent Ailment at 1st level, disease immunity and 10-foot disease sense at 3rd level, and Pathological Host for casting modifier diseases at 7th level."
 ---
 
 A plaguebringer is a master of disease and filth. At 1st level, the plaguebringer gains the Virulent Ailment feat, even if she does not meet the prerequisites.

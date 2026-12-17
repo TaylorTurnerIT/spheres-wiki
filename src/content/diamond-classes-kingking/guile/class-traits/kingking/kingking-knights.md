@@ -3,6 +3,7 @@ id: "kingking-knights"
 name: "Knights"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants cavalier order, banner, and 3rd-level greater banner (wave as swift action, extra daily uses) plus constant order challenge benefits."
 ---
 
 *The colorful tabards and flags display the regiments loyal to your rule.*

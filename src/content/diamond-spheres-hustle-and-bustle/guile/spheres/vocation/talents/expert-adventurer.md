@@ -4,6 +4,7 @@ name: "Expert Adventurer"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Gain +1 competence to saves vs monster abilities (+1/7 ranks if identified) for adventurer/slayer, or +2 initiative and +2/+1 per 5 ranks vs skills for soldier."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Adventurer), Profession (adventurer, monster slayer, or soldier) 5 ranks.

@@ -3,6 +3,7 @@ id: "grappling-hook"
 name: "Grappling Hook"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft winch-driven grappling hooks, extendable prosthetics, weapon hookshots, cable-linked transmitters, and hooked mechanoids."
 ---
 
 *You can craft powerful grappling hooks and other similar technology.*

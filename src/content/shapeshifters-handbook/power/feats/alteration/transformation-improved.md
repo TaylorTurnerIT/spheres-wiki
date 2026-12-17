@@ -4,6 +4,7 @@ name: "Transformation, Improved"
 sphere: alteration
 tags: []
 tier: feat
+summary: "Reduce Transformation's activation to a swift action and add 1 Alteration trait per 5 character levels (or Perfect Imitation or Retain Ability)."
 ---
 
 **Prerequisites:** Transformation, 5th Character level or higher.

@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "plan"
   - "utility"
+summary: "Allow Planar Shortcut to reach other planes using only a reliable description, though misleading info causes a 10-minute lost return."
 ---
 
 **Prerequisites:** Knowledge (geography) 15 ranks or Knowledge (planes) 15 ranks; Navigation sphere (Fleet Movement, Planar Shortcut (exceptional)).

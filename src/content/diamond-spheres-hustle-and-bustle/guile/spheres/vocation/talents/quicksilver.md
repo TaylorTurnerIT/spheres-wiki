@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "trade"
   - "utility"
+summary: "Gain Acrobatics, Appraise, Escape Artist, Sense Motive as class skills, using Int or Wis for Acrobatics or Escape Artist (better on both if taken twice)."
 ---
 
 You gain Acrobatics, Appraise, Escape Artist, and Sense Motive as class skills. You can use your Intelligence or Wisdom modifier in place of your Dexterity modifier when attempting Acrobatics or Escape Artist checks, chosen when you take this talent.

@@ -8,6 +8,7 @@ replaces:
   - elementalist-favored-element-su
 tags:
   - supernatural
+summary: "Select or advance an energy pathway at 5th level and every 5 levels, scaling its pulse shot and neutral shot damage dice by one step per selection."
 ---
 
 At 5th level, the arcanopulser may begin following a new path that allows him to further improve his pulse shot, including mastering new energy types as well as increasing the power of his original pulse shot. He selects a single path, and gains the powers from its first selection. At 10th level and every five levels thereafter, the arcanopulser may choose to either further follow a path he has selected and gain the next powers listed in each entry, or select a new path and gain the initial powers from it, with the further option of following it further at later levels.

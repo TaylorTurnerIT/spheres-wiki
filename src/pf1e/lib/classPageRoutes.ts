@@ -912,7 +912,10 @@ export async function preparePf1eClassRenderData(
     sysConfig,
     searchFilter,
     pageTitle: `${cls.name} — ${sysConfig.label} Wiki`,
-    pageDescription: `${cls.name}${classSubtitle} — ${sysConfig.label} ${classRole} guide, progression table, and class features.${classSourceNote}`,
+    pageDescription:
+      cls.summary ??
+      cls.description ??
+      `${cls.name}${classSubtitle} — ${sysConfig.label} ${classRole} guide, progression table, and class features.${classSourceNote}`,
     crumbs: [
       { label: "Home", href: urlFn("/") },
       { label: sysConfig.label, href: urlFn(`/${system}/`) },

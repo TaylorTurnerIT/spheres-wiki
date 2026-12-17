@@ -3,6 +3,7 @@ id: "marvelous-material-refinement"
 name: "Marvelous Material Refinement"
 tier: "advanced"
 tags: []
+summary: "Provide special maintenance to Precious Material Refinement flourishes to unlock upgraded magical and combat effects per special material."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Artifice sphere (Precious Material Refinement).

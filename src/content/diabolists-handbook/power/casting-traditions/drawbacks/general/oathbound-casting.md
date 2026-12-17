@@ -1,6 +1,7 @@
 ---
 id: oathbound-casting
 name: Oathbound Casting
+summary: "Ties casting to a sworn Oath (worth its oath points in drawbacks), losing magic if broken and granting foes +2 AC and saves via Spellcraft."
 ---
 Your magic derives from a covenant created with yourself or some other powerful entity. Select an Oath you have sworn. In the event that you break that Oath, forsake it, or have no Oaths to upkeep, you lose your spellcasting abilities until you atone, or select a new Oath to be the focus for your spellcasting in a ritual that takes 8 hours to complete.
 

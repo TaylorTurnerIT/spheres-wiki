@@ -3,6 +3,7 @@ id: "dissident-fantasy-and-reality"
 name: "Fantasy and Reality"
 featureId: "dissident-strife"
 tags: []
+summary: "Grants fantasy (Bluff/Perform, mind-affecting saves, phantom at 4th) vs reality (CMD, Ex/illusion saves, technician invention at 4th) strife powers."
 ---
 
 There is inherent value in the dreams, ambitions, and wishes of a person; but there is also a reassuring stability that comes with handling substantial structure and facts. This strife deals with the balance between the real and the imagination, the physical and the immaterial; but it can represent other dichotomies such as ambition versus apathy, physical versus mental, or abstract versus objective.

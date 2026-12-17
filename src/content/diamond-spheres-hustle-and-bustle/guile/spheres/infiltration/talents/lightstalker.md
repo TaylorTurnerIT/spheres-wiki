@@ -3,6 +3,7 @@ id: "lightstalker"
 name: "Lightstalker"
 tier: "basic"
 tags: []
+summary: "Stealth in normal light (bright at 5 ranks) while observed at -20 (-10 in light step), and treat dazzled creatures as not observing you."
 ---
 
 You can make Stealth checks in normal light at a -20 penalty, even when observed. This penalty is reduced to -10 while maintaining the light step approach.

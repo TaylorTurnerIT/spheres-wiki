@@ -3,6 +3,7 @@ id: "spooky-set"
 name: "Spooky Set"
 tier: "advanced"
 tags: ["gizmo"]
+summary: "Make gizmos solid to incorporeal foes, grant ghost touch or incorporeality, reroll saves vs. possession, and detect incorporeal creatures."
 ---
 
 *You learn to craft your gizmos in such a way that they can affect the non-physical and incorporeal.*

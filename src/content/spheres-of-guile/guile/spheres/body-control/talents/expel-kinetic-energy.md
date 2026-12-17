@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "clarity"
   - "supernatural"
+summary: "Abandon meditate to force creatures in a 10-ft (+10 ft/5 ranks) burst or cone to pass a Reflex save or be pushed 5 ft + 5 ft/5 ranks (prone on -5 fail)."
 ---
 
 **Prerequisite:** Body Control sphere.

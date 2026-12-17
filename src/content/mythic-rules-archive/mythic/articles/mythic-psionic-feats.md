@@ -2,6 +2,7 @@
 id: mythic-psionic-feats
 name: Mythic Psionic Feats
 tags: []
+summary: "Three mythic psionic feats enabling non-mythic emulation of mythic powers, extra mythic powers known, and psionic attacks."
 ---
 
 Many of the mythic feats presented in Pathfinder Roleplaying Game Mythic Adventures apply just as well to psionic characters as they do to other mythic characters. Presented below are new mythic feats which cover the psionic-specific needs of mythic psionics.

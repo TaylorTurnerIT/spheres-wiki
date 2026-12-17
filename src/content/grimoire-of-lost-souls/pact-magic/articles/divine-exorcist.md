@@ -2,6 +2,7 @@
 id: divine-exorcist
 name: Divine Exorcist (Prestige Class)
 tags: []
+summary: "Anti-occult prestige class specializing in detecting, tracking, judging, and exorcising bound pact spirits."
 ---
 
 A divine exorcist specializes in thwarting the powers of pact magic.

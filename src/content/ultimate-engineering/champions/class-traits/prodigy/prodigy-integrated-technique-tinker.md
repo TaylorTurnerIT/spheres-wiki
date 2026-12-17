@@ -4,6 +4,7 @@ name: "Tinker Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Open with a standard-action gizmo, link by attaching a battery, or finish by boosting gizmo level or creating a temporary battery."
 ---
 
 **Gizmo Activation (opener)**: Activate a gizmo as a standard action, or use a gizmo ability with an activation time of a standard action or longer. The prodigy may choose to activate a gizmo ability that has a faster activation time as a standard action to use this opener.

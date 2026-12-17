@@ -3,6 +3,7 @@ id: adept-pilot
 name: Adept Pilot
 tier: base
 tags: []
+summary: "Use movement-related sphere abilities while piloting a vehicle, substituting your package's associated skill for any required skill checks."
 ---
 
 When piloting a vehicle, you may benefit from any movement-related sphere abilities you possess, substituting your package's associated skill for any skill checks called for by those abilities. The piloted vehicle must still possess movements modes appropriate to the packages you possess.

@@ -3,6 +3,7 @@ id: "paralyze"
 name: "Paralyze"
 tier: basic
 tags: ["charm"]
+summary: "Daze a target for 1 round (Will negates); greater uses a full-round action to stun 1 rd/CL (save each round), and powerful paralyzes instead of stunning."
 ---
 
 You freeze the target in place.

@@ -2,6 +2,7 @@
 id: sample-skill-challenges
 name: Sample Skill Challenges
 tags: []
+summary: "Stat block format guide and thirteen ready-to-run skill challenges spanning CR 1 through CR 13."
 ---
 
 ## Skill Challenge Stat Block

@@ -2,6 +2,7 @@
 id: blink-dog-cr-3-mr-1
 name: Blink Dog (CR 3/MR 1)
 tags: []
+summary: "Statblock, special abilities, and sage lore for a CR 3/MR 1 mythic lawful good magical beast with teleportation."
 ---
 
 This sleek canine has a coarse, tawny coat, pointed ears, and pale eyes. A faint blue nimbus seems to dance upon its fur.

@@ -2,6 +2,7 @@
 id: gourmend-herbalist-find-herbs-tables
 name: Gourmend/Herbalist Find Herbs Tables
 tags: []
+summary: "Provides 10-point foraging tables across nine biomes for gourmends and herbalists."
 ---
 
 **Wiki Note:** Many of the options below are marked with asterisks. These don't matter for standard searches, but some archetypes (such as the Entomologist) interact with the Find Herbs table in different ways, and typically don't collect any herbs marked this way. See each archetype for more details on how they use these tables.

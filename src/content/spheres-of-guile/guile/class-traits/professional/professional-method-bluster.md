@@ -4,6 +4,7 @@ name: "Bluster"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Bluster as a bonus sphere with level+1 ranks, reduced lie penalties, initiative Bluff/Intimidate/quip, leverage-fueled motivations, and retry immunity."
 ---
 
 The professional is a skilled manipulator of emotions. She might be a barrister, a gambler, or a con artist.

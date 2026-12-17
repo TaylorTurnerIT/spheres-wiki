@@ -3,6 +3,7 @@ id: "incanter-nature-sub-specialization-hydromancer-water"
 name: "Nature Sub-Specialization: Hydromancer (water)"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Add casting mod to Swim/CMD and gain Grace of the Marid (3rd), free-action 30-ft drag aura (8th), and constant aquatic benefits (20th)."
 ---
 
 The following abilities replace animal companion, empower companion, and life connection.

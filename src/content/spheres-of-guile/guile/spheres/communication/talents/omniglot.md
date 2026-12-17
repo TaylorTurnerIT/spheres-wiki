@@ -4,6 +4,7 @@ name: "Omniglot"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Learn to speak or sign any language in 1 minute (1 round with 1 skill leverage), or read/write with 1 leverage, up to 1 language per 5 ranks."
 ---
 
 **Prerequisites:** Linguistics 7 ranks, Communication sphere.

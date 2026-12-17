@@ -2,6 +2,7 @@
 id: "oaths"
 name: "Oaths"
 tags: []
+summary: "Oath subsystem trading strict character vows for Oath points and boons, with defiance and atonement rules."
 ---
 
 Oaths are commonly represented as having power in religion and mythology, embodying a contract between the oathkeeper and a higher power that infuses them with power or insight.

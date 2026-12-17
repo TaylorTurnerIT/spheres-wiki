@@ -3,6 +3,7 @@ id: "flawless-teleport"
 name: "Flawless Teleport"
 tier: advanced
 tags: []
+summary: "Give True Teleport unlimited range and remove off-target mishap chances for True Teleport and Planeshift when given a reliable description."
 ---
 
 **Prerequisites:** Warp sphere, True Teleport, Unseeing Teleport, Distant Teleport, 15th CL

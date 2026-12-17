@@ -3,6 +3,7 @@ id: "share-link"
 name: "Share Link"
 tier: basic
 tags: []
+summary: "Extends fey-link and fey-blessings to a creature within close range; unwilling targets require 1 SP and get a Will save to negate."
 ---
 
 You may grant a creature within close range the benefit of your fey-link. To target an unwilling creature, you must spend a spell point and it is allowed a Will save to negate the effect.

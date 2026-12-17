@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "plan"
   - "utility"
+summary: "Gather a 1d4 x check crowd (+1 die size per 5 Perform ranks) as a plan for 8 hours, and spend 1 round (1 leverage after first) for sphere-based crowd effects."
 ---
 
 When gathering a crowd (new skill use), you can do so as a plan. Additionally, you can increase the size of your crowd to 1d4 x your check result, instead of 1d3, increasing by one die size for every 5 ranks you possess in the used Perform skill you possess (1d4, 1d6, 1d8, 1d10, 1d12). Lastly, a crowd gathered lingers for up to 8 hours, although they must still remain engaged (although interruptions of 5 minutes every 30 minutes is generally acceptable).

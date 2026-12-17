@@ -3,6 +3,7 @@ id: "search"
 name: "Search"
 tier: "basic"
 tags: ["ritual", "utility"]
+summary: "Ceremony grants 1-hr mental dowsing (creatures/range via power); rite grants +2 insight (+1/5 ranks) to Perception/Survival ignoring penalties (+suppresses blind)."
 ---
 
 **Ceremony:** This functions as the dowsing occult skill unlock (ignoring the normal daily limit), except that it can be used without a dowsing rod (in which case, the direction is understood mentally), and lasts for 1 hour. Additionally, whenever you dowse this way, you can choose to target any object that you can clearly visualize or are well-aware of—attempting to search for general items locates the nearest of its kind if multiple are within range. If the object is moving, you know which direction it is moving (if any). This is a divination effect.

@@ -4,6 +4,7 @@ name: "Terrain Strider"
 sphere: nature
 tags: []
 tier: feat
+summary: "Gain a +4 circumstance bonus on saving throws against Nature sphere talents and abilities from geomancing packages you possess."
 ---
 
 **Prerequisites:** Nature sphere.

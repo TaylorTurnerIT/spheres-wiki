@@ -3,6 +3,7 @@ id: "divine-pressure"
 name: "Divine Pressure"
 tier: basic
 tags: ["consecration"]
+summary: "Spend 1 SP for an alignment aura (1 extra SP: 1 min/CL) forcing opposed-alignment creatures (even undead/constructs) to Fort-save or be deafened, exhausted, or sickened."
 ---
 
 You may spend a spell point to fill an area with an enduring presence of an alignment you possess (chaotic, evil, good, or lawful).

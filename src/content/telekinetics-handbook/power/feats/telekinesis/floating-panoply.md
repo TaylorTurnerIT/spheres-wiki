@@ -4,6 +4,7 @@ name: "Floating Panoply"
 sphere: telekinesis
 tags: []
 tier: feat
+summary: "Spend 1 spell point when using Enhancing Telekinesis to enhance every object you lift with Divided Mind under Mass Enhancement rules."
 ---
 
 **Prerequisites:** Caster level 7th, Enhancing Telekinesis, Divided Mind, Mass Enhancement

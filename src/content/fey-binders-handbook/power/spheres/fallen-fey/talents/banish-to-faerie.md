@@ -3,6 +3,7 @@ id: "banish-to-faerie"
 name: "Banish to Faerie"
 tier: advanced
 tags: []
+summary: "Spends 1 SP (standard action, melee touch, provokes) to banish a creature to Faerie (Will negates), requiring 1d12 miles of travel to return."
 ---
 
 **Prerequisites:** 8th caster or higher. This talent requires the optional Traveling Through Faerie rules found below.

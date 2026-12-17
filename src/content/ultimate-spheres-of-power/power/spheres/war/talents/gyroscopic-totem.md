@@ -3,6 +3,7 @@ id: "gyroscopic-totem"
 name: "Gyroscopic Totem"
 tier: basic
 tags: ["totem"]
+summary: "Spend 1 SP so ground-bound enemies provoke on entering squares, cannot 5-foot step, and risk falling prone (Reflex negates) after moving over 5 feet."
 ---
 
 You must spend a spell point to create a gyroscopic totem. Gravitational fluctuations keep enemies within this totem unbalanced while they remain within. An unbalanced creature can still move, but entering squares draws attacks of opportunity as if they had left the square, and the creature can not take 5-foot steps.

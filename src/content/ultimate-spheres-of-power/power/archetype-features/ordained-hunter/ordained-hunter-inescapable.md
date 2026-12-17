@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-slayer
+summary: "At 17th level, meditate 1 hour 1/day with a DC 30 + CR Survival check to locate a named quarry for 24 hours, replacing slayer."
 ---
 
 At 17th level, the ordained hunter gains the ability to find her enemies even when she has no trail to follow. Once per day she may spend an hour meditating on her quarry. She must know the creature's name or some other way to unambiguously identify it. At the end of the hour, she attempts a Survival check against a DC of 30 + the creature's CR.

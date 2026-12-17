@@ -9,6 +9,7 @@ replaces:
   - technician-supreme-trapmaster
   - technician-trap-insight
   - technician-trapmaster
+summary: "Grants piloted vehicles or independent inventions a +1 dodge bonus to AC and Reflex saves at 3rd level, scaling by +1 every 4 levels to +5."
 ---
 
 At 3rd level, any vehicle or independent invention the suit pilot is piloting gains a +1 dodge bonus to AC and to Reflex saves. This increases by +1 for every 4 additional technician levels possessed, to a maximum of +5 at 19th level.

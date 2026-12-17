@@ -2,6 +2,7 @@
 id: "equipment"
 name: "Equipment"
 tags: []
+summary: "Original Spheres of Power adventuring kits, gear, buildings, and vehicles."
 ---
 
 This page includes basic equipment and gear, as well as packs and kits that characters can purchase.

@@ -3,6 +3,7 @@ id: "tentacle-master"
 name: "Tentacle Master"
 tags: ["combat"]
 tier: feat
+summary: "Gain a +1 racial bonus on attack rolls and damage rolls made with your tentacles."
 ---
 
 You are truly a paragon of cecaelia combat prowess, able to strike opponents as soundly with a tentacle as any weapon.

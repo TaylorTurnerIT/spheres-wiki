@@ -4,6 +4,9 @@ name: Harmacist's Knack
 archetypeId: harmacist
 level: 2
 tags: []
+alters:
+  - "scholar-scholars-knack"
+summary: "Gain the poisoncraft knack at 2nd level and count as having poison use, trading four standard knacks for exclusive harmacist knacks."
 ---
 
 At 2nd level, the harmacist gains the poisoncraft knack and counts as having the poison use class feature when qualifying for feats and prerequisites.

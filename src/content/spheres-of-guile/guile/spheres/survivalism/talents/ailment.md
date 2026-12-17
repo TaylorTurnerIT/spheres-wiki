@@ -4,6 +4,7 @@ name: "Ailment"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine DC 10 + HD toxins (operative modifier doses) into sickening poison or creature afflictions (Potency: 0 onset, 2 saves) or an anti-immunity talisman."
 ---
 
 **Refinement DC:** 10 + the creature’s Hit Dice

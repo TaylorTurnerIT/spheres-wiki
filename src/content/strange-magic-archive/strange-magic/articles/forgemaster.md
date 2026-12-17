@@ -2,6 +2,7 @@
 id: forgemaster
 name: Forgemaster (Runesmith Archetype)
 tags: []
+summary: "Describes the forgemaster runesmith archetype, which inscribes and remotely activates duplicate rented runes."
 ---
 
 Forgemasters have the following class features:

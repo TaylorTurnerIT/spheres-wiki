@@ -7,6 +7,7 @@ alters:
   - scholar-flashbangs
 tags:
   - extraordinary
+summary: "Alter flashbangs to deal 1d6 damage and sicken for 1d4 rounds (stacking duration), scaling sickened penalty by Craft (alchemy) ranks."
 ---
 
 The harmacist's flashbangs explode into foul-smelling toxic fumes. These stinkbombs are identical to flashbangs in most ways, except they inflict 1d6 damage instead of 1d4 or 1d8, and they cause the sickened condition for 1d4 rounds instead of deafened and dazzled or blinded.

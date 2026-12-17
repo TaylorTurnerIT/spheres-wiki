@@ -5,6 +5,7 @@ sphere: war
 dualSphere: death
 tags: []
 tier: feat
+summary: "Shift concentration on one active totem to a controlled undead as a free action, and let your undead gain morale bonuses from your totems and rallies."
 ---
 
 You can rally the hearts of your people - even after they have stopped beating.

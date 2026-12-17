@@ -4,6 +4,7 @@ name: "Mysterious Protector Trope"
 className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
+summary: "Gain 3 + CAM reserve (swift action for level + CAM temp hp), or full-level CL/BAB on self-only abilities and foes who missed."
 ---
 
 The mysterious protector is the ever-vigilant vanguard that hides within the shadows. Defending the innocent and downtrodden, the mysterious protector can appear at any point in a story, standing in at just the right moment, or sacrificing himself for the greater good.

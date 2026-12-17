@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "supernatural"
   - "utility"
+summary: "Deal sonic damage to objects (hardness 5 or less) with instrumental Perform skills, adding +1d6 per 4 ranks without halving damage before hardness."
 ---
 
 **Prerequisites:** Associated skill 3 ranks, Performance sphere (instrumental) package or (lyric) package.

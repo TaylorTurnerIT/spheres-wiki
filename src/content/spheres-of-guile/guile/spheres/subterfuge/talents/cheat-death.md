@@ -4,6 +4,7 @@ name: "Cheat Death"
 tier: "advanced"
 tags:
   - "plan"
+summary: "Immediate-action plan lets you use a healing item before lethal damage, and appear dead for 1 minute (Heal DC 10 + Disguise or deathwatch sees through)."
 ---
 
 **Prerequisites:** Associated skill 7 ranks, Subterfuge sphere.

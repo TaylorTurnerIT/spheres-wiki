@@ -3,6 +3,7 @@ id: withering-witch-withering-hexes
 name: Withering Hexes
 level: 1
 tags: []
+summary: "Unlock 8 custom hexes including negative-energy healing, corruption-fueled touch of corruption/anathema/channeling, natural-attack poison, and 1-SP recovery."
 ---
 
 The following hexes are available to withering witches.

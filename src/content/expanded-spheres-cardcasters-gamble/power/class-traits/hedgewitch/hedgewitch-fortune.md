@@ -3,6 +3,7 @@ id: "hedgewitch-fortune"
 name: "Fortune"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants Fate sphere and 3 + 1/2 level daily fortune dice to replace d20 rolls (immediate action for others at 5th, Will negates; +1 SP for +/-2 at 13th)."
 ---
 
 The fortuneteller reads the strands of fates and understands how to twist them to their advantage in a variety of scenarios.

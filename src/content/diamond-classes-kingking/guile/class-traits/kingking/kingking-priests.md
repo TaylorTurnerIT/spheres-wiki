@@ -3,6 +3,7 @@ id: "kingking-priests"
 name: "Priests"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants a cleric domain using nobility mod and variant domain channel 3 + nobility mod/day (effective CL 10 + level) sustainable as a 30-ft. aura."
 ---
 
 *The land’s clergy blesses your rule and wishes for its continued success.*

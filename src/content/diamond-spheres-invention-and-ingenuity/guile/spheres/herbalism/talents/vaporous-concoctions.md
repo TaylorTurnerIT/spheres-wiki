@@ -3,6 +3,7 @@ id: "vaporous-concoctions"
 name: "Vaporous Concoctions"
 tier: "basic"
 tags: []
+summary: "Increase aroma radius to 20 ft (+5 ft/5 ranks) and wind tolerance, and spend 1 extra herb for a 10-ft splash concoction or 20% concealment aroma veil."
 ---
 
 The radius of your aromas increase to 20 feet, +5 feet per 5 associated ranks. Additionally, an aroma only halves its area in moderate wind, and only becomes suppressed in strong wind (21+ mph).

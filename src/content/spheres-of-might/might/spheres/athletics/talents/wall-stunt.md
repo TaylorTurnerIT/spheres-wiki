@@ -5,7 +5,7 @@ tier: "basic"
 tags:
   - "leap"
   - "run"
-
+summary: "Jump off adjacent walls/creatures as a swift action while airborne (leap) or run along walls (run), plus +1 (+1 per 5 Acrobatics ranks) airborne damage with Mobile Striker."
 ---
 
 If you possess the (leap) package, when jumping or falling, you may make an Acrobatics check to jump as a swift action, provided there is a solid surface other than a ceiling (wall, floor, etc.) adjacent to you at that point. You may treat spaces occupied by creatures of your size or larger as containing such an object but your movement provokes attacks of opportunity as normal. Any fall damage that would be incurred is calculated after removing the height of the swift action jump.

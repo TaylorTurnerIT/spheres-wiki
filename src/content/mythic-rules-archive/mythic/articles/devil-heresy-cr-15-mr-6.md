@@ -2,6 +2,7 @@
 id: devil-heresy-cr-15-mr-6
 name: Devil, Heresy (CR 15/MR 6)
 tags: []
+summary: "Statblock for a CR 15/MR 6 mythic ayngavhaul devil and rules for its robe of lead."
 ---
 
 **Mythic Heresy Devil (Ayngavhaul) (CR 15/MR 6)**

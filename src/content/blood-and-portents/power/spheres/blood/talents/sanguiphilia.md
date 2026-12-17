@@ -3,6 +3,7 @@ id: "sanguiphilia"
 name: "Sanguiphilia"
 tier: advanced
 tags: []
+summary: "Convert Martyr's Tithings temp HP into healing (qualifying for Life vitality talents), and treat nearby bleed damage up to 1/2 CL as blood loss."
 ---
 
 **Prerequisites:** Blood sphere (Martyr's Tithings (blood art)), caster level 7th.

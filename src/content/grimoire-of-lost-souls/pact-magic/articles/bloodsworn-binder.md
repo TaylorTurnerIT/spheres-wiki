@@ -2,6 +2,7 @@
 id: bloodsworn-binder
 name: Bloodsworn Binder (Bloodrager Archetype)
 tags: []
+summary: "Bloodrager archetype that trades fast movement for pact magic progression up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A bloodsworn binder may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the bloodsworn binder must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A bloodsworn binder begins play having completed all four Knowledge Tasks for one 1st-level spirit of his choice.

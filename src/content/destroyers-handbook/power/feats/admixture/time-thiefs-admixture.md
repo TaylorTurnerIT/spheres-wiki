@@ -4,6 +4,7 @@ name: "Time-thief's Admixture"
 sphere: destruction
 tags: ["admixture"]
 tier: feat
+summary: "Spend an extra spell point when using Admixture to apply an Alter Time talent to one damaged creature, or more with Group Time."
 ---
 
 **Prerequisites:** Time sphere, Destruction sphere, Admixture talent

@@ -4,6 +4,7 @@ name: "Booming Roar"
 tier: "advanced"
 tags:
   - "demoralization"
+summary: "Expend extra focus on Strike Fear for medium range (100 ft + 10/rank), or expend focus (swift) to extend Aura of Fear to medium for 1 round."
 ---
 
 **Prerequisites:** Gladiator Sphere, Intimidate 5 ranks

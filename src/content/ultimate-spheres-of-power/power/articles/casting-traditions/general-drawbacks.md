@@ -2,6 +2,7 @@
 id: general-drawbacks
 name: "General Drawbacks"
 type: "article"
+summary: "Rules and GM balancing advice for general casting drawbacks that grant boons or bonus spell points."
 ---
 
 ## General Drawbacks

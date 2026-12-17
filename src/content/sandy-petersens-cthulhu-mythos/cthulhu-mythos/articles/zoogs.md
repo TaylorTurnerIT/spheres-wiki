@@ -2,6 +2,7 @@
 id: zoogs
 name: Zoogs
 tags: []
+summary: "Playable race lore, racial traits, and Ruin Guardian wizard archetype for Dreamlands zoogs."
 ---
 
 Menacing inhabitants of the deep woods, zoogs are widely dreaded and sometimes mocked from a safe distance. Unlike many feared races, the superstitions and legends about zoogs are well-founded—they are not "misunderstood," but are just as dangerous and unsettling as the tales tell. Small, animalistic creatures, zoogs lurk in shadowed forests and burrows, waiting for unwitting prey. Terrifying puppet masters, the zoogs flutter threats and taunts as they lure victims ever closer to their doom.

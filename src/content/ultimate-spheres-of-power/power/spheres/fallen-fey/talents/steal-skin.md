@@ -3,6 +3,7 @@ id: "steal-skin"
 name: "Steal Skin"
 tier: advanced
 tags: ["fey-blessing"]
+summary: "Steals the skin of a dead, helpless, or willing Small-to-Large humanoid (coup de grace if alive), granting a +10 Disguise bonus to impersonate it."
 ---
 
 **Prerequisites:** Fallen Fey sphere, caster level 5th.

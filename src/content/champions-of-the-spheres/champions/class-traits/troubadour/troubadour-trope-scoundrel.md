@@ -4,6 +4,7 @@ name: "Scoundrel Trope"
 className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
+summary: "Gain sneak attack (+1d4, +1d6 at 3rd and +1d6/3 levels), or full-level CL/BAB on Reflex abilities and failed-Reflex targets."
 ---
 
 Sometimes known by the name 'bad boy' or 'femme fatale', a scoundrel can be hero, villain, or both. Scoundrels bring an unpredictable element for the story, for no matter what role they may play initially, the audience is never entirely sure if or when the scoundrel will metaphorically (or physically) stab someone in the back.

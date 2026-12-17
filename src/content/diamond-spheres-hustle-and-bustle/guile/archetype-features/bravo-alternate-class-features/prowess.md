@@ -11,6 +11,7 @@ alters:
   - bravo-quicksilver-celerity
   - bravo-unfettered-alacrity
   - bravo-skirt-death
+summary: "Replace the percentage dodge pool with 1 plus half bravo level discrete dodge points, scaling by +1 at 7th level across bravo dodge features."
 ---
 
 The bravo gains a dodge pool that contains a number of dodge points equal to 1 + 1/2 his bravo level. At 7th level, he gains +1 dodge point to his dodge pool. This functions as cunning celerity for all purposes, except that he can use dodge points in the following ways:

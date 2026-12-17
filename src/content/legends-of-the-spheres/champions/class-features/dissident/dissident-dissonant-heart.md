@@ -3,6 +3,7 @@ id: "dissident-dissonant-heart"
 name: "Dissonant Heart (Ex)"
 level: 1
 tags: []
+summary: "Forces an extra Sense Motive check (DC 15 + level + casting mod or 10 + Bluff) on mind/aura probes or returns both true and opposite info."
 ---
 
 *The dissident’s motives are difficult even for her to place; it is twice as difficult for others to do so.*

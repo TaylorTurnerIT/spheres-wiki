@@ -3,6 +3,7 @@ id: "incarnate-glow"
 name: "Incarnate Glow"
 tier: advanced
 tags: []
+summary: "Spend 2 SP with Flicker to turn a target into pure light (vulnerable to ghost touch), granting nonmagical immunity, half corporeal damage, deflection AC, and flight."
 ---
 
 **Prerequisites:** Light sphere (Flicker (light)), caster level 15th.

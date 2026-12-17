@@ -6,6 +6,7 @@ level: 20
 replaces:
   - "mageknight-spellsword"
 tags: ["extraordinary"]
+summary: "Become an outsider at 20th level without losing resurrection eligibility, and extend SP-sustained self-only enhancements to 24 hours."
 ---
 
 At this point, the base substance of the herculean scion has been stripped away, letting the divine spark shine through unhindered.

@@ -3,7 +3,7 @@ id: "blazewater"
 name: "Blazewater"
 tier: "advanced"
 tags: []
-
+summary: "Pour an alcoholic drink onto your or an adjacent ally's weapon instead of drinking to grant extraordinary flaming burst for 1 minute."
 ---
 
 **Prerequisite:** Barroom sphere, base attack bonus +7.

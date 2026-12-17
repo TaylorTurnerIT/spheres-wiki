@@ -3,6 +3,7 @@ id: "essence-charge"
 name: "Essence Charge"
 tier: "advanced"
 tags: ["essence"]
+summary: "Spend 1 SP during 1 minute of meditation to restore all of your burned essence instead of just 1 point."
 ---
 
 **Prerequisites:** Caster level 10th

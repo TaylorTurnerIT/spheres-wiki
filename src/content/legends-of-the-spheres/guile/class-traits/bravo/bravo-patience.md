@@ -3,6 +3,7 @@ id: "bravo-patience"
 name: "Patience"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Investigation and Scout, Unerring Eye, pre-rolled scrutiny d20s (up to 3 at 20th), immediate foe d20 swap (Will negates), and 0-cost detailed analysis."
 ---
 
 Pick out the perfect weak spot.

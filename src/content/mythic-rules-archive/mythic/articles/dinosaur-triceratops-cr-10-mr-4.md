@@ -2,6 +2,7 @@
 id: dinosaur-triceratops-cr-10-mr-4
 name: Dinosaur, Triceratops (CR 10/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 10/MR 4 mythic Huge horned dinosaur with ramming charge."
 ---
 
 This beast's armored head has three sharp horns decorating its face and a large round crest angling back over its neck from its skull.

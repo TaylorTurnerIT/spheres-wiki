@@ -8,6 +8,7 @@ replaces:
   - "pf1e-gunslinger-initiative"
   - "pf1e-expert-loading"
 tags: []
+summary: "Replace three deeds with 1-grit cursed bullets (-2 d20/damage for 1 min, Fort negates; -4 at 11th) and 1-grit immediate reanimation on kills (3rd)."
 ---
 
 A cursed stranger swaps some deeds for the following. The new deed descriptions include information on which deeds from the Gunslinger class feature these new deeds replace.

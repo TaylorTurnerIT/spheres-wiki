@@ -3,6 +3,7 @@ id: "nanocyte-loadout-limitation"
 name: "Loadout Limitation"
 level: 1
 tags: []
+summary: "Choose Fragile Construction (no bound gear), Limited Nanites (mutually exclusive array and summons), or Nanite Dedication (surge pool, no casting)."
 ---
 
 At 1st level, the nanocyte chooses one of the following limitations:

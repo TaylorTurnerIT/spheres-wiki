@@ -2,6 +2,7 @@
 id: "spellcrafting"
 name: "Spellcrafting"
 tags: []
+summary: "Ultimate Spheres of Power rules for combining spheres and talents into custom spells."
 ---
 
 **Wiki Note:** The use of this system requires the Spellcrafting feat (unless your GM rules otherwise).

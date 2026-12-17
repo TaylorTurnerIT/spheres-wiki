@@ -4,6 +4,7 @@ name: "Atavism"
 tier: "advanced"
 tags:
   - "adrenaline"
+summary: "While berserking, gain a chosen heritage's creature type when advantageous and a practitioner modifier morale bonus on one associated skill."
 ---
 
 **Errata:** Originally printed in The Conqueror’s Handbook, the Atavism (adrenaline) allows characters to channel their latent primordial or primal heritage. This release updates the Atavism (adrenaline) by introducing heritages, a creature type with associated benefits when using this talent, while adjusting some of the interactions the talent originally offered. The new text for the Atavism talent reads as follows:

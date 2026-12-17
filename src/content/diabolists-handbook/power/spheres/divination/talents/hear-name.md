@@ -3,6 +3,7 @@ id: "hear-name"
 name: "Hear Name"
 tier: advanced
 tags: ["utility", "sense"]
+summary: "Spend 1 SP to hear the rest of any sentence within 1 mile/CL mentioning a chosen word/name about you, or dismiss to learn speaker's name, look, and location."
 ---
 
 **Prerequisites:** Divination sphere, caster level 5th.

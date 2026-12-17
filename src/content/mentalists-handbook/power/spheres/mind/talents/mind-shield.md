@@ -3,6 +3,7 @@ id: "mind-shield"
 name: "Mind Shield"
 tier: basic
 tags: ["charm"]
+summary: "Grant a willing target +1+CL/2 morale to Will for CL rounds until 1 save; greater gives +CL (halves each save), powerful grants enchantment Will immunity."
 ---
 
 You may establish a ward on the mind of another, one capable of providing protection from mental assault.

@@ -6,6 +6,7 @@ dualSphere: alteration
 tags:
   - dual-sphere
 tier: feat
+summary: "Gain Dark/Alteration options: shapeshift with a gloom (+1 SP), treat aura traits as darkened, or grant traits for a cloak or natural-attack -2 penalties vs Dark saves."
 ---
 
 *Their form twisted and contorted with a howl, the candles snuffed and bleeding smoke.*  

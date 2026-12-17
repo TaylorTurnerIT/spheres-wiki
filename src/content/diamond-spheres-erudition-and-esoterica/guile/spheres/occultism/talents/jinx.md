@@ -3,6 +3,7 @@ id: "jinx"
 name: "Jinx"
 tier: "basic"
 tags: ["ritual"]
+summary: "Ceremony/rite inflicts -1 AC/saves and suppresses luck bonuses (Will save; 1 power adds Dex penalty/trip or forces minimum damage/healing rolls)."
 ---
 
 This ritual can cause creatures to become jinxed. While jinxed, affected creature suffers a -1 penalty to their AC and saving throws, as well as suppressing any luck bonuses (or similar effects, such as access to a kismet pool) they are benefitting from for the duration. This is a curse effect

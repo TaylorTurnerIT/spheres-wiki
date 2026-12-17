@@ -2,6 +2,7 @@
 id: flytrap-giant-cr-12-mr-5
 name: Flytrap, Giant (CR 12/Mr 5)
 tags: []
+summary: "Statblock and special abilities for a CR 12/MR 5 mythic Huge carnivorous plant with engulf and lure."
 ---
 
 This towering plant is a mass of vines and barbs. Several stalks are horribly mobile, each ending in a set of green, toothy jaws.

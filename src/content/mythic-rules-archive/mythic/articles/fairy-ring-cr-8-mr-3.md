@@ -2,6 +2,7 @@
 id: fairy-ring-cr-8-mr-3
 name: Fairy Ring (CR 8/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 8/MR 3 mythic fungal plant swarm with dreaming glade aura."
 ---
 
 Mysterious lights and echoes of music and tinkling laughter can be heard at times in a shadowy glade full of multicolored mushrooms growing in a circle.

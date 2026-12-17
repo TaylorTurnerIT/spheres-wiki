@@ -3,6 +3,7 @@ id: "aquan-transformation"
 name: "Aquan Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a swimming beast form (40+ feet swim, amphibious, bite, +2+ NA) or Amphibious, Aquatic Tail riptide, Blindsense, Ink Jet, Jet, Keen Scent, and Shock traits."
 ---
 
 You grant the form of a swimming animal or magical beast with your shapeshift.

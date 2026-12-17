@@ -3,6 +3,7 @@ id: "unholy-smite"
 name: "Unholy Smite"
 tier: advanced
 tags: []
+summary: "If evil-aligned, spend 1 SP to deal profane damage, inflicting +50% damage to good-aligned or good-subtype opponents."
 ---
 
 **Prerequisites:** Destruction sphere, must be of an evil alignment, 1st CL or higher.

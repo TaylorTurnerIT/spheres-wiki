@@ -3,6 +3,7 @@ id: "kingking-sweeping-reform"
 name: "Sweeping Reform"
 featureId: "kingking-realm-ability"
 tags: []
+summary: "Increases kingdom edict benefits by +1+1/5 levels, reduces edict detriments by 1, and grants +1 Stability per 10 directly controlled hexes."
 ---
 
 *Your word is celebration, law, and loyalty. Your rule over the land uncontested as it stretches to the very horizons*.

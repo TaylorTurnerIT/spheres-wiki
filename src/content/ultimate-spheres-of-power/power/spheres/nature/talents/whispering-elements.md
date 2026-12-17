@@ -3,6 +3,7 @@ id: "whispering-elements"
 name: "Whispering Elements"
 tier: advanced
 tags: ["utility", "geomancing"]
+summary: "Spend 1 SP as a standard action to send a 20+CL-word message or sound through a matching element to a familiar spot anywhere in the world within 1 hour/CL."
 ---
 
 **Prerequisites:** Nature sphere, caster level 1st.

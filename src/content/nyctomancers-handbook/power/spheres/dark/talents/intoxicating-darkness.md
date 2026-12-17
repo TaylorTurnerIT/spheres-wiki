@@ -3,6 +3,7 @@ id: "intoxicating-darkness"
 name: "Intoxicating Darkness"
 tier: basic
 tags: ["blot", "darkness"]
+summary: "Create a darkness or blot dealing 1 point of Wisdom damage (Fortitude negates) once per round on creation, entry, or turn end."
 ---
 
 You may create a darkness or blot effect that erodes the mental capacity of those inside. Any creature inside the darkness must pass a Fortitude save or suffer 1 point of Wisdom damage. Creatures who remain within this area of darkness must save at the end of your subsequent turns or suffer another point of Wisdom damage.

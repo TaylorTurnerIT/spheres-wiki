@@ -3,6 +3,7 @@ id: "launching-rush"
 name: "Launching Rush"
 tier: "advanced"
 tags: []
+summary: "Expend focus on a standard+ awesome blow, bull rush, drag, or reposition to push 5 ft. per 2 over CMD (also works with Launching Uppercut or Tombstone Burial)."
 ---
 
 **Prerequisites:** Brute sphere, base attack bonus +10.

@@ -6,6 +6,7 @@ level: 6
 alters:
   - pf1e-elemental-overflow
 tags: []
+summary: "Replaces higher elemental overflow scaling with 5 to 10 energy resistance piercing, +1 blast crit threat range, and medium fortification based on burn."
 ---
 
 The scion does not gain the additional benefits granted at 6th level and beyond from this ability. Instead, at 6th level, whenever the scion has at least 3 points of burn, the scion's destructive blasts of her primary element ignore 5 points of energy resistance.

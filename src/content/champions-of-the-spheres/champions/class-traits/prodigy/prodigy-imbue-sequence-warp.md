@@ -4,6 +4,7 @@ name: "Warp Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Teleport as a move action or warp terrain around you as an imbue, or finish by swapping allies as a move action or shunting a foe to a demiplane (Will negates)."
 ---
 
 **Step Between (imbue) (requires teleport):** Once per turn, as a move action the prodigy can choose to teleport up to 5ft. + 5 ft. per link in her current sequence.

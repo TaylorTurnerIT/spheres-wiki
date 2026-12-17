@@ -2,6 +2,7 @@
 id: eremite-symbiont
 name: Eremite Symbiont
 tags: []
+summary: "CR 10 Large aberration symbiont and Mythos wizard stat blocks with resurrection link abilities."
 ---
 
 ## Eremite Symbiont (CR 10)

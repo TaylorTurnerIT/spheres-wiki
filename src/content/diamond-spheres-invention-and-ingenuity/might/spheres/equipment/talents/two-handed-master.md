@@ -2,6 +2,7 @@
 id: "two-handed-master"
 name: "Two-Handed Master"
 tier: "basic"
+summary: "Add extra Two-Handed Combat squares per 6 BAB with scaling damage bonuses, plus +1/2 Strength (+1/2 at +11 and per 5 BAB) on your first two-handed attack each round."
 ---
 
 **Prerequisites:** Equipment Sphere, Two-Handed Combat, Base Attack Bonus +6.

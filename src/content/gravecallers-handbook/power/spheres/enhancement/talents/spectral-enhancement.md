@@ -3,6 +3,7 @@ id: "spectral-enhancement"
 name: "Spectral Enhancement"
 tier: basic
 tags: ["enhance"]
+summary: "Make an object solid to incorporeal foes (Reflex to escape trapping), or grant ghost touch to equipment (1 extra SP adds sickened or negative energy defense)."
 ---
 You may enhance objects, increasing their ability to interact with the insubstantial.
 

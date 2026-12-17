@@ -3,6 +3,7 @@ id: "permanent-ward"
 name: "Permanent Ward"
 tier: advanced
 tags: []
+summary: "Spend 2 SP when creating a ward (or eligible glyph) to make its duration permanent, with permanent glyphs acting at initiative equal to CL."
 ---
 
 **Prerequisites:** Protection sphere (Enduring Protection), caster level 10th.

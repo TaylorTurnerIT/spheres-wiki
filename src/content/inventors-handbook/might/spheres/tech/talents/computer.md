@@ -4,6 +4,7 @@ name: Computer
 tier: advanced
 tags:
   - gadget
+summary: "Upgrade a Remote Control to store 100,000 photos or 1,000 hours of video and activate or control gadgets without line of sight."
 ---
 
 **Prerequisites:** Tech sphere (Remote Control).

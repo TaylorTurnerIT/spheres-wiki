@@ -3,6 +3,7 @@ id: "extradimensional-room"
 name: "Extradimensional Room"
 tier: basic
 tags: ["space"]
+summary: "Create a pocket dimension of one 10-ft cube per CL while inside (or spend 1 SP for 1 round/CL without entering); second pick lets you bar it."
 ---
 
 You may create a small pocket dimension, accessible through a shimmering portal that either appears in the air before you or on a touched, reasonably flat surface. This pocket dimension measures one 10-foot cube per caster level, arranged as you wish so long as the space is continuous. You can make the entrance as small as 5 ft square or as large as 10 ft square. You can select its light level and temperature (from -40° F to 120° F), but otherwise it is a featureless location.

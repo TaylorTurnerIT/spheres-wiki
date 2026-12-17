@@ -3,6 +3,7 @@ id: "personal-field-projector"
 name: "Personal Field Projector"
 tier: "basic"
 tags: ["gizmo", "modification"]
+summary: "Craft personal field projectors granting regenerating temp HP, observed Stealth, energy resistance, DR, or CMD, Acrobatics, and Escape Artist bonuses."
 ---
 
 Personal fields are *modifications* attached directly to a creature (or grant its benefits when attached to their clothing, armor, etc.). A creature can benefit from multiple personal fields, but not multiple of the same kind of personal field.

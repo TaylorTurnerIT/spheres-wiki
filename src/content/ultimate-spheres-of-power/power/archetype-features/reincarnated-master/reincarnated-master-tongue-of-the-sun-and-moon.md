@@ -5,6 +5,7 @@ level: 14
 tags: ["extraordinary"]
 replaces:
   - incanter-bonus-feat
+summary: "At 14th level, grants the ability to speak with any living creature, replacing a 14th-level bonus feat."
 ---
 
 At 14th level, the reincarnated master can speak with any living creature.

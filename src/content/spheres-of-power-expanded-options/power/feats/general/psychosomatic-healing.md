@@ -3,6 +3,7 @@ id: "psychosomatic-healing"
 name: "Psychosomatic Healing"
 tags: ["general"]
 tier: feat
+summary: "Project an illusion reducing all damage a creature takes by half your caster level (min 0), bypassed only if the attacker disbelieves."
 ---
 
 **Prerequisites:** Create reality class feature.

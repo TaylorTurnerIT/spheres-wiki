@@ -4,6 +4,7 @@ name: Manipulator's Postulates
 archetypeId: sophist
 level: 1
 tags: []
+summary: "Gain access to additional sophist postulates that bypass mind-affecting immunity, remove language dependence, or extend sophistry range."
 ---
 
 Sophists may select the following additional postulates.

@@ -4,6 +4,7 @@ name: "Spellcaster Disguise"
 tier: "basic"
 tags:
   - "disguise"
+summary: "Incorporate 2 magic items (+1/5 ranks) using Disguise for Sleight of Hand to activate them or non-incorporated items without observers noticing your ruse."
 ---
 
 Your disguise incorporates hidden magic items that you can activate while pretending to use your own magic. As part of creating the disguise, you can hide up to 2 carried magic items on your person, attempting a Sleight of Hand check for each one as normal (note many items, such as wands, are small enough to grant a bonus on this check). You can use your Disguise modifier for these Sleight of Hand checks if it is better.

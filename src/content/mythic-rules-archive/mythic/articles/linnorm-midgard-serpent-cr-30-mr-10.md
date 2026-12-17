@@ -2,6 +2,7 @@
 id: linnorm-midgard-serpent-cr-30-mr-10
 name: Linnorm, Midgard Serpent (CR 30/MR 10)
 tags: []
+summary: "Statblock and special abilities for a CR 30/MR 10 mythic Colossal aquatic kaiju sea serpent."
 ---
 
 This titanic sea serpent is impossibly long, with endless coils covered in fins and spines. Its enormous head seems almost to blot out the sun as it rises above to strike.

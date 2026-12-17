@@ -3,6 +3,7 @@ id: "age"
 name: "Age"
 tier: basic
 tags: ["time"]
+summary: "Spend 1 SP to shift a creature's age category (Fort negates), or target an object (Will if attended) to spoil food, cut hardness by CL, or spend 1 SP to remove broken."
 ---
 
 You may spend a spell point to increase or decrease a target's age by 1 category (unwilling creatures attempt a Fortitude save to negate). This adds or removes penalties to physical ability scores but does not add or remove bonuses to mental ability scores. You may move the target 1 age category older or younger, plus an additional category for every 5 caster levels possessed.

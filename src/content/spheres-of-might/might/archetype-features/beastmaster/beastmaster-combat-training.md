@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-spellcasting
+summary: "Gain Adept practitioner progression using Charisma as practitioner modifier, replacing normal spellcasting."
 ---
 
 A beastmaster is considered an Adept practitioner, gaining spheres and talents as appropriate. Beastmasters use Charisma as their practitioner modifier.

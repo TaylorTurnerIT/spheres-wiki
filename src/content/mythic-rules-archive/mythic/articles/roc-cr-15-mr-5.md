@@ -2,6 +2,7 @@
 id: roc-cr-15-mr-5
 name: Roc (CR 15/MR 5)
 tags: []
+summary: "Stat block for a CR 15, MR 5 gargantuan advanced mythic bird with carry off, deadly drop, and wingstorm."
 ---
 
 **Mythic Advanced Roc (CR 15/MR 5)**

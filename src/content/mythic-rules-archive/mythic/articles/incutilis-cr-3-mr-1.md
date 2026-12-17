@@ -2,6 +2,7 @@
 id: incutilis-cr-3-mr-1
 name: Incutilis (CR 3/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 3/MR 1 mythic Tiny aquatic aberration that enslaves puppets."
 ---
 
 **Incutilis, Mythic (CR 3/MR 1)**

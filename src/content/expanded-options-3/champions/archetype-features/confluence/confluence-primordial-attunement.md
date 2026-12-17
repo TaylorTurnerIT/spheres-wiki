@@ -6,6 +6,7 @@ level: 3
 replaces:
   - sage-esoteric-training
 tags: []
+summary: "Unlock initiate, adept, and master elemental abilities across Air, Earth, Fire, and Water starting at 3rd level and advancing every 2 levels."
 ---
 
 Starting at 3rd level, the confluence becomes attuned to the primordial world around him, gaining incredible power over the elements. The confluence chooses a primordial attunement from below, gaining the initiate ability associated with the primordial attunement. At 5th level and every 2 levels thereafter, the confluence gains access to the next tier of a primordial attunement he already possesses (adept and master), or chooses the initiate ability of a new primordial attunement. The confluence cannot gain the master ability before 9th level, and must possess the associated Nature sphere package (or sphere) before selecting a primordial attunement.

@@ -6,6 +6,7 @@ tags:
   - "function"
   - "fabrication"
   - "utility"
+summary: "Add a +10 DC function deployed in 1 round to reinforce or damage a door/surface, with optional 1 skill leverage for delayed collapse or stealthier sabotage."
 ---
 
 You gain the following function:

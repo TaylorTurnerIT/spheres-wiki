@@ -4,6 +4,7 @@ name: "Shimmering Waters"
 featureId: "kingking-realm-ability"
 tags: []
 requires: "The kingking’s realm contains coastline or water hexes, or otherwise a major “**aquatic feature**” (i.e. naturally-occurring lakes, rivers, oceans, underwater territories, etc., subject to GM discretion)."
+summary: "Grants realm subjects amphibious subtype, water pressure immunity, swim or land speed (1/2 base), and protects water/coastline hexes from Unrest loss."
 ---
 
 *Your realm favors its oceans and rivers, and is in turn blessed by them. Your subjects, belonging to land and sea, thrive under your rule*.

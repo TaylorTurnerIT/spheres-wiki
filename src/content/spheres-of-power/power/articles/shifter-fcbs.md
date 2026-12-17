@@ -2,6 +2,7 @@
 id: shifter-fcbs
 name: Shifter Favored Class Options
 tags: []
+summary: "Original Spheres of Power racial favored class bonuses for the shifter class."
 ---
 
 **Aasimar:** Gains a +1/2 bonus to all Handle Animal checks.

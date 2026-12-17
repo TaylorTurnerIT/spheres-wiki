@@ -5,6 +5,7 @@ level: 4
 tags: []
 alters:
   - soul-weaver-bound-nexus
+summary: "Expend a soul at 4th level to summon random-classed ghosts scaling from weak to grand by level, or manifest a specific creature's trapped soul."
 ---
 
 In addition to the other options a shaman may summon with their summon spirit bound nexus powers, they may also summon ghosts (NPCs with a random class and the ghost template).

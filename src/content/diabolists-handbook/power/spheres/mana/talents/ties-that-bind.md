@@ -3,6 +3,7 @@ id: "ties-that-bind"
 name: "Ties That Bind"
 tier: advanced
 tags: []
+summary: "Maintain a permanent, undispellable, concentration-free manabond on any creature bound to you by an active Oath of Loyalty."
 ---
 
 **Prerequisite:** Mana sphere (Infinite Bond (advanced), Magical Conduit, Ranged Mana x2), caster level 10th.

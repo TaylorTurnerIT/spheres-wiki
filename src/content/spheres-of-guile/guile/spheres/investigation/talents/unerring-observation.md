@@ -4,6 +4,7 @@ name: "Unerring Observation"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Extend Ascertain Activities to 48 hours, and spend 1 skill leverage on a detailed analysis to learn the exact location of each activity."
 ---
 
 **Prerequisites:** Sense Motive 5 ranks, Investigation sphere (Ascertain Activities).

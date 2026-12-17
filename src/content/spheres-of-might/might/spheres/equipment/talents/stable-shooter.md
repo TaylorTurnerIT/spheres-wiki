@@ -3,7 +3,7 @@ id: "stable-shooter"
 name: "Stable Shooter"
 tier: "advanced"
 tags: []
-
+summary: "Treat proficient culverins and gastraphetes as supported and reload while prone, taking -2 on attacks (-4 on full attacks)."
 ---
 
 **Prerequisites:** Equipment sphere, Firearm Proficiency or Mechanical Training, base attack bonus +6.

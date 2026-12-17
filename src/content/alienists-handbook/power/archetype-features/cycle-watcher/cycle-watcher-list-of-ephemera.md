@@ -4,6 +4,7 @@ name: List of Ephemera
 archetypeId: cycle-watcher
 level: 2
 tags: []
+summary: "Touch foes with permanent ephemera (Will negates, -2 select saves), then consume it with channel uses (immediate) for damage (6th) or -5 saves (10th)."
 ---
 
 ## Ephemera

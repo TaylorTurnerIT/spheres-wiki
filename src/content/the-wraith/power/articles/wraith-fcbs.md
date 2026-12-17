@@ -2,6 +2,7 @@
 id: wraith-fcbs
 name: Wraith Favored Class Options
 tags: []
+summary: "Racial favored class bonuses for the wraith class across core and featured races."
 ---
 
 Races that count as multiple other races, such as half elves counting as both elves and humans and half orcs counting as humans and orcs, enables them to choose favored class bonuses from either race.

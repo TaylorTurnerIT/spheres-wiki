@@ -4,6 +4,7 @@ name: "Surface Strider"
 tier: "advanced"
 tags:
   - "run"
+summary: "Move across liquids and viscous surfaces as solid ground, and remain standing on them as long as you maintain martial focus."
 ---
 
 **Prerequisites:** Athletics sphere.

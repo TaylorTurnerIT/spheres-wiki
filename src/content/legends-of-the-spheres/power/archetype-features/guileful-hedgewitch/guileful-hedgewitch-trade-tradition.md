@@ -4,6 +4,7 @@ name: Trade Tradition
 archetypeId: guileful-hedgewitch
 level: 1
 tags: []
+summary: "Select a trade tradition at adroit trade rank if taken at 1st character level, replacing normal class skills while keeping path class skills."
 ---
 
 If this is this character's first level in any class, the guileful hedgewitch may select a trade tradition of their choice, and have an adroit trade rank.

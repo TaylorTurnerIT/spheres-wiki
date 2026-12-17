@@ -4,6 +4,7 @@ name: Living Darkness Mastery
 tier: advanced
 tags:
   - shadow
+summary: "Make empowered shadow lurk cost 0 SP, refund unused lurking surprise SP, or spend +2 SP to split off a full-stat, half-HP shadow double sharing your resources."
 ---
 
 You gain the following options:

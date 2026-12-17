@@ -2,6 +2,7 @@
 id: akashic-warrior
 name: Akashic Warrior (Fighter Archetype)
 tags: []
+summary: "Fighter archetype that trades bonus feats and bravery for an essence pool, akashic feats, and essence-fortified armor."
 ---
 
 Blending sweat and steel with akashic power, the akashic warrior is a pillar of the battlefield, adding a supernatural edge to his weapons and armor while fearlessly shrugging off darksome spells that might seek to turn him from his course.

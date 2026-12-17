@@ -5,6 +5,7 @@ sphere: telekinesis
 dualSphere: death
 tags: []
 tier: feat
+summary: "Add your Poltergeist penalty as a bonus on Telekinetic Maneuver CMB checks against creatures suffering from your Poltergeist effect."
 ---
 
 Every mistake your foes make brings them closer to your service.

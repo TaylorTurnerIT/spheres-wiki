@@ -4,7 +4,7 @@ name: "Improved Bottled Lightning"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Fire a 20-ft touch bolt (DC 25) dealing 1d8 + 1d8/2 ranks electricity to target and 1 + ranks sonic to all creatures in the line."
 ---
 
 **Craft DC:** 25

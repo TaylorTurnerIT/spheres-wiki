@@ -6,6 +6,7 @@ tags: []
 alters:
   - raveler-blended-training
   - raveler-bonus-feats
+summary: "Tie dissident strife attunement to woven versus unwoven ravels and gain strife dedication at 4th, devotion at 14th, and nuances at 8th, 16th, 20th."
 ---
 
 The ravelbound gains the dissonant heart, struggle, and strife class features of a dissident of their raveler level. Rather than using attunement steps as a dissident, a ravelbound's current attunement is tied to the number of ravels they have woven or unwoven

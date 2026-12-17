@@ -4,8 +4,7 @@ name: Compounding Arsenal, Greater
 tags:
   - gizmo
 tier: feat
-summary: Combine properties from multiple weapons in your prosthetic arsenal and
-  designate a compounded weapon as a swift action.
+summary: "Combine properties from multiple weapons in a prosthetic arsenal and designate a compounded weapon as a swift action (or free with a battery)."
 ---
 
 **Prerequisites:** Tinker associated skill 15 ranks, Tinker sphere ((augmentation) package, Arsenal Set), Compounding Arsenal. 

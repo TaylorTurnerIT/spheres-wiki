@@ -6,6 +6,7 @@ tags:
   - "assist"
   - "rapport"
   - "utility"
+summary: "Aid Knowledge or Lore checks as a free off-turn action, sharing results and granting 1 extra piece of info when aiding a rapport ally."
 ---
 
 Whenever a creature attempts a Knowledge or Lore check, you can use the aid another action to improve the check as a free action usable outside of your turn–you must be aware of the ally’s check to attempt to aid it, and doing so requires them to be able to perceive you.

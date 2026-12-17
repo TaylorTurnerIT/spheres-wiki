@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "function"
   - "gear"
+summary: "Replicate alchemical weapons up to Craft DC 15 + ranks, or add a +10 DC 1d6 splash weapon function with +1 upgrade per 3 ranks."
 ---
 
 Your trinkets can replicate alchemical weapons, such as fireworks, grenades, etc., as long as the Craft DC of such an item does not exceed 15 + 1 per rank in this package's associated skill. These items function as the normal alchemical item, except that the DC is equal to your Artifice sphere DC.

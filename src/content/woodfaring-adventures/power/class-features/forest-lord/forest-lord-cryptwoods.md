@@ -4,6 +4,7 @@ name: "Cryptwoods"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Defines cryptwoods, magically altered forest terrain of 1-500 mile diameter with 1-3 planar-like manifestations and creature templates."
 ---
 
 Of all the places to be found on the planet’s surface, none are more terrible than the cryptwoods. ‘Cryptwood’ is not a type of terrain, but is instead an augmentation of terrain; cryptwoods can be found dotting the world, and mark locations where the normal rules of reality don’t apply.

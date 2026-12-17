@@ -4,6 +4,7 @@ name: "Sorcerer's Scourge"
 tier: "advanced"
 tags:
   - "toxin"
+summary: "Replace poison fatigue with a -1 caster level penalty, adding +1 on two consecutive failed saves and +2 on three and each thereafter."
 ---
 
 **Prerequisites:** Craft (alchemy) 5 ranks, Alchemy sphere (Witchbane).

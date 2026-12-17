@@ -2,6 +2,7 @@
 id: weird-witch
 name: Weird Witch (Witch Archetype)
 tags: []
+summary: "Witch archetype that binds spirits from a chosen constellation directly to her familiar's soul up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A weird witch may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the weird witch must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A weird witch begins play having completed all four Knowledge Tasks for one 1st-level spirit of her choice that belongs to her chosen constellation (see soul-bound familiar).
@@ -20,7 +21,7 @@ The familiar uses its master's ability modifiers in place of its own when determ
 
 This ability modifies witch's familiar.
 
-**Tunneled Patron:** At 1st level, when a weird witch gains her familiar, she must also select a patron from the list of [occult patrons](http://spheresofpower.wikidot.com/pm-witch-options#toc10). She may only seal pacts with spirits belonging to her chosen patron's constellation. All other constellations are barred to her.
+**Tunneled Patron:** At 1st level, when a weird witch gains her familiar, she must also select a patron from the list of [occult patrons](/pact-magic/articles/pm-witch-options/#occult-patrons). She may only seal pacts with spirits belonging to her chosen patron's constellation. All other constellations are barred to her.
 
 At 2nd level, and every two levels thereafter, a weird witch's occult patron adds new spells to a witch's list of spells known. These spells are also automatically added to the list of spells stored by the familiar. The spells gained depend upon the patron chosen. Each patron is listed by its constellation, though often times its actual name corresponds to an actual occult spirit belonging to that constellation. Its actual name is up to the GM and the weird witch to decide.
 

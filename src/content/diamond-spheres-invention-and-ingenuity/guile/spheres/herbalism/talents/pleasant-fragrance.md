@@ -7,6 +7,7 @@ tags:
   - "tincture"
   - "tonic"
   - "utility"
+summary: "Aroma (2 herbs/1 sweet, 1 hr) grants +2 (+1/5 ranks) Diplomacy/impressive display and forces Will save or non-hostiles become impressed, plus twists."
 ---
 
 **Cost:** 2 herbs or 1 sweet herb

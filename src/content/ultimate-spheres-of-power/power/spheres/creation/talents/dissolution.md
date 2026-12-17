@@ -3,6 +3,7 @@ id: "dissolution"
 name: "Dissolution"
 tier: advanced
 tags: ["alter"]
+summary: "Spends 1 SP with Destroy to disintegrate a 10-ft cube of unattended matter, or 2 SP total on attended/magic objects or creatures for 2d6/CL damage (Fort partial)."
 ---
 
 **Prerequisites:** Creation sphere (Potent Alteration).

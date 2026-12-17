@@ -3,6 +3,7 @@ id: cooperating-purring
 name: Cooperating (Purring)
 tags:
   - purring
+summary: "When you begin the cooperating purr, choose a teamwork feat you have; allies starting their turn in your aura gain it for 1 round even if unqualified."
 ---
 
 **Prerequisite:** Any one teamwork feat.

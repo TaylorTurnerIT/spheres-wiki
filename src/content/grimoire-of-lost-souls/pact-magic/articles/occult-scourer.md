@@ -2,11 +2,12 @@
 id: occult-scourer
 name: Occult Scourer (Warpriest Archetype)
 tags: []
+summary: "Warpriest archetype trading blessings and sacred weapon features for the exorcism inquisition and an anti-occult order."
 ---
 
 **Class Skills:** Remove Knowledge (engineering) (Int) from the warpriest's list of class skills.
 
-**Inquisition:** At 1st level, an occult scourer gains the [exorcism inquisition†](http://spheresofpower.wikidot.com/pm-inquisitor-inquisitions). He uses his warpriest level as his effective inquisitor level when determining the effects of this inquisition.
+**Inquisition:** At 1st level, an occult scourer gains the [exorcism inquisition†](/pact-magic/articles/pm-inquisitor-inquisitions/). He uses his warpriest level as his effective inquisitor level when determining the effects of this inquisition.
 
 This ability replaces blessings.
 

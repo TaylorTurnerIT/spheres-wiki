@@ -3,6 +3,7 @@ id: "determined-end"
 name: "Determined End"
 tier: advanced
 tags: []
+summary: "Disintegrates corpses or foes you drop to 0 hp or less to fine ash (Fortitude negates if living), and lets you use Corpse Manipulation as a free action on a kill."
 ---
 
 **Prerequisites:** Death Sphere (Corpse Manipulation)

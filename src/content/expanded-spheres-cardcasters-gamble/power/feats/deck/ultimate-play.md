@@ -6,7 +6,7 @@ tags:
   - deck
   - drawback
 tier: feat
-summary: "Your Aristeia feats count as Deck Feats for granting Deck Manipulations, and while in Aristeia, you can create a magic sphere effect from playing a card as a free action once per round."
+summary: "Your Aristeia feats count as Deck feats for Deck Manipulations, and in Aristeia you can play a card to cast a sphere effect as a free action once per round."
 ---
 
 **Prerequisites:** Card Casting

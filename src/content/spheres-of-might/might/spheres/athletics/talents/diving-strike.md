@@ -5,7 +5,7 @@ tier: "basic"
 tags:
   - "fly"
   - "leap"
-
+summary: "Charge from above to add falling damage (max 1d6 per Acrobatics/Fly rank) on a hit and reduce your fall by 10 feet, or fall prone on a miss."
 ---
 
 You may charge an enemy by rapidly descending from above them (such as when jumping out of a tree or deliberately entering a fall while flying or gliding). You may fly above the target or use the Acrobatics skill to leap as part of this charge.

@@ -3,6 +3,7 @@ id: "retarget-magic"
 name: "Retarget Magic"
 tier: "advanced"
 tags: []
+summary: "Use Splinter Magic to move an effect (including single-target permanent ones) to a new target instead of copying it, or randomly as a mishap."
 ---
 
 **Prerequisites:** Associated skill 15 ranks, Spellhacking sphere (Splinter Magic).

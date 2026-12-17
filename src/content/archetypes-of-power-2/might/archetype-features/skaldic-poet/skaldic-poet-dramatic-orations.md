@@ -5,6 +5,7 @@ archetypeId: skaldic-poet
 level: 1
 tags:
   - extraordinary
+summary: "Spend ardour (1+ variable, or 1 to 3 fixed) as free, immediate, or swift actions (1/rd each) to buff ally AC, saves, attacks, focus, or movement."
 ---
 
 The skaldic poet is both a performer and a fighter, making him an inspiration to his allies.

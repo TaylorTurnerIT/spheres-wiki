@@ -5,6 +5,7 @@ className: "technician"
 featureId: "technician-base-forms"
 tags: []
 requires: "Mechanical Insight"
+summary: "Seats a pilot (full-round action to enter/exit) to control the invention using its physical stats and shield the pilot from weapon-like attacks until 0 hp."
 ---
 
 The invention is designed to sit one creature (the pilot) who controls the invention's movements from the inside. The pilot must be the same size or smaller than the invention.

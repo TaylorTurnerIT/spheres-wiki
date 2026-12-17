@@ -4,6 +4,7 @@ name: Battery
 tier: basic
 tags:
   - gadget
+summary: "Craft a battery holding charges equal to practitioner modifier that attaches as a swift action and drains before the host device's charges."
 ---
 
 You create a gadget which can be used to power other technological devices you possess (including other gadgets you or someone else creates). Unlike other gadgets, a battery does not need to be activated to be used or have charges allocated to it from a charge pool. Instead, the battery is crafted already containing a number of charges equal to your practitioner modifier (minimum 1). You may completely recharge a battery as part of the time used to replenish charges by spending an additional minute to recharge the battery itself. You may attach this battery to a technological device (such as a gadget) as a swift action.

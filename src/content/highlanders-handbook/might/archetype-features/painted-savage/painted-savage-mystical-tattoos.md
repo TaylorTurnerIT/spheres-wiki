@@ -10,6 +10,7 @@ replaces:
   - pf1e-tireless-rage
 tags:
   - spell-like
+summary: "Activate swift-action +2 (+2/3 levels, max +10) physical boosts and self-only Enhancement talents (from 4th) for Con mod rounds (1 min for 5 stamina)."
 ---
 
 A painted savage is recognized by the full-body tattoos that she has inked on her body. While many of the tattoos are purely decorative, others have mystical power to them. At 1st level the painted savage gains the ability to unlock certain tattoos granting herself increased strength, speed, and endurance. As a swift action, the painted savage may grant herself a +2 bonus to either her Strength, Dexterity, or Constitution score for a number of rounds equal to her Constitution modifier, or for 1 minute if the painted savage spends 5 points from her stamina pool when activating the ability.

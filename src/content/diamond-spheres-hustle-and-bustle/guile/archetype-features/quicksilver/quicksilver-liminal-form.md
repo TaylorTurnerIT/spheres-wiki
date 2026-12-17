@@ -7,6 +7,7 @@ tags:
 replaces:
   - bravo-careful-footwork
   - bravo-sudden-shift
+summary: "Spends 20% extra dodge pool on cunning celerity at 3rd level to create a movable decoy you can swap with as a swift action, or immediate at 9th with 20% miss."
 ---
 
 At 3rd level, whenever the quicksilver avoids an attack using his cunning celerity ability, he can spend an additional 20% from his dodge pool to create a decoy, as per a defensive decoy from the Decoy Illusion sphere talent, using his bravo level as his effective caster level (although it is a supernatural effect).

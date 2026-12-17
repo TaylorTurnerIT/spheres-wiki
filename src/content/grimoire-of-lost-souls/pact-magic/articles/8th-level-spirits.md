@@ -2,6 +2,7 @@
 id: 8th-level-spirits
 name: 8th Level Spirits
 tags: []
+summary: "Summoning rules, granted abilities, signs, and vestigial bonds for three 8th-level pact spirits."
 ---
 
 ## Ahnel Soltanis: The Astral Seeker

@@ -2,6 +2,7 @@
 id: generation-traditions
 name: Generation Traditions
 tags: []
+summary: "Roleplaying and worldbuilding system of long-term cultural drawbacks and boons for characters and communities."
 ---
 
 In fiction, it is common for characters or communities to possess unique traits that do not necessarily tie into their capacity to adventure but nonetheless form an integral part of their culture or personal journey. The eternal life of Tolkien's elves does not grant Legolas any special combat abilities, nor does Mass Effect's genophage have any effect on Wrex's viability in gameplay, but these issues are nonetheless important to understanding an elf or krogan character and their perspective on the world.

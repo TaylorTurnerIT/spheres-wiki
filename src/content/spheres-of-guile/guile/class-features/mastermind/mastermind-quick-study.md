@@ -3,6 +3,7 @@ id: "mastermind-quick-study"
 name: "Quick Study (Ex)"
 level: 6
 tags: []
+summary: "Prepares key modifier feats/skill talents, and 1/day spends 10 minutes to gain one for 1 hour (sharing teamwork feats with allies)."
 ---
 
 At 6th level, the mastermind learns to pick up whatever ability is needed. When the mastermind gains this ability, they choose a total number of feats and skill talents equal to their key ability modifier. They must qualify for each one.

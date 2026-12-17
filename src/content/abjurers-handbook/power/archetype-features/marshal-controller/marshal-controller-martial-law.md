@@ -3,6 +3,7 @@ id: "marshal-controller-martial-law"
 name: "Martial Law"
 level: 1
 tags: []
+summary: "Draw an attack of opportunity (usable across patrol) whenever an enemy violates or attempts to dispel one of your wards."
 ---
 
 For the marshal controller, the wards he creates are more than magical effects, they are rules to be obeyed. When an enemy violates the ward, they draw an attack of opportunity from the marshal controller. If his patrol ability is active, he may respond to this attack of opportunity as he would if it occurred in his threatened area.

@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - mageknight-resist-magic-ex
+summary: "Gain a virtue at 1st level and every 4 levels thereafter to enhance mystic wards and intercepting attacks, replacing resist magic."
 ---
 
 The strength of the mystic ward is modified by the wardmage's virtues. The wardmage receives one virtue at 1st level and an additional virtue every 4 wardmage levels beyond that. She may choose from the following virtues:

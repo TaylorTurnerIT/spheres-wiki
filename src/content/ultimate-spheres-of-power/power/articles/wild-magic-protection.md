@@ -3,6 +3,7 @@ id: "wild-magic-protection"
 name: "Protection Wild Magic Table"
 tags: 
   - "wild-magic"
+summary: "Provides a d100 table of random wild magic outcomes triggered by Protection sphere effects."
 ---
 
 Roll **1d100** on the table below when a wild magic event is triggered by a [Protection sphere](@sphere:protection) effect. See [Wild Magic](@article:wild-magic) for complete wild magic rules.

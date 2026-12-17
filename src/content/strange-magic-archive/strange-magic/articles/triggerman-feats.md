@@ -2,6 +2,7 @@
 id: triggerman-feats
 name: Triggerman Feats
 tags: []
+summary: "Lists feats for triggermen that enhance called shots, dragoon clips, moxie pools, and firearm styles."
 ---
 
 ## Called Shot Ricochet

@@ -3,6 +3,7 @@ id: "agent-agility"
 name: "Agility"
 featureId: "agent-ploy"
 tags: []
+summary: "Gain Athletics, discerning strike while moving/climbing/swimming/flying, +20 ft (+10 at 12th/16th/20th) speed, ally packages, and leverage clue."
 ---
 
 The agent specializes in mobility and the use of terrain to their advantage.

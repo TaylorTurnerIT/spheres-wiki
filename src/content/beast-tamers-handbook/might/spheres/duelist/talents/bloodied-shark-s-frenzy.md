@@ -3,6 +3,7 @@ id: "bloodied-shark-s-frenzy"
 name: "Bloodied Shark’s Frenzy"
 tier: "basic"
 tags: []
+summary: "Gain scent for bleeding or <=50% HP foes, and expend focus as a free action for +1 (+1 per 6 BAB) attack/damage vs them (-1 vs others)."
 ---
 
 You channel the shark, harnessing your bloodlust.

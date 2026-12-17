@@ -3,6 +3,7 @@ id: "daevics-tradition"
 name: "Daevic's Tradition"
 tier: "advanced"
 tags: ["tradition"]
+summary: "Learn every veil on the daevic veil list and optionally replace any previously known daevic veils with other veils of your choice."
 ---
 
 **Prerequisites:** Caster level 5th

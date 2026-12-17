@@ -3,6 +3,7 @@ id: community-resources
 name: "Community Resources"
 type: article
 tags: []
+summary: "Collects community links, guides, and official Discord servers for Spheres of Power and related systems."
 ---
 
 Discords, forums, tools, and community links for Spheres of Power and related systems.

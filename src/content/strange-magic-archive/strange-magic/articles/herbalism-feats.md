@@ -2,6 +2,7 @@
 id: herbalism-feats
 name: Herbalism Feats
 tags: []
+summary: "Lists feats for herbalists, gourmends, naturalists, entomologists, and geologists to enhance foraging and cooking."
 ---
 
 ## Arthropod's Spite

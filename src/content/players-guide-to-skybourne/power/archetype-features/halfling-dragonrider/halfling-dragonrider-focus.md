@@ -8,6 +8,7 @@ replaces:
   - "pf1e-mount"
   - "pf1e-order"
 tags: []
+summary: "Spend a standard action (move at 2nd, swift at 8th, free at 15th) within close range to establish mental focus so your dragon companion takes full-round actions."
 ---
 
 However, despite the powerful bond between them, seamlessly blending the actions of a dragon and its rider is difficult. No matter how much a dragon companion wants to obey its rider, a dragon's nature leads it to often initiate its own plan, only to realize its plan is different than that of its rider, causing it to stop its actions halfway through so it doesn't take a radical action that would surprise its ally. This can result in the dragon doing very little but fly around, even in a pitched battle. To avoid this, a halfling dragon rider and dragon companion must establish a mental focus.

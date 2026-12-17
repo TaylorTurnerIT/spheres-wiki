@@ -5,6 +5,7 @@ level: 7
 tags: ["extraordinary"]
 replaces:
   - commander-logistic-specialty
+summary: "At 7th level, spend a move action 1/day (+1 per 6 levels after 7th) to gain a courtier (no body doubles) for 1 hour/level at 1/2 effective kingking level."
 ---
 
 At 7th level, as a move action, the courtly tactician may gain the benefits of a single kingking courtier for 1 hour per courtly tactician level (excluding body doubles). The courtly tactician may use this ability once per day, plus 1 additional time every 6 levels thereafter. If the courtly tactician uses this ability to select a courtier while already benefiting from this ability, the previous selection is lost (and any related benefits end).

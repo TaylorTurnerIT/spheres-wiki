@@ -3,6 +3,7 @@ id: "disenchanting-diatribe"
 name: "Disenchanting Diatribe"
 tier: "advanced"
 tags: []
+summary: "Use Linguistics loopholes on any Will-save spell (+4 insight if mind-affecting), or spend 1 min and 2 leverage/target at 10 ranks to end curses."
 ---
 
 **Prerequisites:** Linguistics 5 ranks, Communication sphere (Mental Loophole).

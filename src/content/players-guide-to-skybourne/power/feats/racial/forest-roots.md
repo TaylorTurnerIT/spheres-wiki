@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Spend a full-round action (losing Dex to AC and provoking AoOs) to gain 50-foot radius tremorsense for objects within Medium range in soil terrain."
 ---
 
 Focusing deeply and setting yourself down into the dirt, you can use the woods around you to sense the world at range.

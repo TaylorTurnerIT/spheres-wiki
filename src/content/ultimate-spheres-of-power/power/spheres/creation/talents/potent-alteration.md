@@ -3,6 +3,7 @@ id: "potent-alteration"
 name: "Potent Alteration"
 tier: basic
 tags: []
+summary: "Boosts Destroy/Repair to 1d6+CL and lets you spend 1 extra SP to affect magic/attended objects (Will negates) or constructs (unwilling targets get Fort half/negate)."
 ---
 
 Increase the amount of damage dealt or damage healed when you use your Destroy or Repair ability to 1d6 + your caster level.

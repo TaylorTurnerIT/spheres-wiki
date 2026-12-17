@@ -4,6 +4,7 @@ name: Commanding Presence
 edition: original
 tags:
   - general
+summary: "Command two crews at once instead of one, as long as both crews can still see or hear you."
 ---
 
 **Prerequisites:** 3rd level.

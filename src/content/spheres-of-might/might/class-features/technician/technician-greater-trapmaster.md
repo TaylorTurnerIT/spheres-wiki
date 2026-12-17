@@ -3,6 +3,7 @@ id: "technician-greater-trapmaster"
 name: "Greater Trapmaster (Ex)"
 level: 11
 tags: []
+summary: "Reduces Disable Device time by 3 steps at 11th level and dispels magic (DC 11 + CL) or suppresses items for 1d4 rounds by touch."
 ---
 
 At 11th level, all uses of the Disable Device skill have their required time decreased by 3 steps instead of 2, to a minimum of a swift action.

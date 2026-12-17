@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-discipline-spells
+summary: "Gain Occultism sphere at 1st level plus a swappable bonus Occultism talent every 4 levels from 4th onward, replacing discipline spells."
 ---
 
 At 1st level, the esper gains the Occultism sphere as a bonus skill sphere.

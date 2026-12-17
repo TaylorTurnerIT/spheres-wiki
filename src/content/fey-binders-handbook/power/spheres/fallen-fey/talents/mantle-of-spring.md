@@ -3,6 +3,7 @@ id: "mantle-of-spring"
 name: "Mantle of Spring"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to grow a touched plant or plant creature (Will negates) or sprout difficult terrain as you walk (1 SP for 1 minute/CL duration)."
 ---
 
 You may activate the following abilities as fey-blessings:

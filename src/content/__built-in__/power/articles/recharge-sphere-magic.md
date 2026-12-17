@@ -2,6 +2,7 @@
 id: "recharge-sphere-magic"
 name: "Recharge Sphere Magic (Beta)"
 tags: []
+summary: "Unofficial beta variant rule adapting Unearthed Arcana recharge magic cooldowns to Spheres of Power casting."
 ---
 
 **Important Wiki Note:** These are **not** official rules. Drop Dead Studios (Spheres of Power's creator) did not write these and does not endorse them. They probably don't even know these exist, so please do not ask them for clarification if you have questions. Use your own best judgment instead. These rules are being *unofficially tested* as an adaption of the Recharge Magic rules found in *Unearthed Arcana*, and using them could have highly unpredictable effects on Spheres' otherwise excellent game balance. In addition, the rules here may change at any time as they are tested further. Please do not use these rules in your game unless you fully understand the potential consequences of doing so. Notably, the Recharge Sphere Magic rules somewhat favor generalists, and may impose added difficulty on those who specialize in one or two spheres.

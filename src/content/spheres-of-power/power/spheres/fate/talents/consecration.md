@@ -3,6 +3,7 @@ id: "consecration"
 name: "Consecration"
 tier: base
 tags: []
+summary: "Create a 20-foot aura as a standard action; Serendipity gives allies +1 luck to attacks, saves, and checks while concentrating, or 1 SP for 1 round/CL."
 ---
 
 As a standard action, you may affect a 20 ft radius centered on you with a consecration. This aura moves as you do. When you gain the Fate sphere, you gain the following consecration:

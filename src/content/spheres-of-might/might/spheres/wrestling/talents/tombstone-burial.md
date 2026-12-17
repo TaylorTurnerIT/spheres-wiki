@@ -3,7 +3,7 @@ id: "tombstone-burial"
 name: "Tombstone Burial"
 tier: "advanced"
 tags: []
-
+summary: "Use Earth-Shattering Slam to drive the target 5 ft. per 5 BAB underground, suffocating them while entangled."
 ---
 
 **Prerequisites:** Berserker sphere, Shatter Earth, Wrestling sphere, Earth-Shattering Slam, base attack bonus +10.

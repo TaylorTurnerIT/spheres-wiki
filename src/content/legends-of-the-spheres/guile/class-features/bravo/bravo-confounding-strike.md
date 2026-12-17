@@ -3,6 +3,7 @@ id: "bravo-confounding-strike"
 name: "Confounding Strike (Ex)"
 level: 1
 tags: []
+summary: "Requires martial focus to force a Will save as an immediate action on a hit/maneuver, inflicting uncertain (shocked at 7th) for 1 + 1/4 levels rounds."
 ---
 
 *The bravo is capable of instilling brief—yet powerful—moments of uncertainty and doubt in those that he wishes to catch off guard.*

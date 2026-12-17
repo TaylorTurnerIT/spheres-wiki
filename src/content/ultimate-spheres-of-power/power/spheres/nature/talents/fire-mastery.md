@@ -3,6 +3,7 @@ id: "fire-mastery"
 name: "Fire Mastery"
 tier: basic
 tags: ["fire", "geomancing"]
+summary: "Gain Alter Light (change fire light), Extinguish (1 SP to put out fires), and Reflash (immediate action to relight a fire in a 15-ft. burst without SP)."
 ---
 
 You gain a number of ways of expressing mastery over fire. You gain the following geomancing abilities:

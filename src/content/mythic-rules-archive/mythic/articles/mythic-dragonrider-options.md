@@ -2,6 +2,7 @@
 id: mythic-dragonrider-options
 name: Mythic Dragonrider Options
 tags: []
+summary: "Eleven mythic class feature options for the dragonrider class, empowering bonded dragon steeds, senses, and dragonform."
 ---
 
 The dragonrider class can be located in The Genius Guide to the Dragonrider, from Rogue Genius Games, and can also be found online at d20pfsrd.com. The mythic dragonrider is linked to the power of a mighty dragon in thought, mind, and soul.

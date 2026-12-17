@@ -3,6 +3,7 @@ id: "advisor-infiltration-tailored-advice"
 name: "Infiltration (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Adds trap-like locks and 11th-level alarms to your base, while letting allies create diversions, add +3+ to Stealth DCs, and gain +3+ to Disable Device and dirty tricks."
 ---
 
 **Base of Operations:** The entrances and relevant storage containers of the advisor’s base of operations possess specially crafted locks which take twice as long to open, have a Disable Device DC equal to 10 + the advisor’s Disable Device modifier, and if an attempt to open one of these locks fails, the tools used become broken and causes all creatures within 60 feet of the lock to become audibly alerted to the attempt (in addition to immediately waking up if they were asleep).

@@ -3,6 +3,7 @@ id: "illusionary-sound"
 name: "Illusionary Sound"
 tier: basic
 tags: ["sensory", "sound"]
+summary: "Add sounds (up to 4 humans/CL in volume) to illusions, or use a trick to create ambient noise or throw your voice within range."
 ---
 
 You may add whatever sounds you desire to an illusion. You cannot make more sound than four normal humans per caster level could make. (A horde of rats running and squeaking is equal to eight humans running and shouting. A roaring lion is equal to the noise from 16 humans, while a roaring dragon is equal to the noise from 32 humans.)

@@ -2,6 +2,7 @@
 id: the-master-thief
 name: The Master Thief
 tags: []
+summary: "First-level human technician sample character build using Barrage, Fencing, and traps."
 ---
 
 The Master Thief is a first-level sample character for Spheres of Might, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below.

@@ -3,6 +3,7 @@ id: "fusion"
 name: "Fusion"
 tier: advanced
 tags: []
+summary: "Spend 1 SP to merge two adjacent creatures into one body combining hit points and primary stats with secondary physical bonuses."
 ---
 
 **Prerequisites:** Alteration sphere (Mass Alteration), caster level 5th.

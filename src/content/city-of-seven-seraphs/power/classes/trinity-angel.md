@@ -33,6 +33,7 @@ classSkills:
   - Knowledge (arcana)
   - Perception
   - Spellcraft
+description: "Crystalline Everlasting Dawn prestige warrior combining veilweaving, astral armor, and casting or manifesting."
 ---
 
 **Note:** This content is from Lost Spheres Publishing and is not official Spheres content. It is intended to be used within the framework of the City of 7 Seraphs.

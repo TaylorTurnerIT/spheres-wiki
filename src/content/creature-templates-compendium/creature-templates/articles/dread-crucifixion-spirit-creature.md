@@ -2,6 +2,7 @@
 id: dread-crucifixion-spirit-creature
 name: Dread Crucifixion Spirit Creature (CR +3)
 tags: []
+summary: "Acquired CR +3 template for vengeful ghostly remains of executed creatures bearing spectral stigmata."
 ---
 
 Like normal crucifixion spirits (see *Tome of Horrors Complete* by Frog God Games), dread crucifixion spirits are the ghostly remains of living beings executed through crucifixion. Their souls or spirits having not entirely departed the Material Plane, have risen to seek vengeance on the living, particularly on clerics or other divine spellcasters whom they blame for forsaking them and allowing them to die in such ghastly manners.

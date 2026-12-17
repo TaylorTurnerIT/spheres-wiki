@@ -6,7 +6,7 @@ dualSphere: war
 tags:
   - champion
 tier: feat
-summary: "Treat creatures affected by your performance as if inside a totem's radius."
+summary: "Combine Performance with War totems, mandates, and momentum, or with Gladiator demoralize checks and immediate-action boasts."
 ---
 
 **Prerequisite:** Performance sphere; either the Gladiator sphere or War sphere.

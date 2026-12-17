@@ -2,6 +2,7 @@
 id: "rituals"
 name: "Rituals"
 tags: []
+summary: "Original Spheres of Power rules for slow-cast ritual magic, ritual books, spell conversion, and samples."
 ---
 
 Rituals are magical formulae that allow a caster to create a magical effect of their choosing through a combination of chanting, gesturing, and the use of magical focuses and ingredients. While sphere abilities are fueled by spell points and often take no longer than a standard action, rituals may take minutes, hours, or even days to perform, often requiring the use of a magical laboratory or temple and the expenditure of rare components.

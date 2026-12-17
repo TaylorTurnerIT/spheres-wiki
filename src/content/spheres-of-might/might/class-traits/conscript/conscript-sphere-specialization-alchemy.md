@@ -4,6 +4,7 @@ name: "Alchemy Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Aim missed splashes and grant temp HP from overhealing at 3rd, double prepared formulae and +1 poison DC at 8th, and double splash areas with free-action poison at 20th."
 ---
 
 **Chemical Specialization (Ex):** Starting at 3rd level, whenever the conscript throws an alchemical splash weapon and misses, he may select the square in which the splash weapon lands rather than rolling. Whenever an alchemical item created by the conscript would heal a creature's hit points, any healing in excess of the creature's maximum hit points is applied as temporary hit points that last for 1 hour per conscript class level.

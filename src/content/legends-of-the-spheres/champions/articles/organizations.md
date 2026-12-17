@@ -2,6 +2,7 @@
 id: "organizations"
 name: "Organizations"
 tags: []
+summary: "Consolidated rules for factions, guilds, and schools, covering membership, fame, prestige points, and Spheres of Guile."
 ---
 
 ## Factions, Guilds, and Schools

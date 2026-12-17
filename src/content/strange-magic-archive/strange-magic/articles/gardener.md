@@ -2,6 +2,7 @@
 id: gardener
 name: Gardener
 tags: []
+summary: "Details the gardener archetype, which spends green thumb points to infuse cultivation pots with rare earths."
 ---
 
 Gardeners have the following class features:

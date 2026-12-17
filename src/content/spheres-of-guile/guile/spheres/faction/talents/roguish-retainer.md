@@ -4,6 +4,7 @@ name: "Roguish Retainer"
 tier: "basic"
 tags:
   - "retainer"
+summary: "Requisition a sneak or trickster noncombatant retainer for 1-2 authorizations to spy, steal, create diversions, or smuggle items."
 ---
 
 You can requisition a spy, diplomat, con artist, interrogator, scout, guild thief, private snoop, or other stealthy character as your retainer, using either the sneak or trickster profession. If the retainer steals anything, they keep it unless you purchase it from them for 90% its market price.

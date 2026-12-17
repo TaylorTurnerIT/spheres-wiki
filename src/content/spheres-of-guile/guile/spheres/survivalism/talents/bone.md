@@ -4,6 +4,7 @@ name: "Bone"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine DC 20 bones for +2 + 1/4 ranks Intimidate (2x vs type, shaken 3+ rds -> frightened 1 rd) or a talisman stripping fear immunity (Will negates)."
 ---
 
 **Refinement DC:** 20

@@ -2,6 +2,7 @@
 id: sobek
 name: Sobek
 tags: []
+summary: "River-dwelling reptilian humanoid race with innate akashic affinity, lore, and racial traits."
 ---
 
 The sobek are a race of reptilian humanoids who prefer to live near areas of running water. They are proud and fierce creatures, as at home in the rivers of their native lands as they are fighting in the plains or dunes. The sobek are a young race, and nearly all of them are born with some facility for manipulating the mysterious force known as akasha.

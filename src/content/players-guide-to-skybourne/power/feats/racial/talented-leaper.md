@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Divide Acrobatics checks by 2 instead of 4 for vertical jump height (or 1 with a similar ability), still capped by movement."
 ---
 
 Your uncannily strong legs can send you soaring through the air.

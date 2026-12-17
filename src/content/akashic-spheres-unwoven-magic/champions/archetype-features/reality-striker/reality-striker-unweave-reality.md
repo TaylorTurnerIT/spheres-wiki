@@ -7,6 +7,7 @@ tags:
 alters:
   - raveler-blended-training
 mutuallyExclusive: false
+summary: "Standard action at 2nd fires ranged touch bursts or weapon strikes adding 1d6 (+1d6/3 levels) damage ignoring DR and resistances, plus extra attacks at 8th/15th."
 ---
 
 At 2nd level, the reality striker has learned to utilize their ability to weave and unweave magic offensively to unweave the very magic that makes up objects and creatures. The reality striker may use this ability in one of two ways, an unweaving burst or an unweaving strike.

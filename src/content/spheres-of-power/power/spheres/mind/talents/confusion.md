@@ -3,6 +3,7 @@ id: "confusion"
 name: "Confusion"
 tier: basic
 tags: ["charm"]
+summary: "Confuse a target for 1 round (Will negates); greater lasts 1 min/CL, and powerful also imposes -2 CL and -4 to all mental ability scores."
 ---
 
 You may unravel a creature's mind and make them behave erratically.

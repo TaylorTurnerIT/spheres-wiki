@@ -4,8 +4,7 @@ name: Sign of Devotion
 tags:
   - rune
 tier: feat
-summary: Delay a rune from darkening until the end of the round while
-  maintaining martial focus, allowing both abilities.
+summary: "While maintaining martial focus, prevent a used rune from darkening until the end of the round so you can use its other ability."
 ---
 
 **Prerequisite:** Runes class feature, runesinger level 4.

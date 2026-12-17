@@ -5,6 +5,7 @@ sphere: nature
 dualSphere: alteration
 tags: []
 tier: feat
+summary: "Imbue a target with a spirit talent when using shapeshift on it, counting against the maximum number of shapeshift traits granted."
 ---
 
 **Prerequisites:** Alteration sphere, Nature sphere.

@@ -2,6 +2,7 @@
 id: dealer-wildcard
 name: Dealer (Wildcard)
 tags: []
+summary: "Describes the dealer wildcard archetype, which deals face-up least portents for allies to play on their own."
 ---
 
 Once a connection is made to the fate of all things, the ability to manipulate it is purely instinctual, though the magnitude of one's ability to manipulate causality is indeed a function of one's affinity with the process as a whole. Nevertheless, a connection, any connection, guarantees some level of instant skill in the realm of cartomancy. Wildcards who capitalize on this truth and pass around their powers to anyone who will reach out and grab them are known as dealers.

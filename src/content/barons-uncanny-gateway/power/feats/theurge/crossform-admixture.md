@@ -5,6 +5,7 @@ sphere: destruction
 tags:
   - theurge
 tier: feat
+summary: "Apply blast types and admixture talents from other traditions, using all their boons and drawbacks and raising the save DC by 1 per extra tradition."
 ---
 
 **Prerequisites:** Destruction sphere (Admixture), caster level 1st or higher with at least two casting traditions

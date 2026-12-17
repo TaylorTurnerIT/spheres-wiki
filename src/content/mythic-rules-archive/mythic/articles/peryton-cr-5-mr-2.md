@@ -2,6 +2,7 @@
 id: peryton-cr-5-mr-2
 name: Peryton (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic magical beast with bleeding gore, hearteater, shadow mark, and horrific criticals."
 ---
 
 This creature has a stag's body, a hawk's wings and talons, and the head of a slavering wolf with a rack of sharp antlers on its brow.

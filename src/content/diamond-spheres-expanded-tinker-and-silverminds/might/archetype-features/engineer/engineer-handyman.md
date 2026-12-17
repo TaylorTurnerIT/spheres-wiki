@@ -7,6 +7,7 @@ alters:
   - scholar-advanced-medical-training
   - scholar-expert-medical-training
   - scholar-medical-training
+summary: "Use Tinker's associated skill for medical training at half HP restored to living creatures, and repair constructs or unattended objects (removing broken condition)."
 ---
 
 At 1st level, the engineer may use their Tinker sphere associated skill in place of the Heal skill when using the medical training class feature. The engineer's medical training class feature restores half as many hit points when used on a living creature.

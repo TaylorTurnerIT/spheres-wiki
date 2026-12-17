@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-well-versed
+summary: "From 2nd level, after resting to regain SP, choose one magic or combat sphere to use class level for its CL or BAB, replacing well-versed."
 ---
 
 The growling marauder has access to old stories and secret histories that can enhance his martial power and spell casting.

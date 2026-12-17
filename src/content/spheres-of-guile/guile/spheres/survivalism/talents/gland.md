@@ -4,6 +4,7 @@ name: "Gland"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine a DC 20 10-ft splash gland dealing 1d6 + 1d6/2 ranks energy damage (Potency: d8s or 20-ft cone/40-ft line) or a 3-charge retaliatory talisman."
 ---
 
 **Refinement DC:** 20

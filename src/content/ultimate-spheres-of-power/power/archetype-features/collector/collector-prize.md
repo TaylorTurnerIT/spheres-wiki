@@ -7,6 +7,7 @@ replaces:
   - armorist-bound-equipment-su
 tags:
   - supernatural
+summary: "Bond equipment for 8 hours as prizes with +1 enhancement per 3 levels (max +6), withdrawing or recalling them as a swift action for 0 SP."
 ---
 
 The collector may spend 8 hours bonding with a piece of equipment to claim it as her prize. A collector's prize must be stored in her extradimensional storage. The collector may claim up to 50 pieces of ammunition as a single prize. Withdrawing or donning a prize from her extradimensional storage is always a swift action.

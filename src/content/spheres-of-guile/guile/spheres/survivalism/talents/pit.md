@@ -4,6 +4,7 @@ name: "Pit"
 tier: "basic"
 tags:
   - "ground"
+summary: "Dredge half as many cubes down into a 10-ft pit (+5 ft per 5 ranks, Reflex negates fall) with optional +5-minute camouflage (DC 10 + mod, -2 save)."
 ---
 
 You create a pitfall that is usually obscured using brush or other parts of the environment. When you create this dredged area, you can dredge in cubes, not squares (but only to go downwards), and you halve the normal amount of cubes you can normally dredge. The maximum depth you can reach is 10 feet, plus an additional 5 feet per 5 ranks in the associated skill you possess.

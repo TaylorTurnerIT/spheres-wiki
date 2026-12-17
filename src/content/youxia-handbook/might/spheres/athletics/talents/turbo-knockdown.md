@@ -3,6 +3,7 @@ id: "turbo-knockdown"
 name: "Turbo Knockdown"
 tier: "advanced"
 tags: []
+summary: "Combine Mobile Striker and Whirlwind Knockdown to attack any foes threatened during movement at the end, halving the penalty at +15 BAB."
 ---
 
 **Prerequisites:** Athletics sphere (Mobile Striker), Lancer sphere (Whirlwind Knockdown), base attack bonus +10.

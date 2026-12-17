@@ -3,6 +3,7 @@ id: "undying"
 name: "Undying"
 tier: advanced
 tags: ["aegis"]
+summary: "Spend 1 extra SP when creating a Deathless aegis to add immunity to energy drain and negative energy, suppressing existing negative level penalties."
 ---
 
 **Prerequisites:** Protection sphere (Deathless (aegis)), caster level 7th.

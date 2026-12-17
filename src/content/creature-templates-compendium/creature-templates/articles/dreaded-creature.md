@@ -2,6 +2,7 @@
 id: dreaded-creature
 name: Dreaded Creature (CR +2)
 tags: []
+summary: "CR +2 template embodying pure terror with frightful presence, fear immunity, and magic-suppressing wounds."
 ---
 
 These creatures embody the nature of terror; they are by far the most feared monsters in the realm entire. They make throne rooms go deathly quiet when they enter. They can make fools falter, plucky heroes despair and dwarven defenders sweat. The mere appearance of a dreaded creature can rout an entire army. They have a dark reputation for killing or wounding even the strongest of heroes, wounds and deaths which even the most powerful magic can fail to overcome. Its appearance is seldom changed except to enhance this fear with themes of death, darkness, violence, and other symbols of horror.

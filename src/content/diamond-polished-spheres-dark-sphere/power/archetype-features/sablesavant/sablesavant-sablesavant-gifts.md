@@ -7,6 +7,7 @@ replaces:
   - elementalist-favored-element-su
   - elementalist-elemental-defense-su
   - elementalist-elemental-movement
+summary: "Select a sablesavant gift at 3rd level and every odd level to boost darkness damage, reduce blast SP, gain constant cloak, shadow movement, or energy resistance."
 ---
 
 At 3rd level, and every odd level thereafter, the sablesavant selects a sablesavant gift, a unique effect which augments their Dark sphere, Destruction sphere, or other personal capacity. A full list of sablesavant gifts is included below.

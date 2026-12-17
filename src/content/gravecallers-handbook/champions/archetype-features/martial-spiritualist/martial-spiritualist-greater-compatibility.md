@@ -4,6 +4,7 @@ name: Greater Compatibility
 archetypeId: martial-spiritualist
 level: 1
 tags: []
+summary: "Trade combat training and archetype magic talents for 1 blended talent/level plus a bonus combat or Death/Life/Mind talent at 2nd level and every 4 levels after."
 ---
 
 The martial spiritualist may choose to exchange both the combat training class feature granted by this archetype and the magic talents granted by a spiritualist archetype that grants spherecasting (such as the psychomancer archetype). If she does, the martial spiritualist gains the blended training class feature, gaining a combat or magic talent at every class level, and a bonus combat talent or magic talent from the Death, Life, or Mind sphere at 2nd level and every 4 levels thereafter.

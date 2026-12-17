@@ -3,6 +3,7 @@ id: "strip-magical-knowledge"
 name: "Strip Magical Knowledge"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP on Knowledge Drain to permanently bar the target from using the stolen talent (undispellable, cured by Break Enchantment/wish/curse removal)."
 ---
 
 **Prerequisites:** Mana sphere (Knowledge Drain, Manathief, Gift Of Knowledge), caster level 15th

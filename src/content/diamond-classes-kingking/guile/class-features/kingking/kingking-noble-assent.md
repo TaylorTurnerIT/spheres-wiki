@@ -4,6 +4,7 @@ name: "Noble Assent"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Selects a noble assent at 1st level granting level-scaled leadership abilities and exclusive courtiers."
 ---
 
 At 1st level, the kingking selects their noble assent, representing their style of leadership, right as a ruler, or other source of power and legitimacy to their position as king. This noble assent may be the way in which the kingking rose to power and earned the right to rule, or may be a symbol of such authority after already being recognized for the role and office.

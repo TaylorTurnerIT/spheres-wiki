@@ -2,6 +2,7 @@
 id: titanblooded-creature
 name: Titanblooded Creature (CR +Varies)
 tags: []
+summary: "Variable-CR template for mortal descendants of titans with immense physical resilience and spellcasting."
 ---
 
 Titans are among the most powerful of outsiders, just short of divinity but able to hold their own against demons and devils. Titans rarely work for gods, instead gathering into groups to pursue goals of their own. Their interests frequently bring them to the world of mortals, and they have no compunctions about interfering. Because they are emotional creatures and have access to powerful magic, titans sometimes take mortal mates, whether as lifelong companions or brief amusements. Though children are rarely born of such unions, titanbloodeds sometimes arise.

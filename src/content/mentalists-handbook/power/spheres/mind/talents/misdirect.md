@@ -3,6 +3,7 @@ id: "misdirect"
 name: "Misdirect"
 tier: basic
 tags: ["cloud"]
+summary: "Force entering creatures failing Will to veer in a random direction for 1 min/CL; greater picks direction and spares allies, powerful redirects as a free action."
 ---
 
 You imbue an area to persuade travelers to wander elsewhere.

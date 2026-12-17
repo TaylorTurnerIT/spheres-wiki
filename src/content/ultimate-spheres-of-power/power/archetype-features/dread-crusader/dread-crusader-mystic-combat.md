@@ -3,6 +3,7 @@ id: "dread-crusader-mystic-combat"
 name: "Mystic Combat"
 level: 1
 tags: ["supernatural"]
+summary: "Adds three mystic combat options: Legion's Fall (full-attack whirlwind Cryptic Strikes), Loathsome Smite (+1/2 level Cryptic Strike damage), and Wailing Cleave."
 ---
 
 The dread crusader may choose from any of the following in addition to the normal mystic combat choices available to the mageknight:

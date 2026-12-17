@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - bravo-cunning-celerity
+summary: "Cannot gain a miss chance using your dodge pool."
 ---
 
 The allusionist cannot gain a miss chance with his dodge pool.

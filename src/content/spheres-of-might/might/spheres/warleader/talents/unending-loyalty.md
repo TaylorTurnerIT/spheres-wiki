@@ -4,7 +4,7 @@ name: "Unending Loyalty"
 tier: "advanced"
 tags:
   - "shout"
-
+summary: "Use Recall Spirit on targets dead <= 1 minute to revive with 2x Diplomacy ranks + Cha mod HP and no negative level until shout ends, then they die."
 ---
 
 **Prerequisites:** Warleader sphere, Recall Spirit, Rousing Claxon, Legion Unending, Diplomacy 15 ranks.

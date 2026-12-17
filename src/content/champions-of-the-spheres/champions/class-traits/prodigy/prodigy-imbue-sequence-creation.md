@@ -4,6 +4,7 @@ name: "Creation Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Gain Creation imbues to ignore hardness, create debris as a swift action, or conjure gear, plus anvil-drop and 1-SP Fortitude-petrify finishers."
 ---
 
 **Breaker (imbue) (requires alter):** When dealing damage to an object, the prodigy may ignore a number of points of hardness equal to her class level. If you possess the ability that allows you to ignore hardness equal to levels in another class, the bonus from this imbue stacks.

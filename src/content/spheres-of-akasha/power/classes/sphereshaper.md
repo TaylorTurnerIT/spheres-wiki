@@ -45,6 +45,7 @@ classSkills:
   - Ride
   - Sense Motive
   - Spellcraft
+description: "Akashic spherecaster who shapes veils and taps mnemonic resonance to adapt flexibly to any party need."
 ---
 
 Those who practice the path of akashic mastery are a diverse and powerful lot, and few more so than the sphereshapers. Where traditional viziers specialize drawing external sources of essence from the arcane realm and planes beyond, these specialists focus on achieving mnemonic resonance and spiritual compatibility with collections of spiritual energies belonging to warriors and mages of past ages and perhaps even those who have yet to live.

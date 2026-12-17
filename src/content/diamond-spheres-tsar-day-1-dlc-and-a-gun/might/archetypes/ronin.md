@@ -3,6 +3,7 @@ id: ronin
 name: Ronin
 className: samurai
 tags: []
+summary: "Modifies samurai proficiencies to grant light armor, bucklers, and a martial tradition for masterless wanderers."
 ---
 
 Skilled warriors, poets, and defenders of the land, Ronin Samurai are a cast of knight, still beholden to a code, but not always in the service of a local lord or reagent and expected to defend the land. Many Ronin Samurai may wander, honing their skills and becoming warriors of legend.

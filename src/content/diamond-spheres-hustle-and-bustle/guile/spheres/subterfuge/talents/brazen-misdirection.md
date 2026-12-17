@@ -3,6 +3,7 @@ id: "brazen-misdirection"
 name: "Brazen Misdirection"
 tier: "basic"
 tags: []
+summary: "Draw hidden weapons as a move action (swift with Quick Draw), and use Sleight of Hand for visual feints or secret messages while in confident subtlety."
 ---
 
 You can draw hidden weapons as a move action (instead of as a standard action), or as a swift action if you could already do so (such as with the Quick Draw feat).

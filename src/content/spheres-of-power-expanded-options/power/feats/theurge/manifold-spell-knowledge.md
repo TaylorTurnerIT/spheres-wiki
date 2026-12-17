@@ -3,6 +3,7 @@ id: "manifold-spell-knowledge"
 name: "Manifold Spell Knowledge"
 tags: ["theurge"]
 tier: feat
+summary: "Combine caster levels and pool talents across two casting traditions, paying 1 extra spell point when casting a talent through the other tradition."
 ---
 
 You know of multiple ways to utilize your magic.

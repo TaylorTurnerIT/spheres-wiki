@@ -3,6 +3,7 @@ id: "star-genesis"
 name: "Star Genesis"
 tier: advanced
 tags: []
+summary: "Spend 1 SP with Intensity Control to boost light radii by 25 + 5 ft/2 CL instead of 10 feet, and optionally 1 more SP for true daylight in the center."
 ---
 
 **Prerequisites:** Light sphere, Intensity Control, 10th CL or higher.

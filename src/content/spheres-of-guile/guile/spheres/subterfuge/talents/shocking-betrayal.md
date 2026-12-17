@@ -3,6 +3,7 @@ id: "shocking-betrayal"
 name: "Shocking Betrayal"
 tier: "basic"
 tags: []
+summary: "Outwit a fooled ally on an attack to shock fooled foes within 60 ft 1 rd/Disguise rank (Will: uncertain 1 rd); 2nd pick at 10 ranks dumbfounds and stuns low-HD target."
 ---
 
 When you attack a creature who believes you are an ally who has never attacked them, they must attempt a Will saving throw if you outwit them using Baffling Revelation. All of their allies who can see you within 60 feet and also believe you are an ally must also attempt Will saves. Each creature who fails gains the shocked condition for 1 round per rank in Disguise you possess. On a successful save, they are instead uncertain for 1 round.

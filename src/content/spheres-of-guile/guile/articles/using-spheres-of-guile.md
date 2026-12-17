@@ -2,6 +2,7 @@
 id: using-spheres-of-guile
 name: "Using Spheres of Guile"
 tags: []
+summary: "Core rules for Spheres of Guile covering skill spheres, expertise, approach, motivation, leverage, and variants."
 ---
 
 ## Skill Spheres and Talents

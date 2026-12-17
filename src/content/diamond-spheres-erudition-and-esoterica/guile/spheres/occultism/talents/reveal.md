@@ -3,6 +3,7 @@ id: "reveal"
 name: "Reveal"
 tier: "basic"
 tags: ["ritual", "utility"]
+summary: "Ceremony boosts prognostication (-5 DC, +20%, reveals motivations/goal); rite learns motivations (Will -> 1 false), with 1-power truth compulsion or illusion disruption."
 ---
 
 **Ceremony**: This functions as the prognostication occult skill unlock (ignoring the normal daily limit), and you reduce the DC to do so by 5.

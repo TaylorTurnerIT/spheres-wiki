@@ -3,6 +3,7 @@ id: "shadowblast"
 name: "Shadowblast"
 tags: ["surreal"]
 tier: feat
+summary: "Spend an extra shadow point to turn your shadowmark into a close-ranged cone allowing a Reflex save for half damage and negating the Will penalty."
 ---
 
 **Prerequisite:** Shadowmark class feature.

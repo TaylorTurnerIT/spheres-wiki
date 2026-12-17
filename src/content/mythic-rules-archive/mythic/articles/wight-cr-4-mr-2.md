@@ -2,6 +2,7 @@
 id: wight-cr-4-mr-2
 name: Wight (CR 4/MR 2)
 tags: []
+summary: "Stat block for a CR 4, MR 2 mythic undead with desecration aura, two-level energy drain, and spawn creation."
 ---
 
 **Wight, Mythic (CR 4/MR 2)**

@@ -5,6 +5,7 @@ archetypeId: idol
 level: 11
 tags:
   - extraordinary
+summary: "Allows two influence instances per creature at 11th level, doubles confident presence temp HP, and lets a 1-step slower action hit Cha-mod influenced targets."
 ---
 
 At 11th level, the idol can have two individual instances of influence over a creature at once.

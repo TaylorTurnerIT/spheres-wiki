@@ -2,6 +2,7 @@
 id: mythos-rage-powers
 name: Mythos Rage Powers
 tags: []
+summary: "Five eldritch rage powers for barbarians and skalds, including corpse-eating and madness refuge."
 ---
 
 Any barbarian can choose these rage powers, provided she meets the prerequisites. In addition, other classes (such as skalds) who meet the prerequisites can access the rage powers described below.

@@ -3,6 +3,7 @@ id: "undying-obstinance"
 name: "Undying Obstinance"
 tier: advanced
 tags: ["consecration"]
+summary: "Spend 1 SP for a concentration aura (1 extra SP: 1 rd/2 CL) preventing living creatures inside from becoming disabled, dying, or dying from HP loss."
 ---
 
 **Prerequisites:** Fate sphere, Life sphere, 15th CL or higher.

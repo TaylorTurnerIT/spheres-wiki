@@ -3,6 +3,7 @@ id: "blood-puppet"
 name: "Blood Puppet"
 tier: basic
 tags: ["quicken"]
+summary: "Spend 1 SP to physically control a blood-controlled target's body for 1 round/CL by spending matching actions (dazed, mental-only actions allowed)."
 ---
 
 You may spend a spell point to use blood control to take control of the target's body. For 1 round per caster level or until the blood control ends (whichever comes first), you can concentrate on the target, spending an action to force the target's body to take the same type of action, acting on simultaneously.

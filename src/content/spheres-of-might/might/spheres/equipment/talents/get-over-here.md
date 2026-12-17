@@ -3,7 +3,7 @@ id: "get-over-here"
 name: "Get Over Here!"
 tier: "advanced"
 tags: []
-
+summary: "Attempt a free non-provoking drag maneuver on a successful roped ranged impale to pull the target adjacent over solid ground."
 ---
 
 **Prerequisites:** Equipment sphere, Lancer sphere, Ranged Impale, proficiency with grappling hook, harpoon, or rope dart.

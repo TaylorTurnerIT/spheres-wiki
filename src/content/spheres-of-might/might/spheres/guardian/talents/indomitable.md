@@ -3,7 +3,7 @@ id: "indomitable"
 name: "Indomitable"
 tier: "advanced"
 tags: []
-
+summary: "Expend martial focus when you would die to delay death until the end of your next turn, staying conscious and surviving if healed above your death threshold."
 ---
 
 **Prerequisites:** Guardian sphere, delayed damage pool, base attack bonus +6.

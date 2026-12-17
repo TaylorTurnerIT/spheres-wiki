@@ -4,6 +4,7 @@ name: "Subvert Control"
 tier: "advanced"
 tags:
   - "hack"
+summary: "Hack a controllable spell to dismiss, move, or issue orders (opposed Cha to contradict), or block caster commands with Subvert Information (CL check DC 10 + ranks)."
 ---
 
 **Prerequisites:** Associated skill 7 ranks, Spellhacking sphere.

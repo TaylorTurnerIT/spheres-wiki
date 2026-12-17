@@ -2,6 +2,7 @@
 id: watchmen-creature
 name: Watchmen Creature (CR +2)
 tags: []
+summary: "CR +2 lawful neutral template covering divine sentries in glaring orange eyes to guard portals and thresholds."
 ---
 
 Divine powers create these creatures (or they are the results of dedicated eldritch breeding programs). Regardless, what they create is the ultimate sentry to guard a particular portal or threshold; sometimes, though, they pursue those who have bypassed them through stealth or guile, capturing them and returning them to the other side of the doorway. Watchmen creatures are always bizarrely scaled and covered with a massive number of glaring, orange eyes.

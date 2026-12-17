@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - dissident-divided-skill-set
+summary: "Gain a bonus sphere or talent while holding 4+ sequence links at 3rd level, adding another every 4 levels at higher link thresholds."
 ---
 
 At 3rd level, the apastron selects a single sphere or talent she qualifies for. As long as the apastron has four or more links in her current struggle, she gains the chosen sphere or talent as a bonus talent.

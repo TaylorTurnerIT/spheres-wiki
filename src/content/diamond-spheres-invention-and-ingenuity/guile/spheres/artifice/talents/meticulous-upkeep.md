@@ -4,6 +4,7 @@ name: "Meticulous Upkeep"
 tier: "basic"
 tags:
   - "plan"
+summary: "Reveal maintenance as an immediate-action plan, maintain any object any number of times/day, and grant maintained items temp hp and broken-condition immunity."
 ---
 
 As a plan revealed as an immediate action, you can reveal that you had provided maintenance to a flourish.

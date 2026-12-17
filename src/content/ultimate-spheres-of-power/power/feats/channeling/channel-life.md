@@ -5,7 +5,7 @@ sphere: life
 tags:
   - channeling
 tier: feat
-summary: "You can spend spell points to augment your channel energy with Life sphere abilities, allowing you to target any creature affected by the channel regardless of normal range limits."
+summary: "Augment channel energy with Life sphere abilities (paying normal SP) to target any creature affected by the channel regardless of range."
 ---
 
 **Prerequisites:** Life sphere, channel energy class feature.

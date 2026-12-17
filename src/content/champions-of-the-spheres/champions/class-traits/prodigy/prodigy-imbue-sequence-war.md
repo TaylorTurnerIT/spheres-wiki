@@ -4,6 +4,7 @@ name: "War Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Share inspired sequence with allies in close range as an imbue, or spend a move action to finish by granting half-sequence allies an immediate full-BAB attack."
 ---
 
 **Inspiring (imbue):** All allies within close range gain the benefits of the prodigy's inspired sequence ability.

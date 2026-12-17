@@ -5,6 +5,7 @@ level: 3
 tags: []
 alters:
   - advisor-tailored-advice
+summary: "At 3rd level and every odd level, select a kingking realm ability at 1/2 class level using operative modifier (including Regent's Advice), replacing base tailored advice."
 ---
 
 At 3rd level and every odd level thereafter, the regent selects a kingking realm ability. [Policy] realm abilities do not grant kingdom building-related benefits, but may provide minor narrative benefits to the base of operations (subject to GM discretion, such as the vibrant lands medicinal herbs ability assisting in mitigating a disease outbreak).

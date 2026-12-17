@@ -6,8 +6,7 @@ tags:
   - champion
   - gizmo
 tier: feat
-summary: Upload a stored AI into a summoned Constructed companion, granting it
-  the aggregate template.
+summary: "Upload a stored AI into a summoned Constructed companion, granting it the aggregate template and the AI's abilities."
 ---
 
 **Prerequisites:** Conjuration sphere (Constructed), Tinker sphere ((computation) package).

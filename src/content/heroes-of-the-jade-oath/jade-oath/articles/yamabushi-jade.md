@@ -2,6 +2,7 @@
 id: yamabushi-jade
 name: Yamabushi (Monk Archetype)
 tags: []
+summary: "Lawful good mountain ascetic monk archetype combining solitary nature contemplation with armor and martial arts."
 ---
 
 These warrior monks are ascetic practitioners of a religion influenced by elements of both ascetism and polytheism. Yamabushi, like the kenza, study the more esoteric forms of ascetism. Though they live a solitary life in the pursuit of their religion, they have been known to ally themselves with certain temples, orders of sohei, or samurai. Their faith places a heavy emphasis on the attainment of spiritual, mystical, or supernatural abilities and enlightenment through asceticism and feats of endurance. They believe that enlightenment is found through isolation and the study and contemplation of nature and oneself. They view mountains as the ideal place for isolation and contemplation of nature. In their mountain retreats, yamabushi study not only nature and spiritual texts and images, but also a variety of martial arts.

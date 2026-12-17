@@ -3,6 +3,7 @@ id: "emergency-repair"
 name: "Emergency Repair"
 tags: ["general"]
 tier: feat
+summary: "Spend a full-round action to make a destroyed item functional with the broken condition (or remove broken) once per item for 1d6 minutes."
 ---
 
 Desperate times call for desperate measures. A working device can save your life.

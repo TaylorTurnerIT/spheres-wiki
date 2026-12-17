@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - thaumaturge-magic-talents
+summary: "Take combat talents instead of class-level magic talents using casting modifier as practitioner modifier, or use journeyman progression."
 ---
 
 Whenever a gambler would gain a magic talent from his class levels (not the 2 bonus talents gained when first gaining the casting class feature), he may instead choose to gain a combat talent. A gambler uses their casting ability modifier as their practitioner modifier.

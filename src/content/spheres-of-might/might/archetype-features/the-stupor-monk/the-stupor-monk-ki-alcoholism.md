@@ -4,6 +4,7 @@ name: Ki Alcoholism
 archetypeId: the-stupor-monk
 level: 4
 tags: []
+summary: "Spend 1 ki point as a free action once per turn from 4th level to advance drunkenness by 1 stage, scaling to +1 stage at 9th and every 5 levels."
 ---
 
 Starting at 4th level, the stupor monk can select the following ki power:

@@ -4,7 +4,7 @@ name: "Magic Killing Grip"
 tier: "advanced"
 tags:
   - "slam"
-
+summary: "Use your grapple check result as a targeted dispel magic check against spells on your grappled target or to end a summon."
 ---
 
 **Prerequisites:** Wrestling sphere, base attack bonus +10.

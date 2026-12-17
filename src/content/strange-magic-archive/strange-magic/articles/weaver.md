@@ -2,6 +2,7 @@
 id: weaver
 name: Weaver
 tags: []
+summary: "Covers the weaver primordial dancer archetype, linking dance subtypes to energy types to rewrite abilities."
 ---
 
 Whereas most primordial dancers are interested in learning how to mimic familiar processes of creation, a small subset of their peers are instead interested in learning what each wiggle, motion, and vibration does on its own. (Yes, somebody out there found a way to do to primordial dancers what they did to druids. There's always another level of abstraction to tear down.) Known as weavers, these specialized primordial dancers become engines of creation in their own right, altering their surroundings to fit their own internal image.

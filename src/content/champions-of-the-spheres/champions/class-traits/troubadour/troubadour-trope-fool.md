@@ -4,6 +4,7 @@ name: "Fool Trope"
 className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
+summary: "On a risky fail rolling 4 or less, either roll a check twice next round or gain a qualifying talent until end of next turn."
 ---
 
 The fool is usually either very low class or very high class; someone with exaggerated mannerisms that can elicit a laugh at any given moment. While audiences love the fool, they, like the other characters, will often underestimate him, which makes it all the more powerful of a twist when the fool ends up saving the day.

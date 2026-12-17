@@ -2,6 +2,7 @@
 id: empyrean-friar
 name: Empyrean Friar (Monk Archetype)
 tags: []
+summary: "Monk archetype that binds spirits up to 6th level from a chosen constellation using pact magic."
 ---
 
 **Bind Spirit:** An empyrean friar may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the empyrean friar must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. An empyrean friar begins play having completed all four Knowledge Tasks for one 1st-level spirit of his choice that belongs to his chosen constellation (see tunneled lore below).

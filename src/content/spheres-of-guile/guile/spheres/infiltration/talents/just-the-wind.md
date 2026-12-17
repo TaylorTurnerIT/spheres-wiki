@@ -3,6 +3,7 @@ id: "just-the-wind"
 name: "Just The Wind"
 tier: "advanced"
 tags: []
+summary: "While in an Infiltration approach, spend 1 skill leverage as an immediate action when about to be spotted to move half speed and re-roll Stealth to stay hidden."
 ---
 
 **Prerequisites:** Stealth 5 ranks, Infiltration sphere.

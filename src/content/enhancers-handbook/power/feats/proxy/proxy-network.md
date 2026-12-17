@@ -3,6 +3,7 @@ id: "proxy-network"
 name: "Proxy Network"
 tags: ["proxy"]
 tier: feat
+summary: "You can originate a touch-range sphere effect from a creature under your Create Proxy, ending Create Proxy on that creature."
 ---
 
 **Prerequisites:** Spell Proxy.

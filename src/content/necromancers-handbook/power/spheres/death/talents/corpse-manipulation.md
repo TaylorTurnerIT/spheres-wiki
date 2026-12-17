@@ -3,6 +3,7 @@ id: "corpse-manipulation"
 name: "Corpse Manipulation"
 tier: basic
 tags: []
+summary: "Touches a corpse as a standard action to regrow/strip flesh or disguise it (Will save), or spends 1 SP to mend a destroyed undead or preserve it 1 day/CL."
 ---
 
 You can alter a corpse in one of the following ways by touching it as a standard action:

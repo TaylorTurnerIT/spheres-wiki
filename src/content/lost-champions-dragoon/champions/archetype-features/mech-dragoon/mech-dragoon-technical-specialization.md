@@ -8,6 +8,7 @@ replaces:
   - dragoon-deathless-bond
   - dragoon-united-healing
   - dragoon-dragon-caller
+summary: "Gain a technician technical insight at 5th level, 9th level, and every 4 levels thereafter, unlocking its associated gadgets and modifications."
 ---
 
 At 5th level, a mech dragoon gains one of the following technical insights of her choice, gaining any new gadgets or modifications to gadgets that would normally be granted (such as Chemical Insight's new uses for the detonator gadget):

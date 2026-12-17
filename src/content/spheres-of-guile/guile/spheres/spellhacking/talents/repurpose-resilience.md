@@ -4,6 +4,7 @@ name: "Repurpose Resilience"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack an all-saves or energy resistance effect (CL <= ranks) for 1 rd/rank, swapping saves into natural armor or 2x resistance, or halving/changing resistance type."
 ---
 
 **Target:** A magic item or magical effect with caster level no greater than your associated skill ranks that grants a continuous bonus to all saving throws (not to saving throws against specific categories of effects) or continuous energy resistance

@@ -2,6 +2,7 @@
 id: "techniques"
 name: "Techniques"
 tags: []
+summary: "Custom ability-crafting rules combining combat and magic sphere talents into reusable martial-magic techniques."
 ---
 
 Techniques are an expanded form of the Spellcrafting system, allowing characters to create complex actions using a combination of both combat and magic spheres. Similar to Spellcrafting, the technique system is designed to allow for the creation of custom abilities by PCs and GMs. Any effect that would apply to spellcrafting or crafted spells applies to techniques in the same manner.

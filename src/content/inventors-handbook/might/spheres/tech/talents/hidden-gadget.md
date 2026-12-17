@@ -3,6 +3,7 @@ id: hidden-gadget
 name: Hidden Gadget
 tier: advanced
 tags: []
+summary: "Disguise gadgets as mundane items with a +2 + 1/3 ranks Disguise bonus and remove the Disguise penalty for creature-specific augments."
 ---
 
 **Prerequisites:** Craft (mechanical) 5 ranks, Disguise 5 ranks, Tech sphere (any (gadget) talent).

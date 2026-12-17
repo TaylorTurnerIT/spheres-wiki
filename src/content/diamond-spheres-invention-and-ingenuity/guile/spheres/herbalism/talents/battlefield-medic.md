@@ -4,6 +4,7 @@ name: "Battlefield Medic"
 tier: "basic"
 tags:
   - "remedy"
+summary: "Heal uses avoid AoOs, move-action first aid/caltrops/poison (take 10), half-speed move on first aid, no kit penalty, and combine uses at -5."
 ---
 
 Your Heal skill uses do not provoke attacks of opportunity. You can use Heal to provide first aid, treat caltrop wounds, or treat poison as a move action, and you can take 10 on such checks (even when distracted or in combat).

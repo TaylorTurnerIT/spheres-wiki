@@ -3,6 +3,7 @@ id: "ocular-oblivion"
 name: "Ocular Oblivion"
 tier: advanced
 tags: ["suppression"]
+summary: "Spend 1 extra SP on Silence to suppress sight, blinding targets while granting vision/light immunity, Invisibility (+5 Stealth/DC), and blocking line of sight."
 ---
 
 **Prerequisites:** Illusion sphere, Invisibility, Silence, 10th CL or higher.

@@ -3,6 +3,7 @@ id: "complex-harmony"
 name: "Complex Harmony"
 tags: ["general"]
 tier: feat
+summary: "Start a second bardic performance for 2 rounds and maintain both simultaneous performances for 3 bardic performance rounds per round."
 ---
 
 **Prerequisite:** Bardic Performance, 10th Level.

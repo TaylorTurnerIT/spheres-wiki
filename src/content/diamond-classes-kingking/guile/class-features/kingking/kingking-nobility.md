@@ -3,6 +3,7 @@ id: "kingking-nobility"
 name: "Nobility (Ex)"
 level: 1
 tags: []
+summary: "Sets alignment to monarchist, grants HD ranks in Knowledge (nobility), selects a mental nobility modifier, and sets save DC 10 + 1/2 ranks + NAM."
 ---
 
 *The kingking’s nobility is legitimized and given form, and with that, the knowledge and right of kings.*

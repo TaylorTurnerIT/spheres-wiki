@@ -2,6 +2,7 @@
 id: pm-shaman-options
 name: Pact Magic Shaman Options
 tags: []
+summary: "Shaman hexes and the Spirit Realm wandering spirit for spirit communication and binder secret access."
 ---
 
 ## Shaman Hexes
@@ -10,7 +11,7 @@ The following new hexes are available to shamans who meet their prerequisites.
 
 ### Binder Secret (Ex)
 
-The shaman receives a [binder secret](http://spheresofpower.wikidot.com/pactmaker#toc10) of her choice, using her shaman level as her effective pactmaker level when attempting to meet the binder secret's prerequisites. A shaman can select this hex once at 2nd level, plus one additional time at 4th level and every four shaman levels thereafter. A shaman must possess either Amateur Pactmaker† or the bind spirit class feature in order to select this hex.
+The shaman receives a [binder secret](/pact-magic/articles/pactmaker/#binder-secrets) of her choice, using her shaman level as her effective pactmaker level when attempting to meet the binder secret's prerequisites. A shaman can select this hex once at 2nd level, plus one additional time at 4th level and every four shaman levels thereafter. A shaman must possess either Amateur Pactmaker† or the bind spirit class feature in order to select this hex.
 
 ### Spirit Speaker (Su)
 
@@ -34,7 +35,7 @@ ill omen<sup>APG</sup> (2nd), protective spirit<sup>APG</sup> (4th), remove mala
 
 #### Constellation Aspects (Su)
 
-Select 1 [constellation aspect](http://spheresofpower.wikidot.com/pactmaker#toc58) granted by the constellation that is associated with the shaman's occult patron. Each day when she prepares her spells for the day, the shaman gain the selected constellation aspect as if she had sealed a pact with a spirit, using her shaman level as her effective binder level and pactmaker level. The shaman must have the occult patron hex to select this hex.
+Select 1 [constellation aspect](/pact-magic/articles/pactmaker/#constellation-aspects) granted by the constellation that is associated with the shaman's occult patron. Each day when she prepares her spells for the day, the shaman gain the selected constellation aspect as if she had sealed a pact with a spirit, using her shaman level as her effective binder level and pactmaker level. The shaman must have the occult patron hex to select this hex.
 
 #### Ectoplasmic Aptitude (Su)
 

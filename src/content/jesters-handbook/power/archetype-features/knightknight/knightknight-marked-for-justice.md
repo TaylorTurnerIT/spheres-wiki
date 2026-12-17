@@ -8,6 +8,7 @@ replaces:
   - mageknight-marked-su
 tags:
   - extraordinary
+summary: "Marks one visible target as a swift action for 1 minute at 3rd level, counting as both cavalier challenge and mageknight marked."
 ---
 
 At 3rd level, the knightknight may choose one target within sight to mark as a swift action. The knightknight treats the marked target as though she issued a challenge against the target for the purposes of her order's challenge benefits. This mark lasts for 1 minute. The knightknight may not have more than one creature marked by this ability at a time; applying a second mark causes the first to end.

@@ -2,6 +2,7 @@
 id: gonzo-adventuring-gear
 name: Gonzo Adventuring Gear
 tags: []
+summary: "Five unconventional gear items including metal jaws for bite attacks and thunderstone weaponry."
 ---
 
 ## Metal Jaw

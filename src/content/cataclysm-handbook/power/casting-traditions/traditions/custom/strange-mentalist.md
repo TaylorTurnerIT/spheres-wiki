@@ -16,5 +16,6 @@ boons:
 notes:
   - "+1 spell point"
   - "+1 per 6 levels in casting classes"
+summary: "Uses Int with incompatible energies, stealth-breaking signs, and fragile mental focus, gaining Alien Source MSD and SR protection."
 ---
 Certain varieties of psychic power defy normal conventions of magic, resulting in unusual mages with a distinctive presence to their abilities. Utilizing esoteric energies of this sort requires a great deal of mental stability, a vulnerability foes are quick to exploit.

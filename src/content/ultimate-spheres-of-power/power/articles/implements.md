@@ -2,6 +2,7 @@
 id: "implements"
 name: "Implements (Staves)"
 tags: []
+summary: "Ultimate Spheres of Power rules and special abilities for implements that boost caster level."
 ---
 
 Just as a weapon can grant enhancement bonuses to its wielder's attack and damage rolls, an implement of power serves as a focus for magical power, adding enhancement bonuses to its wielder's caster level with a particular sphere. These bonuses are always enhancement bonuses, and therefore multiple implements benefiting the same sphere do not stack. These bonuses only apply to the wielder themselves; this bonus does not apply to spell engines nor other magic items they might be using. When a sphere effect grants the ability to command minions (such as Conjuration's companions or Death's undead), the caster level bonus provided by an implement of that sphere does not increase the Hit Dice or the caster's maximum number of controlled Hit Dice of creatures commanded through those effects. Instead, implements grant a circumstance bonus to attack rolls and skill checks for controlled creatures equal to the enhancement bonus provided by the implement.

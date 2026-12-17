@@ -4,7 +4,7 @@ name: "Change Maneuverability"
 tier: "basic"
 tags:
   - "ground"
-
+summary: "Dredge Ensnaring Terrain (Reflex or battered/entangled, immobile on 2 fails) or Extricating Terrain (reduce condition penalties by 2 and escape action 1 step)."
 ---
 
 When you use dredge, you can choose one of the following options to apply to the area:

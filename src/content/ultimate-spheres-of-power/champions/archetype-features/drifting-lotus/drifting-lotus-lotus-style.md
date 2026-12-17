@@ -6,6 +6,7 @@ level: 5
 replaces:
   - pf1e-style-strike
 tags: []
+summary: "Learn up to four lotus styles from 5th to 17th level and trigger one per turn after self-teleporting (two at 15th), replacing style strike."
 ---
 
 At 5th level the drifting lotus learns a lotus style. Once per turn, after he successfully teleports himself, the drifting lotus may gain the effects of a single lotus style. At 9th level, and every 4 levels thereafter, a drifting lotus learns an additional lotus style. At 15th level, he may gain two different lotus style benefits in a turn, either gaining both from a single teleport, or individual from two separate teleports.

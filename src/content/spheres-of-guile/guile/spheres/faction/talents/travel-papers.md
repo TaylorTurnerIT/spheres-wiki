@@ -6,6 +6,7 @@ tags:
   - "retainer"
   - "supply"
   - "utility"
+summary: "Unlocks the driver retainer, free mount swaps, 1-auth vehicle transportation with visas, and 1-2 auth teleportation at 15+ associated ranks."
 ---
 
 If you have the (retainer) package, your retainer can be a driver. If you have the (supply) package, you can always trade up to ten common mounts for fresh ones of the same kind anywhere you could requisition with just 5 minutes of interaction at no cost.

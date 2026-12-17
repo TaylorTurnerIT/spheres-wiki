@@ -4,6 +4,7 @@ name: "Healing Touch"
 sphere: life
 tags: []
 tier: feat
+summary: "Invigorate or restore a creature as part of the same action when healing it with lay on hands or fervor, paying normal spell point costs."
 ---
 
 **Prerequisites:** Life sphere, lay on hands or fervor class feature.

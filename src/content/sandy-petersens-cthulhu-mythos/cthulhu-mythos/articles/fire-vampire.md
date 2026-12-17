@@ -2,6 +2,7 @@
 id: fire-vampire
 name: Fire Vampire
 tags: []
+summary: "CR 9 Large flying fire ooze stat block with burn, spawn creation, and spell-like abilities."
 ---
 
 ## Fire Vampire (CR 9)

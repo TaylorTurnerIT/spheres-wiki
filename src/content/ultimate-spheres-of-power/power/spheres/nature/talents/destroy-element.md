@@ -3,6 +3,7 @@ id: "destroy-element"
 name: "Destroy Element"
 tier: basic
 tags: ["spirit"]
+summary: "Spend 1 SP as a standard action for a touch attack (or cone for fire) to suffocate, shatter objects/stone foes, blind with ash, oxidize metal, decompose, or dehydrate."
 ---
 
 As a standard action you may spend a spell point to remove and deconstruct your elements. This requires a melee or ranged touch attack against a target within your geomancing range. You may use the following abilities depending on what packages you possess.

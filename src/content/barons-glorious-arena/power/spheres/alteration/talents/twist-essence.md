@@ -3,6 +3,7 @@ id: "twist-essence"
 name: "Twist Essence"
 tier: advanced
 tags: []
+summary: "Change a shapeshifted creature's type or subtype for the duration to alter how spells and abilities affect it."
 ---
 
 **Prerequisites:** Alteration Sphere

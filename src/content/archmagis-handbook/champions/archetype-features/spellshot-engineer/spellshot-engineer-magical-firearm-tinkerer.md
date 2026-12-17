@@ -6,6 +6,7 @@ level: 1
 alters:
   - pf1e-gunsmith
 tags: []
+summary: "Grants Gunsmithing and a bonded firearm usable as an implement for ranged touch/area/strike spheres with x3 crits and misfire risks on natural 1s or 20s."
 ---
 
 A spellshot is a magical engineer who has mastered the fusion of technology and magic.

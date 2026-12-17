@@ -3,6 +3,7 @@ id: "perfect-imitation"
 name: "Perfect Imitation"
 tier: basic
 tags: ["utility"]
+summary: "Imitate familiar individuals (+10 Disguise) with replicated gear, alter Blank Transformation cosmetics free, and grant Camouflage or Vocal Mimicry."
 ---
 
 Your Alteration sphere abilities allow targets to imitate individual creatures with which you are familiar. The +10 circumstance bonus on Disguise checks provided by the Alteration sphere applies to Disguise checks to appear as that specific individual.

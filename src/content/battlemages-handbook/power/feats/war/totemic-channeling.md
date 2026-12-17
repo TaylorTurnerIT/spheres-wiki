@@ -4,6 +4,7 @@ name: "Totemic Channeling"
 sphere: war
 tags: []
 tier: feat
+summary: "Spend a spell point to make channel energy affect all allies or all enemies in a totem you control, wherever you are."
 ---
 
 **Prerequisites:** War sphere, channel energy class feature.

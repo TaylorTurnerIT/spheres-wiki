@@ -5,6 +5,7 @@ level: 3
 tags: []
 replaces:
   - prodigy-steady-skill
+summary: "Use one Perform skill bonus in place of its two linked skills and unlock skill leverage for them, replacing steady skill."
 ---
 
 At 3rd level, the sync gains the versatile performance class feature, choosing one type of Perform skill. The sync uses the bonus in the chosen Perform skill in place of her bonus in that skill's related skills.

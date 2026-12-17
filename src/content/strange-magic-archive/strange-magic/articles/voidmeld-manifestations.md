@@ -2,6 +2,7 @@
 id: voidmeld-manifestations
 name: Voidmeld Manifestations
 tags: []
+summary: "Lists level 1 through 5 voidmeld etherheart manifestations that enhance void blades with damage and defenses."
 ---
 
 ## Voidmeld Manifestation Summaries

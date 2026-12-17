@@ -6,6 +6,7 @@ tags: []
 alters:
   - mageknight-mystic-combat-su
   - mageknight-combat-feat
+summary: "Choose from five solar radiance light abilities (Expanded Glory, Flickering Glory, Light Focus, Reflected Light, Searing Presence) over mystic combats or feats."
 ---
 
 Whenever a sun warrior would gain a mystic combat ability or bonus combat feat, she may select one of the following solar radiance abilities instead.

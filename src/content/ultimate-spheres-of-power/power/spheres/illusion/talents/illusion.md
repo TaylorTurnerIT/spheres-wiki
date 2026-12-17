@@ -3,6 +3,7 @@ id: "illusion"
 name: Illusion
 tier: base
 tags: []
+summary: "Spend 1 SP as a standard action to create a visual figment or glamer (including Illusionary Disguise) within close range for concentration up to 1 min/CL."
 ---
 
 As a standard action, you may spend a spell point to create an illusion within close range. This illusion may be a figment or a glamer, and has a duration of concentration, to a maximum of 1 minute per caster level. By default, these illusions are visual only. You cannot move further away from the illusion than your illusion range while maintaining it through concentration, and the illusion is limited in size according to Table: Illusion Maximum Size.

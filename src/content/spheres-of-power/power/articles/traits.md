@@ -2,6 +2,7 @@
 id: "traits"
 name: "Traits"
 tags: []
+summary: "Original Spheres of Power character traits across combat, equipment, faith, magic, racial, and social categories."
 ---
 
 ## Combat

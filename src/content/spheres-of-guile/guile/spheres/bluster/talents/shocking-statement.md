@@ -4,6 +4,7 @@ name: "Shocking Statement"
 tier: "advanced"
 tags:
   - "quip"
+summary: "Quip (Will save: uncertain 1 round/rank, fail: shocked 1 min/rank) with optional motivated Bluff claim to force shocked on save or confused/dumbfounded."
 ---
 
 **Prerequisites:** Bluff 5 ranks, Bluster sphere.

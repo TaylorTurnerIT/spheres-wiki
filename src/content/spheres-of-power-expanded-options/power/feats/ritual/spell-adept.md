@@ -3,6 +3,7 @@ id: "spell-adept"
 name: "Spell Adept"
 tags: ["ritual"]
 tier: feat
+summary: "Extend Spell Dabbler preparation to 1 hour to prepare any number of rituals by paying spell points, up to 4 rituals per level."
 ---
 
 Your ability to use rituals has grown to great power.

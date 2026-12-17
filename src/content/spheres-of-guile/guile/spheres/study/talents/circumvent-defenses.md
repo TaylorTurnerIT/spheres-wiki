@@ -4,6 +4,7 @@ name: "Circumvent Defenses"
 tier: "basic"
 tags:
   - "theory"
+summary: "Theory lets you spend a swift action so attacks bypass 2 DR/5 energy res (+1/+2 per 5 ranks) or add +1d4+ precision; spend notions for boosts, free use, or weaknesses."
 ---
 
 As long as the subject of your theory is a creature, you can figure out ways of briefly bypassing its defenses.

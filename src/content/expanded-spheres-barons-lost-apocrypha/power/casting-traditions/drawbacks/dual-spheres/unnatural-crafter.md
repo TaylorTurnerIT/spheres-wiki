@@ -25,5 +25,6 @@ choices:
         grants:
           - id: shape-quintessence
             kind: feat
+summary: "Forbids creating objects of normal matter, limiting you to force (via Kinetic Creation) or quintessence (via Shape Quintessence)."
 ---
 You may not create objects out of normal matter, being able only to create items out of force (if you take the Kinetic Creation feat) or quintessence (if you take the Shape Quintessence feat).

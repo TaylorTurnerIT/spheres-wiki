@@ -4,6 +4,7 @@ name: "Heart To Heart"
 tier: "basic"
 tags:
   - "utility"
+summary: "Bare a major motivation to build rapport as a move action (even vs 1 hostile), make unfriendly/hostile targets uncertain (Will), and regain 1 leverage on motivation use."
 ---
 
 You can bare your soul with a major motivation or comparable secret (Diplomacy option on page 43) to use build rapport as a move action. (This might be a goal you care deeply about, a vulnerability the target could exploit, or a desire the target could hold over you.) You can include one hostile creature in your rapport as long as they didn’t know the revealed secret. If you reveal a motivation that closely aligns with the major motivations of any creature you invite to your rapport this way, you learn that they do unless they succeed at a Bluff check opposed by your associated skill check. If you lie, the minimum Bluff penalty is –5 and the rapport also ends if the lie comes to light.

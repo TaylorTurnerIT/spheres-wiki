@@ -4,6 +4,7 @@ name: Pathology (Plague)
 sphere: blood
 tags:
   - plague
+summary: "Add two diseases from a set list to the diseases you can create, with immediate onset, and take the feat again for two more."
 ---
 
 **Prerequisites:** Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5; Virulent Ailment.

@@ -4,6 +4,7 @@ name: "Rigorous Defense"
 sphere: life
 tags: []
 tier: feat
+summary: "Invigorate yourself as part of the same action whenever you use your inspiration class feature."
 ---
 
 **Prerequisites:** Life sphere, inspiration class feature.

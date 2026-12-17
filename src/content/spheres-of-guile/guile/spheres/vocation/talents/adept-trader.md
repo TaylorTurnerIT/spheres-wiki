@@ -4,6 +4,7 @@ name: "Adept Trader"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Gain a Profession specialty: move-action driving, larger settlement magic items and scaling 90% discount, or +1/2 ranks Str carrying capacity and load relief."
 ---
 
 **Specialty Skills:** Profession (driver, merchant, pilot, porter, sailor)

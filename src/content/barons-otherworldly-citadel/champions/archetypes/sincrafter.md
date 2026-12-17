@@ -3,6 +3,7 @@ id: sincrafter
 name: Sincrafter
 className: inquisitor
 tags: []
+summary: "Requires champion inquisitor and fabricates and weaponizes codified sins to exert dominion over others."
 ---
 
 In their devotion to a cause or belief system, there are some who codify crimes of thought, desire, or existence which they believe should be punished. These crimes, known as sins, are not levied by any force of the gods or planes but rather by mortals who wish to exert dominion over others. Those who fabricate and weaponize notions of sin are known as sincrafters, and they may draw from established traditions or devise new standards for themselves.

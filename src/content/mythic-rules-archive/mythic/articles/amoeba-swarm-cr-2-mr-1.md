@@ -2,6 +2,7 @@
 id: amoeba-swarm-cr-2-mr-1
 name: Amoeba, Swarm (CR 2/MR 1)
 tags: []
+summary: "Mythic CR 2 fine aquatic ooze swarm stat block featuring acid damage, cling, distraction, and fusion."
 ---
 
 **Mythic Amoeba, Swarm (CR 2/MR 1)**

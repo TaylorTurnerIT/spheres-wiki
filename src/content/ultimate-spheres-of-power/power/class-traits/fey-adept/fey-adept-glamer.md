@@ -3,6 +3,7 @@ id: "fey-adept-glamer"
 name: "Glamer"
 tags: []
 featureId: "fey-adept-shadowstuff"
+summary: "Adds 1 Alteration trait (2 at 12th, 3 at 18th; no mind/incorporeal traits) to a glamered creature, stacking with shapeshifts but limited to one glamer per creature."
 ---
 
 If the fey adept can create a glamer, he may add substance to the glamer, making the change quasi-real. This grants the creature any one trait (except for traits that affect the mind such as Animal Mind, or traits that change the nature of the creature such as making it incorporeal) from the Alteration sphere in addition to the glamer itself.

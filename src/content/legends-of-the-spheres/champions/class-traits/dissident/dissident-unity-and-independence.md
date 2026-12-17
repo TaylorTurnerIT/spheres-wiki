@@ -3,6 +3,7 @@ id: "dissident-unity-and-independence"
 name: "Unity and Independence"
 featureId: "dissident-strife"
 tags: []
+summary: "Grants unity (ally-effect saves, auto-flank, standard-action AC blessing) vs independence (move self-aid, solo flank, swift-action duel) strife powers."
 ---
 
 To rely on yourself, or those around you… This strife is centered around the battle of relying too much on your community or your own effort, and the slippery slope of trying to strike a balance between the two. This strife could also represent community versus self, selflessness versus selfishness, give versus take, etc.

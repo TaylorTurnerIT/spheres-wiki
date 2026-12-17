@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tincture (3 herbs/2 spicy, 1 round/rank) grants +2 (+2/5 ranks) Str checks and reduces self-imposed attack/AC penalties by 1 (+1/10 ranks), plus twists."
 ---
 
 **Cost:** 3 herbs or 2 spicy herbs

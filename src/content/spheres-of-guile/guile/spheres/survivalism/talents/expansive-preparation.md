@@ -4,6 +4,7 @@ name: "Expansive Preparation"
 tier: "advanced"
 tags:
   - "supernatural"
+summary: "Dredge at close range (25 ft + 5 ft/2 ranks), or spend 2x refinement time so a harvested component's effects apply against all creature types."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Survivalism sphere.

@@ -2,6 +2,7 @@
 id: bear-cr-8-mr-3
 name: Bear (CR 8/MR 3)
 tags: []
+summary: "Mythic CR 8 large dire bear stat block with ferocity, crushing hug, focused fury, and unstoppable."
 ---
 
 Spittle drips from this feral bear's roaring maw, and its matted fur is broken in places by wicked, bony growths.

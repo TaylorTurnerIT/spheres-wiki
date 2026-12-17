@@ -3,6 +3,7 @@ id: "meticulous-hunter"
 name: "Meticulous Hunter"
 tier: "basic"
 tags: []
+summary: "Camouflage dredged areas (+5 min, DC 10 + mod, -2 save), or harvest all components in 1 min and spend 1 skill leverage to force Potency on refinement."
 ---
 
 If you possess the (dredge) package, you can spend an additional 5 minutes when dredging to also camouflage the dredged area, changing the DC to perceive the dredged effect to 10 + your modifier in the associated skill. A creature that fails this check suffers a -2 penalty to any saving throws associated with the dredged area.

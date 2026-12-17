@@ -3,6 +3,7 @@ id: "feast-and-famine"
 name: "Feast And Famine"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to spew sickening vomit (Fortitude; 1 SP nauseates), spoil food, or unspoil food (1 SP and magic skill check to remove poison or magic)."
 ---
 
 You may activate the following abilities as fey-blessings:

@@ -6,6 +6,7 @@ level: 1
 alters:
   - "pf1e-weapon-and-armor-proficiencies"
 tags: []
+summary: "Gain select simple and druid weapons without armor or shield proficiencies, losing spirit abilities for 24 hours if armored."
 ---
 
 Spirit menders are proficient with the following weapons: club, dagger, dart, quarterstaff, scimitar, scythe, sickle, shortspear, sling, and spear.

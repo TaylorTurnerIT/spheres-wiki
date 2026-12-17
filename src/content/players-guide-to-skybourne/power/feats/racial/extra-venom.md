@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Use your alraun venom ability an additional 2 times per day."
 ---
 
 **Prerequisites:** Poison eater alraun.

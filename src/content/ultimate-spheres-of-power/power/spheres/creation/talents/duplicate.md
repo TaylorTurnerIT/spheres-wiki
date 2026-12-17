@@ -3,6 +3,7 @@ id: "duplicate"
 name: "Duplicate"
 tier: advanced
 tags: []
+summary: "Touches an object (full-round) for a non-magical replica (+2 SP instant via Create Materials), or a half-HD creature (1+1/3 HD SP) with Fleshcraft and Bestow Life."
 ---
 
 **Prerequisites:** Creation sphere (Exquisite Detail), caster level 5th.

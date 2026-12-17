@@ -3,6 +3,7 @@ id: "wraith-path-of-the-anima"
 name: "Path of the Anima"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Create and possess elementals or animated plants, possess existing ones (Improved), and waive SP cost, wards, and mindless saves (Greater)."
 ---
 
 An anima manipulates the very elements around himself.

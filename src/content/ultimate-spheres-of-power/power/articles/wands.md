@@ -2,6 +2,7 @@
 id: "wands"
 name: "Wands"
 tags: []
+summary: "Explains creation, activation, caster level, and spell point rules for sphere-casting wands."
 ---
 
 Rather than creating a sphere-like effect, a crafter with the Craft Wand feat can take this a step further and actually place the ability to wield a sphere into an item itself. These wands (usually made from a thin baton of wood or metal) allow a caster to use its magical abilities as if they were its own.

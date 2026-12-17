@@ -5,8 +5,7 @@ tags:
   - combat
   - gizmo
 tier: feat
-summary: Enhance extendo prosthetics with dual extension, self-flanking, and
-  martial focus activation.
+summary: "Enhance extendo prosthetics with dual extension, self-flanking, and martial focus substitution for battery uses."
 ---
 
 *Go go gizmo extending super limbs.*

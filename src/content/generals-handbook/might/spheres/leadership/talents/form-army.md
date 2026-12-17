@@ -3,6 +3,7 @@ id: "form-army"
 name: "Form Army"
 tier: "advanced"
 tags: []
+summary: "Form one free 0-consumption army once per kingdom turn with ACR equal to Diplomacy ranks - 2 and a +4 morale bonus when commanded by you."
 ---
 
 **Prerequisites:** Leadership sphere, (follower) package, Diplomacy 5 ranks.

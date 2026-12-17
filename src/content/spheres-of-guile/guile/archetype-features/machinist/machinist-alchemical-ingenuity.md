@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-swift-poisoning
+summary: "Grants Convenient Designs at 6th level plus Self-Coating Canister flourish, storing a bomb as a standard action for bonus weapon damage or armor absorption."
 ---
 
 At 6th level, the machinist gains the Convenient Designs Artifice talent as a bonus talent, as well as the following flourish:

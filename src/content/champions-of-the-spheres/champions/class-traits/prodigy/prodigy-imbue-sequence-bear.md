@@ -4,6 +4,7 @@ name: "Bear Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Gain 1 bearacteristic as an imbue, or spend a standard action to finish with a 10-ft-by-10-ft/link bear line dealing 1d6/level damage and prone (Reflex negates)."
 ---
 
 **Bearing (imbue):** The prodigy gains one bearacteristic. Bearacteristics that require additional spell point costs must have the additional cost paid.

@@ -5,6 +5,7 @@ tier: basic
 tags:
   - accessory
   - gadget
+summary: "Spend 1 charge on a ranged attack to tether targets within close range (medium if taken twice) and pull the lower CMD with Craft (mechanical)."
 ---
 
 This accessory applies to ranged weapons, attaching auto-retracting cords to projectiles it fires.

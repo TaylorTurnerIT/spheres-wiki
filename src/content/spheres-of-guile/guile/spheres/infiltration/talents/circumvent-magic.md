@@ -4,6 +4,7 @@ name: "Circumvent Magic"
 tier: "basic"
 tags:
   - "approach"
+summary: "Swift-action approach grants trapfinding for magic traps, and lets you spend 1 leverage as an immediate action to evade divinations (DC 11 + Stealth ranks) or traps."
 ---
 
 Adopting this approach is a swift action. While you maintain this approach, you can use Disable Device to disarm magic traps as if you had the trapfinding class feature. If a divination spell or similar effect would detect your aura in an area or your location or if your movement would trigger a magical trap (including alarm) and you were aware of the caster or trap, you can spend 1 use of skill leverage as an immediate action to attempt to avoid its notice.

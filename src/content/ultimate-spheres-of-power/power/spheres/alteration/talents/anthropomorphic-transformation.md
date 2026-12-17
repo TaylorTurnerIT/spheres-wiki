@@ -3,6 +3,7 @@ id: "anthropomorphic-transformation"
 name: "Anthropomorphic Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a humanoid form (or hybrid, or 2 free non-attack traits on humanoids) or Gift of Hands, Gift of Mind, and Gift of Speech traits."
 ---
 
 You grant the form of a humanoid creature with your shapeshift.

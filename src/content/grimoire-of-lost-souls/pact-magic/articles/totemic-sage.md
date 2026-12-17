@@ -2,6 +2,7 @@
 id: totemic-sage
 name: Totemic Sage (Barbarian Archetype)
 tags: []
+summary: "Barbarian archetype that replaces standard rage features with constellation-bound pact magic and spirit binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A totemic sage may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the totemic sage must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A totemic sage begins play having completed all four Knowledge Tasks for one 1st-level spirit of her choice that belongs to her chosen constellation (see tunneled lore below).

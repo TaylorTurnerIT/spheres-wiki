@@ -2,6 +2,7 @@
 id: alternate-justicar
 name: Alternate Justicar (Prestige Class)
 tags: []
+summary: "Wiki-modified paladin-themed prestige class blending Frog God Games' Justicar with Spheres of Might talent access."
 ---
 
 **Wiki Note:** The following is a modified version of the Justicar prestige class from Frog God Games. This modification was created by the Wiki to account for some of the changes in the Pathfinder Roleplaying Game after the Justicar Prestige Class was published. It is somewhat more powerful and less restricted than the normal Justicar Prestige Class; among other things, it gains access to some talents from Spheres of Might. **This is not official Spheres content and it was not created or endorsed by Drop Dead Studios.**

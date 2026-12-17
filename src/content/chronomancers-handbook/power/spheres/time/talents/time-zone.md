@@ -3,6 +3,7 @@ id: "time-zone"
 name: "Time Zone"
 tier: basic
 tags: []
+summary: "Apply a creature-targeting alter time effect to a 10 ft + 5 ft/2 CL globe or 3 + CL 10-foot cubes while concentrating (1 SP for 1 round/CL)."
 ---
 
 You may target an area with your (time) effects. Choose one of the following shapes:

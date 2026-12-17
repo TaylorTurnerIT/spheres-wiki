@@ -2,6 +2,7 @@
 id: funerary-golem-creature
 name: Funerary Golem Creature (CR +2)
 tags: []
+summary: "CR +2 template turning a tomb's guardian into an airtight, permanently sealed sarcophagus golem."
 ---
 
 Among many of the rich and powerful, and those with rich and powerful families and friends that wish to see their loved ones undisturbed after death, funerary golems are considered the last line of defense against tomb raiders, necromancers, and ghouls. While this occasionally causes problems for those left behind (a funerary golem doesn't care if you didn't MEAN to leave Uncle Basalt's noble sigil in the casket when he passed away, it's not letting you get it back), it also provides eternal protection with a guardian that does not age, starve, choke, or grow bored.

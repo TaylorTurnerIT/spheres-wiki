@@ -3,6 +3,7 @@ id: "ascendant-vanguard-ascension-unto-imperative"
 name: "Ascension Unto Imperative"
 featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
+summary: "Grants +2 Will, spell-like boons, +4 insight against curse/illusion/mind-affecting creators on success or immunity, and +2 gear enhancement up to +6."
 ---
 
 **Meditation:** Establish a vision of a world where right and wrong are no longer questions but instead verifiable facts, where all creatures are treated in accordance with these principles of virtue, where the greatest heights are achieved through a shared moral understanding.

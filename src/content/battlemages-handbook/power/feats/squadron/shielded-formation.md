@@ -4,6 +4,7 @@ name: "Shielded Formation"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Squadron members do not provoke attacks of opportunity from adjacent enemies when leaving a square adjacent to another squadron member."
 ---
 
 **Prerequisites:** Squadron Commander.

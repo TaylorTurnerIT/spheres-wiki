@@ -2,6 +2,7 @@
 id: "charms"
 name: "Charms (Rings)"
 tags: []
+summary: "Ultimate Spheres of Power rules for wearable charms, multi-ability items, and radiant tattoos."
 ---
 
 A creature with the Forge Charm feat knows how to add permanent enhancements and effects to an item, such that whoever wears or uses that item gains that bonus for as long as they are wearing or using that item.

@@ -4,6 +4,7 @@ name: Combat Training
 archetypeId: martial-spiritualist
 level: 1
 tags: []
+summary: "Grants Proficient practitioner progression using Wisdom, or your casting ability score if an archetype grants spherecasting or changes casting ability."
 ---
 
 A martial spiritualist may combine combat spheres and talents to create powerful martial techniques. Martial spiritualists are considered Proficient practitioners and use Wisdom as their practitioner modifier.

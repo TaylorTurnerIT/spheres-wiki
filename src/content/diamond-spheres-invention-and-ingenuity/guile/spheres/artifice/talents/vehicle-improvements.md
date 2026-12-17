@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "fabrication"
+summary: "Apply vehicle flourishes granting Reflex/AC/+10 ft speed, 2x ranks hp and half energy damage, or Fortitude/AC/hardness/+1 ramming damage die."
 ---
 
 You gain the following flourishes that can be applied to vehicles (*Ultimate Combat*).

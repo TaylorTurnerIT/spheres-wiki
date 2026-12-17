@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "gear"
+summary: "Apply a flourish to upgrade special material properties on weapons, shields, or armor based on weight category and Artifice save DC."
 ---
 
 As a flourish, you improve a special material that the item is primarily made of. If a benefit relies on a ‘weight category’ of a weapon, shield, or set of armor, use the following categories: light armor, buckler, light shield, light weapon > medium armor, heavy shield, one-handed weapon > heavy armor, tower shield, two-handed weapon. The weight category of an object is not affected by effects that change how heavy or light it is (mithral full plate is still considered heavy armor for this talent's benefits).

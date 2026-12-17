@@ -3,6 +3,7 @@ id: "drowning-kiss"
 name: "Drowning Kiss"
 tier: advanced
 tags: ["fey-blessing"]
+summary: "Costs 1 extra SP to flood the lungs of a willing, helpless, or fascinated creature by touch (standard action), drowning it over three rounds (Fortitude)."
 ---
 
 **Prerequisites:** Fallen Fey sphere, caster level 10th.

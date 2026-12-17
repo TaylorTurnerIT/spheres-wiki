@@ -2,6 +2,7 @@
 id: ghoul-cr-2-mr-1
 name: Ghoul (CR 2/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 2/MR 1 mythic undead with ghoul fever and paralytic aura."
 ---
 
 This humanoid creature has long, sharp teeth, and its pallid flesh is stretched tightly over its starved frame.

@@ -2,6 +2,7 @@
 id: divine-champion-creature
 name: Divine Champion Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 template for mortal vessels who transform into awe-inspiring divine avatars on command."
 ---
 
 Some creatures are not great themselves but serve as vessels for divine power, whether righteous or damnable. When such creatures transform into their avatar form (with the uttering of a magic word or phrase), they reveal themselves to be two separate beings, with different personalities. Otherwise they tend to be ordinary examples of their respective race, culture and ethnicity, though they can be juveniles or elders in their culture. The divine champion's avatar appears to be struck by lightning, engulfed in flames, anointed by sacred light, shrouded in vile darkness, or glow with otherworldly energy. This avatar form tends to looks only slightly like the divine champion's normal form, but is always larger and more awe-inspiring than the divine champion's normal form.

@@ -3,7 +3,7 @@ id: "flabbergast"
 name: "Flabbergast"
 tier: basic
 tags: ["charm"]
-
+summary: "Inflict uncertain for 1 min/CL (Will negates); greater inflicts shocked (save: uncertain 1 min), and powerful inflicts dumbfounded for 10 min/CL."
 ---
 
 You bombard the target with shocking revelations and displays which leave them reeling.

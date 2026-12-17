@@ -3,6 +3,7 @@ id: "mind-control"
 name: "Mind Control"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on powerful Enthrall for 1 day/CL non-suicidal obedience, telepathic commands, and sensory link (concentrate 1 rd/day or target saves)."
 ---
 
 **Prerequisites:** Mind sphere (Enthrall (charm), Powerful Charm, Project Thoughts (charm)), caster level 10th.

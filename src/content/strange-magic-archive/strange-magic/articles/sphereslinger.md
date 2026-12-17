@@ -2,6 +2,7 @@
 id: sphereslinger
 name: Sphereslinger (Archetype)
 tags: []
+summary: "Covers the sphereslinger archetype, shaping raw ether into thrown etherspheres with skip abilities and talents."
 ---
 
 ## Class Features

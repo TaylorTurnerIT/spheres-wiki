@@ -4,7 +4,7 @@ name: "Singularity"
 tier: "advanced"
 tags:
   - "zone"
-
+summary: "Patrolled foes must pass a Fortitude save at turn start or move 5 ft. (+5 ft. at +10 BAB) closer, and moving away costs 2 squares (+1 at +10 BAB) per square."
 ---
 
 **Prerequisites:** Guardian sphere, base attack bonus +5.

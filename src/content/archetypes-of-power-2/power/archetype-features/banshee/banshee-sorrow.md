@@ -6,6 +6,7 @@ level: 2
 replaces:
   - soul-weaver-blessingblight
 tags: []
+summary: "Spend 1 channel energy on touch at 2nd level to inflict -2 save sorrow (Will negates), unlocking paranoia, terrorize, and sonic wails, replacing blessing/blight."
 ---
 
 At 2nd level, the banshee may touch a target and expend a use of channel energy to place a sorrow within them. The target is allowed a Will save (DC 10 + 1/2 soul weaver level + her casting ability modifier), and on a failure, is instilled with sadness and apathy, becoming pale and sluggish. Sorrow is considered a magical curse and is permanent until removed by magic.

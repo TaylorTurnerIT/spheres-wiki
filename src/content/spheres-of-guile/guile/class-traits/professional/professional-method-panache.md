@@ -4,6 +4,7 @@ name: "Panache"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain swashbuckler panache and 1st-15th deeds, skill leverage/panache crossover, +1 to +3 dodge/take-11-13 on opposed checks, and Vital Strike on AoOs."
 ---
 
 The professional is an artful acrobat, and might earn money as a gladiator or competitive duelist.

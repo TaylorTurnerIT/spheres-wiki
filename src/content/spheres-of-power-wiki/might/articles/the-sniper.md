@@ -2,6 +2,7 @@
 id: the-sniper
 name: The Sniper
 tags: []
+summary: "First-level human conscript sample character build specializing in heavy crossbow sniping and Barrage."
 ---
 
 The Sniper is a first-level sample character for Spheres of Might - created by a member of the community! It is suitable for use as a PC or NPC. More information on using this character is presented below.

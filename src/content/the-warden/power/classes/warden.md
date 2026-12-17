@@ -42,6 +42,7 @@ classSkills:
   - Sense Motive
   - Spellcraft
   - Swim
+description: "Selfless frontline defender who pairs defensive magic, sharp reflexes, and force of will to protect allies."
 ---
 
 "Who needs a good defense when they have me?"

@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - striker-tension-techniques
+summary: "Gain tension techniques for practitioner-mod damage and -2 CMD on failed grapples (1 tension), AoO grapples (2), or a swift unarmed attack on standard grapples (3)."
 ---
 
 At 1st level, a strong style grappler gains the following tension techniques:

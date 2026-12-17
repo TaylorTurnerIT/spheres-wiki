@@ -3,6 +3,7 @@ id: "fey-invisibility"
 name: "Fey Invisibility"
 tier: advanced
 tags: ["fey-blessing"]
+summary: "Costs 1 extra SP to turn invisible with +CL Stealth and hide your magic auras, ending until your next turn whenever you take a non-free action."
 ---
 
 **Prerequisites:** Fade, 10th caster or higher.

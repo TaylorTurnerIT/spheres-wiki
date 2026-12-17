@@ -4,6 +4,7 @@ name: Arsenal Tricks
 archetypeId: collector
 level: 1
 tags: []
+summary: "Grants seven exclusive collector arsenal tricks enhancing prize launch range, precision damage, obsession scaling, loaning, and AoE barrages."
 ---
 
 Arsenal tricks do not work that change the material of her bound or summoned equipment. The collector gains exclusive access to the following arsenal tricks:

@@ -2,6 +2,7 @@
 id: mageknight-fcbs
 name: Mageknight Favored Class Options
 tags: []
+summary: "Original Spheres of Power racial favored class bonuses for the mageknight class."
 ---
 
 **Aasimar:** Gain a +1/6 bonus to all saving throws made against effects originating from outsiders.

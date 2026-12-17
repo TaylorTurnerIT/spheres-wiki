@@ -2,6 +2,7 @@
 id: ace
 name: Ace
 tags: []
+summary: "Describes the ace wildcard archetype, granting at-will alignment detection and later magic detection."
 ---
 
 As they are more likely to be found in the front lines of combat, wildcards put a greater amount of stock in knowing the nature of one's enemy. Those who take this to an extreme are known as aces.

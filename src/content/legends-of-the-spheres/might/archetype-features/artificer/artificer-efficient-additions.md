@@ -3,6 +3,7 @@ id: "artificer-efficient-additions"
 name: "Efficient Additions"
 level: 1
 tags: []
+summary: "Add a maintenance option to apply a known Artifice flourish to an ally's equipment without counting against its flourish limit."
 ---
 
 In addition to the normal options granted by the artificer when using maintenance, he gains the following option:

@@ -17,4 +17,5 @@ sphereDrawbacks:
 boons: []
 notes:
   - "+1 spell point per odd level in casting classes."
+summary: "Uses Wis as a prepared divine caster with focus, verbal components, and alignment-restricted combat and wards, gaining +1 SP per odd level."
 ---

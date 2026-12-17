@@ -3,6 +3,7 @@ id: "transmission-mastery"
 name: "Transmission Mastery"
 tier: "basic"
 tags: ["gizmo", "transmission", "utility"]
+summary: "Extend detector/transmitter ranges and penetration, add signal repeaters and remote routine installs, and craft six specialized sensors."
 ---
 
 *You learn how to craft a variety of different transmitters and tools that modify existing detectors, transmitters, and signals.*

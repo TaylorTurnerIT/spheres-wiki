@@ -4,8 +4,7 @@ name: Strike from the Heart
 tags:
   - reliance
 tier: feat
-summary: Spend 5 Reliance Points per point of complexity to pay for your martial
-  techniques.
+summary: "Pay for a technique's complexity using Reliance Points at a rate of 5 Reliance Points per complexity."
 ---
 
 **Prerequisite:** Knowledge of at least one technique.

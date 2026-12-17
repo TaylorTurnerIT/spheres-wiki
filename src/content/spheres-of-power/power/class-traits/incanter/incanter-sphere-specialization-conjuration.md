@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-conjuration"
 name: "Conjuration Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Extend concentrated companions by 1/2 level rounds, stagger/shaken summoned foes on touch 3 + mod/day, and emit a banishment aura at 8th level."
 ---
 
 **Summoner's Charm (Su):** Whenever you summon a companion from the conjuration sphere and maintain its presence through concentration, the companion remains for a number of rounds after you cease concentrating equal to 1/2 your incanter level (minimum 1) before disappearing. At 20th level, you may maintain one companion's presence permanently, without concentration or needing to spend spell points. Only one companion may be maintained in this fashion at a time. You may designate another companion as permanent at any time, but doing so causes the previously-designated permanent companion to disappear.

@@ -3,6 +3,7 @@ id: "eliciter-loyalty"
 name: "Loyalty"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + CAM/day touch enabling swift aid another (+HP/effect transfer at master) and swift-action 30-ft. aura adding +2 to aid and positioning bonuses."
 ---
 
 **Minor: Touch of Clarity (Su):** The eliciter can touch a willing creature, filling it with a powerful desire to protect and serve its allies. This lasts a number of rounds equal to his eliciter level. While under this effect, the creature may perform an aid another action as a swift action. He can use this ability a number of times per day equal to 3 + his casting ability modifier.

@@ -3,6 +3,7 @@ id: "assurance-of-the-future"
 name: "Assurance of the Future"
 tier: advanced
 tags: []
+summary: "Creatures rolling your Divine Future dice gain temporary HP equal to the roll until their next turn's end and add it to their next damage roll."
 ---
 
 **Prerequisites:** Divination Sphere (Divine Future)

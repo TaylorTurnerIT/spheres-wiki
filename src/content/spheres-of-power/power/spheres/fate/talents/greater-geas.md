@@ -3,6 +3,7 @@ id: "greater-geas"
 name: "Greater Geas"
 tier: advanced
 tags: []
+summary: "Remove the saving throw and Hit Die cap from your geas, and block Break Enchantment/remove curse unless the caster's CL is at least 2 higher than yours."
 ---
 
 **Prerequisites:** Fate sphere, Geas, 10th CL or higher

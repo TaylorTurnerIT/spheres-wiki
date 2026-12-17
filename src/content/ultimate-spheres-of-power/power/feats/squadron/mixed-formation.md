@@ -6,7 +6,7 @@ tags:
   - squadron
 tier: feat
 
-summary: "Squadron members ignore cover and shooting-into-melee penalties when attacking enemies engaged exclusively with other squadron members."
+summary: "Squadron members do not provide cover to enemies, and ignore shooting-into-melee penalties against enemies engaged only with other squadron members."
 ---
 
 **Prerequisites:** War sphere, Squadron Commander; or Warleader sphere, Troop Commander.

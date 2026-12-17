@@ -2,6 +2,7 @@
 id: demon-incubus-cr-7-mr-3
 name: Demon, Incubus (CR 7/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 7/MR 3 mythic winged demon wielding a keen unholy scimitar."
 ---
 
 **Mythic Incubus (CR 7/MR 3)**

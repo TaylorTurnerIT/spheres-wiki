@@ -3,6 +3,7 @@ id: "mantle-of-autumn"
 name: "Mantle of Autumn"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to surround yourself in a 10-foot (+5 feet/5 CL) leaf cloak granting concealment or touch food plants to sprout daily rations."
 ---
 
 You may activate the following abilities as fey-blessings:

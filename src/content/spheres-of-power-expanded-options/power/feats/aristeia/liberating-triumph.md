@@ -3,6 +3,7 @@ id: "liberating-triumph"
 name: "Liberating Triumph"
 tags: ["aristeia"]
 tier: feat
+summary: "Gain +2 on saves against action-preventing effects and enter Aristeia even while unable to act, immediately ending the preventing effect."
 ---
 
 Your heroic ascension can occur even in moments of great adversity.

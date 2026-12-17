@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tincture (3 herbs/2 sweet) grants fast healing 1 (+1/3 ranks) for 1 min (+1 min/5 ranks), plus twists."
 ---
 
 **Cost:** 3 herbs or 2 sweet herbs

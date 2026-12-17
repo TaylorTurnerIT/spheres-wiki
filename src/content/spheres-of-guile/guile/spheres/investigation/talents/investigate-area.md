@@ -4,6 +4,7 @@ name: "Investigate Area"
 tier: "basic"
 tags:
   - "analyze"
+summary: "Analyze a 20-ft cube (Perception/Survival DC 15) for past-hour actions (+1 hr/rank for 1 skill leverage or 1 min), or detailed (+5 DC) for speeds/complex acts."
 ---
 
 **Analyze Skills:** Perception or Survival;

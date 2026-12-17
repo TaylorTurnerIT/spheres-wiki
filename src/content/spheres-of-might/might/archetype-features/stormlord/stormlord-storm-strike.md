@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-bloodline-powers
+summary: "Delivers touch bloodrager spells via a free weapon attack action at 4th level (2x spell crit on weapon crit) and delays 4th/8th/12th bloodline powers."
 ---
 
 At 4th level, whenever a stormlord casts a spell with a range of touch from the bloodrager spell list, he can deliver the spell through any weapon he is wielding.

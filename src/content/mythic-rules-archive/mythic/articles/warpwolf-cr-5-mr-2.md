@@ -2,6 +2,7 @@
 id: warpwolf-cr-5-mr-2
 name: Warpwolf (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic chaotic magical beast with displacement, blink, and bifurcated bite."
 ---
 
 This slavering brownish hound with huge-fanged jaws seems to waver and ripple before your eyes, drifting and shifting from one place to another even when standing still or split between several places at once. Even its flesh seems unstable and flowing, bending and curling in on itself to expose its inner tissues and organs before swallowing itself and dragging its rough-coated exterior out again.

@@ -4,8 +4,7 @@ name: Extra Gizmo Limit
 tags:
   - gizmo
 tier: feat
-summary: Increase your gizmo limit by your practitioner modifier in addition to
-  the normal gizmo feat bonus.
+summary: "Increase your gizmo limit by your practitioner modifier (minimum 1) in addition to the standard gizmo feat bonus."
 ---
 
 **Prerequisite:** Tinker sphere.

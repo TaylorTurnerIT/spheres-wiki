@@ -5,7 +5,7 @@ sphere: weather
 dualSphere: life
 tags: ["warden"]
 tier: feat
-summary: "Stabilize dying creatures and end bleed effects when creating precipitation."
+summary: "Spend 1 extra SP when creating or controlling severity 2+ precipitation to stabilize dying creatures and end allies' bleed effects in the area."
 ---
 
 **Prerequisite:** Life sphere (Stabilizing Invigoration), Weather sphere.

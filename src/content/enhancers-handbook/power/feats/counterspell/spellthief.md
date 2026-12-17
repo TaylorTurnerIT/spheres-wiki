@@ -3,6 +3,7 @@ id: "spellthief"
 name: "Spellthief"
 tags: ["counterspell"]
 tier: feat
+summary: "Reassign the targets of an effect you successfully counterspell, taking over concentration for it and preventing the original caster from ending it early."
 ---
 
 **Prerequisites:** Access to the Enhancement sphere, Counterspell.

@@ -3,6 +3,7 @@ id: "agent-instigator"
 name: "Instigator"
 featureId: "agent-ploy"
 tags: []
+summary: "Gain Gladiator, spend martial focus to Intimidate on move-by, boast on devious technique, worsen fear/emotion penalties by 2, and leverage clue."
 ---
 
 The agent specializes in exploiting the fear, anger, and disbelief of foes.

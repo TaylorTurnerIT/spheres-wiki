@@ -4,6 +4,7 @@ name: Surgeweaving
 level: 2
 tags:
   - supernatural
+summary: "Spend SP equal to a metamagic feat's cost to apply it to an identified close-range sphere effect, scaling action speed and feat count by level."
 ---
 
 At 2nd level, a worldweaver gains the ability to apply metamagic effects to existing spell effects. As a standard action, he may spend a number of spell points equal to the spell point cost increase of a metamagic feat that he possesses in order to apply that metamagic feat to a magic sphere effect he can perceive and which he has successfully identified (using the Spellcraft skill or some other method) within close range. The chosen sphere effect must be a legal target for that metamagic feat.

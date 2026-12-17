@@ -2,6 +2,7 @@
 id: bipedal-creature
 name: Bipedal Creature (CR +2)
 tags: []
+summary: "CR +2 template converting an animal, magical beast, or vermin into an upright monstrous humanoid."
 ---
 
 Some hybrids mix the features of a humanoid and a bestial creature, walking upright on hooves or claws and wielding both natural and forged weapons. The most famous example of such creatures is the minotaur. Legends often hold them to be the spawn of dark magic or of a powerful curse combined civilized and primal bloodlines, though most are likely to be the product of a wizard's lab. These brutish creatures are often extremely tough, mixing a humanoid's cunning and reasoning with an animal's natural advantages and instincts.

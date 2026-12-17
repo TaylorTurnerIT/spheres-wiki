@@ -7,6 +7,7 @@ replaces:
   - "mageknight-stalwart-ex"
   - "mageknight-marked-su"
 tags: []
+summary: "Gain Improved Sunder at 3rd level adding alter (destroy) damage to unarmed sunders, then Greater Sunder and Greater Destroy at 7th level."
 ---
 
 At 3rd level, the dustbringer gains Improved Sunder as a bonus feat even if she does not meet the prerequisites. Additionally, whenever she attempts an unarmed strike to sunder an object, she adds her alter (destroy) damage to the attack.

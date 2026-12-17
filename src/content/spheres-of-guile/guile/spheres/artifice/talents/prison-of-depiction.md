@@ -6,6 +6,7 @@ tags:
   - "artwork"
   - "flourish"
   - "supernatural"
+summary: "Increase Craft DC by 10 and spend 2 skill leverage to trap engagers (Will negates) inside an artwork demiplane (1 creature + 1 per 10 over DC)."
 ---
 
 **Prerequisites:** Associated skill 15 ranks, Artifice sphere (artwork) package.

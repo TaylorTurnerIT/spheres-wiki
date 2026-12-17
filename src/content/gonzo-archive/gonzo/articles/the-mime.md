@@ -2,6 +2,7 @@
 id: the-mime
 name: The Mime
 tags: []
+summary: "Silent d8 base class that mimics other classes through masquerades, mime traps, and supernatural performances."
 ---
 
 A mime is traditionally just an entertainer. While many are street performers, others are practiced actors, part-time skit artists, or young adults exploring their options. Some mime as a job, a hobby in their off-time, or as a means of sustenance; even fewer search for a greater connection to the art.

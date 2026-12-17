@@ -6,6 +6,7 @@ dualSphere: conjuration
 tags:
   - dual-sphere
 tier: feat
+summary: "Gain Born From Darkness, Cloaked Entry, and darkveil, letting summoned companions hide in your glooms and gain concealment as an immediate action."
 ---
 
 *Give form to the eyes and teeth which curl inside of the darkness.*  

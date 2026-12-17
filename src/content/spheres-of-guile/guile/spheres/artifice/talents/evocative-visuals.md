@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "artwork"
+summary: "Fascinate engagers, add a 24-hour perception trigger to artworks, or create Articulating artworks that apply a talking skill use, lyric, or quip."
 ---
 
 You can create an artwork with any of the following additions:

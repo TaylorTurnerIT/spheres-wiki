@@ -3,6 +3,7 @@ id: "wunderkind-emotion"
 name: "Emotion"
 level: 3
 tags: []
+summary: "Gain a reality point pool (Cha + 1/2 level) at 3rd level to fuel scaling eliciter emotion powers, shifting your wild magic chance or table rolls by 5% per power."
 ---
 
 At 3rd level, the wunderkind begins to affect the very fabric of the Material Plane through sheer force of will. She gains a pool of reality points equal to her Charisma modifier + 1/2 her wunderkind level. The wunderkind chooses an emotion from those listed in the eliciter class description from Spheres of Power, gaining the minor power associated with that emotion. Any emotion power with 'touch' in the name costs 1 reality point to activate. Whenever you activate a lesser emotion power you may spend up to 3 reality points to increase the range; one reality point increases the range from touch to close, two increases it from close to medium, and 3 increases it from medium to long.

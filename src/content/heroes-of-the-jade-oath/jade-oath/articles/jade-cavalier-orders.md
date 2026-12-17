@@ -2,6 +2,7 @@
 id: jade-cavalier-orders
 name: Jade Cavalier Orders
 tags: []
+summary: "Order of the Ancestors and Order of the Creed options for cavaliers, samurai, and xia."
 ---
 
 The following orders can be chosen by both cavaliers and samurai. In some lands, cavaliers are referred to as "xia" - this term is interchangeable with "cavalier", and serves mainly to distinguish members of these orders from other orders.

@@ -8,6 +8,7 @@ replaces:
   - pf1e-medium-armor
   - pf1e-heavy-armor
   - pf1e-counterstrike
+summary: "Choose paradox options at 7th, 13th, and 16th (most also costing arcane pool) for retroactive rolls, damage reduction, dice, AC, or save DCs."
 ---
 
 At 7th level, the precog discovers an alternate use for paradoxes. He may select one of the following options, plus an additional option at 13th and 16th levels:

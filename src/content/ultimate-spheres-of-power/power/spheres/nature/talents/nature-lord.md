@@ -3,6 +3,7 @@ id: "nature-lord"
 name: "Nature Lord"
 tier: basic
 tags: ["geomancing"]
+summary: "Treat CL as 5 higher for geomancing area radius/height, increase size-based geomancing by 1 category, and double Freeze target capacity."
 ---
 
 Treat your caster level as 5 higher when determining the maximum area radius and height you can affect with your geomancing abilities that affect an area (such as Bury, Dust Storm, Entangle, Fog, Gust Of Wind, Purify Air, Tremor, or Vortex).

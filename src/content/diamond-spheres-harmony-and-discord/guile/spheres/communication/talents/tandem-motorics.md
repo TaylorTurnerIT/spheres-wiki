@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "assist"
   - "rapport"
+summary: "Toss objects between rapport allies, catch and redirect missed thrown or splash weapons as an immediate action, and draw allies' gear."
 ---
 
 Creatures that share *rapport* can throw an object to one another as a move action, as long as they are within close range. If such a creature misses an attack with a splash weapon or thrown weapon, a creature that shares your *rapport* can catch the object as a free action usable outside of their turn as long as both creatures can trace a line between any part of their spaces so that the line passes through the attacked creature’s space (or in the case of a splash weapon, would land in a square occupied or adjacent to the creature). After catching the object, the creature can throw it at the target of the original attack or to another creature that shares your *rapport* as an immediate action.

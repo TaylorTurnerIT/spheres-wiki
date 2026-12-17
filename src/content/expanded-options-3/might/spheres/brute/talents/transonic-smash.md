@@ -4,6 +4,7 @@ name: "Transonic Smash"
 tier: "advanced"
 tags:
   - "manhandle"
+summary: "Manhandled target takes 1d6/5 BAB sonic damage (1d6/2 BAB expending focus) and is deafened for 1 minute (Fortitude save halves damage and negates deafened)."
 ---
 
 **Prerequisites:** Brute sphere, base attack bonus +5.

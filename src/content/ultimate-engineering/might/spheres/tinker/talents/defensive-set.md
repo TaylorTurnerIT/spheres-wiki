@@ -3,6 +3,7 @@ id: "defensive-set"
 name: "Defensive Set"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft portable walls, reactive DR plating, saving-throw routines, hardness/shield modifications, and armored or fortified mechanoids."
 ---
 
 *You gain new methods to defend and reinforce creatures and objects alike.*

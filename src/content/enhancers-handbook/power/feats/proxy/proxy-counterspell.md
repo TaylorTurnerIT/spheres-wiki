@@ -3,6 +3,7 @@ id: "proxy-counterspell"
 name: "Proxy Counterspell"
 tags: ["counterspell", "proxy"]
 tier: feat
+summary: "When you use Counterspell, a creature under your Create Proxy can spend an immediate action to let you end one extra effect, ending the proxy."
 ---
 
 **Prerequisites:** Counterspell, Spell Proxy.

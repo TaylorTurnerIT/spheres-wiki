@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "instrumental"
   - "lyric"
+summary: "Grant +3 (+1/5 ranks) morale vs charm/fear and +1 (+1/10 ranks) or half-bonus attack rolls; inspiring lyric expends as an immediate action to retry a charm/fear save."
 ---
 
 Allies affected by this instrumental or lyric gain a +3 morale bonus to saving throws against charm and fear effects, increasing by 1 for every 5 ranks in this package’s associated Perform skill you possess.

@@ -3,6 +3,7 @@ id: "divine-identity"
 name: "Divine Identity"
 tier: advanced
 tags: ["utility", "divine"]
+summary: "Divine unique individual aura signatures left in an area (duration scales by HD) to recognize repeat presences, though secret identities read separately."
 ---
 
 **Prerequisites:** Divination sphere (Discern Individual (sense)), caster level 1st.

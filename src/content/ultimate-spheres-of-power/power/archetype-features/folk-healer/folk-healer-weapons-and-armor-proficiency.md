@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - pf1e-armor-proficiencies
+summary: "Lose proficiency with shields while retaining other class armor proficiencies."
 ---
 
 The folk healer is not proficient with shields.

@@ -3,6 +3,7 @@ id: "scathing-shadowmark"
 name: "Scathing Shadowmark"
 tags: ["surreal"]
 tier: feat
+summary: "Increase your shadowmark's Will save penalty by -1, and spend 1 shadow point once per round as a free action to worsen existing penalties by -1 for 1 round."
 ---
 
 **Prerequisites:** Shadowmark.

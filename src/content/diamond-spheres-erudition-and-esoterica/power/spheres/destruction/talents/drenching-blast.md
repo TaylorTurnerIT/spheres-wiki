@@ -3,6 +3,7 @@ id: "drenching-blast"
 name: "Drenching Blast"
 tier: basic
 tags: ["blast-type", "cold"]
+summary: "Deal bludgeoning damage and inflict cold and electricity weakness equal to 1/2 the number of damage dice for 1 round."
 ---
 
 Your destructive blast deals bludgeoning damage. Any creature struck by the attack or that failed their Reflex saving throw (if one was required) gains cold and electricity weakness equal to 1/2 the number of damage dice of the destructive blast for 1 round.

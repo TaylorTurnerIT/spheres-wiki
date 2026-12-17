@@ -3,6 +3,7 @@ id: "sphere-bloodrager"
 name: "Sphere Bloodrager"
 className: "bloodrager"
 tags: []
+summary: "Replaces bloodrager spellcasting at 4th level with Charisma-based Low-Caster spherecasting and a spell pool."
 ---
 
 The Sphere Bloodrager is a Spheres of Power archetype for the Bloodrager class.

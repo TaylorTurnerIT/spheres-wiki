@@ -5,6 +5,9 @@ archetypeId: cerebral-singer
 level: 1
 tags:
   - supernatural
+alters:
+  - "symbiat-psionics-su"
+summary: "Use mind-affecting psionics with telepathic lyrics, sonic concentration-disrupting pulses, immediate charm rebukes, and ally Will-sharing fortresses."
 ---
 
 A cerebral singer uses sound and music as templates to hone his psionic abilities. These psionic abilities are considered mindaffecting effects, and use the cerebral singer's Mind sphere or Performance sphere DC for any effects that require a saving throw, whichever is higher.

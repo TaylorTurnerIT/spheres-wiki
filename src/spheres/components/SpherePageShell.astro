@@ -8,7 +8,7 @@ import type { CoreBaseEntry, RawCollectionEntry } from "@/core/contracts/entryPl
 import { DEFAULT_ENTRY_POLICY, type EntryPolicy } from "@/core/contracts/entryPolicy";
 import WikiPage from "@/core/layouts/WikiPage.astro";
 import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
-import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { resolveEntrySummary } from "@/core/lib/entrySummary";
 import { compactProvenance } from "@/core/lib/preferencesUi";
 import { createMarkdownRenderer, type FragmentHeading } from "@/core/lib/renderBody";
 import { systemIdKey } from "@/core/lib/systemKey";
@@ -281,7 +281,7 @@ const classifyBaseProvenance = (
 
 const buildBaseAbilityItem = (t: TalentEntryLike): RenderedOverviewItem => {
   const tBook = bookMetaMap.get(t.sourceBook);
-  const summary = extractEntrySummary(talentBodyMap.get(t.id)) ?? undefined;
+  const summary = resolveEntrySummary(t.summary, talentBodyMap.get(t.id));
   const href = talentUrlOf
     ? talentUrlOf(t)
     : url(`/${system}/${sphere.id}/${t.id}/`);

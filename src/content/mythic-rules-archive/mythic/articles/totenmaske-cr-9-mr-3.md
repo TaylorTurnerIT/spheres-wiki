@@ -2,6 +2,7 @@
 id: totenmaske-cr-9-mr-3
 name: Totenmaske (CR 9/MR 3)
 tags: []
+summary: "Stat block for a CR 9, MR 3 mythic shapechanging undead with Charisma drain, fleshdrink, and meat puppet."
 ---
 
 **Totenmaske, Mythic (CR 9/MR 3)**

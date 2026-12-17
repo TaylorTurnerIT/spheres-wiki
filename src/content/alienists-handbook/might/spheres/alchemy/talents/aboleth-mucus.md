@@ -4,6 +4,7 @@ name: "Aboleth Mucus"
 tier: "advanced"
 tags:
   - "toxin"
+summary: "Replace poison fatigue with -2 Will saves and 1-minute water-only breathing (cumulative on failed saves), suffocating air-breathers out of water."
 ---
 
 **Prerequisites:** Alchemy sphere.

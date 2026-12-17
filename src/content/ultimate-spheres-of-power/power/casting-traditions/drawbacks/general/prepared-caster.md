@@ -1,6 +1,7 @@
 ---
 id: prepared-caster
 name: Prepared Caster
+summary: "After resting, you must assign each SP to a sphere (or a unified group for feats/class features) and cannot spend more than assigned in that sphere."
 ---
 You must prepare your magic before you can use it. After resting to regain spell points, you must assign each of your spell points to a sphere you possess. You cannot spend more spell points in a given sphere in a day than you have assigned to that sphere. Class features and feats that use spell points (such as the Counterspell feat) are considered a single unified ‘sphere’ for this purpose.
 

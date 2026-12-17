@@ -3,6 +3,7 @@ id: "smiting-blast"
 name: "Smiting Blast"
 tier: basic
 tags: ["blast-type", "holy"]
+summary: "If good or evil, spend 1 SP to deal sacred or profane damage (full to incorporeal, bypasses DR, counts as good/evil-aligned)."
 ---
 
 If you are of good alignment, you may spend a spell point to make your destructive blast deal sacred damage. If you are of evil alignment, you may spend a spell point to have your destructive blast deal profane damage. You cannot use this blast type if you are of neither alignment.

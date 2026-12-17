@@ -2,6 +2,7 @@
 id: the-king-in-yellow
 name: The King In Yellow
 tags: []
+summary: "Variable-CR Great Old One profile, Pallid Mask possession rules, and CR 22 avatar statistics."
 ---
 
 ## The King In Yellow

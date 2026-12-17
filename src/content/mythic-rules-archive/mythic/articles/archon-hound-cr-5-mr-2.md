@@ -2,6 +2,7 @@
 id: archon-hound-cr-5-mr-2
 name: Archon, Hound (CR 5/MR 2)
 tags: []
+summary: "Mythic CR 5 lawful good canine archon stat block with tireless watchdog, aura of menace, and spell-like abilities."
 ---
 
 This canine-headed humanoid's well-groomed appearance and polished greatsword show it to be more than a common beast.

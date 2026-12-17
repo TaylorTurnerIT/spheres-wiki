@@ -5,6 +5,7 @@ archetypeId: spheres-oathbound
 edition: ultimate
 level: 1
 tags: []
+summary: "Select an oath compatible with your deity's philosophy, as deities rarely permit oaths that conflict with their teachings."
 ---
 
 Some oaths are especially compatible with the faiths of certain deities. A player and their GM should work together to see if an oath is appropriate for that deity.

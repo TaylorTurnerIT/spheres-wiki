@@ -2,6 +2,7 @@
 id: monster-cowboy
 name: Monster Cowboy
 tags: []
+summary: "Full d10 martial base class featuring a monstrous mount, lasso tricks, firearms, and supernatural creature domination."
 ---
 
 While many adventurers thrive in the wild frontier, few overcome its dangers with the flair and bravado of the monster cowboy. A monster cowboy is an expert rider and wrangler, able to subdue even the most savage and terrifying of beasts with a lasso in one hand and a pistol in the other. His control and influence over the monsters he engages physically are rivaled only by the most skilled enchanters.

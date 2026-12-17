@@ -3,6 +3,7 @@ id: "infinite-bond"
 name: "Infinite Bond"
 tier: advanced
 tags: []
+summary: "Remove maximum range from willing manabonds on the same plane, expiring 1 minute after separating planes (or going dormant with Permanent Bond)."
 ---
 
 **Prerequisites:** Mana sphere (Ranged Mana [range] x2), caster level 10th.

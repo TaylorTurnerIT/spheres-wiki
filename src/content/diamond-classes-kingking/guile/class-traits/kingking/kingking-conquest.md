@@ -3,6 +3,7 @@ id: "kingking-conquest"
 name: "Conquest"
 featureId: "kingking-noble-assent"
 tags: []
+summary: "Grants a combat valor pool (max 1 + nobility mod; gained per turn and on triumphs) spent for scaling encounter buffs, swift/free attacks, movement, or saves."
 ---
 
 *Might makes right–whether through hard earned victory on the battlefield, success over tyrants and scourges, or a scourge themselves, the great conqueror shall see their empire stretch to the horizon and beyond.*

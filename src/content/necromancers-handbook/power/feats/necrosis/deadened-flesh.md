@@ -4,6 +4,7 @@ name: "Deadened Flesh"
 sphere: death
 tags: ["necrosis"]
 tier: feat
+summary: "Spend 1 SP as an immediate action to gain +1 natural armor and DR per necrosis feat for 1 round per feat, keeping half passively at four necrosis feats."
 ---
 
 Your nerves fail, increasing your pain tolerance and general resilience.

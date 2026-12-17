@@ -3,6 +3,7 @@ id: "communication-breakthrough"
 name: "Communication Breakthrough"
 tier: "advanced"
 tags: []
+summary: "Bypass language-dependent mind-affecting immunity for language-using rapport plants, constructs, oozes, vermin, and undead (+5 save bonus)."
 ---
 
 **Prerequisites:** Linguistics 3 ranks, Communication sphere.

@@ -3,6 +3,7 @@ id: "holy-smite"
 name: "Holy Smite"
 tier: advanced
 tags: []
+summary: "If good-aligned, spend 1 SP to deal sacred damage, inflicting +50% damage to evil-aligned or evil-subtype opponents."
 ---
 
 **Prerequisites:** Destruction sphere, must be of a good alignment, 1st CL or higher.

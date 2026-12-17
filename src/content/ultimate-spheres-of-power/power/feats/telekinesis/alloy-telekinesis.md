@@ -5,7 +5,7 @@ sphere: telekinesis
 dualSphere: nature
 tier: feat
 
-summary: "You can simultaneously Bludgeon a target with ore recovered via the Nature sphere, with the option to use your caster level and casting ability modifier for the attack by increasing the casting time."
+summary: "Bludgeon a target with ore recovered via Nature as part of the same action, or increase the casting time to use your caster level for the attack and casting modifier for damage."
 ---
 
 **Prerequisites:** Telekinesis sphere, Nature sphere (metal) package.

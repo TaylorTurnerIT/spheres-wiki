@@ -3,6 +3,7 @@ id: "hide-manifestation"
 name: "Hide Manifestation"
 tier: "basic"
 tags: []
+summary: "Conceal non-obvious spell or item manifestations when casting defensively or activating items using an associated skill check vs Perception or Spellcraft."
 ---
 
 When you successfully cast a spell defensively or activate a magic item, you can attempt to hide perceptible signs that a spell is originating from you. (As clarified in Pathfinder Roleplaying Game: Ultimate Intrigue most spells and spell-like abilities produce an obvious flash, sound, or other manifestation that magic has been used.)

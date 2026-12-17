@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "specialty"
   - "utility"
+summary: "Train animals in days instead of weeks, use wild empathy, and substitute Heal on animals/vermin (1 leverage for a new save vs poison or disease)."
 ---
 
 **Specialty Skills:** Profession (farmer, shepherd, stablemaster).

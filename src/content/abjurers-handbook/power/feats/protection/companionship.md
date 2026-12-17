@@ -5,6 +5,7 @@ sphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "Allies bearing your aegis count as within 5 feet for your supernatural paladin abilities, provided you have line of sight and need not touch them."
 ---
 
 **Prerequisites:** Paladin 3rd level, Protection sphere.

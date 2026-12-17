@@ -2,6 +2,7 @@
 id: liminal-hound-cr-10-mr-4
 name: Liminal Hound (CR 10/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 10/MR 4 mythic constructed outsider, plus liminal plate."
 ---
 
 Built sleek and low to the ground, this dog-like creature has an air of artifice about it as if designed rather than evolved. The creature's silver skin is comprised of hexagonal scales glowing a soft blue at the joints.

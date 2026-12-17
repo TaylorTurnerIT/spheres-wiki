@@ -2,6 +2,7 @@
 id: "starfinder-conversion"
 name: "Starfinder Conversion"
 tags: []
+summary: "Rules guide for converting Spheres of Might terminology, maneuvers, and spheres to the Starfinder system."
 ---
 
 While the Starfinder Roleplaying Game is very similar to the Pathfinder Roleplaying Game, there are some key differences. The following guide is meant to be used in conjunction with the Legacy Conversion chapter of the Starfinder Core Rulebook to help you navigate converting your Spheres of Might character over to the Starfinder Roleplaying Game, or create a new Starfinder character that uses combat sphere abilities.

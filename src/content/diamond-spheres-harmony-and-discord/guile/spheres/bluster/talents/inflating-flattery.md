@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "quip"
   - "utility"
+summary: "Quip (Bluff vs ally, 10 min/rank) grants +3 (+1/5 ranks) saves vs disorientation/impressed and +1 (+1/5 ranks) Cha/display checks, with failure risks."
 ---
 
 Attempt a Bluff check against the creature’s demoralize DC. If successful, the target gains a +3 morale bonus to saving throws made against disorientation effects and the impressed condition, and a +1 morale bonus to  Charisma-based skill checks (except for Use Magic Device) and checks made as an impressive display of skill for 10 minutes per rank you possess in the associated skill. For every 5 ranks you possess in the associated skill, these bonuses increase by 1.

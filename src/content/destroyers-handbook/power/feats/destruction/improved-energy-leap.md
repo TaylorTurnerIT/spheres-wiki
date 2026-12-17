@@ -4,6 +4,7 @@ name: "Improved Energy Leap"
 sphere: destruction
 tags: []
 tier: feat
+summary: "At the end of Energy Leap, also deal your destructive blast damage in a 5-ft (+5 ft per 10 CL) burst around you to creatures not already damaged by the leap."
 ---
 
 **Prerequisites:** Energy Leap talent, Explosive Orb Talent

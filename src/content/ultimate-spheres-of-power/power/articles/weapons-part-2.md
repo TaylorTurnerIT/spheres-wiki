@@ -2,6 +2,7 @@
 id: "weapons-part-2"
 name: "Weapons (Part 2 of 2)"
 tags: []
+summary: "Covers specialized alchemical ammunition such as vial arrows and new magical weapon special abilities."
 ---
 
 > This reference is split across 2 parts: [Part 1](@article:weapons) | **Part 2**.

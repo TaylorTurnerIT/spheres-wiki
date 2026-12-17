@@ -2,6 +2,7 @@
 id: "bb-code-profile-template"
 name: "BB Code Profile Template"
 tags: []
+summary: "Copyable BBCode character sheet template for posting Pathfinder and Spheres character stats on forums."
 ---
 
 Play online? Copy the form below if you play on any bulletin board site (such as Paizo's website), then fill in your character's information to create a ready-to-post character sheet with nice, neat formatting.

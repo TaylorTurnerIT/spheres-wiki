@@ -3,6 +3,7 @@ id: "time-clone"
 name: "Time Clone"
 tier: advanced
 tags: ["time"]
+summary: "Spend 1/2 target HD (min 1) SP to summon an alternate-timeline copy for 1/2 CL rounds (Will negates) that vanishes on any damage or failed save."
 ---
 
 **Prerequisites:** Time sphere, caster level 10th.

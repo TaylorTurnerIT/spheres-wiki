@@ -3,6 +3,7 @@ id: "ascendant-vanguard-ascension-unto-mechanism"
 name: "Ascension Unto Mechanism"
 featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
+summary: "Grants +3 temp HP from swift-or-slower effects, spell-like boons, positive/negative energy healing and immunity, and construct/undead traits with two immunities."
 ---
 
 **Meditation:** Establish a vision of a world where death and impermanence are merely optional, where that which is treasured shall never fade away, where one need no longer worry over their own mortality or vulnerability and can put total faith in their own survival.

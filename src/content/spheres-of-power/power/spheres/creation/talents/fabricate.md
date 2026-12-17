@@ -3,6 +3,7 @@ id: "fabricate"
 name: "Fabricate"
 tier: advanced
 tags: []
+summary: "Spends 1 extra SP with Forge to craft detailed or complex items (requiring a Craft check) at 10 cubic feet per round."
 ---
 
 **Prerequisites:** Creation sphere, Forge, 10th CL

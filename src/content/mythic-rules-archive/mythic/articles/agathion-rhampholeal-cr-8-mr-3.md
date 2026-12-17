@@ -2,6 +2,7 @@
 id: agathion-rhampholeal-cr-8-mr-3
 name: Agathion, Rhampholeal (CR 8/MR 3)
 tags: []
+summary: "Mythic CR 8 good chameleon outsider stat block with bardic performance, poison daggers, and mirror dodge."
 ---
 
 This diminutive chameleon lizard wears a light, loose tunic and has numerous knives strapped to its limbs.

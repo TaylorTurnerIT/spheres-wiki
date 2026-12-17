@@ -3,6 +3,7 @@ id: "hack-magic"
 name: "Hack Magic"
 tier: "base"
 tags: []
+summary: "Add or remove a hack on a magic item or ongoing spell as a standard action (dispel check DC 11 + CL vs unwilling) for 1 hour per associated skill rank."
 ---
 
 As a standard action, you modify a magic item or ongoing magical effect by either applying a single (hack) talent to it or removing one from it. You must touch a hacking instrument (described above) as part of hacking magic. You can always hack an effect or item within your natural reach; in addition, you can hack an effect if you are within its range (so you could hack a medium-range spell cast at 9th level while you are within 190 feet of the effect) as long as you can sense its source, target, area, or effect. When calculating range to an area effect, use its point of origin (not its edge).

@@ -4,8 +4,7 @@ name: Adjust Parameters
 tags:
   - gizmo
 tier: feat
-summary: Reconfigure the parameters of a crafted gizmo in 1 minute or by
-  depleting a battery as a full-round action.
+summary: "Reconfigure the parameters of a crafted gizmo in 1 minute or as a full-round action by depleting 1 battery."
 ---
 
 *You've become adept at quickly adjusting a gizmo for its other possible configurations.*

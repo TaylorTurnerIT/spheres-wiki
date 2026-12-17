@@ -5,6 +5,7 @@ level: 7
 tags: []
 alters:
   - thaumaturge-invocations
+summary: "Spend an invocation to reroll a failed attack or save at 7th level (natural 1 on failure), or to avoid losing ante on a mishap at 11th level."
 ---
 
 A gambler gains the following invocations at the listed levels in place of his normal invocations:

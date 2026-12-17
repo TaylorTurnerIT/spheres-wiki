@@ -6,6 +6,7 @@ tags: []
 alters:
   - raveler-blended-training
   - raveler-casting
+summary: "Gain one fewer talent at 1st level and every 2 levels thereafter, or use Proficient combatant progression if a martial raveler."
 ---
 
 The specialist gains one fewer combat or magic talent at 1st level, and every 2 levels thereafter from their blended training class feature.

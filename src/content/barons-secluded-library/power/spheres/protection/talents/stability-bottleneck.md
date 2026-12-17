@@ -3,6 +3,7 @@ id: "stability-bottleneck"
 name: "Stability Bottleneck"
 tier: advanced
 tags: []
+summary: "Use Spell Selectivity to restrict a Spell Ward to magic effects above, below, or between chosen wild magic chance percentage thresholds."
 ---
 
 **Prerequisites:** Protection sphere (Spell Selectivity, Spell Ward (aegis, ward)), caster level 10th

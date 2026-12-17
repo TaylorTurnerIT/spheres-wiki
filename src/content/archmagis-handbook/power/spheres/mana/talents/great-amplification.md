@@ -3,6 +3,7 @@ id: "great-amplification"
 name: "Great Amplification"
 tier: advanced
 tags: []
+summary: "Merge two (amp) effects after resting into one combined (amp) costing both SP plus 1 extra SP to use; repeatable for two more combinations."
 ---
 **Prerequisites:** Mana sphere (at least one (amp) talent), caster level 5th.
 

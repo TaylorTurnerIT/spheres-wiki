@@ -2,6 +2,7 @@
 id: giant-rune-cr-22-mr-9
 name: Giant, Rune (CR 22/MR 9)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 22/MR 9 mythic Gargantuan rune giant that commands giants."
 ---
 
 This giant's skin is black and pitted, like roughly cast iron, and etched with glowing red runes.

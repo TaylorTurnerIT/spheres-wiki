@@ -4,6 +4,7 @@ name: "Debilitating Blow"
 tier: "basic"
 tags:
   - "apply"
+summary: "Apply +operative mod precision damage (1/round, +1/2 ranks on crit), or expend on hit for -2 (-1/5 ranks) to target's next save within 10 min."
 ---
 
 Whenever you successfully damage the analyzed creature, you deal an additional amount of precision damage equal to your operative ability modifier (minimum 1). If the attack was a successful critical hit, this extra damage increases by an amount equal to half your ranks in the associated skill. This precision damage can only be dealt once per round, and is not multiplied on a critical hit.

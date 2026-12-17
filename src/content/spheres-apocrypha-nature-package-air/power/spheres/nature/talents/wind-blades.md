@@ -3,6 +3,7 @@ id: "wind-blades"
 name: "Wind Blades"
 tier: basic
 tags: ["air", "geomancing"]
+summary: "Create a 10-ft. + 5 ft./5 CL radius concentration cloud of harsh winds dealing 1d6+ slashing damage for movement through it (Fortitude negates)."
 ---
 
 *Requires air.*

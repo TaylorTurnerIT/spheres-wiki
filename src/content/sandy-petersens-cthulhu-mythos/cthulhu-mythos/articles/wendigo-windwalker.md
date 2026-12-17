@@ -2,6 +2,7 @@
 id: wendigo-windwalker
 name: Wendigo, Windwalker
 tags: []
+summary: "CR 16 Huge cold aberration stat block with cannibalism aura, abduction, and weather SLAs."
 ---
 
 ## Wendigo, Windwalker (CR 16)

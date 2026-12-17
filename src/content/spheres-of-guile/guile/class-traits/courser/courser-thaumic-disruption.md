@@ -4,6 +4,7 @@ name: Thaumic Disruption
 featureId: courser-ventures
 tags: []
 requires: "courser 6"
+summary: "Halve target's spell/SLA range and inflict 10% spell failure (25%/50% at 10th/16th; 2x on teleports) for Wis-mod rds (Will negates; partial at 10th/16th)."
 ---
 
 The creature halves the range of all spells and spell-like abilities they possess (minimum 5 feet), in addition to suffering a 10% spell failure chance for a number of rounds equal to the courser's Wisdom modifier (minimum 1, Will negates). This stacks with other spell failure chances. If a spell fails due to this spell failure chance, the creature provokes attacks of opportunity (as though they failed to cast defensively).

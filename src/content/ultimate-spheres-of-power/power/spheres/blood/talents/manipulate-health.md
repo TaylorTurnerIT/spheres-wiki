@@ -3,6 +3,7 @@ id: "manipulate-health"
 name: "Manipulate Health"
 tier: basic
 tags: ["quicken", "still"]
+summary: "Sense HP/disease/bleed status (free); Quicken (1 SP): expel disease (MSC, Fort if unwilling) or force a non-curing save; Still: 1/day safe cure save or delay disease."
 ---
 
 As a free action, you may ascertain the general condition of any creature under the effects of your blood control according to the list below:

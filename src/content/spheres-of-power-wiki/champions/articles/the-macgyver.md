@@ -2,6 +2,7 @@
 id: the-macgyver
 name: The MacGyver
 tags: []
+summary: "Level 1 human prodigy sample character build using an Artificery tradition, stats, and play notes."
 ---
 
 The MacGyver is a first-level sample character for Champions of the Spheres, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below. This character was created by the community.

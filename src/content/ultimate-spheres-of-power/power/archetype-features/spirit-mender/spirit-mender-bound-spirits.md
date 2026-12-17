@@ -4,6 +4,7 @@ name: Bound Spirits
 level: 1
 tags:
   - supernatural
+summary: "Bind 3 plus casting modifier ethereal spirits to move as a free action and expend for scaling healing, buff, or reroll powers."
 ---
 
 The spirit mender attracts more powerful nature spirits who do her bidding. She may possess a number of spirits at once equal to 3 + her casting ability modifier (minimum 1).

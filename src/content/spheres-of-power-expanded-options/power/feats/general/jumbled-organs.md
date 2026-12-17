@@ -3,6 +3,7 @@ id: "jumbled-organs"
 name: "Jumbled Organs"
 tags: ["general"]
 tier: feat
+summary: "Increase your natural fortification value by an additional 10%."
 ---
 
 The general placement of your organs often baffles your foes, making you even more unique when compared to your bizarre peers.

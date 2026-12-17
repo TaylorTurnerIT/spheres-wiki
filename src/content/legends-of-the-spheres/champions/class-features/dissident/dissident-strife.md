@@ -4,6 +4,7 @@ name: "Strife"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Grants a strife with +1 to +3 attunement bonuses (+5 for 8h as standard action at 13th), dedication at 4th, and confront motives upgrades at 12th."
 ---
 
 The dissident's strife represents the unique form that her struggle takes, choosing a strife at 1st level. This strife grants the dissident unique benefits depending on how attuned she is to a side of her struggle.

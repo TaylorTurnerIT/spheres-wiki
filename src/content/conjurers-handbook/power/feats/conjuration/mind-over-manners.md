@@ -4,6 +4,7 @@ name: "Mind over Manners"
 sphere: conjuration
 tags: []
 tier: feat
+summary: "Use your casting ability modifier instead of Charisma for Charisma check DCs and opposed Charisma checks against outsiders with the Summoning talent."
 ---
 
 **Prerequisites:** Conjuration sphere, Summoning.

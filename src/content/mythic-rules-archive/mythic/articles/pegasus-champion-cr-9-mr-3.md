@@ -2,6 +2,7 @@
 id: pegasus-champion-cr-9-mr-3
 name: Pegasus Champion (CR 9/MR 3)
 tags: []
+summary: "Stat block for a CR 9, MR 3 mythic winged magical beast variant with titanic smite, whipping wings, and alignment detection."
 ---
 
 **Mythic Pegasus Champion (CR 9/MR 3)**

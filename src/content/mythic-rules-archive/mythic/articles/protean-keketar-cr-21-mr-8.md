@@ -2,6 +2,7 @@
 id: protean-keketar-cr-21-mr-8
 name: Protean, Keketar (CR 21/MR 8)
 tags: []
+summary: "Stat block for a CR 21, MR 8 mythic chaotic outsider with spatial riptide aura, entropic sphere, and dual initiative."
 ---
 
 The terrain shudders and shifts from forest to ocean to arid desert in quick succession as a thirty-foot-long serpentine humanoid slithers forward, appearing to simply jump between points rather than actually moving and carrying the fabric of the Maelstrom along with it. Its scales slowly shift in color and pattern, iridescent on a glossy black surface. The only constant features are its smoldering violet eyes and a crown-like cloud of symbols that swirls about its head.

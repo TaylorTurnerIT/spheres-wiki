@@ -4,6 +4,7 @@ name: "Suppressed Spell"
 sphere: illusion
 tags: ["metamagic"]
 tier: feat
+summary: "Spend 2 extra spell points to hide a spell's presence and source behind a DC 15 + half caster level Perception check, scaling with sensory talents."
 ---
 
 **Prerequisites:** Illusion sphere, Invisibility, Silence.

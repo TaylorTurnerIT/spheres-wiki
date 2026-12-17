@@ -2,6 +2,7 @@
 id: archon-lantern-cr-3-mr-1
 name: Archon, Lantern (CR 3/MR 1)
 tags: []
+summary: "Mythic CR 3 small orb-of-light archon stat block featuring guiding light, light rays, and teleportation."
 ---
 
 Shedding a warm and calming radiance, this orb of light moves with a preternatural silence and otherworldly grace.

@@ -1,6 +1,7 @@
 ---
 id: unbound-magic
 name: Unbound Magic
+summary: "Dismiss timed sphere effects as a free action, hide their lingering auras behind your MSD, and move movable area effects one action step faster."
 ---
 
 You can dismiss any sphere effect you create with a duration, and can do so as a free action.

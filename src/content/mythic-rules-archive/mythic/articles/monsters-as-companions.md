@@ -2,6 +2,7 @@
 id: monsters-as-companions
 name: Monsters As Companions
 tags: []
+summary: "Rules for attracting mythic monsters as cohorts, mounts, animal companions, and familiars."
 ---
 
 Some character classes gain animal companions, familiars, mounts, and similar companion creatures whose abilities are primarily determined by the level of their master. Mythic characters have access to a variety of mythic feats and path abilities that can adjust those abilities, but the core abilities of such creatures remain level-based. A creature with the Mythic Leadership feat (or, at the GM's option, any mythic character with the Leadership feat) can attract a mythic creature as a cohort; this follows the rules for attracting monstrous creatures as cohorts, but both the PC and the prospective cohort monster should add their mythic tier to their Hit Dice to determine whether the PC qualifies to attract the creature into his service.

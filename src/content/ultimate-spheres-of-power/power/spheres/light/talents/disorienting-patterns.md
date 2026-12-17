@@ -3,6 +3,7 @@ id: "disorienting-patterns"
 name: "Disorienting Patterns"
 tier: basic
 tags: ["light"]
+summary: "Make bright light difficult terrain to sighted creatures, and spend 1 SP to force a Will save each round or fall prone."
 ---
 
 You may create bright light that covers an area in confusing colors and designs. All squares in the area of this bright light are considered difficult terrain.

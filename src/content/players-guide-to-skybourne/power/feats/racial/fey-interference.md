@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Spend an immediate action up to half your HD times per day to force a creature within 30 feet to reroll a natural 20 twice and take the better result."
 ---
 
 When you deem it so, you can grace the Material Realm with the briefest touch of the meddling Fey Lords.

@@ -4,7 +4,7 @@ name: "Stellar Evoker"
 sphere: destruction
 tags: []
 tier: feat
-summary: "Increase the maximum number of satellites you may maintain by 1 and recapture missed blasts as satellites."
+summary: "Increase your maximum satellites by 1, discharge via attacks of opportunity, and spend 1 SP as an immediate action to recapture a missed destructive blast as a satellite."
 ---
 
 Your magics orbit you creating an orrery of color and power around your person.

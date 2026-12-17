@@ -10,6 +10,7 @@ replaces:
   - shifter-immunity-to-disease-ex
   - shifter-endless-communication-ex
 tags: []
+summary: "Apply an Alteration shapeshift to yourself as an immediate action while concentrating as a swift action at 8th level, replacing immunities."
 ---
 
 At level 8 the apex shifter may use the Alteration sphere to apply a shapeshift to herself and only herself as an immediate action. Maintaining this effect through concentration only is still a swift action each round.

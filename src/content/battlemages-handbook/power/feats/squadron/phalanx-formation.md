@@ -4,6 +4,7 @@ name: "Phalanx Formation"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Squadron members adjacent to another member gain a +2 circumstance bonus to AC and melee attack rolls, increasing by +1 per additional adjacent member."
 ---
 
 **Prerequisites:** Squadron Commander.

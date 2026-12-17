@@ -3,6 +3,7 @@ id: "advisor-extensive-aid"
 name: "Extensive Aid"
 level: 2
 tags: []
+summary: "Reduces aid another action cost by one step for synergized allies and lets you also gain your aid another or teach benefits at 2nd level."
 ---
 
 At 2nd level, whenever the advisor uses the aid another action on an ally that has synergy, the action cost to do so is reduced by one step (full-round > standard > move > swift > immediate > attack of opportunity > free action usable outside of his turn once per round).

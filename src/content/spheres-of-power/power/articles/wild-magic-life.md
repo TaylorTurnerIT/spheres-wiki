@@ -3,6 +3,7 @@ id: "wild-magic-life"
 name: "Life Wild Magic Table"
 tags:
   - "wild-magic"
+summary: "Percentile d100 table of random wild magic surges triggered by Life sphere effects."
 ---
 
 Roll **1d100** on the table below when a wild magic event is triggered by a [Life sphere](@power:sphere:life) effect. See [Wild Magic](@power:article:wild-magic) for complete wild magic rules.

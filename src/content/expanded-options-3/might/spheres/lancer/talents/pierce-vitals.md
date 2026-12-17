@@ -4,6 +4,7 @@ name: "Pierce Vitals"
 tier: "advanced"
 tags:
   - "impale"
+summary: "Forgo impalement bleed damage to deal 1d2 Constitution damage, or expend martial focus to inflict 1 Constitution bleed instead."
 ---
 
 **Prerequisites:** Lancer sphere, base attack bonus +10.

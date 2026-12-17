@@ -3,6 +3,7 @@ id: "theorist-superstition-model"
 name: "Superstition Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 1s or 3s; failed magic saves impose 20% (+10%/5 levels) spell failure or miss chance for 1 round, and a free off-turn action adjusts miss chance 10%/bonus."
 ---
 
 Some may see the unknowns of magic as a flaw, a problem to solve—you see these mysteries as a strength.

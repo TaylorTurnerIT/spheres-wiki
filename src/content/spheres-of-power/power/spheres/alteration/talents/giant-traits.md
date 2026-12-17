@@ -3,6 +3,7 @@ id: "giant-traits"
 name: "Giant Traits"
 tier: basic
 tags: []
+summary: "Grant giant traits with shapeshift: rock catching and rock throwing (2d6 Medium, 1-1/2 Str damage, 20 feet + 10 feet per 2 CL range)."
 ---
 
 You may add the following additional traits to your forms:

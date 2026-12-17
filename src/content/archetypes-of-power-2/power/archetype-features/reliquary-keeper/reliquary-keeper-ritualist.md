@@ -8,6 +8,7 @@ replaces:
   - pf1e-but-may-be-altered
   - pf1e-replaced-by-other-archetypes
 tags: []
+summary: "Gain Craft Ritual as a bonus feat at 5th level, replacing aura sight."
 ---
 
 At 5th level, the reliquary keeper gains the Craft Ritual feat.

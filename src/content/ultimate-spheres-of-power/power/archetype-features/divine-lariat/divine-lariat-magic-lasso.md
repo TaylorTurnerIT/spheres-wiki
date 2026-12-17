@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - mageknight-casting
+summary: "Scale held lasso HP (5-25), AC (12-20), Escape/Str DCs, and reach (15-35 ft) every 4 levels, persisting after release at 8th and 16th, replacing casting."
 ---
 
 Any lasso in the divine lariat's hands becomes magically empowered, gaining a longer reach, becoming more durable, and harder to escape from when used to entangle a foe. These benefits only endure so long as the divine lariat is holding the lasso.

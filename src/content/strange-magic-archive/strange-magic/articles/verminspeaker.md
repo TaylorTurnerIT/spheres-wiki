@@ -2,6 +2,7 @@
 id: verminspeaker
 name: Verminspeaker (Archetype)
 tags: []
+summary: "Covers the verminspeaker archetype, gaining truenaming bonuses against mindless creatures and a vermin companion."
 ---
 
 **Skills:** A verminspeaker loses Linguistics (Int) and Knowledge (planes) (Int) as class skills; instead, she gains Handle Animal (Cha), Knowledge (nature) (Int), and Survival (Wis) as class skills.

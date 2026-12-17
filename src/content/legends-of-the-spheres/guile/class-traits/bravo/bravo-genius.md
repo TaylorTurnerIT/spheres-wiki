@@ -3,6 +3,7 @@ id: "bravo-genius"
 name: "Genius"
 featureId: "bravo-whim"
 tags: []
+summary: "Gain Alchemy (formulae) and Study, notion-boosted miss chance, immediate formulae creation, breakthrough notion/pool refunds, and max formulae damage."
 ---
 
 Knowledge is power, and your mind is a grand library.

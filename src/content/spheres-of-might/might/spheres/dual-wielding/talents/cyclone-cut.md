@@ -3,7 +3,7 @@ id: "cyclone-cut"
 name: "Cyclone Cut"
 tier: "advanced"
 tags: []
-
+summary: "Spend a standard action and expend focus while dual-wielding to deal primary plus off-hand damage in a 10-ft. (+5 ft./5 BAB) burst (Reflex halves)."
 ---
 
 **Prerequisites:** Dual Wielding sphere, base attack bonus +5.

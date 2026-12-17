@@ -3,6 +3,7 @@ id: "ascendant-vanguard-ascension-unto-fantasmic"
 name: "Ascension Unto Fantasmic"
 featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
+summary: "Grants +1 luck on rerolls, spell-like boons, an immediate action +2 morale aura on successful attacks or saves, and Will-negated immunity bypass."
 ---
 
 **Meditation:** Establish a vision of a world that remembers you with awe and fondness, where your actions have truly fulfilled and embodied a cultural ideal, where the example you have led brings joy and inspiration to those who make tomorrow similarly wondrous.

@@ -3,6 +3,7 @@ id: "kingking-inheritance"
 name: "Inheritance"
 featureId: "kingking-noble-assent"
 tags: []
+summary: "Grants a spiritual quintessence pool equal to kingking level, allocatable (full-round scaling to free at 10th) to maintain constant ancestral spell boons."
 ---
 
 *Your ancestors visited you in your dreams, through visions of smoke, leaves in the ponds, whispers upon the wind, and from the very smiles of the twinkling stars. You are to inherit their legacy and use their gifts to build a proper dynasty.*

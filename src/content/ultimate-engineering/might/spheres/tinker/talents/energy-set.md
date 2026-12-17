@@ -3,6 +3,7 @@ id: "energy-set"
 name: "Energy Set"
 tier: "basic"
 tags: ["gizmo", "utility"]
+summary: "Craft long-distance energy cables, wearable battery power packs, and battery-producing or recharging power plant projects."
 ---
 
 *You learn to craft gizmos that can generate power and assist with energy management and distribution.*

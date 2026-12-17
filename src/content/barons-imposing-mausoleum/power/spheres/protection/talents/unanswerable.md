@@ -3,6 +3,7 @@ id: "unanswerable"
 name: "Unanswerable"
 tier: advanced
 tags: []
+summary: "Allow Energy Resistance to select force damage or untyped damage (covering holy, unholy, anarchic, axiomatic, and divine damage)."
 ---
 
 **Prerequisites:** Protection sphere (Energy Resistance (aegis, ward)).

@@ -5,6 +5,7 @@ level: 1
 tags: ["supernatural"]
 replaces:
   - soul-weaver-channel-energy
+summary: "Channels a 30-foot burst 3 + Cha/day as a standard action, giving 1-minute fast healing to wounded targets and bleed to healthy targets, scaling every 2 levels."
 ---
 
 A totemist, like any other soul weaver, may channel spiritual energy that affect nearby creatures.

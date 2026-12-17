@@ -4,8 +4,7 @@ name: Hostile Takeover
 tags:
   - gizmo
 tier: feat
-summary: Forcefully transfer crafted routines into unwilling robots, mechanoids,
-  gizmos, or technological items.
+summary: "Transfer crafted routines into unwilling robots, mechanoids, or wielded items (Will negates), including as an immediate action after a melee hit or sunder."
 ---
 
 **Prerequisites:** Tinker sphere ((computation) package), Adaptable Transfer.

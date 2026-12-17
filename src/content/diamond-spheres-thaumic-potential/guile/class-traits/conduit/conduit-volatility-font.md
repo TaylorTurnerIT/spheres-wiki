@@ -3,6 +3,7 @@ id: "conduit-volatility-font"
 name: "Volatility Font"
 featureId: "conduit-internal-font"
 tags: []
+summary: "Grants Destruction esoterica, immediate/free-action 10-ft knockback rebuke, sacred weapon scaling, 2x level/round Ruination totem, and War/Creation/Destruction wonders."
 ---
 
 A font of volatility is bound to the inherent chaos and passion of the conduit; this tends to be a self-fulfilling process, but there are some conduit’s who manage to control this tumultuous magic, and to great benefit.

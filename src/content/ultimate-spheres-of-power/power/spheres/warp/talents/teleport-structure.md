@@ -3,6 +3,7 @@ id: "teleport-structure"
 name: "Teleport Structure"
 tier: advanced
 tags: []
+summary: "Teleport structures and vehicles up to Medium (+1 size at CL 5/10/15/20/25/30) along with their contents, counting as 1 creature in Mass Teleport."
 ---
 
 **Prerequisites:** Warp sphere (Teleport Object), caster level 5th.

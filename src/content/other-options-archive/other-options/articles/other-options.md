@@ -2,6 +2,7 @@
 id: other-options
 name: Other Options
 tags: []
+summary: "Repository index of third-party Pathfinder supplements covering the Justicar, kineticist options, dark magic, and skill challenges."
 ---
 
 Many publishers have released small supplements for the Pathfinder Roleplaying Game, from new class options to esoteric feats and more. This page serves as a general repository for such options. If there's something you enjoy, you can Support the Publishers by purchasing a copy of the product from websites like DriveThruRPG.com or Paizo.com.

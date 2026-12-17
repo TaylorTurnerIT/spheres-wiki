@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "remedy"
   - "utility"
+summary: "Provide long-term care in 1 hr (+1 patient/rank, +1 day/4 ranks) healing drain/negative levels; at 10 ranks spend 1 skill leverage for new saves."
 ---
 
 When you provide long-term care, you can do so in 1 hour, tend +1 patient at a time per associated rank, and the patient is treated as if they had a complete day of rest for determining the benefits. The patient also recovers from either 2 points of ability drain, or 1 temporary negative level for each day of complete rest they receive.

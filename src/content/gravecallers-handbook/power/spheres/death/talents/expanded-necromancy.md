@@ -3,6 +3,7 @@ id: "expanded-necromancy"
 name: "Expanded Necromancy"
 tier: basic
 tags: []
+summary: "Reanimates variant skeletons or zombies that count as 2x HD (additive per variant) when casting, but normal HD against your control limit."
 ---
 When you reanimate a creature you may reanimate it as a variant skeleton or zombie, such as a bloody skeleton, burning skeleton, fast zombie, or plague zombie. When reanimating a creature in this way, they count as twice their normal Hit Dice when casting the reanimate sphere effect, but once controlled, count normally against your Hit Dice limit.
 

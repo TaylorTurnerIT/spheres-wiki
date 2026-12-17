@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "control"
   - "supernatural"
+summary: "Control gravity direction toward nearby solid surfaces while meditating, or take twice at 10 ranks for a 30-ft poor fly speed in any direction."
 ---
 
 **Prerequisites:** Associated skill 5 ranks or Knowledge (planes) 5 ranks, Body Control sphere.

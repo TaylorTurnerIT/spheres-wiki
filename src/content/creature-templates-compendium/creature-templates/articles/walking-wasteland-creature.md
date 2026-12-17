@@ -2,6 +2,7 @@
 id: walking-wasteland-creature
 name: Walking Wasteland Creature (CR +2)
 tags: []
+summary: "CR +2 acquired template cursing creatures with a toxic aura that rots plants, rusts metal, and spoils food."
 ---
 
 Sometimes the deities of poison and destruction take special delight in cursing the mortal forms of the innocent so that wherever they go, people and things tend to wither and die, or fall to rust and ruin. Sometimes it's not a curse, but the result of flawed magic, though the result is the same that many still feel as if they have been cursed by some malefic force. As it passes by, plants curl up and turn black, wine sours, liquids spoil, wood rots away, metal rusts, mirrors shatter, animals run screaming and, in time, mere mortals perish.

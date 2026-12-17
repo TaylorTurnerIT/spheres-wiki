@@ -3,6 +3,7 @@ id: "wraith-path-of-the-spook"
 name: "Path of the Spook"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Penalize saves of terrified hosts, treat confused or panicked foes as willing (Improved), and raise save penalties to -4 plus bypass wards (Greater)."
 ---
 
 A spook feeds on fear and insanity.

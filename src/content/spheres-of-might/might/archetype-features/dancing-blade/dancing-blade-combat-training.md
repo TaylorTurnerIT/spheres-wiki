@@ -11,6 +11,7 @@ replaces:
   - pf1e-subtle-blade
   - pf1e-perfect-thrust
   - pf1e-deadly-stab-deeds
+summary: "Grants Adept practitioner combat talent progression using Charisma as practitioner modifier."
 ---
 
 A dancing blade is considered an Adept practitioner, gaining spheres and talents as appropriate. Dancing blades use Charisma as their practitioner modifier.

@@ -2,6 +2,7 @@
 id: unstable-storage
 name: Unstable Storage
 drawbackValue: 2
+summary: "Counts as 2 drawbacks; visibly displays your SP reserves and inflicts unbypassable fatigue below 1/2 SP, exhaustion below 1/4, and sleep checks at 0 SP."
 ---
 The methods you have developed to store your magical potency are improperly practiced, dangerous, or otherwise fragile to others. You have some sort of obvious indicator of the levels of your magical reserves that alert any creature who can see you of how many spell points you have in reserve. The exact indicator varies across different casters, ranging from crystalline growths on their body that fade after magical use, to their skin color and tone draining the lower their spell point pool is.
 

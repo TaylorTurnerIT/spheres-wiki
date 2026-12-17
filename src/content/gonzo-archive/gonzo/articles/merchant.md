@@ -2,6 +2,7 @@
 id: merchant
 name: Merchant
 tags: []
+summary: "Archetype trading improvised weapon mastery for Appraise-based item identification, full-price commerce, and portable goods."
 ---
 
 Tired of buying items for 2/3rds their base value and reselling them, merchants are adventurers who have left their little shop behind to get the goods from their source (and make a killing selling them!).

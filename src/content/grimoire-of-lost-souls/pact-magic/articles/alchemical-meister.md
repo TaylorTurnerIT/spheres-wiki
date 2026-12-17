@@ -2,6 +2,7 @@
 id: alchemical-meister
 name: Alchemical Meister (Pactmaker Archetype)
 tags: []
+summary: "Pactmaker archetype that replaces occult knowledge with alchemy bonuses, alchemist discoveries, and Master Alchemist."
 ---
 
 **Alchemical Knowledge:** An alchemical meister adds half her class level (minimum 1) to Craft (alchemy), Knowledge (arcana), Knowledge (history), Knowledge (religion), and Knowledge (planes) skill checks and may make these skill checks untrained.

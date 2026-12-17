@@ -3,6 +3,7 @@ id: "extra-unseen-augmentation"
 name: "Extra Unseen Augmentation"
 tags: ["extra"]
 tier: feat
+summary: "Gain one additional unseen augmentation for which you meet the prerequisites."
 ---
 
 **Prerequisites:** Unseen Forces class feature

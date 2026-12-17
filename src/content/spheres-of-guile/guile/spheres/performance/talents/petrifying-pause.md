@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "dance"
   - "supernatural"
+summary: "Let stationary dancers hold still (immediate) when foes enter reach, paralyzing them (Will negates, end-of-turn retry, 24-hr immunity on save) until moving."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Performance sphere (dance) package.

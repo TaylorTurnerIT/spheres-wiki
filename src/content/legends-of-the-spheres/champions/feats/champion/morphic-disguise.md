@@ -6,7 +6,7 @@ tags:
   - champion
 tier: feat
 
-summary: "Apply an Alteration shapeshift or Illusion glamer while using fast disguise to ignore certain penalties, and spend spell points to dynamically alter your active disguise."
+summary: "Combine fast disguise with a glamer or shapeshift to waive kit use and -5 penalties, and spend 1 SP as an immediate action to swap your active disguise talent."
 ---
 **Prerequisites:** Alteration or Illusion sphere, Subterfuge sphere.
 

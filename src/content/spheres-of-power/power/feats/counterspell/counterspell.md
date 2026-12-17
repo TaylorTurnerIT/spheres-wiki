@@ -3,6 +3,7 @@ id: "counterspell"
 name: "Counterspell"
 tags: ["counterspell"]
 tier: feat
+summary: "Spend 1 spell point as a standard or readied action and succeed at an MSB check to dispel an effect, counter a cast, or suppress a magic item for 1d4 rounds."
 ---
 
 **Prerequisites:** Casting class feature, Magic Skill Bonus 5 or higher.

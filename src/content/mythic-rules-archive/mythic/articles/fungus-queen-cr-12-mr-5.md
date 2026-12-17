@@ -2,6 +2,7 @@
 id: fungus-queen-cr-12-mr-5
 name: Fungus Queen (CR 12/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 12/MR 5 mythic plant ruler that commands fungi and spawns pods."
 ---
 
 This eerie creature has the upper body of a beautiful, pale green woman and the lower body of a pulsating mound of fungus.

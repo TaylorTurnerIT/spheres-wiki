@@ -5,6 +5,7 @@ sphere: technomancy
 dualSphere: life
 tags: []
 tier: feat
+summary: "Use Life sphere healing abilities on broken or damaged objects as if creatures, removing the broken condition if restored to at least half hit points."
 ---
 
 You restore "life" to your damaged devices

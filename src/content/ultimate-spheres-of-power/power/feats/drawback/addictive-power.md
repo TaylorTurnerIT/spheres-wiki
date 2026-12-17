@@ -5,7 +5,7 @@ sphere: enhancement
 tags:
   - drawback
 tier: feat
-summary: "Relinquishing concentration on an enhancement targeting yourself delays your addiction penalties until its duration expires, and you gain a +1 bonus to all saving throws while suffering those penalties."
+summary: "Gain +1 on saves while suffering addiction penalties, and spending a spell point to relinquish concentration on a self-enhancement delays those penalties until it ends."
 ---
 
 **Prerequisites:** Enhancement sphere, Addictive Casting drawback.

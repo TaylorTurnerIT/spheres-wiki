@@ -2,6 +2,7 @@
 id: mythic-critical-feats
 name: Mythic Critical Feats
 tags: []
+summary: "Seventeen mythic critical feats enhancing critical hits with curses, spellblights, dispelling, and combat debuffs."
 ---
 
 ## Accursed Critical (Critical, Mythic)

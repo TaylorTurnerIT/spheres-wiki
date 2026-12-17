@@ -3,6 +3,7 @@ id: "frostweaver-new-feats"
 name: "New Feats"
 level: 1
 tags: []
+summary: "Unlock the stackable Extra Frost Motes feat, increasing starting and maximum frost motes by 2 each time taken."
 ---
 
 The following are feats exclusive to the frostweaver.

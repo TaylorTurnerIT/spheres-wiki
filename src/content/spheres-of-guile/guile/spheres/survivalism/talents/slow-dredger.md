@@ -4,6 +4,7 @@ name: "Slow Dredger"
 tier: "base"
 tags:
   - "package"
+summary: "Give up full-round action dredging, requiring 10 minutes to dredge, and gain Efficient Preparation as a bonus talent."
 ---
 
 **Prerequisites:** (dredge) package.

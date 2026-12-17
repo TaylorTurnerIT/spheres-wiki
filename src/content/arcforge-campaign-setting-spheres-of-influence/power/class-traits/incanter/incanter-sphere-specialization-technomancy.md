@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-technomancy"
 name: "Technomancy Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Protect sprites with magic skill checks, gain +1 to +5 insight AC vs. sprite hosts, and substitute 5 tech charges per SP at 8th level."
 ---
 
 **Irrepressible Sprites (Su):** At 1st level, your sprites become more difficult to interfere with. Whenever a sprite would interfere with the function of one of your sprites, you may attempt a magic skill bonus check against the MSD of the creator of the interfering sprite. On a success, the sprite cannot interfere with your sprite's action. At 20th level, you automatically succeed at these checks.

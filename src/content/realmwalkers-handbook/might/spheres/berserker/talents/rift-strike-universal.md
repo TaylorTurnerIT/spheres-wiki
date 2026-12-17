@@ -3,6 +3,7 @@ id: "rift-strike-universal"
 name: "Rift Strike, Universal"
 tier: "advanced"
 tags: []
+summary: "Expend martial focus with Rift Strike for unlimited interplanetary or interplanar teleportation when neither fatigued nor exhausted."
 ---
 
 **Prerequisites:** Berserker sphere (Rift Strike (legendary)), base attack bonus +17.

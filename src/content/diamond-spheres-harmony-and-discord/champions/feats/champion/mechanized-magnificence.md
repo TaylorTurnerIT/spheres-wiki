@@ -6,7 +6,7 @@ tags:
   - champion
   - gizmo
 tier: feat
-summary: "Create or modify gizmos using metal and music."
+summary: "Craft Tinker gizmos and a mechanoid upgrade that amplify, record, play back, or broadcast Performance sphere abilities."
 ---
 
 You blend metal and music into one another.

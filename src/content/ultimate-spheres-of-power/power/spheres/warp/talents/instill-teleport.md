@@ -3,6 +3,7 @@ id: "instill-teleport"
 name: "Instill Teleport"
 tier: basic
 tags: ["instill"]
+summary: "Spend 1 SP as a standard action to instill a single-target teleport or bend space into liquid or food as a potion until you rest."
 ---
 
 As a standard action you may spend a spell point to touch a small container of liquid and instill a teleport or bend space that affects a single target inside it, which functions as a potion or oil. The instilled effect cannot have a trigger/normally require an immediate or readied action to activate, nor have a duration of concentration.

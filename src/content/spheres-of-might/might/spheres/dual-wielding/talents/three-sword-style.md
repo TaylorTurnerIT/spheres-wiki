@@ -3,7 +3,7 @@ id: "three-sword-style"
 name: "Three-Sword Style"
 tier: "advanced"
 tags: []
-
+summary: "Wield a light or one-handed weapon in your mouth (+50% verbal spell failure) and spend an immediate action on a dual attack for a third off-hand attack."
 ---
 
 **Prerequisites:** Dual Wielding sphere, base attack bonus +6.

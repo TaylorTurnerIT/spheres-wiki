@@ -5,6 +5,7 @@ level: 11
 tags: []
 replaces:
   - prodigy-variable-skill
+summary: "Gain proficiency (or Weapon Focus) with one weapon from a versatile-performance group, and spend 10 minutes plus 1 skill leverage to swap Perform skills."
 ---
 
 At 11th level, the sync can spend 10 minutes and 1 use of skill leverage to change the Perform skill chosen for her versatile performance class feature.

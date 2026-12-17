@@ -2,6 +2,7 @@
 id: satyr-mythos
 name: Satyr, Mythos
 tags: []
+summary: "CR 1 aberration stat block with spider climb, fast healing, and eldritch devotion abilities."
 ---
 
 ## Satyr, Mythos (CR 1)

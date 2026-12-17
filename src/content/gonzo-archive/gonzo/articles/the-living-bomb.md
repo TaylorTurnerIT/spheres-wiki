@@ -2,6 +2,7 @@
 id: the-living-bomb
 name: The Living Bomb
 tags: []
+summary: "Chaotic arcane prestige class that enhances Empower Spell metamagic and overloads energy to detonate in battle."
 ---
 
 Some people are so full of energy, hope, love, or whatever else that they could just explode! Living bombs take this idea literally and can spontaneously combust by overloading their bodies with arcane energy.

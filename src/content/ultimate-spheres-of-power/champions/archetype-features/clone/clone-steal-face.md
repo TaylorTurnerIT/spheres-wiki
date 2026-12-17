@@ -8,6 +8,7 @@ replaces:
 alters:
   - troubadour-personas
 tags: []
+summary: "Touch a willing, helpless, or dead target for 1 minute (1 + 1/5 levels daily) to copy its form and scaling abilities as a polymorph persona, with 1 fewer persona."
 ---
 
 A clone cannot simply create a persona. Instead, he must adopt the personas of others. A clone can choose his first persona if his first clone level is also his first character level, as the persona was gained before play begins.

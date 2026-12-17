@@ -4,6 +4,7 @@ name: "Tavernmonger"
 tier: "basic"
 tags:
   - "utility"
+summary: "Get 25% tavern discounts after 100 gp, negate group Diplomacy DC increases (bonus if drunk), and buy rounds to improve patron attitudes (max friendly) for faster info."
 ---
 
 Once you spend a cumulative 100 gp at a tavern, you receive a 25% discount on any food, drink, or services provided by the tavern. Additionally, you do not increase the Diplomacy DC to improve the attitude of a group—if you have the drunk status, the normal DC increase instead becomes an equivalent bonus to your check.

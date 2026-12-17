@@ -7,6 +7,7 @@ replaces:
   - blacksmith-maintenance
 tags:
   - extraordinary
+summary: "Grant yourself and 1 + Con mod allies daily 24-hour body modifications after an 8-hour rest from 13 scaling options, replacing maintenance."
 ---
 
 Starting at 1st level, the fleshforger learns how to create a variety of grafts, internal cybernetics, and other body modifications which grant inhuman capabilities.

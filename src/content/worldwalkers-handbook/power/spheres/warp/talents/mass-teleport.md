@@ -3,6 +3,7 @@ id: "mass-teleport"
 name: "Mass Teleport"
 tier: advanced
 tags: []
+summary: "Spend 2 SP to teleport any number of creatures (and objects with Teleport Object) in close range, plus 1 SP total for unwilling targets."
 ---
 
 **Prerequisites:** Warp sphere, Group Teleport, Ranged Teleport, 10th CL

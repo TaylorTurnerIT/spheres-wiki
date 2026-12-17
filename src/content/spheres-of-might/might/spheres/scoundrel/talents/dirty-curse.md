@@ -4,7 +4,7 @@ name: "Dirty Curse"
 tier: "advanced"
 tags:
   - "trick"
-
+summary: "Treat your dirty trick effects as a curse (CL = Sleight of Hand ranks, spell level = 1/2 ranks, max 9th) for removal, usable once per day per foe."
 ---
 
 **Prerequisites:** Scoundrel sphere, Sleight of Hand 7 ranks.

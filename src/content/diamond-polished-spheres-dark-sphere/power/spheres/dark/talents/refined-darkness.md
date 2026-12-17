@@ -3,6 +3,7 @@ id: refined-darkness
 name: Refined Darkness
 tier: basic
 tags: []
+summary: "Instill Dark abilities into a consumable, gather to reduce SP by 1 (+1 action step), or increase range 1 step (2 steps at CL 10 for +1 SP or +1 action)."
 ---
 
 You gain the following options:

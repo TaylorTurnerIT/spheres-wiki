@@ -3,6 +3,7 @@ id: "hammerspace"
 name: "Hammerspace"
 tier: "advanced"
 tags: ["gizmo"]
+summary: "Add weightless extradimensional storage to backpacks, prosthetics, and mechanoids, resize mechanoids, and project signals to layered planes."
 ---
 
 *You can store very large objects inside of localized extradimensional rifts.*

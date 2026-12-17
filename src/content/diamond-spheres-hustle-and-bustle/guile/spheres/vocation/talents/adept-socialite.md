@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "specialty"
   - "utility"
+summary: "Gain a Profession specialty: +2/+4 Charisma vs attracted targets, d% gamble earnings and game-of-chance bonus, or 1 hr + 1 leverage for 1-day lodging and 50% discount."
 ---
 
 **Specialty Skills:** Profession (courtesan, innkeeper, gambler).

@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - symbiat-psionics-su
+summary: "Gain the Batter psionic effect granting +2 to bludgeon attack rolls, scaling to +5 at 19th level, replacing battlefield relay."
 ---
 
 A telekinetic warrior gains the following effects he may create with his psionics:

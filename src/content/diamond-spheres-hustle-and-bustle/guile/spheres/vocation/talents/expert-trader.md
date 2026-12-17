@@ -4,6 +4,7 @@ name: "Expert Trader"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Upgrade Adept Trader: 180-degree turns and immediate caster disruption, 2x discount cap and +5 merchant Appraise, or ignore encumbrance (+5 ft unencumbered)."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Trader (specialty)), Profession (driver, merchant, pilot, porter, or sailor) 5 ranks.

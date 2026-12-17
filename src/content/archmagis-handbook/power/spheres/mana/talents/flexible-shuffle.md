@@ -3,6 +3,7 @@ id: "flexible-shuffle"
 name: "Flexible Shuffle"
 tier: basic
 tags: []
+summary: "Shape Shuffle into 3+CL/2 contiguous 5-ft squares and gain Focus Rewiring (no casting AoOs, conc. bonus) and Spatial Rewiring (area effects fill area)."
 ---
 When using Shuffle, you may instead shape the shuffle in the form of contiguous 5-foot squares, up to a maximum of 3 squares + 1 square per 2 caster levels. Additionally, you gain the following options:
 

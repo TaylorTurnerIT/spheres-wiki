@@ -4,6 +4,7 @@ name: "Autopilot"
 tier: advanced
 edition: "ultimate"
 tags: ["program"]
+summary: "Forces a creature host to take a move or standard action of your choice, or a full-round action if 2 or more of your sprites are inside."
 ---
 
 **Prerequisites:** Technomancy sphere, caster level 10th.

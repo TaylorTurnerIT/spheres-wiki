@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "hack"
   - "utility"
+summary: "Hack an info-storing or transmitting magic effect/item to eavesdrop, alter up to 1 min/rank of sent info, or extract stored info (DC 15 + 1.5x CL)."
 ---
 
 **Target:** A magic item or magical effect that stores information (such as a trigger or bypass condition) or that passes information to its caster or another creature

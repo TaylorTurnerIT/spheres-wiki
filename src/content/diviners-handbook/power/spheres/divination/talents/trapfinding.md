@@ -3,6 +3,7 @@ id: "trapfinding"
 name: "Trapfinding"
 tier: advanced
 tags: ["sense"]
+summary: "Spend 1 SP to gain a sense adding +1/2 CL (min 1) to Perception for traps and Disable Device, and allowing you to disable magical traps."
 ---
 
 **Prerequisites:** Divination sphere, See Hazard, 1st CL or higher.

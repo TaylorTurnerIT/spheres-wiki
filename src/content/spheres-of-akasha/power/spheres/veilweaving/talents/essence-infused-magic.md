@@ -3,6 +3,7 @@ id: "essence-infused-magic"
 name: "Essence-Infused Magic"
 tier: "basic"
 tags: ["essence"]
+summary: "Invest essence in a chosen non-veil sphere for +2 CL to range, +1 MSB/MSD, or +2 damage per essence, selectable multiple times."
 ---
 
 When you select this talent, choose one magic sphere you possess (except the Veilweaving sphere), and one of the following options: Range, MSB/MSD, or Damage. You cannot use this talent to enhance spheres you only have access to through a veil.

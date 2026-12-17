@@ -4,6 +4,7 @@ name: "Government Contracting"
 tier: "basic"
 tags:
   - "utility"
+summary: "Designate one Kingdom building (+1 per selection) as your center of power to double its Economy, Fame, Loyalty, and Stability bonuses and negate penalties."
 ---
 
 **Note:** This talent requires you to be running the Kingdom rules (Pathfinder Roleplaying Game: Ultimate Campaign) to be taken.

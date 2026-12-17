@@ -243,3 +243,16 @@ export function extractEntrySummary(
   const firstSentence = extractFirstSentence(plain);
   return truncateAtWordBoundary(firstSentence, MAX_SUMMARY_LENGTH);
 }
+
+/**
+ * Resolve an entry's display summary, preferring an explicit frontmatter
+ * `summary` when non-empty and falling back to build-time body extraction.
+ */
+export function resolveEntrySummary(
+  explicitSummary: string | undefined,
+  markdownBody: string | undefined,
+): string | undefined {
+  const trimmed = explicitSummary?.trim();
+  if (trimmed) return trimmed;
+  return extractEntrySummary(markdownBody) ?? undefined;
+}

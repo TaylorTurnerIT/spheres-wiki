@@ -2,6 +2,7 @@
 id: mechanical-parts
 name: Mechanical Parts
 tags: []
+summary: "Rules for identifying, harvesting, and selling mechanical parts from constructs to craft schematic devices."
 ---
 
 Mechanical parts are built for or recovered from creatures of the construct creature type and may be used in the building of schematic devices. Each mechanical part may also be used to reduce the creation cost of a construct. Mechanical parts used in the creation of constructs or schematic devices are expended after use.

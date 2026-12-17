@@ -4,6 +4,7 @@ name: "Shift Effect"
 edition: "original"
 tags: ["wild-magic"]
 tier: feat
+summary: "Spend 1 SP as an immediate action after seeing a wild magic roll to shift it by -10 to +10 via d20 (including major events at 6+ wild magic feats)."
 ---
 
 **Prerequisites:** Spell point pool or casting class feature.

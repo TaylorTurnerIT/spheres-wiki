@@ -2,6 +2,7 @@
 id: nyogtha
 name: Nyogtha
 tags: []
+summary: "Staged Elder Influence, cult details, and CR 20+ avatar stats for the Great Old One of caverns."
 ---
 
 ## Nyogtha

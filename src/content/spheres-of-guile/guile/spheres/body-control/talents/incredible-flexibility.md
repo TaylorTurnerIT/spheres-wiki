@@ -4,6 +4,7 @@ name: "Incredible Flexibility"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Move through shoulder-wide spaces normally, head-wide at half speed (DC 30), finger-wide gaps (DC 35 full-round), and negate squeeze penalties with Loose Restraint."
 ---
 
 **Prerequisites:** Escape Artist 5 ranks, Body Control sphere.

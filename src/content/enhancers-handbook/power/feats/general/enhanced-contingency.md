@@ -4,6 +4,7 @@ name: "Enhanced Contingency"
 sphere: enhancement
 tags: ["general"]
 tier: feat
+summary: "Enhance a contingency, transferring the enhancement to its target or the triggered effect; an extra spell point pauses its duration until the contingency triggers."
 ---
 
 **Prerequisites:** Contingency, access to the Enhancement sphere.

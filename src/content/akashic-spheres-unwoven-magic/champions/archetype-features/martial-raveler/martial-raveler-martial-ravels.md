@@ -6,6 +6,7 @@ tags: []
 alters:
   - raveler-ravels
 mutuallyExclusive: false
+summary: "Use your practitioner modifier to determine your ravel modifier without affecting archetype compatibility."
 ---
 
 A martial raveler uses their practitioner modifier to determine their ravel modifier.

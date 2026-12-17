@@ -3,6 +3,7 @@ id: spectral-infiltrator-advanced-rogue-talents
 name: Advanced Rogue Talents
 level: 1
 tags: []
+summary: "Adds Bewildering Strike (-2 mental score on incorporeal sneak attack), Haunted Walls (14th), and Mists of Confusion to advanced rogue talents."
 ---
 
 A spectral infiltrator can choose from the following advanced rogue talents in addition to those available to all rogues:

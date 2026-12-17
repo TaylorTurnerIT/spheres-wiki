@@ -3,6 +3,7 @@ id: "augury"
 name: "Augury"
 tier: basic
 tags: ["divine"]
+summary: "Spend 1 SP to divine whether an action within 1 hour/CL brings weal, woe, both, or nothing with a 70% + 1%/CL (max 90%) chance."
 ---
 
 You may spend a spell point to divine whether a particular action will bring good or bad results for you in the immediate future.

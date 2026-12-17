@@ -5,6 +5,9 @@ archetypeId: inheritor
 level: 1
 tags:
   - extraordinary
+alters:
+  - "pf1e-mystic-heritage"
+summary: "Gain Bloodline Prowess at 1st level, mystic heritage at 3rd, and Empower, Infuse, or swift-action Hasten uses for 1st-level bloodline powers at 4th."
 ---
 
 At 1st level, the inheritor gains Bloodline Prowess as a bonus feat.

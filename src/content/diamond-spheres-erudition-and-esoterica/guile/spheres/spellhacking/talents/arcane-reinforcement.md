@@ -4,6 +4,7 @@ name: "Arcane Reinforcement"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack a magic item to grant +2 (+1/2 ranks) hardness/saves, +10 (+5/2 ranks) hp, ranks-based base saves, and SR 15 + ranks vs item-targeting effects."
 ---
 
 **Target:** A magic item.

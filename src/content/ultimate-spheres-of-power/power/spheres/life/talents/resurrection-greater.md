@@ -3,6 +3,7 @@ id: "resurrection-greater"
 name: "Resurrection, Greater"
 tier: advanced
 tags: []
+summary: "Improve Resurrection to raise creatures dead up to 10 years/CL from any small body piece, restoring their body with 1 permanent negative level."
 ---
 
 **Prerequisites:** Life sphere (Break Enchantment, Make Whole (advanced), Restore Senses (cure), Restore Spirit (cure), Resurrection (advanced), Resuscitate), caster level 15th.

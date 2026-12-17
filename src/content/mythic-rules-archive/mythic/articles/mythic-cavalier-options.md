@@ -2,6 +2,7 @@
 id: mythic-cavalier-options
 name: Mythic Cavalier Options
 tags: []
+summary: "Mythic class feature upgrades for cavaliers covering challenge, mythic mounts, orders, banners, and tactician."
 ---
 
 Mythic cavaliers are the legendary knights of legend and fables.

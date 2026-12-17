@@ -4,6 +4,7 @@ name: "Extra Divine Works"
 edition: "original"
 tags: ["extra"]
 tier: feat
+summary: "Gain one additional divine work option, and you may take this feat multiple times to choose a different divine work each time."
 ---
 
 **Prerequisites:** Divine works class feature.

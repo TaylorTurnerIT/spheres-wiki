@@ -3,6 +3,7 @@ id: "technological-weapons"
 name: "Technological Weapons"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft customizable energy or physical blasters, collateral-exclusion routines, weapon blaster add-ons, and mechanoid/prosthetic blasters."
 ---
 
 *You learn to craft unique technological weapons.*

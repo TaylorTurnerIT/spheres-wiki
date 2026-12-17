@@ -4,7 +4,7 @@ name: "Dragoon Leap"
 tier: "advanced"
 tags:
   - "leap"
-
+summary: "Full-round action: expend martial focus to jump 100 feet horizontal or 10 feet vertical per 1 Acrobatics DC, ignoring height fall damage."
 ---
 
 **Prerequisites:** Athletics sphere, Air Stunt, Wall Stunt, Acrobatics 9 ranks.

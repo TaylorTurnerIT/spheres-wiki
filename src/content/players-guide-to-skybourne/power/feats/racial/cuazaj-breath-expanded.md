@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Double your cuazaj lightning breath weapon to a 30-foot cone, or a 60-foot cone if taken twice."
 ---
 
 **Prerequisites:** Draconic subtype, cuazaj lightning racial trait, Cuazaj Breath.

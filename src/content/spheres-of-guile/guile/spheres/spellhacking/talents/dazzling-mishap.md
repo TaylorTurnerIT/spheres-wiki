@@ -4,6 +4,7 @@ name: "Dazzling Mishap"
 tier: "basic"
 tags:
   - "mishap"
+summary: "Emit a 30-ft light/darkness mishap aura for 1 min/rank (light dazzles creatures, Fort negates), scaling at 5/10/15 ranks and CL to blind, darkvision block, and 1d6/2 ranks."
 ---
 
 The mishap takes the form of a 30-foot emanation of light from yourself or the item. The exception is items or effects that must target or produce undead, use negative energy, have the shadow descriptor, or produce cold or darkness; they emit darkness instead. The emanation raises (or lowers) the light level by one step and suppresses magical darkness (or light, whatever is opposite) with a lower caster level than the item’s. When light appears, creatures in the area (including you) must succeed at a Fortitude saving throw or be dazzled for 1 round (darkness does not have this effect). The illumination change moves with the source of the mishap and lasts for 1 minute per rank in the associated skill you possess.

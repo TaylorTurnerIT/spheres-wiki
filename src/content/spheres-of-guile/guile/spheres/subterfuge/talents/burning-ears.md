@@ -4,6 +4,7 @@ name: "Burning Ears"
 tier: "advanced"
 tags:
   - "utility"
+summary: "While maintaining a Subterfuge approach, sense when perceivable creatures within sensory range discuss your true identity or any disguise you have used."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Subterfuge sphere.

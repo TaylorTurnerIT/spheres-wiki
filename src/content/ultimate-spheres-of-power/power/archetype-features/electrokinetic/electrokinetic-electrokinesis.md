@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - elementalist-weave-energy
+summary: "Grants Destruction, Telekinesis, and Electric Blast with matching drawbacks using class level as caster level, replacing Weave Energy."
 ---
 
 An electrokinetic gains the Destruction sphere, the Telekinesis Sphere, and the Electric Blast Destruction talent as bonus magic talents, but also gains the Energy Focus (electric blast) and Limited Telekinesis (metal objects) drawbacks without gaining bonus talents from them.

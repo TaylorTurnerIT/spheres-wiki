@@ -5,6 +5,7 @@ level: 1
 tags: ["extraordinary"]
 replaces:
   - thaumaturge-forbidden-lore
+summary: "Free action grants +2 to +6 BAB for 1 round at the cost of 1 round of fatigue, or daze (Fortitude negates) if no damage or maneuver lands."
 ---
 
 At 1st level, as a free action a savant may increase his base attack bonus by 2 until the end of his turn. Doing so is extremely taxing, leaving him fatigued for 1 round. This bonus increases by +1 at 5th level, and by an additional +1 for every 4 levels thereafter to a maximum of +6 at 17th level.

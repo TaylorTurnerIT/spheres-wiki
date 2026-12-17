@@ -3,6 +3,7 @@ id: "mastermind-schemer"
 name: "Schemer (Ex)"
 level: 1
 tags: []
+summary: "Prepares undeclared plans in 1 hour to reveal as a full-round action (standard at 7th, move at 13th) for +2 skill assets (+1 at 5th and per 4 levels)."
 ---
 
 The mastermind can prepare for future contingencies without their player defining what those preparations are right away. Instead, the player declares what the plan was only when revealing the plan. This preparation takes 1 hour and follows the rules for plans in Using Spheres of Guile (including weight limits). This class feature counts as one [plan] talent for the purpose of determining how many plans the mastermind has available. At first, a scheme can be a circumstantial asset.

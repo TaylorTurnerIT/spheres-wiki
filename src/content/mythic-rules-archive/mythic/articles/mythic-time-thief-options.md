@@ -2,6 +2,7 @@
 id: mythic-time-thief-options
 name: Mythic Time Thief Options
 tags: []
+summary: "Seven mythic class feature options for the time thief class, enhancing motes of time, aevum, and temporal talents."
 ---
 
 The time thief class can be located in The Genius Guide to the Time Thief, from Rogue Genius Games, and can also be found online at d20pfsrd.com.

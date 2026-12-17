@@ -2,6 +2,7 @@
 id: dichotomous-creature
 name: Dichotomous Creature (CR +1)
 tags: []
+summary: "Acquired CR +1 template fusing two opposing outsiders into a single conflicted planar being."
 ---
 
 War has ever been a constant between the forces of good and evil. It is not unheard of for individual participants to sometime lose their way, their perspective, or their heart for the endless grind of duty and battle. Momentous victories and crushing defeats between the two (or often, more) sides also send waves and riptides through the multiversal fabric, trapping outsiders in the diffraction patterns. In both cases, the Planes themselves seek to reach harmony by fusing together two normally oppositional denizens. Stripped of their own individual goals and freedoms, the resulting new dichotomous creature internalizes that cosmic war as fuel to strive for a solution (often violently) to the interplanar impasse.

@@ -3,6 +3,7 @@ id: "wunderkind-fey-aura"
 name: "Fey Aura"
 level: 1
 tags: []
+summary: "Gain the Illusion sphere at 1st level and emit an unsuppressible 30-foot Fey Aura that continuously manifests mood-based Illusion trick effects."
 ---
 
 A wunderkind acts as a conduit through which the Fey Realm can influence the Material Plane. At 1st level the wunderkind gains the Illusion sphere as a bonus magic talent and an aura of Fey influence with a radius of 30 feet, centered on her. In its most harmless manifestations, this aura creates glimpses of the Fey Realm as colored by the wunderkind's present mood. At its strongest, the wunderkind's merest whim becomes reality.

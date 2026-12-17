@@ -2,6 +2,7 @@
 id: mythic-spells-e-f
 name: Mythic Spells (E-F)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from E to F detailing enhanced effects and augmented mythic options."
 ---
 
 ## Eagle Aerie

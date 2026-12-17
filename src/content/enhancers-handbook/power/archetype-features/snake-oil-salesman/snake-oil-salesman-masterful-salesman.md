@@ -6,6 +6,7 @@ level: 20
 replaces:
   - "pf1e-master-strike"
 tags: ["spell-like"]
+summary: "At 20th level, spend 1 SP to make an item seem irresistible, forcing a Will save to accept any trade, replacing master strike."
 ---
 
 A snake oil salesman can sell fire to a fire elemental. At 20th level, she gains a unique enhancement; by spending a spell point, she may enhance a single object on her person to seem incredibly valuable to onlookers. When she does so, select one of the following options:

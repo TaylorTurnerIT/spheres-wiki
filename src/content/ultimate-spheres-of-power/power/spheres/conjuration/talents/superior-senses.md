@@ -3,6 +3,7 @@ id: "superior-senses"
 name: "Superior Senses"
 tier: basic
 tags: ["form"]
+summary: "Grant darkvision 60 ft, low-light vision, scent, or sphere-unlocked senses (some costing 1-2 additional SP on summon); take multiple times."
 ---
 
 Your companion gains either darkvision 60 feet, low-light vision, or the scent ability. If your companion possesses darkvision from another source, increase its range by 30 feet. If it already possesses the scent ability, it may either increase its range to 60 feet or gain the keen scent ability.

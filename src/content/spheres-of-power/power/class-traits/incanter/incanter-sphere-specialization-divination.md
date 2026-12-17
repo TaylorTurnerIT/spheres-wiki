@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-divination"
 name: "Divination Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Act in surprise rounds with +1/2 level initiative, touch-buff allies as a standard action 3 + mod/day, and emit a +/-2 fortune aura at 8th level."
 ---
 
 **Forewarned (Su):** You can always act in the surprise round even if you fail to make a Perception roll to notice a foe, but you are still considered flat-footed until you take an action. In addition, you receive a bonus on initiative checks equal to 1/2 your incanter level (minimum +1). At 20th level, anytime you roll initiative, assume the roll resulted in a natural 20.

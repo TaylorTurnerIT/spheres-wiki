@@ -3,6 +3,7 @@ id: "true-teleport"
 name: "True Teleport"
 tier: advanced
 tags: []
+summary: "Spend 2 SP to teleport up to 100 miles per CL based on destination familiarity, with a d100 chance of off-target arrival or mishap."
 ---
 
 **Prerequisites:** Warp sphere, Unseeing Teleport, Distant Teleport, 10th CL

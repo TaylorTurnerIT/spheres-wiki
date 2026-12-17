@@ -4,6 +4,7 @@ name: "Productive Advantage"
 tier: "basic"
 tags:
   - "utility"
+summary: "Gain +50% capital from skilled downtime work in one chosen capital type, and spend 1 day + 2 skill leverage to buy it at half cost (Downtime rules)."
 ---
 
 **Note:** This talent requires you to be running the Downtime rules (*Pathfinder Roleplaying Game: Ultimate Campaign*) to be taken.

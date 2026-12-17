@@ -4,6 +4,7 @@ name: Flexible Combat Training (Ex)
 className: savant
 level: 1
 tags: []
+summary: "Grants Proficient combat sphere progression using Cha, Int, or Wis, allowing savant combat talents to be swapped after an 8-hour rest."
 ---
 
 A savant may combine combat spheres and talents to create powerful martial techniques.

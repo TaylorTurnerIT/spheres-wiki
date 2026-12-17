@@ -3,6 +3,7 @@ id: "nothing-shall-bear-your-name"
 name: "Nothing Shall Bear Your Name"
 tier: advanced
 tags: []
+summary: "Wipes all memories of a target affected by Cut The Cord or Soul Trap across planes (with optional exemptions), and can affect alternate timelines with Witness Across Time."
 ---
 
 **Prerequisites:** Death sphere (Soul Trap (advanced)), Mind sphere (Inception (charm), Mass Charm, Powerful Charm), caster level 15th.

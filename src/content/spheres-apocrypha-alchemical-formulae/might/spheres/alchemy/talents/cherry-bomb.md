@@ -4,6 +4,7 @@ name: "Cherry Bomb"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Craft mod+ (min 3) splash bombs (DC 15) in one slot dealing 1d4 + 1d4/3 ranks bludgeoning (or known energy) on hit and 1/die splash."
 ---
 
 **Craft DC:** 15

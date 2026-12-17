@@ -3,6 +3,7 @@ id: runesinger-rune-feats
 name: Rune Feats
 level: 1
 tags: []
+summary: "Select exclusive Rune feats in place of class combat feats or level feats to brighten runes, boost damage/DCs, double-strike, or convert weapon damage."
 ---
 
 Rune feats enhance how runes may be used. Runesingers may choose to gain rune feats in place of any combat feat granted by their class, or may use the feats granted to them for advancing in level.

@@ -3,6 +3,7 @@ id: "spell-jamming"
 name: "Spell Jamming"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Blur to add a spell failure chance equal to its miss chance against magical and supernatural effects crossing the illusion."
 ---
 
 **Prerequisites:** Blur, Manipulate Aura, 5th CL or higher.

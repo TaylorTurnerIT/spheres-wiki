@@ -4,6 +4,7 @@ name: "Ambrosia"
 tier: "advanced"
 tags:
   - "formulae"
+summary: "Brew a once-daily divine elixir curing curses (DC 25), negative levels (DC 35/50), lost organs (DC 40), or wish/miracle maladies (DC 50)."
 ---
 
 **Prerequisites:** Alchemy sphere (Panacea (formulae)), Craft (alchemy) 10 ranks.

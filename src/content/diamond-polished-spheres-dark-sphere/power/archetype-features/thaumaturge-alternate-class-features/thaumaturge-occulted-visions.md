@@ -7,6 +7,7 @@ isAlternateClassFeature: true
 alters:
   - thaumaturge-forbidden-lore
   - thaumaturge-invocations
+summary: "Gain Dark sphere and Clouded Vision at 1st level, trade forbidden lore backlash for 5-foot sense loss, and pass backlash at 7th level."
 ---
 
 *The thaumaturge's eyes are stained pitch-black by what they have attempted to see-the physical manifestation of their font of power*.

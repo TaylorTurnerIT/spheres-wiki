@@ -5,8 +5,7 @@ sphere: dual-wielding
 tags:
   - rune
 tier: feat
-summary: Expend martial focus during a dual attack to deliver another rune
-  attack with your first off-hand strike.
+summary: "Expend martial focus during a dual attack to use another rune attack ability with your first off-hand attack."
 ---
 
 **Prerequisite:** Runes class feature, Dual Wielding sphere.

@@ -2,6 +2,7 @@
 id: kraken-cr-22-mr-9
 name: Kraken (CR 22/MR 9)
 tags: []
+summary: "Statblock and special abilities for a CR 22/MR 9 mythic Gargantuan sea monster with ten tentacles."
 ---
 
 This tremendous leviathan resembles a vast squid, yet the markings on its body are strangely unsettling to look upon.

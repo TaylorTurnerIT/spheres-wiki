@@ -3,6 +3,7 @@ id: "battery"
 name: "Battery"
 tier: "base"
 tags: ["gizmo"]
+summary: "Craft batteries that attach to gizmos as a swift action (provoking AoOs like reloading) to power battery-use abilities until depleted."
 ---
 
 A battery is a gizmo that is used to power other gizmos. The nature of the battery can vary: from a liquid storing an electrical charge, a prepared pre-wound coil for clockwork, or something even more exotic. Batteries are always considered activated and cannot be deactivated.

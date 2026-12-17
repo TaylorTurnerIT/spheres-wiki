@@ -2,6 +2,7 @@
 id: using-mythic-creatures
 name: Using Mythic Creatures
 tags: []
+summary: "GM guidance and custom abilities for running mythic demons, devils, genies, oozes, qlippoth, and undead."
 ---
 
 ## Mythic Demons

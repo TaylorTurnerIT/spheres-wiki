@@ -4,6 +4,7 @@ name: "Naturalism"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain a druid animal companion, hunter wild empathy and empathic links, animal focus, and an all-day passive animal focus at methodical conclusion."
 ---
 
 The professional is skilled at working with animals. She might be a driver, shepherd, or stablemaster.

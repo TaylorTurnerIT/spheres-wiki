@@ -3,6 +3,7 @@ id: "hedgewitch-dreamwalker"
 name: "Dreamwalker"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants Dreamspace feat and lets you merge with 1 + 1/2 level sleepers' dreams for 1 SP (free at touch, Will negates), affecting awake targets at 5th level."
 ---
 
 Dreams are as comfortable to the dreamwalker as the physical world, and by using her magic she can twist them to her will.

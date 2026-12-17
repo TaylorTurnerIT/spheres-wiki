@@ -5,6 +5,7 @@ sphere: protection
 dualSphere: death
 tags: []
 tier: feat
+summary: "Apply an aegis (paying each spell point cost) while reanimating corpses, lasting up to base reanimate duration without being dispelled separately."
 ---
 
 Undead that you create are even harder to destroy than normal.

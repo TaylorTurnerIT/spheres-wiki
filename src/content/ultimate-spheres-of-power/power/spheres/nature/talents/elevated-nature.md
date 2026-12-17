@@ -3,6 +3,7 @@ id: "elevated-nature"
 name: "Elevated Nature"
 tier: basic
 tags: ["geomancing"]
+summary: "Extend geomancing vertically: Entangle/Tremor hit fliers up to 10 ft./CL, Vortex/Affect Fire/Gust reach higher, and Magnetize doubles its range."
 ---
 
 Your geomancing abilities can now affect greater depths and heights; rocks fly, vines reach, and fire blazes in such a way as to affect creatures at much higher or lower elevations than normal.

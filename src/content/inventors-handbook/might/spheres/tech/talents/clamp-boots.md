@@ -6,6 +6,7 @@ tags:
   - augment
   - drone
   - gadget
+summary: "Spend 1 charge/min for hands-free climb speed on walls and ceilings, and clamp as an immediate action for half-ranks CMD and save bonus vs forced movement."
 ---
 
 This gadget takes the form of advanced boots that allow a user to climb on walls and vertical ceilings without requiring the use of their hands. The boots grant a climb speed equal to the creatures base movement speed, and do not require the user to attempt Climb checks when traversing a vertical or horizontal surface (including ceilings). The boots require 1 charge for every minute in use.

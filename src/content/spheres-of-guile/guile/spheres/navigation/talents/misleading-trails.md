@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "approach"
   - "utility"
+summary: "Adopt as a swift action to lay false trails forcing Perception or Survival (DC 15 + ranks + mod) to avoid following 1,000 ft/rank."
 ---
 
 Adopting this approach is a swift action. While in this approach, you and any allies traveling with you are able to deceive pursuers by leaving false trails. You move in the direction of the false trail and can then backtrack while concealing your change of direction and the early departure of anyone in the group. A creature tracking you must succeed at a Perception or Survival check (DC = 15 + your ranks in one of your associated skills + your operative ability modifier) to determine the trail is fake when first encountering it.

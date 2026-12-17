@@ -5,8 +5,7 @@ tags:
   - combat
   - gizmo
 tier: feat
-summary: Increase the effective gizmo level of blasters you craft for damage and
-  blaster shapes.
+summary: "Increase the effective gizmo level of blasters you craft for damage (scaling with skill ranks) and by 5 for blaster shapes."
 ---
 
 **Prerequisites:** Tinker associated skill 3 ranks, Tinker sphere (Technological Weapons).

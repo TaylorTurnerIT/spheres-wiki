@@ -2,6 +2,7 @@
 id: daikaiju-creature
 name: Daikaiju Creature (CR +20)
 tags: []
+summary: "Acquired CR +20 template transforming non-humanoid creatures into colossal kaiju disasters, plus Encase in Ice."
 ---
 
 Giant strange creatures that often seem to assault cities, island explorers, and sometimes each other are called Daikaiju, or often just Kaiju. They come from the dark tapestry of the heavens, the deep places of the earth, or from uncharted exotic islands unknown to the outer word. They are nearly unstoppable engines of destruction; some only exist to battle other daikaiju while still others are walking disasters, akin to a living hurricane or walking super-volcanos and no more evil than the tornado that destroys your home and rips your loved ones from your arms. They are nigh-on unbelievable creatures of myth and legend that are sometimes the subject of worship as avatars or heralds of one deity or another. Their physical forms very as widely as they do, but often in some way or another they resemble some mortal creature with bizarre mutations. They are daikaiju.

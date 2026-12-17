@@ -4,6 +4,7 @@ name: "Palm of Resolution (Sp)"
 featureId: "dissident-nuance"
 tags: ["spell-like"]
 requires: "Defiance and Harmony strife"
+summary: "Spends 1 SP (standard action, swift self-heal) to heal (harmony) or deal force damage (defiance) for 1d6 + 1d6/3 levels (+1 SP for 30-ft. burst if moderate)."
 ---
 
 The dissident can spend a spell point as a standard action to touch a creature, resulting in 1d6 hit points being dealt or healed, depending on her attunement with her struggle. This increases by +1d6 per 3 dissident levels she possesses. This is not a positive or negative energy effect. This is considered as lay on hands for the purposes of meeting prerequisites.

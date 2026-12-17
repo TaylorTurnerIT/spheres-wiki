@@ -4,6 +4,7 @@ name: "Alchemy Sub-Specialization: Toxicologist"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Add 1/2 level + practitioner mod damage on failed Alchemy poison saves plus Specialized Venom at 3rd, and expend focus to apply two toxin talents at 8th."
 ---
 
 The following abilities replace chemical specialization and masterful chemistry.

@@ -2,6 +2,7 @@
 id: void-stalker
 name: Void Stalker (Archetype)
 tags: []
+summary: "Covers the void stalker ethermagus archetype, combining sneak attack with a whirling void blade."
 ---
 
 **Table: The Void Stalker**

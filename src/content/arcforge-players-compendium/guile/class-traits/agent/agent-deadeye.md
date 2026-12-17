@@ -3,6 +3,7 @@ id: "agent-deadeye"
 name: "Deadeye"
 featureId: "agent-ploy"
 tags: []
+summary: "Gain Scout, ignore non-total cover/concealment on scouted foes, ricochet ranged discerning strikes at -5, and spend 1 leverage for top 3 skills."
 ---
 
 The agent uses keen observational skills to pinpoint the weaknesses of enemies.

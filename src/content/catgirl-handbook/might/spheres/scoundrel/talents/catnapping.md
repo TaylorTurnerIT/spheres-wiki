@@ -4,6 +4,7 @@ name: "Catnapping"
 tier: "advanced"
 tags:
   - "trick"
+summary: "Steal a secured creature 2+ sizes smaller from a target, grappling unwilling ones (maintained via steal) and avoiding the grappled condition to move normally on that turn."
 ---
 
 Your quick eyes often lead your deft hands into picking up a small, purring companion. Often one that doesn’t belong to you.

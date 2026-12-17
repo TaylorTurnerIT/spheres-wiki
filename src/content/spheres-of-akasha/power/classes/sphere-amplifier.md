@@ -24,6 +24,7 @@ classSkills:
   - Knowledge (psionics)
   - Knowledge (religion)
   - Spellcraft
+description: "Akashic spherecaster prestige class requiring 6th caster level, Veilweaving, Shape Additional Veil twice, and an essence pool of at least 3."
 ---
 
 **Requirements**

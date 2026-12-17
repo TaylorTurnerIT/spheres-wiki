@@ -2,6 +2,7 @@
 id: xodai
 name: Xodai
 tags: []
+summary: "Lore, physiology, racial traits, feats, and bloodline options for the xodai, metallic-crystal hosts of bound hellcores."
 ---
 
 ### Physical Description

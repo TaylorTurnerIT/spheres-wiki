@@ -3,6 +3,7 @@ id: "unveil-phenomena"
 name: "Unveil Phenomena"
 tier: "basic"
 tags: ["utility"]
+summary: "Use associated skill (+1/2 ranks) for Bluff/Diplomacy about curses or haunts, and outwit a creature by revealing a phenomenon currently or previously plaguing it."
 ---
 
 You can use your associated skill in place of Bluff and Diplomacy checks made to convince a creature of the nature or existence of a curse or haunt (or similar apparition or phenomena), and gain an untyped bonus equal to 1/2 your associated ranks to such checks.

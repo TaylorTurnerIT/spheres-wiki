@@ -3,6 +3,7 @@ id: "healing-ingestion"
 name: "Healing Ingestion"
 tier: "advanced"
 tags: []
+summary: "Heal 1d6/2d6/3d6 HP when ingesting minor/moderate/major drugs and choose to automatically succeed on non-addiction drug saves."
 ---
 
 **Prerequisites:** Barroom Sphere (Chasing the Dragon)

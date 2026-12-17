@@ -3,6 +3,7 @@ id: "kingking-ex-kingkings"
 name: "Ex-Kingkings"
 level: 1
 tags: []
+summary: "Strips king's realm and kingdom-building modifiers upon losing monarchism, losing the realm, or abdicating, while retaining other class features."
 ---
 
 An ex-kingking cannot gain new levels as a kingking. An ex-kingking retains all of their class features except for their king’s realm ability and any effect which modifies the kingdom building ruleset (and implicitly requires the kingking to have control over their realm). All other abilities continue to function normally (such as courtiers, their noble assent, and even realm abilities and [policy] realm abilities, although the kingking is now the only beneficiary unless shared).

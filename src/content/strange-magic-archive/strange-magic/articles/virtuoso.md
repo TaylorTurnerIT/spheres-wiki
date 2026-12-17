@@ -2,6 +2,7 @@
 id: virtuoso
 name: Virtuoso (Archetype)
 tags: []
+summary: "Describes the virtuoso archetype for cantors and maestros, granting bardic performance abilities."
 ---
 
 **Compatible Classes:** Cantor, Maestro.

@@ -4,6 +4,7 @@ name: "Maneuver Training (1 point)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Gain +1 CMB and CMD with one combat maneuver at 3rd level, learning another maneuver and increasing all prior bonuses by +1 every 4 levels after 4th."
 ---
 
 At 3rd level, a conscript can select one combat maneuver to receive additional training. They gain a +1 bonus on combat maneuver checks when performing that combat maneuver and a +1 bonus to their CMD when defending against that maneuver.

@@ -4,6 +4,7 @@ name: "Planned Sabotage"
 tier: "basic"
 tags:
   - "plan"
+summary: "Full-round plan reveals prior Disable Device or (sabotage) tampering on a previously accessible object, taking 10 even in combat and optionally triggering it."
 ---
 
 You plan just the right sabotage for later. As a full-round action, you can reveal a plan to be the sabotage of an object you could access when you last prepared plans.

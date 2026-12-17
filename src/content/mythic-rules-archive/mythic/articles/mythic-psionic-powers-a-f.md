@@ -2,6 +2,7 @@
 id: mythic-psionic-powers-a-f
 name: Mythic Psionic Powers (A-F)
 tags: []
+summary: "Alphabetical list of mythic psionic powers from A to F with enhanced base effects and augmented mythic options."
 ---
 
 ## Adapt Body

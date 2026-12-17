@@ -3,6 +3,7 @@ id: "security-set"
 name: "Security Set"
 tier: "advanced"
 tags: ["gizmo"]
+summary: "Craft security doors and locks, structural fault detectors, whitelisted stationary detectors, touch sensors, and signal-triggered countermeasures."
 ---
 
 *You learn to craft the following gizmos that make protecting against intruders easier.*

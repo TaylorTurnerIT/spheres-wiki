@@ -4,6 +4,7 @@ name: "Instant Foam"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Throw a jar (DC 15) creating 10 + 5/5 ranks ft radius foam for 1 min (Reflex avoids entrapment) that cushions falls and blocks movement."
 ---
 
 **Craft DC:** 15

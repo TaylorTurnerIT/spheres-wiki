@@ -3,6 +3,7 @@ id: "advisor-occultism-tailored-advice"
 name: "Occultism (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Penalizes chosen creature types, undead, and aligned outsiders in your base by -1 (-2 at 11th), and lets allies ignore 3+ deflection AC and damage incorporeal foes."
 ---
 
 **Base of Operations:** The base of operations is lined with special mixtures and wards. Choose a creature type (or subtype in the case of humanoids and outsiders). Creatures of the chosen type as well as undead and outsiders with an alignment subtype suffer a -1 penalty to attack rolls, damage rolls, and saving throws for as long as they remain within your base of operations (or -2 at 11th level). For as long as such a creature is within the base of operations, certain objects and materials begin to glow to denote their presence—this is enough to gauge the rough direction and distance of such a creature, but not any specific location.

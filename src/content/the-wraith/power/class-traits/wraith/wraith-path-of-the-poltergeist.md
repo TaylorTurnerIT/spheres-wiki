@@ -3,6 +3,7 @@ id: "wraith-path-of-the-poltergeist"
 name: "Path of the Poltergeist"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Animate and possess unattended objects, possess constructs and attended objects with free lift (Improved), and form swarms or skip mindless saves (Greater)."
 ---
 
 A poltergeist is adept at moving creatures and objects as well as possessing and animating objects.

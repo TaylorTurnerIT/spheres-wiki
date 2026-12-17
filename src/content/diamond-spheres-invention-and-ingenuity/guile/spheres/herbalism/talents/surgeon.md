@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "remedy"
   - "utility"
+summary: "Halve time and gain +2 (+1/4 ranks) Heal for infestations, autopsies, and surgery, while reducing patient damage from those procedures."
 ---
 
 Whenever you use the Heal skill to end an infestation (or a similar non-disease effect that is normally removed by remove disease), or perform an autopsy or surgery (Ultimate Engineering), you take half the time to do so. You also gain a +2 bonus to Heal checks made to perform these tasks, +1 per 4 ranks in this package’s associated skill.

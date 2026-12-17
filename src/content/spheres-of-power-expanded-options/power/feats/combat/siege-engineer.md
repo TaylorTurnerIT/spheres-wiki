@@ -3,6 +3,7 @@ id: "siege-engineer"
 name: "Siege Engineer"
 tags: ["combat"]
 tier: feat
+summary: "Gain proficiency with all siege engines and eliminate the chance of misfire when rolling a natural 1 with them."
 ---
 
 Your skill with large weapons is great.

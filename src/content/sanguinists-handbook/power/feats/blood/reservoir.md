@@ -4,6 +4,7 @@ name: "Reservoir"
 sphere: blood
 tags: []
 tier: feat
+summary: "Spend a move action when a blood-controlled foe dies to gain 1 blood point (max Con mod) to prevent 1 Blood sphere Con damage or bleed."
 ---
 
 **Prerequisites:** Blood sphere.

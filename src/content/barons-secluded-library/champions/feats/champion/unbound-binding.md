@@ -4,8 +4,7 @@ name: Unbound Binding
 tags:
   - champion
 tier: feat
-summary: Channel spirits in any location and swap Legendary Influence feats
-  whenever channeling a new spirit.
+summary: "Channel spirits in any location and swap feats chosen with Legendary Influence whenever you channel a new spirit."
 ---
 
 **Prerequisites:** lesser spirit power class feature

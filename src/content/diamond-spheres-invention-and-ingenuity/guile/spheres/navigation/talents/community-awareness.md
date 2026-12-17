@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "acclimation"
   - "utility"
+summary: "Grant Pocket Sense (Perception vs Sleight of Hand, delayed theft notice) or Idiosyncratic Adaptation (History/Local/Nobility bonuses and trained use)."
 ---
 
 You may select the following acclimation benefits:

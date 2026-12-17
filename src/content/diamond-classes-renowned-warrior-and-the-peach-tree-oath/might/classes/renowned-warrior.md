@@ -31,6 +31,7 @@ classTable: "{\"extraHeaders\":[],\"specialSource\":{\"1\":\"Continued training,
   reputation\",\"7\":\"Warrior prowess\",\"8\":\"Aligned class, warrior path
   ability\",\"9\":\"Warrior prowess\",\"10\":\"Aligned class, warrior path
   ability\"},\"extraRowData\":{}}"
+description: "Legendary martial prestige commander whose prodigious combat skill and deeds inspire allies and armies alike."
 ---
 
 *What is the legacy of a great warrior? The statues and stories which linger on, to be muddled by exaggeration, lost to singular events? The lasting legacy that saving a family, a village, a city, or country, those which remember your story and pass it down. Is it those which internalize your message and deeds? Who strive to further them, and which gives rise to the next great warrior to walk your footsteps?*

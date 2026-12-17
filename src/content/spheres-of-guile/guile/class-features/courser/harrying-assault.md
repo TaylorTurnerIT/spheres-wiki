@@ -3,6 +3,7 @@ id: "harrying-assault"
 name: Harrying Assault
 level: 4
 tags: []
+summary: "Applies Carve Tendon (Fort negates), Hampering Smash (Fort partial), or Nick Artery (Reflex halves) to a hit 1/round, scaling at 10th and 16th."
 ---
 
 At 4th level, whenever the courser successfully hits a creature with an attack, they can apply one of the following effects to the damaged creature as part of the attack. The courser can only apply such a benefit to an attack once per round. If the effect requires a saving throw, the DC is equal to 10 + 1/2 their courser level + their Wisdom modifier.

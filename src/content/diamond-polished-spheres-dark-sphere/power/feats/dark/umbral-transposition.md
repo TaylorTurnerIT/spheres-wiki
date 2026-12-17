@@ -6,6 +6,7 @@ dualSphere: warp
 tags:
   - dual-sphere
 tier: feat
+summary: "Hide room portals in gloom, combine shadow stash with Extradimensional Storage, teleport into or with gloom, and make step through darkness a teleport."
 ---
 
 **Prerequisites:** Dark sphere, Warp sphere.

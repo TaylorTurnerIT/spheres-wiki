@@ -3,6 +3,7 @@ id: "group-teleport"
 name: "Group Teleport"
 tier: advanced
 tags: []
+summary: "Spend 2 SP to teleport any number of creatures (and objects with Teleport Object) in Ranged Warp range, plus 1 SP total for unwilling targets."
 ---
 
 **Prerequisites:** Warp sphere (Mass Teleport [mass], Ranged Warp [range]), caster level 10th.

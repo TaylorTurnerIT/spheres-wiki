@@ -2,6 +2,7 @@
 id: how-to-bring-horror-to-heroic-fantasy
 name: How To Bring Horror To Heroic Fantasy
 tags: []
+summary: "GM advice on building dread, avoiding rules jargon, and pacing horror adventures in fantasy RPGs."
 ---
 
 ## Three Basic Rules of Horror

@@ -2,6 +2,7 @@
 id: mythic-spells-i-j
 name: Mythic Spells (I-J)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from I to J detailing enhanced effects and augmented mythic options."
 ---
 
 ## I Am A Rock

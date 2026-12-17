@@ -2,6 +2,7 @@
 id: akashic-rogue-talents
 name: Akashic Rogue Talents
 tags: []
+summary: "Akashic rogue talents and advanced talents for investigators, rogues, and slayers to gain veils, feats, and chakra binds."
 ---
 
 ## Talents

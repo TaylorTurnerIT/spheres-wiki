@@ -6,6 +6,7 @@ tags:
   - drone
   - gadget
   - signal
+summary: "Craft a 5-mile flashing signal beacon or an airtight, energy-resistant 10-ft cube shelter (half ranks), each using 1 charge/8 hours."
 ---
 
 You gain access to the following gadget schematics.

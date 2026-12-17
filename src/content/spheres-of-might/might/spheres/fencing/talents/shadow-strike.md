@@ -4,7 +4,7 @@ name: "Shadow Strike"
 tier: "advanced"
 tags:
   - "exploit"
-
+summary: "Deal full damage to ethereal/incorporeal foes, or nonlethal damage plus fatigue for 1d4 + 1 per 5 BAB rounds (Fort negates) to corporeal foes."
 ---
 
 **Prerequisites:** Fencing sphere.

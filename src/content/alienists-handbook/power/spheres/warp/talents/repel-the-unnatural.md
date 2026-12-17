@@ -3,6 +3,7 @@ id: "repel-the-unnatural"
 name: "Repel The Unnatural"
 tier: advanced
 tags: []
+summary: "Treat aberrations and oozes as extraplanar for Plane Manipulator, banishing them back to their Material Plane origin."
 ---
 **Prerequisites:** Warp sphere (Plane Manipulator (space)).
 

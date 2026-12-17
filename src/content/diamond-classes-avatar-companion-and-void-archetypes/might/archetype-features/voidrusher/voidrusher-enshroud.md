@@ -3,6 +3,7 @@ id: "voidrusher-enshroud"
 name: "Enshroud"
 level: 1
 tags: ["supernatural"]
+summary: "At 1/2+ max umbral tension, spend a full-round action to enshroud for 1 round, using multiple umbral tension techniques before losing all tension."
 ---
 
 At 1st level, while the voidrusher possesses at least 1/2 their maximum umbral tension (rounded up), they can enter an empowered state as a full-round action, tapping into the deep reservoirs of power possessed by their bonded avatar. This ability refers to this empowered state as "enshroud" (or "enshrouded"). Enshroud's duration is 1 round (or until the start of the voidrusher's next turn) and when enshroud's duration ends, any umbral tension the voidrusher possesses is lost (umbral tension is lost before the voidrusher would gain umbral tension from the tempered soul ability or the benefits from the void gauge class feature).

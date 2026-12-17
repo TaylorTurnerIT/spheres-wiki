@@ -4,7 +4,7 @@ name: Fan The Flame
 sphere: nature
 dualSphere: destruction
 tier: feat
-summary: "Creatures set on fire by your fire blast take damage equal to the largest fire you may affect."
+summary: "Creatures ignited by your fire blast take damage equal to the largest fire you can affect for 1 round, or until extinguished if you concentrate or spend 1 spell point."
 ---
 
 **Prerequisites:** Destruction sphere (Fire Blast (blast type, fire)), Nature sphere (fire) package, caster level 3rd.

@@ -4,8 +4,7 @@ name: Final Word
 tags:
   - rune
 tier: feat
-summary: Attack a target with a rune as an immediate action whenever you confirm
-  a critical hit while maintaining martial focus.
+summary: "Attack a target with a rune as an immediate action whenever you confirm a critical hit against them while maintaining martial focus."
 ---
 
 **Prerequisite:** Runes class feature, runesinger level 16.

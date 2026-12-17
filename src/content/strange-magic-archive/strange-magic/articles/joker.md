@@ -2,6 +2,7 @@
 id: joker
 name: Joker
 tags: []
+summary: "Covers the joker wildcard archetype, gaining randomly selected wizard and cleric spell-like abilities each day."
 ---
 
 Some fates are more malleable than others. For example, a peasant with no real bearing in the grand scheme of things is meant to die on such and such a day, but it doesn't matter if it's done by falling, fire, or wild animal. Those wildcards who leave fate up to the white noise in the works are known as jokers, for oddity follows in their wake.

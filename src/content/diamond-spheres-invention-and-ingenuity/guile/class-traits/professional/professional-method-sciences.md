@@ -4,6 +4,7 @@ name: "Sciences"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain alchemist extracts up to 6th level, Craft (alchemy) bonus, Brew Potion, alchemist discoveries, poison immunity, and a +2 inherent ability bonus."
 ---
 
 The professional possesses a brilliant mind for alchemy and the physiological response, and is often an alchemist, apothecary, or physician.

@@ -4,6 +4,7 @@ name: "Scholarly Disguise"
 tier: "basic"
 tags:
   - "disguise"
+summary: "Incorporate alchemical items/healer's kits (+1/4 ranks) to dazzle on crits and use Disguise for Heal (1 leverage if seen through); second pick blinds and feints."
 ---
 
 You appear to be a knowledgeable scholar or healer priest. As part of creating your disguise, you can choose one kind of alchemical item or one healer’s kit to incorporate. You can draw an incorporated item as part of the action to use it. If you critically hit with an incorporated alchemical weapon, it emits a flash and the target is dazzled until the end of your next turn.

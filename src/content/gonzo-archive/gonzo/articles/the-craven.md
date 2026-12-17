@@ -2,6 +2,7 @@
 id: the-craven
 name: The Craven
 tags: []
+summary: "Full d10 martial base class fueled by avarice, sacrificing coins and valuables for supernatural combat boons."
 ---
 
 Each person has an influence from which they draw their wealth of power. Some of these influences can be innate psionic knacks, intense academic studies of arcane mysteries, harmonious relationships with nature, services to a patron deity, or martial trainings. However, cravens take more direct routes to their goals. They pay for their power quite literally. By sacrificing objects of value, they can pay the universe for boons. Most often, this comes in the form of coin and other kinds of currency. This power is a literal manifestation of cravens' greed and imbues them with supernatural abilities.

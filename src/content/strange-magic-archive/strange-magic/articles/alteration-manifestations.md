@@ -2,6 +2,7 @@
 id: alteration-manifestations
 name: Alteration Manifestations
 tags: []
+summary: "Lists level 1 through 6 alteration etherheart manifestations that grant defensive wards, buffs, and physical enhancements."
 ---
 
 ## Alteration Manifestation Summaries

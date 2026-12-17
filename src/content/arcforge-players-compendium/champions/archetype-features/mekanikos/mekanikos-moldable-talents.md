@@ -3,6 +3,7 @@ id: mekanikos-moldable-talents
 name: Moldable Talents
 level: 1
 tags: []
+summary: "Gain combat, magic, or skill talents via trained progression using casting modifier, swappable whenever resting to regain SP."
 ---
 
 A mekanikos gains combat, magic, or skill talents (some of which are required to be utility talents) using the trained talent progression. A mekanikos uses his casting ability modifier as his practitioner modifier and operative modifier.

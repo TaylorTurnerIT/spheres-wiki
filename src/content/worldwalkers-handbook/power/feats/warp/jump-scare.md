@@ -4,6 +4,7 @@ name: "Jump Scare"
 sphere: warp
 tags: []
 tier: feat
+summary: "Make an Intimidate check to demoralize an enemy within range as a free action immediately after teleporting."
 ---
 
 **Prerequisites:** Warp sphere, Intimidate 5 ranks.

@@ -3,6 +3,7 @@ id: didact-modified-decrees
 name: Modified Decrees
 level: 1
 tags: []
+summary: "Gain 1 temporary spell point plus 1 per 4 target HD for casting modifier rounds instead of power points from Devour decrees."
 ---
 
 Several of the didact's decrees should be altered to accommodate their altered power source.

@@ -3,6 +3,7 @@ id: "plant-transformation"
 name: "Plant Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a plant form (2 slams, +4+ NA, plant type) or Barkskin, Pollen, Rigid Body, Sporepod (+1 SP), Strong Roots, and Thorn Spray traits."
 ---
 
 You may grant the form of a plant creature with your shapeshift.

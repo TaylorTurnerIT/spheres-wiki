@@ -3,6 +3,7 @@ id: "wildfire"
 name: "Wildfire"
 tier: advanced
 tags: ["fire"]
+summary: "Spend 3 SP when using Affect Fire to burst heat across a 1,000-ft. + 100 ft./CL radius dealing max Create Fire damage and igniting targets (Reflex halves/negates)."
 ---
 
 **Requirements:** Nature Sphere, Greater Range x2, 5th CL or higher.

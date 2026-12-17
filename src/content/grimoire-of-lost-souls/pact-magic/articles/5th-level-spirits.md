@@ -2,6 +2,7 @@
 id: 5th-level-spirits
 name: 5th Level Spirits
 tags: []
+summary: "Summoning rules, granted abilities, signs, and vestigial bonds for three 5th-level pact spirits."
 ---
 
 ## Arthu: The Sleeping King

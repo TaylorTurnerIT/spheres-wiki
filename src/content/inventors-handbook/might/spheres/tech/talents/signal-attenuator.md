@@ -5,6 +5,7 @@ tier: basic
 tags:
   - drone
   - gadget
+summary: "Spend 1 charge/4 hours to boost or jam technological signals within close range by one step, stacking additively across devices."
 ---
 
 You may create a gadget that either boosts or jams signals of other technological equipment within close range. Signals boosted by the gadget have their signal strength increased by one step: touch range become close range, close range become medium range, medium range become long range, long range become extreme range.

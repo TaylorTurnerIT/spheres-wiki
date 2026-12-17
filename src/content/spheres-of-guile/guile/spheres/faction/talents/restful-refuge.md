@@ -3,6 +3,7 @@ id: "restful-refuge"
 name: "Restful Refuge"
 tier: "basic"
 tags: []
+summary: "Requisition a 24-hour rest area granting +2 morale (+1/8 ranks) vs afflictions/conditions, plus authorization options for full healing or affliction removal."
 ---
 
 You can requisition a calming environment (but not necessarily a secure one) for yourself and up to nine allies to rest and recuperate for up to 24 hours. You and your allies get a +2 morale bonus on saving throws against afflictions and conditions while resting in the refuge. The bonus increases by 1 for every 8 ranks in the associated skill you possess.

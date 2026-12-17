@@ -4,6 +4,7 @@ name: "Threatening Persona"
 tier: "basic"
 tags:
   - "approach"
+summary: "Adopt as a swift action: Braggadocious swaps Bluff for demoralize/menace (denying AoOs), or Menacing swaps Intimidate for feint/diversion (5-ft step on Will fail)."
 ---
 
 You adopt this approach as a swift action; when you adopt this approach, choose either braggadocious or menacing. You can change this choice by adopting this approach again.

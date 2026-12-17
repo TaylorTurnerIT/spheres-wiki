@@ -3,6 +3,7 @@ id: "living-weapon-defensive-magic"
 name: "Defensive Magic"
 level: 1
 tags: []
+summary: "Gain Protection (Limited Protection drawback) and Armored Magic using class level as caster level for all aegis abilities."
 ---
 
 The living weapon gains Protection as a bonus sphere with the Limited Protection (can not use wards) drawback. He may buy off this drawback normally, and he does not gain this drawback if he has the Protection sphere from another source.

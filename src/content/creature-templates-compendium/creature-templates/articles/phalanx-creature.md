@@ -2,6 +2,7 @@
 id: phalanx-creature
 name: Phalanx Creature (CR +Varies)
 tags: []
+summary: "Acquired template linking two or more creatures in a shared bond or true hivemind across the same plane."
 ---
 
 The ritualistic bonds of family, friends, and community have a special power in fantasy worlds. This force births creatures that never seem to need to talk to each other to communicate, can finish each other's sentences, speak in perfect unison, know what is happening to others of its kind, and they may even share the same mind. Some of these special beings are bonded twins, others are perfectly disciplined troops, and the most frightening of these share a collective consciousness. They are the Phalanx Creatures.

@@ -9,6 +9,7 @@ classOverrides:
     her list of class skills instead of Knowledge (arcana) (Int) and Spellcraft
     (Int).
 tags: []
+summary: "Replaces Knowledge (arcana) and Spellcraft with Intimidate and Knowledge (local) as class skills."
 ---
 
 A knightknight adds Intimidate (Cha) and Knowledge (local) (Int) to her list of class skills instead of Knowledge (arcana) (Int) and Spellcraft (Int).

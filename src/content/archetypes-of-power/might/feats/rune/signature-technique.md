@@ -4,8 +4,7 @@ name: Signature Technique
 tags:
   - rune
 tier: feat
-summary: Choose one rune that automatically brightens at the end of each of your
-  turns while you have martial focus.
+summary: "Choose one rune that automatically brightens at the end of each of your turns while you have martial focus."
 ---
 
 **Prerequisite:** Runes class feature, runesinger level 8.

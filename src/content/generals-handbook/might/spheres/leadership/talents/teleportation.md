@@ -4,6 +4,7 @@ name: "Teleportation"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Enable rapid same-plane caravan travel (1d4 days to meet, 1/day transport within 2d20 miles) and let Messengers reach anywhere on the plane."
 ---
 
 **Prerequisites:** Leadership sphere, (followers) package, Diplomacy 13 ranks.

@@ -10,6 +10,7 @@ replaces:
   - pf1e-crack-the-shell
   - pf1e-sever-the-flow
 tags: []
+summary: "Grants Adept practitioner combat talent progression using Charisma, Intelligence, or Wisdom as practitioner modifier."
 ---
 
 A sipahi may combine combat spheres and talents to create powerful martial techniques. Sipahi are considered Adept practitioners and use Charisma, Intelligence or Wisdom as their practitioner modifier.

@@ -7,6 +7,7 @@ replaces:
   - pf1e-raging-song
 tags:
   - extraordinary
+summary: "Gain ardour in combat (max Cha mod + 1 per 3 levels) from ally dodges, natural 20s/1s, or hits, losing all after 1 minute out of combat, replacing raging song."
 ---
 
 The skaldic poet is an inspiration to his allies on the battlefield, talking up their successes and belittling their enemies shortcomings. A skaldic poet begins the day with no ardour, but can gain ardour in the following ways (a skaldic poet cannot gain ardour from each of these more than once per round, and the skaldic poet must be in combat to gain ardour):

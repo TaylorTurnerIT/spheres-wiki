@@ -3,6 +3,7 @@ id: "permanent-bond"
 name: "Permanent Bond"
 tier: advanced
 tags: []
+summary: "Spend 3 extra SP to make a manabond permanent with free-action 1/turn activation (unwilling targets get a daily save; dormant if out of range)."
 ---
 
 **Prerequisites:** Mana sphere (Magical Conduit), caster level 10th.

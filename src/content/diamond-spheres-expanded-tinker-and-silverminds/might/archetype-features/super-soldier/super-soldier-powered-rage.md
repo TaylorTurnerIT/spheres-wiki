@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - pf1e-rage
+summary: "Gain 4 plus Con modifier rage rounds (+1 per even level), apply rage to ranged mechanical/gizmo attacks, and spend 1 battery to extend rage."
 ---
 
 At 1st level, the super soldier's rage behaves differently, in a number of ways detailed below.

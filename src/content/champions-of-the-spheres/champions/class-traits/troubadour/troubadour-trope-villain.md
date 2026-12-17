@@ -4,6 +4,7 @@ name: "Villain Trope"
 className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
+summary: "Inflict -1 (-1 at 5th and per 4 levels) to fear saves/Intimidate DC within 10 ft., or full-level CL/BAB on Will/failed-Will foes."
 ---
 
 While the hero may drive the story, the villain is the one who creates it. A simple antagonist may throw the world off-balance in order to create a plot, but a villain is something altogether different, inspiring fear in the audience and all who oppose him.

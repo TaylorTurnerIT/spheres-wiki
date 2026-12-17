@@ -4,6 +4,7 @@ name: "Mucus"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine DC 15 thrown slime (10-ft square, Reflex or prone, -2 - 1/5 ranks Acrobatics/Reflex/CMD) or a talisman (+5 grapple/Escape Artist, +5 ft movement)."
 ---
 
 **Refinement DC:** 15

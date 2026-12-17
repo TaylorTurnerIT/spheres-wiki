@@ -6,7 +6,7 @@ tags:
   - champion
   - combat
 tier: feat
-summary: "When using Spell Attack with Advancing Carnage, apply the sphere effect to each creature damaged during the attacks."
+summary: "With Spell Attack and Advancing Carnage, spend 1 extra SP or use a full-round action to apply the sphere effect to up to 2 + 1 per 2 CL damaged foes."
 ---
 **Prerequisites:** Berserker sphere (Advancing Carnage), Spell Attack, casting class feature; any talent with the strike descriptor
 

@@ -2,6 +2,7 @@
 id: ooze-id-cr-7-mr-3
 name: Ooze, Id (CR 7/MR 3)
 tags: []
+summary: "Stat block for a CR 7, MR 3 mythic ooze with confusion spell-like abilities, id insinuation, and psychotropic vapors."
 ---
 
 **Mythic Id Ooze (CR 7/MR 3)**

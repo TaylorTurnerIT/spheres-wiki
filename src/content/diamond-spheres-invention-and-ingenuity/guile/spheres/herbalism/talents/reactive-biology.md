@@ -4,6 +4,7 @@ name: "Reactive Biology"
 tier: "advanced"
 tags:
   - "remedy"
+summary: "Use Heal on yourself 1/round as a free action outside your turn without tools, even while unconscious or dead (resuscitate only) at -5."
 ---
 
 **Prerequisites:** Herbalism sphere (Emergency Triage), Heal 5 ranks

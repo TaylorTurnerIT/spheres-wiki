@@ -3,6 +3,7 @@ id: "counterspell-greater"
 name: "Counterspell, Greater"
 tags: ["counterspell"]
 tier: feat
+summary: "Spend 2 extra spell points with Counterspell to dispel or suppress magic in a 40-foot burst or permanently destroy a single magic item or even an artifact."
 ---
 
 **Prerequisites:** Casting class feature, Counterspell, Improved Counterspell, Magic Skill Bonus 15 or higher.

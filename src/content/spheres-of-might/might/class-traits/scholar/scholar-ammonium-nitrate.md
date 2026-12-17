@@ -4,6 +4,7 @@ name: "Ammonium Nitrate"
 className: "scholar"
 featureId: "scholar-material-imposition"
 tags: []
+summary: "Grants a 30-foot heat-shield aura (+level fire resist) or 30-foot touch ray freezing foes (1d8/5 levels cold, Fort negates); flashbangs add cold and stagger."
 ---
 
 Advanced research into various chemical reactions has taught the scholar how to create a substance that can drastically lower temperatures, or even freeze an opponent solid. The scholar may activate this imposition in two ways:

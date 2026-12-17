@@ -4,6 +4,7 @@ name: Name-Bound Spells
 level: 1
 tags:
   - extraordinary
+summary: "Name crafted spells after yourself to boost notebook complexity reduction by 1 and apply swift-action enhancements, plus free repertoire slots at 6th and 14th."
 ---
 
 Starting at 1st level, an eclectic researcher may incorporate her identity into any spell she crafts; this involves personalized imagery and symbolism. Once she completes a spell developed through this method, she must name the spell after herself – any attempt at modesty or subtlety in the spell's name renders the entire spell useless.

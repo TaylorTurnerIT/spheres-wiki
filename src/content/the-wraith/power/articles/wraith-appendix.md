@@ -2,6 +2,7 @@
 id: wraith-appendix
 name: Wraith Appendix
 tags: []
+summary: "Reference appendix defining incorporeal and swarm subtype rules used by the wraith class."
 ---
 
 ## Incorporeal

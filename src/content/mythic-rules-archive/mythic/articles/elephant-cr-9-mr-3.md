@@ -2,6 +2,7 @@
 id: elephant-cr-9-mr-3
 name: Elephant (CR 9/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 9/MR 3 mythic Huge animal with thrashing trunk and trample."
 ---
 
 **Mythic Elephant (CR 9/MR 3)**

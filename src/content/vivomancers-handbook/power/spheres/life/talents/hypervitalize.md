@@ -3,6 +3,7 @@ id: "hypervitalize"
 name: "Hypervitalize"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP with Revitalize to grant broad condition, Fort-save, nonlethal, and physical ability immunities plus limb reattachment."
 ---
 
 **Prerequisite:** Life sphere, Revitalize, Greater Restore, 15th CL or higher.

@@ -3,6 +3,7 @@ id: "memetic-link"
 name: "Memetic Link"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on powerful Enthrall to share the results of the target's mind-affecting effects and chain enthralled casters up to your casting mod."
 ---
 
 **Prerequisites:** Mind sphere, Enthrall, Group Charm, Powerful Charm, Project Thoughts, 10th CL or higher.

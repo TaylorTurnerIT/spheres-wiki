@@ -2,6 +2,7 @@
 id: mythos-rogue-talents
 name: Mythos Rogue Talents
 tags: []
+summary: "Three investigative rogue talents for Mythos researchers: Flash of Insight, Ritual Research, Suppress Memory."
 ---
 
 The following rogue talents are available to any rogue but are most commonly used by researchers.

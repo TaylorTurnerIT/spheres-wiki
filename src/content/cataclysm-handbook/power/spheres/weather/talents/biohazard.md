@@ -3,6 +3,7 @@ id: "biohazard"
 name: "Biohazard"
 tier: advanced
 tags: []
+summary: "Inflict secondary radiation effects (low at severity 4 up to severe at 7) on any creature failing a Fortitude save against your Fallout of severity 4+."
 ---
 
 **Prerequisites:** Destruction sphere, Weather sphere (Radiation Lord (advanced)), caster level 10th.

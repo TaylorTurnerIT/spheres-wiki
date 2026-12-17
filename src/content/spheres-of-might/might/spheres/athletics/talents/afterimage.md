@@ -4,7 +4,7 @@ name: "Afterimage"
 tier: "advanced"
 tags:
   - "motion"
-
+summary: "When moving >5 feet, leave an afterimage (+1/6 Acrobatics ranks, +1 expending focus if >20 ft) until next turn that randomly intercepts targeted attacks."
 ---
 
 **Prerequisites:** Athletics sphere.

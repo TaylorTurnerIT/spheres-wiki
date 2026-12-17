@@ -14,5 +14,6 @@ sphereDrawbacks: []
 boons:
   - id: easy-focus
   - id: overcharge
+summary: "Uses Cha with emotion blocks, iron/steel vulnerabilities, somatic limits, and wild magic, gaining Easy Focus and Overcharge."
 ---
 To the fey, magic is simply a part of life - and those who study their styles often find that their emotions are a problem, but magic is stronger and easier to control.

@@ -3,6 +3,7 @@ id: "armorist-summon-equipment-su"
 name: "Summon Equipment (Su)"
 level: 1
 tags: []
+summary: "Spends 1 SP as a swift or move action to summon masterwork weapon/shield/armor (standard on allies) for 1 min/level with +1/3 levels enhancement."
 ---
 
 An armorist may spend a spell point as a swift action or move action to conjure a weapon, shield, or suit of armor into her hands or directly onto her body, which stays for 1 minute per class level before disappearing.

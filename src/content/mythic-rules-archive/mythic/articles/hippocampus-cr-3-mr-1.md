@@ -2,6 +2,7 @@
 id: hippocampus-cr-3-mr-1
 name: Hippocampus (CR 3/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 3/MR 1 mythic advanced aquatic horse-fish mount."
 ---
 
 This creature has the foreparts of a horse and the hindquarters of a fish. Its forelegs end in splayed fins rather than hooves.

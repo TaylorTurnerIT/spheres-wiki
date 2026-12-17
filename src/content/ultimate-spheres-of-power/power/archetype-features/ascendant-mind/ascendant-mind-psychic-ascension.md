@@ -5,6 +5,7 @@ level: 20
 tags: []
 replaces:
   - pf1e-remake-self
+summary: "At 20th level, spend a full-round action (or trigger on death) to exist as pure thought in your psychic nexus, healing 1 HP/min, replacing remake self."
 ---
 
 At 20th level, the ascendant mind gains the ability to transform into pure thought. While in this form, she exists in the minds of the creatures in her psychic nexus, while her physical form is suspended in time in a pocket dimension. While in this form, she can see and hear through the eyes and ears of those in her psychic nexus, but cannot act beyond attempting ability or skills checks that do not require her to act physically, or by using her phrenic powers. When she uses her phrenic powers while ascended, she chooses someone to be 'her' acting as target or point of origin of the power. She may use her phrenic powers on herself while ascended.

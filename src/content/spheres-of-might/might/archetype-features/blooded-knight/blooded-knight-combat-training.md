@@ -9,6 +9,7 @@ replaces:
   - pf1e-greater-tactician
   - pf1e-mighty-charge
   - pf1e-master-tactician
+summary: "Gain Expert practitioner combat training using Charisma as your practitioner modifier, replacing tactician and mighty charge features."
 ---
 
 A blooded knight is considered an Expert practitioner, gaining spheres and talents as appropriate.

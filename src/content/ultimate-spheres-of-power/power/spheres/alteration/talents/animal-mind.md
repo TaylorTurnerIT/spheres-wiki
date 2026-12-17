@@ -3,6 +3,7 @@ id: "animal-mind"
 name: "Animal Mind"
 tier: basic
 tags: []
+summary: "Grant Bestial Mind with shapeshift, forcing a Will save or reducing Intelligence to 2 and blocking spells, magic spheres, and mental-ability skills."
 ---
 
 You may apply the following trait to your forms:

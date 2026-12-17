@@ -2,6 +2,7 @@
 id: "strain"
 name: "Strain (formerly Madness)"
 tags: []
+summary: "Heroic-fantasy mental stress subsystem replacing Sanity and Madness with strain scores, severances, and thresholds."
 ---
 
 ## Strain

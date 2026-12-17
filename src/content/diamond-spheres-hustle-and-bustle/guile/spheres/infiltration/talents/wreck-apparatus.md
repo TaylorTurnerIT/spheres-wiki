@@ -4,6 +4,7 @@ name: "Wreck Apparatus"
 tier: "basic"
 tags:
   - "sabotage"
+summary: "Sabotage (DC 15 + CL/gizmo level) causes 100% spell failure + 2d6 mishap damage (Will negates) on foci, or breaks tech devices for 2d6 damage (Reflex negates)."
 ---
 
 **Target:** see text.

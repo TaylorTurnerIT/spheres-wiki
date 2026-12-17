@@ -7,6 +7,7 @@ replaces:
   - eliciter-convincing-ex
 tags:
   - supernatural
+summary: "Lets your phantom originate spells and deliver touch attacks at 9th level, take control of sphere effects as a free action at 16th, and cast your talents at 19th."
 ---
 
 The sympath's phantom begins to truly become a mirror of the sympath, its appearance beginning to mirror the sympath's own as the forces which animate the phantom attune to the sympath. This grants the sympath a number of abilities he may use to channel magic through his phantom.

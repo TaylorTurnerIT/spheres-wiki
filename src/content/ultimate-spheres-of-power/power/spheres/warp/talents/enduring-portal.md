@@ -3,6 +3,7 @@ id: "enduring-portal"
 name: "Enduring Portal"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Portal to remove concentration and extend duration to 1 hour/CL, or spend 2 extra SP for a permanent portal."
 ---
 
 **Prerequisites:** Warp sphere (Mass Teleport [mass], Portal (advanced), Teleport Beacon (space), Unwilling Teleport, Wormhole (space)), caster level 15th.

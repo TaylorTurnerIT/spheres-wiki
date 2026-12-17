@@ -3,6 +3,7 @@ id: "twilight-adept"
 name: "Twilight Adept"
 tags: ["teamwork"]
 tier: feat
+summary: "Keep your Light and Dark sphere effects from dispelling those of yourself or allies with this feat, raising overlapping MSD by +2."
 ---
 
 **Prerequisite:** Dark or Light sphere.

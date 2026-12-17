@@ -2,6 +2,7 @@
 id: cataclysmic-creature
 name: Cataclysmic Creature (CR 25)
 tags: []
+summary: "Acquired template setting a creature's CR to 25 as a colossal, apocalyptic engine of divine or magical ruin."
 ---
 
 Legends and prophecies foretell the coming of creatures imbued with sufficient destructive power to change the course of recorded history. Indeed, some are powerful enough to end entire civilizations. These beings come in many forms—the embodiment of a righteous deity's judgment, the unintended creation of cataclysmic misuse of magic, a primal force of nature wreaking havoc on mere mortals, and many others.

@@ -2,6 +2,7 @@
 id: taleweaver
 name: Taleweaver
 tags: []
+summary: "Explores the taleweaver cartomancer archetype, bridging bardic storytelling magic and cartomancy."
 ---
 
 The vast majority of divine magic comes from the gods. This is both well-documented and easily verified: just go anger a god. Similarly, the majority of arcane magic comes from study or pedigree. Spend three decades learning the source code of the universe, and you too can manipulate it, or just have a great-grandparent who got it on with a dragon. That works, too. The magic of the bard is something else entirely. It seems to come from the self, some say from the heart, and while it doesn't rival the earthshaking power of the gods or hundreds of generations of wizardly cabals, the fact that it exists at all is nothing short of amazing.

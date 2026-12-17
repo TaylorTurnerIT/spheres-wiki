@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "artwork"
+summary: "Grant artwork engagers 2x operative modifier temporary hp (2/day, +1 per 5 ranks) and a Serene approach halving harmful emotion durations."
 ---
 
 Whenever a creature engages with this artwork, they gain a number of temporary hit points equal to twice your operative ability modifier (minimum 1). A creature can only benefit from the temporary hit points granted by this flourish twice per day, plus an additional time for every 5 ranks in associated skill you possess. Additionally, a creature can adopt the following approach as part of engaging with this artwork:

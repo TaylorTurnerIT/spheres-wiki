@@ -4,6 +4,7 @@ name: "Dynamic Crafting Aptitude"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Spend 1 skill leverage to attempt both tasks of a dynamic magic item challenge or upgrade failures/critical failures at the cost of extra quirks or flaws."
 ---
 
 **Prerequisites:** Artifice Sphere

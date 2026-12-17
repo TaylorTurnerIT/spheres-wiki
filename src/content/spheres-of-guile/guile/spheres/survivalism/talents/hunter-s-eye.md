@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "approach"
   - "utility"
+summary: "Adopt as a swift action to mark targets (free/swift) for +1 insight (+1/4 ranks) to track/harvest/refine, or read tracks at -5 (0 with 1 skill leverage)."
 ---
 
 You may adopt this approach as a swift action. When you adopt this approach, you can spend a free action to designate a creature as your mark for 24 hours; marking a creature requires you to at least see the creature or its tracks. You may designate additional creatures as your mark as a swift action, and can only have a number of marked creatures at one time equal to your operative ability modifier (although you can spend 1 use of skill leverage when designating a creature as your mark to have it not count towards this limit).

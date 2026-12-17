@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "analyze"
   - "utility"
+summary: "Analyze (Sense Motive) a creature's recent action for basic intent, driving emotion/need, and alertness, or deeper motive on detailed (+5 DC)."
 ---
 
 **Analyze Skills:** Sense Motive;

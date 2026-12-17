@@ -2,6 +2,7 @@
 id: mythic-psionic-powers-g-m
 name: Mythic Psionic Powers (G-M)
 tags: []
+summary: "Alphabetical list of mythic psionic powers from G to M with enhanced base effects and augmented mythic options."
 ---
 
 ## Genesis

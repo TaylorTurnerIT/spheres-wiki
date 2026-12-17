@@ -3,6 +3,7 @@ id: clockwork-drone
 name: Clockwork Drone
 tier: advanced
 tags: []
+summary: "Grant a drone the clockwork subtype (winding 1 day/HD, 150% electricity damage, Improved Initiative, Lightning Reflexes, +2 dodge AC, +50% time/cost)."
 ---
 
 **Prerequisites:** Tech sphere (Drone).

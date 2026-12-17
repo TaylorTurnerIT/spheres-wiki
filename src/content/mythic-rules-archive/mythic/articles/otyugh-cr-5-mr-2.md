@@ -2,6 +2,7 @@
 id: otyugh-cr-5-mr-2
 name: Otyugh (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic aberration with stench aura, disease bite, tentacle grab, and garbage gullet."
 ---
 
 This three-legged freak is mostly mouth. Three tentacles, two tipped with barbs and one with eyes, extend from its sides.

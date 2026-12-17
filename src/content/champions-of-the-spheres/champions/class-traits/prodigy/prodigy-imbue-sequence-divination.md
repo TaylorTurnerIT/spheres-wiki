@@ -4,6 +4,7 @@ name: "Divination Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Gain a +1 insight bonus (+1 per 6 levels) to Reflex and AC as an imbue, or spend an immediate action to finish with a save bonus equal to sequence length."
 ---
 
 **Clear Sighted (imbue):** The prodigy gains a +1 insight bonus on Reflex saves and AC, +1 per 6 class levels.

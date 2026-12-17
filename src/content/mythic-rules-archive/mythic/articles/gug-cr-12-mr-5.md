@@ -2,6 +2,7 @@
 id: gug-cr-12-mr-5
 name: Gug (CR 12/MR 5)
 tags: []
+summary: "Statblock and special abilities for a CR 12/MR 5 mythic Large mythos aberration with four clawed arms."
 ---
 
 This towering menace has a horrible, vertically aligned mouth and arms that split at the elbows into twin clawed hands.

@@ -4,6 +4,7 @@ name: Zodiac Signs
 archetypeId: astrologian
 level: 1
 tags: []
+summary: "Defines twelve zodiac signs granting 30-foot ally aura buffs and once-per-minute active effects such as standard charges, invisibility, and fast healing."
 ---
 
 ## Aries

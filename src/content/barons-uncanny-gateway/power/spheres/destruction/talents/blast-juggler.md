@@ -3,6 +3,7 @@ id: "blast-juggler"
 name: "Blast Juggler"
 tier: advanced
 tags: []
+summary: "Move any number of active Energy Spheres or Energy Clouds up to half speed as a move action, or one up to half speed while moving."
 ---
 
 **Prerequisites:** Destruction Sphere (Energy Cloud or Energy Sphere)

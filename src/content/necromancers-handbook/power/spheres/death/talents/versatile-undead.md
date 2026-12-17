@@ -3,6 +3,7 @@ id: "versatile-undead"
 name: "Versatile Undead"
 tier: basic
 tags: []
+summary: "Grants reanimated undead 1 Str/Dex skill rank/CL, expanding to mental skills with Undead Whisperer and your own ranks with Master's Presence."
 ---
 
 Undead you reanimate and control gain one skill rank per caster level, which they may only spend in skills keyed off of either Strength or Dexterity.

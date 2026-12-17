@@ -5,6 +5,7 @@ sphere: technomancy
 tags: ["champion"]
 tier: feat
 edition: "original"
+summary: "Treat any of your gadgets containing one of your sprites as always within signal range."
 ---
 
 Your sprites give you magical connection to your machines

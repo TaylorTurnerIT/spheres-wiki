@@ -3,6 +3,7 @@ id: "kingking-spymasters"
 name: "Spymasters"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants +level to Disguise, constant nondetection (blocking mind-reading at 5th) and mind blank at 10th, plus vigilante dual identity and social talents."
 ---
 
 *A good spymaster brings the thrill of cloak and dagger, secret code and message, and the dirty affairs of far lands. A great spymaster seems like they never work a day.*

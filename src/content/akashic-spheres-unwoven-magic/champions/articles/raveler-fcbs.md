@@ -2,6 +2,7 @@
 id: raveler-fcbs
 name: Raveler Favored Class Options
 tags: []
+summary: "Universal favored class bonus options for ravelers granting fractional magic, combat, metamagic, or ravel choices."
 ---
 
 **All Races**: Gain +1/6 of a bonus magic talent (requires the casting class feature).

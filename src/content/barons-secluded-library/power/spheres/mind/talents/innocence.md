@@ -3,6 +3,7 @@ id: "innocence"
 name: "Innocence"
 tier: basic
 tags: ["charm"]
+summary: "Reduce emotion, fear, and severance penalties by 1 for 1 min/CL; greater ignores them and blocks motivations, powerful turns them into half morale bonuses."
 ---
 
 You protect the target's mind from heavier thoughts and connections.

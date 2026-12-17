@@ -2,6 +2,7 @@
 id: conqueror-worm-cr-21-mr-8
 name: Conqueror Worm (CR 21/MR 8)
 tags: []
+summary: "Statblock and special abilities for a CR 21/MR 8 mythic Gargantuan evil outsider with scarlet slime."
 ---
 
 This gigantic eyeless worm is covered with a scarlet crust of oily, scabby flesh. Its great toothless mouth constantly drips bright red slime and looks large enough to swallow a draft horse.

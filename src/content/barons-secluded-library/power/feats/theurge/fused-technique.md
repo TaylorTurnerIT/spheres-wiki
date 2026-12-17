@@ -4,6 +4,7 @@ name: Fused Technique
 tags:
   - theurge
 tier: feat
+summary: "Use Arcane Fusion with each casting tradition used in a technique, counting each tradition beyond the first as paying 1 point of its complexity cost."
 ---
 
 **Prerequisites:** Arcane Fusion, Knowledge of at least one technique

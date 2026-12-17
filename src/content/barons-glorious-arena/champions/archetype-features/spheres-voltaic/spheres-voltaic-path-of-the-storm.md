@@ -3,6 +3,7 @@ id: "spheres-voltaic-path-of-the-storm"
 name: "Path of the Storm"
 level: 1
 tags: []
+summary: "Gain Path of Sudden Phenomena (requires Spark of Wonder), granting low-caster spell pool at 4th, Extra Magic Talent/metamagic flexibility, and +2/+5 CL."
 ---
 
 In addition to the normal paths of the storm, a spheres voltaic may select the following path.

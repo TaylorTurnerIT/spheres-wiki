@@ -5,7 +5,7 @@ tags:
   - ritual
 tier: feat
 
-summary: "Spend spell points and 15 minutes of preparation to prepare one ritual each day that you can cast instantly like a normal spell later that day."
+summary: "Spend spell points and 15 minutes of preparation to prepare one ritual each day that you can cast like a normal spell later that day."
 ---
 You have learned to hold rituals in your memory to a minor degree.
 

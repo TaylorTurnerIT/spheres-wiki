@@ -3,6 +3,7 @@ id: "adaptive-admixture"
 name: "Adaptive Admixture"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on multi-type blasts to convert all damage per target to whichever of its types deals the most after resistances."
 ---
 
 **Prerequisites:** Destruction Sphere (Admixture)

@@ -3,6 +3,7 @@ id: "diffuse-body"
 name: "Diffuse Body"
 tier: advanced
 tags: []
+summary: "Let a creature under Flicker split into two reflections during a move action, choosing its true location when targeted or taking its next action."
 ---
 
 **Prerequisites:** Light sphere (Flicker (light)), caster level 7th.

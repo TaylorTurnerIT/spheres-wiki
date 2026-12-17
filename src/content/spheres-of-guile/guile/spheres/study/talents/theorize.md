@@ -3,6 +3,7 @@ id: "theorize"
 name: "Theorize"
 tier: "base"
 tags: []
+summary: "Start 1 active theory as an immediate action on recalled targets to earn up to 2x operative mod notions, spend on breakthroughs, or spend 3 to outwit."
 ---
 
 As an immediate action, you can begin a theory on a creature, object, or area that you have successfully recalled information about, choosing a single (theory) talent to apply to the subject of your theory. A theory applies to all instances of the subject; if you begin a theory on a dire wolf, it applies to all dire wolves, but not other wolf-like animals. Creatures that vary exclusively by size (such as an earth elemental) or subtype (such as an orc and human bandit that share the same number of Hit Dice) are treated as the same ‘instance’ of a subject.

@@ -4,8 +4,7 @@ name: Raveled Eureka
 tags:
   - ravel
 tier: feat
-summary: Spend spell points or pre-select d6 results to control your hypothesis
-  dice when unweaving ravels.
+summary: "Pre-select d6 results when weaving a ravel to substitute for unweaving hypothesis dice, and spend 1 spell point (even from magicweaving) to reroll them."
 ---
 
 **Prerequisites:** Hypothesis Dice 2d6, ability to weave ravels

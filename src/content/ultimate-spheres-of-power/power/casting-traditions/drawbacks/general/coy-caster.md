@@ -3,6 +3,7 @@ id: coy-caster
 name: Coy Caster
 repeat:
   max: 2
+summary: "Forces a concentration check (DC 15 + 1/2 CL) to cast when you know you are observed, and if taken twice suppresses overt magic while observed."
 ---
 Your magic is a fickle thing, or perhaps you are simply possessed of performance anxiety. If you attempt to use magic while you know you are being observed, you must attempt a concentration check (DC 15 + 1/2 the caster level) to produce the desired effect. Failure means time (and any spell points) are spent, but no effect happens. If you believe you are hidden or alone, even if you are not, you may use magic normally.
 

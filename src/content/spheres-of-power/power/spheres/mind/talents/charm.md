@@ -3,6 +3,7 @@ id: "charm"
 name: "Charm"
 tier: base
 tags: []
+summary: "Place charms at close range on your creature type (1/day lesser, 1 SP greater, 2 SP powerful), starting with Suggestion (Will negates, 1 hour/CL)."
 ---
 
 You may place charms on creatures. Charms require a standard action to use and have a range of Close. You may only use charms on targets that possess your own creature type (humanoid for humanoids, etc.) although the Expanded Mind talent changes this. Each charm has three strengths; lesser, greater, and powerful. Lesser charms are at-will abilities, but you may not target an individual creature more than once in a day with any individual lesser charm. Greater charms cost a spell point to use and powerful charms cost 2 points to use. You must possess the Powerful Charm talent before you may use any powerful charms.

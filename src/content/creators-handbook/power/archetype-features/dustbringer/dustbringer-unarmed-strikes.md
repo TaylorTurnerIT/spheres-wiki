@@ -4,6 +4,7 @@ name: "Unarmed Strikes"
 archetypeId: "dustbringer"
 level: 1
 tags: []
+summary: "Gain Improved Unarmed Strike, full Strength on unarmed damage, lethal or nonlethal choice, and scaling unarmed damage up to 2d10 Medium at 20th level."
 ---
 
 At 1st level, a dustbringer gains Improved Unarmed Strike as a bonus feat. A dustbringer may attack with fists, elbows, knees, and feet.This means that a dustbringer may make unarmed strikes with her hands full. A dustbringer applies her full Strength modifier (not half) on damage rolls for all her unarmed strikes.

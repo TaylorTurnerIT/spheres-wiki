@@ -4,8 +4,7 @@ name: Reserve Ravel
 tags:
   - ravel
 tier: feat
-summary: Keep a reserve ravel ready to swap in whenever another ravel finishes
-  being unwoven.
+summary: "Keep a reserve ravel that you can swap with another ravel whenever that ravel stops being unwoven."
 ---
 
 Your skills have allowed you to modify your ravels when they return to their normal state.

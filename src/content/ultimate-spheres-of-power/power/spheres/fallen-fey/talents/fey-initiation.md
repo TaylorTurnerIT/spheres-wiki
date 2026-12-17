@@ -3,6 +3,7 @@ id: "fey-initiation"
 name: "Fey Initiation"
 tier: advanced
 tags: []
+summary: "Spends 3 SP and 8 hours to permanently change your creature type to fey, or a willing conscious creature's type if you possess Share Link."
 ---
 
 **Prerequisites:** Fallen Fey sphere (Greater Fey-Link), caster level 15th.

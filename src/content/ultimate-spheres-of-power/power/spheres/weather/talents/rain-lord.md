@@ -3,6 +3,7 @@ id: "rain-lord"
 name: "Rain Lord"
 tier: advanced
 tags: []
+summary: "Increase the maximum Precipitation severity you can create or alter by 1 and optionally exclude an 80-foot-diameter central area from rain, snow, and storm."
 ---
 
 **Prerequisites:** Weather sphere, caster level 1st.

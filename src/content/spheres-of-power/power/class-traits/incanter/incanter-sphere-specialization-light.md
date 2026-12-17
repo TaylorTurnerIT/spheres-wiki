@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-light"
 name: "Light Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Add 1/2 level to Perception (full level vs. invisible), fire a blinding ranged touch ray 3 + mod/day, and emit a 30-ft revelation aura at 8th level."
 ---
 
 **Lighteyes (Su):** Perception is always considered a class skill for you, and you gain a bonus equal to 1/2 your incanter level on all Perception checks. This bonus increases to being equal to your incanter level when detecting invisible or incorporeal creatures. At 20th level, you can see any objects or beings that are invisible within your range of vision, as well as any that are ethereal, as if they were normally visible. Such creatures are visible to you as translucent shapes, allowing you easily to discern the difference between visible, invisible, and ethereal creatures.

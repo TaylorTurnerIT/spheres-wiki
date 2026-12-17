@@ -3,6 +3,7 @@ id: "arcanodynamics"
 name: "Arcanodynamics"
 tier: basic
 tags: ["amp", "manipulation"]
+summary: "Gain 4 (amp) options to boost range (free or 1 SP), reshape lines/cones (1 SP), extend duration (free or 1 SP), or enlarge radius effects (1 SP)."
 ---
 By stretching and reshaping magic, you can reconfigure how magical effects take shape.
 

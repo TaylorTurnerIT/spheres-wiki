@@ -5,6 +5,7 @@ edition: ultimate
 className: spheres-archwizard
 level: 3
 tags: []
+summary: "Applies Detect Expertise and Detect Spellcaster to divine talents at 3rd level, gaining info 1 round early (2 at 6th)."
 ---
 
 All of a 3rd-level archwizard's (divine) talents are treated as if using the Detect Expertise<sup>UM</sup> feat (including (divine) talents that normally would not be affected by this feat), even if the archwizard does not meet the prerequisites for the feat. In addition, the archwizard gains information one round earlier than normal if the detection is round-dependent, and can gain information about bestial traits, mystic combats, paths, and other character details as determined by the GM. All of the archwizard's (divine) talents also gain the effects of the Detect Spellcaster (divine) ability of the Divination sphere.

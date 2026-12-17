@@ -7,6 +7,7 @@ replaces:
   - agent-ghost
 tags:
   - extraordinary
+summary: "Grants automatic escape from grapples and movement-control saves at 20th level, plus immunity and false info against truth or mind-reading effects."
 ---
 
 At 20th level, the imposter's mind and body prove almost impossible to control. The imposter automatically succeeds at any combat maneuver checks and Escape Artist checks made to escape a grapple or a pin. The imposter automatically succeeds at saving throws to avoid effects that would control their actions, move them against their will, or impede their movement.

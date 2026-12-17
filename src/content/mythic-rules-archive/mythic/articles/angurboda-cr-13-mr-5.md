@@ -2,6 +2,7 @@
 id: angurboda-cr-13-mr-5
 name: Angurboda (CR 13/MR 5)
 tags: []
+summary: "Mythic CR 13 shapechanging giant stat block with beast mother, evil eye, and monster-spawning abilities."
 ---
 
 The lovely lass standing before you roars as she ripples and deforms into the massive musculature of a towering harridan, breasts and belly distended, with lank, straggly hair framing a monstrous face with huge fangs jutting from her mouth.

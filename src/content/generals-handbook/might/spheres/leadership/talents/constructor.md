@@ -4,6 +4,7 @@ name: "Constructor"
 tier: "advanced"
 tags:
   - "cohort"
+summary: "Build Small or Medium mindless construct cohorts at any chosen HD without a Diplomacy check, or gain intelligent constructs if taken twice."
 ---
 
 **Prerequisites:** Leadership sphere, (cohort) package.

@@ -4,6 +4,7 @@ name: "Enchanting Performance"
 sphere: fallen-fey
 tags: []
 tier: feat
+summary: "Spend bardic performance or raging song rounds to use Beckoning Call or Enchanting Music options, with feats like Lingering Performance applying."
 ---
 
 **Prerequisites:** Fallen Fey sphere, Enchanting Music or Beckoning Call, Bardic performance or raging song class feature.

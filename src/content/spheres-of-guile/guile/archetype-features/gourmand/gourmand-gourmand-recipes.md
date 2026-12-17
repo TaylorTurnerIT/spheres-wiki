@@ -3,6 +3,7 @@ id: "gourmand-gourmand-recipes"
 name: "Gourmand Recipes"
 level: 1
 tags: ["extraordinary"]
+summary: "Unlock 8 unique courser meal ventures, including appetizers, mains, a consumable-infused dessert, and enhanced Prepare Atmosphere effects."
 ---
 
 The gourmand gains the following unique courser ventures. These recipes grant unique dishes and aspects to add to the gourmand's meal preparations, including additional desserts and atmospheres. Recipes marked with an asterisk grant the gourmand additional options to add to their meals:

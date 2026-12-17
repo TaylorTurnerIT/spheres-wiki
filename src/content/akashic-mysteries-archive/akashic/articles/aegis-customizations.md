@@ -2,6 +2,7 @@
 id: aegis-customizations
 name: Aegis Customizations
 tags: []
+summary: "Akashic customization options for the aegis class, granting bonus talents, chakra binds, and veil shaping."
 ---
 
 The following talents are available to the aegis class and all of its archetypes that gain customizations. Other classes that gain access to customizations may select these at the GM's discretion.

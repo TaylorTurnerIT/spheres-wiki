@@ -4,6 +4,7 @@ name: "Souvenir"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine a DC 15 trophy for +2 morale (+1/5 ranks) to checks vs its creature type (Potency: +1/1+1 per 7 ranks saves) or a talisman (+1/+1 per 7 ranks hit/dmg)."
 ---
 
 **Refinement DC:** 15.

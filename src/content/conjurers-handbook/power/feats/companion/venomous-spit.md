@@ -4,6 +4,7 @@ name: "Venomous Spit"
 sphere: conjuration
 tags: ["combat", "companion"]
 tier: feat
+summary: "Your companion can spit its poison as a ranged touch attack with a 20-foot range, treating the poison as a contact poison."
 ---
 
 **Prerequisites:** Conjuration sphere, Monstrous Attacks with poison option.

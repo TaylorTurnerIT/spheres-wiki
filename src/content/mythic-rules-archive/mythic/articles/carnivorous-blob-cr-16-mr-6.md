@@ -2,6 +2,7 @@
 id: carnivorous-blob-cr-16-mr-6
 name: Carnivorous Blob (CR 16/MR 6)
 tags: []
+summary: "Statblock and special abilities for a CR 16/MR 6 mythic Colossal ooze that engulfs prey and liquefies skeletons."
 ---
 
 **Mythic Carnivorous Blob (CR 16/MR 6)**

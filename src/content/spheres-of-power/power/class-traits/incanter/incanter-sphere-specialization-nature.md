@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-nature"
 name: "Nature Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain an animal companion and wild empathy as a druid, and touch-grant the advanced template to an animal 1+/day at 8th level."
 ---
 
 **Animal Companion (Su):** You gain an animal companion, as the druid class feature, treating your incanter levels as druid levels for this purpose.

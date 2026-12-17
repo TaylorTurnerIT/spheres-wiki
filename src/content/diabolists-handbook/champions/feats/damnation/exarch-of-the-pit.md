@@ -4,8 +4,7 @@ name: Exarch of the Pit
 tags:
   - damnation
 tier: feat
-summary: Gain scaling bonuses to Diplomacy, Intimidate, favored enemy save
-  penalties, and earlier Obedience boons.
+summary: "Gain scaling Damnation benefits for evil-aligned social checks, favored enemy save penalties, patron followers, and Obedience boons."
 ---
 
 You are the will of your fiendish patron made manifest.

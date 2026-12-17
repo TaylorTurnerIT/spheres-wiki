@@ -2,6 +2,7 @@
 id: mythic-general-g-m-feats
 name: Mythic General (G-M) Feats
 tags: []
+summary: "Alphabetical collection of mythic general feats from G to M covering movement, senses, stealth, channel energy, and heritage."
 ---
 
 ## Giant Steps (Mythic)

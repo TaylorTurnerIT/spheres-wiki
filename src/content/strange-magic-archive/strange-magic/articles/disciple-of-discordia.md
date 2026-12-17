@@ -2,6 +2,7 @@
 id: disciple-of-discordia
 name: Disciple Of Discordia (Archetype)
 tags: []
+summary: "Covers the disciple of discordia archetype, whose discordant zone follows them and grants AC and rapid talents."
 ---
 
 **Attracting Discord (Ex):** At 1st level, a disciple of discordia's Discordant Zone becomes attracted to its creator. At the beginning of the disciple's turn, if the disciple is not perfectly centered upon his Discordant Zone, the Zone moves up to 30 feet directly toward its master, ignoring all magical, supernatural, nonmagical, or just plain weird obstructions, stopping only if its master is perfectly centered upon it.

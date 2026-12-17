@@ -5,6 +5,7 @@ archetypeId: tranquil-soul
 edition: ultimate
 level: 1
 tags: []
+summary: "Adds Ki Flow (6th, 1 extra ki for 30-foot ally healing counting as channel energy) and Restful Mercy (paladin mercies on Life cure or healing palm)."
 ---
 
 The tranquil soul gains access to a small number of ki powers exclusive to him, which are listed below:

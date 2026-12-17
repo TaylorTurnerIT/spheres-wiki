@@ -3,6 +3,7 @@ id: "past-sight"
 name: "Past Sight"
 tier: advanced
 tags: []
+summary: "Spend 1 minute and 1 SP to view the past hour in close range, concentrating for more hours or spending 1-2 extra SP at CL 8/16 for days or years per CL."
 ---
 
 **Prerequisites:** Time sphere, 5th CL or higher.

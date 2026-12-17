@@ -2,6 +2,7 @@
 id: ooze-garden-cr-3-mr-1
 name: Ooze, Garden (CR 3/MR 1)
 tags: []
+summary: "Stat block for a CR 3, MR 1 mythic plant-like ooze with camouflage, acid trip slams, spew sludge, and stink."
 ---
 
 **Mythic Garden Ooze (CR 3/MR 1)**

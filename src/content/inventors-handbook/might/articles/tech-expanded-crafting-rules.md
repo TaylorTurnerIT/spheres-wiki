@@ -2,6 +2,7 @@
 id: tech-expanded-crafting-rules
 name: Expanded Crafting Rules
 tags: []
+summary: "Optional crafting rules and feats for building permanent technical items, gadgets, and alchemical gear."
 ---
 
 Some games that use The Inventor's Handbook may want to expand the role it has for options for treasure and for more worldbuilding options, making technological items more versatile in type similarly to magical items.

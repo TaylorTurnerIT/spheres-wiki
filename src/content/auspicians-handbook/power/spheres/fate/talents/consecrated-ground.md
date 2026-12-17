@@ -3,6 +3,7 @@ id: "consecrated-ground"
 name: "Consecrated Ground"
 tier: advanced
 tags: []
+summary: "Spend 3 SP on a Bound Consecration to sustain it 2 hours/CL without concentration, or take twice at 10th level to spend 3 SP for permanent duration."
 ---
 
 **Prerequisites:** Fate sphere, Bound Consecration, 5th CL or higher.

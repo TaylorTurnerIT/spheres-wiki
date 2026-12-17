@@ -3,6 +3,7 @@ id: "bear-form"
 name: "Bear Form"
 tier: basic
 tags: []
+summary: "Spend 1 SP when channeling bear spirit to polymorph into a bear with bite/claws, scent, 40-ft speed, and +2 (+1/5 CL) natural armor, scaling at 5/10/15/20 CL."
 ---
 
 When you channel a bear spirit, you may spend a spell point to increase the power of the bear spirit so that you transform into a bear for the duration of the effect. This is a polymorph effect.

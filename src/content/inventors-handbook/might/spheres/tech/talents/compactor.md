@@ -5,6 +5,7 @@ tier: advanced
 tags:
   - accessory
   - gadget
+summary: "Shrink an object by 3 size categories (+1/4 ranks) and 8x weight per category as a swift action (free with 1 charge), rendering it unusable."
 ---
 
 **Prerequisite:** Tech sphere.

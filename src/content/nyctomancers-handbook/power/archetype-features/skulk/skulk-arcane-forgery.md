@@ -4,6 +4,7 @@ name: "Arcane Forgery"
 archetypeId: "skulk"
 level: 1
 tags: ["supernatural"]
+summary: "Reveals target's repertoire on stealing a shadow; spend 1 shadow point (free) to copy a sphere and 1-4 talents (6th-18th) or SLAs up to half CL for 1 rd/CL."
 ---
 
 When a skulk successfully steals a target's shadow, she gains immediate knowledge of the target's available repertoire of spells, spell-like abilities, and talents and can spend another shadow point as a free action to temporarily duplicate one sphere and a number of sphere talents possessed by the target. She may duplicate advanced talents, but must meet prerequisites to use them. She may duplicate one talent at 6th level, two at 10th level, three at 14th level, and four at 18th level.

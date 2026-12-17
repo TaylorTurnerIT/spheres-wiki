@@ -3,6 +3,7 @@ id: "eternal-darkness"
 name: "Eternal Darkness"
 tier: advanced
 tags: []
+summary: "Spend 2 additional SP when creating darkness to make it permanent and unmoving (only adjustable via Shifting Shadows) until dispelled."
 ---
 
 **Prerequisites:** Dark sphere (Lingering Darkness), caster level 10th.

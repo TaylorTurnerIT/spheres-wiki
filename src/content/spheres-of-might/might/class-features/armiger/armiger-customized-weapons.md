@@ -3,6 +3,7 @@ id: "armiger-customized-weapons"
 name: "Customized Weapons (Ex)"
 level: [1, 11, 19]
 tags: []
+summary: "Customizes 3 masterwork weapon sets (4 at 11th, 5 at 19th) in 8 hours each, granting 1 talent per set (+1 at 3rd and every 4 levels) while wielded."
 ---
 
 At 1st level, an armiger may customize up to three sets of weapons in a process that takes 8 hours of modification, drilling, and practice each, reworking scabbards, modifying grips, adding hooks and straps, and other tweaks to suit her personal fighting style. Each set may consist of: a single weapon, a pair of weapons that are wielded simultaneously, up to 10 identical thrown weapons, or up to 50 pieces of ammunition. A given weapon cannot be part of more than one set simultaneously. The armiger always treats her active weapon as if it were masterwork.

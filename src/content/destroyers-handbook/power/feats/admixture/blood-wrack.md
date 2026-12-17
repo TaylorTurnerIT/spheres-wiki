@@ -4,6 +4,7 @@ name: "Blood Wrack"
 sphere: blood
 tags: ["admixture"]
 tier: feat
+summary: "Spend an extra spell point when using Admixture to target one damaged creature with your blood control, or more targets with Mass Control."
 ---
 
 **Prerequisites:** Blood sphere, Destruction sphere, Admixture talent.

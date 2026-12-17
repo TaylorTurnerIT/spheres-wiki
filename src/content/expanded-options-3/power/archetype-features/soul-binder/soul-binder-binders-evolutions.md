@@ -11,6 +11,7 @@ replaces:
   - pf1e-transposition
 tags:
   - supernatural
+summary: "Select a binder evolution at 2nd level and every 4 levels thereafter to enhance captured souls, summon speed, or soul-trapping effects."
 ---
 
 At 2nd level and every 4 levels thereafter, the soul binder selects a binder evolution from the following list. Some binder's evolutions have the evolve descriptor, allowing him to choose a single captured soul he possesses to grant additional benefits, chosen when you first gain the binder evolution. A captured soul can only benefit from a single evolve evolution at one time, but may be applied to a different captured soul through an 8 hour ritual. If the captured soul would be replaced permanently, the soul binder chooses a different captured soul to benefit from the evolve evolution.

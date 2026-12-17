@@ -4,6 +4,7 @@ name: "Entropic Sage Secrets"
 archetypeId: "entropic-sage"
 level: 1
 tags: []
+summary: "Unlock Monastic Secret (unchained monk ki power, spend SP as ki) and Style Secret (monk style feat using class level as BAB/monk level)."
 ---
 
 The following secrets are available to the entropic sage:

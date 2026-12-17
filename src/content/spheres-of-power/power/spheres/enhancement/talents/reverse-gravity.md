@@ -3,6 +3,7 @@ id: "reverse-gravity"
 name: "Reverse Gravity"
 tier: advanced
 tags: ["enhance"]
+summary: "Spend 2 SP to reverse gravity in 1 10-ft. cube/CL for concentration up to 1 round/CL (+1 SP for 1 round/CL without concentration; Reflex to hold on)."
 ---
 
 **Prerequisite:** Enhancement sphere, Lighten, 15th CL or higher.

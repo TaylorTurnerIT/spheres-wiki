@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "wraith-wraith-form-su"
 tags: ["supernatural"]
+summary: "Enter mist form as a move action for level plus casting modifier rounds daily, halving weapon damage, flying, and shrouding in mist as a swift action."
 ---
 
 At 1st level, for a number of rounds per day equal to his class level plus his casting ability modifier, the mistshade may dissolve into a a mist. The mistshade and all his gear become insubstantial. His armor (including natural armor) becomes worthless, though his size, Dexterity, deflection bonuses, and armor bonuses from force effects still apply. The mistshade takes half damage from weapon attacks and gains a 25% ability to ignore critical hits and precision damage, which increases by 25% per 5 class levels to a maximum of 100%. He can't attack or cast spells or sphere abilities with verbal, somatic, material, or focus components while in mist form. If he has a touch spell or sphere ability ready to use, that spell or ability is discharged harmlessly when the mist form is in effect. Entering mist form is a move action and ending it is a free action.

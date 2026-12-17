@@ -7,6 +7,7 @@ replaces:
   - "shifter-extended-transformation-sp"
   - "shifter-greater-transformation-su"
 tags: ["extraordinary"]
+summary: "At 8th level, gain bite-only Vital Strike chain (11th/16th), 1d8-to-2d8 bite scaling, and zombie bites, replacing extended and greater transformation."
 ---
 
 At 8th level, he gains Vital Strike as a bonus feat. He can only use this feat in conjunction with his bite attack. His bite attack deals increased base damage, as shown on the table below:

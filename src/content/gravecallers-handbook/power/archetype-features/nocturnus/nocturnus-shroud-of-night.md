@@ -6,6 +6,7 @@ tags:
   - supernatural
 alters:
   - pf1e-hypnotic-stare
+summary: "Wrap up to 1 + 1/2 level targets within close range as a swift action in an unnoticed shroud inflicting -1 (-1/8 levels) to saves vs your abilities."
 ---
 
 At 1st level, the nocturnus may target one creature within 25 feet plus 5 feet per two mesmerist levels, wrapping the target with his shroud as a swift action.

@@ -5,6 +5,7 @@ className: "technician"
 featureId: "technician-base-forms"
 tags: []
 requires: "Electric Insight"
+summary: "Controls an invention as a move action within medium range via a 1-lb box, or makes it an autonomous construct (BAB = HD) if taken twice."
 ---
 
 The invention can be controlled from a distance via a small box, a tiny object weighing 1 lb. that the technician creates. Controlling the invention only requires a move action on the part of the pilot so long as they are holding this box, and the pilot can control the invention from anywhere within medium range (100 ft. +10 ft. per level). This does not stack with the suit improvement.

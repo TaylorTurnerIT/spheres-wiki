@@ -2,6 +2,7 @@
 id: jade-equipment
 name: Jade Equipment
 tags: []
+summary: "Eighteen eastern alchemical items, gadgets, and adventuring gear such as blood cloth, powders, and elixirs."
 ---
 
 **Table: New Equipment, Gadgets, and Alchemical Items**

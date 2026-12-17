@@ -7,6 +7,7 @@ tags:
 alters:
   - mageknight-magic-talents
 mutuallyExclusive: false
+summary: "Exchange class-level magic talents for combat talents and use casting ability modifier as the practitioner modifier."
 ---
 
 Whenever a martial mageknight would gain a magic talent from her class levels (not the 2 bonus talents gained when first gaining the casting class feature), she may instead choose to gain a combat talent. A martial mageknight uses her casting ability modifier as her practitioner modifier.

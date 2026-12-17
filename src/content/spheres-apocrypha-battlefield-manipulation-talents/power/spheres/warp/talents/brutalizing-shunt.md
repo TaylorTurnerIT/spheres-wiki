@@ -3,6 +3,7 @@ id: "brutalizing-shunt"
 name: "Brutalizing Shunt"
 tier: advanced
 tags: []
+summary: "Deal +1d6 damage per 5 CL and stagger for 1 round/CL (Fortitude negates stagger) when shunting a creature from an occupied space."
 ---
 
 **Prerequisites:** Warp sphere (Create Gap (space) or Unseeing Teleport).

@@ -2,6 +2,7 @@
 id: incanter-fcbs
 name: Incanter Favored Class Options
 tags: []
+summary: "Ultimate Spheres of Power racial favored class bonuses for the incanter class."
 ---
 
 **Aasimar:** Gain a +1/2 bonus to all Spellcraft checks.

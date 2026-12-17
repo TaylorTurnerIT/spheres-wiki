@@ -2,6 +2,7 @@
 id: unicorn-cr-4-mr-1
 name: Unicorn (CR 4/MR 1)
 tags: []
+summary: "Stat block for a CR 4, MR 1 mythic magical beast with purity aura, healing magic, and powerful charge."
 ---
 
 This magnificent beast looks like a white horse, but with a goat's beard and a single long ivory horn on its brow.

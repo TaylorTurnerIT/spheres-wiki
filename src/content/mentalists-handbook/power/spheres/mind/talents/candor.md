@@ -3,6 +3,7 @@ id: "candor"
 name: "Candor"
 tier: basic
 tags: ["charm"]
+summary: "Compel honesty for CL rounds (Will negates, Ref save to stop lying); greater lasts CL hours, and powerful forces an answer to one direct question."
 ---
 
 You compel words of honesty in your subject, bringing truth to their voice.

@@ -3,6 +3,7 @@ id: "complex-glyph"
 name: "Complex Glyph"
 tier: advanced
 tags: []
+summary: "Substitute a sphere area/attack ability (paying its SP), Counterspell, cantrip effect, or non-magical trap into a glyph instead of a ward."
 ---
 
 **Prerequisites:** Protection sphere (Glyph), caster level 5th.

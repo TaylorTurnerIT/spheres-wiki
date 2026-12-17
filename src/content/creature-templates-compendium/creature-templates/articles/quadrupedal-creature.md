@@ -2,6 +2,7 @@
 id: quadrupedal-creature
 name: Quadrupedal Creature (CR +2)
 tags: []
+summary: "CR +2 template grafting a bestial lower body onto humanoids to create Large or Medium monstrous humanoids."
 ---
 
 Rather than mixing freely, some monstrous humanoids have the head and torso of a thinking, human-shaped race and the lower body of a bestial creature. They generally have four legs but may have more or fewer, depending on the donor creature. Like the centaur, these half-breeds have the speed and power of their lower bodies and the intelligence and manipulative capabilities of their upper bodies. Rarer than bipedal creatures, they are also generally more civilized, and may form complex societies of their own.

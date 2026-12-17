@@ -5,6 +5,7 @@ tier: advanced
 tags:
   - accessory
   - gadget
+summary: "Attach to a moddable weapon as a move action and spend 1 charge as an immediate action so attacks deal full damage/effect to incorporeal foes for 1 min."
 ---
 
 **Prerequisites:** Craft (mechanical) 5 ranks, Tech sphere (Alternate Element Pack).

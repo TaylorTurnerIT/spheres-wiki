@@ -3,6 +3,7 @@ id: "restore"
 name: "Restore"
 tier: base
 tags: []
+summary: "As a standard action, spend 1 SP to touch a target, heal 1d4 ability damage, and remove or lessen physical and mental conditions."
 ---
 
 As a standard action, you may touch a target and spend a spell point to restore their physical and mental health.

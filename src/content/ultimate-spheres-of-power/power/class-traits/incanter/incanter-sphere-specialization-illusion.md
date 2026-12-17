@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-illusion"
 name: "Illusion Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Extend concentrated illusions by 1/2 level rounds (3rd), emit a 30-ft mind-affecting flank/slow aura (8th), and make one illusion permanent (20th)."
 ---
 
 **Extended Illusions (Su):** At 3rd level, any illusion the incanter creates and maintains through concentration lasts a number of additional rounds equal to 1/2 his incanter level after he stops maintaining concentration (minimum +1).

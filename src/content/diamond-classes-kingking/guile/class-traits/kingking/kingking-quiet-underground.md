@@ -4,6 +4,7 @@ name: "Quiet Underground"
 featureId: "kingking-realm-ability"
 tags: []
 requires: "The kingking’s realm contains cavern hexes."
+summary: "Grants subjects 30-ft. darkvision (removing light sensitivity/blindness), reduces cavern mine cost to 2 BP, and allows Unrest-free BP withdrawals."
 ---
 
 *The caves and tunnels beneath your lands harbor great wealth. Under your direction, your subjects can travel into the underground as their eyes adjust well to the shadowed depths.*

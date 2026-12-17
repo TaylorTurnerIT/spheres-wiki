@@ -4,6 +4,7 @@ name: "Extended Resuscitate"
 sphere: life
 tags: []
 tier: feat
+summary: "Allow your cure and invigorate abilities to affect creatures dead for up to half your caster level in rounds."
 ---
 
 **Prerequisite:** Resuscitate talent, 5th caster level or higher.

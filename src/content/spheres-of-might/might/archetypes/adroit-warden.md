@@ -3,6 +3,7 @@ id: "adroit-warden"
 name: "Adroit Warden"
 className: sentinel
 tags: []
+summary: "Deprecated sentinel variant that trades heavy armor for agile, reflex-driven defense in light skirmishes."
 ---
 
 ### NOTICE!

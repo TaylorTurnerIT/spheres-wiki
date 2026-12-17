@@ -3,6 +3,7 @@ id: "circle-casting"
 name: "Circle Casting"
 tags: ["general"]
 tier: feat
+summary: "Spend a standard action each round within 30 feet of an ally with this feat to share talents and spell points and grant +1 CL (up to +5 with multiple casters)."
 ---
 
 **Prerequisites:** Casting class feature, 10th caster level or higher

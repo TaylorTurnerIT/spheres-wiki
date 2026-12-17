@@ -3,6 +3,7 @@ id: arcforge-projectionist-spell-echo
 name: Spell Echo
 level: 1
 tags: []
+summary: "Replaces power echo with a parallel action that refunds half the spell points spent when repeating a 2+ SP sphere effect."
 ---
 
 The following parallel action should be used with the projectionist in place of the power echo action

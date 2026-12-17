@@ -3,6 +3,7 @@ id: "hemokinesis"
 name: "Hemokinesis"
 tier: basic
 tags: []
+summary: "Move volumes of blood in the air (bull rush/overrun), or spend 1 SP to give a blood construct flight or launch a blinding Blood Arc (Reflex negates)."
 ---
 
 You gain the following abilities:

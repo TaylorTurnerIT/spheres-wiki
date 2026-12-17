@@ -3,6 +3,7 @@ id: "disintegrate"
 name: "Disintegrate"
 tier: advanced
 tags: ["blast-type"]
+summary: "Spend 1 SP to deal untyped damage that turns 0-HP foes to dust, ignores hardness and energy resistance/immunity, and disintegrates 10-ft cubes."
 ---
 
 **Prerequisites:** Destruction sphere, caster level 5th.

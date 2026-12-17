@@ -2,6 +2,7 @@
 id: doppelganger-cr-4-mr-2
 name: Doppelganger (CR 4/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 4/MR 2 mythic shapechanger with mind reading and mimicry."
 ---
 
 This grayish humanoid creature seems almost unfinished, with a narrow head, gaunt limbs, and a sinister, noseless face.

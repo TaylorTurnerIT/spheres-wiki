@@ -5,6 +5,7 @@ tier: advanced
 tags:
   - drone
   - gadget
+summary: "Output 1 + 1/5 ranks charges/round (x3 per size over Small) to adjacent gadgets or a drone, stabilizing against shrinking/crits if taken twice."
 ---
 
 **Prerequisite:** Tech sphere.

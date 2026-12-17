@@ -3,6 +3,7 @@ id: "climatic-shift"
 name: "Climatic Shift"
 tier: advanced
 tags: []
+summary: "Spend 3 additional SP when using control weather to make the stationary weather permanent and undispellable until temporarily altered or reversed by another shift."
 ---
 
 **Prerequisites:** Weather sphere (Lengthened Weather), caster level 15th.

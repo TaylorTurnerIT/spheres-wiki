@@ -2,6 +2,7 @@
 id: demon-kalavakus-cr-12-mr-5
 name: Demon, Kalavakus (CR 12/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 12/MR 5 mythic horned demon that enslaves souls."
 ---
 
 **Mythic Kalavakus (CR 12/MR 5)**

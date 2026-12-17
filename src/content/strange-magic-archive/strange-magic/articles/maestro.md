@@ -2,6 +2,7 @@
 id: maestro
 name: Maestro
 tags: []
+summary: "Details the maestro base class, a musical composer who weaves scores, refrains, opuses, and spells to support allies."
 ---
 
 **Role:** Less physically capable than a bard, the maestro makes up for this shortcoming by being able to compose scores, or musical numbers that tap into the magic of music. Using their enhanced ability to direct music as they will, a maestro uses scores and magic in tandem to support their allies and suppress or destroy their enemies.

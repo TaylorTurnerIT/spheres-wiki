@@ -3,6 +3,7 @@ id: "call-the-departed"
 name: "Call The Departed"
 tier: basic
 tags: []
+summary: "Increase summon cost by 1 SP to re-summon a 0-hp companion at 1/4 max hp with 1 stacking temporary negative level until rest."
 ---
 
 If your companion is reduced to 0 hit points and disappears, you may re-summon it by increasing the spell point cost of summon by one. The companion reappears at one quarter of its maximum hit points with 1 temporary negative level. Any other conditions or ongoing effects on the companion are removed.

@@ -4,7 +4,7 @@ name: "Intense Conditioning"
 tier: "advanced"
 tags:
   - "counter"
-
+summary: "On a counter punch hit, expend focus as a free action to force a Will save; on failure, the foe must save again for 1 min or lose actions matching the trigger."
 ---
 
 **Prerequisites:** Boxing sphere, counter punch ability, base attack bonus +5.

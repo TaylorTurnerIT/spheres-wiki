@@ -3,6 +3,7 @@ id: "detect-patronage"
 name: "Detect Patronage"
 tier: advanced
 tags: ["utility"]
+summary: "Learn the names of gods, planes, or cosmic patrons granting power to targets scanned with Detect Spellcaster, and attempt Knowledge checks to ID them."
 ---
 
 **Prerequisites:** Divination sphere (Detect Spellcaster (divine)).

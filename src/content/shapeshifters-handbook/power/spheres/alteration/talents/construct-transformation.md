@@ -3,6 +3,7 @@ id: "construct-transformation"
 name: "Construct Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a construct form (2 slams, +4+ NA, metal-bypassing attacks at CL 5/10) or Construct Plating (DR/adamantine) and Spell Resistance (+1 SP) traits."
 ---
 
 You may grant **the form of a construct** with your shapeshift. The form has a head, two arms, two legs, and a 20 ft. move speed. The target gains 2 slam attacks (primary, 1d6 Medium, 1d4 Small), and natural armor equal to 4 + 1 per 5 caster levels.

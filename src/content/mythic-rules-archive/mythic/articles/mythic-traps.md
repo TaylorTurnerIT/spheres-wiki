@@ -2,6 +2,7 @@
 id: mythic-traps
 name: Mythic Traps
 tags: []
+summary: "Rules for crafting, pricing, and running mythic traps, narrative traps, and deadly hazards in mythic campaigns."
 ---
 
 Traps are dangerous hazards left behind by those wishing to safeguard their lair or a valuable treasure, or who simply wish to set a deadly ambush for intruders. Traps may be simple yet effective, though more memorable traps tend to be complex and interactive. The best way to utilize traps in a mythic campaign is not as an impassable barrier or static deathtrap (though those do have their place), but as part of a larger encounter, with either creatures or other traps forming a dynamic whole.

@@ -6,6 +6,7 @@ tags:
   - drone
   - gadget
   - routine
+summary: "Create and install Alpha AIs (1 extra charge/8 hours, combined levels up to Craft ranks) counting toward drone HD limits up to 4 selections."
 ---
 
 You can create Alpha AI and install them into your gadgets.

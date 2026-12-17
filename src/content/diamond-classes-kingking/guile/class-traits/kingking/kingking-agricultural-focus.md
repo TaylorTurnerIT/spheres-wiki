@@ -3,6 +3,7 @@ id: "kingking-agricultural-focus"
 name: "Agricultural Focus"
 featureId: "kingking-realm-ability"
 tags: []
+summary: "Grants realm subjects +1+1/5 levels Fortitude and meal temporary HP, constant plant growth, food-event rerolls (auto-success at 6th), and lower army Consumption."
 ---
 
 *Your realm is abundant and provides for its people, who are well fed and healthy.*

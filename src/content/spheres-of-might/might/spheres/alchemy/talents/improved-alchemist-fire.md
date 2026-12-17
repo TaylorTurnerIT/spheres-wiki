@@ -4,7 +4,7 @@ name: "Improved Alchemist Fire"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Throw a fire splash (DC 20) dealing 1d6 + 1d6/2 ranks fire on hit (half at 5 ft, 1/die at 10 ft) and igniting targets for 1d6 fire/round."
 ---
 
 **Craft DC:** 20

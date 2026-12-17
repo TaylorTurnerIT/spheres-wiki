@@ -2,6 +2,7 @@
 id: sprite-swarm-cr-6-mr-2
 name: Sprite Swarm (CR 6/MR 2)
 tags: []
+summary: "Stat block for a CR 6, MR 2 diminutive mythic fey swarm with hail of needles, steal, and mass daze."
 ---
 
 Thousands of tiny, colorful winged humanoids crawl from every corner of the forest to form this buzzing, writhing swarm.

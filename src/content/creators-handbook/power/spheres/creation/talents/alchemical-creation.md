@@ -3,6 +3,7 @@ id: "alchemical-creation"
 name: "Alchemical Creation"
 tier: basic
 tags: []
+summary: "Spends 1 SP to create (or alters without SP) alchemical items or poisons up to 25 gp/CL (+25 gp/CL per 5 CL) with scaling DC and +casting modifier damage."
 ---
 
 You may create items that require mixing, such as alchemical items and poisons. You may spend 1 spell point to create an alchemical item(up to a maximum value of 25 gp per caster level). This functions exactly as the normal alchemical item except that any DC is 10 + your casting ability modifier + 1/2 your caster level and any damage it deals is increased by your casting ability modifier. These alchemical weapons remain for the normal duration of a created object at which point they disappear as usual. You may also alter mundane alchemical weapons up to a maximum value of 25 gp, enhancing their potency in the same way for the normal duration, at which point the items return to their normal damage and saving throw DC. This does not stack with other effects that increase the item's DC.

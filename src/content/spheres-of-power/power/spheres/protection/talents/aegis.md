@@ -3,6 +3,7 @@ id: "aegis"
 name: "Aegis"
 tier: base
 tags: []
+summary: "Spend 1 SP as a standard action to touch a creature (Will negates if unwilling) for a 1-hour/CL aegis, granting +1 deflection AC (+1 per 5 CL)."
 ---
 
 As a standard action, you may touch a creature and spend a spell point, granting them an aegis for 1 hour per caster level. Unwilling targets are allowed a Will save to resist gaining an aegis.

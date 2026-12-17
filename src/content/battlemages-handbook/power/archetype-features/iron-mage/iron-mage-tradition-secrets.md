@@ -4,6 +4,7 @@ name: "Tradition Secrets"
 archetypeId: "iron-mage"
 level: 1
 tags: []
+summary: "Access five tradition secrets granting stalwart, +2 maximum authority, extra War talents, casting-modifier weapon attacks, or an authority-fueled deed."
 ---
 
 The iron mage may choose from the following secrets in addition to the normal secrets available to them:

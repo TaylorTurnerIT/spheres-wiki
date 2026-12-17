@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - reaper-blessing-of-silver
+summary: "Add favored prey bonus to general organization Disguise checks and defeat truth magic about membership, replacing blessing of silver."
 ---
 
 At 3rd level, a partisan may add their favored prey bonus to Disguise checks to appear to be a member of the organization chosen with their organized prey ability (this does not apply on Disguise checks to change their appearance and replace a specific member, but rather to checks related to appear to be a general member of the organization).

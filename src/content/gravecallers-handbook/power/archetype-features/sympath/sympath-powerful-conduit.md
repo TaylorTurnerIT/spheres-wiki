@@ -5,6 +5,7 @@ archetypeId: sympath
 level: 7
 tags:
   - supernatural
+summary: "Adds your persuasive bonus to phantom ability DCs at 7th level and to phantom attack and damage rolls against targets under your mind-affecting effects at 13th."
 ---
 
 At 7th level, the sympath's phantom gains a bonus to its phantom ability DCs equal to the sympath's persuasive bonus.

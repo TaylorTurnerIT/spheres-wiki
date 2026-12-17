@@ -3,6 +3,7 @@ id: "pactmage-infernal-pact"
 name: "Infernal Pact"
 level: 2
 tags: []
+summary: "Unlock Infernal Pact invocations at 2nd, 6th, and 14th levels for profane melee damage, sickening pain, and +4 guaranteed forbidden lore with backlash."
 ---
 
 Your pact is with an evil-aligned outsider, such as a demon or devil.

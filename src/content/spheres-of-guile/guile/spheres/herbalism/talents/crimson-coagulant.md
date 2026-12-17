@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tonic (2 herbs/1 bland) auto-stabilizes at 0 or fewer HP and heals 1 HP/round while stabilized below 0, plus twists."
 ---
 
 **Cost:** 2 herbs or 1 bland herb

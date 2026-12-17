@@ -2,6 +2,7 @@
 id: ruishishen
 name: Ruishishen
 tags: []
+summary: "Racial lore, traits, and paragon class for the ruishishen, nomadic hunters exiled from the spirit realms."
 ---
 
 Ruishishen are noble, honor-bound hunters who live a nomadic lifestyle. None know the lay of the lands of the plains as well as they do. They were largely xenophobic and rarely interacted with outsiders. All that has changed. Where once a great, thriving culture existed, there are now only a few fragmented tribes, trying to survive. They are far from a broken people, though.

@@ -11,6 +11,7 @@ replaces:
   - pf1e-moon
   - pf1e-flawless-mind
 tags: []
+summary: "Track drunkenness across ten stacking stages with Fortitude save progression and a d100 Drunken Fumbles table on failed advancement checks."
 ---
 
 The stupor monk has had so many drinks and has entered a state of drunkenness so often, that it has become second nature to his combat style.

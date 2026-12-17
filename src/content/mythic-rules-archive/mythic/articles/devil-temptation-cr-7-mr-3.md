@@ -2,6 +2,7 @@
 id: devil-temptation-cr-7-mr-3
 name: Devil, Temptation (CR 7/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 7/MR 3 mythic serpentine lisslefer devil with profane venom."
 ---
 
 A beautiful angelic head crowns a humanoid body that has been fused and molded into a muscular serpentine form. Its vestigial toes splay into an arrowhead-shaped stinger tipped with sharp, black nails that drip the same black venom as its serpentine fangs.

@@ -4,6 +4,7 @@ name: "Peerless Channeler"
 archetypeId: "dual-channeler"
 level: 1
 tags: ["supernatural"]
+summary: "Spend extra channel uses for d8/d10 dice (4th/8th), unowned channel feats (8th), per-target positive/negative energy (12th), and blessings/blights (16th/20th)."
 ---
 
 The dual channeler's mastery of energy grants her the following abilities.

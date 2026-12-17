@@ -7,6 +7,7 @@ replaces:
   - envoy-powerful-personality
 tags:
   - supernatural
+summary: "Gain Cunning Caster at 3rd level (Diplomacy vs Sense Motive), penalizing influenced observers and non-hostile targets' saves (-1 -1/5 levels)."
 ---
 
 At 3rd level, the beguiler gains the Cunning Caster feat as a bonus feat, even if he does not meet the prerequisites; he may use a Diplomacy check opposed by an observer's Sense Motive check if he chooses.

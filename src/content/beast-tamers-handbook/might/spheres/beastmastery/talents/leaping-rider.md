@@ -4,6 +4,7 @@ name: "Leaping Rider"
 tier: "basic"
 tags:
   - "ride"
+summary: "When dismounting, spend an immediate action to jump 10 ft. (+5 ft. per 5 Ride ranks), use it to boost mounted charges, and take 10 on fast mount/dismount at any size."
 ---
 
 You can fluidly mount and dismount, transitioning from mounted to unmounted combat with ease.

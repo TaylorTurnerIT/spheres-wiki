@@ -3,6 +3,7 @@ id: "hostility"
 name: "Hostility"
 tier: basic
 tags: ["charm"]
+summary: "Force a target to attack nearest creature next turn (Will negates); greater grants non-fatiguing rage 1 rd/CL, powerful adds Heroic or Brutal Rage."
 ---
 
 You cause the target to enter a blinding rage.

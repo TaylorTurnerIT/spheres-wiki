@@ -3,6 +3,7 @@ id: agent-of-change-agents-deeds
 name: Agent's Deeds
 level: 1
 tags: []
+summary: "Trade augur deeds or mysteries for four deeds enhancing plans (Elaborate Weave, Forewarned is Forearmed), theories (Preconceived Notions), or contingencies."
 ---
 
 An agent of change may replace any deed they gain from augur archetype with one of the following deeds or may replace any mystery they gain with two of the following deeds provided that she meets the prerequisites.

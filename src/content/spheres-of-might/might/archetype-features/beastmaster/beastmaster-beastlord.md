@@ -5,6 +5,7 @@ level: 14
 tags: []
 replaces:
   - pf1e-greater-empathic-link
+summary: "Animals start friendly and must make a Will save to attack when commanded; mindless plants, vermin, and Int 1-2 foes start indifferent."
 ---
 
 At 14th level, all creatures of the animal type have a starting disposition toward the beastmaster of at least friendly. Any animal that is commanded to attack the beastmaster or her allies within close range must first succeed on a Will save (DC 10 + 1/2 the beastmaster's level + her Charisma modifier) or spend its turn cowering.

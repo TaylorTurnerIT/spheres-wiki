@@ -3,6 +3,7 @@ id: "terrifying-mind"
 name: "Terrifying Mind"
 tier: basic
 tags: ["cognition"]
+summary: "Spend 1 SP on saving vs. mind-affecting to shake (CL 10 frighten; Will) the source, or 1 SP as a standard action for +2 (+1/8 CL, 2x fear) vs. mind-affecting for 24 hr."
 ---
 Whenever you succeed a saving throw against a mind-affecting effect, you may spend 1 spell point as a free action that can be taken outside of your turn to terrify the source of that effect, provided you can identify and see the effect's source.
 

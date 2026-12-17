@@ -4,6 +4,7 @@ name: "Companion Concentration"
 sphere: conjuration
 tags: ["companion"]
 tier: feat
+summary: "As a swift action, hand concentration on a sphere effect to your companion in close range, resuming it yourself as a swift action while it stays in range."
 ---
 
 **Prerequisites:** Conjuration sphere.

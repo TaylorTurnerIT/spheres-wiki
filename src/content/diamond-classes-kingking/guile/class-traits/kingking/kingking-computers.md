@@ -3,6 +3,7 @@ id: "kingking-computers"
 name: "Computers"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants Technologist as a bonus feat and lets you query an LLM 1/day as a 1-round action to gain a temporary themed class feature for 24 hours."
 ---
 
 *“Beep boop boop bop.”* *–whispers of the machine spirits to the Lord of Machines*

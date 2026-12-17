@@ -4,7 +4,7 @@ name: Directed Instillation
 tags:
   - general
 tier: feat
-summary: "Let a creature in line of effect immediately draw and consume an instilled liquid you created."
+summary: "Spend a swift action to let a creature in line of effect draw and consume your instilled liquid as an immediate action (or off-turn free action if taken twice)."
 ---
 **Prerequisites:** Any (instill) talent
 

@@ -2,6 +2,7 @@
 id: the-shy-librarian
 name: The Shy Librarian
 tags: []
+summary: "Sample 1st-level halfling thaumaturge build using Divination and a book-focused casting tradition."
 ---
 
 The Shy Librarian is a first-level sample character for Spheres of Power, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below. This character was created by the community.

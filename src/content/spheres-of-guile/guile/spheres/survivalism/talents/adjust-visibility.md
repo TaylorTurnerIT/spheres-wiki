@@ -4,6 +4,7 @@ name: "Adjust Visibility"
 tier: "basic"
 tags:
   - "ground"
+summary: "Dredge Clangorous Terrain (-ranks Stealth, pinpoint, wakes sleepers in 30 ft) or Softened Terrain (-2 - 1/4 ranks sound Perception, halves tremorsense)."
 ---
 
 When you use dredge, you can choose one of the following options to apply to the area:

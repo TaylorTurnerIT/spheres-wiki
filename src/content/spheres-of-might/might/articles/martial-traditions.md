@@ -2,6 +2,7 @@
 id: martial-traditions
 name: "Martial Traditions"
 tags: []
+summary: "Rules for martial traditions trading starting proficiencies for sphere talents, plus creation rules and sample traditions."
 ---
 
 In addition to the usual choices of race and class, the Spheres of Might system introduces another important decision a player may make to personalize their character: the selection of a martial tradition.

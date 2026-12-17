@@ -2,6 +2,7 @@
 id: "tricks-and-strategies"
 name: "Tricks and Strategies"
 tags: []
+summary: "Community-submitted ability combos and tactical tricks for spherecasters, practitioners, and champions."
 ---
 
 This page includes various tricks and strategies for getting the most out of sphere abilities. Since many of them mix spheres and effects from different categories, they're separated only by system and otherwise presented in no particular order. Many of these tricks were submitted by the community.

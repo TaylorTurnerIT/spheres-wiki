@@ -2,6 +2,7 @@
 id: sphere-races
 name: Sphere Races
 tags: []
+summary: "Overview and subtype-targeting rules for the playable races introduced in Player's Guide to Skybourne."
 ---
 
 The following are new races and racial options. Not all of these races inherently use the sphere rules, so it is also possible to play them in other games and settings.

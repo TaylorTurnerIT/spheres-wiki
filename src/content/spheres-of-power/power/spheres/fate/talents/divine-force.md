@@ -3,6 +3,7 @@ id: "divine-force"
 name: "Divine Force"
 tier: basic
 tags: ["consecration"]
+summary: "Create an instantaneous aligned consecration forcing opposed-alignment creatures, including undead, to Fortitude-save or suffer 1 of 6 random conditions."
 ---
 
 You may fill an area with the influence of an alignment type you are connected to (good, evil, lawful, or chaotic). You must possess this alignment type. Creatures of that alignment's opposite (good for evil, lawful for chaotic, etc.) within this area suffer one of the following detriments, chosen at random (Fortitude negates):

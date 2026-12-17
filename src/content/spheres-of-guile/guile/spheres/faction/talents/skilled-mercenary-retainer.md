@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "retainer"
   - "supply"
+summary: "Requisition an NPC assassin, bard, ninja, or rogue combatant retainer up to your retainer HD max for 2 auth (defend position) or 3 auth (any combat)."
 ---
 
 **Prerequisites:** Associated skill 3 ranks, Faction sphere (retainer) package, (supply) package, Magical Armory, either Armed Retainer or Roguish Retainer.

@@ -3,6 +3,7 @@ id: "cerebral-strike"
 name: "Cerebral Strike"
 tier: basic
 tags: ["charm"]
+summary: "Deal 1d8/2 CL nonlethal damage (Will negates); greater adds 1d4+1/6 CL mental ability damage (Will halves nonlethal), powerful deals 1d8+1/6 CL (Will halves)."
 ---
 
 You unleash a storm of psychic energy that invades the mind of your subject.

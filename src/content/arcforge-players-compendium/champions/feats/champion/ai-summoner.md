@@ -6,8 +6,7 @@ tags:
   - champion
   - gizmo
 tier: feat
-summary: Summon a Conjuration companion or called creature as an AI housed
-  within an eligible gizmo.
+summary: "Summon a Conjuration companion or transform a called creature into an AI housed inside a gizmo or eligible item."
 ---
 
 **Prerequisites:** Conjuration sphere, Tinker sphere ((computation) package).

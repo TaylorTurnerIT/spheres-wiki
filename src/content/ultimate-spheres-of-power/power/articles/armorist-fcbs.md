@@ -2,6 +2,7 @@
 id: armorist-fcbs
 name: Armorist Favored Class Options
 tags: []
+summary: "Ultimate Spheres of Power racial favored class bonuses for the armorist class."
 ---
 
 **Aasimar:** Deal +1/2 bonus damage to evil outsiders when using a bonded weapon. This bonus damage bypasses DR/good, as appropriate. Other damage dealt as part of the attack does not automatically go through DR/good.

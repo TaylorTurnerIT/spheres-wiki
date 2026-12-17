@@ -3,6 +3,7 @@ id: "mastermind-propaganda-conspiracy"
 name: "Propaganda Conspiracy"
 featureId: "mastermind-conspiracy"
 tags: []
+summary: "Uses Perform to expose vulnerability as a swift action after Entertaining, gains skill leverage settlement Entertain, and inflicts dumbfounded (Will negates)."
 ---
 
 The mastermind excels at supplying people with pageantries to direct their attention. Propaganda masterminds may be ambitious entertainers seeking fame and fortune, but they often prove more formidable as political or religious agents seeking to manufacture popular support for structures or policies.

@@ -3,6 +3,7 @@ id: "permanent-undead"
 name: "Permanent Undead"
 tier: advanced
 tags: []
+summary: "Spends 2 SP when reanimating a skeleton or zombie to make it instantaneous and permanent, releasing oldest ones as uncontrolled if exceeding your HD limit."
 ---
 
 **Prerequisites:** Death sphere (Sustained Necromancy), caster level 5th.

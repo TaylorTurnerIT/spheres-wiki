@@ -2,6 +2,7 @@
 id: jabberwock-cr-28-mr-10
 name: Jabberwock (CR 28/MR 10)
 tags: []
+summary: "Statblock and special abilities for a CR 28/MR 10 mythic Huge dragon with eye rays and burble."
 ---
 
 This dragon has a long neck and terrible claws. The beast shrieks and babbles, thrashing its tail and wings in a violent manner.

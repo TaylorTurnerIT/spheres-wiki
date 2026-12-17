@@ -3,6 +3,7 @@ id: "turbo-knockdown-lancer"
 name: "Turbo Knockdown"
 tier: "advanced"
 tags: []
+summary: "Combine Mobile Striker and Whirlwind Knockdown to trip any foe threatened during movement after moving, halving the penalty (rounded up) at +15 BAB."
 ---
 
 **Prerequisites:** Athletics sphere (Mobile Striker), Lancer sphere (Whirlwind Knockdown), base attack bonus +10.

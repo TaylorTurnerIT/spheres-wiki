@@ -3,6 +3,7 @@ id: "glow"
 name: "Glow"
 tier: base
 tags: []
+summary: "Outline a target in light (-20 Stealth, negates invisibility) for 1 min/CL, shed torchlight as a free action, or concentrate for bright light (1 SP for 1 min/CL)."
 ---
 
 As a standard action, you may cause an object or creature in Medium range to glow for 1 minute per caster level, outlining it with light as a candle, which may be of any color you wish. This requires a touch attack or ranged touch attack. The object or creature becomes outlined with light, giving it a -20 penalty on Stealth checks and negating all bonuses usually bestowed by invisibility, blink effects, darkness, or similar effects.

@@ -3,6 +3,7 @@ id: "keep-em-talking"
 name: "Keep ‘Em Talking"
 tier: "basic"
 tags: []
+summary: "Fascinate a creature within 60 ft (Will negates) for 2 rounds/rank while conversing, or disrupt an auditory/visual mind-affecting effect."
 ---
 
 You can distract a creature with your words. The creature must be able to understand your words and be within 60 feet. You can choose either to fascinate the target or to distract the target from an ongoing effect you choose; you can only distract them from an auditory or visual mind-affecting effect that allowed a saving throw or required a skill check.

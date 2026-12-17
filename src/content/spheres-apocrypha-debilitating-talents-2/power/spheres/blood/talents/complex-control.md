@@ -3,6 +3,7 @@ id: "complex-control"
 name: "Complex Control"
 tier: basic
 tags: []
+summary: "Allow targets to have both quicken and still effects simultaneously, and require a mental-only full-round action to save to end blood control."
 ---
 
 Creatures affected by your blood control may be affected by both (quicken) and (still) talents at the same time.

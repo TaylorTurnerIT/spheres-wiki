@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "plan"
   - "utility"
+summary: "Spread a rumor in 1 hr (or as a move-action plan) using Intimidate menace to leave first-time encounters in that group impressed for 1+ hours."
 ---
 
 You can spread an impressive-sounding rumor about your capabilities with 1 hour of effort in a settlement or among members of an organization. You can also reveal this rumor as a plan; revealing such a plan is a move action. Its effect costs no action from you if you did not reveal it as a plan. Spreading rumors about your reputation can make creatures in that settlement or group overestimate your capabilities when they first encounter you.

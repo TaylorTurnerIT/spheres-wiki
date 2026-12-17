@@ -2,6 +2,7 @@
 id: ghast-cr-4-mr-2
 name: Ghast (CR 4/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 4/MR 2 mythic undead with stench and a paralytic aura."
 ---
 
 **Mythic Ghast (CR 4/MR 2)**

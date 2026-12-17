@@ -3,6 +3,7 @@ id: "fey-transformation"
 name: "Fey Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a fey form (30-foot speed, +2+ NA, DR 3/cold iron+, low-light vision, woodland stride) or Fey Skin, Wild Empathy, and Woodland Stride traits."
 ---
 
 You may grant **the form of a fey** with your shapeshift. The target gains a head, 2 legs and 2 arms with hands that can manipulate objects as a human's can, and a 30 ft. move speed. The target gains a +2 natural armor bonus which increases by 1 per 5 caster levels, low-light vision, and DR 3/cold iron + 1 per 5 caster levels. Additionally, the target may move through any sort of undergrowth (such as natural thorns, briars, overgrown areas, and similar terrain) at its normal speed without taking damage or suffering impairment. This has no effect on magically manipulated terrain.

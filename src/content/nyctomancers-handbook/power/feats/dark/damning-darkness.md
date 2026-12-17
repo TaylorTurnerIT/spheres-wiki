@@ -4,6 +4,7 @@ name: "Damning Darkness"
 sphere: dark
 tags: []
 tier: feat
+summary: "Good creatures that begin their turn in or enter your darkness must make a Fortitude save or be sickened for one minute, even if normally immune."
 ---
 
 **Prerequisites:** Dark sphere, evil alignment.

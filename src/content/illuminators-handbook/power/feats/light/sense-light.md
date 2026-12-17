@@ -4,6 +4,7 @@ name: "Sense Light"
 sphere: light
 tags: []
 tier: feat
+summary: "Spend a swift action in dim or brighter light to see with eyes closed for 1 round, ignoring blinded, dazzled, and gaze attacks."
 ---
 
 **Prerequisites:** Perception 5 ranks, Light Sphere.

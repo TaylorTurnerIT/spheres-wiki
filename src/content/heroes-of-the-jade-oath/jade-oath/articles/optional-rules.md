@@ -2,6 +2,7 @@
 id: optional-rules
 name: Optional Rules
 tags: []
+summary: "Optional rules for Hero Point ch'i/sutra synergy and cinematic wuxia combat including knockback and throwing foes."
 ---
 
 ## New Uses for Hero Points

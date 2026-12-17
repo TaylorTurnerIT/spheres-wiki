@@ -2,6 +2,7 @@
 id: soul-muse
 name: Soul Muse (Bard Archetype)
 tags: []
+summary: "Bard archetype trading bardic knowledge for constellation-restricted pact magic up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A soul muse may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the soul muse must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A soul muse begins play having completed all four Knowledge Tasks for one 1st-level spirit of his choice that belongs to one of his chosen constellations (see tunneled musing below).

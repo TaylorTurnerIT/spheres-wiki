@@ -3,6 +3,7 @@ id: "totem"
 name: "Totem"
 tier: base
 tags: []
+summary: "Place a 50-ft (+5 ft per 2 CL) radius totem (Totem of War: +2, +1 per 5 CL circumstance weapon damage for you and allies); concentrate or 1 SP for 1 rd/CL."
 ---
 
 As a standard action, you may place a totem. A totem is an effect on a 50 ft + 5 ft per 2 caster level radius area, centered on you, but does not move as you do. Creatures who leave this area lose the effects of your totem. You must concentrate to maintain a totem, but may always spend a spell point as a free action to allow a totem to remain for 1 round per caster level without concentration.

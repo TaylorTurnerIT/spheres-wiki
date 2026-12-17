@@ -23,6 +23,7 @@ classSkills:
   - Knowledge (arcana)
   - Spellcraft
   - Use Magic Device
+description: "Knightknight mageknight prestige warrior who deepens arcane study and mentorship to sharpen their combat edge."
 ---
 
 Sometimes, a knightknight realizes the value of magic, and endeavors to become more well-rounded to better engage foes on the field of battle. Not all knightknights become magemages, but those who do walk this path learn to understand the arcane to a greater degree, and better leverage knowledge and mentorship as a tool to hone their edge for battle.

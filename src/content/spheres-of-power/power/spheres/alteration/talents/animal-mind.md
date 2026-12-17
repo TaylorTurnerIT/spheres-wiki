@@ -3,6 +3,7 @@ id: "animal-mind"
 name: "Animal Mind"
 tier: basic
 tags: []
+summary: "Grant a trait forcing a Will save or reducing Intelligence to 2, blocking spells, sphere abilities, and supernatural or extraordinary abilities."
 ---
 
 You may apply the following trait to your shapeshifts:

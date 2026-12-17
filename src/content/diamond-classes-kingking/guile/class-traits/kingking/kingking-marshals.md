@@ -3,6 +3,7 @@ id: "kingking-marshals"
 name: "Marshals"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants gunslinger grit or swashbuckler panache and deeds using nobility mod, plus ranger favored terrain at 3rd level treating your realm as highest terrain."
 ---
 
 *The laws of your land are upheld by gleaming badges, the shining symbol of your authority and voice of the order your rule maintains.*

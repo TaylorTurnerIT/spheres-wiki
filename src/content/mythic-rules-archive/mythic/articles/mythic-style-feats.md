@@ -2,6 +2,7 @@
 id: mythic-style-feats
 name: Mythic Style Feats
 tags: []
+summary: "Eighteen mythic style feats upgrading Djinni, Dragon, Earth Child, Janni, Kirin, and Mantis martial arts chains."
 ---
 
 ## Djinni Style (Combat, Mythic, Style)

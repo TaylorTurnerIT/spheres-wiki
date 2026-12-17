@@ -3,6 +3,7 @@ id: "courage"
 name: "Courage"
 tier: basic
 tags: ["charm"]
+summary: "Grant +2+1/5 CL morale on one roll within 1 min; greater gives +1+1/5 CL on all rolls for 1 min/CL, powerful adds fear immunity and CL temporary HP."
 ---
 
 You inspire the target to great action.

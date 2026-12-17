@@ -4,6 +4,7 @@ name: "Writer"
 tier: "base"
 tags:
   - "package"
+summary: "Make artworks language-dependent on one known language and gain Aesthetic Artifice with Artistry (literature) or Craft (books or calligraphy)."
 ---
 
 **Prerequisites:** Artwork package.

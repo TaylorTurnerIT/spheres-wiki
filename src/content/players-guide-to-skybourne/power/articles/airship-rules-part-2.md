@@ -2,6 +2,7 @@
 id: "airship-rules-part-2"
 name: "Airship Rules (Part 2 of 2)"
 tags: []
+summary: "Second part of Skybourne airship rules covering crew hiring, officers, loyalty, engines, rooms, and siege weapons."
 ---
 
 > This reference is split across 2 parts: [Part 1](@article:airship-rules) | **Part 2**.
@@ -563,7 +564,7 @@ While the negotiations in question are largely up to the GM and should be rolepl
 
 ---
 
-| Alignment | \|~ Percent Roll |
+| Alignment | Percent Roll |
 | --- | --- |
 | Lawful Good | 1-5 |
 | Lawful Neutral | 6-15 |

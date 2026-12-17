@@ -2,6 +2,7 @@
 id: "witch-hexes"
 name: "Shaman and Witch Hexes"
 tags: []
+summary: "Lists new regular and major hexes and unique witch patrons for spherecasting shamans and witches."
 ---
 
 The following are new shaman and witch hexes. 

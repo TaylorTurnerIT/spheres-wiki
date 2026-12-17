@@ -2,6 +2,7 @@
 id: agathion-silvanshee-cr-3-mr-1
 name: Agathion, Silvanshee (CR 3/MR 1)
 tags: []
+summary: "Mythic CR 3 tiny cat-like agathion stat block featuring pounce, heroic strength, and flight."
 ---
 
 This black cat has gray stripes, violet eyes, and an unusual white blaze on its chest.

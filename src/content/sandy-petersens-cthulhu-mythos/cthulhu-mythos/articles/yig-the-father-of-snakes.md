@@ -2,6 +2,7 @@
 id: yig-the-father-of-snakes
 name: Yig, The Father Of Snakes
 tags: []
+summary: "Elder Influence, cult profile, and CR 20 avatar forms for the Great Old One of serpents."
 ---
 
 ## Yig, The Father Of Snakes

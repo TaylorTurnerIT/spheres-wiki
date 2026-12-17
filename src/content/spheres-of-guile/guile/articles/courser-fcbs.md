@@ -2,6 +2,7 @@
 id: courser-fcbs
 name: Courser Favored Class Options
 tags: []
+summary: "Universal and tengu favored class bonus options for the courser class improving speed, foraging, and ventures."
 ---
 
 A courser of any race can choose from the following:

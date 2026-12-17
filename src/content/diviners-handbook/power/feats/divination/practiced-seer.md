@@ -4,6 +4,7 @@ name: "Practiced Seer"
 sphere: divination
 tags: []
 tier: feat
+summary: "Use your magic skill bonus or caster level, whichever is higher, to determine the duration of your divination sense talents and abilities."
 ---
 
 **Prerequisite:** Divination sphere, one or more (sense) talents or abilities.

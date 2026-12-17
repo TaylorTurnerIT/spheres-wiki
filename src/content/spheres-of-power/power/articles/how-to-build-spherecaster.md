@@ -2,6 +2,7 @@
 id: "how-to-build-spherecaster"
 name: "How to Build a Spherecaster"
 tags: []
+summary: "Original Spheres of Power step-by-step guide to creating a spherecasting character and choosing equipment."
 ---
 
 Looking for help building your first Spherecaster? You're in the right place. This page will walk you through the process of creating a Spherecaster, with an emphasis on when and where you should select each part of your character. Note that this page assumes you know how to build a character in the normal system. If this is the first character you've ever made, ask your GM to guide you through the process.

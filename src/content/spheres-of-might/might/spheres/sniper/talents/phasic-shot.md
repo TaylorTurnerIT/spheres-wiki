@@ -3,7 +3,7 @@ id: "phasic-shot"
 name: "Phasic Shot"
 tier: "advanced"
 tags: []
-
+summary: "Bypass all cover (even total cover) with supernatural ranged attacks, even through enclosed barriers with Star Scraper if location is known."
 ---
 
 **Prerequisites:** Sniper sphere, Perfect Shot, base attack bonus +15.

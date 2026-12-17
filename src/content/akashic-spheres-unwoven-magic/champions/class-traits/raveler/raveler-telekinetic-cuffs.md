@@ -3,6 +3,7 @@ id: "raveler-telekinetic-cuffs"
 name: "Telekinetic Cuffs"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants two non-combat telekinetic hands (reach + 10 ft, 10x ravel mod lbs); unwoven performs non-provoking ravel-mod/CL combat maneuvers at Medium range."
 ---
 
 **Associated School/Sphere:** Transmutation/Telekinesis

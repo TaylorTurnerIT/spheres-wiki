@@ -3,6 +3,7 @@ id: "mount"
 name: "Mount"
 tier: basic
 tags: ["form"]
+summary: "Equip a suitable mount companion with a military saddle, share initiative, mount on summon, +1 insight to Ride (+1/5 CL), and burrow/earth glide riding."
 ---
 
 This talent may only be applied to companions with a base form suitable to serve as a mount (usually quadruped, serpentine, or vermin, though others may be allowed at the GM's discretion).

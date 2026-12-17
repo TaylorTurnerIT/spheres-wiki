@@ -3,7 +3,7 @@ id: "blooded-strike"
 name: "Blooded Strike"
 tier: "base"
 tags: []
-
+summary: "Deal 1 (+1 per 3 BAB) stacking bleed on attack actions or AoOs to hit or disarm, avoid AoOs on maneuvers vs. bleeding foes, and unlock bleed/disarm talents."
 ---
 
 Whenever you use the attack action or an attack of opportunity to attack or disarm a creature, you deal an additional 1 point of bleed damage to the target on a successful attempt, +1 for every 3 points of base attack bonus you possess; this stacks with any other bleed damage you are capable of dealing. Practitioners of the Duelist sphere never provoke attacks of opportunity when attempting combat maneuvers against a target currently taking bleed damage.

@@ -3,6 +3,7 @@ id: "mastermind-spur-action"
 name: "Spur Action (Ex)"
 level: 4
 tags: []
+summary: "Spends a standard action to let an ally spend an immediate action as move/swift/5-ft step (scaling at 10th and 16th to more allies/actions)."
 ---
 
 Also at 4th level, the mastermind can direct their allies to act at exactly the right moment. As a standard action, the mastermind urges one ally that can see or hear them to act. The ally can spend an immediate action at the end of the mastermind’s turn as if it were a move action, a swift action, or a 5-foot step.

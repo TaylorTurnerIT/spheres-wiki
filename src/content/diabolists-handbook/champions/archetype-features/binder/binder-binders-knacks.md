@@ -5,6 +5,9 @@ archetypeId: binder
 level: 1
 tags:
   - supernatural
+alters:
+  - "troubadour-method-acting"
+summary: "Lets any persona select Exploit Magic for Extra Spell Points or Planar Transformation to gain listed Conjuration form talent benefits using binder level."
 ---
 
 The binder may select the following persona quirks for any persona regardless of trope. This alters method actor.

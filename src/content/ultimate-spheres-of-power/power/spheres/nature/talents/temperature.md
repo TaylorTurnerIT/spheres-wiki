@@ -3,6 +3,7 @@ id: "temperature"
 name: "Temperature"
 tier: basic
 tags: ["fire", "geomancing"]
+summary: "Gain Trail Blaze (1 SP), Boil Water (1d6 fire/2 CL, no save, requires water), and Melt Earth (2 SP, requires earth, 1d6 fire/CL lava and immobilize)."
 ---
 
 Your control over fire extends to a level of mastery over temperature. You gain the following geomancing abilities.

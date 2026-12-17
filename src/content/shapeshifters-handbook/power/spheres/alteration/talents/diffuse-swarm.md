@@ -3,6 +3,7 @@ id: "diffuse-swarm"
 name: "Diffuse Swarm"
 tier: advanced
 tags: []
+summary: "Reduce Swarm Transformation creatures to Diminutive size (or Fine at CL 15), making the swarm immune to weapon damage."
 ---
 
 **Prerequisites:** Alteration sphere, Swarm Transformation, 10th CL

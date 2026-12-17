@@ -2,6 +2,7 @@
 id: standard-traditions
 name: "Standard Traditions"
 type: "article"
+summary: "Pre-built casting traditions mapping core Pathfinder spellcasting classes to Ultimate Spheres of Power."
 ---
 
 ## Standard Traditions

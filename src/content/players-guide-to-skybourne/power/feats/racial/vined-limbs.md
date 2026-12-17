@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Increase your melee touch attack reach by 5 feet, and if taken twice increase normal reach by 5 feet plus another 5 feet for touch attacks."
 ---
 
 Your control over the woven vines extending from your body is extreme, and when wrapped around your arm can be quite dangerous.

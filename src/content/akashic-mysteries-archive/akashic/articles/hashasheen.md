@@ -2,6 +2,7 @@
 id: hashasheen
 name: Hashasheen (Gunslinger Archetype)
 tags: []
+summary: "Gunslinger archetype that trades early deeds for Hands and Feet chakra binds, Pistolero's Bind, and mobility deeds."
 ---
 
 Sometimes you need someone out of the picture, and it's a job that calls for fast feet and results in a lot of blood. These are the kind of jobs that hashasheens train for, mixing supernatural agility with a hail of bullets and a steadfast determination to get the job done.

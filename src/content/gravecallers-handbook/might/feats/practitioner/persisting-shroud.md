@@ -4,8 +4,7 @@ name: Persisting Shroud
 tags:
   - practitioner
 tier: feat
-summary: Cause a shroud ended by whisper of night to linger for 2 rounds and
-  continue applying its penalties.
+summary: "Cause a shroud ended by whisper of night to linger for 2 rounds and continue applying its penalties."
 ---
 
 **Prerequisites:** Shroud class feature, 5th-level nocturnus.

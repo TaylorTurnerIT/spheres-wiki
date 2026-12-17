@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tonic (3 herbs/2 dry) grants +1 (+1/5 ranks) resistance bonus to all saves, with twists for condition-specific saves or spell resistance."
 ---
 
 **Cost:** 3 herbs or 2 dry herbs

@@ -3,6 +3,7 @@ id: "kingking-ancient-weapon"
 name: "Ancient Weapon"
 featureId: "kingking-noble-assent"
 tags: []
+summary: "Grants a scaling +3 + level customizable ancient weapon (free-action call 1/round) and lets you merge with it at 10th level like a spirit blade armorist."
 ---
 
 *The kingking is in possession of an ancient weapon that serves as their symbol of office and right over the lands they claim. Whether pulled from an ancient stone, gifted by a powerful spirit, or won from another in the field of battle, this ancient weapon recognized the kingking’s rights to the land and grants them strength.*

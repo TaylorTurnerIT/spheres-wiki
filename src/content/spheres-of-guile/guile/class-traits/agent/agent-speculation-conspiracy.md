@@ -3,6 +3,7 @@ id: "agent-speculation-conspiracy"
 name: "Speculation Conspiracy"
 featureId: "agent-conspiracy"
 tags: []
+summary: "Gain Study, gain +1/2 lvl to two Knowledge/Lore skills (usable untrained), and trigger coordinated combat on foes studied or recalled by allies."
 ---
 
 The agent collects secret and forgotten knowledge. A speculation conspiracy might be a spy academy, a network of information brokers, or the employees of a rich and powerful mad alchemist.

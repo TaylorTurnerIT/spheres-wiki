@@ -3,7 +3,7 @@ id: "inescapable-challenge"
 name: "Inescapable Challenge"
 tier: "advanced"
 tags: []
-
+summary: "Challenged creatures must succeed on a Will save each time they attempt to move away from you (including teleportation) or lose the attempted action."
 ---
 
 **Prerequisites:** Guardian sphere (challenge) package, base attack bonus +7.

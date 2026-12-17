@@ -3,6 +3,7 @@ id: "marshal-controller-mystic-combats"
 name: "Mystic Combats"
 level: 1
 tags: []
+summary: "Unlock 7 mystic combats enabling AoO movement, multiple marks, SP-fueled Guardian abilities, extra AoOs, 1-SP delayed damage clear, and patrol wards."
 ---
 
 The following mystic combats are available to marshal controllers:

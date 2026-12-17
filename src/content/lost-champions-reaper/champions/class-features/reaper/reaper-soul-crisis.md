@@ -3,6 +3,7 @@ id: "reaper-soul-crisis"
 name: "Soul Crisis (Ex)"
 level: 20
 tags: []
+summary: "Chooses cult apotheosis or reclaiming soul: losing cult powers except 1st-level prey for 5 combat feats, fast healing 5, and drain/death immunities."
 ---
 
 At 20th level, a reaper faces a choice. Their occult studies have almost completely devoured their soul, and they must choose to reclaim or surrender their soul.

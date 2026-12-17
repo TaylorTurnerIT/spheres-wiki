@@ -2,6 +2,7 @@
 id: envious-creature
 name: Envious Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 evil template transforming jealous mortals with damage reduction driven by envy."
 ---
 
 Envy is a sin, and the dark and fell fiends of damnation have ever rewarded sin. These dark powers transform some creatures who earn their attention though their jealousy and malicious intent into envious creatures. Those transformed always take great joy in another's suffering; they lose all sense of kindness they ever possessed. Envious creatures have either a wide-eyed insane look of joy, or a sorrowful and joyless mien; their bodies often take on a greenish hue in some way, shape or form; most often, their eyes take on this color, but not always. Other times they take on the aspect of a dog or a goat.

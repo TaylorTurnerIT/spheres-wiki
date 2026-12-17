@@ -3,6 +3,7 @@ id: "affliction"
 name: "Affliction"
 tier: basic
 tags: []
+summary: "Invert cure to damage only living foes with negative energy (Will half), or use restore via touch to exhaust (Fort partial: fatigued) or inflict talent conditions."
 ---
 
 When using cure you may invert the effect from positive energy to negative energy. This has no effect on undead and damages the living (Will half). This requires a melee or ranged touch attack against the target, and if used at range is considered a ray. This cannot be combined with Fount Of Life.

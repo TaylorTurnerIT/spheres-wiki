@@ -12,6 +12,7 @@ replaces:
   - sentinel-sentinels-wrath
   - sentinel-invincible-soul
   - sentinel-empowering-challenge
+summary: "Unlocks EP-spending abilities from 4th to 19th level for Defend Other, delayed damage reduction, AoE damage boosts, extra AoOs, save rerolls, and damage release."
 ---
 
 As a vanguard progresses in levels, she discovers new ways to manipulate reality's fundamental forces to fortify herself.

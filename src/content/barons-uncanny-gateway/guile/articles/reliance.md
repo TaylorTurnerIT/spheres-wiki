@@ -2,6 +2,7 @@
 id: reliance
 name: Reliance
 tags: []
+summary: "Optional subsystem turning character motivations and strain into Reliance Points and dice for active bonuses."
 ---
 
 ## Reliance: Motivation and Strain as a Source of Power

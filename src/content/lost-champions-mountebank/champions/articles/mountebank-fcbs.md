@@ -2,6 +2,7 @@
 id: mountebank-fcbs
 name: Mountebank Favored Class Options
 tags: []
+summary: "Racial favored class bonus options for the mountebank class across core and supplementary races."
 ---
 
 A mountebank belonging to an indicated species below can gain the listed benefit in place of normal benefits (if it is that character's favored class).

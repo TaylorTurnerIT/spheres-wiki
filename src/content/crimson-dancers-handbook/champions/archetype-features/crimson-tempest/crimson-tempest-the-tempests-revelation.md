@@ -5,6 +5,7 @@ tags: []
 level: 3
 alters:
   - crimson-dancer-crimson-path
+summary: "Walk the path of the tempest's song to fuse ranged weapons, teleport via wind, push foes, and summon severity 5 windstorms, altering crimson path."
 ---
 
 The crimson tempest may either walk the path of the tempest's song rather than other paths. Although a crimson tempest may walk on the path of the crimson reaper, she does not possess the burst ability and may not utilize many of its features, and as such most crimson tempests do not choose that path. The abilities gained if walking the path of the tempest's song are listed below.

@@ -2,6 +2,7 @@
 id: "marvelous-items"
 name: "Marvelous Items (Part 1: Rules & A–R)"
 tags: []
+summary: "First part of Ultimate Spheres marvelous items covering creation rules, cost modifiers, deck items, and A-R entries."
 ---
 
 > See also [Marvelous Items (Part 2: S–W, Shards & Artifacts)](@article:marvelous-items-2).

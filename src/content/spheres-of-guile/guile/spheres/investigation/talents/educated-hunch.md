@@ -4,6 +4,7 @@ name: "Educated Hunch"
 tier: "base"
 tags:
   - "analyze"
+summary: "Analyze a 30-ft cube (Sense Motive DC 20) to get a hunch on a subject, or a good/bad/neutral impression on detailed (+5 DC)."
 ---
 
 **Analyze Skills:** Sense Motive;

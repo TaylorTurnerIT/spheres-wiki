@@ -3,6 +3,7 @@ id: "water-creature"
 name: "Water Creature"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings while touching water to perform ranged water combat maneuvers, blast foes for 1d6+ bludgeoning (Reflex negates), or alter surface currents."
 ---
 
 This fey-blessing grants you the ability to communicate and control water. When granted, you gain the following abilities:

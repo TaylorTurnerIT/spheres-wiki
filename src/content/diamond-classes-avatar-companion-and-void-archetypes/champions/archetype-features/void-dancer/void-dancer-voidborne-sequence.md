@@ -5,6 +5,7 @@ level: 2
 tags: ["supernatural"]
 alters:
   - prodigy-imbue-sequence
+summary: "Trade Imbued Sequence finishers so your avatar makes sequence attacks, gaining Marked for Death (move), Gibbet and Gallows (swift), and The End (full-round)."
 ---
 
 At 2nd level, the void dancer does not gain the Imbued Sequence options with the (finish) tag. Whenever the void dancer would make an attack that qualifies as an (opener), (link), or (finish), the void dancer may have their avatar perform that attack instead.

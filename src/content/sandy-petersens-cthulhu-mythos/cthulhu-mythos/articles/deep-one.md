@@ -2,6 +2,7 @@
 id: deep-one
 name: Deep One
 tags: []
+summary: "Stat blocks for deep ones (CR 2), hybrids (CR 1/2), and scions (CR 7) plus the Deep One Legacy feat."
 ---
 
 ## Deep One (CR 2)

@@ -3,6 +3,7 @@ id: "hekatonkheires-thousand-unseen-hands"
 name: "Thousand Unseen Hands"
 level: 1
 tags: ["supernatural"]
+summary: "Replace psionics with Mind Limb granting scaling invisible limbs, reach, weapon wielding, and casting-stat tentacle attacks up to 3d6 damage."
 ---
 
 At 1st level a hekatonkheires gains Mind Limb as a bonus feat, except she gains two limbs instead of one. She may use both of them as part of the same swift action, and both are capable of holding and manipulating items. In addition, her mind limbs add 5 ft to their reach.

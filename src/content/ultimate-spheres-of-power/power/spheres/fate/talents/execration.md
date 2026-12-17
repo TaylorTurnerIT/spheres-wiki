@@ -3,6 +3,7 @@ id: "execration"
 name: "Execration"
 tier: advanced
 tags: []
+summary: "Spend 2 additional SP when making a curse word non-concentration to make it permanent (cannot be dispelled, removable by Break Enchantment or you)."
 ---
 
 **Prerequisites:** Fate sphere (at least one [curse] (word) talent), caster level 10th.

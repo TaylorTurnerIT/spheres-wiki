@@ -3,6 +3,7 @@ id: "zoetic-geomancy"
 name: "Zoetic Geomancy"
 tier: advanced
 tags: []
+summary: "Spend 10 minutes and 3 SP to instantaneously create a friendly Huge geomancy-born elemental (or treant for plantlife) from a 15-ft. cube or Huge material."
 ---
 
 **Prerequisite:** Nature Sphere, Lingering Nature, 10th CL or higher.

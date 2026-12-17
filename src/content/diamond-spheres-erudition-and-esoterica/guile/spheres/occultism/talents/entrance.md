@@ -3,6 +3,7 @@ id: "entrance"
 name: "Entrance"
 tier: "basic"
 tags: ["ritual", "utility"]
+summary: "Hypnotism skill unlock without daily limit, working on unfriendly/unwilling targets; ceremony chains tasks/restores memories, rite fascinates/acts immediately."
 ---
 
 This functions as the hypnotism occult skill unlock (ignoring the daily limit), although when used to implant a suggestion, you can do so to a creature that is unfriendly (but not hostile), and the DC to do so is not increased if they are unwilling.

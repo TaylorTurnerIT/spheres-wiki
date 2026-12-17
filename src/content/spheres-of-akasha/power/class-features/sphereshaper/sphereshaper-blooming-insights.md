@@ -4,6 +4,7 @@ name: Blooming Insights
 className: sphereshaper
 level: 20
 tags: []
+summary: "Realigns akashic affinity, mnemonic insight, and all shaped/bound veils 3/day as a full-round action at 20th level with 3+Int temporary essence for 3 rounds."
 ---
 
 At 20th level the sphereshaper gains the ability three times a day to realign their akashic affinity and mnemonic insight selections as a full-round action.

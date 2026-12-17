@@ -3,6 +3,7 @@ id: "reincarnation"
 name: "Reincarnation"
 tier: advanced
 tags: ["utility"]
+summary: "Spend 1 extra SP with Resurrection to reincarnate a willing soul from any small remains into a new young adult body without physical ills."
 ---
 
 **Prerequisites:** Life Sphere (Resurrection (advanced), Resuscitate), caster level 10th

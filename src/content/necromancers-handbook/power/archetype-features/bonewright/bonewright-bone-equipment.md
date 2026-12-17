@@ -7,6 +7,7 @@ alters:
   - "armorist-summon-equipment-su"
   - "armorist-infinite-arsenal-su"
 tags: ["supernatural"]
+summary: "Gain Death sphere at 1st level and craft steel-hard bone gear from nearby corpses, recent SP-raised undead (0 SP), or 1d4+1d4/enhancement self-damage (0 SP at 20th)."
 ---
 
 At 1st level, a bonewright gains Death as a bonus sphere.

@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "tactic"
   - "utility"
+summary: "Grant allies +3 (+1/4 ranks) Acrobatics/Escape Artist/Stealth and full-speed Acrobatics; take twice for full-speed Stealth and +10-30% miss chance."
 ---
 
 Allies within range of this tactic are granted a +3 competence bonus on Acrobatics, Escape Artist, and Stealth checks, increasing by +1 for every 4 ranks in Diplomacy you possess. Allies benefiting from this tactic may use the Acrobatics skill to move through threatened squares at full speed without penalty. Allies can benefit from your Covert Operations tactic even if they cannot see you.

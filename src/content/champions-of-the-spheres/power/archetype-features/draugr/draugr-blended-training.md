@@ -7,6 +7,7 @@ tags:
 alters:
   - wraith-magic-talents
 mutuallyExclusive: false
+summary: "Take combat talents instead of class-level magic talents, using your casting ability modifier as your practitioner modifier."
 ---
 
 Whenever a draugr would gain a magic talent from his class levels (not the 2 bonus talents gained when first gaining the casting class feature), he may instead choose to gain a combat talent. A draugr uses his casting ability modifier as his practitioner modifier.

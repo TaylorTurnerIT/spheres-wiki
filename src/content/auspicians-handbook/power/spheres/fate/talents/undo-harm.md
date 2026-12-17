@@ -3,6 +3,7 @@ id: "undo-harm"
 name: "Undo Harm"
 tier: basic
 tags: ["consecration"]
+summary: "Create a concentration aura (1 SP: allies only; 1 SP: 1 rd/CL) healing 5 + CL HP/turn of recent damage; take twice (1 SP) to also cure 1 (+1/10 CL) recent conditions."
 ---
 
 While this consecration is in effect, every creature within the area regains 5 hit points plus 1 hit point per caster level at the the beginning of their turn, but only up to the amount of damage they have taken since their last turn and since you created this consecration. If a creature has taken enough damage to kill or destroy them, this consecration has no effect on them. This stacks with fast healing and, as it is a cosmic in origin rather than positive energy, affects non-living creatures such as undead and constructs.

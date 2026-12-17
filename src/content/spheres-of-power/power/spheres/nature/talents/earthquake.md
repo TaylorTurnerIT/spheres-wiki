@@ -3,6 +3,7 @@ id: "earthquake"
 name: "Earthquake"
 tier: advanced
 tags: ["earth", "geomancing"]
+summary: "Spend 3 SP for a 1-round 80-ft. radius earthquake that halts ground movement/attacks, collapses caves/cliffs/structures, and opens fissures or mud."
 ---
 
 **Prerequisites:** Nature sphere, Forge Earth, 15th CL or higher.

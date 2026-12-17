@@ -6,6 +6,7 @@ tags: []
 alters:
   - pf1e-weapon
   - pf1e-armor-proficiencies
+summary: "Gain proficiency with simple weapons and light armor only, altering weapon and armor proficiencies."
 ---
 
 The psychomancer is proficient with simple weapons and light armor only.

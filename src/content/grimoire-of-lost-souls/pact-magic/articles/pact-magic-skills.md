@@ -2,6 +2,7 @@
 id: pact-magic-skills
 name: Pact Magic Skills
 tags: []
+summary: "Expanded skill uses for Bluff, Disguise, Knowledge, and Use Magic Device tailored to concealing and identifying pact magic."
 ---
 
 The following new rules are useful to binders when making skill checks relevant to pact magic.

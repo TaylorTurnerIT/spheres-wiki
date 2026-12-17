@@ -2,6 +2,7 @@
 id: chase-challenges
 name: Chase Challenges
 tags: []
+summary: "Rules, special actions, stat blocks, and design guidelines for running movement-based chase skill challenges."
 ---
 
 Running down enemies or fleeing from powerful foes is a classic fantasy trope, whether one treks across hill and dale or darts between urban alleys and stalls. Chases are powerful transitional encounters that allow the GM an opportunity to create tension, provide exposition, and cause a relocation in scenery and setting.

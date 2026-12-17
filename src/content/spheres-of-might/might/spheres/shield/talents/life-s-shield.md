@@ -3,7 +3,7 @@ id: "life-s-shield"
 name: "Life’s Shield"
 tier: "advanced"
 tags: []
-
+summary: "Free off-turn action against lethal damage (<=0 HP): trigger Sacrificial Shield, keeping enhancement AC (and Soul's Shield saves) for BAB rounds if broken."
 ---
 
 **Prerequisites:** Shield sphere, Sacrificial Shield, base attack bonus +5.

@@ -6,6 +6,7 @@ tags:
   - "function"
   - "fabrication"
   - "utility"
+summary: "Add a +5 DC Tool function acting as a masterwork tool granting a +4 circumstance bonus and temporary skill leverage for a chosen skill."
 ---
 
 You gain the following function:

@@ -3,6 +3,7 @@ id: "reaving-strike"
 name: "Reaving Strike"
 tier: "advanced"
 tags: []
+summary: "With focus, cut fortification by 5% per BAB; expend focus to treat crit/precision immunity and 100%+ fortification as 150%."
 ---
 
 **Prerequisites:** Fencing sphere, base attack bonus +5.

@@ -3,6 +3,7 @@ id: "choking-grasp"
 name: "Choking Grasp"
 tier: advanced
 tags: []
+summary: "Spend 2 SP as a standard action or during Hostile Lift to suffocate a breathing target over three failed Fortitude saves (0 HP, -1 HP, death)."
 ---
 
 **Prerequisites:** Telekinesis Sphere, Telekinetic Crush, 15th CL or higher

@@ -5,6 +5,7 @@ sphere: warp
 dualSphere: mind
 tags: []
 tier: feat
+summary: "Project your mind and up to a heavy load of objects while sleeping into a customizable personal dreamspace cube where you can craft and rest."
 ---
 
 **Prerequisites:** Mind sphere, Warp sphere.

@@ -2,6 +2,7 @@
 id: radiant
 name: Radiant
 tags: []
+summary: "Fey-inspired healing veilweaver base class that forms akashic bonds to absorb allies' ailments and transfer afflictions."
 ---
 
 Radiants were first trained by the fey princess known as the Flowered Queen, back when she was a force of light and goodness throughout the planes, before the death of her son and the betrayal of her confidantes. While the Flowered Queen is no longer the force of benevolent light she once was, her teachings have continued to spread across the planes, with radiants training new disciples in the use of her powerful healing and defensive techniques, alongside mastery of akashic veils that emulate the powers of the fey, nature, and light. The radiant is a healer who can use her mastery of essence to literally pull sickness and disease out of her allies, attacking it with her own supernaturally enhanced constitution. While the radiant's primary role is to serve as a healer for her group, she also excels at buffing and protecting her allies, and can even learn to transfer illnesses and ailments from her allies to her enemies.

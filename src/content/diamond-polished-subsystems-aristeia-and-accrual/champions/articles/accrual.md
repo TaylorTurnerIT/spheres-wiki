@@ -2,6 +2,7 @@
 id: "accrual"
 name: "Accrual"
 tags: []
+summary: "Optional subsystem trading permanent character penalties for dramatic momentary boons, revising Aristeia."
 ---
 
 <sup>These rules are from [Diamond-Polished Subsystems: Aristeia and Accrual](https://www.drivethrurpg.com/en/product/474496) by Diamond Recreational Studios</sup>

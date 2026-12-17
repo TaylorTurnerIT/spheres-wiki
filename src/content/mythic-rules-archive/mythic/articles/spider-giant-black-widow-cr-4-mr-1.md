@@ -2,6 +2,7 @@
 id: spider-giant-black-widow-cr-4-mr-1
 name: Spider, Giant Black Widow (CR 4/MR 1)
 tags: []
+summary: "Stat block for a CR 4, MR 1 large mythic vermin with poison, webs, and entrap abilities."
 ---
 
 This long-legged spider has a huge, glossy black abdomen, marked on the underside with the shape of a crimson hourglass.

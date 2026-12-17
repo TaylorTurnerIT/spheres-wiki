@@ -10,6 +10,7 @@ replaces:
   - pf1e-replaced-by-other-archetypes
 tags:
   - extraordinary
+summary: "Grants a combat sphere at 3rd level and every 5 levels using class level as effective BAB for effects, or a talent and +1 attack/DC if chosen again."
 ---
 
 From the whispers of the spirits and remnants of past emotion and memory, the martial spiritualist learns to better harness their physical potentials. At 3rd level and every 5 levels thereafter, the martial spiritualist chooses one combat sphere. The spiritualist gains that sphere as a bonus combat sphere and uses her spiritualist level in place of her base attack bonus for the purposes of that sphere's effects, but not for attacks made with talents from that sphere. This stacks normally with base attack bonus gained from other sources.

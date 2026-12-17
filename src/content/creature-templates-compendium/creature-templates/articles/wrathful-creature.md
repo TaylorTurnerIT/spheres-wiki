@@ -2,6 +2,7 @@
 id: wrathful-creature
 name: Wrathful Creature (CR +1)
 tags: []
+summary: "CR +1 acquired template transforming vengeful creatures into scarred avatars obsessed with a chosen foe."
 ---
 
 Hatred and anger have such power that they sometimes transform a creature into a personification of self-destruction, violence, and hate, provoking blood feuds that last for centuries. These creatures often put their revenge before anything else, acting with great impatience, and never waiting on the forces of law and order to enact any kind of justice as they see that brand of justice as a pale shadow of what their foe deserves.

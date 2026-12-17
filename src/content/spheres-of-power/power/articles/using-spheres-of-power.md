@@ -2,6 +2,7 @@
 id: "using-spheres-of-power"
 name: "Using Spheres of Power"
 tags: []
+summary: "Original Spheres of Power core mechanics guide covering magic talents, caster level, spell points, MSB, and MSD."
 ---
 
 **Wiki Note:** If you're new to Spheres of Power, we recommend reading everything on this page. This part of the site introduces the mechanics of the system and defines the various things you'll see on the class pages, including things like how you can spend your Magic Talents, what your saving throws are, how to calculate the number of Spell Points you get, and how Caster Level works with Spheres of Power. For more help, see [How to Build a Spherecaster](@power:article:how-to-build-spherecaster).

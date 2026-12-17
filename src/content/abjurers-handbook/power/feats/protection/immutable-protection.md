@@ -5,6 +5,7 @@ sphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "Gain a +4 insight bonus to MSB and MSD for magical skill checks made by your wards, including casting and dispel or repress attempts."
 ---
 
 **Prerequisites:** Protection sphere.

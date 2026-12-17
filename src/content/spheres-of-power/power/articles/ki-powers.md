@@ -2,6 +2,7 @@
 id: "ki-powers"
 name: "Ki Powers"
 tags: []
+summary: "Original Spheres of Power ki powers for monks and ki users, including Extra Magic Talent and healing denial."
 ---
 
 The following are new Ki Powers that can be selected by any character with the appropriate class feature.

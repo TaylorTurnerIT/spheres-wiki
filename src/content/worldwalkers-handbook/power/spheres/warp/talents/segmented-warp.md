@@ -3,6 +3,7 @@ id: "segmented-warp"
 name: "Segmented Warp"
 tier: basic
 tags: []
+summary: "Spend 1 SP to split your self-teleport into two teleports totaling your max range, taking one remaining action between them."
 ---
 
 You may spend a spell point to split a teleport in two. You cast a single teleport on yourself and pay any spell point costs once, but may teleport yourself twice in quick succession. Between these two teleports you may only take one action of any kind you have remaining. Casting the second teleport does not require a second action, but provokes an attack of opportunity regardless (though you may cast defensively or use other methods to protect yourself from such attacks). The total distance covered by both teleports cannot be longer than the maximum range of the initial teleport. If your second teleport is disrupted by an attack of opportunity or other means, it is lost.

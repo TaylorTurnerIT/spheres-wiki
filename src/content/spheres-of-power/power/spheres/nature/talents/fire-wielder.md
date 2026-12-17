@@ -3,6 +3,7 @@ id: "fire-wielder"
 name: "Fire Wielder"
 tier: basic
 tags: ["fire"]
+summary: "Wrap Create Fire around your hands to deal extra fire damage on armed unarmed strikes, or around your body as a mantle damaging adjacent creatures."
 ---
 
 When using the create fire geomancing ability, you may encompass the fire around yourself. This accomplishes one of the two following feats:

@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Increase your next poison's save DC by +2 per 500 gp value (minimum +1) after ingesting another poison."
 ---
 
 You are not only nourished by drinking poisons other than your own, your venom becomes more potent as well.

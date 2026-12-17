@@ -2,6 +2,7 @@
 id: casting-packages
 name: Casting Packages
 tags: []
+summary: "Unofficial wiki guidelines and thematic talent packages for quickly converting NPCs and monsters into spherecasters."
 ---
 
 **Wiki Note:** These are not official rules. Instead, they're a quick-and-dirty way to grant casting powers to NPCs and creatures when you either don't have the time or just don't want to do a full rebuild.

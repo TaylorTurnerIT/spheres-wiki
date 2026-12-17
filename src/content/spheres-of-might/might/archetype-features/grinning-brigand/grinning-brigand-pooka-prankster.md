@@ -6,6 +6,7 @@ level: 8
 replaces:
   - pf1e-improved-uncanny-dodge
 tags: []
+summary: "Grants Improved Familiar for a pooka at 8th level, able to swap HD feats for combat talents and shift forms as a full-round or move action."
 ---
 
 At 8th level the grinning brigand's familiar reveals its true form. She gains the Improved Familiar feat and must select a pooka (see below), regardless of her alignment. Its Charisma score remains equal to 5 + the grinning brigand's level. It may replace either or both of the feats it gains from its Hit Dice with Extra Combat Talent, choosing talents from the Alchemy, Athletics, Barroom, Equipment, Fencing, Gladiator, or Scoundrel spheres.

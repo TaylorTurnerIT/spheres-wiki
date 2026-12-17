@@ -8,6 +8,7 @@ replaces:
   - pf1e-but-may-be-altered
   - pf1e-replaced-by-other-archetypes
 tags: []
+summary: "Bind 2 relics (+1 per 4 levels; 1 active at a time) granting implement powers, base talents, and swappable talents from 5th level, replacing implements."
 ---
 
 The reliquary keeper is a protector of rare and precious objects, known as relics, and is able to draw the innate history and magical energies from them. At 1st level, the reliquary keeper chooses two objects to treat as relics. After this choice has been made, it cannot be changed. At 4th level, and every 4 levels thereafter, the reliquary keeper chooses one additional object to treat as a relic. If the relic is a weapon, armor, or shield, the reliquary keeper must be proficient with them to gain their benefits.

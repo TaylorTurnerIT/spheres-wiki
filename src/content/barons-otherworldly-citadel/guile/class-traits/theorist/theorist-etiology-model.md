@@ -3,6 +3,7 @@ id: "theorist-etiology-model"
 name: "Etiology Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 1-6 full runs; spend all (free) for 1+1/6-extra-dice qualifying talents for 1 round, and add theory bonus to MSC vs. MSD."
 ---
 
 All magic can be traced back to a single origin which you seek to understand

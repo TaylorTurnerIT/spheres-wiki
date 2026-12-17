@@ -4,6 +4,7 @@ name: "Fixer"
 tier: "base"
 tags:
   - "package"
+summary: "Trade trinket, cobbled creation, and your bonus function talent to gain Field Repair and Meticulous Upkeep."
 ---
 
 *Sometimes it's easier to fix something than to start from scratch.*

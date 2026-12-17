@@ -4,6 +4,7 @@ name: "Death Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Deal half level negative energy and gain temp HP on attacks as an imbue, or reanimate 1 target as a move action or 1 per link as a full-round action."
 ---
 
 **Vampiric Blade (imbue):** The prodigy adds half her class level to damage rolls as negative energy damage when making an attack action. When this damage is dealt, the prodigy gains a number of temporary hit points equal to the negative energy damage inflicted. These temporary hit points stack with themselves up to twice the prodigy's class level.

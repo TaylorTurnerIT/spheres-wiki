@@ -5,6 +5,7 @@ level: 3
 tags: []
 replaces:
   - blacksmith-artisan-savant
+summary: "Add an extra flourish or trinket function at 3rd level, plus Craft unchained skill unlocks and a swappable Artifice talent at 5th."
 ---
 
 At 3rd level, the artificer can apply an additional flourish to an object, or an additional function to a trinket he creates.

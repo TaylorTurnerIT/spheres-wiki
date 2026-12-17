@@ -8,6 +8,7 @@ replaces:
   - commander-logistic-specialty
 tags:
   - supernatural
+summary: "Gain skald raging song for 3 plus Charisma modifier rounds per day plus 2 per level, accelerating to move at 7th and swift at 13th level."
 ---
 
 A braveheart gains the raging song class feature, which functions as the skald class feature.

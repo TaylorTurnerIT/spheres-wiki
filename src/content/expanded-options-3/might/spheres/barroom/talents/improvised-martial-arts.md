@@ -4,6 +4,7 @@ name: "Improvised Martial Arts"
 tier: "basic"
 tags:
   - "stance"
+summary: "In this stance, treat improvised melee attacks as unarmed strikes, and once per turn break an adjacent weapon + spend an AoO for a free unarmed attack."
 ---
 
 While in this stance, you may treat melee attacks with improvised weapons as unarmed strikes for the purpose of how much damage they deal and interactions with abilities which require an unarmed strike.

@@ -2,6 +2,7 @@
 id: akashic-reference-materials
 name: Akashic Reference Materials
 tags: []
+summary: "Miscellaneous Akashic Mysteries rules introducing the akashic and daeva creature subtypes and their shared traits."
 ---
 
 The following are miscellaneous rules associated with the Akashic Mysteries.

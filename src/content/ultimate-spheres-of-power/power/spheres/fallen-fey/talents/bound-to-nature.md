@@ -3,6 +3,7 @@ id: "bound-to-nature"
 name: "Bound To Nature"
 tier: advanced
 tags: ["fey-blessing"]
+summary: "Reincarnates you on your next turn if slain (once per week) with 1 negative level and lost SP/slots, rolling an MSC against anti-reincarnation effects."
 ---
 
 **Prerequisites:** Fallen Fey sphere, caster level 10th.

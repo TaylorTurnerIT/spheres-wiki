@@ -4,6 +4,7 @@ name: "Circumvent Technology"
 tier: "basic"
 tags:
   - "approach"
+summary: "Swift-action approach disarms tech as Technologist; spend 1 leverage as an immediate action to evade detectors (1 min/Stealth rank) or tech traps."
 ---
 
 Adopting this approach is a swift action. While you maintain this approach, you can use Disable Device to disarm technological devices (such as Tinker sphere gizmos, etc.) as if you had the Technologist feat. If a *detector* or similar effect would detect you or if your movement would trigger a technological trap (including Tinker sphere Countermeasures) and you were aware of the *detector* or trap, you can spend 1 use of skill leverage as an immediate action to attempt to avoid its notice.

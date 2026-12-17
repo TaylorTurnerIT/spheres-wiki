@@ -3,6 +3,7 @@ id: about
 name: "About"
 type: article
 tags: []
+summary: "Introduces Spheres Wiki, its four Pathfinder 1e Spheres systems, content preferences, and licensing."
 ---
 
 ## What Is Spheres Wiki?

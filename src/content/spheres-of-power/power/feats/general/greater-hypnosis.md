@@ -3,6 +3,7 @@ id: "greater-hypnosis"
 name: "Greater Hypnosis"
 tags: ["general"]
 tier: feat
+summary: "Increase the range of your hypnotism class feature from close range to medium range."
 ---
 
 **Prerequisite:** Hypnotism class feature.

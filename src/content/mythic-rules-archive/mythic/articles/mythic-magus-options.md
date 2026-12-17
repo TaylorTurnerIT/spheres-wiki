@@ -2,6 +2,7 @@
 id: mythic-magus-options
 name: Mythic Magus Options
 tags: []
+summary: "Eighteen mythic class feature options for magi, upgrading arcane pool, spell combat, spellstrike, arcana, and armor training."
 ---
 
 The mythic magus is a cunning combatant and spectacular spellcaster.
@@ -66,7 +67,7 @@ The magus can use the empowered magic ability an additional number of times per 
 
 #### Mythic Familiar
 
-The magus gains a mythic familiar, as [the option](http://spheresofpower.wikidot.com/mythic-wizard-options#toc5) for the mythic arcane bond wizard class feature.
+The magus gains a mythic familiar, as [the option](/mythic/articles/mythic-wizard-options/#mythic-familiar) for the mythic arcane bond wizard class feature.
 
 #### Mythic Hasted Assault
 

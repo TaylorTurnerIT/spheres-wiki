@@ -2,6 +2,7 @@
 id: the-herb-log
 name: The Herb Log
 tags: []
+summary: "Establishes herbalism plant rules and catalogs herbs, fruits, and fungi with their mechanics."
 ---
 
 ## Herb Rules

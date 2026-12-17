@@ -4,6 +4,7 @@ name: "Vampiric Heritage"
 archetypeId: "bloodscarred"
 level: 1
 tags: []
+summary: "Grants scaling vampiric traits across levels: undead divination, a Con-damaging bite, climb speed, darkvision, mist form, and daily domination."
 ---
 
 As the bloodscarred increases in power, his vampiric heritage manifests itself more strongly. The bloodscarred gains the following abilities at the indicated levels:

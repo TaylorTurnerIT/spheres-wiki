@@ -3,6 +3,7 @@ id: "nanocyte-nanite-array"
 name: "Nanite Array"
 level: 1
 tags: ["extraordinary"]
+summary: "Move action (swift/immediate for 1 SP) forms a cloud (10-ft step; 1 SP for concealment) or sheath (+Reflex/skills; 1 SP for level temp HP) array."
 ---
 
 At 1st level, the nanocyte's body becomes host to an array of nanomachines which can take the form of either a cloud or a sheath. The nanocyte may cause her nanites to assume either array as a move action, or as a swift or immediate action by spending a spell point. The nanites can only assume one array at a time, and the nanocyte may dismiss an array as a move action. The nanites maintain their array until the nanocyte directs them into a different array, she falls unconscious, or she ends her turn more than 10 feet from the array.

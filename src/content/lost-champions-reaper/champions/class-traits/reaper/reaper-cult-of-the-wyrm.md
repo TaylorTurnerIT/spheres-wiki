@@ -3,6 +3,7 @@ id: "reaper-cult-of-the-wyrm"
 name: "Cult of the Wyrm"
 featureId: "reaper-reaper-cult"
 tags: []
+summary: "Gain dragon prey, energy resistance with natural armor, a 2-SP breath weapon, fear aura, 2-SP Wyrm Spirit Mantle, and half-dragon apotheosis."
 ---
 
 None embody regal power like dragons, natural tyrants who rule through raw potency. Such strength is intoxicating, and the promise of such terrible prowess calls for subservience and assimilation. The wyrm's heart is strong, and you must resist its seductive might.

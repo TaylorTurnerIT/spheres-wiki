@@ -3,6 +3,7 @@ id: "kingking-self-assurance"
 name: "Self-Assurance"
 featureId: "kingking-noble-assent"
 tags: []
+summary: "Projects a 30-ft. aura (+2+1/3 levels) switchable 1/round as a free action to buff ally saves or penalize foe saves, plus mental/mind-affecting immunity at 10th."
 ---
 
 *No great deed or badge of honor granted you the right to rule. You bore yourself with an air of self determinative nobility that others must be taught. Your followers, the people that surrounded you and supported you to claim your throne, could tell you were meant to lead. Charisma to the noblest degree, for you are the self-made king.*

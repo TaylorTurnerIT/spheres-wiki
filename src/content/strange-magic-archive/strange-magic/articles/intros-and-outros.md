@@ -2,6 +2,7 @@
 id: intros-and-outros
 name: Intros And Outros
 tags: []
+summary: "Catalogs intro and outro compositions for breakdancers, cantors, harmonicists, and maestros."
 ---
 
 All compositions used by the harmonicist that are not harmonicist exclusive use the following labels:

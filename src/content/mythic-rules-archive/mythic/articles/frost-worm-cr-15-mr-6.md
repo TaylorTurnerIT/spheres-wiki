@@ -2,6 +2,7 @@
 id: frost-worm-cr-15-mr-6
 name: Frost Worm (CR 15/MR 6)
 tags: []
+summary: "Statblock and special abilities for a CR 15/MR 6 mythic Huge cold magical beast with avalanche call."
 ---
 
 This immense white worm has a single circular eye in the center of its head. Wisps of icy fog waft up from between its mandibles.

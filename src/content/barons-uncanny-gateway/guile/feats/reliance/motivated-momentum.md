@@ -5,8 +5,7 @@ sphere: war
 tags:
   - reliance
 tier: feat
-summary: Allow allies within 30 feet to spend Reliance Points as though they
-  were War sphere momentum points.
+summary: "Allow allies within 30 feet to spend Reliance Points as if they were momentum points."
 ---
 
 **Prerequisites:** War Sphere

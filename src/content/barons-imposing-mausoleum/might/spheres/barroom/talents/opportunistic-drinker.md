@@ -3,6 +3,7 @@ id: "opportunistic-drinker"
 name: "Opportunistic Drinker"
 tier: "advanced"
 tags: []
+summary: "Retrieve and drink alcohol, an elixir, or a potion without AoOs instead of making a free, immediate, or AoO attack."
 ---
 
 **Prerequisites:** Barroom Sphere

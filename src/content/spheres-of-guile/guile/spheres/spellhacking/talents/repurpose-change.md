@@ -4,6 +4,7 @@ name: "Repurpose Change"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack a physical-change effect (CL <= ranks) for 1 rd/rank into +20 ft (+5 ft/3 excess CL) speed or 1d4 claws, scaling at 5/10/15 ranks and CL to 2-4 options."
 ---
 
 **Target:** A magic item or magical effect with caster level no greater than the ranks in the associated skill you possess which physically changes a creature

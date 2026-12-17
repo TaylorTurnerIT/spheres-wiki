@@ -3,6 +3,7 @@ id: "dust-to-dust"
 name: "Dust To Dust"
 tier: "advanced"
 tags: []
+summary: "On attack actions vs unaware scouted foes, ignore crit/precision immunity, maximize precision on crits, and turn 0-HP targets to silent dust (Fort negates; 24h immunity)."
 ---
 
 **Prerequisites:** Scout Sphere (Deadly Strike), Stealth 10 ranks.

@@ -2,6 +2,7 @@
 id: "magical-items"
 name: "Magical Items"
 tags: []
+summary: "Ultimate Spheres of Power rules for talent-based item creation, crafting traditions, and intelligent items."
 ---
 
 Whether the party is searching for a powerful artifact or brewing potions before an adventure, magical items are an integral part of virtually all fantasy campaigns.

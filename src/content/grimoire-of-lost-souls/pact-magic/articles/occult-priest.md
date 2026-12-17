@@ -2,6 +2,7 @@
 id: occult-priest
 name: Occult Priest (Cleric Archetype)
 tags: []
+summary: "Cleric archetype for Occult-domain deities that gains constellation-restricted pact magic up to 6th-level spirits."
 ---
 
 **Deity:** If an occult priest worships a deity, she must worship a deity with the Occult domain.

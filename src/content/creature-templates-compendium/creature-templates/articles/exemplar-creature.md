@@ -2,6 +2,7 @@
 id: exemplar-creature
 name: Exemplar Creature (CR +3)
 tags: []
+summary: "CR +3 template for legendary or divinely chosen paragons that boost the numeric values of special qualities."
 ---
 
 In a world of fantasy, belief has power; the superstitions of the common folk can imbue creatures with powers beyond what they would normally possess, born out of their own myths and legends. Others are simple born with this power, and their legend is pure truth. Occasionally a deity may grant a particularly favored servant these powers as a reward. At other times, a god may create such creature because it needs a favored servant but cannot find a worthy worshiper among its flock. These are the Exemplar Creatures. An exemplar creature resembles a perfect specimen of its kind, but it has an unmistakably mark that sets it apart from those of its kin, a scar, unusual eyes, or unique coloration.

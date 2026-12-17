@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-creation"
 name: "Creation Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Extend concentrated creations by 1/2 level rounds, create 1 lb/level gear as a standard action 3 + mod/day, and alter at Close range at 8th level."
 ---
 
 **Creator's Focus (Su):** Whenever you maintain an object you have created with the Creation sphere through concentration, that creation remains a number of additional rounds equal to 1/2 your incanter level after you stop maintaining concentration (minimum +1 round). At 20th level, you can make one creation permanent without concentrating or spending additional spell points. You can have no more than one creation made permanent in this way at one time. If you designate another creation as permanent, the previous permanent creation ends.

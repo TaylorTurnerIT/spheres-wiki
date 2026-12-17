@@ -2,6 +2,7 @@
 id: void-domain
 name: Void Domain
 tags: []
+summary: "Cleric domain granting mind-affecting resistance and swift-action confusion on failed Will saves."
 ---
 
 This domain previously appeared in Pathfinder Roleplaying Game: Bestiary 4.

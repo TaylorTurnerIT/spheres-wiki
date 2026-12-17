@@ -6,6 +6,7 @@ level: 2
 replaces:
   - "soul-weaver-blessingblight"
 tags: ["supernatural"]
+summary: "Touches targets to deal or heal undead 1d6 negative energy per 2 levels (1/2 level + Cha uses/day, swift on self), or spends 2 uses to channel."
 ---
 
 Beginning at 2nd level, a lichling may touch a target and fill it with negative energy.

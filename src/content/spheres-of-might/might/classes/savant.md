@@ -36,6 +36,7 @@ classSkills:
   - Profession
   - Sense Motive
   - Swim
+description: "Unpredictable Thaumaturge variant with an innate grasp of bodily mechanics and a knack for copying new skills."
 ---
 
 **Wiki Note:** The Savant is technically an archetype of the [Thaumaturge](@power:class:thaumaturge). However, because it changes practically everything of its base class (up to, and including, its base attack bonus and saving throws), it is *functionally* a separate class in its own right and is included here for ease of play. The Savant still qualifies for any feats that have Thaumaturge as a prerequisite, assuming they meet the other prerequisites.

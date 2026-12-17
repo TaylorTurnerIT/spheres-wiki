@@ -4,7 +4,7 @@ name: "Call Beast"
 tier: "advanced"
 tags:
   - "utility"
-
+summary: "Call all animal allies within 1 mile per Handle Animal rank (same plane at 10 ranks) as a swift action, causing them to travel to you at best speed."
 ---
 
 **Prerequisites:** Beastmastery sphere.

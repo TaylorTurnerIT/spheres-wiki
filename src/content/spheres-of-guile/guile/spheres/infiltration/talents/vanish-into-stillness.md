@@ -3,6 +3,7 @@ id: "vanish-into-stillness"
 name: "Vanish Into Stillness"
 tier: "advanced"
 tags: []
+summary: "While in Traceless Presence, keep Stealth without cover or concealment, and never need cover/concealment vs confused, dazed, dazzled, stunned, or disoriented foes."
 ---
 
 **Prerequisites:** Stealth 10 ranks, Infiltration sphere (Traceless Presence (exceptional)).

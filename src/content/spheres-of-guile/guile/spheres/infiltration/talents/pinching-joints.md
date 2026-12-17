@@ -4,6 +4,7 @@ name: "Pinching Joints"
 tier: "basic"
 tags:
   - "sabotage"
+summary: "Sabotage (DC 20) makes armor deal half associated ranks (min 1, doubled for medium/heavy) bludgeoning per 5 ft moved until a standard action adjusts it."
 ---
 
 **Target:** armor

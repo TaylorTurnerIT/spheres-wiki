@@ -7,6 +7,7 @@ alters:
   - blacksmith-thunderous-blows
 tags:
   - extraordinary
+summary: "Delays thunderous blows bonus damage to 3rd level (except vs cold iron DR/objects), trading it for a special attack-action sunder that reduces target DR."
 ---
 
 The disciple of Goibniu's thunderous blows do not normally deal extra damage until 3rd level, at which point they deal 1d6 additional damage. This damage increases by 1d6 at 6th level and every three levels thereafter. Against creatures with damage reduction overcome by cold iron and objects made of cold iron they instead deal the normal amount of extra damage.

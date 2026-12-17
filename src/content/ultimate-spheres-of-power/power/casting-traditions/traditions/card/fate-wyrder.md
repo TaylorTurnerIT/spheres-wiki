@@ -16,5 +16,6 @@ choiceSelections:
 notes:
   - "+1 spell point"
   - "+1 per 2 levels in casting classes"
+summary: "Uses Int, Wis, or Cha with Card Casting (Bleeding Hand x2, Lifebound Deck, Tight Hand), gaining Handblood's Advantage and +1 SP (+1 per 2 levels)."
 ---
 Fate wyrders draw from a collection of esoteric abilities guided by fortune, gambling with their abilities and scarcely wasting an opportunity to leverage their magical potency.

@@ -4,6 +4,7 @@ name: "Invigorating Words"
 tier: "advanced"
 tags:
   - "supernatural"
+summary: "Make inspiring lyrics heal 1d12 HP initially and 1d12 (+1d12/4 ranks) when expended, usable up to operative modifier times per day per target."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Performance sphere (lyric) package.

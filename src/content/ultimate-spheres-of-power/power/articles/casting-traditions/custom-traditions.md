@@ -2,6 +2,7 @@
 id: custom-traditions
 name: "Custom Traditions"
 type: "article"
+summary: "Guidelines and sample traditions for building custom casting traditions from drawbacks and boons."
 ---
 
 ## Custom Traditions

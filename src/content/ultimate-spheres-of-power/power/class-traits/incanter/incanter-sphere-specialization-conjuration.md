@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-conjuration"
 name: "Conjuration Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Extend concentrated companions by 1/2 level rounds (3rd), emit a 30-ft banishment aura (Will save, 8th), and mirror-summon 1/day (20th)."
 ---
 
 **Summoner's Charm (Su):** At 3rd level, whenever the incanter summons a companion from the Conjuration sphere and maintain its presence through concentration, the companion remains for a number of rounds after he ceases concentrating equal to 1/2 his incanter level (minimum 1) before disappearing.

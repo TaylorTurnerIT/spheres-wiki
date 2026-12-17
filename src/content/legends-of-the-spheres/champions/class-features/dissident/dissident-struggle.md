@@ -3,6 +3,7 @@ id: "dissident-struggle"
 name: "Struggle (Ex)"
 level: 1
 tags: []
+summary: "Establishes a 7-stage two-sided struggle shifting up to 1/minute via invocations or significant events to determine attunement."
 ---
 
 *At the heart of every dissident is an inner battle between two forces, a war that she wages constantly.*

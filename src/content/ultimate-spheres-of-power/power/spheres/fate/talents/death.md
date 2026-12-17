@@ -4,6 +4,7 @@ name: Death
 tier: advanced
 tags:
   - motif
+summary: "Spend 2 SP for a motif giving other discharged motifs a 50% chance to persist; discharge to immediately activate another known motif for the remaining time."
 ---
 
 **Prerequisites:** Fate sphere (one (motif) talent), caster level 5th.

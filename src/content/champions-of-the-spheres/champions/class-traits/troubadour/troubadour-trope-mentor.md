@@ -4,6 +4,7 @@ name: "Mentor Trope"
 className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
+summary: "Gain caster level equal to troubadour level, or gain a bonus magic sphere using level + 1 as caster level."
 ---
 
 The mentor is the possessor of wisdom who guides the other characters through the story. Commonly priests or old wizards, mentors are the ones most likely to possess secret knowledge or magic, which they employ to help the story resolve itself in the best way possible.

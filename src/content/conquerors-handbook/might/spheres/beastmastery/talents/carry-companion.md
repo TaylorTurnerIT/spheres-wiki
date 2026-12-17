@@ -4,6 +4,7 @@ name: "Carry Companion"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Touch a willing animal ally as a standard action to turn it and its gear into a tiny stone figurine, or speak a command word to restore it."
 ---
 
 **Prerequisite:** Beastmastery sphere.

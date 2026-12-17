@@ -3,6 +3,7 @@ id: "taskmaster-taskmaster-armiger-prowesses"
 name: "Taskmaster Armiger Prowesses"
 level: 1
 tags: []
+summary: "Adds exclusive prowesses: Artificial Assistance (installing AI in task center), High-Complexity Pathways (Magitech Properties overclock), and Renewable Energy."
 ---
 
 **Note**: The taskmaster armiger does not possess weapons to customize; many armiger prowess options that allow the armiger to customize a new type of weapon may not function normally for the taskmaster.

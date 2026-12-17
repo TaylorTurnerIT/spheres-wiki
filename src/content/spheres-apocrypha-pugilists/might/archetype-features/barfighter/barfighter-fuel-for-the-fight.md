@@ -7,6 +7,7 @@ alters:
   - striker-tension
 tags:
   - extraordinary
+summary: "Gain 1 tension whenever you start your turn drunk or gain the drunk status, replacing maneuvering momentum."
 ---
 
 The barfighter can gain tension in the following ways:

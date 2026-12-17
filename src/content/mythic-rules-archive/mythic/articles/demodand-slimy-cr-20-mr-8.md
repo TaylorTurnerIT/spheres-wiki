@@ -2,6 +2,7 @@
 id: demodand-slimy-cr-20-mr-8
 name: Demodand, Slimy (CR 20/MR 8)
 tags: []
+summary: "Statblock and special abilities for a CR 20/MR 8 mythic chaotic evil outsider with acid claws and stench."
 ---
 
 This muscular, frog-headed humanoid has tattered flesh hanging from its bat-like wings and is covered in a viscous slime.

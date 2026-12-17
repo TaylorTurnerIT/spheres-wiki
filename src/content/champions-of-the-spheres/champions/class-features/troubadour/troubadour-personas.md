@@ -3,6 +3,7 @@ id: "troubadour-personas"
 name: "Personas (Ex)"
 level: 1
 tags: []
+summary: "Maintains 2 alternate personas (+1 per 5 levels), preparing in 10 min to switch as a 1/round free action and blocking Knowledge/scrying across identities."
 ---
 
 A troubadour is an expert actor, who not only can appear to become someone different, but with practice and dedication can begin to think and act like them as well. For all intents and purposes, when the troubadour adapts a persona, he becomes another person entirely. A troubadour can only adopt one persona at a time.

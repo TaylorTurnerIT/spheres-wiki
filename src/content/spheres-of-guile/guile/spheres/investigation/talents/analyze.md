@@ -3,6 +3,7 @@ id: "analyze"
 name: "Analyze"
 tier: "base"
 tags: []
+summary: "Analyze a visible target in close range as a swift action for simple/flawed info, or standard action (+skill leverage/outwit) for detailed info."
 ---
 
 As a swift action, you can analyze a creature, object, or area that you can see within close range, choosing an (analyze) talent and attempting a skill check using any of the talent’s analyze skills against a DC (or opposed check) as listed within the talent. If you succeed, you gain a simple analysis from the target, whereas if you fail, you gain a flawed analysis. A flawed analysis yields similar information to a simple analysis, but fundamentally flawed—it might be inconsistent, mostly false with a hint of truth, or an exaggeration or understatement.

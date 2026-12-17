@@ -3,6 +3,7 @@ id: "integrate-item"
 name: "Integrate Item"
 tier: advanced
 tags: ["alter"]
+summary: "Alters an item to hold a magic item, rod, staff, or wand inside it, letting the wielder use it and apply the host item's attack bonuses and reach."
 ---
 
 **Prerequisites:** Creation Sphere (Potent Alteration), caster level 5th

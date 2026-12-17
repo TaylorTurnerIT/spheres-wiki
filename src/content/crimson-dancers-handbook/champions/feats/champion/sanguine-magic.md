@@ -6,7 +6,7 @@ tags:
   - champion
   - combat
 tier: feat
-summary: "You do not provoke attacks of opportunity from bleeding opponents when using spells or sphere effects, and can apply your blooded strike and a (bleed) talent when using your Bleeding Wounds ghost strike or Bleed (quicken) ability."
+summary: "Avoid provoking from bleeding foes when casting, and apply blooded strike and a bleed talent with Bleeding Wounds or Bleed (quicken)."
 ---
 **Prerequisites:** Duelist sphere (one (bleed) talent); Blood sphere (Hemorrhage) or Death sphere (Bleeding Wounds (ghost strike)).
 

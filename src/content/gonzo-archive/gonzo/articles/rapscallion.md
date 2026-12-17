@@ -2,6 +2,7 @@
 id: rapscallion
 name: Rapscallion
 tags: []
+summary: "Failed battle butler archetype immune to emotional magic and trained in dirty tricks and uncivilized combat."
 ---
 
 Not all battle butlers survive their mental conditioning intact. Sometimes it goes wrong and breaks the mind it was meant to tame. "Rapscallions", as they are called, are the failed servants who are often tossed to the dirty dark world where they must fend for themselves.

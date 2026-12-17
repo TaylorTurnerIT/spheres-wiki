@@ -4,6 +4,7 @@ name: "Hallucinatory Miasma"
 tier: "advanced"
 tags:
   - "aroma"
+summary: "Aroma (3 herbs, 10 min) confuses creatures in area plus 1 min (Fort negates, 24-hr immunity on save), plus twists."
 ---
 
 **Prerequisites:** Herbalism sphere, associated skill 5 ranks.

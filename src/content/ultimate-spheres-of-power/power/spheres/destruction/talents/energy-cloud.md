@@ -3,6 +3,7 @@ id: "energy-cloud"
 name: "Energy Cloud"
 tier: advanced
 tags: ["blast-shape"]
+summary: "Spend 3 SP for a 10 ft + 5 ft/5 CL fog cloud (1 min/CL) moved as a move action, dealing blast damage at turn start (Fortitude half)."
 ---
 
 **Prerequisites:** Destruction sphere, caster level 10th.

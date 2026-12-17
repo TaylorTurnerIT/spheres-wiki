@@ -3,7 +3,7 @@ id: "manifold-grip"
 name: "Manifold Grip"
 tier: "advanced"
 tags: []
-
+summary: "Wield two-handed melee weapons in three or more hands, adding +1/2 Strength modifier to damage per extra hand."
 ---
 
 **Prerequisite:** Equipment sphere.

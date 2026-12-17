@@ -3,6 +3,7 @@ id: "mind-limb"
 name: "Mind Limb"
 tags: ["protokinesis"]
 tier: feat
+summary: "Gain a telekinetic limb that performs non-offensive object manipulation as a swift action, though it cannot wield weapons, shields, or magic items."
 ---
 
 **Prerequisites:** Telekinesis Sphere

@@ -3,6 +3,7 @@ id: "hurricane-twist"
 name: "Hurricane Twist"
 tier: "advanced"
 tags: []
+summary: "Use Cyclone Cut as a full-round action to also increase wind severity in the area by 1 step (+1/5 BAB past +10, max 6) until your next turn, immune to it."
 ---
 
 **Prerequisites:** Dual Wielding sphere (Cyclone Cut), base attack bonus +10.

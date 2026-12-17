@@ -3,6 +3,7 @@ id: "flaming-riastrad"
 name: "Flaming Ríastrad"
 tier: "advanced"
 tags: []
+summary: "Ignore environmental heat fatigue and radiate a scaling heat aura within reach while berserking or raging, counting BAB as MSB for control weather."
 ---
 
 **Prerequisite:** Berserker sphere.

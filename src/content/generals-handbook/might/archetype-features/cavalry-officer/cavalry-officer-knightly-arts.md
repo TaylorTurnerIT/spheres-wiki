@@ -10,6 +10,7 @@ replaces:
   - pf1e-master-tactician
 tags:
   - extraordinary
+summary: "Gain Leadership (cohort) and Guardian (challenge) at 1st level, plus a teamwork feat shared with cohorts within 25 feet + 5 feet/2 levels (+1 shared at 9th and 17th)."
 ---
 
 The cavalry officer gains the Leadership sphere selecting the (cohort) package, and the Guardian sphere selecting the (challenge) package as bonus talents at 1st level. If the cavalry officer possesses one of these spheres but not the corresponding package, he gains Expanded Leadership or Expanded Guardian to gain the package. If the cavalry officer already possesses one of these packages, he may instead select a talent he qualifies for from the corresponding sphere in its place.

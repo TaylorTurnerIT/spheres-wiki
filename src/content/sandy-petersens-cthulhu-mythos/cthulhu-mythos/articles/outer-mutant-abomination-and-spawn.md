@@ -2,6 +2,7 @@
 id: outer-mutant-abomination-and-spawn
 name: Outer Mutant, Abomination, And Spawn
 tags: []
+summary: "Outer mutant template and staged stat blocks (CR 4, 10, 17) for mortals warped by Outer God exposure."
 ---
 
 ## Children of the Outer Gods

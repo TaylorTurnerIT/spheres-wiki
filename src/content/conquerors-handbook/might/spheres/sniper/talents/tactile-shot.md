@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "snipe"
   - "utility"
+summary: "Make a deadly shot (optionally no damage) to steal/drop items, open/close doors, trigger levers, light/douse flames, or improve Trap Technician."
 ---
 
 When performing a deadly shot with this talent, you may choose to deal no damage. Your attacks allow you to manipulate objects in precise ways. An unattended object has an AC equal to 3 + the object’s size modifier (minimum +0) + its hardness. If the object is attended, the deadly shot resolves against the possessing creature’s AC as normal. You may use the following options with this deadly shot:

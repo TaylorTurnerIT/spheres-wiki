@@ -2,6 +2,7 @@
 id: cuazaj
 name: Cuazaj
 tags: []
+summary: "Playable small half-silicon draconic race from Skybourne with breezeflight, lightning abilities, and Dragon Mimic archetype."
 ---
 
 **Physical Description:** Cuazaj stand at about 2 feet to 2 1/2 feet tall with a wingspan of slightly more than 3 feet, weighing between 30 and 50 pounds (while not in breezeflight). Of the many races, the mercurial luster or gritty blue hue of these draconic beings' ethereal scales make them stand out in a crowd, instantly recognizable even from a distance. As one might expect of a winged creature, cuazaj are lean, so thin that their bones are often visible beneath their otherwordly flesh.

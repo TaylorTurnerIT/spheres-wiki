@@ -6,6 +6,7 @@ tags: []
 replaces:
   - pf1e-patron-spells
 mutuallyExclusive: false
+summary: "Gain Omen-bound Strike at 4th level with +2 (+3 at 11th) hexfire bonus, expending martial focus at 7th level to use it as a swift action."
 ---
 
 *The blade glinted in the moonlight—a cruel, sadistic looking thing—as she lashed out for another strike.*

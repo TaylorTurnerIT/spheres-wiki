@@ -3,6 +3,7 @@ id: "create-minds-think-alike"
 name: "Create Minds Think Alike"
 tier: advanced
 tags: []
+summary: "Creates a statue in any creature's likeness without a Craft check, and lets Bestow Intelligence spend 1 extra SP to imprint your mind and skills."
 ---
 
 **Prerequisites:** Creation sphere (Exquisite Detail), Enhancement sphere (Bestow Intelligence (enhance)), caster level 5th.

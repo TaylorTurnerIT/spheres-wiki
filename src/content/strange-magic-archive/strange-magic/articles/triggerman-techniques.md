@@ -2,6 +2,7 @@
 id: triggerman-techniques
 name: Triggerman Techniques
 tags: []
+summary: "Catalogs dragoon, gun fu, marksmanship, and munitions firearm techniques for the triggerman class."
 ---
 
 ## Triggerman Technique Summary

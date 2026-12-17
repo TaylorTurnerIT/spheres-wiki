@@ -4,6 +4,7 @@ name: "Martial Magic"
 sphere: war
 tags: []
 tier: feat
+summary: "Use your base attack bonus as your War caster level for a totem's effects, but not for its size or duration."
 ---
 
 **Prerequisites:** Base Attack Bonus +1, War sphere.

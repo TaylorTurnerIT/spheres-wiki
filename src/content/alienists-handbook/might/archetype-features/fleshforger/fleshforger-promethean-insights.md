@@ -4,6 +4,7 @@ name: Promethean Insights
 archetypeId: fleshforger
 level: 1
 tags: []
+summary: "Unlock 4 smithing insights granting Diehard to modified allies, aberration/construct type shifts, extra natural attacks, and full-strength limbs."
 ---
 
 The fleshforger has exclusive access to the following smithing insights:

@@ -2,6 +2,7 @@
 id: mythic-extra-feats
 name: Mythic Extra Feats
 tags: []
+summary: "Eighteen mythic feats that expand daily uses and pools for class resources like arcana, bombs, grit, ki, hexes, and rage."
 ---
 
 ## Extra Arcana (Mythic)

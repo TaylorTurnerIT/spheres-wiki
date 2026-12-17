@@ -2,6 +2,7 @@
 id: kinetic-spells
 name: Kinetic Spells
 tags: []
+summary: "Four new spells designed to inflict, delay, or manipulate kineticist burn and pain."
 ---
 
 The following are new spells associated with kinetic powers.

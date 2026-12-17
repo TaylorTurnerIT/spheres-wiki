@@ -3,6 +3,7 @@ id: "ascendant-vanguard-restore-autonomy"
 name: "Restore Autonomy (Su)"
 level: [2, 5, 8]
 tags: []
+summary: "Ends dazed, shaken, or staggered class-level/day (standard touch/ally, swift self) at 2nd level, adding confused/frightened + save at 5th and break enchantment at 8th."
 ---
 
 At 2nd level, the ascendant vanguard gains the ability to remove debilitating effects which impair the thoughts and actions of their allies. A number of times per day equal to their class level, the ascendant vanguard may end the dazed, shaken, or staggered condition on a touched creature or an ally affected by unified in agency as a standard action. The ascendant vanguard may target themself with this ability as a swift action.

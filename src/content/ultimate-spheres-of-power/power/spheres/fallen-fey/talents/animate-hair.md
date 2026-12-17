@@ -3,6 +3,7 @@ id: "animate-hair"
 name: "Animate Hair"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Animates your hair as fey-blessings to prevent adjacent foes from moving away (Reflex negates) or grant a slam attack and swift object manipulation."
 ---
 
 Your hair grows long and animates. You may activate the following abilities as fey-blessings:

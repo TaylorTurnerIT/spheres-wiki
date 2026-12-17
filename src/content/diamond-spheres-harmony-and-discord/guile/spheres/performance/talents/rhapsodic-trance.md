@@ -4,6 +4,7 @@ name: "Rhapsodic Trance"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Make entertained targets oblivious, cloud awareness-reduced memories, and spend 1 skill leverage to prevent obvious threats from auto-ending fascination (1-round shake)."
 ---
 
 **Prerequisites:** Performance sphere (Captivating Spectacle [utility]), associated ranks 5.

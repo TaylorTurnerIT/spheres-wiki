@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "analyze"
   - "utility"
+summary: "Analyze (Diplomacy/Sense Motive) to learn mutual attitudes, rough ties, and faction links, or exact ties and pivotal events on detailed (+5 DC)."
 ---
 
 **Analyze Skills:** Diplomacy or Sense Motive;

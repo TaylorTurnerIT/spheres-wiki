@@ -3,6 +3,7 @@ id: "superior-senses"
 name: "Superior Senses"
 tier: basic
 tags: ["form"]
+summary: "Grant low-light vision, darkvision 60 ft, scent, or sphere-unlocked senses (some costing 1-2 additional SP on summon); take multiple times."
 ---
 
 Choose one of the following benefits:

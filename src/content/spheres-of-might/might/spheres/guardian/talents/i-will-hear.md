@@ -4,7 +4,7 @@ name: "I Will Hear"
 tier: "advanced"
 tags:
   - "utility"
-
+summary: "Spend a full-round action to bond up to your BAB creatures who can call you as an immediate action within 1 mile/BAB (scales to cross-planar at +15 BAB)."
 ---
 
 **Prerequisites:** Guardian sphere, Defend Other.

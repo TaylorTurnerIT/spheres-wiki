@@ -4,6 +4,7 @@ name: "Wrestling Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Link by landing a slam maneuver or damage, or on a failed grapple by making a swift zero-damage unarmed strike that batters for 1 round."
 ---
 
 **Big Move (link):** Succeed on a combat maneuver or deal damage as part of a slam.

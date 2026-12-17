@@ -2,7 +2,7 @@
 id: solitary-incantation
 name: Solitary Incantation
 tags: []
-summary: ""
+summary: "Spend 1 point of mythic power per omitted secondary caster instead of increasing the incantation's DC when using Solitary Incantation."
 ---
 
 **Prerequisites:** 5 ranks in any 1 skill, Solitary Incantation.

@@ -3,6 +3,7 @@ id: "aviation-set"
 name: "Aviation Set"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft gliders, elevation lifters, personal flight gizmos, wing prosthetics, aerial routines, targeted lifters, and weather sensors."
 ---
 
 *You learn methods for flying and navigating in the air.*

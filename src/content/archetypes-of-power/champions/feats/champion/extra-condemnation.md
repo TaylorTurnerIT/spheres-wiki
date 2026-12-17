@@ -4,8 +4,7 @@ name: Extra Condemnation
 tags:
   - champion
 tier: feat
-summary: Learn an additional condemnation that you qualify for, changeable upon
-  gaining a level.
+summary: "Gain an additional condemnation you qualify for, which you can change whenever you gain a level."
 ---
 
 **Prerequisite:** Condemnation class ability.

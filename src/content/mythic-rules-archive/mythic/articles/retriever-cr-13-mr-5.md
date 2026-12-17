@@ -2,6 +2,7 @@
 id: retriever-cr-13-mr-5
 name: Retriever (CR 13/MR 5)
 tags: []
+summary: "Stat block for a CR 13, MR 5 huge mythic construct with eye rays, fast healing, and discern location."
 ---
 
 A spider the size of a bull elephant rears up on its back four legs in a violent challenge, eyes shimmering with magical energy.

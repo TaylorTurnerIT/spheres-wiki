@@ -2,6 +2,7 @@
 id: wolverine-cr-5-mr-2
 name: Wolverine (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic dire wolverine with bleed bite, rage, and incapacitating musk."
 ---
 
 This terrible wolverine is as large as a bear, its jaws and claws oversized and brutal, its eyes dark and filled with rage.

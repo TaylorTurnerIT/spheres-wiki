@@ -2,6 +2,7 @@
 id: braggart-fcbs
 name: Braggart Favored Class Options
 tags: []
+summary: "Racial favored class bonus options for the braggart class granting fractional talents and extra flairs."
 ---
 
 A braggart belonging to an indicated species below can gain the listed benefit in place of normal benefits (if it is that character's favored class).

@@ -10,6 +10,7 @@ replaces:
   - pf1e-slayer-talents
 alters:
   - pf1e-sneak-attack
+summary: "Gain wraith form, drop sneak attack to d4s, and deal it as cold or negative energy incorporeal touch attacks in wraith form; replaces 3 talents (plus track)."
 ---
 
 At 1st level, the ghost stepper gains the wraith form ability as a wraith of her level. Additionally, the ghost stepper uses d4 for sneak attack dice. While in wraith form, the ghost stepper can deliver her sneak attack damage as an incorporeal touch attack made in place of a normal attack, dealing cold or negative energy damage (chosen when this ability is gained). If negative energy is chosen, creatures healed by negative energy are not affected by this attack.

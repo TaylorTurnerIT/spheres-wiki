@@ -2,6 +2,7 @@
 id: inevitable-marut-cr-18-mr-7
 name: Inevitable, Marut (CR 18/MR 7)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 18/MR 7 mythic Large lawful outsider with thunderstorm fists."
 ---
 
 This humanoid is mostly hidden behind plates of elaborate golden armor, the spaces in between revealing flesh of black stone.

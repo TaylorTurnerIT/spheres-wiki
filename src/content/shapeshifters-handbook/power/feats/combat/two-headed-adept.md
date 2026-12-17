@@ -4,6 +4,7 @@ name: "Two-Headed Adept"
 sphere: alteration
 tags: ["combat"]
 tier: feat
+summary: "Negate two-weapon fighting penalties for off-hand attacks and non-light off-hand weapons while you have more than one head."
 ---
 
 **Prerequisites:** Extra Limbs talent or multiple heads.

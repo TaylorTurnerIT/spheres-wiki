@@ -4,6 +4,7 @@ name: "Versatile Feeding"
 sphere: death
 tags: []
 tier: feat
+summary: "Use Necrotic Feeding on controlled mindless undead (auto-failing their save) or transfer its non-stacking bonus to one controlled undead."
 ---
 
 You have learned the art of funneling necromantic power between yourself and your minions.

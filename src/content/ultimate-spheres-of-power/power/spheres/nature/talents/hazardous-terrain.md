@@ -3,6 +3,7 @@ id: "hazardous-terrain"
 name: "Hazardous Terrain"
 tier: basic
 tags: ["geomancing"]
+summary: "Add spikes to Freeze/Tremor, 1d6+CL piercing thorns to Entangle, larger space to fire, or 5-ft. + 5 ft./5 CL area concentration attacks to Magnetize."
 ---
 
 You know how to make many of your geomancing abilities particularly dangerous.

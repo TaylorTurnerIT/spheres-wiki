@@ -3,6 +3,7 @@ id: "eternal-shackles"
 name: "Eternal Shackles"
 tier: advanced
 tags: []
+summary: "Remove maximum range and planar limits from all manabonds, limiting recipients beyond close range to one magic skill check per day to end the bond."
 ---
 
 **Prerequisites:** Mana sphere (Infinite Bond (advanced), Ranged Mana x2), caster level 15th.

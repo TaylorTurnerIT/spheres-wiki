@@ -4,6 +4,7 @@ name: "Venomous Blood"
 sphere: conjuration
 tags: ["companion"]
 tier: feat
+summary: "Non-reach piercing or slashing melee crits spray foes with your companion's contact poison; it can coat a weapon or natural attack as a swift action for 1d4 self-damage."
 ---
 
 **Prerequisites:** Conjuration sphere, Monstrous Attacks with poison option.

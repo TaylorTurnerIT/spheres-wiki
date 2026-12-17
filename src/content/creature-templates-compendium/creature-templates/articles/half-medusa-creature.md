@@ -2,6 +2,7 @@
 id: half-medusa-creature
 name: Half-Medusa Creature (CR +2)
 tags: []
+summary: "CR +2 template turning humanoids into monstrous humanoids bearing partial medusa heritage."
 ---
 
 Scholars have spent years debating just how medusas procreate, given that every known member of the race is female. While most agree that there were once male members of a related race that lived in societies with medusas (much as dryads and satyrs do), there is no evidence that such creatures still exist. Instead it is believed that in order to find mates, medusas must use shapeshifting magic to assume forms that do not kill with a look. Though most of a medusa's children are pureblood, a few show traits of their other heritage as well.

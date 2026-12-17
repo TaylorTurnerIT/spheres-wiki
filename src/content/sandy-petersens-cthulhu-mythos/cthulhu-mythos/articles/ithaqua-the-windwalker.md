@@ -2,6 +2,7 @@
 id: ithaqua-the-windwalker
 name: Ithaqua the Windwalker
 tags: []
+summary: "Staged Elder Influence, cult details, and wendigo lore for the CR 16+ Great Old One of cold and wind."
 ---
 
 ## Ithaqua the Windwalker

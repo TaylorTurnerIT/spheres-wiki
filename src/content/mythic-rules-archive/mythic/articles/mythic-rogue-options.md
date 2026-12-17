@@ -2,6 +2,7 @@
 id: mythic-rogue-options
 name: Mythic Rogue Options
 tags: []
+summary: "Eight mythic class feature options for rogues, enhancing sneak attacks, trapfinding, evasion, uncanny dodge, and talents."
 ---
 
 Mythic rogues are the source of urban legends and fairy tales of clever and mischievous heroes.

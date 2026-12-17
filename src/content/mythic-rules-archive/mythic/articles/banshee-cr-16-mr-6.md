@@ -2,6 +2,7 @@
 id: banshee-cr-16-mr-6
 name: Banshee (CR 16/MR 6)
 tags: []
+summary: "Mythic CR 16 incorporeal undead stat block with aura of cowardice, sonic scream, wail, and terror touch."
 ---
 
 This beautiful, ghostly elven woman glides through the air, her long hair flowing around a face knotted into a mask of rage.

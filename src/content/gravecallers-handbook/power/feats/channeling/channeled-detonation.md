@@ -6,7 +6,7 @@ edition: "ultimate"
 tags:
   - channeling
 tier: feat
-summary: "You can spend a use of channel energy to detonate a controlled mindless undead, causing your channel energy to burst from its location and increase its damage or healing by 1 per the undead's Hit Die."
+summary: "Detonate a controlled mindless undead with channel energy (+1 damage or healing per HD from its space), or also spend 1 SP as an immediate action when one drops to 0 HP."
 ---
 
 You can overcharge your connection with your undead using your channel energy ability.

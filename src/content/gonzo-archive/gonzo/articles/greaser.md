@@ -2,6 +2,7 @@
 id: greaser
 name: Greaser
 tags: []
+summary: "Stylish archetype inspiring allies with morale bonuses and sharing teamwork feats with a posse."
 ---
 
 A greaser's innate sense of style and their innate coolness draws others towards them. A posse emerges from those followers who, while in the presence of the greaser, begin to see him as a source of inspiration and strength.

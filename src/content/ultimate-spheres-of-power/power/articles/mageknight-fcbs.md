@@ -2,6 +2,7 @@
 id: mageknight-fcbs
 name: Mageknight Favored Class Options
 tags: []
+summary: "Ultimate Spheres of Power racial favored class bonuses for the mageknight class."
 ---
 
 ### Aasimar

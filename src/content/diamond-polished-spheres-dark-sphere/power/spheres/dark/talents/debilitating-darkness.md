@@ -5,6 +5,7 @@ tier: basic
 tags:
   - blot
   - darkness
+summary: "Add blot/darkness dealing 1 ability damage (Fortitude negates; +1 SP scales or penalizes checks) or -2 to 1 save (Will partial; +1 SP scales)."
 ---
 
 You gain the following option:

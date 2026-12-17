@@ -3,6 +3,7 @@ id: "empathic-healing"
 name: "Empathic Healing"
 tier: basic
 tags: []
+summary: "Cut a restore's cost by 1 SP (min 0) by taking its conditions yourself, or spend +1 SP with Affliction to transfer body/mind conditions to a foe (touch, Fort negates)."
 ---
 
 You may restore others by taking on their injuries yourself. Doing so reduces the cost of the Life sphere effect by 1 spell point to a minimum of 0 spell points.

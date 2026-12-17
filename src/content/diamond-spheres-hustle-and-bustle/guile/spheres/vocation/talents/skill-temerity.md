@@ -3,6 +3,7 @@ id: "skill-temerity"
 name: "Skill Temerity"
 tier: "basic"
 tags: []
+summary: "Replace one ability in non-allied skill DCs against you, oppose checks with your own matching skill, or set DC to 10 + maintained approach/specialty skill mod."
 ---
 
 You can use any ability score of your choice in place of the normal ability score used to determine the DC of skill checks made against you by non-allied creatures, as long as you demonstrate the ability score used to resist such an attempt—if such a DC involves two ability scores, you only replace one of your choice. This includes skill DCs determined by a skill modifier (such as a feint attempt) and even other statistics such as CMD when relevant (such as against Acrobatics checks).

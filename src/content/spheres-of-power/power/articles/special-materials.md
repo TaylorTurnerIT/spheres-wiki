@@ -2,6 +2,7 @@
 id: "special-materials"
 name: "Special Materials"
 tags: []
+summary: "Original Spheres of Power special materials, including electrically charged arcsilver for weapons and armor."
 ---
 
 ## New Materials

@@ -3,6 +3,7 @@ id: "outsider-body"
 name: "Outsider Body"
 tier: basic
 tags: ["body"]
+summary: "Grant outsider traits with shapeshift: aligned Anarchic/Axiomatic/Celestial/Fiendish forms (subtype, aura, DR) and Angel, Daemon, Inevitable, or Protean bodies."
 ---
 
 You may add the following traits to your forms. A single form cannot possess traits that grant opposed subtypes (for example, a target cannot possess both the Celestial Form and Fiendish Form traits), and some traits have specific requirements before they can be granted to a target.

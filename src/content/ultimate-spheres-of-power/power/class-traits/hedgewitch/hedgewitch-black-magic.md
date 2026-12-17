@@ -3,6 +3,7 @@ id: "hedgewitch-black-magic"
 name: "Black Magic"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants an oracle curse (or SP) and 3 + 1/2 level daily standard-action curses within 30 ft. (Will negates) inflicting penalties, rerolls, 6 drain, or conditions."
 ---
 
 The black magician has delved into magic theories and practices some believe are better left untouched.

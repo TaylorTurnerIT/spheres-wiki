@@ -4,6 +4,7 @@ name: "Lurking Surprise"
 sphere: dark
 tags: []
 tier: feat
+summary: "Imbue your shadow lurk with a single persistent Dark sphere effect by paying its spell points, which are lost if the lurk expires or is destroyed."
 ---
 
 **Prerequisites:** Dark sphere, Shadow Lurk, Sinister Surprise.

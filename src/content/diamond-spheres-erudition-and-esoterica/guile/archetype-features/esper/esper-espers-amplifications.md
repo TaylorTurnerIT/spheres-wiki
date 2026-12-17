@@ -5,6 +5,7 @@ level: 3
 tags: []
 replaces:
   - pf1e-detect-thoughts
+summary: "Spend 3 phrenic points to bypass enact ritual daily limits, or up to 3 points to add equal ritual power, replacing detect thoughts."
 ---
 
 At 3rd level, the esper gains the following ways she can use her phrenic pool:

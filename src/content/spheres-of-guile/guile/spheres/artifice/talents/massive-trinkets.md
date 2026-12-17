@@ -3,6 +3,7 @@ id: "massive-trinkets"
 name: "Massive Trinkets"
 tier: "advanced"
 tags: []
+summary: "Eliminate size-based Craft DC increases on trinkets, remove extra craft time up to your size, and halve extra craft time for larger trinkets."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Artifice sphere.

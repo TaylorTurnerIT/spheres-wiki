@@ -5,6 +5,7 @@ level: 15
 tags: []
 replaces:
   - pf1e-slingers-luck-deed
+summary: "Grants Second Chance at 15th level and doubles self alter time durations (or sets concentration effects to caster level rounds)."
 ---
 
 At 15th level, the clockstopper gains the Second Chance talent from the Time sphere as a bonus talent; if the clockstopper already possesses the Second Chance talent, they may instead gain any talent from the Time sphere they qualify for.

@@ -3,6 +3,7 @@ id: "intractable-blast"
 name: "Intractable Blast"
 tier: advanced
 tags: ["blast-shape"]
+summary: "Assign 6-20 standard-action blast shapes to a die roll, using the rolled shape each cast and paying the highest selected SP cost."
 ---
 
 **Prerequisites:** Destruction Sphere

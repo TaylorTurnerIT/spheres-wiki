@@ -6,6 +6,7 @@ tags: []
 isAlternateClassFeature: true
 alters:
   - dissident-strife
+summary: "Take an equal strife penalty from the opposed side while attuned, and trigger unique conflicts immediately with a Will save to limit shifting."
 ---
 
 The dissident's strife is not like a normal strife; whereas a dissident typically flits between both sides of her struggle where it best fits, the dissident's struggle is an active and desperate one.

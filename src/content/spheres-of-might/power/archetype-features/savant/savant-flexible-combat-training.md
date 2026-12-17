@@ -4,6 +4,7 @@ name: "Flexible Combat Training"
 level: 1
 tags: ["extraordinary"]
 replaces: ["thaumaturge-casting", "thaumaturge-magic-talents", "thaumaturge-spell-pool"]
+summary: "Grants Proficient combatant training using a chosen mental stat and allows swapping savant combat talents after 8 hours of rest, replacing casting."
 ---
 
 A savant may combine combat spheres and talents to create powerful martial techniques.

@@ -4,7 +4,7 @@ name: "High-Tech Facilities"
 tier: "advanced"
 tags:
   - "supply"
-
+summary: "Allows your item requisitions to include any pharmaceuticals, technological items, technological armor, or technological weapons available locally."
 ---
 
 **Prerequisite:** Faction sphere.

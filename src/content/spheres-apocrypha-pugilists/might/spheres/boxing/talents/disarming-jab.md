@@ -4,6 +4,7 @@ name: "Disarming Jab"
 tier: "basic"
 tags:
   - "counter"
+summary: "On a hit with counter punch, make a free non-provoking disarm (catching the item with a free hand) and unlock consumable/magic-item counter triggers."
 ---
 
 Whenever you successfully attack with your counter punch, you can make a disarm attempt against the target as a free action which does not provoke attacks of opportunity. If you successfully disarm the target, you may automatically pick up the item dropped if you have an empty hand, even if you used a weapon to disarm the target.

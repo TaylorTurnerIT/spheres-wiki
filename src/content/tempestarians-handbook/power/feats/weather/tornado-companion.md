@@ -4,6 +4,7 @@ name: "Tornado Companion"
 sphere: weather
 tags: []
 tier: feat
+summary: "Select a tornado as your animal companion or mount through an eligible companion class feature at effective druid level 7+."
 ---
 
 **Prerequisites:** Weather sphere; class feature that functions as the druid animal companion ability (including animal companion, divine bond (mount), hunter's bond (animal companion), nature's bond (animal companion), and the mount class feature) with an effective druid level of 7.

@@ -4,6 +4,7 @@ name: "Anamnesis"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Spend 1 minute and 1 use of skill leverage to retry a failed Knowledge or Lore check once at a +5 bonus (+10 if skill leverage is unlocked)."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Study sphere.

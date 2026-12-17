@@ -3,6 +3,7 @@ id: "fleshcraft"
 name: "Fleshcraft"
 tier: advanced
 tags: []
+summary: "Creates/alters flesh (1 extra SP for living targets, Fortitude negates), sculpting limbs, senses, 2d6 Con damage, or permanent disguises with Forge."
 ---
 
 **Prerequisites:** Creation sphere, Expanded Materials, 10th CL

@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - armorist-weapon-and-armor-proficiency
+summary: "Gain proficiency with all simple weapons and light armor, replacing normal armorist proficiencies."
 ---
 
 The darkshaper is proficient in all simple weapons and light armor. This replaces the normal armorist weapon and armor proficiency.

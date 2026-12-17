@@ -4,7 +4,7 @@ name: Propulsive Creation
 sphere: telekinesis
 dualSphere: creation
 tier: feat
-summary: "Cause an object, gas, or liquid you alter or create to possess a powerful attractive or repelling force."
+summary: "Spend 1 SP to give an altered or created object, gas, or liquid a gravity ward or gravity well effect."
 ---
 
 **Prerequisites:** Creation sphere, Telekinesis sphere (Gravity Ward/Well).

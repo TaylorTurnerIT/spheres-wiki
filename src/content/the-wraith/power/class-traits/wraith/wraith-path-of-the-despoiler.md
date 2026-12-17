@@ -3,6 +3,7 @@ id: "wraith-path-of-the-despoiler"
 name: "Path of the Despoiler"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Possess vermin, attract and possess vermin swarms in 1 minute (Improved), and waive SP cost and protective wards against vermin (Greater)."
 ---
 
 A despoiler feeds on pestilence and decay.

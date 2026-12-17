@@ -3,6 +3,7 @@ id: "envoy-influence"
 name: "Influence (Ex)"
 level: [1, 15]
 tags: []
+summary: "Gains influence over a creature in 1 hour (10 min for 1 leverage) or via standard action outwit to fuel Deep Discouragement, Gossip, or Trusted Words."
 ---
 
 The envoy can be a formidable force of personality, gaining leverage over people through careful conversation.

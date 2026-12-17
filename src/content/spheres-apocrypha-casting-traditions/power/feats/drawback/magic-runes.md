@@ -4,7 +4,7 @@ name: Magic Runes
 tags:
   - drawback
 tier: feat
-summary: "Imbue your diagrams with magic that triggers at a later time."
+summary: "Spend 1 extra SP to imbue a diagram with a sphere effect that activates later on a specified trigger."
 ---
 **Prerequisites:** Diagram Magic.
 

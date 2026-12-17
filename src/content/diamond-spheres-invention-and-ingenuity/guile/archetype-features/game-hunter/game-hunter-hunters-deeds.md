@@ -9,6 +9,7 @@ replaces:
   - pf1e-bonus-feat
   - pf1e-targeting-deed
   - pf1e-slingers-luck-deed
+summary: "Gain In My Sights (1st), Close the Distance (3rd), Hemorrhaging Shot (7th), and Wildlurker (15th) deeds, replacing four gunslinger deeds and 8th-level feat."
 ---
 
 The game hunter is a deadly stalker of her prey, ensuring that they do not get away and if they do, they do not get far. The game hunter gains different deeds than a normal gunslinger, as listed below:

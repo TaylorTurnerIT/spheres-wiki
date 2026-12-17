@@ -3,6 +3,7 @@ id: "agent-imposture"
 name: "Imposture"
 featureId: "agent-ploy"
 tags: []
+summary: "Gain Subterfuge, Sleight of Hand subtle/framed attacks, Will-save confusion, swift/free maneuvers, disguise Perception/Sense Motive penalties, and 1-leverage clue."
 ---
 
 The agent specializes in being unrecognized.

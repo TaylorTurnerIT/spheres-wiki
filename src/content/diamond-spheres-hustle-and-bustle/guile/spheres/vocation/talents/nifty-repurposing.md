@@ -4,6 +4,7 @@ name: "Nifty Repurposing"
 tier: "basic"
 tags:
   - "utility"
+summary: "Increase non-artisan tool bonuses by +2 (+1/6 levels), double limited-use kit charges in 1 hour, or spend 1 skill leverage (standard) to refill self-refilling kits."
 ---
 
 Whenever you use a tool that grants a bonus to an ability check or skill check (excluding artisan’s tools), the bonus that it grants increases by +2, +1 per 6 character levels you possess.

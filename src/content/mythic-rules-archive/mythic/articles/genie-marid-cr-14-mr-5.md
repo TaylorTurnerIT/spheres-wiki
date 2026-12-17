@@ -2,6 +2,7 @@
 id: genie-marid-cr-14-mr-5
 name: Genie, Marid (CR 14/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 14/MR 5 mythic noble water genie with vortex and ice globe."
 ---
 
 This being resembles a powerful giant with hairless blue-green skin, deep blue eyes, flamboyant eyebrows, and pearlescent teeth.

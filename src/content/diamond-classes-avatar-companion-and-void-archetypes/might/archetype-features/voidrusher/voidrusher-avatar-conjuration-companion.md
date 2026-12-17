@@ -3,6 +3,7 @@ id: "voidrusher-avatar-conjuration-companion"
 name: "Avatar (Conjuration Companion)"
 level: 1
 tags: []
+summary: "Gain an unsummonable Conjuration avatar companion that permanently possesses you, shares items/effects, and acts via your features."
 ---
 
 The avatar is a unique Conjuration companion granted by specific archetypes or classes. An avatar always gains the avatar companion archetype (and can never select other companion archetypes except the aquatic companion archetype). The avatar companion archetype is otherwise not generally available due to it being a far stronger companion that is limited (and subsequently enabled) by its summoner's class features.

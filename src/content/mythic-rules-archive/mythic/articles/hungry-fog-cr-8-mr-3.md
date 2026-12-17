@@ -2,6 +2,7 @@
 id: hungry-fog-cr-8-mr-3
 name: Hungry Fog (CR 8/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 8/MR 3 mythic Huge gaseous ooze dealing negative energy."
 ---
 
 **Mythic Hungry Fog (CR 8/MR 3)**

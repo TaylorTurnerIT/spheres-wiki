@@ -3,6 +3,7 @@ id: "time-of-the-season"
 name: "Time Of The Season"
 tier: basic
 tags: ["time"]
+summary: "Create a 10 + 5 ft/2 CL seasonal aura (1 SP for 1 min/CL) altering weather severity, and spend 1 extra SP for overgrowth, heatstroke, fascination, or snowstorm."
 ---
 
 You create a temporal bubble which changes the season. Create a sphere with a radius of 10 feet + 5 feet per 2 caster levels centered on a creature, object, or square within reach (or within your Time sphere range, if you possess the Ranged Time talent) and choose one of the following seasons:

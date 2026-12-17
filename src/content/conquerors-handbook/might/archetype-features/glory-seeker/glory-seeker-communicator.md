@@ -7,6 +7,7 @@ replaces:
   - pf1e-aura-sight
 tags:
   - spell-like
+summary: "Cast tongues as a spell-like ability 1/day starting at 5th level, becoming constant at 12th level."
 ---
 
 At 5th level, the glory seeker is able to negotiate and convey ideas with ease, and may cast tongues as a spell-like ability once per day. At 12th level, the glory seeker gains tongues as a constant spelllike ability.

@@ -4,6 +4,7 @@ name: "Resolve (1 point)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Spend daily resolve (1 + 1/2 levels past 1st, refilling on defeats) to clear conditions (standard), roll Fort/Will twice, or stay conscious below 0 HP."
 ---
 
 Starting at 1st level, the conscript gains resolve that he can call upon to endure even the most devastating wounds and afflictions. He can use this ability once per day at 1st level, plus one additional time per day for every two conscript levels beyond 1st. Whenever the conscript defeats a target, he regains one daily use of his resolve, up to his maximum number of uses per day. Defeating a target usually involves reducing the target to 0 hit points or fewer, but the GM might rule that an enemy who surrenders or flees the battle is also defeated. He can use this resolve in a number of ways.

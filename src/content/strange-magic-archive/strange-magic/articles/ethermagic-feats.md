@@ -2,6 +2,7 @@
 id: ethermagic-feats
 name: Ethermagic Feats
 tags: []
+summary: "Provides ethermagic feats that enhance etherspell identification, manifestations, etherhearts, and class pools."
 ---
 
 **Wiki Note:** Some feats have the "Ethermagic" tag. These are feats that qualify as bonus feats for some ethermagic classes.

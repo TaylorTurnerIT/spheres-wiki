@@ -2,6 +2,7 @@
 id: boojum-snark-cr-10-mr-4
 name: Boojum Snark (CR 10/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 10/MR 4 mythic aquatic magical beast with fire breath and vanishing gaze."
 ---
 
 A bizarre creature heaves its bulk into view, its massive walrus-like body half-covered in feathers and partly encased in an enormous seashell, pulling itself along with clawed flippers.

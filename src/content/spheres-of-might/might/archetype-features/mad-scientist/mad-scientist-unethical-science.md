@@ -13,6 +13,7 @@ replaces:
   - technician-trap-insight
   - technician-trapfinding
   - technician-trapmaster
+summary: "Gain unethical science inventions (Death/Freeze/Shrink Ray, Mind Control, Monstrous Transformation, Portal Gun, or Reanimation) at 1st, 3rd, and every 4 levels."
 ---
 
 At 1st level, 3rd level, and every 4 levels thereafter, the mad scientist gains a special insight into unethical science. At each of the listed levels, they may choose one of the following options. Each of the following allows the mad scientist to construct a special kind of invention that is as much magic as science, and is considered a grand gadget for the purposes of wielding, drawing, sundering, integrating it with other inventions, etc. Just as with grand gadgets, any saving throw required by an unethical invention has a DC equal to 10 +1/2 the mad scientist's level + his Intelligence modifier.

@@ -2,6 +2,7 @@
 id: android-cr-2-mr-1
 name: Android (CR 2/MR 1)
 tags: []
+summary: "Mythic CR 2 android rogue stat block with nanite surge, fortification, repulsor, and sneak attack."
 ---
 
 This bald humanoid moves with a strange, calculated grace. Complex tattoos glow on its pale flesh.

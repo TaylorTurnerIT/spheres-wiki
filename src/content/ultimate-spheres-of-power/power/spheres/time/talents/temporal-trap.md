@@ -3,6 +3,7 @@ id: "temporal-trap"
 name: "Temporal Trap"
 tier: basic
 tags: []
+summary: "Spend 1 SP plus ability costs to trap an adjacent 5-foot square with an alter time effect that triggers when stepped on (1 active trap, +1 per selection)."
 ---
 
 You may spend a spell point to place an alter time effect onto an adjacent, unoccupied 5-foot square in addition to the normal costs of that effect. Any creature who steps onto the square activates the alter time effect; if it is normally a targeted ability, the creature is immediately affected by that ability, though they are allowed a saving throw as normal, if appropriate.

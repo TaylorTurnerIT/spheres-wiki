@@ -3,6 +3,7 @@ id: "summon-spirit"
 name: "Summon Spirit"
 tier: advanced
 tags: []
+summary: "Spends 3 SP and 1 hour to summon a dead spirit (Will negates; retaliation on save) to ask 1 question/2 CL, bind into an undead/object, or resurrect."
 ---
 
 **Prerequisites:** Death sphere, caster level 5th.

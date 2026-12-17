@@ -3,6 +3,7 @@ id: "corrosive-blast"
 name: "Corrosive Blast"
 tier: basic
 tags: ["blast-type", "acid"]
+summary: "Spend 1 SP to deal acid damage and inflict bludgeoning, piercing, and slashing weakness equal to 1/2 dice for 1d4 rounds (Fort negates)."
 ---
 
 You can spend 1 spell point to have your destructive blast deal acid damage. Any creature struck by the attack or that failed their Reflex saving throw (if one was required) must succeed at a Fortitude save or gain bludgeoning, piercing, and slashing weakness equal to 1/2 the number of damage dice of the destructive blast for 1d4 rounds. This weakness is only applied once in an individual attack (so a weapon that deals both piercing and bludgeoning damage only subjects the creature to the highest weakness they possess).

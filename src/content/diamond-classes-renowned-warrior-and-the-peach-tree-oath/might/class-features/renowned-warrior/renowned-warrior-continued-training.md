@@ -4,6 +4,7 @@ name: Continued Training
 level: 1
 tags:
   - extraordinary
+summary: "Stacks renowned warrior levels with prior classes (and aligned class) to determine daily uses and resource pools without granting new features."
 ---
 
 *The renowned warrior's path is that of continued training towards self perfection, be that for their own enlightenment, upholding their creed, or simply to remain ready for an ever greater challenge*.

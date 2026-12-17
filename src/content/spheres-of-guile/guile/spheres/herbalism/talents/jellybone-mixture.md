@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tincture (2 herbs, 10 min) reduces escape actions by 1 step (or halves time) and grants +2 (+1/4 ranks) Escape Artist and grapple CMD, plus twists."
 ---
 
 **Cost:** 2 herbs

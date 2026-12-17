@@ -3,6 +3,7 @@ id: "aquatic-mastery"
 name: "Aquatic Mastery"
 tier: basic
 tags: []
+summary: "Grant aquatic traits with shapeshift: 4x-speed Jet swimming, Keen Scent up to 1 mile for blood, or 1/minute Ink Jet concealment and blinding."
 ---
 
 You may add the following additional traits to your forms:

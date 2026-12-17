@@ -8,6 +8,7 @@ replaces:
   - agent-coordinated-combat
 alters:
   - agent-discerning-strike
+summary: "Trade adjacent-ally discerning strike for a move-action DC 20 + CR skill check (flat-footed at 5th), altering discerning strike and replacing coordinated combat."
 ---
 
 Rather than capitalizing on opportunities, the cutthroat relies on elaborate setups and stunts to inflict serious damage on their foes. Having an ally adjacent to the target of the cutthroat's attack does not allow the agent to apply their discerning strike dice to the attack's damage.

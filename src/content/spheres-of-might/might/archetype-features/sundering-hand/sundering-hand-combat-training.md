@@ -8,6 +8,7 @@ replaces:
   - pf1e-bonus-feats
 tags:
   - extraordinary
+summary: "Gain Adept practitioner combat training using Wisdom, replacing unarmed strike and monk bonus feats."
 ---
 
 A sundering hand is considered an adept practitioner, gaining spheres and talents as appropriate. Sundering hands use Wisdom as their practitioner modifier.

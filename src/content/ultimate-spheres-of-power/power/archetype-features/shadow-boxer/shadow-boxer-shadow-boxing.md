@@ -7,6 +7,7 @@ tags:
 replaces:
   - pf1e-stunning-fist
   - pf1e-fast-movement
+summary: "Manipulate your shadow as a free action with scaling 10-foot reach for unarmed strikes, weapons, and maneuvers, replacing stunning fist and fast movement."
 ---
 
 At 1st level the shadow boxer may manipulate her shadow as an extension of her body, delivering blows as if from her own fists. Her shadow can retrieve stored items, wield and attack with weapons, accomplish delicate tasks like disabling a lock, and deliver touch attacks. A shadow boxer's shadow can not be used to gain additional attacks, nor does she gain extra magic item slots. Activating and dismissing shadow boxing are free actions.

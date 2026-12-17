@@ -3,6 +3,7 @@ id: "radiation-set"
 name: "Radiation Set"
 tier: "advanced"
 tags: ["gizmo"]
+summary: "Carbon-date samples, add radiation saves/healing, inflict radiation with infusers, sense radiation, and shield mechanoid enclosures."
 ---
 
 *You learn how to interact with dangerous radiation effects, depending on your other Tinker packages.*

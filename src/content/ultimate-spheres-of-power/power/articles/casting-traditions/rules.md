@@ -2,6 +2,7 @@
 id: rules
 name: "Casting Traditions Rules"
 type: "article"
+summary: "Core Ultimate Spheres of Power rules for casting traditions, ability modifiers, drawbacks, and magic origins."
 ---
 
 ## Rules

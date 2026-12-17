@@ -2,6 +2,7 @@
 id: grave-witch
 name: Grave Witch (Witch Archetype)
 tags: []
+summary: "Witch archetype primarily for Mythos ghouls that bonds with a graveyard skull familiar."
 ---
 
 Some witches use dark rites to access the hidden knowledge and powers of the grave. The following archetype is available to any witch<sup>APG</sup>, but is primarily used by Mythos ghouls.

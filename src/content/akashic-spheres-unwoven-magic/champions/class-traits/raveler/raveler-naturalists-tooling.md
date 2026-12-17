@@ -3,6 +3,7 @@ id: "raveler-naturalists-tooling"
 name: "Naturalist’s Tooling"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven leaves no trail and adds natural-terrain movement and +1/2 CL Stealth/Survival; unwoven makes a movable 10-ft (+5 ft/6 CL) difficult terrain burst."
 ---
 
 **Associated School/Sphere:** Transmutation/Nature

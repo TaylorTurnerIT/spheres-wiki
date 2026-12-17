@@ -4,6 +4,7 @@ name: "Lover Trope"
 className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
+summary: "Gain inspire courage bardic performance (2 + Cha + level rounds/day), or full-level CL/BAB on ally-only sphere abilities and ally-threatened foes."
 ---
 
 Be they the damsel in distress or the best friend in hard times, the lover is the one the audience falls in love with. The lover possesses a beauty of body, mind, and spirit that lifts the hearts of the other characters in troubled times, and when a lover feels sad, it makes the audience weep. Some of the greatest stories ever told have been about winning the heart of, or returning to the side of, a lover.

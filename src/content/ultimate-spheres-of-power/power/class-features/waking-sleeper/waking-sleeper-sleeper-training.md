@@ -3,6 +3,7 @@ id: "waking-sleeper-sleeper-training"
 name: "Sleeper Training (Ex)"
 level: 1
 tags: []
+summary: "Builds a pool of 2 combat feats (+2/level) usable only during recall, qualifying only for higher-level pool feats and replaced if gained elsewhere."
 ---
 
 A waking sleeper gains a pool of combat feats that represent her rigorous training. At level 1, the waking sleeper may add any two combat feats for which she meets the prerequisite to this pool, and she adds two more combat feats to the pool for every further level in the class.

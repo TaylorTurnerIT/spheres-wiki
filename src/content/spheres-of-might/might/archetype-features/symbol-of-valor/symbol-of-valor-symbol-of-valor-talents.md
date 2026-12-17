@@ -6,6 +6,7 @@ level: 1
 alters:
   - pf1e-vigilante-talents
 tags: []
+summary: "Unlock custom social and vigilante talents granting disguise bonuses, Leadership/Warleader talents, squadron feats, shared teamwork, and save rerolls."
 ---
 
 A symbol of valor can select from any of the following social and vigilante talents, in addition to general talents.

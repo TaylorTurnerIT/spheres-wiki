@@ -11,6 +11,7 @@ alters:
   - prodigy-master-adaptation
   - prodigy-grandmaster-adaptation
 tags: []
+summary: "At 2nd level, select rogue talents (no combat or advanced talents) with adaptation, gaining +1d6 sneak attack (+1d6 at 7th and 16th) while active."
 ---
 
 At 2nd level, the gutter rat may select rogue talents but not combat talents with her adaptation ability and all abilities that alter adaptation. She may not use this ability to gain combat feats or talents, even via rogue and ninja tricks. She treats her class level as her rogue level for using and qualifying for these talents, stacking with any rogue levels she possesses. She does not gain the ability to take advanced rogue talents.

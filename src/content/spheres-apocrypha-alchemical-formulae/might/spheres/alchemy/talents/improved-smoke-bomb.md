@@ -4,6 +4,7 @@ name: "Improved Smoke Bomb"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Throw a 20-ft radius smoke bomb (DC 15) lasting 1 min, optionally expending martial focus on throw to apply an inhaled or touch poison."
 ---
 
 **Craft DC:** 15

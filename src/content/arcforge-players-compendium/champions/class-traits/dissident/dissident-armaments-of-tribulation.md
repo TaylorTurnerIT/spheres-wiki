@@ -4,6 +4,7 @@ name: "Armaments of Tribulation"
 featureId: "dissident-nuance"
 tags: []
 requires: "Mortality and Eternity strife, manifest equilibrium, dissident 9"
+summary: "Replaces manifest equilibrium bonuses with mortality, eternity, or balance weapon/armor qualities and increases summoned armament bonus to +1 + 1/5 levels."
 ---
 
 In place of the normal bonus granted by the manifest equilibrium nuance, she can grant the imbued armament the following special qualities:

@@ -3,6 +3,7 @@ id: "waking-sleeper-mark-of-the-master-su"
 name: "Mark of the Master (Su)"
 level: 1
 tags: []
+summary: "Glows during recall and imposes -10 vs master's scrying plus auto-fail on master's mind-affecting saves while raging unless the master dies."
 ---
 
 The waking sleeper generally has some sign, usually a tattoo on the back, that relates to his or her liege. Whether visible or not, the tattoo will glow with a faint light (though not enough to see by) whenever the waking sleeper enters a state of recall (see below). The waking sleeper takes a -10 penalty to resisting the DC of scrying effects cast by their master, and automatically fails any Will save triggered by mind affecting effects originating from their master while raging.

@@ -3,6 +3,7 @@ id: vigorous-gadgets
 name: Vigorous Gadgets
 tier: advanced
 tags: []
+summary: "Allow your gadgets and drones to be healed by either positive or negative energy, chosen permanently when taking this talent."
 ---
 
 **Prerequisite:** Tech sphere.

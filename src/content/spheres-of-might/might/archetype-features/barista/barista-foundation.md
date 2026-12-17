@@ -4,6 +4,7 @@ name: Foundation
 archetypeId: barista
 level: 1
 tags: []
+summary: "Defines six brew foundations for no-action attack, save, or initiative rerolls or immediate-action temporary HP, triggering a crash next turn."
 ---
 
 The foundational beans, leaves, or other base ingredient determines the brew's primary effect. Activating a primary effect does not take an action unless otherwise specified, but can only be done once per roll.

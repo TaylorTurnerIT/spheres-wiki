@@ -4,6 +4,7 @@ name: "Vibrant Lands"
 featureId: "kingking-realm-ability"
 tags: []
 requires: "The kingking’s realm contains jungle or marsh hexes."
+summary: "Grants subjects +2+1/4 levels on saves vs disease, poison, sickened, and nauseated (immunity at 10th), plus sickness-event kingdom rerolls (auto-pass at 6th)."
 ---
 
 *The humid jungles and murky marshes of your realm flourish with life–rare plants and animals, among other resources. As a result, your people are resilient to what would commonly ail them thanks to your mastery of your realm’s gifts.*

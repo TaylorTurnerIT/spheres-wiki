@@ -6,6 +6,7 @@ tags: []
 alters:
   - raveler-blended-training
   - raveler-casting
+summary: "Allows selecting skill talents with raveler progression, upgrades to Virtuoso (or Trained with specialist), and uses CAM or practitioner modifier as operative."
 ---
 
 In addition to the normal talents they may select from their raveler talent progression and raveler bonus talents, the guile raveler may select skill talents (some of which are required to be [utility] talents). The guile raveler uses the virtuoso talent progression rather than the raveler's normal talent progression. A guile raveler uses their casting ability modifier or their practitioner modifier as their operative modifier.

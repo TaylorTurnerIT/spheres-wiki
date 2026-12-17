@@ -13,6 +13,7 @@ sphereDrawbacks:
     option: "Law or Evil"
 boons:
   - id: deathful-magic
+summary: "Uses Int, Wis, or Cha with draining casts, signs, and Law/Evil wards, gaining armor/weapons, Gladiator, Guardian/Berserker, Protection, and Deathful Magic."
 ---
 
 - **Martial Training:** Equipment: Armor Training, Heavy Weapon Training

@@ -3,7 +3,7 @@ id: "magic-armor"
 name: "Magic Armor"
 tier: "advanced"
 tags: []
-
+summary: "Gain a deflection bonus to AC equal to your worn armor's enhancement bonus to AC."
 ---
 
 **Prerequisites:** Equipment sphere.

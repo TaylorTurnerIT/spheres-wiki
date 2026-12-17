@@ -2,6 +2,7 @@
 id: warpriest-blessings
 name: Warpriest Blessings
 tags: []
+summary: "Provides the Fey warpriest blessing, granting lesser rerolls and major fey summoning."
 ---
 
 ## Fey Blessing

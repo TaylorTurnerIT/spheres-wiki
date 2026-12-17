@@ -3,6 +3,7 @@ id: reliquary-keeper
 name: Reliquary Keeper
 className: occultist
 tags: []
+summary: "Replaces implements, magic circles, and item skills with Mid-Caster spherecasting, relics, and streamlined ritual magic."
 ---
 
 "Ah, yes- this piece was actually excavated from the lost elven city of Verdezaal! This blade -although shattered- used to be the chosen weapon of this elvish society's leader, who unfortunately lost their life during a great battle. It's all quite interesting, yes?"

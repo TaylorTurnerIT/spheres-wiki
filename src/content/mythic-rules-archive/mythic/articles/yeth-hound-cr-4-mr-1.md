@@ -2,6 +2,7 @@
 id: yeth-hound-cr-4-mr-1
 name: Yeth Hound (CR 4/MR 1)
 tags: []
+summary: "Mythic stat block, ecology, and special abilities for a CR 4, MR 1 evil outsider canine with flight and a terrifying bay."
 ---
 
 This emaciated, hairless canine has a strange air of menace and cruelty about it.

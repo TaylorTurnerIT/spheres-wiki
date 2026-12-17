@@ -5,8 +5,7 @@ tags:
   - psionic
   - teamwork
 tier: feat
-summary: Treat creatures inside a linked ally's collective as part of your own
-  collective regardless of limits or range.
+summary: "Treat creatures in a linked ally's collective as part of your own collective, even beyond normal member and range limits."
 ---
 
 **Prerequisite:** Collective class feature.

@@ -7,6 +7,7 @@ replaces:
   - troubadour-quick-change
 tags:
   - supernatural
+summary: "Reverts to base persona as a free action 1/day (+1 per 4 levels past 2nd) for temporary spell points, a new save against an ongoing effect, or a d20 insight bonus."
 ---
 
 At 2nd level, the binder may force a bound creature out of his body to obtain a surge of power. If he is not in his base persona, the binder may as a free action revert to their base persona in order to gain one of the following benefits.

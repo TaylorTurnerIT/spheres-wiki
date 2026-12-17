@@ -10,6 +10,7 @@ replaces:
   - pf1e-gun-training-4
   - pf1e-bonus-feats
 tags: []
+summary: "Grants 1 combat or magic talent per level using casting modifier as practitioner modifier, replacing gun training and bonus feats."
 ---
 
 A spellshot gains a combat or magic talent every time she gains a class level. A spellshot uses their casting ability modifier as their practitioner modifier.

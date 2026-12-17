@@ -2,6 +2,7 @@
 id: wendigo-ravenous
 name: Wendigo, Ravenous
 tags: []
+summary: "CR 2 Large cold monstrous humanoid stat block with air walk, feed, and wendigo psychosis."
 ---
 
 ## Wendigo, Ravenous (CR 2)

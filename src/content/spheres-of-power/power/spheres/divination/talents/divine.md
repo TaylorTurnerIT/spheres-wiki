@@ -3,6 +3,7 @@ id: "divine"
 name: "Divine"
 tier: base
 tags: []
+summary: "Concentrate (full-round action, flat-footed) after 10 minutes (1 SP: standard action) to detect magic or alternate auras within medium range."
 ---
 
 You may divine to gain information. To divine, you must spend 10 minutes meditating, although you may spend a spell point to decrease this time to a single standard action. Divining always has a duration of concentration, but you must spend a full-round action concentrating (you can take no other action, not even walking); you are flat-footed while divining.

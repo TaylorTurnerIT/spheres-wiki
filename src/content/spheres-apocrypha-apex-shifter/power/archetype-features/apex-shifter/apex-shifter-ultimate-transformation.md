@@ -7,6 +7,7 @@ level: 20
 replaces:
   - shifter-second-skin-ex
 tags: []
+summary: "Maintain self-shapeshifts without concentration or spell points and apply one as a free action once per turn at 20th level, replacing second skin."
 ---
 
 At level 20 the apex shifter can make shapeshifts last on herself without concentration and without spell points. In addition once per turn, she may apply a shapeshift to herself as a free action.

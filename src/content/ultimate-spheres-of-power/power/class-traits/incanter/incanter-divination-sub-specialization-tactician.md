@@ -3,6 +3,7 @@ id: "incanter-divination-sub-specialization-tactician"
 name: "Divination Sub-Specialization: Tactician"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Force a reroll on a missed attack or failed save within 60 ft as an immediate action (3rd) and share divine info with allies (8th)."
 ---
 
 The following abilities replace forewarned and foretell.

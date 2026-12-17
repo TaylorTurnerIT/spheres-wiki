@@ -4,6 +4,7 @@ name: Extreme Distance Communication
 tier: advanced
 tags:
   - gadget
+summary: "Increase gadget signal range to 1 mile/rank at 1 rank, 10 miles/rank at 5, 100 miles/rank at 10, and 1 billion miles/rank across planes at 15."
 ---
 
 **Prerequisites:** Tech sphere (Commset, Remote Control, or Tracker Chip).

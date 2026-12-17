@@ -4,6 +4,7 @@ name: "Urban"
 tier: "base"
 tags:
   - "package"
+summary: "Gain Crowd Maneuvers acclimation to move through crowds without provoking, share spaces up to 2 per square, and run or charge through allies."
 ---
 
 You gain the following acclimation:

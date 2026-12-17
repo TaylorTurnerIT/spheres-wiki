@@ -3,6 +3,7 @@ id: "voidrusher-psychopomps-arts"
 name: "Psychopomp's Arts"
 level: 1
 tags: ["supernatural"]
+summary: "Unlock four striker arts enhancing enshroud movement, manifest shroud form talents, avatar weapon mirroring, and Alteration shapeshifts."
 ---
 
 The voidrusher gains access to the following unique striker arts:

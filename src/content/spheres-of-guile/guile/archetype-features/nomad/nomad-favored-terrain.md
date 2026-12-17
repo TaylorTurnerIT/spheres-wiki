@@ -5,6 +5,7 @@ level: 1
 tags: ["extraordinary"]
 replaces:
   - forage
+summary: "Grants favored terrain at 1st level and every 6 levels, terrain mastery at 10th and 16th, and terrain dominance plus fast take-20 on movement skills at 20th."
 ---
 
 At 1st level, the nomad gains the ranger's favored terrain ability, choosing a favored terrain at 1st level and every six courser levels thereafter. They treat their nomad level as their ranger level for this ability. If they have levels in both classes, both classes' levels stack for determining the effects of this ability.

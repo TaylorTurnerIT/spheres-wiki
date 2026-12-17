@@ -7,6 +7,7 @@ tags:
 replaces:
   - conduit-effortless-hack
   - conduit-unravel-arcana
+summary: "From 3rd level, exhaust runes for Runestrike (+1d6/odd level), Runeshift (5th), and Runeguard (7th, swift/immediate), replacing two conduit features."
 ---
 
 Starting at 3rd level, the runescriber begins to learn active uses for the runes that they possess. Using the following runic abilities exhausts the rune that is associated with it, and can be identified with a DC 25 Knowledge (arcana) check.

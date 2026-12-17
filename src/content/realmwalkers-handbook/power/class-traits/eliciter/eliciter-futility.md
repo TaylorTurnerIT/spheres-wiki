@@ -3,6 +3,7 @@ id: "eliciter-futility"
 name: "Futility"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + CAM/day standard-action d20 disadvantage touch (permanent at master, Will ends), 10-ft. -1/-2 penalty aura, and temp HP on nearby failed d20s."
 ---
 
 The eliciter wields futility, the emotion of failure, ineptitude, and incompetence, which many lesser creatures are afflicted with when faced by the vastness of the cosmos.

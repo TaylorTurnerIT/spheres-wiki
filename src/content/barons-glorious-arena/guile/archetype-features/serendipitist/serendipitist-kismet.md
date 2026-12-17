@@ -4,6 +4,7 @@ name: Kismet
 level: 2
 tags:
   - extraordinary
+summary: "Gain a daily kismet pool equal to operative modifier, minimum 1, recovering points on genuine natural 1s or risky d3 gambling attacks."
 ---
 
 Rather than trusting skill and panache, a serendipitist relies on Lady Luck's blessing in combat. Starting at 2nd level, he gains a pool of kismet points: a fluctuating measure of his ability to perform amazing actions in combat. At the start of each day, he gains a number of kismet points equal to his operative modifier (minimum 1). His kismet goes up or down throughout the day, but usually cannot go higher than his operative modifier (minimum 1), though feats and magic items can affect this maximum. A serendipitist spends kismet to accomplish deeds (see below), and regains kismet in the following ways.

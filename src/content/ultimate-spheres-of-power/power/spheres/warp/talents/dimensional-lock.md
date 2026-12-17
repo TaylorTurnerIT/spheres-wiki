@@ -3,6 +3,7 @@ id: "dimensional-lock"
 name: "Dimensional Lock"
 tier: advanced
 tags: ["space"]
+summary: "Spend 2 SP to block all extradimensional travel in a 20-ft radius within medium range for 1 day per CL."
 ---
 
 **Prerequisites:** Warp sphere (Plane Manipulator (space)), caster level 15th.

@@ -2,6 +2,7 @@
 id: mythic-death-knight-options
 name: Mythic Death Knight Options
 tags: []
+summary: "Fourteen mythic class feature options for the third-party death knight class, enhancing auras, strikes, and undead traits."
 ---
 
 The death knight class can be located in The Genius Guide to the Death Knight, from Rogue Genius Games. The mythic death knight is an unspeakably grim agent for the forces of death, or undeath.

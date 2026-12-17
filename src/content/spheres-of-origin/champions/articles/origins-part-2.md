@@ -2,6 +2,7 @@
 id: "origins-part-2"
 name: "Spheres of Origin (Part 2 of 2)"
 tags: []
+summary: "Second part of Spheres of Origin detailing the Form sphere, generic and class FCBs, subordinate options, and size rules."
 ---
 
 > This reference is split across 2 parts: [Part 1](@article:origins) | **Part 2**.

@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "retainer"
   - "supply"
+summary: "Grants retainers Craft or Spellcraft plus Cooperative Crafting and an Item Creation feat, or lets you requisition raw crafting materials from your budget."
 ---
 
 **Prerequisites:** Faction sphere

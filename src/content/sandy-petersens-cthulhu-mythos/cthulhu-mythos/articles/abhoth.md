@@ -2,6 +2,7 @@
 id: abhoth
 name: Abhoth
 tags: []
+summary: "Elder Influence, cult details, and combat stats for the CR 23 Outer God of disease, oozes, and fecundity."
 ---
 
 ## Abhoth

@@ -1,6 +1,7 @@
 ---
 id: innate-curse
 name: Innate Curse
+summary: "Inflicts the hindrance (but not the benefits) of a GM-approved oracle curse permanently, scaling with your MSB as your oracle level."
 ---
 Your magic comes from a source that curses you, or your cursed condition is a side effect of your casting ability. You suffer the hindrance of a singular oracle curse, and do not get its benefit, nor the benefits that come with increased level. Use your magic skill bonus as your oracle level to determine any penalties from its hindrance. This curse is permanent and cannot be removed.
 

@@ -3,6 +3,7 @@ id: "sustaining-shapeshift"
 name: "Sustaining Shapeshift"
 tier: advanced
 tags: ["utility"]
+summary: "Shapeshifts costing at least 1 SP sustain targets with 24 hours of food and water, and 2 hours of sleep while shapeshifted count as 8 hours."
 ---
 
 **Prerequisite:** Alteration sphere.

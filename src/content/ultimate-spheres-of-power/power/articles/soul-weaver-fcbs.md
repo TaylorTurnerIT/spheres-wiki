@@ -2,6 +2,7 @@
 id: soul-weaver-fcbs
 name: Soul Weaver Favored Class Options
 tags: []
+summary: "Ultimate Spheres of Power racial favored class bonuses for the soul weaver class."
 ---
 
 ### Aasimar

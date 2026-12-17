@@ -4,6 +4,7 @@ name: "Stench"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine a DC 15 20-ft range stink bomb (10-ft burst, Fort or sickened 1 rd/3 ranks; Potency: nauseated 1 rd) or a talisman (-2 saves/extra penalty vs sickened)."
 ---
 
 **Refinement DC:** 15

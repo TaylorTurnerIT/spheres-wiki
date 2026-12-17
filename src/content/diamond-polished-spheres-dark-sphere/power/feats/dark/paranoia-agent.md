@@ -6,6 +6,7 @@ dualSphere: mind
 tags:
   - dual-sphere
 tier: feat
+summary: "Your gloom always counts as having looming darkness against charms when using Debilitating Darkness, and you gain the memory hole darkness option for Amnesia."
 ---
 
 *Success so clearly within their grasp … or is it merely a trick of the light.*  

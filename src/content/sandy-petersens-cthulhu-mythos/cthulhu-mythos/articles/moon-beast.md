@@ -2,6 +2,7 @@
 id: moon-beast
 name: Moon-Beast
 tags: []
+summary: "CR 2 amorphous aberration stat block with spell-like abilities and slashing damage reduction."
 ---
 
 ## Moon-Beast (CR 2)

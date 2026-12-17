@@ -2,6 +2,7 @@
 id: mythos-bestiary
 name: Mythos Bestiary
 tags: []
+summary: "Index and visual descriptions of Cthulhu Mythos monsters and their Challenge Ratings."
 ---
 
 ## -Abyssal Custodian (CR 18)

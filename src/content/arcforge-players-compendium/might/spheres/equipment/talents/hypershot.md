@@ -3,7 +3,7 @@ id: "hypershot"
 name: "Hypershot"
 tier: "advanced"
 tags: []
-
+summary: "Expend martial focus as a special attack action to fire a 10-arrow scatter bow line or cone at -2 without precision/Vital Strike, expandable twice."
 ---
 
 **Prerequisites:** Equipment sphere (SplitshotSoM), base attack bonus +5.

@@ -3,6 +3,7 @@ id: "ghostbinding-grasp"
 name: "Ghostbinding Grasp"
 tier: "advanced"
 tags: []
+summary: "With martial focus, grapple incorporeal creatures, and expend focus as a free action on success to make them corporeal for 1 round per 5 BAB after."
 ---
 
 **Prerequisites:** Wrestling sphere (Inescapable Grasp), base attack bonus +7.

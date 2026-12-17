@@ -4,7 +4,7 @@ name: "Tabulated Mind"
 sphere: divination
 tags: []
 tier: feat
-summary: "You are no longer flat-footed while concentrating on divine effects, can take swift or immediate actions, and may spend a spell point to reduce the required concentration action by one step."
+summary: "Avoid being flat-footed and keep swift/immediate actions while concentrating on divine effects, and spend 1 SP to reduce the concentration action by 1 step."
 ---
 
 **Prerequisite:** Divination sphere.

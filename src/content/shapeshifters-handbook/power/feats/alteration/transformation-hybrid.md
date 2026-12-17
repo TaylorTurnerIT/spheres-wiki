@@ -4,6 +4,7 @@ name: "Transformation, Hybrid"
 sphere: alteration
 tags: []
 tier: feat
+summary: "Assume a hybrid form with your Transformation feat to keep base limbs or turn extra legs into non-offensive arms."
 ---
 
 **Prerequisites:** Transformation.

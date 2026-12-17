@@ -747,7 +747,9 @@ export async function preparePf1eArchetypeRenderData(
     sysConfig,
     searchFilter,
     pageTitle: `${archetype.name} — ${cls.name} Archetype — ${sysConfig.label} Wiki`,
-    pageDescription: `${archetype.name} — ${cls.name} archetype for ${sysConfig.label}${sourceBook?.title ? ` (${sourceBook.title})` : ""}.`,
+    pageDescription:
+      archetype.summary ??
+      `${archetype.name} — ${cls.name} archetype for ${sysConfig.label}${sourceBook?.title ? ` (${sourceBook.title})` : ""}.`,
     crumbs: [
       { label: "Home", href: urlFn("/") },
       { label: sysConfig.label, href: urlFn(`/${system}/`) },

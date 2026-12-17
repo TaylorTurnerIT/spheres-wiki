@@ -3,6 +3,7 @@ id: "incanter-divination-sub-specialization-recollection"
 name: "Divination Sub-Specialization: Recollection"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain a bonus magic talent changeable daily when resting (3rd), and divine all perceived subjects as a non-action 1+/day (8th)."
 ---
 
 The following abilities replace forewarned and foretell.

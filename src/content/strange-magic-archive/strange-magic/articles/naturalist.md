@@ -2,6 +2,7 @@
 id: naturalist
 name: Naturalist
 tags: []
+summary: "Details the naturalist base class, an herbalism frontliner fighting alongside a customizable plant companion."
 ---
 
 Nature can be calm and nurturing, but she can also be savage and downright murderous. This capricious, wildly variable nature is mirrored in those who receive her gifts. Naturalists are among the most physical of professions under the umbrella we call herbalism, gladly wading into battle with nature quite literally watching their back.

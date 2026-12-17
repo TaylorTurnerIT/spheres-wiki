@@ -3,6 +3,7 @@ id: virtuoso
 name: "Virtuoso"
 requires:
   drawback: skilled-casting
+summary: "Requires Skilled Casting; onlookers must beat your skill check to identify your magic, and somatic or verbal drawbacks no longer auto-alert foes."
 ---
 
 Your magic is blended into your performance making it more difficult to identify. Whenever you make a Skilled Casting check, onlookers make their Spellcraft check against your result or against the typical DC (whichever is higher) to identify the sphere talent or ability. In addition, if they fail their check by 5 or more, they interpret your casting as nonmagical activity.

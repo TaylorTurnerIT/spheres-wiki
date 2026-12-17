@@ -3,6 +3,7 @@ id: "mystic-generosity"
 name: "Mystic Generosity"
 tags: ["proxy"]
 tier: feat
+summary: "Spend a spell point with Create Proxy to grant the target Basic Magical Training (or Extra Magic Talent if ineligible) for a sphere or talent you possess during the proxy."
 ---
 
 **Prerequisites:** Spell Proxy.

@@ -3,6 +3,7 @@ id: "commander"
 name: "Commander"
 tier: advanced
 tags: []
+summary: "Grant any army you command a +1 bonus to its Offensive Modifier, Defensive Value, and all morale checks."
 ---
 
 **Prerequisites:** War sphere, 10th CL or higher.

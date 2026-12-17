@@ -2,6 +2,7 @@
 id: pact-magic-creatures-and-templates
 name: Pact Magic Creatures And Templates
 tags: []
+summary: "Bestiary entries and templates for pact magic, including ergons, spirit imps, carnival animals, and ravager vessels."
 ---
 
 ## Creatures

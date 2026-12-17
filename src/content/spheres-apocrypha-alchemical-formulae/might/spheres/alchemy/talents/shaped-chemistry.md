@@ -3,6 +3,7 @@ id: "shaped-chemistry"
 name: "Shaped Chemistry"
 tier: "basic"
 tags: []
+summary: "Shape splash/burst formulae (+10 Craft DC) into 3x-radius cones or 6x-radius lines dealing full damage (Reflex half)."
 ---
 
 Your splash and burst weapon formulae can be shaped into cones or lines by increasing the Craft (alchemy) DC to create them by 10. Splash weapon formulae modified this way are not considered splash weapons.

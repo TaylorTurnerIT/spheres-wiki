@@ -5,6 +5,7 @@ level: 20
 tags: ["extraordinary"]
 replaces:
   - armiger-unlimited-assault
+summary: "At 20th level, deplete 1 battery (standard action) to re-customize a task-set, and passively gain half its competence bonus as an insight bonus to that score."
 ---
 
 *The taskmaster has seen all, and can immediately adapt.*

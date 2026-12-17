@@ -2,6 +2,7 @@
 id: demon-hunter
 name: Demon Hunter
 tags: []
+summary: "Adventuring base class dedicated to tracking, binding, and slaying infernal creatures across distinct traditions."
 ---
 
 **Adventurers:** All demon hunters seem born to the lifestyle; they are the epitome of an adventurer. They seek out dangerous things in order to tame them and make the world a better place. Demon hunters listen for tales of hauntings and of monsters terrorizing the countryside. The simple farmers and peasants of the land tell stories that elevate the demon hunter to the proportion of legendary heroes.

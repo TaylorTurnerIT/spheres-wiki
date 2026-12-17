@@ -3,6 +3,7 @@ id: "wild-magic-illusion"
 name: "Illusion Wild Magic Table"
 tags: 
   - "wild-magic"
+summary: "Provides a d100 table of random wild magic outcomes triggered by Illusion sphere effects."
 ---
 
 Roll **1d100** on the table below when a wild magic event is triggered by a [Illusion sphere](@sphere:illusion) effect. See [Wild Magic](@article:wild-magic) for complete wild magic rules.

@@ -5,6 +5,7 @@ level: 1
 tags: ["supernatural"]
 replaces:
   - fey-adept-shadowstuff
+summary: "Gain casting mod + 1/2 level fae points to summon a close-range ringfort (full-round) and alter magic, terrain, or time (10th) as a standard action."
 ---
 
 Instead of manipulating shadowstuff, the sidhe invoker draws on his ability to manipulate the plane of Faerie. The sidhe invoker gains a pool of fae points equal to 1/2 his class level + his casting ability modifier (minimum 1). The sidhe invoker may spend fae points in place of shadow points when using surreal feats.

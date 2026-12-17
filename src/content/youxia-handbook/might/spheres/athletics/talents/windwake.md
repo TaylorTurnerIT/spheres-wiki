@@ -4,6 +4,7 @@ name: "Windwake"
 tier: "advanced"
 tags:
   - "motion"
+summary: "Moving at least 30 feet creates a wind burst along adjacent squares that halves speed or pushes/trips smaller foes (Reflex; scales with ranks)."
 ---
 
 **Prerequisite:** Athletics sphere.

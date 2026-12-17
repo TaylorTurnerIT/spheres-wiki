@@ -4,6 +4,7 @@ name: "Planisphere"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Enable planar caravan travel (1d4 days to meet, 1/day planar transport), ignore negative planar traits, and let Messengers reach any plane."
 ---
 
 **Prerequisites:** Leadership sphere, (followers) package, Air Travel, Teleportation, Diplomacy 15 ranks.

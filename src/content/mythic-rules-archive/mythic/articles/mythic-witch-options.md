@@ -2,6 +2,7 @@
 id: mythic-witch-options
 name: Mythic Witch Options
 tags: []
+summary: "Five mythic class feature options for witches, expanding spell lists and empowering hexes, major hexes, and grand hexes."
 ---
 
 Mythic witches are power agents for mysterious patrons that grant them world-shaking power.

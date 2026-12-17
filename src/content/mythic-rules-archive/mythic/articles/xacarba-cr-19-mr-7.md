@@ -2,6 +2,7 @@
 id: xacarba-cr-19-mr-7
 name: Xacarba (CR 19/MR 7)
 tags: []
+summary: "Stat block for a CR 19, MR 7 gargantuan mythic outsider with poison admixture, spray poison, and redirect spell."
 ---
 
 **Mythic Xacarba (CR 19/MR 7)**

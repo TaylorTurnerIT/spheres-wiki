@@ -3,6 +3,7 @@ id: "efficient-herbalist"
 name: "Efficient Herbalist"
 tier: "advanced"
 tags: []
+summary: "Reduce concoction herb costs by 1 (min 1), gather batches twice as fast, and spend 1 skill leverage to gather and prepare in 15 min."
 ---
 
 **Prerequisites:** Associated skill 6 ranks, Herbalism sphere.

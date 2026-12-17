@@ -4,6 +4,7 @@ name: "Natural Shelter"
 tier: "basic"
 tags:
   - "utility"
+summary: "Spend 30 minutes (DC 20) to build a shelter protecting against -50 to 140 F and weather for modifier (+1/5 over DC) creatures, with optional 20-ft alarm."
 ---
 
 By spending 30 minutes and succeeding at a DC 20 associated skill check, you can create (or alter) an impromptu shelter to exist more comfortably in the wilderness. The shelter can house up to an amount of creatures equal to your operative modifier (minimum 1), plus an additional creature for every 5 points you exceed the DC.

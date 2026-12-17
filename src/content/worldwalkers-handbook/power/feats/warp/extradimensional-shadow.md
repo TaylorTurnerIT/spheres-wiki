@@ -4,6 +4,7 @@ name: "Extradimensional Shadow"
 sphere: warp
 tags: []
 tier: feat
+summary: "Merge Extradimensional Storage and Shadow Stash into one space holding 15 lbs per caster level (30 with two Storage talents) and immune to shadow theft."
 ---
 
 **Prerequisites:** Dark sphere, Warp sphere, Extradimensional Storage, Shadow Stash.

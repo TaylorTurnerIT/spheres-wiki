@@ -4,6 +4,7 @@ name: Energized Spell
 tags:
   - metamagic
 tier: feat
+summary: "Expend one use of channel energy so the spell deals positive or negative energy damage, healing and harming the appropriate creatures; costs +1 spell point."
 ---
 
 **Prerequisite:** Ability to channel positive or negative energy.

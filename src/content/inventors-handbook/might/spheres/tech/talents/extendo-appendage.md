@@ -6,6 +6,7 @@ tags:
   - augment
   - drone
   - gadget
+summary: "Spend 1 charge/hour for an extendable limb with close reach (medium if taken again at 10 ranks) to strike, lift, or pull yourself."
 ---
 
 This gadget creates a lithe, snakelike appendage that can extend an extreme distance. When activated with 1 or more charges, the wearer can use the extendo appendage to either move themselves or other creatures and objects within close range (25 feet + 5 feet per 2 ranks in Craft (mechanical)).

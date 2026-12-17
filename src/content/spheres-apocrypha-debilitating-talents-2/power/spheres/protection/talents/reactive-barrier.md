@@ -3,6 +3,7 @@ id: "reactive-barrier"
 name: "Reactive Barrier"
 tier: basic
 tags: []
+summary: "Spend 1 SP or increase casting time one step on a barrier so reaching 0 HP triggers a bull rush, 1d6 + 1d6/5 CL force burst (Reflex half), or DR/-."
 ---
 
 When you create a barrier, you may spend a spell point or increase the casting time by one step (usually from a standard to a full-round action) to allow the barrier to react to damage.

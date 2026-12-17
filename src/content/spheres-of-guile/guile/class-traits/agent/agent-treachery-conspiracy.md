@@ -3,6 +3,7 @@ id: "agent-treachery-conspiracy"
 name: "Treachery Conspiracy"
 featureId: "agent-conspiracy"
 tags: []
+summary: "Gain Bluster (Bluff), make free gather-info/rumor checks (+1 skill leverage for both), and trigger coordinated combat on disoriented or flanked foes."
 ---
 
 The agent knows all there is to know about bending the truth and convincing others of what they need to believe. A treachery conspiracy might be composed of pragmatic propagandists, idealists working to persuade others of hard truths, liars trying to protect themselves or a certain group from the truth, well-organized con artists, or spies working to convert defectors from opposed factions.

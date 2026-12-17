@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Deploy followers in settlements to gather crowds or info, boost crowd influence, improve settlement disposition, aid rumors, and speed recruiting."
 ---
 
 Your followers can disperse into a settlement, talking, listening, and influencing. Your followers can perform the following actions:

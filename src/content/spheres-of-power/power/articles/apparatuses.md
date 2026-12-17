@@ -2,6 +2,7 @@
 id: "apparatuses"
 name: "Apparatuses"
 tags: []
+summary: "Original Spheres of Power rules for passive magic apparatuses and metamagic apparatuses."
 ---
 
 Apparatuses are talent-based magic items that require no activation except to hold, wear, or carry them. They were previously described as Rods in Spheres of Power, but have since been updated to a new type of item. Apparatuses are normally made with the Craft Apparatus feat, but can also be made with the Craft Rod feat if you aren't using the new crafting feats.

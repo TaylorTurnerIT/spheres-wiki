@@ -2,6 +2,7 @@
 id: tarrasque-cr-30-mr-10
 name: Tarrasque (CR 30/MR 10)
 tags: []
+summary: "Stat block for a CR 30, MR 10 colossal mythic magical beast with impenetrable hide, spines, and regeneration 40."
 ---
 
 This immense reptilian beast towers over the surroundings like a dinosaur, all teeth and horns and claws and thrashing spiked tail.

@@ -3,6 +3,7 @@ id: "fear"
 name: "Fear"
 tier: basic
 tags: ["charm"]
+summary: "Cause shaken for 1 rd/CL (Will negates); greater causes frightened (save: shaken 1 rd/CL), powerful causes panicked (save: frightened 1 rd then shaken 1 rd/CL)."
 ---
 
 You may warp a target's mind with fear.

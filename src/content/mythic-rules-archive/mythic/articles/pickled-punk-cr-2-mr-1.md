@@ -2,6 +2,7 @@
 id: pickled-punk-cr-2-mr-1
 name: Pickled Punk (CR 2/MR 1)
 tags: []
+summary: "Stat block for a CR 2, MR 1 tiny mythic undead with attach, death throes, irritant, and spawn creation."
 ---
 
 **Pickled Punk, Mythic (CR 2/MR 1)**

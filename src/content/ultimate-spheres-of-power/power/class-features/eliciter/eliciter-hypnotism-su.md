@@ -4,6 +4,7 @@ name: "Hypnotism (Su)"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Applies a mind-affecting hypnotism effect to one perceiving creature in close range as a standard action 3 + 1/2 level times per day."
 ---
 
 An eliciter may manipulate another with little more than a look and a word. The eliciter targets a single creature, which must be within close range and able to see and hear the eliciter. Hypnotizing a target is a standard action. The eliciter may use hypnotism a number of times per day equal to 3 + 1/2 his eliciter level.

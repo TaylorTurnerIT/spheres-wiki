@@ -3,6 +3,7 @@ id: "dehydration-pulse"
 name: "Dehydration Pulse"
 tier: advanced
 tags: []
+summary: "In Aridity 2+, spend 2 SP (standard, 1d4-round cooldown) in 20 feet to deal 1d6/CL (x2 oozes/plants/water) and stagger 1d4 rounds (Fortitude half, negates stagger)."
 ---
 
 **Prerequisites:** Weather sphere, Desert Lord, 5th CL or higher.

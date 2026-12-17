@@ -3,6 +3,7 @@ id: "greater-admixture"
 name: "Greater Admixture"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP with Admixture to add a third blast type (or two Admixture feats), splitting damage three ways using largest die and lowest CL."
 ---
 
 **Prerequisites:** Destruction sphere (Admixture), caster level 5th.

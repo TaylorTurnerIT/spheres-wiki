@@ -25,5 +25,6 @@ choices:
         grants:
           - id: enhanced-vigilance
             kind: feat
+summary: "Restricts War sphere Rally and totems to creatures under your glamer (Asymmetrical Warfare) or enhancement (Enhanced Vigilance)."
 ---
 Only creatures which are under the effects of your glamer (for Asymmetrical Warfare) or your enhancement (for Enhanced Vigilance) can be affected by your Rally ability or be affected by your totems.

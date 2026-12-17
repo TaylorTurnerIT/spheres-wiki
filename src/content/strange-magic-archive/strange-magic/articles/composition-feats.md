@@ -2,6 +2,7 @@
 id: composition-feats
 name: Composition Feats
 tags: []
+summary: "Provides composition feats that enhance scores, refrains, melodies, and conducting for musical composer classes."
 ---
 
 ## Cantripping (Composition)

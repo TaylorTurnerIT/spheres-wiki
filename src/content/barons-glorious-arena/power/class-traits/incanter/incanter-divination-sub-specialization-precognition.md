@@ -3,6 +3,7 @@ id: "incanter-divination-sub-specialization-precognition"
 name: "Divination Sub-Specialization: Precognition"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain daily +3+ insight bonuses to die rolls (spend 2 uses after result at 8th) and spend an immediate action to roll d20s twice at 20th level."
 ---
 
 The following abilities replace foretell and perfect knowledge.

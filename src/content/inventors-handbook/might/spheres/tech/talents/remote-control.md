@@ -5,6 +5,7 @@ tier: basic
 tags:
   - gadget
   - signal
+summary: "Spend 1 charge/4 hours to remotely operate gadgets in signal range/LoS or control worn augments (move), or spend 1 charge to activate 2 + 1/4 ranks gadgets at once."
 ---
 
 A remote control is a handheld device fitted with a circular screen and a set of buttons. This remote control grants centralized control over all gadgets you have created.

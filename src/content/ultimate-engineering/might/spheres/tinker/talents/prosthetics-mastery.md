@@ -3,6 +3,7 @@ id: "prosthetics-mastery"
 name: "Prosthetics Mastery"
 tier: "basic"
 tags: ["augmentation", "gizmo"]
+summary: "Grant prosthetics +1 secondary function, mundane fallback when depleted or destroyed, prosthetic heads, dual-function parts, and retractable supplemental limbs."
 ---
 
 *You learn how to craft some of the most complex prosthetics, including externally controlled prosthetics.*

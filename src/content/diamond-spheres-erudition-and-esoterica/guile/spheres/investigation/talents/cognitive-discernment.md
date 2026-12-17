@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "approach"
   - "supernatural"
+summary: "Adopt as a swift action for 60-ft thoughtsense (divination); spend 1 skill leverage when adopting so it ignores your approach limit."
 ---
 
 **Prerequisites:** Sense Motive 5 ranks, Investigation sphere.  

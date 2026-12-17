@@ -3,6 +3,7 @@ id: "cacophonic-clap"
 name: "Cacophonic Clap"
 tier: advanced
 tags: []
+summary: "Spend 1 SP when directing lightning with Storm Lord to blast creatures within 10 feet: Fortitude or deafened 1 hour, Will or dazed 1 round, and Reflex or prone."
 ---
 
 **Prerequisites:** Weather sphere (Storm Lord), caster level 10th.

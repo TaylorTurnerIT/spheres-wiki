@@ -2,6 +2,7 @@
 id: occult-chemist
 name: Occult Chemist (Alchemist Archetype)
 tags: []
+summary: "Alchemist archetype that replaces bombs with pact magic spirit binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** An occult chemist may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the occult chemist must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit in Chapter 3 for more information on this process. An occult chemist begins play having completed all four Knowledge Tasks for one 1st-level spirit of his choice.

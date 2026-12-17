@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Supply daily healer's kits (+1 per 5 Diplomacy ranks), +2 Heal aid, overnight healing (10 HP per Diplomacy rank), and Influence or Magic capital."
 ---
 
 Your followers include healers. They can supply you with one complete healer’s kit each day, increasing by 1 additional kit for every 5 ranks in Diplomacy that you possess. These healers kits cannot be sold or stockpiled. These healers can treat wounds as you rest, restoring 10 hit points per rank in Diplomacy to a number of creatures equal to your practitioner modifier (minimum 1) over 8 hours of rest.

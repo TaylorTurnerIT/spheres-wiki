@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - prodigy-blended-training
+summary: "Gain a magic talent at every level instead of blended training, losing martial tradition, martial focus, and combat talents (use 1 SP instead of focus)."
 ---
 
 The chromamancer gains a magic talent every level.

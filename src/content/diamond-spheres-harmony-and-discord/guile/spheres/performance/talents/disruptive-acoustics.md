@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "instrumental"
   - "lyric"
+summary: "Sicken foes; maintained instrumental nauseates 1 rd (Will), while lyric deals 1d6/2 ranks fire + burning (Will) and expends for 3-round fire vulnerability."
 ---
 
 **Prerequisites:** Performance sphere (instrumental) package or (lyric) package.

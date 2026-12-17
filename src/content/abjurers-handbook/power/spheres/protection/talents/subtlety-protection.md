@@ -4,6 +4,7 @@ name: "Subtlety"
 tier: advanced
 edition: "original"
 tags: ["aegis"]
+summary: "Grant an aegis hiding the bearer from magic triggers, ally/enemy-discerning effects, and category-based sphere or supernatural abilities."
 ---
 
 **Prerequisites:** 5th CL or higher.

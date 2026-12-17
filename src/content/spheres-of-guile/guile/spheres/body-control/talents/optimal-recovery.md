@@ -3,6 +3,7 @@ id: "optimal-recovery"
 name: "Optimal Recovery"
 tier: "basic"
 tags: []
+summary: "Double base HP and ability damage healed from rest or deadly wounds (use associated skill kit-free on self), and heal drain/negative levels at 5+ ranks."
 ---
 
 You heal twice the usual amount of hit points and ability damage from rest and from the treat deadly wounds task of the Heal skill. Bonuses to these values are not doubled. You can also use your associated skill modifier in place of your Heal modifier to heal yourself and you take no penalty for lacking a healer’s kit when healing yourself.

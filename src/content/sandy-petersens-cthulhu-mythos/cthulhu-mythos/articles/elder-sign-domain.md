@@ -2,6 +2,7 @@
 id: elder-sign-domain
 name: Elder Sign Domain
 tags: []
+summary: "Cleric and druid domain granting Elder Sign ritual lore and protective powers against Outer Gods."
 ---
 
 The Elder Sign domain represents a deity's recognition of the dark powers looming beyond the known realities and of forces beyond the known planes of existence. Most clerics and druids who use the Elder Sign domain belong to obscure sects or tenuously connected orders, mistrusted or outright persecuted by the main body of a religion. Elder Sign priests discover terrible lore and must ask themselves whether it is worth the risk of preserving, given the dangers inherent in such endeavors.

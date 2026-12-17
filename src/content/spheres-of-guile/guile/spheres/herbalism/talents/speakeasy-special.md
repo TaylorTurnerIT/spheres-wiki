@@ -7,6 +7,7 @@ tags:
   - "tincture"
   - "tonic"
   - "utility"
+summary: "Tonic (3 herbs) grants +2 (+2/5 ranks) competence bonus to Diplomacy and Bluff checks, plus twists."
 ---
 
 **Cost:** 3 herbs

@@ -2,6 +2,7 @@
 id: crawling-chaos-cult
 name: Crawling Chaos Cult
 tags: []
+summary: "Cult lore and specialized gifts for worshipers of Nyarlathotep's seven major aspects."
 ---
 
 Nyarlathotep, the Crawling Chaos, is notorious for his thousand forms, every one representing a different aspect of the god. As a result, each of his cults functions differently, often worshiping a different aspect to suit Nyarlathotep's needs for that time and place. All are designed to cause chaos, evoke horror, and sow madness among mortal societies.

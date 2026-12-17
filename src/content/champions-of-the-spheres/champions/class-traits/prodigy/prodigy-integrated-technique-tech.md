@@ -4,6 +4,7 @@ name: "Tech Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Open with a standard+ gadget, link by attaching a battery as a swift action, or spend a standard action to finish by detonating 1 device/link for 1d10/level."
 ---
 
 **Gadget Activation (opener):** Activate a gadget with a standard action or longer activation time.

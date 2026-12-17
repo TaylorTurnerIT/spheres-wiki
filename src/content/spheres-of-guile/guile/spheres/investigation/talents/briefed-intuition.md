@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "plan"
   - "utility"
+summary: "Reveal as an immediate plan and spend 1 skill leverage to ask a specific investigative question and learn if your hunch is correct, partial, or wrong."
 ---
 
 You can reveal this plan as an immediate action, as you suddenly recall a piece of information that solidifies whether a hunch you have is correct or not. As part of revealing this plan, you spend 1 use of skill leverage and ask a single question that pertains to your current investigations or musings, gaining the following results.

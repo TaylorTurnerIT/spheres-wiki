@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "supernatural"
   - "utility"
+summary: "Erase/garble up to 10 pages in 1 min (spend 1 skill leverage to dispel scrolls/glyphs/symbols), and at 5 ranks hide an alternate page in 10 min."
 ---
 
 **Prerequisites:** Study sphere.

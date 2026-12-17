@@ -3,6 +3,7 @@ id: "affix"
 name: "Affix"
 tier: advanced
 tags: []
+summary: "Spend 2 SP to permanently affix a lifted object or creature in space (Will/Reflex negates if unwilling) until broken by MSD + 4 or freedom effects."
 ---
 
 **Prerequisites:** Telekinesis sphere (Effortless Telekinesis (advanced), Idle Concentration), caster level 10th

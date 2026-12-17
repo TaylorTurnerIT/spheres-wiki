@@ -5,6 +5,7 @@ drawbackValue: 2
 incompatible:
   - crystalline
   - manifest-totem
+summary: "Non-instantaneous sphere effects manifest as physical, sunderable objects that dispel the effect if destroyed (and are removable by steal if taken twice)."
 ---
 Your magic manifests into tangible, corporeal substances, leaving them open to disruption. Any magic sphere effect you cast that has a duration longer than instantaneous manifests as a solid magic object that lasts for as long as the effect does.
 

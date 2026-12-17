@@ -2,6 +2,7 @@
 id: pm-rings
 name: Pact Magic Rings
 tags: []
+summary: "Five magical rings tailored for pactmakers, granting pact augmentations, forced requisition, and reincarnation."
 ---
 
 ## Band of Augmentation

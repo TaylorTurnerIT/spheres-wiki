@@ -3,6 +3,7 @@ id: "kingking-friends"
 name: "Friends"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants a companion (animal, eidolon, familiar, or phantom) scaling with kingking level and a 1/day standard-action teleporting call that fully restores it."
 ---
 
 *The comfort of loyalty is paid for in kind. Any deficit of expertise, strength, or wit is more than compensated by the peace of mind brought by those which bring you comfort.*

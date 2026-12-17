@@ -3,6 +3,7 @@ id: "theorist-psychological-model"
 name: "Psychological Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign doubled pairs; ally save/skill success or foe fail grants +1 (+1/6 levels) to matching checks for 1 round, and spend 1 die to reroll d20 <= theory bonus."
 ---
 
 The mind—just like magic—is incredibly complex, and is informed by a plethora of external and internal factors.

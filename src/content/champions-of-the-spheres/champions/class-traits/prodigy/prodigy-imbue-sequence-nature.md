@@ -4,6 +4,7 @@ name: "Nature Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Gain element-specific Nature imbues (aura, mist, plant step, steel skin, burrow, or wind AC), or finish by casting geomancing at +sequence CL and -1 SP."
 ---
 
 **Aura of Flame (imbue) (requires Fire Geomancing):** All hostile creatures within a 5-ft. radius of the prodigy at the end of their turn takes fire damage equal to the number of links in the sequence and must make a Reflex save or catch on fire, taking 1d6 fire damage per round. This area increases by 5 ft. for every 2 additional links in the prodigy's current sequence. If a creature is already on fire, each round it remains within this aura, the damage from being on fire increases by 1d6. Affected targets can use a full-round action to attempt to extinguish the flames before taking this additional damage with a successful Reflex save; rolling on the ground provides the target a +2 bonus on the save. Leaping into a large body of water or magically extinguishing the flames automatically smothers the fire.

@@ -4,8 +4,7 @@ name: Compounding Arsenal
 tags:
   - gizmo
 tier: feat
-summary: Allocate the enhancement bonus, special abilities, and materials of one
-  weapon in your prosthetic arsenal to another.
+summary: "As a standard action (or swift with 1 battery), allocate one attached weapon's enhancement bonus, special abilities, and materials to another in a prosthetic arsenal."
 ---
 
 **Prerequisites:** Tinker sphere ((augmentation) package, Arsenal Set)

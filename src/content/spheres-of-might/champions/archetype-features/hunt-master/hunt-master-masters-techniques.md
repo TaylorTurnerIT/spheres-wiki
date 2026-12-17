@@ -6,6 +6,7 @@ level: 1
 alters:
   - reaper-reaper-techniques
 tags: []
+summary: "Gain exclusive access to Chasseur's Coordination (bonus teamwork feat), Kennel (Beastmastery talents), and Stomping Grounds (favored terrain) techniques."
 ---
 
 The hunt master gains exclusive access to the following reaper techniques.

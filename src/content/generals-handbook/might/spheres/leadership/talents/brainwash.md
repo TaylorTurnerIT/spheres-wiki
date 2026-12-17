@@ -4,6 +4,7 @@ name: "Brainwash"
 tier: "advanced"
 tags:
   - "cohort"
+summary: "Bend non-immune recruited cohorts to obey suicidal orders and ignore recruit DC penalties for deceased cohorts."
 ---
 
 **Prerequisites:** Leadership sphere, (cohort) package.

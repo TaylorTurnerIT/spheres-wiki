@@ -5,6 +5,7 @@ edition: ultimate
 className: warden
 featureId: warden-warden-vigils
 tags: []
+summary: "Scoundrel vigil granting Disguise/Escape Artist bonuses, tele-stowing, visage swaps, patrol tricks, free steps, and 2-SP improved evasion."
 ---
 
 A warden of subtlety treads carefully in any given situation, and is keenly aware of how discretion can save a life. These wardens are careful and quiet, typically employing 'underhanded' tactics to ensure their allies remain safe.

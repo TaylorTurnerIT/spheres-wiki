@@ -4,6 +4,7 @@ name: "Gladiator Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Add weapon enhancement to Intimidate at 3rd, treat every battle as performance combat with starting victory points at 8th, and auto-confirm criticals at 20th."
 ---
 
 **Armed Intimidator (Ex):** At 3rd level, whenever the conscript is wielding a weapon with the performance special feature, or any weapon from the Gladiator Training discipline, he may add its enhancement bonus (if any) to his Intimidate checks.

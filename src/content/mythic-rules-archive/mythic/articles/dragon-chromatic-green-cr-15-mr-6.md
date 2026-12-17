@@ -2,6 +2,7 @@
 id: dragon-chromatic-green-cr-15-mr-6
 name: Dragon, Chromatic (Green) (CR 15/MR 6)
 tags: []
+summary: "Statblock and special abilities for a CR 15/MR 6 giant mythic adult green dragon with acid breath."
 ---
 
 Scales the color of emeralds armor this ferocious dragon. A single sharp horn protrudes from the end of its toothy snout.

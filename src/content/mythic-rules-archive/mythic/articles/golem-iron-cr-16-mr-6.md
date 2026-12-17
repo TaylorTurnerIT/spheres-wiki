@@ -2,6 +2,7 @@
 id: golem-iron-cr-16-mr-6
 name: Golem, Iron (CR 16/MR 6)
 tags: []
+summary: "Statblocks and special abilities for a CR 16/MR 6 mythic iron golem and its giant mythic variant."
 ---
 
 This iron automaton stands twice as tall as a normal human. Its heavy footfalls shake the ground with bone-jarring force.

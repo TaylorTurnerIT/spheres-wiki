@@ -3,6 +3,7 @@ id: "terrain-defiler"
 name: "Terrain Defiler"
 tags: ["drawback"]
 tier: feat
+summary: "Expand Terrain Casting's blight radius by 10 feet plus 5 feet per 5 CL to cut metamagic SP cost by 1, increasing recovery to 10 years per CL."
 ---
 
 **Prerequisites:** Non-good alignment, Terrain Casting.

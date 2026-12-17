@@ -2,6 +2,7 @@
 id: "alchemist-alternate-class-features"
 name: "Alchemist Alternate Class Features"
 tags: []
+summary: "Alternate alchemist class feature granting competence bonuses on Tinker sphere crafting checks."
 ---
 
 For rules and information about Alternate Class features, see here.

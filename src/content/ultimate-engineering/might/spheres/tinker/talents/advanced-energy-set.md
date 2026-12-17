@@ -3,6 +3,7 @@ id: "advanced-energy-set"
 name: "Advanced Energy Set"
 tier: "advanced"
 tags: ["gizmo"]
+summary: "Overcharge gizmos without batteries (depleting them after), maintain extra power plants, power routines with AI, and use wireless power packs."
 ---
 
 *You further your knowledge of energy management.*

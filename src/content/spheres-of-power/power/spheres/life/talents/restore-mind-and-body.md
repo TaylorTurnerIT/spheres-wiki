@@ -3,6 +3,7 @@ id: "restore-mind-and-body"
 name: "Restore Mind and Body"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP with restore to remove all permanent negative levels and count as wish or miracle for removing conditions."
 ---
 
 **Prerequisites:** Life Sphere, Break Enchantment, Restore Soul, Restore Mind, CL 15th or higher.

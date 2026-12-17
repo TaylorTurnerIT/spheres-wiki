@@ -4,7 +4,7 @@ name: "Improved Thunderstone"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Throw a stone (DC 25) in a 10-ft spread deafening targets for 1 hour (Fort negates), adding 1d6 sonic and +10 ft/+1 hour per +10 DC."
 ---
 
 **Craft DC:** 25

@@ -2,6 +2,7 @@
 id: ravager-spirits
 name: Ravager Spirits
 tags: []
+summary: "Rules for accidental and intentional ravager spirit summoning, blighted zone haunts, possession, and spirit stats."
 ---
 
 ## Summoning Ravager Spirits

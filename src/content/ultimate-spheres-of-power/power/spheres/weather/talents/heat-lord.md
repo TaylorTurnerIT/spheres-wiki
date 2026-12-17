@@ -3,6 +3,7 @@ id: "heat-lord"
 name: "Heat Lord"
 tier: advanced
 tags: []
+summary: "Increase the maximum Heat severity you can create or alter by 1 and optionally exclude an 80-foot-diameter central area from the temperature change."
 ---
 
 **Prerequisites:** Weather sphere, caster level 1st.

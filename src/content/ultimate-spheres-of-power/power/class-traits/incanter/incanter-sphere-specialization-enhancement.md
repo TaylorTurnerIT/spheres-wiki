@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-enhancement"
 name: "Enhancement Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain +1+ physical ability enhancement (3rd), free-action self-buff +1/2 level for 1 round (8th), and one permanent enhancement (20th)."
 ---
 
 **Physical Enhancement:** At 3rd level, the incanter gains a +1 bonus to one physical ability score (Strength, Dexterity, or Constitution). This bonus increases by +1 for every five incanter levels he possesses. He can change this bonus to a new ability score when he rests to regain spell points.

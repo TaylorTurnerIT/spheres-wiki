@@ -3,6 +3,7 @@ id: "shaped-anathema"
 name: "Shaped Anathema"
 tags: ["anathema"]
 tier: feat
+summary: "Form your anathema as a line, cone, or burst around yourself affecting all creatures in the area, with a Reflex save for half damage."
 ---
 
 **Prerequisites:** Anathema

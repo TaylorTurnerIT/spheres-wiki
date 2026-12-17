@@ -2,6 +2,7 @@
 id: servitor-of-the-outer-gods
 name: Servitor Of The Outer Gods
 tags: []
+summary: "CR 3 outer-space aberration stat block with piping aura, amorphous defense, and recursive summoning."
 ---
 
 ## Servitor Of The Outer Gods (CR 3)

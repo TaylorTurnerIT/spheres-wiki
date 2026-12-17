@@ -4,6 +4,7 @@ name: "Platoon Commander"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Your squadron grows to 5 allies plus one more per 2 caster levels, and you must include yourself in it."
 ---
 
 **Prerequisites:** Squadron Commander.

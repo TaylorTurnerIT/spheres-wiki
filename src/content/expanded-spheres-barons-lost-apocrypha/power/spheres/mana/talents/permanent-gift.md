@@ -3,6 +3,7 @@ id: "permanent-gift"
 name: "Permanent Gift"
 tier: advanced
 tags: []
+summary: "Spend 3 extra SP on Gift of Knowledge to permanently grant the chosen talents (up to 1+1 per 5 HD per creature, replacing excess talents)."
 ---
 
 **Prerequisites:** Mana sphere (Flexible Knowledge, Gift of Insight, Gift Of Knowledge, Gift That Keeps on Giving), caster level 15th

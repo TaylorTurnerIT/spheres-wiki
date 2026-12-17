@@ -2,6 +2,7 @@
 id: nexus
 name: Nexus
 tags: []
+summary: "Planar veilweaving base class featuring elemental or planar convergences, planar detonations, and ranged destruction."
 ---
 
 A nexus is a type of veilweaver who mixes their essence with planar energy garnered from across the planes of existence, becoming something new, and powerful. A creature must be born with the capacity to become a nexus, though only a rare few ever discover this aspect of themselves. A nexus is formed when a creature is born with an attachment to more than one plane of existence. While this makes aasimar, tieflings, and other planetouched races the most likely to inherit this unusual power, any number of circumstances can contribute to an otherwise normal specimen of a given species developing the powers and abilities of a nexus, such as a parent or near ancestor wielding planar magics, being born in a location where the barriers between planes are particularly thin, or other, stranger, circumstances.

@@ -4,6 +4,7 @@ name: "Sneak Attack (2 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: []
+summary: "Deal 1d6 precision damage (+1d6 every 3 levels past 3rd) against flanked or Dex-denied targets within 30 feet."
 ---
 
 Starting at 3rd level if the conscript can catch a creature when he is unable to defend himself effectively from his attack, he can strike a vital spot for extra damage.

@@ -3,6 +3,7 @@ id: "hedgewitch-astrology"
 name: "Astrology"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants Light sphere and swift-action 30-ft. celestial auras (2 chosen from Moon, Planet, Star, Sun) that raise light level and buff allies."
 ---
 
 **Class Skills:** Knowledge (Geography), Knowledge (Planes), Perception

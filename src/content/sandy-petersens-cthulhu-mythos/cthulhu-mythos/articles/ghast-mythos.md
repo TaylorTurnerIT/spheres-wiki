@@ -2,6 +2,7 @@
 id: ghast-mythos
 name: Ghast, Mythos
 tags: []
+summary: "CR 3 underground monstrous humanoid stat block with rend, sunlight weakness, and mount traits."
 ---
 
 ## Ghast, Mythos (CR 3)

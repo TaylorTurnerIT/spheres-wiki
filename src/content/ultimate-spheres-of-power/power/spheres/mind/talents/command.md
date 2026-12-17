@@ -3,6 +3,7 @@ id: "command"
 name: "Command"
 tier: basic
 tags: ["charm"]
+summary: "Force one move, swift, or free action next turn (Will negates); greater controls 1 action/rd for CL rds (conc., save each turn), powerful grants full actions."
 ---
 
 You may directly control another creature's body.

@@ -3,6 +3,7 @@ id: "mountebank-loyal-aid-ex"
 name: "Loyal Aid (Ex)"
 featureId: "mountebank-social-talent"
 tags: ["extraordinary"]
+summary: "Gain +1/2 level Diplomacy to gather info in renown area, +level tracking/info DC 1/week for 1 day, and 1/day minor ally tasks (3rd level)."
 ---
 
 The vigilante gains the service of a number of loyal allies who can help him gather information, cover for his two identities, or perform minor tasks. Inside his area of renown, a vigilante with this talent gains a bonus on Diplomacy checks to gather information equal to half his vigilante level. In addition, if the vigilante wants, he can task his friends to help cover for him by spreading false tales of his location and activities to others.

@@ -3,6 +3,7 @@ id: "theorist-empirical-model"
 name: "Empirical Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 1s, 3s, or 5s; failed saves inflict -1 (-1/6 levels) to saves vs. your abilities for 1 min, and add theory bonus to Wis checks."
 ---
 
 Knowledge of magic stems from observing one’s conditions in the moment rather than relying upon prior patterns.

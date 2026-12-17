@@ -3,6 +3,7 @@ id: "aelfwine"
 name: "Aelfwine"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Summons a replenishing flask of fairy liquor that grants temporary HP, a Barroom talent, fear save bonuses, or emotion suppression (1 SP to dispel)."
 ---
 
 You summon a flask, gourd, stein, or wineskin filled with fairy liquor, which replenishes itself after each drink. The flask is weightless and has hardness 5 and 5 hit points per caster level. If the flask is destroyed, this fey-blessing ends immediately.

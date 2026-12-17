@@ -3,6 +3,7 @@ id: "efficient-preparation"
 name: "Efficient Preparation"
 tier: "basic"
 tags: []
+summary: "Dredge non-contiguous squares within close range (1 hr for 1 day per 3 ranks), or harvest double non-unique components and refine 3-day ones using 2 slots."
 ---
 
 If you possess the (dredge) package, when using dredge, the chosen squares no longer need to be placed contiguously, though all squares must remain within close range of each other. Additionally, you may spend 1 hour when dredging to instead allow the affected area to last for 1 day per 3 ranks in the associated skill you possess.

@@ -2,6 +2,7 @@
 id: 3rd-level-spirits
 name: 3rd Level Spirits
 tags: []
+summary: "Summoning rules, granted abilities, signs, and vestigial bonds for three 3rd-level pact spirits."
 ---
 
 ## Cornelius Button: Gardener of Dreams

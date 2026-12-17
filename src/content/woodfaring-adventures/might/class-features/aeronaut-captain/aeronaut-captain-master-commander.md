@@ -3,6 +3,7 @@ id: "aeronaut-captain-master-commander"
 name: "Master Commander"
 level: 5
 tags: []
+summary: "Grants 2 perks via inspire crew at 5th level, plus a standard action to grant allies within 60 ft. a 1/day new save against an ongoing effect."
 ---
 
 At 5th level, whenever the aeronaut captain uses his inspire crew ability he may grant 2 perks instead of 1.

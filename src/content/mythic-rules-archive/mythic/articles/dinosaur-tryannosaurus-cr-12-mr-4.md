@@ -2,6 +2,7 @@
 id: dinosaur-tryannosaurus-cr-12-mr-4
 name: Dinosaur, Tryannosaurus (CR 12/MR 4)
 tags: []
+summary: "Statblocks and special abilities for a CR 12/MR 4 giant mythic tyrannosaurus and its standard mythic form."
 ---
 
 This bipedal dinosaur's front arms seem small compared to the rest of its bulk, but its enormous head is all teeth.

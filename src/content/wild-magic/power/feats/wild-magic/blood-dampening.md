@@ -4,6 +4,7 @@ name: "Blood Dampening"
 edition: "original"
 tags: ["wild-magic"]
 tier: feat
+summary: "Take 2 points of Constitution burn before rolling to negate a wild magic event, or 4 burn for a major event with 4+ wild magic feats (1 less at 6+)."
 ---
 
 **Prerequisites:** Casting class feature.

@@ -2,6 +2,7 @@
 id: dragon-horse-cr-11-mr-4
 name: Dragon Horse (CR 11/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 11/MR 4 mythic winged equine magical beast with lightning hooves."
 ---
 
 **Mythic Dragon Horse (CR 11/MR 4)**

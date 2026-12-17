@@ -3,6 +3,7 @@ id: "seance"
 name: "Seance"
 tier: "basic"
 tags: ["ritual", "utility"]
+summary: "Ceremony channels an area spirit for 1 min to answer 1 (+1/4 ranks) questions; rite questions a haunt or rejuvenating incorporeal (or corpse with 1 power)."
 ---
 
 **Ceremony**: You invite a spirit that has ties to the ritual area to inhabit your body. If you do not specify a specific creature (or a creature with a specific characteristic, such as creature type, faction, etc.) or such a creature is unwilling, this ritual calls forth a spirit with the most intense connection to the area (such as being their place of death).

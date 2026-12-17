@@ -2,6 +2,7 @@
 id: "sphere-templates-part-2"
 name: "Sphere Templates (Part 2 of 2)"
 tags: []
+summary: "Second part of Spheres creature templates covering variant liches through wightborne alongside monster template conversions."
 ---
 
 > This reference is split across 2 parts: [Part 1](@article:sphere-templates) | **Part 2**.

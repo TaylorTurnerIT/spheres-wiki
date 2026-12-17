@@ -3,6 +3,7 @@ id: charged-spells
 name: Charged Spells
 edition: "ultimate"
 drawbackValue: 2
+summary: "Counts as 2 drawbacks; requires 10 full-round actions to prepare charges (max MSB + casting mod), with optional Daily, Divided, or Sequenced restrictions."
 ---
 You must prepare a sphere effect into a charge before you can use it yourself. Preparing a charge takes 10 full-round actions (without allowing swift or free actions) in a row that provoke attacks of opportunity. If you are disrupted before you finish your charge, you must start all over to create it, but any spell points invested into its creation are not lost.
 

@@ -4,6 +4,7 @@ name: "Pincer Formation"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "When two or more squadron members flank an enemy, their flanking bonus applies to damage rolls as well as attack rolls."
 ---
 
 **Prerequisites:** Squadron Commander.

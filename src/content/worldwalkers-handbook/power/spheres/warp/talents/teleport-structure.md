@@ -3,6 +3,7 @@ id: "teleport-structure"
 name: "Teleport Structure"
 tier: advanced
 tags: []
+summary: "Teleport structures and vehicles up to Medium (+1 size at CL 5/10/15/20/25/30), counting as 1 creature in Group Teleport."
 ---
 
 **Prerequisites:** Warp sphere, Teleport Object, 5th CL

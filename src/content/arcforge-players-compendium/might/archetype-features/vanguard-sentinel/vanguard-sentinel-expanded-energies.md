@@ -5,6 +5,7 @@ level: 5
 tags: ["supernatural"]
 replaces:
   - sentinel-final-challenge
+summary: "Select one of nine EP triggers every 4 levels from 5th, and at 20th double EP gains with two extra immediate actions, replacing final challenge."
 ---
 
 At 5th level and every 4 levels thereafter, the vanguard develops a new method of gaining EP, selected from the following list.

@@ -4,6 +4,7 @@ name: "Performance Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Open by starting a performance as a move+ action, or link by maintaining one as a move+ action or completing a prior scene, finale, or self-lyric."
 ---
 
 **Overture (opener):** Start an act, dance, instrumental, or lyric as at least a move action

@@ -5,6 +5,7 @@ sphere: technomancy
 dualSphere: mind
 tags: []
 tier: feat
+summary: "Treat constructs hosting your sprites as living minds for Mind sphere abilities, and place sprites into intelligent living creatures as constructs."
 ---
 
 Your sprites enable you to manipulate artificial minds

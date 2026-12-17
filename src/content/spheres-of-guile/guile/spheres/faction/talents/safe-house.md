@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "supply"
   - "utility"
+summary: "Spend 1 authorization for a provisioned, divination-warded safe house (10-ft cube/rank) with a permanent alarm spell and locate DC 20 + ranks."
 ---
 
 You gain use of a secure location wherever you can requisition by spending 1 authorization. The safe house is up to a 10-foot cube per rank in the associated skill you possess, is unobtrusive, and is warded against divination magic. It is stocked with provisions to last five Medium humanoids a week, restocked weekly by servants who do not know its function. Your safe house is protected by a permanent audible alarm spell with caster level equal to your number of associated skill ranks.

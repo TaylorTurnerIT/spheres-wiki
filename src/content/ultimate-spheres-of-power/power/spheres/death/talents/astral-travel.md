@@ -3,6 +3,7 @@ id: "astral-travel"
 name: "Astral Travel"
 tier: advanced
 tags: ["utility"]
+summary: "Spends 1 extra SP (3 total) during Astral Projection to enter bordering planes with new physical bodies and equipment while keeping the silver cord."
 ---
 
 **Prerequisites:** Death sphere (Astral Projection (advanced), Project Spirit (advanced)), caster level 15th.

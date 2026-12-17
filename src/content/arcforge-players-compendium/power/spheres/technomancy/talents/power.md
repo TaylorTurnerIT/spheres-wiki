@@ -4,6 +4,7 @@ name: "Power"
 tier: advanced
 edition: "ultimate"
 tags: ["program"]
+summary: "Spends 1 SP and 500 gp diamond dust to grant 1 + 1/5 CL charges (20% battery destroy risk), +1 + 1/5 CL construct attack/damage, or 1 gizmo use."
 ---
 
 **Prerequisite:** Technomancy sphere.

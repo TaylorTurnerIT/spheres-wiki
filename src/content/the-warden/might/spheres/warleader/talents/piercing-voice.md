@@ -3,6 +3,7 @@ id: "piercing-voice"
 name: "Piercing Voice"
 tier: "advanced"
 tags: []
+summary: "Force casters to pass an MSC vs. 10 + 1/2 Diplomacy ranks + practitioner mod to silence your voice, and project shouts through solid barriers."
 ---
 
 **Prerequisites:** Warleader sphere.

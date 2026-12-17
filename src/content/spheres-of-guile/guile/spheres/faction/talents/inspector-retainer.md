@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "retainer"
   - "supply"
+summary: "Requisition an NPC rogue or shadowdancer inspector retainer for 1-2 authorizations (noncombatant) or 3 authorizations (combatant)."
 ---
 
 **Prerequisites:** Faction sphere (retainer) package, (supply) package, Roguish Retainer.

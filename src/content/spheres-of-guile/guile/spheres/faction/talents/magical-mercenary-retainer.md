@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "retainer"
   - "supply"
+summary: "Requisition an NPC spellcaster mercenary up to your retainer HD max for 1 auth (local spells), 2 auth (defend/travel), or 3 auth (combat)."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Faction sphere (retainer) package, (supply) package, Scroll Cache, Wand Supply.

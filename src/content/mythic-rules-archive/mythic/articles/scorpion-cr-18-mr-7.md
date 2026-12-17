@@ -2,6 +2,7 @@
 id: scorpion-cr-18-mr-7
 name: Scorpion (CR 18/MR 7)
 tags: []
+summary: "Stat block for a CR 18, MR 7 colossal mythic vermin with sand glide, bloody blows, and crack shell."
 ---
 
 This towering scorpion's carapace is as black as coal, and its claws are each as long as a man's body.

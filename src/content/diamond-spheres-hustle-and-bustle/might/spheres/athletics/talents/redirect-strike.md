@@ -3,6 +3,7 @@ id: "redirect-strike"
 name: "Redirect Strike"
 tier: "basic"
 tags: []
+summary: "Expend focus as an immediate action when a melee attack misses you to redirect it to another foe in reach, regaining focus if it hits."
 ---
 
 You can expend your martial focus as an immediate action whenever a creature misses a melee attack against you to redirect the attack to another creature within the attacker’s reach (excluding the original attacker), using their original attack roll result when determining if the attack hits.

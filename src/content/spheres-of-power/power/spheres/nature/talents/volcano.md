@@ -3,6 +3,7 @@ id: "volcano"
 name: "Volcano"
 tier: advanced
 tags: []
+summary: "Spend 2 SP to concentrate on a 10-ft. lava spout (10 ft./2 CL high) dealing 10d6 fire and falling damage (Reflex halves/avoids) plus a lava/gas emanation."
 ---
 
 **Prerequisites:** Nature sphere, Move Fire, 15th CL or higher.

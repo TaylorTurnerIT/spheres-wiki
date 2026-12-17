@@ -3,6 +3,7 @@ id: "inspiration"
 name: "Inspiration"
 tier: basic
 tags: ["charm"]
+summary: "Add +2 competence to a just-rolled attack or skill check as an immediate action before results; greater adds +2d4, powerful adds +2d4+1 per 2 CL (min 1)."
 ---
 
 You inspire competence in the target.

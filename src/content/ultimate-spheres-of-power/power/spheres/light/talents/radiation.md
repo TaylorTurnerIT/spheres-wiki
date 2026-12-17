@@ -4,6 +4,7 @@ name: Radiation
 tier: advanced
 tags:
   - light
+summary: "Spend 1 extra SP with Irradiance bright light so creatures failing the nausea save also contract low radiation."
 ---
 
 **Prerequisites:** Light sphere (Irradiance (light)), caster level 10th.

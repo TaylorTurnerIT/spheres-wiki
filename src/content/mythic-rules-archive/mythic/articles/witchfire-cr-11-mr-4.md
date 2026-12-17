@@ -2,6 +2,7 @@
 id: witchfire-cr-11-mr-4
 name: Witchfire (CR 11/MR 4)
 tags: []
+summary: "Stat block for a CR 11, MR 4 incorporeal mythic undead with witchflame bolts, curse and burn, and will-o'-wisp summoning."
 ---
 
 **Witchfire, Mythic (CR 11/MR 4)**

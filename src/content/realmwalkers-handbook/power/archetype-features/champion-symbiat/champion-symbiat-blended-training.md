@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - symbiat-magic-talents
+summary: "Gain a combat or magic talent at every caster level using casting modifier as practitioner modifier, or trade uncanny dodge features for virtuoso progression."
 ---
 
 A champion symbiat gains a combat or magic talent every time they gain a caster level. Champion symbiats use their casting ability modifier as their practitioner modifier.

@@ -3,6 +3,7 @@ id: "lightless-penumbra"
 name: "Lightless Penumbra"
 tier: advanced
 tags: ["shadow"]
+summary: "Spend 1 additional SP to make Shadowed Mien opaque, protecting from daylight, adding +CL to saves vs light/pattern/vision, and averting gaze without penalty."
 ---
 
 **Prerequisites:** Dark sphere, Shadowed Mein, 1st CL or higher.

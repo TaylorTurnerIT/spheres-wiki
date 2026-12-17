@@ -4,6 +4,7 @@ name: "Durable Objects"
 sphere: enhancement
 tags: []
 tier: feat
+summary: "An animated object you create gains bonus hit points as if one size larger, or 30 additional bonus hit points if already Colossal or larger."
 ---
 
 **Prerequisites:** Animate Object.

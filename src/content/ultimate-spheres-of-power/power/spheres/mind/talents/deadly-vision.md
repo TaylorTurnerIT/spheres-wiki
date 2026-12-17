@@ -3,6 +3,7 @@ id: "deadly-vision"
 name: "Deadly Vision"
 tier: advanced
 tags: ["charm"]
+summary: "Spend 2 SP as a greater charm to project a fear-effect phantasm forcing a Will save to disbelieve, then a Fortitude save or die."
 ---
 
 **Prerequisites:** Mind sphere (Vision (charm)), caster level 10th.

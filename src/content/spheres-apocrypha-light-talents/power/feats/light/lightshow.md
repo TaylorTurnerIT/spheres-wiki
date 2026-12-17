@@ -4,6 +4,7 @@ name: "Lightshow"
 sphere: light
 tags: []
 tier: feat
+summary: "Make allies glow during your inspiring song performance and apply one non-bright light talent you possess to those glowing allies."
 ---
 
 **Prerequisites:** Bardic Performance class ability, Light sphere.

@@ -2,6 +2,7 @@
 id: grave-whispers-patron
 name: Grave Whispers Patron
 tags: []
+summary: "Witch patron spell list exclusively for grave witches, granting necromantic and undead-command spells."
 ---
 
 Although grave witches are not required to take grave whispers as their patron, most do. Non-grave witches cannot take this patron at all.

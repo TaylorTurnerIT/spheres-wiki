@@ -3,6 +3,7 @@ id: "titan-s-fall"
 name: "Titan’s Fall"
 tier: "advanced"
 tags: []
+summary: "Double armor hardness vs Armored Drop, and expend focus to deal full pre-hardness damage in a 5-foot (+5 per 5 ranks) radius and smash floors."
 ---
 
 **Prerequisites:** Acrobatics 5 ranks, Athletics sphere (Armored Drop x2).

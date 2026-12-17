@@ -3,6 +3,7 @@ id: "manipulate-hostility"
 name: "Manipulate Hostility"
 tier: "basic"
 tags: []
+summary: "Escalate Intimidate insult anger (+5/+10 DC), or outwit an angry/livid/enraged/frenzied foe by reducing its anger 1 step (Will negates if aimed at you)."
 ---
 
 You can escalate the effects of an anger condition when using the Intimidate skill to insult a creature by increasing the DC. You may make an angry creature livid by increasing the DC by +5, and a livid creature enraged by increasing the DC by +10. You must choose to apply this DC adjustment prior to making the check.

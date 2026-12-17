@@ -4,6 +4,7 @@ name: "Revelation Of Infinite Possibility"
 tier: "advanced"
 tags:
   - "quip"
+summary: "Quip with a Bluff claim (halving hard/troubling penalty on failed Will save) so target believes it; outwit to sell impossible claims (dumbfounded 10 min)."
 ---
 
 **Prerequisites:** Bluff 15 ranks, Bluster sphere.

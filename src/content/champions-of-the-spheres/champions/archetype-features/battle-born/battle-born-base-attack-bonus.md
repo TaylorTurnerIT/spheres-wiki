@@ -6,6 +6,7 @@ level: 1
 classOverrides:
   babProgression: full
 tags: []
+summary: "Gain full base attack bonus equal to a conscript of your battle-born class level."
 ---
 
 A battle-born gains base attack bonus equal to a conscript of her class level.

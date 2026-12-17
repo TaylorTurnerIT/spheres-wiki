@@ -2,6 +2,7 @@
 id: nigh-invulnerable-creature
 name: Nigh Invulnerable Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 template granting +20 natural armor, DR 20/epic, and regeneration with an Achilles' heel."
 ---
 
 Some creatures cannot be killed simply. They have the truly nasty tendency to either not be affected and/or merely recover from anything. Cut off their head, and it grows back. Cut them to pieces, and they just reassemble themselves. Turn them to ashes, and scatter them to the four corners of the earth, and they reform themselves out of nothing. Merely fighting these monstrosities won't make them go away; their defeat requires one to figure out their Achilles' heel, which can often be a fabled quest unto itself.

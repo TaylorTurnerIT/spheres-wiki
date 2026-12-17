@@ -4,6 +4,7 @@ name: "Skeletal Contortionist"
 sphere: death
 tags: ["combat"]
 tier: feat
+summary: "Spend charmed life as an immediate action until your next turn for physical damage reduction, Cha to CMB/CMD, or ignoring prone penalties."
 ---
 
 You have extreme control over your bones and joints, allowing you to respond to a variety of physical threats.

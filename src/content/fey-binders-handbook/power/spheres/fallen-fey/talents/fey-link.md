@@ -3,6 +3,7 @@ id: "fey-link"
 name: "Fey-Link"
 tier: base
 tags: []
+summary: "Changes your type to fey (losing old type, keeping subtypes) for 1 minute/CL as a swift action; spend 1 SP as a free action to add fey-blessings."
 ---
 
 As a swift action, you may change your creature type to fey for 1 minute per caster level. You are treated as a fey and no longer count as your previous creature type for all purposes including spells, magic items, etc. You still possess any subtypes you previously possessed (thus, an elf using this ability would change from a humanoid with the elf subtype to a fey with the elf subtype).

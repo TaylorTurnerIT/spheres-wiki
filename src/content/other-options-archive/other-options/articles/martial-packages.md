@@ -2,6 +2,7 @@
 id: martial-packages
 name: Martial Packages
 tags: []
+summary: "Community-created NPC and monster templates for quickly equipping creatures with Spheres of Might traditions and talents."
 ---
 
 **Wiki Note:** Martial Packages are not official Spheres content. Instead, these have been created by the community to make it easier to adapt existing creatures to the Spheres of Might system.

@@ -8,6 +8,7 @@ replaces:
   - pf1e-bleeding-wounds
   - pf1e-shot
 tags: []
+summary: "Grants Packed (1st), Chockablock (11th, 1 SP), and Hellfire (19th) firearm strike amps boosting range, line fire damage, or +1d12/SP with self-damage."
 ---
 
 The spellshot gains access to the Packed Spell (amp) at 1st level, the Chockablock Spell (amp) at 11th level, and the Hellfire Spell (amp) at 19th level:

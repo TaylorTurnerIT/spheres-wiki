@@ -4,6 +4,7 @@ name: "Telekinesis Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Ignore falling damage and gain brief flight per link as an imbue, or spend an immediate action after an attack to finish with telekinetic lift and bludgeon."
 ---
 
 **Air Step (imbue):** The prodigy becomes immune to falling damage. If the prodigy is capable of using telekinesis on himself, whenever the prodigy adds a link to her sequence, she gains a fly speed as the Flight talent until the end of her next turn. Losing a link for any reason removes this fly speed.

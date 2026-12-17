@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "approach"
   - "utility"
+summary: "Adopt as a swift action to prevent creatures within 60 ft who see or hear you from using or understanding languages or verbal components (Will negates)."
 ---
 
 **Prerequisites:** Linguistics 5 ranks, Communication sphere (Veiled Dialogue (utility)).

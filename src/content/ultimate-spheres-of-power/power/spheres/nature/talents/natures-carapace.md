@@ -3,6 +3,7 @@ id: "natures-carapace"
 name: "Nature's Carapace"
 tier: basic
 tags: ["spirit"]
+summary: "Spend 1 SP as a move action for 1 minute/CL to gain package-based defense: ranged miss chance, DR/adamantine, flame mantle, iron body, barkskin, or seamantle."
 ---
 
 You may spend a spell point as a move action to wrap an element around yourself for 1 minute per caster level. This allows you to grant yourself one of the benefits outlined below, dependent on the packages you possess:

@@ -5,7 +5,7 @@ sphere: illusion
 tags:
   - combat
 tier: feat
-summary: "Add your casting ability modifier to AC against attacks of opportunity when charging or making ranged attacks, and combine a ranged or charge attack with Mage Feint as a full-round action."
+summary: "Add your casting modifier to AC against AoOs when charging or making ranged attacks, and use a full-round action to pair a ranged or charge attack with Mage Feint."
 ---
 
 **Prerequisites:** Illusion sphere (Mage Feint), base attack bonus +3.

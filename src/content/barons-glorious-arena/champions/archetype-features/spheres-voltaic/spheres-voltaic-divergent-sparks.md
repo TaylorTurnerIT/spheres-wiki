@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - "pf1e-spark-of-inspiration"
+summary: "Choose Spark of Battle (Combat Stamina with Card Stamina and Sparking Printer) or Spark of Wonder (Basic Magic Training, Sparking Printer, and Card Casting)."
 ---
 
 At 1st level, the spheres voltaic selects between the spark of battle and the spark of wonder, each granting different benefits.

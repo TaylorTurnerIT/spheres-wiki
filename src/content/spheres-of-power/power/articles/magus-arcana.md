@@ -2,6 +2,7 @@
 id: "magus-arcana"
 name: "Magus Arcana"
 tags: []
+summary: "Original Spheres of Power magus arcana for weapon senses, counterspelling, and spherecasting synergy."
 ---
 
 Magi may choose the following arcana:

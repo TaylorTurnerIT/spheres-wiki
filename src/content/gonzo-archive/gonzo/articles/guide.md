@@ -2,6 +2,7 @@
 id: guide
 name: Guide
 tags: []
+summary: "Fey-blessed support class serving The Storyteller with bauble abilities and vast lore access."
 ---
 
 In touch with the heart of a force known only as "The Storyteller", guides are a fey-blessed lot who offer divine guidance to their parties. Chosen by the Storyteller for a task, guides are the meekest of souls but they carry within them the strength to ignite the hearts of heroes.

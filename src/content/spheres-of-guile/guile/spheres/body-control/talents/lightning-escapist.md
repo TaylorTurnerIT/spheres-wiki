@@ -3,6 +3,7 @@ id: "lightning-escapist"
 name: "Lightning Escapist"
 tier: "basic"
 tags: []
+summary: "Escape entangling as a standard action, grapple as a move action (-2 penalty), restraints in 1d4/1 full round, and gain +1 (+1/5 ranks) grapple bonus."
 ---
 
 You can attempt to escape from an entangling effect as a standard action or escape from restraints in 1d4 rounds with no penalty for rushing. By accepting a –2 penalty, you can attempt to escape from a grapple or maintain a grapple as a move action or escape from restraints as a full-round action.

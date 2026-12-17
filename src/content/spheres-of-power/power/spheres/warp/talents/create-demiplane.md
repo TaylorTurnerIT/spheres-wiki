@@ -3,6 +3,7 @@ id: "create-demiplane"
 name: "Create Demiplane"
 tier: advanced
 tags: []
+summary: "Spend 3 SP with Extradimensional Room to create a permanent demiplane, open a new portal to it, expand it by one 10-ft cube/CL, or add/remove a planar trait."
 ---
 
 **Prerequisites:** Warp Sphere, Extra dimensional Room, Creation sphere, Expanded Materials, 15th CL

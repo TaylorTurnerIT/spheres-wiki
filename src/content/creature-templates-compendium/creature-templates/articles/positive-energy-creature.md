@@ -2,6 +2,7 @@
 id: positive-energy-creature
 name: Positive-Energy Creature (CR +2)
 tags: []
+summary: "CR +2 template doubling speeds and granting positive-energy regeneration with cold and necromancy weakness."
 ---
 
 Living creatures are inherently linked to the Positive Energy Plane, and this bond grants them both their life and some their powers of healing. Through eldritch magic, a spellcaster can strengthen a living creature's connection to the infinite source of its finite existence. This enhanced creature is empowered by the Positive Energy Plane and glimmers with white light.

@@ -8,6 +8,7 @@ replaces:
 mutuallyExclusive: false
 classOverrides:
   classSkills: Replaced by a trade tradition.
+summary: "Gain a competent trade tradition at 1st character level, replacing bloodrager class skills without breaking skill-altering archetype compatibility."
 ---
 
 If this is this character's first level in any class, the saturator may select a trade tradition of his choice, and have a competent trade rank.

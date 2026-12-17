@@ -3,6 +3,7 @@ id: "timeline-bridge"
 name: "Timeline Bridge"
 tier: basic
 tags: ["time"]
+summary: "Grant half CL insight on Knowledge checks and untrained use (1 SP for 1 min/CL), or spend 1 SP as an immediate action to end it and add the bonus to AC or one save."
 ---
 
 By connecting the target to versions of themselves that exist in alternate timelines, you grant the target an insight bonus on all Knowledge checks equal to 1/2 your caster level and the ability to attempt such checks untrained. You must concentrate to maintain this effect, but may spend a spell point to allow it to remain for 1 minute per caster level without concentration.

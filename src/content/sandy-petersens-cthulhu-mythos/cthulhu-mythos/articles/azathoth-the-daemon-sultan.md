@@ -2,6 +2,7 @@
 id: azathoth-the-daemon-sultan
 name: Azathoth, the Daemon Sultan
 tags: []
+summary: "CR 30 Outer God of entropy and mindless destruction with cult details, Influence stats, and defeat rules."
 ---
 
 ## Azathoth, the Daemon Sultan

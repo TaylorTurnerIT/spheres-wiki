@@ -4,6 +4,7 @@ name: "Magical Feverish Pace"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Reduce magic item crafting time by half (or by two-thirds at 12 ranks) when using an Artistry or Craft skill with unlocked skill leverage."
 ---
 
 **Prerequisites:** Artistry or Craft 6 ranks, Artifice sphere (Confident Craftsmanship).

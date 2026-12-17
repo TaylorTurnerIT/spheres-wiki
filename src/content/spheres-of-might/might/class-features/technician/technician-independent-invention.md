@@ -3,6 +3,7 @@ id: "technician-independent-invention"
 name: "Independent Invention"
 level: 1
 tags: []
+summary: "Builds a pilotable mindless construct (operated as a standard action, DC 10 + 4/improvement Profession (driver) for others) scaling to 20 HD."
 ---
 
 In addition to improving weapons and armor, the technician can create an independent invention. These independent inventions are considered creatures that possess the construct creature type, but they cannot be awakened or modified as a construct can. An independent invention possesses its own hit points, armor class, saving throws, and ability scores. It can carry items like a horse or wagon can. However, unlike other construct creatures, independent inventions cannot act, move, or attack on their own.

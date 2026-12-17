@@ -3,6 +3,7 @@ id: "mastermind-reconnaissance-conspiracy"
 name: "Reconnaissance Conspiracy"
 featureId: "mastermind-conspiracy"
 tags: []
+summary: "Exposes vulnerability with Survival as an immediate action on pathing movement, stabilizes Geography/Survival checks, and moves allies as an immediate action."
 ---
 
 The mastermind knows how controlling space and terrain can be crucial to ensuring victory and traces the movements of enemies to corral them. Reconnaissance Masterminds may be wardens of a frontier, bounty hunters who specialize in a specific region, or naval officers who study the routes of their enemies.

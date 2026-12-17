@@ -2,6 +2,7 @@
 id: shubo-sha
 name: Shubo-sha
 tags: []
+summary: "Covers the shubo-sha onmyoji archetype, binding two distinct shikigami while studying petitions directly."
 ---
 
 A shubo-sha is defined as a figure in a position of authority who is also wily enough to be considered a mastermind. In the realm of onmyōdō, those onmyōji who have bound multiple shikigami to their service take on the name as an honorific.

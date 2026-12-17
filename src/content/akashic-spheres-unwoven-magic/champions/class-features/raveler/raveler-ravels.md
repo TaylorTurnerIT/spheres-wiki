@@ -4,6 +4,7 @@ name: "Ravels (Su)"
 level: [1, 20]
 tags: []
 isTraitContainer: true
+summary: "Grants 2 ravels at 1st level (+1 at 5th and every 4 levels) with woven effects and 10-min unwoven effects (save DC 10 + ravel mod + 1/2 CL)."
 ---
 
 At 1st level, the raveler learns to weave the ambient forces of magic into a power known as ravels that grant them unique abilities or enhance them in a variety of ways. At 1st level, the raveler gains two ravels of their choice. At 5th level, and every 4 levels thereafter, the raveler gains 1 additional ravel of their choice.

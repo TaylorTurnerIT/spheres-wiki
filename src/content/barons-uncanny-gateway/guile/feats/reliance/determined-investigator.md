@@ -4,8 +4,7 @@ name: Determined Investigator
 tags:
   - reliance
 tier: feat
-summary: Invoke a motivation and spend 3 Reliance Points in place of expending a
-  use of Inspiration.
+summary: "Invoke a motivation and spend 3 Reliance Points instead of expending a use of Inspiration."
 ---
 
 **Prerequisites:** Inspiration class feature

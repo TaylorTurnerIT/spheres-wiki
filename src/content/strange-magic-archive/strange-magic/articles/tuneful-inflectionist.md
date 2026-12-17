@@ -2,6 +2,7 @@
 id: tuneful-inflectionist
 name: Tuneful Inflectionist (Archetype)
 tags: []
+summary: "Describes the tuneful inflectionist archetype, gaining extra inflections and unique recitation modifiers."
 ---
 
 **Inflections:** A tuneful inflectionist gains a new inflection at 7th level, 13th level, and 19th level. These are in addition to the normal inflections she receives at 3rd level, 6th level, and so on. In addition, the tuneful inflectionist may select from the following inflections in place of a standard inflection.

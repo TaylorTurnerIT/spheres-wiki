@@ -3,6 +3,7 @@ id: "advisor-base-of-operations"
 name: "Base of Operations"
 level: 3
 tags: []
+summary: "Prepares a 60-foot cube established (8 hours) or transient (1 hour) base at 3rd level for 3 + operative modifier creatures to heal full HP and double ability damage."
 ---
 
 At 3rd level, the advisor learns that the best way to help his party is to ensure that their pillows are plumped, their stomach’s full and their minds clear, and what better way to ensure that than to establish a proper place to rest.

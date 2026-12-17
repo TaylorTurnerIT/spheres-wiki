@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-bonus-feat
+summary: "Standard action (or swift action on melee hit or maneuver) at 6th level dispels an active magic effect on a creature or object without needing dispersal."
 ---
 
 At 6th level, the impossible warrior may use his impossible answer to dispel a spell, spell-like, or sphere effect currently affecting a creature or object. A successful check ends the effect, or suppresses it for 1d4 rounds if it is a permanent effect. The impossible warrior may do this as a standard action, or as a swift action when he hits with a melee attack or uses a combat maneuver on the target creature or object. Using this ability either way does not require the impossible warrior to disperse the spell or ability afterward.

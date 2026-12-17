@@ -4,6 +4,7 @@ name: "Alter Stability"
 tier: "basic"
 tags:
   - "ground"
+summary: "Dredge Destabilizing Terrain (Reflex or prone when moving, -1/2 ranks Acrobatics) or Stabilizing Terrain (+2 + 1/5 ranks Acrobatics/CMD, stand and move)."
 ---
 
 When you use dredge, you can choose one of the following options to apply to the area:

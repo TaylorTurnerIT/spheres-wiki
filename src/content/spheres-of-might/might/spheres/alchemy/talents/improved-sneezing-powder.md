@@ -4,7 +4,7 @@ name: "Improved Sneezing Powder"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Throw a powder (DC 25) staggering targets for 1 round (+5 save at 10 ft) and forcing Fort saves for 1d4+1 rounds or stay staggered (poison)."
 ---
 
 **Craft DC:** 25

@@ -4,8 +4,7 @@ name: Engraved Weapon
 tags:
   - rune
 tier: feat
-summary: Mark your weapon for 1 minute to convert all of its damage to the
-  energy type of an activated rune.
+summary: "Mark your weapon for 1 minute when using an energy rune to convert all of the weapon's damage to that energy type."
 ---
 
 **Prerequisite:** Runes class feature, runsinger level 4.

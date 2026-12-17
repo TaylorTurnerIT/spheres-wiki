@@ -3,6 +3,7 @@ id: "impressionistic-strike"
 name: "Impressionistic Strike"
 tags: ["combat"]
 tier: feat
+summary: "Spend a swift action to apply a touch-delivered emotion power whenever you hit a foe with a proficient weapon."
 ---
 
 **Prerequisites:** Emotion class feature, Elicit Strike.

@@ -3,6 +3,7 @@ id: "armor-modifications"
 name: "Armor Modifications"
 tier: "basic"
 tags: ["gizmo", "modification"]
+summary: "Craft swift-donning, weightless, touch-AC-boosting, and ACP-reducing armor or shield modifications."
 ---
 
 *You learn the ways of modifying armor and shields to a higher standard of defense.*

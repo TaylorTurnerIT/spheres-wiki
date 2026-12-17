@@ -4,6 +4,7 @@ name: "Swaying Dodge"
 tier: "advanced"
 tags:
   - "drunk"
+summary: "Expend drunk status to gain a 40% (+10% per 3 BAB) dodge pool for practitioner-modifier rounds, spending 5% increments for up to 50% miss chance."
 ---
 
 **Prerequisites:** Barroom sphere, base attack bonus +4.

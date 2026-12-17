@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "harvest"
   - "supernatural"
+summary: "Refine a DC 25 effigy imposing -2 to d20 rolls for 1 min (30 ft, standard action, Will negates) or a creature's curse, or a talisman with retaliatory curses."
 ---
 
 **Prerequisites:** Survival ranks 7, Survivalism sphere (harvest) package.

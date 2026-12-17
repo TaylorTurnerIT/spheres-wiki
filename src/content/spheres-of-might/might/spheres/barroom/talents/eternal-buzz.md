@@ -3,7 +3,7 @@ id: "eternal-buzz"
 name: "Eternal Buzz"
 tier: "advanced"
 tags: []
-
+summary: "Gain drunk status as a swift action without drinking, and force creatures swallowing you whole to pass a Fortitude save or become sickened."
 ---
 
 **Prerequisite:** Barroom sphere, High on Fumes, Iron Liver, base attack bonus +15.

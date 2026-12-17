@@ -2,6 +2,7 @@
 id: devilfish-cr-5-mr-2
 name: Devilfish (CR 5/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 5/MR 2 mythic Large aquatic magical beast with weakening poison."
 ---
 
 **Devilfish, Mythic (CR 5/MR 2)**

@@ -2,6 +2,7 @@
 id: mythic-rage-feats
 name: Mythic Rage Feats
 tags: []
+summary: "Sixteen mythic rage-related feats enhancing bleed, sunder, throwing, critical hits, and resilience while raging."
 ---
 
 **Wiki Note:** While there was only one mythic rage feat included in the *Mythic Hero's Handbook*, several other rage-related feats were included in other categories. For the convenience of players using this mechanic, those feats have been included here as well.

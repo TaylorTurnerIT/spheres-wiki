@@ -3,6 +3,7 @@ id: "arcane-grip"
 name: "Arcane Grip"
 tags: ["combat", "counterspell"]
 tier: feat
+summary: "Use Counterspell as a free action when initiating a grapple before freedom effects apply, and identify such effects with Spellcraft as a free action."
 ---
 
 **Prerequisites:** Improved Grapple, Counterspell.

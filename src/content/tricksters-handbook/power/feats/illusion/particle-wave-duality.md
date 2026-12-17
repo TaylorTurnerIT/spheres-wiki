@@ -5,6 +5,7 @@ sphere: illusion
 dualSphere: light
 tags: []
 tier: feat
+summary: "Change your bright light into a spread that flows around corners and penetrates non-airtight gaps at 1 cube per 3 caster levels each round."
 ---
 
 **Prerequisites:** Illusion sphere, Light sphere.

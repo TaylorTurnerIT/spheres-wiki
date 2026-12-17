@@ -3,6 +3,7 @@ id: "stinking-companion"
 name: "Stinking Companion"
 tier: basic
 tags: ["form"]
+summary: "Grant either a 15-ft cone nauseating spray or an adjacent stench aura (Fort vs. sickened for 1d6 rounds, poison); take twice for both."
 ---
 
 Your companion gains one of the abilities listed below. This talent may be taken more than once; each time a different ability may be gained:

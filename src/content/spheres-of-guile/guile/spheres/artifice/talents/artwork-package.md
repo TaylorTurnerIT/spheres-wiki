@@ -4,6 +4,7 @@ name: "Artwork Package"
 tier: "base"
 tags:
   - "package"
+summary: "Unlock trinkets replicating artistic items, flags, clothing, or Charisma-skill tools using an Artistry or artistic Craft skill."
 ---
 
 Your creations are mostly for creative expression, outward appearance, and hidden meanings. Your trinkets can replicate the function of objects such as flags, art pieces, statues, clothing, jewelry, items used for Charisma-based skill checks (such as musical instruments), or any other form of artistic expression.

@@ -2,6 +2,7 @@
 id: beast-whisperer-creature
 name: Beast Whisperer Creature (CR +1)
 tags: []
+summary: "CR +1 template for intelligent creatures gifted with supernatural command over animals, magical beasts, and vermin."
 ---
 
 Sometimes among otherwise ordinary groups of creatures, one is born with (or more rarely later develops) a powerful ability to communicate with, befriend, and even command animals, magical beasts, and vermin. This most often occurs among clans of monstrous humanoids, especially centaurs, harpies, and lizardfolk, but fey and giants also have some traditions of beast whisperers, and it is not unknown (though much less common) among other creatures.

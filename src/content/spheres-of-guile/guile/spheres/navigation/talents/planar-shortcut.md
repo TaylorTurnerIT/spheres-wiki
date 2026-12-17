@@ -6,6 +6,7 @@ tags:
   - "supernatural"
   - "plan"
   - "utility"
+summary: "Search 1 min to reveal a plan and spend 3 skill leverage to travel to a familiar same-plane site in 10 min with 1 additional creature/object per 2 ranks."
 ---
 
 **Prerequisites:** Knowledge (geography) 15 ranks or Knowledge (planes) 15 ranks; Navigation sphere (Fleet Movement).

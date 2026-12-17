@@ -3,6 +3,7 @@ id: "star-spawn-transformation"
 name: "Star-Spawn Transformation"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP for Starflight (CL 15) or Impossible Geometries (CL 10), or with Mind sphere add Unspeakable Presence or Overwhelming Mind."
 ---
 
 **Prerequisites:** Alteration sphere, Aberrant Body, 5th CL

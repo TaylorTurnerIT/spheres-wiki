@@ -3,6 +3,7 @@ id: "project-thoughts"
 name: "Project Thoughts"
 tier: basic
 tags: ["charm"]
+summary: "Send an empathic feeling at will (no daily limit); greater sends 25-word telepathy (shared language), powerful sends unlimited real-time telepathy while conc."
 ---
 
 You can communicate directly into the mind of another.

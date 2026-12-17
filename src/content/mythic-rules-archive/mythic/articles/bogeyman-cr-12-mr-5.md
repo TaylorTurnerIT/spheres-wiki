@@ -2,6 +2,7 @@
 id: bogeyman-cr-12-mr-5
 name: Bogeyman (CR 12/MR 5)
 tags: []
+summary: "Statblock, spell-like abilities, and special abilities for a CR 12/MR 5 mythic neutral evil fey of deepest dread."
 ---
 
 **Mythic Bogeyman (CR 12/MR 5)**

@@ -5,6 +5,7 @@ sphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "When your Energy Resistance aegis reduces damage from an attacker, that attacker takes damage of the same type equal to the amount reduced."
 ---
 
 **Prerequisites:** Energy Resistance.

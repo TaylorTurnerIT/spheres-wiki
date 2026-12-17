@@ -2,6 +2,7 @@
 id: "tinker-traditions"
 name: "Tinker Traditions"
 tags: []
+summary: "Tinker tradition rules, drawbacks, boons, and samples for tailoring technology availability to a campaign setting."
 ---
 
 Tinker sphere and its gizmos are minimalistic by design to allow it to be as setting neutral as possible. For some games, where the distinctions and worldbuilding implications are not as impactful, this works “well enough” for both the GM and their players. Players can describe how their gizmos work, fitting it to their character, backstory, etc., and the GM can focus on their own setting and running their game.

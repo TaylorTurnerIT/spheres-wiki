@@ -3,6 +3,7 @@ id: "bravo-cunning-celerity"
 name: "Cunning Celerity (Ex)"
 level: 2
 tags: []
+summary: "Grants a 50% (+15%/level after 2nd) dodge pool; spends AoO + 5% increments for up to 20% miss chance (50% after 10-ft move), refunding half on a hit."
 ---
 
 *The bravo has an unnatural knack for getting himself out of danger, especially when he is on the move.*

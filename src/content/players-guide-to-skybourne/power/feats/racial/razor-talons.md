@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Gain two primary talon natural attacks (1d4 damage at Medium size) usable only while airborne."
 ---
 
 Though not built for fine manipulation, your talons can serve well enough as a last line of defense.

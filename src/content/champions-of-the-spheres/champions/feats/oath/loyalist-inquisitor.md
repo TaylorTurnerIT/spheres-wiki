@@ -4,8 +4,7 @@ name: Loyalist Inquisitor
 tags:
   - oath
 tier: feat
-summary: Impose a scaling saving throw penalty against your abilities on
-  creatures bound by your shared Oath of Loyalty.
+summary: "Impose a -1 to -5 saving throw penalty against your abilities on creatures bound by the same Oath of Loyalty or sworn to you."
 ---
 
 You are skilled at keeping dedicates in line.

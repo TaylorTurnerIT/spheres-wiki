@@ -2,6 +2,7 @@
 id: dragon-chromatic-red-cr-27-mr-10
 name: Dragon, Chromatic (Red) (CR 27/MR 10)
 tags: []
+summary: "Statblock and special abilities for a CR 27/MR 10 mythic great wyrm red dragon with fire aura."
 ---
 
 A crown of cruel horns surrounds the head of this mighty dragon. Thick scales the color of molten rock cover its long body.

@@ -5,8 +5,7 @@ tags:
   - item-creation
 tier: feat
 sphere: tech
-summary: Craft rechargeable technological appliances and contraptions using the
-  Tech sphere.
+summary: "Craft rechargeable technological appliances and contraptions using the Tech sphere."
 ---
 
 **Prerequisites:** Craft (mechanical) 3 ranks, Tech sphere.

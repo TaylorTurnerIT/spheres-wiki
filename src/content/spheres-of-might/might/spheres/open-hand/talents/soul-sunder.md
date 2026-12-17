@@ -3,7 +3,7 @@ id: "soul-sunder"
 name: "Soul Sunder"
 tier: "advanced"
 tags: []
-
+summary: "Expend martial focus on an unarmed attack action to turn struck foes ethereal for BAB rounds (Will negates, full-round Will to end, 24h cooldown)."
 ---
 
 **Prerequisites:** Open Hand sphere, Mystic Fists, base attack bonus +15.

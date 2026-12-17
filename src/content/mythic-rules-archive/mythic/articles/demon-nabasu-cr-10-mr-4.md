@@ -2,6 +2,7 @@
 id: demon-nabasu-cr-10-mr-4
 name: Demon, Nabasu (CR 10/MR 4)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 10/MR 4 mythic demon with blood drain and death-stealing gaze."
 ---
 
 **Mythic Nabasu (CR 10/MR 4)**

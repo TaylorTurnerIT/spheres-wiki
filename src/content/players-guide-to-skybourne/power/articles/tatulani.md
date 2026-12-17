@@ -2,6 +2,7 @@
 id: tatulani
 name: Tatulani
 tags: []
+summary: "Playable four-armed insectoid race from Skybourne with technological traits and the Alien Sage artisan archetype."
 ---
 
 **Physical Description:** Slender and slightly taller than the average human, Tatulani are insectoid people with four long delicate-looking arms that serve them well when manipulating the fine instruments they are accustomed to. Often garbed in a hodgepodge of clothing, the tatulani often wield techniques no native can entirely comprehend, some brought with them or salvaged from where they could find it, and the rest made with whatever they could get their fingers on. Many tatulani are also always adorned with tools; rare is one caught without a few screwdrivers, a plier, or other things needed to live 'properly'.

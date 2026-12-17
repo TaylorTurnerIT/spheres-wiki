@@ -3,6 +3,7 @@ id: "theorist-kinesiological-model"
 name: "Kinesiological Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 4s or 5s; spending SP on magic grants +10 ft. (+10/5 levels) speed until end of next turn, and add theory bonus to Str/Con checks."
 ---
 
 Improvement and understanding of the body serves to cultivate the power of magic.

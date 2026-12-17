@@ -3,6 +3,7 @@ id: "wraith-path-of-the-moroi"
 name: "Path of the Moroi"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Apply blood control save penalties to possession, cast blood control from hosts (Improved), and bypass mind-affecting immunity and wards (Greater)."
 ---
 
 Wraith that are drawn to, and sometimes feed on, blood.

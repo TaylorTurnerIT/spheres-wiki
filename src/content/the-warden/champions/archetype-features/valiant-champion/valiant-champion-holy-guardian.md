@@ -6,6 +6,7 @@ level: 20
 replaces:
   - pf1e-holy-champion
 tags: []
+summary: "Grants DR 10/evil, DR 5/evil to allies within 30 feet, immediate-action damage diversion, and a 1-round spectral form when unconscious."
 ---
 
 At 20th level, the valiant champion becomes a bastion of good for her allies. Her damage reduction increases to 10/evil. Allies within 30 feet of the valiant champion gain DR 5/evil. Additionally, whenever an ally within 30 feet that she can see would be reduced to 0 hit points or fewer, as an immediate action, the valiant champion may choose to divert any amount of the damage taken to herself instead of the damaged ally.

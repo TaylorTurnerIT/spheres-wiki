@@ -5,8 +5,7 @@ sphere: pilot
 tags:
   - practitioner
 tier: feat
-summary: Grant any mech or vehicle you pilot the share spells ability of a
-  familiar and share powers of a psicrystal.
+summary: "Grant any mech or vehicle you pilot a familiar's share spells ability and a psicrystal's share powers ability."
 ---
 
 Your magic power flows through your vessel

@@ -5,6 +5,7 @@ level: [6, 10, 14, 18]
 tags: []
 alters:
   - fey-adept-shadowstuff
+summary: "Select a second mimesis at 6th level and gain its sphere and its 7th-, 11th-, and 15th-level abilities at 6th, 10th, 14th, and 18th levels."
 ---
 
 At 6th level, the regisseur selects a second mimesis, gaining that mimesis' associated sphere as a bonus sphere.

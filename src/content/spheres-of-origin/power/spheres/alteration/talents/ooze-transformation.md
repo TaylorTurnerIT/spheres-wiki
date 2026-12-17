@@ -3,6 +3,7 @@ id: "ooze-transformation"
 name: "Ooze Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant an ooze form (acid slam, +4+ NA, squeeze, package; +1 SP for fortification and 60-ft blindsight) or Acidic Body, Acidic Nature, Engulf, and Fluid Body."
 ---
 
 **Limbs:** none

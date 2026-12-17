@@ -5,6 +5,7 @@ level: 3
 tags: []
 replaces:
   - dissident-divided-skill-set
+summary: "Manifests your symbiote as a Conjuration-like companion within 100 feet as a standard action at 3rd level, sharing strife benefits and gaining scaling form talents."
 ---
 
 At 3rd level, the symbiont can manifest their symbiote as a standard action, causing it to become a creature in an adjacent square, known as its incarnate form. This functions as a Conjuration sphere companion except that it cannot be banished or dispelled, and possesses a (form) talent of the symbiont's choice, plus an additional (form) talent for every 4 dissident levels after 3rd she possesses; the symbiont uses her dissident level as her caster level when determining the effects of these talents and her symbiote.

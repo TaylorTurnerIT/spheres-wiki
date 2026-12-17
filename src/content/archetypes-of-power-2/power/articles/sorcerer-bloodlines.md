@@ -2,6 +2,7 @@
 id: sorcerer-bloodlines
 name: Sorcerer Bloodlines
 tags: []
+summary: "Rules for sphere-granting sorcerer bloodlines alongside the Kaiju, Phoenix, and Vampiric bloodline options."
 ---
 
 ## Various Sources

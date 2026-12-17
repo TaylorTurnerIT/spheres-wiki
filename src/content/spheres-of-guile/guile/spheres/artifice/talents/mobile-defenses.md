@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "function"
   - "fabrication"
+summary: "Add a +10 DC Cover function deploying a 5-foot partial cover wall as a standard action, gaining +1 upgrade per 7 ranks (width, full cover, or faster action)."
 ---
 
 You can provide the following function to your trinkets:

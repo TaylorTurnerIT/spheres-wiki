@@ -2,6 +2,7 @@
 id: "trap-door"
 name: "Trap Door"
 tier: "basic"
+summary: "Spend 1 minute (lasts 1 hour) to craft a 10x10+ ft. trap door with double HP and custom Lock, One Way, Reset, or Trigger traits."
 ---
 
 You can create a hidden trap door instead of a (dart) or (snare) trap. This door can be placed horizontally or vertically with a maximum area of 10 by 10 feet. This increases to 15 by 15 feet at 5 ranks in Craft (traps) and by an additional 5 feet for every 5 ranks thereafter.

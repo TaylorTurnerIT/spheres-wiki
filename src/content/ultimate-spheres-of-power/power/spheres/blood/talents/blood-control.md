@@ -3,6 +3,7 @@ id: "blood-control"
 name: "Blood Control"
 tier: base
 tags: []
+summary: "Establish a concentration link (1 SP: 1 round/CL) to a target's blood in close range (Fort negates, SR applies; -4 if <1/2 HP) to apply quicken/still effects."
 ---
 
 As a standard action, you may establish a link to the blood of a target within close range. Unwilling targets are permitted a Fortitude save, and the effect is subject to spell resistance. Targets with less than half their maximum hit points take a -4 penalty on this save. This link lasts for as long as you concentrate, though you may spend a spell point for it to last 1 round per caster level without concentration.

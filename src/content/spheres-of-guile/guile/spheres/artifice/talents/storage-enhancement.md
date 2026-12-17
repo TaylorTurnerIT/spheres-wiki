@@ -6,6 +6,7 @@ tags:
   - "flourish"
   - "fabrication"
   - "utility"
+summary: "Apply flourishes that boost container carrying capacity (+50% per 5 ranks), add hidden compartments, or protect stored contents from external/water damage."
 ---
 
 You can augment items that store or reinforce things. Choose from one of the following flourishes:

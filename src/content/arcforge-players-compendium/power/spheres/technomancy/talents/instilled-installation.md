@@ -4,6 +4,7 @@ name: "Instilled Installation"
 tier: basic
 edition: "ultimate"
 tags: ["instill"]
+summary: "Touches liquid as a standard action and spends 1 SP to instill a non-concentrated sprite as a potion or oil that lasts until you rest."
 ---
 
 As a standard action, you may touch a small container of liquid and instill a sprite inside it, which functions as a potion or oil. You must spend a spell point to make the sprite endure without concentration.

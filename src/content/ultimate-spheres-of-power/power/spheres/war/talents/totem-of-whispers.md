@@ -3,6 +3,7 @@ id: "totem-of-whispers"
 name: "Totem Of Whispers"
 tier: basic
 tags: ["totem"]
+summary: "Impose -1 (-1/2 CL) on enemies' concentration and listening Perception, plus a 10% (+5% per 5 CL) speech failure chance (DC 10 + CL Perform negates)."
 ---
 
 The area of your totem is filled with quiet voices that distract and unnerve your enemies. Enemies take a -1 penalty to their concentration checks and Perception checks involving listening. This increases by -1 for every 2 caster levels you possess.

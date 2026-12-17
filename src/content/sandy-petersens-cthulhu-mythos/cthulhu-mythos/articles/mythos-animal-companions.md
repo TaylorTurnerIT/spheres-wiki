@@ -2,6 +2,7 @@
 id: mythos-animal-companions
 name: Mythos Animal Companions
 tags: []
+summary: "Four Mythos animal companion options: degenerate satyr, mutated animal, shantak, and slime mold."
 ---
 
 Druids, rangers, and other classes with animal companions can choose from the following companions even though they are not animals. The bond alters these creatures so that they advance as animal companions except as noted here. They are treated as their own type or as an animal, whichever is more advantageous. Some require the character to give up a feat slot to acquire the companion.

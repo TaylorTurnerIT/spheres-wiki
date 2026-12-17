@@ -5,6 +5,7 @@ level: 1
 tags: ["extraordinary"]
 alters:
   - symbiat-pushed-movement-su
+summary: "Convert pushed movement into an extraordinary ability granting +5 feet per 3 class levels instead of the normal supernatural speed."
 ---
 
 Ungifted in telekinesis, the pushed movement of the operator is a result of rigorous physical training and is an extraordinary (Ex) ability rather than a supernatural (Su) one. The improved speed is also halved gaining only +5 ft. for every 3 class levels.

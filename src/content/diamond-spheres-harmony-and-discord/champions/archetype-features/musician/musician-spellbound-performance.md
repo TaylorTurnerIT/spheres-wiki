@@ -4,6 +4,7 @@ name: Spellbound Performance
 level: 1
 tags:
   - supernatural
+summary: "Lets you spend 1 spell point on a Performance ability to apply a 1-minute spellbound effect, unlocking Empowered at 1st and Impassioned and Restorative at 4th."
 ---
 
 The musician can spend 1 spell point whenever they use a Performance sphere ability to make it spellbound for 1 minute (or until the Performance sphere ability ends, whichever comes first), applying a single (spellbound) effect to the performance. If a (spellbound) effect requires a saving throw, it uses his Performance save DC. At 1st level, the musician gains the following options they have when making an ability spellbound.

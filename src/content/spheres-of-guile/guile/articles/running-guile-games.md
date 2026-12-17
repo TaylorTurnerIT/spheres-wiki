@@ -2,6 +2,7 @@
 id: running-guile-games
 name: Running Guile Games
 tags: []
+summary: "Gamemaster advice and tools for running downtime, puzzles, offscreen plans, and social encounters in Guile games."
 ---
 
 ## Spheres of Guile

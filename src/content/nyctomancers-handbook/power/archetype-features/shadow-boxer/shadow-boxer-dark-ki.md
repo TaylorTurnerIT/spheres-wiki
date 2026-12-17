@@ -7,6 +7,7 @@ alters:
   - "pf1e-ki-pool"
   - "pf1e-ki-power"
 tags: ["supernatural"]
+summary: "Grants a Charisma-based dark ki pool at 3rd level usable as spell points for Dark sphere talents and allows taking Dark talents as ki powers."
 ---
 
 At 3rd level, a shadow boxer gains a pool of dark ki points, supernatural energy supplemented with the subtle influence of her shadow self. The number of points in a shadow boxer's dark ki pool is equal to 1/2 her level + her Charisma modifier.

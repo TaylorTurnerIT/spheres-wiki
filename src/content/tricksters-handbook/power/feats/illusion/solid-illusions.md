@@ -4,6 +4,7 @@ name: "Solid Illusions"
 sphere: illusion
 tags: []
 tier: feat
+summary: "Apply Enhancement sphere effects to your illusions or their specific parts as if they were real creatures or objects."
 ---
 
 **Prerequisites:** Access to the Enhancement sphere, Illusionary Touch.

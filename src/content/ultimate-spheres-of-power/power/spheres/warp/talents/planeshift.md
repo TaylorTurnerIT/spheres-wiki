@@ -3,6 +3,7 @@ id: "planeshift"
 name: "Planeshift"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP to teleport to another plane of existence, arriving 5d100 miles from your intended destination."
 ---
 
 **Prerequisites:** Warp sphere (Distant Teleport, True Teleport (advanced), Unseeing Teleport), caster level 10th.

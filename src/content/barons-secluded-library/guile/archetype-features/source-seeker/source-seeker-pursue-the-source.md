@@ -5,6 +5,7 @@ level: 2
 tags: []
 replaces:
   - pf1e-elude-attacks
+summary: "Gain the Study sphere at 2nd level with power-source notions and breakthroughs that grant Knowledge bonuses or reduce wild surge penalties."
 ---
 
 At 2nd level, the source seeker gains the Study sphere as a bonus talent. Whenever the source seeker's research topic or theory topic involves the source of their powers or an entity tied to it (which may be a place connected to their origin, a creature which draws upon the same power source, a situation which mirrors their own circumstances at time of awakening, or other options at GM discretion), the source seeker gains the following notion and breakthrough options.

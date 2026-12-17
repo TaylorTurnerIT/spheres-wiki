@@ -4,7 +4,7 @@ name: "Companion Merger"
 sphere: alteration
 tags: []
 tier: feat
-summary: "Merge with your animal companion or familiar to become a single creature that combines the physical form and traits of one with the mental attributes, feats, and class abilities of the other."
+summary: "Merge with your adjacent animal companion or familiar into one creature combining one's physical form with your mental scores, casting, feats, and higher BAB/saves."
 ---
 
 **Prerequisites:** Alteration sphere (Mass Alteration); animal companion or familiar.

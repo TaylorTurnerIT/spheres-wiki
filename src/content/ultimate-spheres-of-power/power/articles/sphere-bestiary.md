@@ -2,6 +2,7 @@
 id: "sphere-bestiary"
 name: "Sphere Bestiary (Part 1 of 2)"
 tags: []
+summary: "First part of Ultimate Spheres bestiary covering monster creation rules, template grafts, and monster feats."
 ---
 
 > This reference is split across 2 parts: **Part 1** | [Part 2](@article:sphere-bestiary-part-2).

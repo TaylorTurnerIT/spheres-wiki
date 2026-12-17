@@ -13,6 +13,7 @@ sphereDrawbacks:
 boons:
   - id: embodiment
     option: "undead, human, or construct"
+summary: "Uses Int, Wis, or Cha as a prepared, witchmarked melee Death caster, gaining armor/Trap training, Spell Trap, and Embodiment."
 ---
 
 - **Martial Training:** Equipment: Armor Training x2

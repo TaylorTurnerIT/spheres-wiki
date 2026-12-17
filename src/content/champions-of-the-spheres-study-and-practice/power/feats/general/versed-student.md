@@ -4,6 +4,7 @@ name: "Versed Student"
 edition: "original"
 tags: ["general"]
 tier: feat
+summary: "For one class, treat your character level as class level to qualify for level-gated class features like discoveries, arts, or hexes; may be taken multiple times."
 ---
 
 You have acquired many varied skills, enabling you to pick up more advanced tactics.

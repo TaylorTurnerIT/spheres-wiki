@@ -3,6 +3,7 @@ id: "share-link"
 name: "Share Link"
 tier: basic
 tags: []
+summary: "Grants fey-link (standard action; unwilling targets cost 1 SP, Will negates) and fey-blessings (free action) within close range; repeatable for range."
 ---
 
 As a standard action, you may grant a creature within close range the benefit of your fey-link. To target an unwilling creature, you must spend a spell point and it is allowed a Will save to negate the effect.

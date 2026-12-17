@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "gear"
+summary: "Apply gear flourishes that auto-apply oils/poisons on draw, fold items smaller as a swift action, or launch stored objects as a move action."
 ---
 
 You gain the following flourishes:

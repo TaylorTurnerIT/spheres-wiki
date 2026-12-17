@@ -4,6 +4,7 @@ name: "Dumbfounding Crack"
 tier: "advanced"
 tags:
   - "smash"
+summary: "Break a weapon and expend martial focus on an attack to confuse a hit target for 1 + 1 per 3 BAB rounds (Will negates)."
 ---
 
 **Prerequisites:** Barroom sphere, base attack bonus +5.

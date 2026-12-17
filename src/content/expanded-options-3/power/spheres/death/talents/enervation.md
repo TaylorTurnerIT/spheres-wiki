@@ -3,6 +3,7 @@ id: "enervation"
 name: "Enervation"
 tier: advanced
 tags: []
+summary: "Spends 1 additional SP with Drain ghost strike to increase temporary negative levels by one die (2d4 up to 2d12) and extend duration to 24 hours if higher."
 ---
 **Prerequisites:** Death sphere (Drain (ghost strike)), caster level 15th.
 

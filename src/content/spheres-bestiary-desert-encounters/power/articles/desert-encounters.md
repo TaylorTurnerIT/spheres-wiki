@@ -2,6 +2,7 @@
 id: desert-encounters
 name: Desert Encounters
 tags: []
+summary: "Spheres-converted desert monster stat blocks with Psychology DCs, environmental hazards, and random encounter charts."
 ---
 
 ## Spheres Bestiary: Desert Encounters

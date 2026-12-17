@@ -3,6 +3,7 @@ id: "sympathetic-bond"
 name: "Sympathetic Bond"
 tier: "basic"
 tags: []
+summary: "Possessing a creature's sympathetic object (obtainable via steal/Sleight of Hand DC 25 or melee damage) imposes a -2 save penalty against your enact ritual."
 ---
 
 As long as you have a sympathetic object from a creature, such as a lock of hair, an ounce of blood, or an object that is deeply tied to a creature (such as an object of deep emotional connection) in your possession, such a creature takes a -2 penalty to any saving throws against your uses of enact ritual. In the case of using a lock of hair or an ounce of blood, the object is expended as part of using enact ritual.

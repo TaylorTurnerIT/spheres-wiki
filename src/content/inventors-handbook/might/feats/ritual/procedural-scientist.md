@@ -5,8 +5,7 @@ tags:
   - ritual
 tier: feat
 sphere: tech
-summary: You may use a procedure, even if you do not possess that procedures's
-  base sphere.
+summary: "Use a procedure even if you do not possess that procedure's base sphere."
 ---
 
 **Prerequisites:** Tech sphere.

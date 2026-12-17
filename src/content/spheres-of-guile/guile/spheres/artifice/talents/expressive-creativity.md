@@ -6,6 +6,7 @@ tags:
   - "function"
   - "artwork"
   - "utility"
+summary: "Add a +5 DC Bespoke function granting +2 circumstance (+4 vs chosen group/motivation) to social and Perform checks and impressive displays of skill."
 ---
 
 You gain the following function:

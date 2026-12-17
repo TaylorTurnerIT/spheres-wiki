@@ -3,6 +3,7 @@ id: "brutal-boar-s-charge"
 name: "Brutal Boar’s Charge"
 tier: "basic"
 tags: []
+summary: "When making a combat maneuver on a charge, shove one foe in your path as a free action before the check for +1 damage per 10 ft. moved (max 2x BAB)."
 ---
 
 You channel the boar, goring your foe before trampling them underfoot or launching them.

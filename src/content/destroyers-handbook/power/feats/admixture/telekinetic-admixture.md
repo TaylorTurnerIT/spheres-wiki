@@ -4,6 +4,7 @@ name: "Telekinetic Admixture"
 sphere: destruction
 tags: ["admixture"]
 tier: feat
+summary: "Spend an extra spell point when using Admixture to lift one damaged creature as Hostile Lift, or more with Divided Mind."
 ---
 
 **Prerequisites:** Telekinesis sphere, Destruction sphere, Admixture talent

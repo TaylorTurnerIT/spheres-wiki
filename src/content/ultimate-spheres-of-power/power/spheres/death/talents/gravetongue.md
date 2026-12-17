@@ -3,6 +3,7 @@ id: "gravetongue"
 name: "Gravetongue"
 tier: basic
 tags: ["utility"]
+summary: "Spends 1 SP as a standard action to speak with corpses/undead for 1 min/CL; at CL 5+ (GM option), touch a corpse 1 min + 1 SP while active for 1/5 CL spirit questions."
 ---
 
 You may spend a spell point as a standard action to gain the ability to speak with undead and corpses for 1 minute per caster level. You can communicate with, ask questions of, and receive answers from them. A mindless undead or corpse spoken to with gravetongue does not maintain any memory of its life or death - only the time that has elapsed since its death (and reanimation).

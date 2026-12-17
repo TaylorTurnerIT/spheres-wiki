@@ -8,6 +8,7 @@ replaces:
   - pf1e-but-may-be-altered
   - pf1e-replaced-by-other-archetypes
 tags: []
+summary: "Gain Ritual Caster as a bonus feat at 8th level, replacing magic circles."
 ---
 
 At 8th level, the reliquary keeper gains the Ritual Caster feat.

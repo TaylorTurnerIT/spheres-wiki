@@ -3,6 +3,7 @@ id: "envoy-dispiriting-words"
 name: "Dispiriting Words (Ex)"
 level: [1, 5, 10, 15, 20]
 tags: []
+summary: "Applies a -2 penalty (-1 per 5 levels) to one ability's checks and skill DCs for 1 minute as a swift action, or standard action to add a phrase."
 ---
 
 An envoy's words can cut surprisingly deep wounds. As a swift action, the envoy chooses a creature that can hear and understand him within close range (25 feet + 5 feet per 2 envoy levels), making them dispirited for 1 minute.

@@ -6,6 +6,7 @@ tags: []
 replaces:
   - mageknight-stalwart-ex
   - mageknight-marked-su
+summary: "Gain Improved Sunder at 3rd level, Greater Sunder and Greater Destroy at 7th, and access to seven dustbringer mystic combats."
 ---
 
 At 3rd level, the dustbringer gains Improved Sunder as a bonus feat even if she does not meet the prerequisites. Additionally, whenever she attempts an unarmed strike to sunder an object, she adds her alter (destroy) damage to the attack.

@@ -4,6 +4,7 @@ name: "Prickle Of Perception"
 tier: "advanced"
 tags:
   - "approach"
+summary: "Swift-action approach senses roughly how many perceivable creatures within 120 ft have a higher state of awareness toward you than you have toward them."
 ---
 
 **Prerequisites:** Perception 7 ranks or Stealth 7 ranks, Infiltration sphere.

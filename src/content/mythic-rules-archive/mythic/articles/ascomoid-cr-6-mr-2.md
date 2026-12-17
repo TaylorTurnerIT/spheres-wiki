@@ -2,6 +2,7 @@
 id: ascomoid-cr-6-mr-2
 name: Ascomoid (CR 6/MR 2)
 tags: []
+summary: "Mythic CR 6 large fungal plant stat block with fungal juggernaut trample, puffball avalanche, and poison spores."
 ---
 
 **Mythic Ascomoid (CR 6/MR 2)**

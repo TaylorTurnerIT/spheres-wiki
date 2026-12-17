@@ -2,6 +2,7 @@
 id: elementalist-fcbs
 name: Elementalist Favored Class Options
 tags: []
+summary: "Ultimate Spheres of Power racial favored class bonuses for the elementalist class."
 ---
 
 **Aasimar:** Deal +1/2 damage to evil outsiders and undead with your destructive blasts.

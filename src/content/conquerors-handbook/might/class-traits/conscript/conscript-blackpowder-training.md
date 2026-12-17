@@ -4,6 +4,7 @@ name: "Blackpowder Training (2 points)"
 className: "conscript"
 featureId: "conscript-combat-specializations"
 tags: ["extraordinary"]
+summary: "Gain Firearm Proficiency at 1st, a stacking grit pool with deeds (plus 1-grit free trip on melee firearm hits) at 3rd, bonus damage at 6th, and more deeds at 16th."
 ---
 
 At 1st level, the conscript gains the Firearm Proficiency Equipment sphere talent as a bonus talent.

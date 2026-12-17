@@ -2,6 +2,7 @@
 id: elemental-familiar-earth-cr-2-mr-1
 name: Elemental Familiar (Earth) (CR 2/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 2/MR 1 mythic Small earth elemental familiar with earth glide."
 ---
 
 This hulking, roughly humanoid creature of dirt and stone explodes up from the earth, faceless save for two glowing gemstone eyes.

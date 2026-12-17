@@ -4,6 +4,7 @@ name: "Deeper Comprehension"
 featureId: "dissident-nuance"
 tags: []
 requires: "Logic and Instinct strife"
+summary: "Grants wild empathy on instinct, up to 5 bonus languages when shifting toward logic, and 10-min 2 SP Augury while balanced."
 ---
 
 As long as the dissident is attuned to instinct, she gains the wild empathy ability, as a druid of her level.

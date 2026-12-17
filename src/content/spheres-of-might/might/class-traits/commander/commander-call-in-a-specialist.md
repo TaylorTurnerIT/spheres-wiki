@@ -4,6 +4,7 @@ name: "Call In A Specialist"
 className: "commander"
 featureId: "commander-logistic-specialty"
 tags: []
+summary: "Recruits a (level - 3) equipment, information, medical, or scouting specialist 1/week in a town for up to 1/2 level days to maintain/reforge, map, scout, or heal."
 ---
 
 The commander makes many contacts over the course of his career, including individuals with unique skill sets capable of turning the tide of a critical battle or provide crucial information. Once per week, the commander may spread the word in any small town or larger settlement that he is looking for such a specialist to aid in a particular task.

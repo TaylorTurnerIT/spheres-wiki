@@ -3,6 +3,7 @@ id: "critical-parry"
 name: "Critical Parry"
 tier: "advanced"
 tags: []
+summary: "Spend an AoO while maintaining martial focus for a 25% chance to negate a critical hit into normal damage, not stacking with fortification."
 ---
 
 **Prerequisites:** Duelist Sphere (Defensive Slice), base attack bonus +5

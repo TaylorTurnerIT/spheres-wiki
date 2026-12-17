@@ -2,6 +2,7 @@
 id: azathoth-cult
 name: Azathoth Cult
 tags: []
+summary: "Lore, madness spread, and cult gifts for lunatic worshipers of the blind Outer God Azathoth."
 ---
 
 No one in their right mind ever wants Azathoth to come to their world, as such a calamity would lead to nothing but destruction. Also, Azathoth itself is blind, idiotic, and incapable of caring about any kind of worship process, let alone responding to it. Azathoth is essentially the bleak, impersonal nature of the universe made into awful, living reality.

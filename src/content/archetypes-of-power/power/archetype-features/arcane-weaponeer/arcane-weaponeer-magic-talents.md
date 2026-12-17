@@ -13,6 +13,7 @@ level:
   - 18
   - 20
 tags: []
+summary: "Gain 1 magic talent at 2nd level and every 2 levels thereafter."
 ---
 
 A arcane weaponeer gains a magic talent at 2nd level and every 2 levels thereafter.

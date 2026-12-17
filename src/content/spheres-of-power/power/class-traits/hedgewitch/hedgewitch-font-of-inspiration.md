@@ -3,6 +3,7 @@ id: "hedgewitch-font-of-inspiration"
 name: "Font of Inspiration"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants Divination sphere, a 3 + 1/2 level inspiration pool (free on trained Knowledge/Linguistics/Spellcraft), and move-action studied combat at 5th level."
 ---
 
 **Class Skills:** Knowledge (Dungeoneering), Knowledge (Planes), Knowledge (Religion)

@@ -3,6 +3,7 @@ id: "constellation"
 name: "Constellation"
 tier: advanced
 tags: ["nimbus"]
+summary: "Spend 1 SP when creating a glow to split it into 1 mote per CL (5-foot radius each) that all move and act as one glow without switching nimbus."
 ---
 
 **Prerequisites:** Light sphere, Dancing Lights, 5th CL or higher.

@@ -2,6 +2,7 @@
 id: mythic-magister-options
 name: Mythic Magister Options
 tags: []
+summary: "Six mythic class feature options for the magister class, expanding spell access, cantrips, mystic bonds, and talents."
 ---
 
 The magister class can be located in The Genius Guide to the Magister, from Rogue Genius Games, and can also be found online at d20pfsrd.com. Its mythic class features are included here as the result of popular voting among patrons of the project.

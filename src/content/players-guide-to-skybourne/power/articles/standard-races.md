@@ -2,6 +2,7 @@
 id: standard-races
 name: Standard Races
 tags: []
+summary: "Skybourne racial subtypes, traits, and racial archetypes for core races including aasimar, dwarf, gnome, goblin, and human."
 ---
 
 The following options are from The Player's Guide To Skybourne and are mainly intended for use in that setting, but may be permitted in other games as well.

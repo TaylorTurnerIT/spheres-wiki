@@ -2,6 +2,7 @@
 id: what-is-the-cthulhu-mythos
 name: What Is The Cthulhu Mythos?
 tags: []
+summary: "Background essay on H. P. Lovecraft's shared cosmic horror framework and core themes."
 ---
 
 In the 1920s and 1930s, an obscure American writer named H. P. Lovecraft penned a series of the most amazing horror tales ever written. He broached topics never before conceived, devised a multitude of terrifying entities, and invented a whole new approach to horror, changing the face of fantastic fiction forever.

@@ -3,6 +3,7 @@ id: "simultaneous-hacks"
 name: "Simultaneous Hacks"
 tier: "basic"
 tags: []
+summary: "Stack an extra hack on an effect (up to 3 if one is utility), and at 10 ranks apply or remove two hacks simultaneously as a full-round action."
 ---
 
 You can apply a hack to an effect that already has a hack without the [utility] tag applied, up to a maximum of three talents if at least one has the [utility] tag.

@@ -4,6 +4,7 @@ name: "Spinning Reflection"
 tier: "advanced"
 tags:
   - "stance"
+summary: "While in this stance, spend an AoO to roll both weapons against an incoming weapon attack; beating it with one halves damage, beating with both negates."
 ---
 
 **Prerequisites:** Dual Wielding sphere, base attack bonus +5.

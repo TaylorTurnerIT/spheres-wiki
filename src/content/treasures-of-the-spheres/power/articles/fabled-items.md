@@ -3,6 +3,7 @@ id: fabled-items
 name: Fabled Items
 edition: ultimate
 tags: []
+summary: "Creation rules and sample scaling artifact items that grow in power alongside a bonded character."
 ---
 
 Just as Thor wields his mighty hammer and Perseus borrowed the winged sandals of Hermes, so too do heroes in other realms often have powerful items to call their own. These objects frequently have legends in their own right, revealing their true power only to those deemed worthy of carrying them. Such items come in many different shapes and with many powers, but few stand out more than the masterpieces known as fabled items.

@@ -2,6 +2,7 @@
 id: the-master-of-many-forms
 name: The Master Of Many Forms
 tags: []
+summary: "Sample 1st-level human shifter build focused on Alteration shapeshifting, with growth notes."
 ---
 
 **The Master of Many Forms**

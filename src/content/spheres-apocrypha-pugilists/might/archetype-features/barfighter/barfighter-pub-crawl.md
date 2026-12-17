@@ -7,6 +7,7 @@ replaces:
   - striker-striker-art
 tags:
   - extraordinary
+summary: "Spend a swift action with 1 tension for +10 feet speed and difficult-terrain movement, or 3 tension for an advantaged, non-provoking combat maneuver."
 ---
 
 At 1st level, the barfighter gains the following tension technique:

@@ -4,6 +4,7 @@ name: "Shadow Doppelganger"
 sphere: dark
 tags: []
 tier: feat
+summary: "Give your shadow lurks and shadow double an Illusionary Disguise of you or their spawner for free, using your Disguise ranks with a +10 circumstance bonus."
 ---
 
 **Prerequisites:** Dark sphere, Illusion sphere, Shadow Lurk, Illusionary Disguise.

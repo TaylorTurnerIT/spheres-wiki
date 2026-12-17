@@ -4,6 +4,7 @@ name: "Mass Command"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Spend an additional spell point on a sphere ability targeting a willing creature to affect any number of squadron members within range."
 ---
 
 **Prerequisites:** Squadron Commander.

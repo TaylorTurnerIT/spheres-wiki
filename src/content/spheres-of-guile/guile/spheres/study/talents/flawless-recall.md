@@ -4,6 +4,7 @@ name: "Flawless Recall"
 tier: "basic"
 tags:
   - "utility"
+summary: "Spend swift actions/round to store 2x operative mod detailed memories (with 1 temp skill leverage each) to inspect later without magical hazards."
 ---
 
 You can recall information and memories almost perfectly. You can store a number of flawless memories equal to twice your operative ability modifier (minimum 2), which is done by spending a swift action each round to be memorized while perceiving something (such as reading text or listening to someone). A single memory can be up to 20 pages of written information, 30 minutes of sound, or one minute of full sensory experience.

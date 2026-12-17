@@ -4,6 +4,7 @@ name: Ritual Master
 edition: original
 tags:
   - general
+summary: "Use your magic skill bonus (MSB) in place of your caster level whenever using rituals."
 ---
 
 Your skill with ritual magic is unparalleled.

@@ -4,6 +4,7 @@ name: "Improved Energy Blade"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Activate Energy Blade as a swift action when making a melee or ranged weapon or natural weapon attack, adding your destructive blast damage to the next successful hit."
 ---
 
 **Prerequisites:** Energy Blade talent

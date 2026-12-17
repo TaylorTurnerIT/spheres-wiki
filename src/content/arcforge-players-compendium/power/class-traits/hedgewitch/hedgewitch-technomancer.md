@@ -3,6 +3,7 @@ id: "hedgewitch-technomancer"
 name: "Technomancer"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants Technomancy or Tinker sphere, construct-affecting channeled energy (3 + CAM/day, Will half), and access to technological secrets and mastery."
 ---
 
 Technomancers supplement unusual technologies with magic and ritual, restoring function and pattern where mechanical knowledge is sparse.

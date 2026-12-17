@@ -5,6 +5,7 @@ tier: basic
 tags:
   - blot
   - darkness
+summary: "Add mind-affecting blot/darkness imposing an initial emotion stage (Will negates; +1 SP to escalate or linger) or staggering creatures (+1 SP for sleep)."
 ---
 
 You gain the following options:

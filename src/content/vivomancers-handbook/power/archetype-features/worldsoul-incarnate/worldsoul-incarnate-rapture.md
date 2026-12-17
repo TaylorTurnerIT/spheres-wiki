@@ -6,6 +6,7 @@ level: 1
 alters:
   - "pf1e-rage"
 tags: []
+summary: "Enter or maintain rapture as a free action for 4 + Con + 2/level rounds/day, taking -2 AC, skill limits, and 1d4+1 rounds of fatigue afterward."
 ---
 
 Simple minds perceive the primal force of nature as an anger that destroys, but the enlightened know its true nature. Nature destroys without anger or hate - those are human failings. Destruction is just half of the cycle of life, the other is creation, and nature is the cycle. The worldsoul incarnate is the avatar of the cycle. She destroys without rage, while creating and re-creating herself.

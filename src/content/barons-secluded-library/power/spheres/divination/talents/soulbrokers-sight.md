@@ -3,6 +3,7 @@ id: "soulbrokers-sight"
 name: "Soulbroker's Sight"
 tier: advanced
 tags: ["utility"]
+summary: "Divine creatures as treasure to learn their Soul Gem value, entities with claims on their soul, and magically bonded subordinates."
 ---
 
 **Prerequisites:** Divination Sphere (divine treasure), Fate sphere

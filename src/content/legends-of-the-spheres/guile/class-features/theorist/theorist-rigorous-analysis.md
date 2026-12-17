@@ -3,6 +3,7 @@ id: "theorist-rigorous-analysis"
 name: "Rigorous Analysis (Ex)"
 level: 5
 tags: []
+summary: "Reduces non-self-imposed penalties by theory bonus vs theory target: skills (5th), AC/CMD (9th), attack rolls (13th), and saves (17th)."
 ---
 
 At 5th level, the theorist learns to overcome common pitfalls in their reasoning. Whenever the theorist would take any penalties on skill checks attempted against the target of their theory, the total penalty is reduced by the theorist’s theory bonus (to a minimum of 0).

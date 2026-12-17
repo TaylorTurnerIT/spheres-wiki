@@ -2,6 +2,7 @@
 id: street-musician
 name: Street Musician (Archetype)
 tags: []
+summary: "Covers the street musician archetype for breakdancers and harmonicists, deploying sonic songbombs in combat."
 ---
 
 **Compatible Classes:** Breakdancer, Harmonicist.

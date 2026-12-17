@@ -4,6 +4,7 @@ name: "Scroll Cache"
 tier: "basic"
 tags:
   - "supply"
+summary: "Spend 2 authorizations to requisition a single scroll (up to CL = ranks - 2, 2x temp budget) or 3 identical scrolls (CL = ranks - 5, 3x temp budget)."
 ---
 
 You can requisition the following items. Scrolls you requisition can’t have multiple spells with different names on them.

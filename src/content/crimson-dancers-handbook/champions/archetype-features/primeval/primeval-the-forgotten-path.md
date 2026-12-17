@@ -5,6 +5,7 @@ tags: []
 level: 3
 alters:
   - crimson-dancer-crimson-path
+summary: "Follow the Path of the Lost Ravager, gaining vitae-fueled bloodcraze DR, corpse cannibalism, rot-point debuffs, stun/control bites, and SR."
 ---
 
 The primeval must take the path of the lost ravager, listed at the end of this archetype. This alters crimson path.

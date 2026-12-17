@@ -3,6 +3,7 @@ id: "bestial-reflexes"
 name: "Bestial Reflexes"
 tier: basic
 tags: []
+summary: "Grant combat-reflex traits with shapeshift: double-reach Lunge, Leaping Attack, Pounce on a charge (costs 1 extra SP), or full-round Trample."
 ---
 
 You may add the following traits to your forms:

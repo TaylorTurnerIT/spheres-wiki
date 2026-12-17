@@ -2,6 +2,7 @@
 id: speedster
 name: Speedster (Monk/Unchained Monk Archetype)
 tags: []
+summary: "Monk and unchained monk archetype gaining ki-fueled hyperspeed, dodge AC bonuses, and momentum-based strike damage."
 ---
 
 Faster than the human eye, speedsters are characters who push their physical limits in hopes of becoming the fastest man alive. Driven ever-forward by this crazy desire, they achieve a superhuman level of speed through the perfection of their art.

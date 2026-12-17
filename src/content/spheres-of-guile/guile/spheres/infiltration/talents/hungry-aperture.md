@@ -4,6 +4,7 @@ name: "Hungry Aperture"
 tier: "basic"
 tags:
   - "sabotage"
+summary: "Sabotage (DC 20) jams a door or container, dealing 1d6/2 Disable Device ranks damage (Reflex half) and entangling/trapping a failing creature inside."
 ---
 
 **Target:** a door, chest, or other portal or container

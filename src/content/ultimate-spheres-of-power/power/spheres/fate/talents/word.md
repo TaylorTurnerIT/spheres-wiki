@@ -3,6 +3,7 @@ id: "word"
 name: Word
 tier: base
 tags: []
+summary: "Invoke a close-range SR-subject word on a creature or object; Hallow (1 SP, 1 min/CL) grants +1 (+1/10 CL) AC/attacks/saves and mind-control immunity."
 ---
 
 As a standard action, you may invoke a word of power, affecting a single creature or object within close range. Words are subject to spell resistance.

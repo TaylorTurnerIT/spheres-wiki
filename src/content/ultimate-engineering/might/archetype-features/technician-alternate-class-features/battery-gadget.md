@@ -6,6 +6,7 @@ tags: []
 isAlternateClassFeature: true
 alters:
   - technician-gadgets
+summary: "Expend a gadget to create and attach a temporary battery gizmo lasting 10 minutes per technician level without counting against the gizmo limit."
 ---
 
 **Prerequisites:** Tinker sphere

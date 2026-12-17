@@ -4,8 +4,7 @@ name: Weave Ravel
 tags:
   - ravel
 tier: feat
-summary: Gain the ability to weave a single ravel and unweave it for spells or
-  temporary spell points.
+summary: "Weave one ravel at half character level CL and unweave it as a full-round action to cast low-level spells or sphere effects."
 ---
 
 You have learned to weave the lingering magical power remaining after you cast spells into a ravel.

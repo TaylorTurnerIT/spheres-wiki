@@ -4,6 +4,7 @@ name: "Night and Day"
 featureId: "dissident-nuance"
 tags: []
 requires: "Light and Darkness strife, dissident 12"
+summary: "Grants 30-ft. true/darkvision and +5 illusion/secret-door detection while balanced, plus stronger darkness on darkness or daylight on light."
 ---
 
 As long as the dissident is balanced in her struggle, she can see through all forms of darkness (allowing her to see areas of darkness in color), sees the exact locations of creatures or objects under blur or displacement effects, sees invisible creatures and objects normally, and sees the true form of polymorphed, changed, or transmuted things for up to 30 feet. She gets a +5 insight bonus on Perception checks to notice secret doors and on Will saving throws to disbelieve illusions, and gets a check or saving throw as if she were inspecting the door or illusion closely the first time she comes within 30 feet.

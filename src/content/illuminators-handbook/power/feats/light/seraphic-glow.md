@@ -4,6 +4,7 @@ name: "Seraphic Glow"
 sphere: light
 tags: []
 tier: feat
+summary: "Force evil creatures entering or starting turns in your glow to make a Will save or be shaken for 1 minute, bypassing fear immunity."
 ---
 
 **Prerequisites:** Light sphere, good alignment.

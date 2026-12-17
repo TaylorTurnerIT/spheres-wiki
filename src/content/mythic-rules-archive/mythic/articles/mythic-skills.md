@@ -2,6 +2,7 @@
 id: mythic-skills
 name: Mythic Skills
 tags: []
+summary: "Rules and skill exploits allowing mythic characters to perform automatic and mythic-powered enhanced skill uses."
 ---
 
 The importance of skills tends to diminish at higher levels, as tasks performed with skills at lower levels are replaced by magical assistance, whether through spells or magic items, and this is equally true in mythic play. Even where skills remain useful, skill-based tasks do not typically scale well, as their DCs become trivial or automatic at high levels. There are exceptions, of course, such as opposed rolls against other creatures of similar power and skill like Perception and Stealth, or skills whose effects already scale in some way like Acrobatics and Diplomacy. The following rules describe a set of options to make skills more relevant throughout a mythic character's career, and to enable them to pull off the same kinds of enhanced tricks that they can with their magical and martial abilities.

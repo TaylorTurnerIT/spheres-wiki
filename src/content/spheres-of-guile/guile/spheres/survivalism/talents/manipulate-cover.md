@@ -4,6 +4,7 @@ name: "Manipulate Cover"
 tier: "basic"
 tags:
   - "ground"
+summary: "Dredge Entrenched Terrain (3-ft partial cover, 5-ft cover at 5 ranks) or Flatten Terrain (reduce cover by one step, including improved cover at 5 ranks)."
 ---
 
 When you use dredge, you can choose one of the following options to apply to the area:

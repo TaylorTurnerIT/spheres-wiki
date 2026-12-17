@@ -5,6 +5,7 @@ sphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "Spend a point of shadowstuff to create an illusion aegis forcing attackers to make a Will save or lose attacks of opportunity, flanking, and precision damage against the bearer."
 ---
 
 **Prerequisites:** Protection sphere, shadowstuff class feature.

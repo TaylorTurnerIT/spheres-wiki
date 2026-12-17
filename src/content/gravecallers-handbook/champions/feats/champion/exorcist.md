@@ -5,7 +5,7 @@ tags:
   - champion
   - combat
 tier: feat
-summary: "Gain bonuses against incorporeal and undead creatures, and expend martial focus or a spell point to temporarily gain ghost touch, defend against incorporeal attacks, and reroll certain checks against them."
+summary: "Gain bonuses vs. undead and incorporeal foes, and spend focus or 1 SP for ghost touch, armor vs. incorporeal attacks, and rerolls."
 ---
 **Prerequisites:** Knowledge (religion) 3 ranks; casting class feature or martial focus.
 

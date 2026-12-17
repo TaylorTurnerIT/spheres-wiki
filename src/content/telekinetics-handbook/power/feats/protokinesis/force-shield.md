@@ -3,6 +3,7 @@ id: "force-shield"
 name: "Force Shield"
 tags: ["protokinesis"]
 tier: feat
+summary: "Form a telekinetic shield as a swift action while keeping one hand free to gain a +2 shield bonus to AC without spell failure or armor check penalties."
 ---
 
 **Prerequisites:** Telekinesis Sphere

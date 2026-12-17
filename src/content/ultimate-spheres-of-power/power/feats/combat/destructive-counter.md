@@ -6,7 +6,7 @@ tags:
   - combat
 tier: feat
 
-summary: "You can spend a spell point as an immediate action and succeed on a magic skill check to damage projectiles or reduce the damage and save DC of spell effects targeting you or passing through your square."
+summary: "Spend 1 un-reducible SP as an immediate action to damage incoming projectiles or use a magic skill check to reduce the damage or DC of incoming spell effects."
 ---
 
 **Prerequisites:** Creation sphere (any (material) talent).

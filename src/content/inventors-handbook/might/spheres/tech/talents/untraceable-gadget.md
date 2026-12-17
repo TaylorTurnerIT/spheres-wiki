@@ -3,6 +3,7 @@ id: untraceable-gadget
 name: Untraceable Gadget
 tier: advanced
 tags: []
+summary: "Grant gadgets and bio-augments +5 + ranks Disguise and MSB defense vs scans; bio-augments are not subsumed by polymorph but impose -5 vs Remote Control."
 ---
 
 **Prerequisites:** Craft (mechanical) 10 ranks, Disguise 10 ranks, Tech sphere (any (gadget) talent, Hidden Gadget).

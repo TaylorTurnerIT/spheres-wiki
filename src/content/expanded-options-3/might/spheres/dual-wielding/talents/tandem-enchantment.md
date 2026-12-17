@@ -3,6 +3,7 @@ id: "tandem-enchantment"
 name: "Tandem Enchantment"
 tier: "advanced"
 tags: []
+summary: "While maintaining martial focus, copy your main-hand weapon's enhancement bonus and applicable special weapon abilities onto your off-hand weapon."
 ---
 
 **Prerequisites:** Dual Wielding sphere (Tandem Offensive), base attack bonus +5.

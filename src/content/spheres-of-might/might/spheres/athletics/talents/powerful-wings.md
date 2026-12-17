@@ -4,7 +4,7 @@ name: "Powerful Wings"
 tier: "basic"
 tags:
   - "fly"
-
+summary: "Ascend vertically and hover without Fly checks; if Large+ with wings, hovering near ground creates a 60-foot concealment dust cloud."
 ---
 
 While flying, you may ascend vertically without making a Fly check.

@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "act"
   - "utility"
+summary: "Act boosting one ally's Bluff/Perform +2 (+1/5 ranks) and turning diversions oblivious/uncertain, then shocking and enraging/frightening observers (finale, Will)."
 ---
 
 You present an individual who always naturally attracts the spotlight, and quickly begins to love the position they are in… until people learn who they truly are.

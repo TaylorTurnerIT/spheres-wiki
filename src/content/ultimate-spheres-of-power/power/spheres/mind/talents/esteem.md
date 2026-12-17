@@ -3,6 +3,7 @@ id: "esteem"
 name: "Esteem"
 tier: basic
 tags: ["charm"]
+summary: "Grant +CL/2 competence on one mental skill check within 1+1/5 CL hrs (Will negates); greater gives +CL (1/day, SM DC 15), powerful lasts 1+1/5 CL days (1/wk)."
 ---
 
 You imbue a target with an increased sense of self-worth, capacity for persuasion, and force of personality (Will negates).

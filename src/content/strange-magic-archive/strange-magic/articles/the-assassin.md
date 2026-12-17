@@ -2,6 +2,7 @@
 id: the-assassin
 name: The Assassin
 tags: []
+summary: "Details the Strange Magic assassin base class, a versatile striker using sneak attack, presence, and techniques."
 ---
 
 **Class Stats:**

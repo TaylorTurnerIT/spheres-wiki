@@ -3,6 +3,7 @@ id: "elemental-transformation"
 name: "Elemental Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant an elemental form (2 slams, +2+ NA, Air/Earth/Fire/Water package, +1 SP fortification) or elemental mastery, burn, resistance, and whirlwind traits."
 ---
 
 You may grant the form of an elemental with your shapeshift.

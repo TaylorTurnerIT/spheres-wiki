@@ -4,6 +4,7 @@ name: "Swarm Simulacrum"
 archetypeId: "gravecrawler"
 level: 7
 tags: ["supernatural"]
+summary: "At 7th level, link a mindless undead to a drone host 1/day (to 5/day; standard, 1 rd/level) for +4 attack/damage/AC, flanking, and immediate half-damage transfer."
 ---
 
 At 7th level, the gravecrawler can spend a standard action to link a mindless undead he controls to a creature with an implanted drone for 1 round per class level. The mindless undead gains a +4 circumstance bonus to attack and damage rolls and a +4 deflection bonus to AC as long as it is within 10 ft. of the linked creature, and the mindless undead's initiative is changed to be equal to its linked creature. If both linked creatures threaten the same target, they are considered to be flanking the target regardless of position.

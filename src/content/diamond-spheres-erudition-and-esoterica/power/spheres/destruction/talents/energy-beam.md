@@ -3,6 +3,7 @@ id: "energy-beam"
 name: "Energy Beam"
 tier: basic
 tags: ["blast-shape"]
+summary: "Spend 1 SP to channel a close-range line (concentration; breaks if moving >10 ft) shifting its end 10 ft + 5 ft per 4 CL each round (Reflex half)."
 ---
 
 You can spend 1 spell point to channel a constant beam of destructive energy.

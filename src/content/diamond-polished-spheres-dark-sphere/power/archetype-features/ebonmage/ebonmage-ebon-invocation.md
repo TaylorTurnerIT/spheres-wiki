@@ -3,6 +3,7 @@ id: "ebonmage-ebon-invocation"
 name: "Ebon Invocation"
 level: 3
 tags: []
+summary: "At 3rd level, add 1 (darkness) or (blot) to gloom via forbidden lore (paying SP costs), or add one to any non-instantaneous area effect at 15th level."
 ---
 
 At 3rd level, when using forbidden lore to augment the *gloom* sphere ability, the ebonmage may add 1 additional (darkness) or (blot) to the *gloom*. The ebonmage must pay for any additional spell point costs for the chosen option as appropriate.

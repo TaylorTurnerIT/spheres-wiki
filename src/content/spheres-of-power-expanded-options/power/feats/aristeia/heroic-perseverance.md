@@ -3,6 +3,7 @@ id: "heroic-perseverance"
 name: "Heroic Perseverance"
 tags: ["aristeia"]
 tier: feat
+summary: "Gain extra daily combat feat uses equal to your Aristeia feats, and spend leftover Aristeia points at end to negate permanent negative levels."
 ---
 
 Destiny's hand prevents you from faltering after your grand display.

@@ -5,6 +5,7 @@ sphere: life
 dualSphere: alteration
 tags: []
 tier: feat
+summary: "Spend 1 spell point as a free action when shapeshifting a creature to heal 1 HP per Hit Die, plus 1 HP per Hit Die per Greater Healing talent."
 ---
 
 **Prerequisites:** Alteration sphere, Life sphere.

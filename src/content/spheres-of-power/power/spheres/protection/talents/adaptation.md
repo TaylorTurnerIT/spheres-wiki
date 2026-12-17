@@ -3,6 +3,7 @@ id: "adaptation"
 name: "Adaptation"
 tier: advanced
 tags: ["aegis"]
+summary: "Spend 2 SP for an aegis granting immunity to extreme temperatures, airborne toxicity, and breathing needs plus acid/cold/fire/electricity resistance = CL."
 ---
 
 **Prerequisites:** Protection Sphere, Energy Resistance, Breathless, 10th CL or higher.

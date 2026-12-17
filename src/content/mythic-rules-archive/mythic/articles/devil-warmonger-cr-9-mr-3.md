@@ -2,6 +2,7 @@
 id: devil-warmonger-cr-9-mr-3
 name: Devil, Warmonger (CR 9/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 9/MR 3 mythic Large levaloch devil with trident and net."
 ---
 
 **Mythic Warmonger Devil (Levaloch) (CR 9/MR 3)**

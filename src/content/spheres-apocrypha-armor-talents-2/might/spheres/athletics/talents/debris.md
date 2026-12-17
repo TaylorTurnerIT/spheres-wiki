@@ -3,6 +3,7 @@ id: "debris"
 name: "Debris"
 tier: "advanced"
 tags: []
+summary: "Armored Drop damage bypasses DR as your armor's material, and adamantine armor bypasses hardness under 20."
 ---
 
 **Prerequisites:** Acrobatics 5 ranks, Athletics sphere (Armored Drop x2, Titan’s Fall).

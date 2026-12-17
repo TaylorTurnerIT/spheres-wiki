@@ -3,6 +3,7 @@ id: "build-rapport"
 name: "Build Rapport"
 tier: "base"
 tags: []
+summary: "Form a 24-hr rapport within 30 ft (standard, or move with motivation) to gesture-communicate, pass secret messages, and share 1-2 rapport talents."
 ---
 
 When you interact with a creature that is not hostile to you within 30 feet, you can choose to form a rapport with that creature as a standard action, or as a move action if you know one of the creature’s motivations. You cannot form a rapport with a mindless creature. The rapport remains until 24 hours pass, you or the creature chooses to end the rapport as a swift action, or you form another rapport. You can form a rapport with multiple creatures at once if you know a motivation for each of them, up to a number of targets equal to your operative ability modifier.

@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "assist"
   - "rapport"
+summary: "Temporarily grant one non-exceptional Communication talent you possess to every creature sharing your rapport."
 ---
 
 You choose one Communication talent you possess and temporarily grant it to each creature that shares your rapport. It must not be an exceptional talent. This counts as a [utility] talent for your count of (rapport) talents applied to a *rapport* if the talent you grant to others has the [utility] tag.

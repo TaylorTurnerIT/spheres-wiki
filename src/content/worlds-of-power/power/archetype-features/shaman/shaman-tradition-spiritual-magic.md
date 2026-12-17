@@ -3,6 +3,7 @@ id: "shaman-tradition-spiritual-magic"
 name: "Tradition: Spiritual Magic"
 level: 1
 tags: []
+summary: "Gain Skilled Casting, Painful Magic, and Deathful Magic, requiring a chosen Profession, Craft, or Perform check to use any sphere ability."
 ---
 
 Shamans possess the Skilled Casting and Painful Magic drawbacks, as well as the Deathful Magic boon. They may further refine their tradition by taking additional drawbacks and boons.

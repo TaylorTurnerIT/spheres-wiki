@@ -3,6 +3,7 @@ id: "raveler-stepping-knots"
 name: "Stepping Knots"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven teleports 5 + 5 ft/2 CL as a swift action without provoking AoOs; unwoven treats seen targets as 5 + 5 ft/2 CL closer for spell and sphere ranges."
 ---
 
 **Associated School/Sphere:** Conjuration/Warp

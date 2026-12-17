@@ -2,6 +2,7 @@
 id: akashic-animal-companions
 name: Akashic Animal Companions
 tags: []
+summary: "Animal companion statistics for war bulls, big cats, giant crabs, dolphins, rams, giant scorpions, and sharks."
 ---
 
 ## Bull, War

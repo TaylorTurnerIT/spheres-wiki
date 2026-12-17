@@ -2,6 +2,7 @@
 id: wraith-cr-6-mr-2
 name: Wraith (CR 6/MR 2)
 tags: []
+summary: "Stat block for a CR 6, MR 2 incorporeal mythic undead with Constitution drain, corruption link, and shroud of darkness."
 ---
 
 This ghostly creature is little more than a dark shape with two flickering pinpoints of light where its eyes should be.

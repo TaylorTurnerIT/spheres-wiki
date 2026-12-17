@@ -5,6 +5,7 @@ level: 1
 tags: ["extraordinary"]
 replaces:
   - fey-adept-master-illusionist-ex
+summary: "Grants Tinker sphere and lets a free-action 1 shadow point spend turn illusion figments into temporary illusory gizmos with 1/5 HP and Will disbelief."
 ---
 
 An inspired inventor gains the Tinker sphere as a bonus sphere at 1st level. The inspired inventor can create temporary gizmos by shaping shadowstuff. If the inspired inventor creates a figment of a gizmo that he knows how to create, as a free action he may spend 1 shadow point to allow it to work as a functional gizmo for the illusion's duration, as if he had constructed it on the spot.

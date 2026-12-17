@@ -2,6 +2,7 @@
 id: "alchemical-items"
 name: "Alchemical Items"
 tags: []
+summary: "Original Spheres of Power alchemical creations and herbs, including spontaneous alchemy crafting notes."
 ---
 
 **Spontaneous Alchemy:** Those utilizing the spontaneous alchemy variant crafting system found in Pathfinder Player Companion: Alchemy Manual, may utilize the recipe and crafting time listed for Alchemical Creations listed here. Players otherwise craft these using the crafting rules found in the Core Rulebook, pg 91-93.

@@ -4,7 +4,7 @@ name: "Identify Structural Hazards"
 tier: "basic"
 tags:
   - "utility"
-
+summary: "Use Perception for hazard Knowledge checks, and scout traps via Disable Device (or Perception at -5) to learn traits and apply scout bonuses."
 ---
 
 You may use Perception in place of Knowledge (dungeoneering) to identify underground hazards, in place of Knowledge (engineering) to identify dangerous construction or determine a structure’s weakness, and in place of Knowledge (nature) to identify a natural hazard.

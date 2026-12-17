@@ -4,6 +4,7 @@ name: Strengthened Arms
 edition: original
 tags:
   - general
+summary: "Use secondary arms to hold shields, perform somatic components, and attack, adding 1.5x Str two-handed or 2x Str when using all four hands."
 ---
 
 **Prerequisites:** Secondary arms racial trait.

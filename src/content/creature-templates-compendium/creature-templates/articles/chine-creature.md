@@ -2,6 +2,7 @@
 id: chine-creature
 name: Chine Creature (CR +3)
 tags: []
+summary: "CR +3 neutral template turning corporeal creatures into black-and-green biomechanical assimilators."
 ---
 
 There are planes of existence and worlds beyond ours where life is not limited to organic forms, where alchemy's wayward child, science, rules over magic. Sometimes within these societies, machines become part of every critical industry, they transmute or create all that civilization's material resources, and then one day they gain intelligence, and decide to take over. They spread like a plague, and, whatever they encounter, they consume and improve upon. These are the Chine. They are not inherently evil but they do not perceive morality in the way we do as they seek only to grow and expand, often consuming everything around them. Chine appear to be made of some unique composite material that looks like some kind of black metal or glass that has green channels of energy running through it.

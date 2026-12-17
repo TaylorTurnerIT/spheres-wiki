@@ -1,6 +1,7 @@
 ---
 id: escalating-investment
 name: Escalating Investment
+summary: "Requires Card Casting (Mana Pool), Ramp Up, or Spell Tokens; caps invested essence at your chosen pool limit and lets you invest as it rises."
 ---
 
 This sphere-specific drawback requires at least one of the following general drawbacks: Card Casting (mana pool), Ramp Up, or Spell Tokens.

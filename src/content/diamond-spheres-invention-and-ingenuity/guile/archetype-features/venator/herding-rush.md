@@ -8,6 +8,7 @@ replaces:
 alters:
   - opportune-stalker
   - tenacious-stalker
+summary: "Expend movement AoOs to move half speed (full in pathing) and force a Will save or redirect enemies; at 8th level still make the AoO first."
 ---
 
 At 3rd level, whenever the venator would make an attack of opportunity provoked by an enemy's movement, they can instead expend the attack of opportunity and move up to half their speed before the provoking creature completes their movement (but after the creature leaves the provoking square). If this movement is contained within an area of their pathing, they can instead move their full speed.

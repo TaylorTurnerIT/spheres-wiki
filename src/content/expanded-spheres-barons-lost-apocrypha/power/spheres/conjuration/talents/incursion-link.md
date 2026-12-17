@@ -3,6 +3,7 @@ id: "incursion-link"
 name: "Incursion Link"
 tier: advanced
 tags: []
+summary: "Use Ability Channel, Link, Spell Conduit, Spell Channel, and Spell-Linked Companion through your companion at any planar distance without LoS/LoE."
 ---
 
 **Prerequisites:** Conjuration Sphere (Link, Otherworldly Audience, Spell Conduit x2, Spell-Linked Companion), caster level 15th.

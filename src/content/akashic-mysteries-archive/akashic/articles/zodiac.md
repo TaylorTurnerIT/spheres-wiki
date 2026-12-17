@@ -2,6 +2,7 @@
 id: zodiac
 name: Zodiac
 tags: []
+summary: "Celestial veilweaving base class that chooses a solar or lunar orbit to manifest constellations and champion forms."
 ---
 
 **Starting Wealth:** 4d6x10 gp (average 140 gp).

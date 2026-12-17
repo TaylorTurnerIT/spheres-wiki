@@ -3,6 +3,7 @@ id: "radiation-lord"
 name: "Radiation Lord"
 tier: advanced
 tags: []
+summary: "Spend 2 SP to create or alter Fallout with an optional 80-foot radiation-free center, and take this talent twice to raise max Fallout severity by 1."
 ---
 
 **Prerequisites:** Destruction sphere, Weather sphere, caster level 10th.

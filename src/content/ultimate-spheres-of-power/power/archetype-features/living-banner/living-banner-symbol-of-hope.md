@@ -7,6 +7,7 @@ tags:
 replaces:
   - pf1e-unshakable
   - pf1e-startling-appearance
+summary: "At 3rd level, gain the War sphere and a rally talent using class level as caster level and inspiration instead of SP, plus extra War talents every 5 levels from 5th."
 ---
 
 At 3rd level, the living banner gains the War sphere and one War talent with the (rally) descriptor. This does not cause the vigilante to be treated as a caster for any other purpose. The living banner uses his class level as his casting level for all purposes with this sphere.

@@ -13,6 +13,7 @@ level:
   - 17
   - 19
 tags: []
+summary: "Grants a tech priest marvel at 1st level and every odd level thereafter, offering gizmo, familiar, prosthetic, and channel-fueled Tinker abilities."
 ---
 
 At 1st level and every odd level thereafter, the tech priest selects a singular tech priest marvel (chosen from below). If a technoclergy marvel grants the tech priest abilities, they are treated as personal gizmos (or personal battery abilities), and are subject to the tech priest's Tinker tradition as appropriate.

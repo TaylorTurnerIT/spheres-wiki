@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tonic (1 herb) grants low-light vision, 20-ft darkvision, and ignores harsh light penalties, plus twists."
 ---
 
 **Cost:** 1 herb

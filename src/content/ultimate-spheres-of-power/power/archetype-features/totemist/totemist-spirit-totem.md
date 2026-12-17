@@ -5,6 +5,7 @@ level: 2
 tags: ["supernatural"]
 replaces:
   - soul-weaver-blessingblight
+summary: "Expends Channel Balance uses for 24-hour +2 stat totem-marks at 2nd level and to dispel marks for buffs at 6th (AC/saves), 10th (concealment/DR), and 18th."
 ---
 
 As the totemist gains levels, she learns totems she may use. Beginning at 2nd level the totemist can call upon the spirits of nature to aid allies in various tasks. The spirit totem list is as follows:

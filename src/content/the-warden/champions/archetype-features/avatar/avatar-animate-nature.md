@@ -8,6 +8,7 @@ replaces:
   - pf1e-thousand-faces
 tags:
   - spell-like
+summary: "At 2nd level, spend a full-round action and 1 SP (+SP for Greater/Elder) to animate a primal elemental for 1 min/level, replacing wild shape and a thousand faces."
 ---
 
 At 2nd level, as a full-round action, the avatar can spend a spell point and target a portion of appropriate material within her geomancing range from one of her Nature sphere packages to create a primal elemental of the corresponding (geomancing) package. The avatar may create elementals of greater strength at certain levels, shown by the table below.

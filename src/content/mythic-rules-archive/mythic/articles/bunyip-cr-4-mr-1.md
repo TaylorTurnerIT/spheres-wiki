@@ -2,6 +2,7 @@
 id: bunyip-cr-4-mr-1
 name: Bunyip (CR 4/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 4/MR 1 mythic aquatic magical beast with blood frenzy and horrifying roar."
 ---
 
 **Bunyip, Mythic (CR 4/MR 1)**

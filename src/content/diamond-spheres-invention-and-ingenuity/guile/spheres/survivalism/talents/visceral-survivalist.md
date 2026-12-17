@@ -4,6 +4,7 @@ name: "Visceral Survivalist"
 tier: "advanced"
 tags:
   - "extraordinary"
+summary: "Dredge hit foes' squares free (10-ft radius on crit/kill), or harvest kills free (move on corpses; standard/steal if Humane) and refine as an immediate action."
 ---
 
 **Prerequisites:** Survivalism sphere, associated 5 ranks.

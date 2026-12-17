@@ -4,6 +4,7 @@ name: "Rebuff, Improved"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Spend a spell point as an immediate action to make an opposed attack roll using your caster level and destroy a projectile targeting a creature in range, negating the attack."
 ---
 
 **Prerequisites:** Rebuff talent

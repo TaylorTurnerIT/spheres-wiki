@@ -4,8 +4,7 @@ name: Flexible Ravels
 tags:
   - ravel
 tier: feat
-summary: Reweave one ravel and unweave another in its place as a move action,
-  transferring tied effects.
+summary: "Reweave one ravel and unweave another in its place as a move action, transferring duration and tied effects."
 ---
 
 You have learned to more flexibly utilize your ravels, allowing you to more easily weave and unweave them.

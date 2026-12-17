@@ -5,6 +5,7 @@ className: "envoy"
 featureId: "envoy-envoy-flairs"
 tags: ["supernatural"]
 requires: "envoy 5"
+summary: "Implants up to operative mod mental fragments on gaining influence (Will negates, spend 1 leverage to bypass 24h immunity) to spy as a standard action."
 ---
 
 Whenever the envoy gains influence over a creature, he can choose to forge a fragment of his own personality within the influenced creature's mind. A successful Will save negates this (although the creature is unaware of the attempt), and makes them immune against subsequent attempts made by the envoy for the next 24 hours, although he can spend 1 use of skill leverage to ignore this limit when using this ability.

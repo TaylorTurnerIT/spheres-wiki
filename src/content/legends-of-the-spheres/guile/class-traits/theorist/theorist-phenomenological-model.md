@@ -3,6 +3,7 @@ id: "theorist-phenomenological-model"
 name: "Phenomenological Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign unfitting dice; shift failed-save wild magic chance +/-20% (+20%/5 levels) for 1 round, and shift own wild magic +/-10%/theory bonus."
 ---
 
 There may well be no reason to magic’s manifestation, and arcane forces might best be understood by embracing their absurdity.

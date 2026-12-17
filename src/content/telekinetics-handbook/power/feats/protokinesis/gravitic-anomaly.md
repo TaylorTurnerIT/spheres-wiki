@@ -3,6 +3,7 @@ id: "gravitic-anomaly"
 name: "Gravitic Anomaly"
 tags: ["protokinesis"]
 tier: feat
+summary: "Walk on walls, ceilings, and other surfaces as if they were flat ground, falling if you are tripped or knocked prone."
 ---
 
 **Prerequisites:** Telekinesis Sphere, Counterweight

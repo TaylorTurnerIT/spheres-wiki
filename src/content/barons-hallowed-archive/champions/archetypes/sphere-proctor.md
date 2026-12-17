@@ -3,6 +3,7 @@ id: "sphere-proctor"
 name: "Sphere Proctor"
 className: "proctor"
 tags: []
+summary: "Adapts the neutral monitor-aligned proctor prestige class to advance Spheres talent progression."
 ---
 
 The sphere proctor adapts the Pathfinder 1e proctor prestige class to advance Spheres talent progression.

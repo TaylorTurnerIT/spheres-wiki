@@ -7,6 +7,7 @@ replaces:
   - wraith-wraith-form-su
 tags:
   - extraordinary
+summary: "Permanently assumes Tiny feline form with mouth as one hand while retaining speech and humanoid item slots, replacing wraith form."
 ---
 
 At 1st level, the matagot permanently assumes the form of a Tiny-sized feline, as though under a permanent shapeshift sphere effect with the Animalistic Transformation form. This felid form replaces the matagot's permanent, natural form for all purposes. If the matagot would be subject to any effect which would grant a humanoid form, the effect fails. This ability otherwise functions as the Transformation feat and allows the matagot to qualify for other feats with Transformation as a prerequisite. Despite lacking a humanoid form, the matagot may still speak and wear magic items as though they possessed the normal magic item slots of a humanoid.

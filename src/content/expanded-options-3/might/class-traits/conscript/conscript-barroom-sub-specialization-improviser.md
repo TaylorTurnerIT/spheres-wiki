@@ -4,6 +4,7 @@ name: "Barroom Sub-Specialization: Improviser"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Apply three smash talents with +1/+1 per smash at 3rd, scale improvised weapon damage dice by level at 8th, and boost critical multiplier and maximize on break at 20th."
 ---
 
 The following abilities replace broken creativity, lasting drunkenness, and eternal drunk.

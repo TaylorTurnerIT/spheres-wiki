@@ -3,6 +3,7 @@ id: "theorist-unprovability-model"
 name: "Unprovability Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 1s or 2s; 1+ SP single-target magic grants +2 (+2/6 levels) insight AC/saves vs. target for 1 round, and add bonus to Will."
 ---
 
 Even the most rigorously detailed models are bound by incompleteness, and understanding these faults in logic allows you to undermine the efforts of your foes.

@@ -2,6 +2,7 @@
 id: devil-bearded-cr-6-mr-2
 name: Devil, Bearded (CR 6/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 6/MR 2 mythic barbazu devil armed with a saw-toothed glaive."
 ---
 
 This seething devil deftly wields a vicious, saw-toothed glaive, while below its toothy maw writhes a hideous, twitching beard.

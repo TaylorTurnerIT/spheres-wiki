@@ -3,6 +3,7 @@ id: "raveler-shadowed-lace"
 name: "Shadowed Lace"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven emits a 10-foot (+5 ft/4 CL) magical darkness aura; unwoven grants concealment/total concealment vs darkvision and +1/2 CL Stealth in dim light or darkness."
 ---
 
 **Associated School/Sphere:** Evocation/Dark

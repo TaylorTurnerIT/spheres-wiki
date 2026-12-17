@@ -3,6 +3,7 @@ id: "hedgewitch-covenant"
 name: "Covenant"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants alignment aura, move-action Divine Alignment, and 3 + 1/2 level daily healing/harming touches (1d6/2 levels) or 2-use 30-ft. channel energy (Will half)."
 ---
 
 Whether as a member of a mystery religion, a follower of totemic spirits, or a researcher into ancient gods, the devotee's power comes through study and devotion to powers unseen.

@@ -4,6 +4,7 @@ name: "Rage of the Grave"
 sphere: death
 tags: ["combat"]
 tier: feat
+summary: "Spend all remaining rage rounds as an immediate action upon lethal damage to fight as a fast zombie until rage ends, then stabilize at -1 HP."
 ---
 
 Your revenant-like anger fuels you even in death, granting you one last chance to take down your killers.

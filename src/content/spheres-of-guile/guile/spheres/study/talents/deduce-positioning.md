@@ -4,6 +4,7 @@ name: "Deduce Positioning"
 tier: "basic"
 tags:
   - "theory"
+summary: "Theory prevents flat-footedness/Dex loss vs invisible subject and lowers miss chance 5%/notion; spend notions to reroll miss, gain 30-ft blindsense, or +Perception."
 ---
 
 As long as the subject of your theory is a creature, you can gain insights into how it will behave when it believes it has the upper hand.

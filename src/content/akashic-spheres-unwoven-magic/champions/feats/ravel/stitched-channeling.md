@@ -5,8 +5,7 @@ tags:
   - channeling
   - ravel
 tier: feat
-summary: Unweave Deathless Reams or Mending Hitch as a 30-foot area burst
-  counting as channel energy.
+summary: "Unweave Deathless Reams or Mending Hitch to affect a 30-foot area, or unweave a ravel in place of spending channel energy."
 ---
 
 **Prerequisites:** Ability to weave either the Deathless Reams or Mending Hitch ravel

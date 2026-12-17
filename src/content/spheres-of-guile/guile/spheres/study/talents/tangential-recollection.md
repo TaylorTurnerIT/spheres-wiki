@@ -4,6 +4,7 @@ name: "Tangential Recollection"
 tier: "basic"
 tags:
   - "utility"
+summary: "On a failed recall check, spend 1 skill leverage to retry with a different recall skill (needing leverage in one) for skewed minimum-success info."
 ---
 
 Whenever you fail a Knowledge check, Lore check, or similar check to recall information, you can spend 1 use of skill leverage to come at the problem from another direction. Attempt a skill check that can be used to recall information using a different skill. On a success, you are treated as if you had succeeded the first check to recall information by the minimum amount, except that the information is skewed depending on the chosen skill. You must have unlocked skill leverage with either the initial skill or the new skill.

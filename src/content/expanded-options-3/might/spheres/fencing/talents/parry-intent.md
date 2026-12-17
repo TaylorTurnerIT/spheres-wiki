@@ -3,6 +3,7 @@ id: "parry-intent"
 name: "Parry Intent"
 tier: "advanced"
 tags: []
+summary: "Substitute Bluff for attack rolls on Parry And Riposte (not AoEs) to redirect the attack to another creature on a failed Will save."
 ---
 
 **Prerequisites:** Bluff ranks 10, Fencing sphere (Parry And Riposte), base attack bonus +10.

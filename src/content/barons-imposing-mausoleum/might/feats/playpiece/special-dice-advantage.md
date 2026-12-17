@@ -4,8 +4,7 @@ name: Special Dice Advantage
 tags:
   - playpiece
 tier: feat
-summary: Assign unique mechanical properties to up to three specific dice in
-  your possession.
+summary: "Assign special properties (raising 1s to 2s, dice traits, ability checks, emergency temp HP, or extended spell duration) to up to three physical dice."
 ---
 
 **Benefit:** Choose up to three specific dice in your possession and assign one of the following properties to each of them. You may assign the same property to multiple dice, but you may only use one die when using any of the abilities from this feat. No die can ever have more than one property from this feat. 

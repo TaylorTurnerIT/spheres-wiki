@@ -4,6 +4,7 @@ name: "Adept Laborer"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Gain a 20% chance per workweek to find crafting reagents worth 5 x check gp, ignore nonlethal stagger, and heal nonlethal at double rate."
 ---
 
 **Specialty Skills:** Profession (any).

@@ -4,7 +4,7 @@ name: "Necrotic Poison"
 tier: "advanced"
 tags:
   - "toxin"
-
+summary: "Inflict 1 temp negative level (24h, save or permanent) plus Fort saves for 1 more on each of the next 2 rounds via death-effect poison, raising slain victims as zombies."
 ---
 
 **Prerequisites:** Alchemy sphere, Craft (alchemy) 10 ranks.

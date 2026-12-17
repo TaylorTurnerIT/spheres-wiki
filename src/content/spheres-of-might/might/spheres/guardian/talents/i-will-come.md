@@ -3,7 +3,7 @@ id: "i-will-come"
 name: "I Will Come"
 tier: "advanced"
 tags: []
-
+summary: "Spend a full-round action to teleport with 1 willing Medium ally per 3 BAB to a calling I Will Hear target (1/day each), becoming exhausted 10 min then fatigued 1 hr."
 ---
 
 **Prerequisites:** Guardian sphere, I Will Hear, Defend Other, base attack bonus +10.

@@ -3,6 +3,7 @@ id: rumbling-purring
 name: Rumbling (Purring)
 tags:
   - purring
+summary: "Counts as one additional purring feat for determining your purring abilities, including range and number of simultaneous purrs; can be taken multiple times."
 ---
 
 Not fueled by some independent emotion or habit, the cat simply purrs harder. Somehow.

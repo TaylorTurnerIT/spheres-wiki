@@ -7,6 +7,7 @@ classOverrides:
   classSkills: A prismatic duelist gains Knowledge (arcana), Spellcraft, and Use
     Magic Device as class skills.
 tags: []
+summary: "Gain Knowledge (arcana), Spellcraft, and Use Magic Device as class skills."
 ---
 
 A prismatic duelist gains Knowledge (arcana), Spellcraft, and Use Magic Device as class skills.

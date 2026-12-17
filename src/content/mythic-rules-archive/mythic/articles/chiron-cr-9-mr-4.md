@@ -2,6 +2,7 @@
 id: chiron-cr-9-mr-4
 name: Chiron (CR 9/MR 4)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 9/MR 4 mythic noble centaur mentor and master archer."
 ---
 
 This noble centaur carries an air of dignity and wisdom, with its silvery-white hair framing an ageless face. Its flanks and fetlocks supple and smooth but its humanoid parts well-worn and tanned with age.

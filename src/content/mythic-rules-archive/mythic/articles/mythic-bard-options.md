@@ -2,6 +2,7 @@
 id: mythic-bard-options
 name: Mythic Bard Options
 tags: []
+summary: "Mythic class feature upgrades for bards covering expanded spell lists, bardic knowledge, and performances."
 ---
 
 A mythic bard may choose to have mythic bardic performance, or to have specific types of performance be mythic (such as mythic countersong or mythic inspire competence), or both. Each is treated as a separate mythic class feature – selecting mythic bardic performance only gives you the advantages listed under that entry, below. Each specific form of mythic performance must be selected as its own ability, and a bard may select any type of performance he has access to as a mythic class feature whether or not he has also selected the mythic bardic performance option.

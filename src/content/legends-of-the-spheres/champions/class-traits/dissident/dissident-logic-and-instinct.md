@@ -3,6 +3,7 @@ id: "dissident-logic-and-instinct"
 name: "Logic and Instinct"
 featureId: "dissident-strife"
 tags: []
+summary: "Grants logic (leverage skills, illusion saves, mind-buffing free action at 4th) vs instinct (untrained/initiative/Reflex, melee-buffing free action) strife powers."
 ---
 
 This strife represents the difficulty of choosing between the chaotic bliss of improvisation and the reliable structure of reasoning and contemplation. This strife could also represent calm versus passion, brain versus brawn, mind versus body, etc.

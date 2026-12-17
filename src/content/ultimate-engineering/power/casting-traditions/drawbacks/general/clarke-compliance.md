@@ -3,6 +3,7 @@ id: clarke-compliance
 name: Clarke Compliance
 incompatible:
   - age-of-reason
+summary: "Treats your sphere effects as both magical and mechanical (whichever is worse) with gizmo level equal to MSB, and grants foes touching gizmos +2 on saves."
 ---
 *Your magic is created or assisted through an external advanced mechanism, and as such is subject to many of the same limitations.*
 

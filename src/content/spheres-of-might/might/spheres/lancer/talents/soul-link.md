@@ -3,7 +3,7 @@ id: "soul-link"
 name: "Soul Link"
 tier: "advanced"
 tags: []
-
+summary: "Supernatural: impaled foes take 1/4 your damage on a failed Fort save (1/2 or 1/4 at +10 BAB) and lose half healing as 1-min temp HP on a failed Will save."
 ---
 
 **Prerequisites:** Lancer sphere, impale ability, base attack bonus +5.

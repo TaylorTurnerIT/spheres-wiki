@@ -2,6 +2,7 @@
 id: random-motivation-generator
 name: Random Motivation Generator
 tags: []
+summary: "Three rollable table sets for generating Spheres of Guile major and minor character motivations."
 ---
 
 ### Spheres of Guile

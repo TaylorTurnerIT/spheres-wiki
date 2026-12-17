@@ -4,6 +4,7 @@ name: "Sprite Targeting"
 tier: advanced
 edition: "ultimate"
 tags: []
+summary: "Treats any host of your sprites as always within close range with line of sight and line of effect for targeting with sphere effects."
 ---
 
 **Prerequisites:** Technomancy sphere, caster level 5th.

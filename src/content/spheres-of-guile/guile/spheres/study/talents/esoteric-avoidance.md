@@ -4,6 +4,7 @@ name: "Esoteric Avoidance"
 tier: "basic"
 tags:
   - "theory"
+summary: "Theory lets an AoO roll spell ID twice; spend notions to roll saves twice vs subject's spells (3, immediate) or grant an ally a new save (1, swift)."
 ---
 
 As long as the subject of your theory is a creature, you can determine the best way to avoid its magical attacks. You can also begin this theory and immediately gain a notion if you successfully identify a spell effect on the creature or as the creature casts a spell.

@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "instrumental"
   - "lyric"
+summary: "Wake allies with +3 (+1/5 ranks) vs sleep/daze/fatigue; instrumental halves fatigue/stun penalties, lyric boosts init/conc and expends for +10 ft and free actions 1 rd."
 ---
 
 Allies affected by this instrumental or lyric immediately wake up, and gain a +3 morale bonus to saving throws against effects that inflict the asleep, dazed, exhausted, fascinated, and fatigued conditions, in addition to any effect that would reduce their state of awareness. This bonus increases by 1 per 5 ranks in this package’s associated skill.

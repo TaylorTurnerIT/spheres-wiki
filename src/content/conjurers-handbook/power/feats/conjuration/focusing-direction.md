@@ -4,6 +4,7 @@ name: "Focusing Direction"
 sphere: conjuration
 tags: []
 tier: feat
+summary: "Spend a swift action so a companion within close range can touch creatures warded by protection from alignment or hallow until your next turn."
 ---
 
 **Prerequisites:** Conjuration sphere.

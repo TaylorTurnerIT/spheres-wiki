@@ -3,6 +3,7 @@ id: "arcane-combo"
 name: "Arcane Combo"
 tags: ["theurge"]
 tier: feat
+summary: "Gain a +1 caster level bonus with a different casting tradition until the end of your next turn after creating a magic effect with one tradition."
 ---
 
 Mixing up your spellcasting procedures makes them more potent.

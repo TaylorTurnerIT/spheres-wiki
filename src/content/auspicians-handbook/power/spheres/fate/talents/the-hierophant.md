@@ -3,6 +3,7 @@ id: "the-hierophant"
 name: "The Hierophant"
 tier: basic
 tags: ["motif"]
+summary: "Grant a motif with a 30-foot aura giving allies +2 (+1/5 CL) insight to saves vs mind-affecting effects; discharge to take up to half of a close ally's damage."
 ---
 
 You may grant a motif that allows the target to subsume themselves in the group. The target gains an aura with a radius of 30 ft. that gives allies other than the target a +2 insight bonus to saving throws against mind-affecting effects. This bonus increases by +1 for every 5 caster levels.

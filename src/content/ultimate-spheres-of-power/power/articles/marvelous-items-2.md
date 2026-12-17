@@ -2,6 +2,7 @@
 id: "marvelous-items-2"
 name: "Marvelous Items (Part 2: S–W, Shards & Artifacts)"
 tags: []
+summary: "Second part of Ultimate Spheres marvelous items covering S-W entries, elemental augmentations, shards, and artifacts."
 ---
 
 > Continuation of [Marvelous Items (Part 1: Rules & A–R)](@article:marvelous-items).

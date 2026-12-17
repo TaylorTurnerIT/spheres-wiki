@@ -2,6 +2,7 @@
 id: "tinker-bestiary"
 name: "Tinker Bestiary"
 tags: []
+summary: "Construct and mechanoid templates, such as the alchemical construct, usable with Tinker abilities."
 ---
 
 ## Construct Templates

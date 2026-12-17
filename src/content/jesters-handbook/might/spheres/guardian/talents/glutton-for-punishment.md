@@ -3,6 +3,7 @@ id: "glutton-for-punishment"
 name: "Glutton For Punishment"
 tier: "basic"
 tags: []
+summary: "Gain DR/- equal to 1/2 BAB while your delayed damage pool is full, and with focus demoralize a foe as an immediate action when redirecting its damage."
 ---
 
 As long as your delayed damage pool is at maximum capacity, you gain DR/– equal to 1/2 your base attack bonus.

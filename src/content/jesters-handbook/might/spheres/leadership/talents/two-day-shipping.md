@@ -4,6 +4,7 @@ name: "Two Day Shipping"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Cap Messenger delivery times at 2 days for any reachable destination, extending to same-plane with Teleportation or any plane with Planisphere."
 ---
 
 **Prerequisites:** Leadership sphere (Messengers (followers)).

@@ -3,6 +3,7 @@ id: "diagnose"
 name: "Diagnose"
 tier: basic
 tags: []
+summary: "Learn a creature's conditions as a swift action, or spend a standard action or 1 SP for details, cause of death, or same-plane ally tracking."
 ---
 
 As a swift action, you can learn any conditions that are affecting a living creature (unconscious, dying, nauseated, panicked, stunned, poisoned, diseased, confused, etc) within range of your Life sphere abilities.

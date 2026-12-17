@@ -2,6 +2,7 @@
 id: black-goat-cult
 name: Black Goat Cult
 tags: []
+summary: "Cult organization, secret rituals, and gifts for devotees of the Outer Goddess Shub-Niggurath."
 ---
 
 Shub-Niggurath resembles a perverted fertility goddess, and her cultists follow her example. They revel in lust and gluttony and often react with anger and aggression, and while they are not necessarily stupid, their raw emotions rule rather than intellect. Their cult rituals seem like bloodthirsty orgies to outsiders. Their own lives no longer matter, as they are caught up in service to the goddess and her needs.

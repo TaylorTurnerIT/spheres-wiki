@@ -4,6 +4,7 @@ name: "Runic Overcharge"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack magic armor, implements, shields, or weapons to boost special abilities' effective enhancement/crit by +1, damage die by 1 step, and save DCs by +2 + 1/6 ranks."
 ---
 
 **Target:** A magic suit of armor, implement, shield, or weapon.

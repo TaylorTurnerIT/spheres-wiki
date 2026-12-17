@@ -5,6 +5,7 @@ archetypeId: apex-shifter
 edition: "original"
 level: 1
 tags: []
+summary: "Unlock 5 bestial traits for shapeshifting, including free-cost trait slots, total defense, feinting, size-based defenses, and 1-SP combat talents."
 ---
 
 The following bestial traits are available to all Shifters unless noted otherwise, but were published alongside the Apex Shifter.

@@ -4,7 +4,7 @@ name: "Star Scraper"
 tier: "advanced"
 tags:
   - "snipe"
-
+summary: "Make a full-round deadly shot at -5 with 1-mile range increment, ignoring LoS/LoE, cover, and concealment along an open path to a known location."
 ---
 
 **Prerequisites:** Sniper sphere, Perfect Shot, base attack bonus +10.

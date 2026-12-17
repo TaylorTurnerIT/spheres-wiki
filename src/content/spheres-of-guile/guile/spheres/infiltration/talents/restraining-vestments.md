@@ -4,6 +4,7 @@ name: "Restraining Vestments"
 tier: "basic"
 tags:
   - "sabotage"
+summary: "Sabotage (DC 15) entangles a wearer until freed (standard action), with a Reflex save or fall prone for 1d6 damage (plus directional fall at 5, disarm at 10 ranks)."
 ---
 
 **Target:** any worn item (or unit like a pair of boots) that covers at least one limb

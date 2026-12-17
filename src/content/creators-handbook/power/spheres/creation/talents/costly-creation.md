@@ -3,6 +3,7 @@ id: "costly-creation"
 name: "Costly Creation"
 tier: advanced
 tags: []
+summary: "Spends 5 extra SP with Create Materials or Permanent Change to instantaneously create gems, precious metals, and rare metals at half CL quantity."
 ---
 
 **Prerequisites:** Creation sphere, Lengthened Creation, Create Materials or Permanent Change, 15th CL

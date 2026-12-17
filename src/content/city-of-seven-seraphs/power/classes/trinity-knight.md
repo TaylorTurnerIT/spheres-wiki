@@ -30,6 +30,7 @@ classSkills:
   - Knowledge (arcana)
   - Perception
   - Spellcraft
+description: "Everlasting Dawn prestige warrior who blends martial prowess with psychic, akashic, or spherecasting power."
 ---
 
 **Note:** This content is from Lost Spheres Publishing and is not official Spheres content. It is intended to be used within the framework of the City of 7 Seraphs.
@@ -42,6 +43,6 @@ Warriors who train to blend their psychic potential and spiritual virtues with t
 
 - Base attack bonus +5
 - Levels in three non-prestige classes, two of which must have the following abilities: the ability to cast 1st level spells from a single source, spherecasting CL 1st, essence pool of 3, or manifest 1st level powers.
-- **Feat:** Trinity Warrior (See [Everlasting Dawn Feats](http://spheresofpower.wikidot.com/seraph-feats#everlasting-dawn-feats))
+- **Feat:** [Trinity Warrior](@feat:trinity-warrior)
 - **Skills:** Knowledge (martial, religion, or history) 5 ranks, Spellcraft 5 ranks
 - **Special:** Must be a member of the Everlasting Dawn

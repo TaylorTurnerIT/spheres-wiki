@@ -5,6 +5,7 @@ tier: basic
 tags:
   - gadget
   - routine
+summary: "Upload a bricker, devourer, or slicer routine forcing a Will save each round to increase charge cost by 1/round, destroy routines, or grant 1-round remote control."
 ---
 
 When activated, this routine begins to cause malfunction to the gadget it is uploaded to. A virus will automatically activate if the gadget it is uploaded into is activated. You select the kind of virus this routine is when you first create it from the list below:

@@ -3,6 +3,7 @@ id: "advisor-body-control-tailored-advice"
 name: "Body Control (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Ignores one 15-minute rest interruption in your base (2-hour full rest at 11th), and grants undermined allies +3+ on Acrobatics, Escape Artist, and grapple checks."
 ---
 
 **Base of Operations:** Whenever a creature rests within the advisor's base of operations, they ignore the first time they are interrupted during that rest for the purposes of determining the duration of their rest, as long as the interruption lasts no longer than 15 minutes.

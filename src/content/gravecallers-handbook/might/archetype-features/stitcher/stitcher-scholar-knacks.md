@@ -4,6 +4,7 @@ name: Scholar Knacks
 archetypeId: stitcher
 level: 1
 tags: []
+summary: "Unlock the Protected Techniques knack at 10th level, granting Expanded Necromancy, Strange Corpsecraft, and an extra trade secret per corpse."
 ---
 
 The stitcher gains exclusive access to the following scholar knack:

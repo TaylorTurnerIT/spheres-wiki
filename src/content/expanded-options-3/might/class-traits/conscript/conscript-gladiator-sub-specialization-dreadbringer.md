@@ -4,6 +4,7 @@ name: "Gladiator Sub-Specialization: Dreadbringer"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Use practitioner mod for Intimidate with rerolls at 3rd, isolate foes (+10 DC) from allies at 8th, and auto-confirm criticals against demoralized foes at 20th."
 ---
 
 The following abilities replace armed intimidator, celebrity combatant and gladiatorial weapon master.

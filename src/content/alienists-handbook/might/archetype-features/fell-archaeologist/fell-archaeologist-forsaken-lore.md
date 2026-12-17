@@ -7,6 +7,7 @@ replaces:
   - scholar-mastered-imposition
 tags:
   - supernatural
+summary: "Take 2 Wisdom burn (free action, move for ethereality, immediate at 20th) to trigger scaling save, skill, CL, UMD, ethereal, or off-turn standard-action boosts."
 ---
 
 At 3rd level, the fell archaeologist gains the ability to harness otherworldly sources for information, often coming at the expense of her own free will. The fell archaeologist may suffer 2 points of Wisdom burn as a free action (even when it is not her turn) to activate one of the following abilities. There is no limit to the number of times forsaken lore may be used so long as the fell archaeologist is willing to suffer Wisdom burn for each instance of use. Ability burn functions as ability score damage, but may not be removed by any means other than 8 hours of resting, which removes all burn.

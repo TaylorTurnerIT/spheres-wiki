@@ -4,6 +4,7 @@ name: "Destructive Harmonics"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Spend an extra spell point to make your destructive blast deal 50% more damage to creatures under your enhancements."
 ---
 
 **Prerequisites:** Access to the Destruction and Enhancement spheres.

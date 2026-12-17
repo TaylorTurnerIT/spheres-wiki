@@ -2,6 +2,7 @@
 id: pactsworn-magus
 name: Pactsworn Magus (Magus Archetype)
 tags: []
+summary: "Magus archetype trading arcane pool and spellcasting capacity for pact magic binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A pactsworn magus may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the pactsworn magus must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A pactsworn magus begins play having completed all four Knowledge Tasks for one 1st-level spirit of his choice.

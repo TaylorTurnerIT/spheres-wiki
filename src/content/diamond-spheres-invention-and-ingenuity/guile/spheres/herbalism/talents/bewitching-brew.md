@@ -6,6 +6,7 @@ tags:
   - "aroma"
   - "tincture"
   - "tonic"
+summary: "Tincture (3 herbs/1 esoteric) grants +1 (+1/5 ranks) Spellcraft/UMD for 10 min and Will save to retain lost spell points/slots, plus twists."
 ---
 
 **Cost:** 3 herbs or 1 esoteric herb.

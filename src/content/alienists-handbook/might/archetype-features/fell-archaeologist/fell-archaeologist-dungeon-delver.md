@@ -6,6 +6,7 @@ level: 1
 alters:
   - scholar-problem-solver
 tags: []
+summary: "Gain the Trap sphere as a bonus sphere at 1st level in place of one talent granted by problem solver."
 ---
 
 At 1st level, in place of one of the talents gained from problem solver, the fell archaeologist gains the [Trap](@might:sphere:trap) sphere as a bonus sphere.

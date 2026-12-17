@@ -3,6 +3,7 @@ id: "rewrite-memory"
 name: "Rewrite Memory"
 tier: "advanced"
 tags: []
+summary: "Outwit to use Fabricate Memory on core/impossible memories, shocking target 1d4 hours before a second Will save or the rewrite becomes permanent."
 ---
 
 **Prerequisites:** Bluff 10 ranks, Bluster sphere (Fabricate Memory).

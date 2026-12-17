@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-brawlers-flurry
+summary: "Make one extra attack as a free action at -2 on both attacks when using the attack action with unarmed, close, or monk weapons, adding full Strength."
 ---
 
 From 2nd level on, whenever the brutal pummeler uses the attack action to attack with an unarmed strike, a weapon from the close fighter weapon group, or a weapon with the monk special feature, she may make one additional attack with an unarmed strike, a weapon from the close fighter weapon group, or a weapon with the monk special feature as a free action, but both attacks take a -2 penalty.

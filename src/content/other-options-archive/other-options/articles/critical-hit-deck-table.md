@@ -2,6 +2,7 @@
 id: critical-hit-deck-table
 name: Critical Hit Deck/Table
 tags: []
+summary: "Optional 52-card critical hit table and usage rules keyed to bludgeoning, piercing, slashing, and other damage types."
 ---
 
 ## The Critical Hit Deck/Table

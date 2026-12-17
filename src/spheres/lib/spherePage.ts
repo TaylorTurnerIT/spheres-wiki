@@ -1,5 +1,5 @@
 import { SYSTEMS } from "@/config/site";
-import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { resolveEntrySummary } from "@/core/lib/entrySummary";
 import {
   buildSystemIdIndex,
   systemCssKey,
@@ -42,7 +42,6 @@ import type {
   TalentEntry,
 } from "@/spheres/types";
 
-export type { AssociatedArchetypeLink, DualSphereGroup };
 export { buildSphereMetaDescription };
 
 /** Label for advanced-tier talents in each system's own terminology. */
@@ -320,8 +319,7 @@ export function buildRenderedSphereDrawbacks(
 ): RenderedSphereDrawback[] {
   return drawbacks.map((d) => {
     const entryBook = bookMetaMap.get(d.sourceBook);
-    const summary =
-      extractEntrySummary(drawbackBodyMap?.get(d.id)) ?? undefined;
+    const summary = resolveEntrySummary(d.summary, drawbackBodyMap?.get(d.id));
     const bodyHtml = drawbackHtmlMap?.get(d.id);
     return {
       id: d.id,

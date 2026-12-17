@@ -7,6 +7,7 @@ alters:
   - troubadour-personas
 tags:
   - supernatural
+summary: "Imposes a -5 Disguise penalty in non-base personas and requires a Will save against Hallow or similar anti-possession effects or revert to base persona."
 ---
 
 Each of the binder's personas are an otherworldly being that inhabits the binder's body so long as a persona is assumed. These creatures frequently display unique signs of their presence such as glowing eyes, the stench of brimstone, or strange runes inscribed across the binder's skin. The binder takes a -5 penalty to Disguise checks in any persona besides their base persona.

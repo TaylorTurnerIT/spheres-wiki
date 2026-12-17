@@ -2,6 +2,7 @@
 id: mythic-spells-m-n
 name: Mythic Spells (M-N)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from M to N detailing enhanced effects and augmented mythic options."
 ---
 
 ## Machine Sacrifice

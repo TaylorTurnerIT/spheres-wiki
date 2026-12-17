@@ -4,7 +4,7 @@ name: "Flash Step"
 tier: "advanced"
 tags:
   - "motion"
-
+summary: "Swift action: expend martial focus while using a package movement mode to teleport to your destination without passing through squares."
 ---
 
 **Prerequisites:** Athletics sphere, 5 ranks in either Acrobatics, Climb, or Fly.

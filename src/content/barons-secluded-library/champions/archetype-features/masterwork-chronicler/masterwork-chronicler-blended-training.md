@@ -3,6 +3,7 @@ id: masterwork-chronicler-blended-training
 name: Blended Training
 level: 1
 tags: []
+summary: "Gain a combat or magic talent per level (or virtuoso progression) and allow trading magic talents for bardic masterpieces or skald sagas."
 ---
 
 A masterwork chronicler gains a combat or magic talent every time he gains a class level. Masterwork chroniclers use their casting ability modifier as their practitioner modifier.

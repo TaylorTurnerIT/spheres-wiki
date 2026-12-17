@@ -2,6 +2,7 @@
 id: chessmaster
 name: Chessmaster (Archetype)
 tags: []
+summary: "Describes the chessmaster truenamer archetype, using encyclopedic knowledge of Truespeech recitations."
 ---
 
 ## Class Features

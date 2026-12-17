@@ -4,6 +4,7 @@ name: New Bladeskill
 archetypeId: blacksword-breaker
 level: 1
 tags: []
+summary: "Switch your mind blade enhancement bonus once per turn as a free action to boost damage-dealing caster or manifester levels instead of attack and damage."
 ---
 
 ## Entropic Power (Su)

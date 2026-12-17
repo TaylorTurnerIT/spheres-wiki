@@ -3,6 +3,7 @@ id: "winterfey"
 name: "Winterfey"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings for cold natural attacks, icebeard retaliation (Reflex) with ice daggers, icewalk, snowsight, or lowering nearby temp with cold immunity to -140 F."
 ---
 
 You may activate the following abilities as fey-blessings:

@@ -4,6 +4,7 @@ name: Scholar Knacks
 archetypeId: astrologian
 level: 1
 tags: []
+summary: "Adds four exclusive knacks: passive Extra Zodiac Sign (6th+), plus insight-point knacks for elemental resistance, dual opposing signs, or skipping focus cost."
 ---
 
 The astrologian has exclusive access to the following scholar knacks:

@@ -2,6 +2,7 @@
 id: fringe-binder
 name: Fringe Binder (Rogue Archetype)
 tags: []
+summary: "Rogue archetype trading two skill ranks per level for occult class skills and 6th-level spirit binding."
 ---
 
 **Class Skills:** A fringe binder gains 6 skill ranks + a number of skill ranks equal to her Intelligence modifier at each level, instead of the normal 8 skill ranks + her Intelligence modifier at each level. Furthermore, add Knowledge (arcana) (Int), Knowledge (history) (Int), Knowledge (planes) (Int), Knowledge (religion) (Int), and Spellcraft (Int) to her list of class skills.

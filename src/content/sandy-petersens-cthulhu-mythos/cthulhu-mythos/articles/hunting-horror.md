@@ -2,6 +2,7 @@
 id: hunting-horror
 name: Hunting Horror
 tags: []
+summary: "CR 16 Huge flying aberration stat block with mucus aura, swallow whole, and sunlight weakness."
 ---
 
 ## Hunting Horror (CR 16)

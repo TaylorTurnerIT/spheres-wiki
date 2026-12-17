@@ -2,6 +2,7 @@
 id: occult-avenger
 name: Occult Avenger (Gunslinger Archetype)
 tags: []
+summary: "Gunslinger archetype combining selective deeds and spirit-keyed grit with 6th-level pact magic."
 ---
 
 **Avenger's Grit:** Each day, an occult avenger gains a number of grit points equal to her Wisdom modifier. Unlike other gunslingers, an occult avenger gains grit only from scoring a critical hit or killing blow against a creature that qualifies as the favored enemy of one of her bound spirits.

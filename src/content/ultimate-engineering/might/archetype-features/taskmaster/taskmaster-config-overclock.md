@@ -6,6 +6,7 @@ tags: ["extraordinary"]
 replaces:
   - armiger-lightning-assault
   - armiger-rapid-assault
+summary: "Overclocks active task-sets (disabling them for listed rounds while switching) for Overdrive/Rerouting (5th), Exploit/Full Dive (10th), and Dual/End Task (15th)."
 ---
 
 At 5th level, the taskmaster may overclock their active task-set to perform a number of effects. Overclocking a task-set renders it inactive and unusable for a number of rounds indicated on the overclock (becoming available at the start of the taskmaster's turn). If an overclock would have a listed duration, the task-set remains unusable until the overclock ends (although the taskmaster may choose to end the overclock's effects early as a free action). Whenever the taskmaster overclocks a task-set, the taskmaster may immediately switch to another task-set (provided one is still usable).

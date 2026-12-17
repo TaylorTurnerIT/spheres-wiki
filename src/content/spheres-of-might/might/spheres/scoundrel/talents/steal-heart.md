@@ -4,7 +4,7 @@ name: "Steal Heart"
 tier: "advanced"
 tags:
   - "trick"
-
+summary: "Expend focus for a full-round steal to charm a same-type target (any at 10+ ranks) to friendly for Sleight of Hand minutes (Will negates; +5 if hostile, in combat, or aware)."
 ---
 
 **Prerequisites:** Scoundrel sphere, Sleight of Hand 7 ranks.

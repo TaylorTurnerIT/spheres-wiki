@@ -4,6 +4,7 @@ name: "Disrupt Focus"
 tier: "basic"
 tags:
   - "apply"
+summary: "Apply +2 (+1/10 ranks) saves vs target and swift touch for -2 (-1/3 ranks) concentration/mental checks; expend on hit (Fort: continuous dmg) or to reroll a save."
 ---
 
 You gain a +2 insight bonus to saving throws attempted against the analyzed creature’s abilities, which increases by 1 for every 10 ranks in the associated skill you possess.

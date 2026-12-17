@@ -7,6 +7,7 @@ alters:
   - pf1e-divine-bond
 tags:
   - spell-like
+summary: "Calls a celestial spirit as a standard action for 1 minute per level (1/day, scaling to 4/day at 17th) to grant an implement +1 to +6 or special abilities."
 ---
 
 At 5th level, instead of forming a divine bond with her weapon or mount, a valiant champion may form a bond with her implement. As a standard action, a valiant champion may enhance an object by calling upon the aid of a celestial spirit. This bond lasts for 1 minute per paladin level.

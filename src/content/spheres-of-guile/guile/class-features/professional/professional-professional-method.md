@@ -3,6 +3,7 @@ id: "professional-professional-method"
 name: "Professional Method"
 level: 1
 tags: []
+summary: "Grants two professional methods at 1st and 2nd level, each unlocking five abilities through 18th level with save DC 10 + 1/2 level + operative modifier."
 ---
 
 A professional gains two sets of abilities referred to as methods, representations of her varied skill sets and broad opportunities. Each method grants five different abilities.

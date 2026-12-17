@@ -3,6 +3,7 @@ id: "wraith-path-of-the-spook"
 name: "Path of the Spook"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Give hosts -2 vs charms and panicked/cowering/paralyzed targets -2 vs possession, treat confused/panicked as willing (Improved), and -4 + MSB vs wards (Greater)."
 ---
 
 A spook feeds on fear and insanity.

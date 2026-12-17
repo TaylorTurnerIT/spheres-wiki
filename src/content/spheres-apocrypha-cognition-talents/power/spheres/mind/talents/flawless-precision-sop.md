@@ -4,6 +4,7 @@ name: "Flawless Precision"
 tier: advanced
 edition: "original"
 tags: ["cognition"]
+summary: "Spend 2 SP as a standard action for 1 min/CL to gain passive Rapid Processing, free 1/rd Arcane Calculation, and casting-mod rerolls on failed rolls."
 ---
 
 **Prerequisites:** Mind sphere (Arcane Calculation, Rapid Processing), caster level 10th.

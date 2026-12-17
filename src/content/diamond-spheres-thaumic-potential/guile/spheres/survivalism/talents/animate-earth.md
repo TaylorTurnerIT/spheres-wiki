@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "ground"
   - "supernatural"
+summary: "Upgrade Alter Stability dredges: Gyroscopic grants +4 vs prone and -10 ft forced movement; Turbulent imposes -4 vs prone and 15-ft random forced movement (Reflex 5 ft)."
 ---
 
 **Prerequisites:** Survivalism sphere (Alter Stability), associated skill 5 ranks.

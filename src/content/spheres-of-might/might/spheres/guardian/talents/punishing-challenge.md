@@ -3,7 +3,7 @@ id: "punishing-challenge"
 name: "Punishing Challenge"
 tier: "advanced"
 tags: []
-
+summary: "Challenged creatures take untyped damage equal to your BAB (bypassing DR and resistance) whenever they attack or cast a non-harmless spell not including you."
 ---
 
 **Prerequisites:** Guardian sphere (challenge) package, base attack bonus +5.

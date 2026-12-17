@@ -2,6 +2,7 @@
 id: red-jester-creature
 name: Red Jester Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 template turning executed court fools into undead jesters able to draw from a deck of many things."
 ---
 
 Red jester creatures are the undying remnants of court jesters who were executed by their ruler, but beware: humans are not the only race to employ fools. Some legends tell that Orcus, Demon Prince of the Undead creates them to serve as his court fools, though he often takes them out once he grows bored with them. Red jesters appear as horrid walking corpses. When they die, their skin and bodies change to appear like brightly colored clothes, floppy shoes, jingling bells, and a jester's hat, the rigor mortis permanently pulling the creature's face into a broad and horrific grin. Some red jesters, in an effort to disguise their undead nature, don masks or other costumes.

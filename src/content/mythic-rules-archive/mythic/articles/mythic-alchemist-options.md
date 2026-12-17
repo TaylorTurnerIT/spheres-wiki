@@ -2,6 +2,7 @@
 id: mythic-alchemist-options
 name: Mythic Alchemist Options
 tags: []
+summary: "Mythic class feature upgrades for alchemists covering alchemy, bombs, mutagens, poisons, and discoveries."
 ---
 
 Mythic alchemists bend the rules of reality, and sometimes of common sense.

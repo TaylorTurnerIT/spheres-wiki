@@ -4,6 +4,7 @@ name: "Navigation"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Navigation as a bonus sphere with level+1 ranks, favored terrains (+2 scaling) with ally/native bonuses, terrain dominance, and weather immunity."
 ---
 
 The professional knows how to get wherever she needs to go. She might be an angler, pilot, or sailor.

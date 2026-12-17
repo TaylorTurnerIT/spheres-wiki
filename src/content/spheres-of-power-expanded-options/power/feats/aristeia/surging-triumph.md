@@ -3,6 +3,7 @@ id: "surging-triumph"
 name: "Surging Triumph"
 tags: ["aristeia", "luck"]
 tier: feat
+summary: "Increase max hero points by 1 and gain 1 temporary hero point (2 at Aristeia level 3+) upon entering Aristeia that expires when it ends."
 ---
 
 Your power enables you to achieve even greater effects while in Aristeia.

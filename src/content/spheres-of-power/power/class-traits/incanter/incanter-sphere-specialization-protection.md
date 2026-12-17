@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-protection"
 name: "Protection Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain changeable energy resistance 5 to 10 (immunity at 20th), create a 10-ft deflection aura 3 + mod/day, and absorb 3x level energy at 6th level."
 ---
 
 **Resistance (Ex):** You gain resistance 5 to an energy type of your choice, chosen when you rest to regain spell points. This resistance can be changed each day. At 11th level, this resistance increases to 10. At 20th level, this resistance changes to immunity to the chosen energy type.

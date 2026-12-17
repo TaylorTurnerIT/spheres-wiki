@@ -2,6 +2,7 @@
 id: "magical-deific-talents"
 name: "Magical Deific Talents"
 tags: []
+summary: "Unofficial collection of godlike magic talents across sixteen spheres, including Creation, Dark, Death, Destruction, and Time."
 ---
 
 ### Creation

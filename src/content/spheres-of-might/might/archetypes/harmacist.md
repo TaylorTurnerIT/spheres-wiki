@@ -5,6 +5,7 @@ className: scholar
 spheres:
   - alchemy
 tags: []
+summary: "Trades standard medical training and problem solver for Alchemy poisons, toxic stinkbombs, and offensive disease-inflicting strikes."
 ---
 
 ---

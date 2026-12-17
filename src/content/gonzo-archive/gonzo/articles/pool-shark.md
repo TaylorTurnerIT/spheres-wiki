@@ -2,6 +2,7 @@
 id: pool-shark
 name: Pool Shark
 tags: []
+summary: "Dealer archetype manifesting chaotic force cue balls that can be banked and shot with a pool cue."
 ---
 
 Dealers who delve more into their control of the Sense and its connection with the physical world are known as pool sharks. They learn to manifest kinetic spheres of controlled chaos energy that warps and bends probability in an almost magical way. A card shark embraces more of the chaotic nature of the Sense and, for this reason, typically has strained relationships with other dealers.

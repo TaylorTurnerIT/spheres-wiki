@@ -4,7 +4,7 @@ name: Implausible Deniability
 sphere: mind
 dualSphere: illusion
 tier: feat
-summary: "Give your illusions and glamered targets a false mind to deceive mind-reading effects and turn insight bonuses into penalties."
+summary: "Let illusions register to Detect Thoughts, and spend 1 extra SP on a glamer to add a false mind that foils mind-reading (MSC) and flips insight bonuses into penalties."
 ---
 
 **Prerequisites:** Illusion sphere (Manipulate Aura (sensory, magic), Programmed Illusion), Mind sphere.

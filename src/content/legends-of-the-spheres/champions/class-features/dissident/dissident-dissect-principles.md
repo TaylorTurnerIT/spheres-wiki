@@ -3,6 +3,7 @@ id: "dissident-dissect-principles"
 name: "Dissect Principles (Ex)"
 level: 17
 tags: []
+summary: "Reveals the answer to one motivation question (three if learned via shared experience) whenever discovering a creature's motivation."
 ---
 
 At 17th level, whenever the dissident successfully discovers a creature’s motivation, she gains the answer to one of the following questions of her choice about the creature:

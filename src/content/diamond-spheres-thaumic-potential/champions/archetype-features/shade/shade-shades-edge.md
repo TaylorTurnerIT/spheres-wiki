@@ -9,6 +9,7 @@ level:
 tags: []
 alters:
   - pf1e-rogues-edge
+summary: "Use class level for one chosen sphere's effects every 5 levels, and gain one of eight machinations granting a sphere, injury, and 8th-level perk."
 ---
 
 Whenever the shade would choose a skill unlock power at 5th level and every 5 levels thereafter, the shade can instead choose a single combat, magic, or skill sphere she possesses. The chosen sphere uses the shade's class level instead of its relevant statistic (base attack bonus, caster level, or skill ranks) when determining its effects.

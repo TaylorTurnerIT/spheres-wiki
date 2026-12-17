@@ -4,6 +4,7 @@ name: "Elixir Of Life"
 tier: "advanced"
 tags:
   - "formulae"
+summary: "Apply an elixir (DC 25, standard) to revive a target dead <= 1 round (+1 round/+10 DC) at 1 hp (+1/HD per +10 DC) with 1 temp negative level."
 ---
 
 **Prerequisites:** Alchemy sphere, Craft (alchemy) 5 ranks.

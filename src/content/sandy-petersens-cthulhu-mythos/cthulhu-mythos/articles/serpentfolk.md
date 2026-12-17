@@ -2,6 +2,7 @@
 id: serpentfolk
 name: Serpentfolk
 tags: []
+summary: "CR 5 shapechanging monstrous humanoid stat block with venom, illusion SLAs, and alchemy skills."
 ---
 
 ## Serpentfolk (CR 5)

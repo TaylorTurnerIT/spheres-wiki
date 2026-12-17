@@ -11,6 +11,7 @@ alters:
 nonExclusiveTargets:
   - shifter-extended-transformation-sp
 tags: []
+summary: "Gain extended transformation at 4th level, replacing lingering transformation while keeping extended transformation replaceable by other archetypes."
 ---
 
 The apex shifter gains extended transformation at level 4.

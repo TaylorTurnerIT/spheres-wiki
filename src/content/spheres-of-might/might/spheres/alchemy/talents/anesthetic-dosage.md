@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "mutagen"
   - "toxin"
+summary: "Convert up to 2 x Craft ranks of the next lethal damage to nonlethal and grant +2 + 1/4 ranks vs. pain effects via mutagen."
 ---
 
 A creature subjected to this mutagen becomes numbed to pain. The next time the creature suffers lethal damage, they convert up to an amount equal to twice your ranks in Craft (alchemy) to nonlethal damage.

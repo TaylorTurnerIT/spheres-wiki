@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-bardic-knowledge
+summary: "Grants Performance at 1st level plus a flexible Performance talent from an owned package at 5th, 10th, 15th, and 20th level swappable after 8 hours of rest."
 ---
 
 At 1st level, the thespian gains the Performance sphere as a bonus skill sphere.

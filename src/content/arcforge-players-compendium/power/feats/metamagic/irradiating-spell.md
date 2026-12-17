@@ -4,6 +4,7 @@ name: Irradiating Spell
 tags:
   - metamagic
 tier: feat
+summary: "Creatures affected must succeed at a Fortitude save or contract radiation whose level and save DC scale with your MSB; costs +3 spell points."
 ---
 
 **Benefit:** Any creature affected by an irradiating spell must succeed at a Fortitude save or contract radiationTG of a certain level. The Fortitude save and level of radiation are based on the level of the spell (if using spell slots) or MSB/power points (if using spell points/psionics). See **Table: Irradiating Power/Spell Values**.

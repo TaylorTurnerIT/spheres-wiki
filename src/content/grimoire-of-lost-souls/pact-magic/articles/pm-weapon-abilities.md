@@ -2,6 +2,7 @@
 id: pm-weapon-abilities
 name: Pact Magic Weapon Abilities
 tags: []
+summary: "Five magical weapon special abilities for storing exorcisms, banishing spirits, and enhancing pactmaker attacks."
 ---
 
 The following are new special abilities that can be added to enchanted weapons, following the rules in the Pathfinder Roleplaying Game Core Rulebook.

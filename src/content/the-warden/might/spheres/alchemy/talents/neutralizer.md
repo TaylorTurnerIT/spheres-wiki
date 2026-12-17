@@ -4,6 +4,7 @@ name: "Neutralizer"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Apply a paste (DC 20, standard) granting energy resistance 5 + 5/5 ranks against 1 energy type (2 at 10 ranks) for 2 attacks or 10 minutes."
 ---
 
 **Craft DC:** 20

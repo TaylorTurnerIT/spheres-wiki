@@ -3,6 +3,7 @@ id: "hedgewitch-tinker"
 name: "Tinker"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants trapfinding, technician gadgets using CAM, and access to tinker secrets, an invention grand secret, and a +2 mental ability score mastery."
 ---
 
 You experiment with complex devices.

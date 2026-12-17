@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-lay-on-hands-or-touch-of-corruption
+summary: "At 2nd level, gain 1/2 level + casting modifier daily divine touch uses with alignment-based effects, replacing lay on hands/corruption."
 ---
 
 At 2nd level, an avowed gains the ability to use the powers of her pledge through touch. Each day she can use this ability a number of times equal to 1/2 her avowed level + her casting ability modifier. This ability counts as the lay on hands and touch of corruption class feature for the purposes of meeting the prerequisites of feats. The ability gained depends on the avowed's pledge alignment:

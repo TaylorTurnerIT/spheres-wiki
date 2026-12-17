@@ -3,6 +3,7 @@ id: "imbued-vessel"
 name: "Imbued Vessel"
 tier: basic
 tags: ["manipulation"]
+summary: "Use a target in range as your sphere origin for CL rounds (Will negates, 1 hr/CL if willing + 1 SP), letting willing vessels deliver melee touch attacks."
 ---
 You may manipulate your own well of magic and transfer your capacity partially into a targeted creature. If the target is unwilling, they may attempt a Will save to resist this effect.
 

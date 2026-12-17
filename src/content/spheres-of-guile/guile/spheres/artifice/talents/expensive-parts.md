@@ -4,6 +4,7 @@ name: "Expensive Parts"
 tier: "base"
 tags:
   - "package"
+summary: "Pay half a Faction resource budget in material costs per flourish created based on associated skill ranks to gain Flawless Flourish."
 ---
 
 Whenever you create a flourish, you must pay a further material cost based on the number of ranks you possess in the Artifice sphere’s associated skill. The cost is equal to half the appropriate resource budget from the Faction sphere for the item’s type (either permanent or temporary) for your number of associated skill ranks. You gain the Flawless Flourish talent.

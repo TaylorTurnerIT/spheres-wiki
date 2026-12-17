@@ -4,6 +4,7 @@ name: "Animated Arsenal"
 sphere: enhancement
 tags: []
 tier: feat
+summary: "Change an animated weapon's slam to piercing or slashing, share another slam's matching upgrade onto it free, and pay 1 CP for the first ranged attack."
 ---
 
 **Prerequisites:** Animate Object, BAB +1.

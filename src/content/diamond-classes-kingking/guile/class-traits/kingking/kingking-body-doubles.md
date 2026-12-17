@@ -4,6 +4,7 @@ name: "Body Doubles"
 featureId: "kingking-courtier"
 tags: []
 requires: "Kingking 3rd level"
+summary: "Grants Leadership as a bonus feat and lets your cohort become a body double mirroring your kingking class features without granting realm bonuses."
 ---
 
 *The best person to surround yourself with is you–not merely a “yes man”, but a “you man”.*

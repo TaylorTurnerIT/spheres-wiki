@@ -2,6 +2,7 @@
 id: technological-mythos-items
 name: Technological Mythos Items
 tags: []
+summary: "Rules and catalog of alien Mythos technological devices and artifacts with charge capacities."
 ---
 
 **Table: Technological Mythos Items**

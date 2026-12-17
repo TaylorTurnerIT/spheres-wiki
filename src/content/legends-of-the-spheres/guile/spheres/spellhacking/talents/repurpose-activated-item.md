@@ -4,7 +4,7 @@ name: "Repurpose Activated Item"
 tier: "basic"
 tags:
   - "hack"
-
+summary: "Hack a magic item to grant an at-will command-word 0-level spell or sphere base power from its school/sphere at min(item CL, ranks) using your DC."
 ---
 
 **Target:** A magic item

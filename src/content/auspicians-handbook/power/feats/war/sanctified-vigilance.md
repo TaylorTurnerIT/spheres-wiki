@@ -5,6 +5,7 @@ sphere: war
 dualSphere: fate
 tags: []
 tier: feat
+summary: "Use rallies on allies within your consecrations even without sharing a mandate with them or having them within range of one of your totems."
 ---
 
 **Prerequisites:** Fate sphere, War sphere, at least one (rally) talent.

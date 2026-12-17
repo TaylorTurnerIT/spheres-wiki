@@ -3,6 +3,7 @@ id: "declare-fate"
 name: "Declare Fate"
 tier: advanced
 tags: ["curse", "word"]
+summary: "Spend 2 SP to force a target each round (Will negates) to lock in its next turn's actions in advance while concentrating, or spend 1 extra SP for 1 min/CL."
 ---
 
 **Prerequisites:** Fate sphere, caster level 15th.

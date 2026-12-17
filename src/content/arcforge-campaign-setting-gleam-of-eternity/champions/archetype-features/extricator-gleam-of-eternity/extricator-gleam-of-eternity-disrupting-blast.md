@@ -7,6 +7,7 @@ tags:
 alters:
   - pf1e-disrupt-pattern
   - pf1e-enhanced-disruption
+summary: "Gain Destruction with Energy Focus (pattern) for SR-ignoring blasts vs a swappable creature type (1 SP/focus), altering disrupt pattern and enhanced disruption."
 ---
 
 At 1st level, the extricator gains the Destruction sphere as a bonus sphere and the Energy Focus drawback, choosing their unique blast type group of Pattern that has only the following (blast type) talent within it. This drawback can be bought off as normal. If the extricator already possesses the Destruction sphere, they do not gain the Energy Focus drawback. If they already possess the Energy Focus drawback, they gain a bonus talent and change the type of energy with the Energy Focus drawback to (pattern).

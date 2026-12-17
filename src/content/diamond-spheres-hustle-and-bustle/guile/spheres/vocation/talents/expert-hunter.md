@@ -3,6 +3,7 @@ id: "expert-hunter"
 name: "Expert Hunter"
 tier: "advanced"
 tags: []
+summary: "Upgrade Adept Hunter: ranks replace 1x Str damage and d8 precision, +2 confirm and +2 (+1/2 ranks) damage vs hindered/aquatic, or 50% cost and full-round (1 leverage) traps."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Hunter (specialty)), Profession (butcher, fisherman, or trapper) 5 ranks.

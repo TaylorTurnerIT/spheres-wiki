@@ -3,6 +3,7 @@ id: "raveler-transformative-ties"
 name: "Transformative Ties"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven changes appearance as a standard action (+1/2 CL Disguise); unwoven grants 2 claws and a bite, +10 Disguise, and +1/2 CL Intimidate."
 ---
 
 **Associated School/Sphere:** Transmutation/Alteration

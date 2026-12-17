@@ -2,6 +2,7 @@
 id: repeater
 name: Repeater
 tags: []
+summary: "Warpmaster archetype focused on temporal recursion and spending euclidean points to force targets to repeat actions."
 ---
 
 The repeaters are a unique warpmaster school that have explored the concept of recursion in nature and blended it into their space-folding arts. They drill by compulsively repeating actions specific numbers of times to understand the relationship between an original action and its echo on the space/time grid. The result of this prodigious training is known as the art of the repeater or "art of the second coming". They can compel other creature to replay specific points in their life." Repeater have a tendency to repeat what they say often.

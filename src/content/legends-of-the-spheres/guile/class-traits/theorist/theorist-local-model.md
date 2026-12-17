@@ -3,6 +3,7 @@ id: "theorist-local-model"
 name: "Local Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 3s or 4s; gain +2 (+2/5 levels) CL for magic sphere range and area, and apply theory bonus to Reflex saves."
 ---
 
 Magic is drawn from one’s environment, so understanding the arrangement and proximity of elements can prove a powerful tool.

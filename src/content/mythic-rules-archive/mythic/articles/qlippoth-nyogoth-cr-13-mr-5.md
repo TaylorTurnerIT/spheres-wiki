@@ -2,6 +2,7 @@
 id: qlippoth-nyogoth-cr-13-mr-5
 name: Qlippoth, Nyogoth (CR 13/MR 5)
 tags: []
+summary: "Stat block for a CR 13, MR 5 mythic qlippoth outsider with poisonous acid spray, pounce, and multiple acid bites."
 ---
 
 **Qlippoth, Mythic Nyogoth (CR 13/MR 5)**

@@ -2,6 +2,7 @@
 id: star-spawn-of-cthulhu-cr-25-mr-10
 name: Star Spawn Of Cthulhu (CR 25/MR 10)
 tags: []
+summary: "Stat block for a CR 25, MR 10 mythic mythos aberration with immortality, mind blast, and overwhelming mind."
 ---
 
 A mountainous form lumbers to life, a hideous creature only accidentally humanoid in shape, its hateful face a writhing mass of tentacles.

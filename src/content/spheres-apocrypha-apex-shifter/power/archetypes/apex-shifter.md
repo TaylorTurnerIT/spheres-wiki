@@ -12,6 +12,7 @@ associatedTraits:
   - shifter-resistant-shift
   - shifter-shifting-style
 tags: []
+summary: "Trades endurance, poison immunity, and steal language for a swappable Alteration talent and swift, immediate, or free self-shapeshifting."
 ---
 
 The Apex Shifter is a Shifter who specializes in changing into different forms using the Alteration sphere.

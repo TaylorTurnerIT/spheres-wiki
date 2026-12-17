@@ -2,6 +2,7 @@
 id: ankou-cr-17-mr-7
 name: Ankou (CR 17/MR 7)
 tags: []
+summary: "Mythic CR 17 lawful evil fey stat block with dual initiative, darkling shroud, shadow doubles, and sneak attack."
 ---
 
 Cloaked by wings of darkness, this horrific, skeletal alien appears to be burning from within, a flaming glow shining through its emaciated chest. Among this gaunt being's most prominent features are shimmering black wings, sharp talons, and yellow eyes that radiate a lambent malice.

@@ -4,6 +4,7 @@ name: "Technomancy Sphere Specialization"
 edition: "ultimate"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Extend sprite concentration duration by 1/2 level rounds, gain +2+ insight AC vs. sprite hosts (8th), and make one sprite permanent (20th)."
 ---
 
 **Extended Sprite (Su):** At 3rd level, any sprite the incanter creates and maintains through concentration lasts a number of additional rounds equal to 1/2 his incanter level after he stops maintaining concentration (minimum 1).

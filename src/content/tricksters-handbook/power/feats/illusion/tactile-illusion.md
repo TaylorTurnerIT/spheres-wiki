@@ -4,6 +4,7 @@ name: "Tactile Illusion"
 sphere: illusion
 tags: []
 tier: feat
+summary: "Allow your illusions to deal lethal damage and support weight or block movement up to your telekinesis size limit for creatures who have not disbelieved."
 ---
 
 **Prerequisites:** Illusion Sphere, Telekinesis Sphere, Illusionary Touch (twice), Finesse

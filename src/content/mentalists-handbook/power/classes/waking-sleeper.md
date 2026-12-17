@@ -25,6 +25,7 @@ fortSaveProgression: poor
 refSaveProgression: good
 willSaveProgression: good
 classTable: "{\"extraHeaders\":[],\"specialSource\":{\"1\":\"Mark of the master, recall, sleeper training\",\"2\":\"Catatonia\",\"3\":\"Deep conditioning\",\"4\":\"Regimented thought\",\"5\":\"Perfect clarity\"},\"extraRowData\":{}}"
+description: "Prestige class entered at +3 base attack bonus and 5 ranks in Knowledge (Nobility) after undergoing the Rite of Waking Slumber from a CL 12+ caster."
 ---
 
 ### Requirements

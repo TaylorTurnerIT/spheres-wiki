@@ -70,6 +70,7 @@ const hasToc =
   (tocItems.length === 1 && tocItems[0].children.length > 0);
 const pageDescription =
   description ??
+  article.summary ??
   `${article.name}${sysLabel ? ` — ${sysLabel}` : ""} reference article on ${wikiSiteConfig.title}.`;
 ---
 

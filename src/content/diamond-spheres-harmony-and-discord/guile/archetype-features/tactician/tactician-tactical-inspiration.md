@@ -10,6 +10,7 @@ alters:
   - pf1e-inspiration
   - pf1e-studied-combat
   - pf1e-studied-strike
+summary: "Gain shared inspiration at 2nd level; at 4th, share studied combat and strike with an ally vs. your theory's studied target as an immediate or 2-notion free action."
 ---
 
 At 2nd level, the tactician gains shared inspiration as a bonus investigator talent.

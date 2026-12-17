@@ -2,6 +2,7 @@
 id: profession-yog-sothothery-philosopher
 name: Profession (Yog-Sothothery Philosopher)
 tags: []
+summary: "New Profession skill for Mythos lore and ritual casting that imposes saving throw penalties to dread."
 ---
 
 The following new Profession skill is gained normally with skill ranks, although those ranks have a downside unique among skills, representing the mental strain from contemplating such alien concepts. Characters who have Profession as a class skill can also choose the skill Profession (Yog-Sothothery philosopher). Unlike Knowledge skills, researching and understanding the forbidden knowledge and horrors of Yog-Sothothery is as much an act of willpower as it is a collection of facts and skills.

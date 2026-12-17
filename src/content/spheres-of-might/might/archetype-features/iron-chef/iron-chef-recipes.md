@@ -6,6 +6,7 @@ tags: ["extraordinary"]
 replaces:
   - blacksmith-rapid-maintenance
   - blacksmith-maintenance
+summary: "Cook 30-minute meals for 1 plus Constitution modifier allies granting entree and flavor buffs for 1 hour plus 1 hour per 3 levels."
 ---
 
 Each iron chef learns a variety of recipes and flavors that can be combined to create delicious dishes. As the iron chef's skills and experience increase, he learns to combine more and more flavors and recipes into increasingly complex dishes. At 1st level, the iron chef can select one entree and one flavor when preparing a recipe. Any creature who eats a meal prepared by the iron chef gains the benefits of each entree and flavor used in the dish as described in their entries for 1 hour, plus 1 hour per 3 class levels the iron chef possesses, or until the next time they eat, whichever comes first. It takes the iron chef a minimum of 30 minutes per entree used in the recipe to properly prepare the dish.

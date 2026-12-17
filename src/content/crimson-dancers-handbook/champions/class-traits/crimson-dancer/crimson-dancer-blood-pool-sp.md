@@ -4,6 +4,7 @@ name: "Blood Pool (Sp)"
 featureId: "crimson-dancer-hemolytic-arts"
 tags: ["spell-like"]
 requires: "crimson dancer 6"
+summary: "Spend 2 vitae (move; 1/rd maintain) to become a 5-ft (+5/2 lvls) blood pool: immune to nonmagical physical damage, cold-vulnerable, cannot attack or gain vitae."
 ---
 
 As a move action, the crimson dancer may spend 2 points of vitae to melt into a puddle of blood, causing her body and all of her equipment to meld into a new shape. In this form, she covers a radius of up to 5 feet, +5 for every 2 class levels with blood, and may transform back to her regular form as a move action. Returning to her natural form allows her to appear in any space she was occupying while transformed. She may shrink or enlarge the radius she covers as a free action at the start of her turn, but must measure the radius in 5-foot increments. Additionally, she gains the following limitations and effects while transformed:

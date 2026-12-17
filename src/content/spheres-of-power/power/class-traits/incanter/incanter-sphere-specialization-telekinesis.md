@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-telekinesis"
 name: "Telekinesis Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain +2+ to Fly/Acrobatics/CMD, impede attacks within 30 ft as an immediate action 3 + mod/day, and fly 50 ft as a free action at 8th level."
 ---
 
 **Telekinetic Stability (Su):** You gain a +2 bonus to Fly checks, Acrobatics checks, and CMD. These bonuses increases by 1 for every 5 incanter levels you possess. At 20th level, whenever you make a Fly or Acrobatics check, assume the roll resulted in a natural 20.

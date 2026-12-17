@@ -3,6 +3,7 @@ id: "up-down-and"
 name: "Up, Down And…"
 tier: "basic"
 tags: []
+summary: "Ignore prone AC/melee penalties while drunk, and expend focus to target flat-footed AC when attacking a foe within 1 round of hitting them in the opposite posture."
 ---
 
 While you have the drunk status, you eliminate the penalties to your armor class and melee attacks while prone. Additionally, if you strike an enemy while prone, and then attack them again within one round while standing (or vice versa), you can expend your martial focus to target their flat-footed armor class for the second attack.

@@ -2,6 +2,7 @@
 id: etherfuser
 name: Etherfuser (Archetype)
 tags: []
+summary: "Covers the etherfuser ethermancer archetype, using a fusion pool of ether jelly for etherfusions and lay on hands."
 ---
 
 ## Class Features

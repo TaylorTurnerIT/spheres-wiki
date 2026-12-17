@@ -2,6 +2,7 @@
 id: pudding-brown-cr-8-mr-3
 name: Pudding, Brown (CR 8/MR 3)
 tags: []
+summary: "Stat block for a CR 8, MR 3 huge mythic aquatic ooze with split, acid engulf, undertow, and corrosion."
 ---
 
 **Mythic Brown Pudding (CR 8/MR 3)**

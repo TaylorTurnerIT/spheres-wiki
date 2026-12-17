@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - kingking-kings-realm
+summary: "Replace king's realm with a political movement or populist faction, applying realm abilities and hex benefits to your movement's people and controlled spaces."
 ---
 
 Instead of a realm, the revolutionary is the, or one of the, recognized and respected leaders, figureheads, or major organizers of a major movement, ideology, or populist country. By GM discretion, this may also be a sufficiently knit-together faction or resistance group, a group or ideology which is actively working against another established organization, an ideology (or even religion) being spread and adopted by wide numbers of people, or even a successful populist country (and other similar such groups), and other similar such ideas (subject to GM discretion).

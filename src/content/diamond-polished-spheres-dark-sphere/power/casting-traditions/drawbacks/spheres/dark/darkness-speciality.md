@@ -7,6 +7,7 @@ incompatible:
   - shadowy-storage
 repeat:
   max: 2
+summary: "Removes either cloak or gloom, and can be taken a second time to lose both sphere abilities."
 ---
 
 Choose either *cloak* or *gloom*. You lose that sphere ability. You may take this drawback twice, losing both *cloak* and *gloom*.

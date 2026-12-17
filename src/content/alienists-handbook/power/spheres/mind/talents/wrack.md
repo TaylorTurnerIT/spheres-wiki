@@ -3,6 +3,7 @@ id: "wrack"
 name: "Wrack"
 tier: basic
 tags: ["charm"]
+summary: "Sicken a target for 1 round/CL (Will negates); greater nauseates (Will partial: sickened), and powerful also stuns for 1 round."
 ---
 You flood your target with disturbing sensations
 

@@ -4,6 +4,7 @@ name: "Instructive Command"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Choose a trained skill; squadron members count as having at least your ranks in it and can use your skill unlock powers."
 ---
 
 **Prerequisites:** Squadron Commander.

@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Gain a secondary 1d4 claw natural attack on each of your secondary arms (-5 attack, half Str damage)."
 ---
 
 Working on your coordination and your martial technique, you are able to use your secondary limbs to strike more rapidly.

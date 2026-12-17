@@ -3,6 +3,7 @@ id: "kingking-scholars"
 name: "Scholars"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants bardic knowledge, eidetic memory (auto-pass recall Intelligence checks and immunity to memory-altering effects), and a minimum Knowledge check floor."
 ---
 
 *The shuffling of papers, scrolls, and documents can be heard in the quiet corners of your halls. Keeping brilliant minds nearby cultivates your own, and with quiet wisdom comes power that is wielded quietly.*

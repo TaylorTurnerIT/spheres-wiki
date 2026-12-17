@@ -4,8 +4,7 @@ name: Extra Dominion Gifts
 tags:
   - dominion
 tier: feat
-summary: Select an additional benefit from Dominion Attunement, Dominion
-  Excellence, or Dominion Supremacy.
+summary: "Select an additional benefit from Dominion Attunement, Dominion Excellence, or Dominion Supremacy."
 ---
 
 **Prerequisites:** Dominion Attunement

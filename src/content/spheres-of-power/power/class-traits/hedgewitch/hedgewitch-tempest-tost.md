@@ -3,6 +3,7 @@ id: "hedgewitch-tempest-tost"
 name: "Tempest-tost"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants Weather sphere and shifts randomly between Nebulous, Tempestuous, and Thunderous states (1 SP free action to control at 19th) with scaling storm powers."
 ---
 
 Your power comes from harnessing the storm, both the one within and without.

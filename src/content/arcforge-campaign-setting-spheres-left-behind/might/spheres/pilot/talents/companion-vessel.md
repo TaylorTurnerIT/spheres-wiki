@@ -3,6 +3,7 @@ id: companion-vessel
 name: Companion Vessel
 tier: basic
 tags: []
+summary: "Gain a mech or companion vehicle (effective pilot level = associated ranks -3, min 1; +4 on 2nd pick up to level; extra vessels on 3rd+ picks)."
 ---
 
 You gain your own personal mech<sup>ATE</sup> or companion vehicle<sup>ATE</sup>. Your effective pilot level for this companion is equal to your ranks in your associated skill -3 (minimum 1). If you already possess a mech or companion vehicle or if you take this talent a second time, your effective pilot level for all of your mechs and companion vehicles increases by 4, to a maximum of your character level. Your effective pilot level stacks with those from other sources to a maximum of your character level.

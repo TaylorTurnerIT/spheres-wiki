@@ -3,6 +3,7 @@ id: "ravenous-creature"
 name: "Ravenous Creature"
 tier: basic
 tags: ["form"]
+summary: "Grant swallow whole (1d6 bludgeoning + 1d6 acid/3 HD) on creatures 1 size smaller; taking twice allows own size and +1 + 1/3 HD grapple."
 ---
 
 You companion gains the swallow whole ability, allowing it to make a grapple attempt to swallow a creature that it has grappled at the start of its turn as a standard action. If the companion possesses a bite attack, a successful grapple check to swallow whole deals bite damage.

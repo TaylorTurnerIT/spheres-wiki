@@ -3,7 +3,7 @@ id: "earthquake-stomp"
 name: "Earthquake Stomp"
 tier: "basic"
 tags: []
-
+summary: "Spend a full-round action (standard if expending focus) to make a free non-provoking trip check (using bull rush CMB) against all targets within 5 ft. (+5 ft./10 BAB)."
 ---
 
 As a full-round action, you can stomp the ground so furiously that nearby creatures fall prone. You may expend your martial focus to perform an earthquake stomp as a standard action.

@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Once per hour, gain an extra non-spellcasting swift action (or standard if taken twice) for 2 turns, then receive no swift (or standard) actions for 3 turns."
 ---
 
 The designs of your creators left your adrenal glands on overdrive, granting you incredible swiftness for a short period of time.

@@ -2,6 +2,7 @@
 id: elemental-familiar-water-cr-2-mr-1
 name: Elemental Familiar (Water) (CR 2/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 2/MR 1 mythic Small water elemental familiar with vortex."
 ---
 
 This translucent creature's shape shifts between a spinning column of water and a crashing wave.

@@ -2,6 +2,7 @@
 id: whale-great-white-cr-17-mr-7
 name: Whale, Great White (CR 17/MR 7)
 tags: []
+summary: "Stat block for a CR 17, MR 7 colossal mythic whale with capsize, smashing breach, and swallow whole."
 ---
 
 This immense whale has an enormous, box-shaped head over a massive, toothy maw. Its rough white hide is laced with scars.

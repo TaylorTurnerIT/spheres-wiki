@@ -8,6 +8,7 @@ alters:
   - warden-guard-su
 tags:
   - supernatural
+summary: "Permanently guard one chosen charge with faster scaling (+1 at 5th and every 3 levels), applying guard abilities as standard actions or 1-SP swift actions."
 ---
 
 A custodian's guard differs from most, commonly tempered through years of devotion with an individual. The custodian selects a single creature they are familiar with; this creature is known as the custodian's charge, and is always under the benefits of his guard. Unlike a normal warden, this guard cannot be changed, and remains until the custodian or his charge is killed. If the custodian would be made unconscious, the benefits of his guard ability are suppressed until he is conscious again. The custodian's guard bonus increases at a greater rate, increasing by 1 at 5th level and every three levels thereafter.

@@ -2,6 +2,7 @@
 id: fairy-godmother
 name: Fairy Godmother
 tags: []
+summary: "Guide archetype trading its bauble form for 6th-level divine cleric spellcasting to aid a ward."
 ---
 
 While all guides try and be supportive towards the heroes they serve, some guides take things a step further and dedicate their lives to a single downtrodden soul. These guides sacrifice their impersonal bauble form to retain their powers with a friendlier face to serve their wards. These fairy godmothers tap deeper into the divine essence of the Storyteller to help ensure a happy ending.

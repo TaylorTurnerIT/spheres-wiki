@@ -6,6 +6,7 @@ tags:
   - supernatural
 alters:
   - pf1e-spirit
+summary: "Gain a bonus magic sphere associated with your spirit using class level as stacking CL, instead of spirit spells."
 ---
 
 At 1st level, when the soul with many faces gains a spirit, she gains one of the spheres associated with that spirit as a bonus magical talent. This is her spirit sphere, and she uses her class level as her caster level with that sphere. This stacks with other caster level sources normally.

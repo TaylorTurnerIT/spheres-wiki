@@ -3,6 +3,7 @@ id: "ward"
 name: "Ward"
 tier: base
 tags: []
+summary: "Create a stationary 10-ft + 5-ft/CL ward as a standard action (concentration, or 1 SP for 1 round/CL), starting with a 4+CL HP transparent force barrier."
 ---
 
 As a standard action, you may create an ward centered on yourself with a radius of up to 10 ft + 5 ft per caster level, but can also be made so small as to only cover yourself. Wards remain as long as you concentrate, but you may spend a spell point to allow them to remain for 1 round per caster level without concentration. Wards remain in the location they were created, even if you move. When you gain the Protection sphere, you gain the following ward:

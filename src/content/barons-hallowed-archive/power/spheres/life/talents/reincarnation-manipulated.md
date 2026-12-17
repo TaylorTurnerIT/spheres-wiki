@@ -3,6 +3,7 @@ id: "reincarnation-manipulated"
 name: "Reincarnation, Manipulated"
 tier: advanced
 tags: ["utility"]
+summary: "Set 1 Origin Tradition roll or trait per 3 CL when reincarnating, and spend 1 extra SP each to add rebirth or otherworlder stipulations."
 ---
 
 **Prerequisites:** Life Sphere (Reincarnation (advanced), Resurrection (advanced), Resuscitate), caster level 20th

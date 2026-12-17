@@ -2,6 +2,7 @@
 id: civilized-creature
 name: Civilized Creature (CR +1)
 tags: []
+summary: "CR +1 template granting non-humanoid monsters tool use, telekinetic handling, and refined social structure."
 ---
 
 Civilized creatures develop their own high culture or an appreciation for the civilization of another culture, often assimilating or finding acceptance in that community. They struggle against those that hate and despise immigrants and those different from themselves both culturally and physically. Civilized creatures are capable of wielding weapons and manipulating tools, often through the use of telekinesis. They often form permanent societies, organizations, and homelands, even if they are normally solitary creatures, raiders, or uncivilized hunter-gatherers. They tend to have a more refined appearance and sometimes wear the trappings of high society and/or technology.

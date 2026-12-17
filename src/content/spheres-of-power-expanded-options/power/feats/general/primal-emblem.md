@@ -3,6 +3,7 @@ id: "primal-emblem"
 name: "Primal Emblem"
 tags: ["general"]
 tier: feat
+summary: "Project one zero-SP War totem from your banner for Cha mod + half BAB rounds daily as a free action to activate and maintain."
 ---
 
 **Prerequisites:** Banner class feature.

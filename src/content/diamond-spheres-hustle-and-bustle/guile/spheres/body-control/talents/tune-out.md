@@ -6,6 +6,7 @@ tags:
   - "clarity"
   - "contemplation"
   - "control"
+summary: "Endure auditory, sonic, language, and visual effects, cut Perception penalties by ranks, gain sonic absorption 5 per contemplation, and clarity-reroll."
 ---
 
 As a (control) talent, you can endure auditory, sonic, language-dependent, and visual effects (including gaze attacks). Additionally, whenever you attempt a Perception check, you reduce the total penalty to the check (if any) by your associated ranks (minimum 1).

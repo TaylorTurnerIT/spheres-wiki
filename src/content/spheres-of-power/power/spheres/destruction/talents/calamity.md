@@ -3,6 +3,7 @@ id: "calamity"
 name: "Calamity"
 tier: advanced
 tags: ["blast-shape"]
+summary: "Spend 2 SP to shape your destructive blast into a Long line, Medium cone, or Close-radius burst within range (Reflex half)."
 ---
 
 **Prerequisites:** Destruction sphere, Explosive Orb, Shape Blast, 15th CL or higher.

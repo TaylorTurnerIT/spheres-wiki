@@ -3,6 +3,7 @@ id: "bind-wyrd"
 name: "Bind Wyrd"
 tier: basic
 tags: ["consecration"]
+summary: "Create a concentration aura (1 SP: allies/enemies only; 1 SP: 1 min/CL) blocking forced (ward) or beneficial (confine) rerolls unless originators pass an MSC vs MSD."
 ---
 
 You create a consecration that anchors fate and destiny. Choose confine or ward.

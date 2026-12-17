@@ -3,6 +3,7 @@ id: "ebonmage-sightless-invocation"
 name: "Sightless Invocation"
 level: 1
 tags: []
+summary: "Confuse targets of forbidden lore for 1 round at 1st level (Will negates), scaling at 11th level to Dark caster level rounds while inside an augmented gloom."
 ---
 
 At 1st level, when using forbidden lore, affected targets are confused for 1 round (Will negates).

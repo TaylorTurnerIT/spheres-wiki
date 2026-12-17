@@ -3,6 +3,7 @@ id: "hungry"
 name: "Hungry"
 tags: ["combat", "companion"]
 tier: feat
+summary: "While your companion grapples a creature, it can use swallow whole as a free action with a +2 competence bonus on related grapple CMB and CMD."
 ---
 
 **Prerequisites:** Ravenous Companion, 10th caster level or higher.

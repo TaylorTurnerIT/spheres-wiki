@@ -4,7 +4,7 @@ name: Sanguinivorous
 tags:
   - drawback
 tier: feat
-summary: "Gain sustenance and a damage bonus only from draining blood."
+summary: "Gain sustenance only from draining blood (including creatures dead up to 1 hour), and gain a +2 damage bonus for 1 minute after draining blood."
 ---
 **Prerequisites:** Bloody Savage, Vampiric Casting drawback.
 

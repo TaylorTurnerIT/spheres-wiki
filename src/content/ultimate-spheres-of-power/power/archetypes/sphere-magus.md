@@ -3,6 +3,7 @@ id: "sphere-magus"
 name: "Sphere Magus"
 className: "magus"
 tags: []
+summary: "Replaces magus spellcasting and spell recall with Mid-Caster Spheres magic, adapting arcane pool, spell combat, and spellstrike to spheres."
 ---
 
 The sphere magus adapts the Pathfinder 1e magus class to use Spheres of Power magic.

@@ -3,6 +3,7 @@ id: talent-crystals
 name: Talent Crystals
 edition: ultimate
 tags: []
+summary: "Rules and samples for consumable crystals and proxy crystals that permanently grant talents or feats."
 ---
 
 Talent crystals are spherical gems roughly the size of a clenched fist. As a standard action, a creature can crush a talent crystal in order to permanently learn a specific talent, feat, or set of talents and/or feats that work together.

@@ -3,6 +3,7 @@ id: arcane-void-dweomerlak-eldritch-expertise-options
 name: Dweomerlak Eldritch Expertise Options
 level: 1
 tags: []
+summary: "Select mystic combats, ki powers, mesmerist tricks, or esoteries as eldritch expertise, spending eldritch pool points for their costs."
 ---
 
 A dweomerlak may select the following options for eldritch expertise as if they were magus arcana or arcanist exploits, using their dweomerlak level as the effective level in the corresponding class.

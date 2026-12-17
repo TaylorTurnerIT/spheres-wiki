@@ -8,6 +8,7 @@ replaces:
 mutuallyExclusive: false
 classOverrides:
   classSkills: Replaced by a trade tradition.
+summary: "Select a competent trade tradition at 1st character level in place of wilder class skills."
 ---
 
 If this is this character's first level in any class, the source seeker may select a trade tradition of her choice, and have a competent trade rank.

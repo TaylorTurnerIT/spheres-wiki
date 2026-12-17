@@ -2,6 +2,7 @@
 id: herald-of-creation
 name: Herald Of Creation (Archetype)
 tags: []
+summary: "Covers the herald of creation ethermancer archetype, reducing genesis costs and sharing alteration effects nearby."
 ---
 
 **Multiuniversal Philosophy:** Whenever a herald of creation gains a multiuniversal philosophy, she may select from the following list in addition to the choices granted to standard ethermancers.

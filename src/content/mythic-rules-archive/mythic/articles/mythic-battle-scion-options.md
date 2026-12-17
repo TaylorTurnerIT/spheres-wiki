@@ -2,6 +2,7 @@
 id: mythic-battle-scion-options
 name: Mythic Battle Scion Options
 tags: []
+summary: "Mythic class feature upgrades for the third-party battle scion class covering force blast and dweomer weapon."
 ---
 
 Mythic battle scions are the most highly trained, uniquely dedicated, and supremely disciplined holy arcane warriors in the world. The battle scion class is described in the New Paths Compendium from Kobold Press and online at d20pfsrd.com.

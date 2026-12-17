@@ -3,6 +3,7 @@ id: "trance"
 name: "Trance"
 tags: ["general"]
 tier: feat
+summary: "Apply any emotion power with touch in its name to yourself as a move action without provoking attacks of opportunity."
 ---
 
 **Prerequisite:** Emotion class feature.

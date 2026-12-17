@@ -4,8 +4,7 @@ name: Dedicate of Ascension
 tags:
   - general
 tier: feat
-summary: Choose a path of ascension and meditate for 8 hours to unlock its
-  meditation benefit and level-gated boons.
+summary: "Meditate for 8 hours to follow a path of ascension and unlock scaling boons at 12, 16, and 20 Hit Dice."
 ---
 
 **Prerequisite:** Knowledge (history) 3 ranks.

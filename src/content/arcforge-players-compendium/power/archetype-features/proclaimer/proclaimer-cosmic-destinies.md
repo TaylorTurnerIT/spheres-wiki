@@ -3,6 +3,7 @@ id: "proclaimer-cosmic-destinies"
 name: "Cosmic Destinies"
 level: 1
 tags: []
+summary: "Choose from 7 cosmic destinies (Devastation, Equilibrium, Harmonization, Idealization, Oblivion, Transcendence, Thesis) granting scaling resolve powers."
 ---
 
 #### Devastation Destiny

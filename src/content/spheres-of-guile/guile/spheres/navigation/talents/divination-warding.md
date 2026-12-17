@@ -4,6 +4,7 @@ name: "Divination Warding"
 tier: "advanced"
 tags:
   - "acclimation"
+summary: "Grant an acclimation shielding targets and their carried gear from divination effects as if covered by a foot of lead."
 ---
 
 **Prerequisites:** Associated skill 15 ranks, Navigation sphere (Occult Countermeasures).

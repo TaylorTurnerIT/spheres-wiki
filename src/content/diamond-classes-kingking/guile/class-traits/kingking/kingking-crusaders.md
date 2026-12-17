@@ -3,6 +3,7 @@ id: "kingking-crusaders"
 name: "Crusaders"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants 1/day atonement SLA at 3rd level, rerolls on saves vs charm/compulsion/fear (shareable as immediate action if immune), and paladin/antipaladin smite."
 ---
 
 *The zealous war council raises a blade and flag in your name, the name of a righteous king.*

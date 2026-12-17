@@ -3,6 +3,7 @@ id: "mark-of-judgment"
 name: "Mark of Judgment"
 tier: advanced
 tags: ["curse"]
+summary: "Make your geas permanent and inflict an immediate permanent -8 penalty to all ability scores (or equal punishment) if broken even once until removed."
 ---
 
 **Prerequisites:** Fate sphere, Geas, Greater Geas, 10th CL or higher.

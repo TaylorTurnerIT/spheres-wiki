@@ -2,6 +2,7 @@
 id: qlippoth-cythnigot-cr-3-mr-1
 name: Qlippoth, Cythnigot (CR 3/MR 1)
 tags: []
+summary: "Stat block for a CR 3, MR 1 tiny mythic qlippoth outsider with entrapping spores, bleed bite, and horrific appearance."
 ---
 
 This six-legged horror has a spider's face and a fibrous stalk growing out of its back—a stalk ending in a snapping mouth.

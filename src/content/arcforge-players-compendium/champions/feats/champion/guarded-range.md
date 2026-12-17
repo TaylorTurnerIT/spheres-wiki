@@ -6,8 +6,7 @@ tags:
   - champion
   - combat
 tier: feat
-summary: Apply the effects of your Navigation sphere pathing to your threatened
-  area while a patrol is active.
+summary: "Apply your Navigation sphere pathing effects to your threatened area while you have a patrol active."
 ---
 
 **Prerequisites:** Guardian sphere ((patrol) package), Navigation sphere.

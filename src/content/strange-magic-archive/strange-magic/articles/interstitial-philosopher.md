@@ -2,12 +2,13 @@
 id: interstitial-philosopher
 name: Interstitial Philosopher
 tags: []
+summary: "Describes the interstitial philosopher ethermancer archetype, gaining bonus ethermagic and philosophy feats."
 ---
 
 **Scholarly Philosophy**
 At 2nd level and every four levels thereafter, an interstitial philosopher gains the following multiuniversal philosophy.
 
-*Multiuniversal Scholar (Ex):* Despite the fact that ethermancers do not have to work for their power, many approach it with enough scholarly vigor to make a wizard blush. Each time this philosophy is selected, the interstitial philosopher learns [a feat with the ethermagic descriptor](http://spheresofpower.wikidot.com/ethermagic-feats) as a bonus feat. She must meet all of the prerequisites of the chosen feat.
+*Multiuniversal Scholar (Ex):* Despite the fact that ethermancers do not have to work for their power, many approach it with enough scholarly vigor to make a wizard blush. Each time this philosophy is selected, the interstitial philosopher learns [a feat with the ethermagic descriptor](/strange-magic/articles/ethermagic-feats/) as a bonus feat. She must meet all of the prerequisites of the chosen feat.
 
 This ability replaces multiuniversal philosophy.
 

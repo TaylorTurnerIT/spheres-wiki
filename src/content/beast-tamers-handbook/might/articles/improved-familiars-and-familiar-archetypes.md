@@ -2,6 +2,7 @@
 id: "improved-familiars-and-familiar-archetypes"
 name: "Sphere-Specific Variant Rule: Improved Familiars and Familiar Archetypes"
 source: beast-tamers-handbook
+summary: "Optional rule letting improved familiars keep speaking with their kind so they can take familiar archetypes."
 ---
 
 **Reasoning:** As Pathfinder developed, familiar archetypes became a fun and interesting way to customize your familiars and how you interact with them and what benefits you gain from them. Improved Familiars have always lost their ability to speak with other creatures of their kind because most improved familiar options can already talk or understand languages.

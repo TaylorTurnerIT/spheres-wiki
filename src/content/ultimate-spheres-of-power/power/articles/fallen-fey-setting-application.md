@@ -2,6 +2,7 @@
 id: "fallen-fey-setting-application"
 name: "Fallen Fey: Setting Application"
 tags: []
+summary: "Worldbuilding guidance on integrating Faerie, fey courts, and seasons into a campaign setting."
 ---
 
 This section is not intended to present settings or advocate particular sets of options, but simply to present thoughts on different ways fey creatures and Faerie can be used to color and enrich a setting.

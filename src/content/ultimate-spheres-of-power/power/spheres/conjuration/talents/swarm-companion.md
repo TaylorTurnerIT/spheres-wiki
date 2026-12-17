@@ -3,6 +3,7 @@ id: "swarm-companion"
 name: "Swarm Companion"
 tier: advanced
 tags: ["form"]
+summary: "Grant the swarm subtype (Tiny, or Diminutive/Fine at CL 10/15) dealing 1d6 + 1d6/3 HD swarm damage instead of natural attacks."
 ---
 
 **Prerequisites:** Conjuration sphere (Altered Size (form)).

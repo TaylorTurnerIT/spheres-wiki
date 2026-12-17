@@ -2,6 +2,7 @@
 id: hag-sea-cr-5-mr-2
 name: Hag, Sea (CR 5/MR 2)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 5/MR 2 mythic aquatic hag with horrific appearance."
 ---
 
 Hair like rotting seaweed drapes this ancient witch. Loose, algae-colored skin sags off her starved frame.

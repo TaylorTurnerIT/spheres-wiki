@@ -3,6 +3,7 @@ id: "incanter-time-sub-specialization-acceleration"
 name: "Time Sub-Specialization: Acceleration"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Ignore difficult terrain and grant it plus fast to an ally within 30 ft as a non-action 1+/day (8th), and gain an extra move action (20th)."
 ---
 
 The following abilities replace retry and twist time.

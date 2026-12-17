@@ -2,6 +2,7 @@
 id: neothelid-cr-19-mr-7
 name: Neothelid (CR 19/MR 7)
 tags: []
+summary: "Stat block for a CR 19, MR 7 giant mythic aberration with acid breath, four tongue attacks, and psionic variants."
 ---
 
 Its slime-drenched length coiled upon itself in a shuddering mountain, this huge worm's tentacled head rises like a snake's.

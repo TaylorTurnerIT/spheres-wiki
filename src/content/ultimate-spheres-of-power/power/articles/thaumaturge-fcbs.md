@@ -2,6 +2,7 @@
 id: thaumaturge-fcbs
 name: Thaumaturge Favored Class Options
 tags: []
+summary: "Lists racial favored class bonuses for the thaumaturge class, boosting forbidden lore, spell points, and defense."
 ---
 
 **Aasimar:** Increase the temporary hit points granted by lingering blessing by +1/2.

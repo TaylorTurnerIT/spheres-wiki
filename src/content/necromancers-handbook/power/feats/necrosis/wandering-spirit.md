@@ -4,6 +4,7 @@ name: "Wandering Spirit"
 sphere: death
 tags: ["necrosis"]
 tier: feat
+summary: "Bind a phylactery in 8 hours; spend 1 SP as an immediate action on lethal HP loss to shelter your soul for 1 round per necrosis feat so your body can be healed to revive."
 ---
 
 Your soul begins to loosen its grip on your body, preparing itself to flee if threatened.

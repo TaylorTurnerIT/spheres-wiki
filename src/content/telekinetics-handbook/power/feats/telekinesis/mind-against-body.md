@@ -4,6 +4,7 @@ name: "Mind Against Body"
 sphere: telekinesis
 tags: []
 tier: feat
+summary: "Substitute 10 plus your caster level plus your casting ability modifier for your CMD when defending against combat maneuvers."
 ---
 
 **Prerequisites:** Telekinesis Sphere, Telekinetic Maneuver

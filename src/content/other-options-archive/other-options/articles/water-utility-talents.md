@@ -2,6 +2,7 @@
 id: water-utility-talents
 name: Water Utility Talents
 tags: []
+summary: "Utility wild talents for the water element, providing aquatic adaptation, acid manipulation, water bubbles, and ice armor."
 ---
 
 ## Acid Manipulator

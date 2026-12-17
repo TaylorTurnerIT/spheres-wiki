@@ -2,6 +2,7 @@
 id: "aethership-talents"
 name: "Aethership Talents"
 tags: []
+summary: "Collection of combat and skill talents across seven spheres designed for operating and repairing aetherships."
 ---
 
 The following combat and skill talents were designed for use in conjunction with the aethership rules.

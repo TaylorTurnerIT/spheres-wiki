@@ -4,6 +4,7 @@ name: "Camouflage"
 tier: "basic"
 tags:
   - "utility"
+summary: "Standard action creates 8-hour terrain camouflage granting +4 Stealth and letting the wearer keep Stealth without cover/concealment unless acting overtly."
 ---
 
 You can use a disguise kit or any loose materials in an area to create camouflage for yourself or another creature you can reach as a standard action.

@@ -2,6 +2,7 @@
 id: gibbering-mouther-cr-6-mr-2
 name: Gibbering Mouther (CR 6/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 6/MR 2 mythic amorphous aberration with maddening gibbering."
 ---
 
 This horrid mass of eyes, mouths, and formless flesh stares in all directions, its countless maws yammering ceaselessly.

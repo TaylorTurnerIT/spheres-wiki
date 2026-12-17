@@ -5,6 +5,7 @@ tier: basic
 tags:
   - gadget
   - moddable
+summary: "Shift a shield between buckler and tower forms as a swift action, or deploy it as a freestanding wall (total cover if taken twice)."
 ---
 
 This expandable shield can be as large as is required for the situation. This gadget takes the form of a buckler, light shield, heavy shield, or a tower shield, and the user can switch between the types as a swift action (this still requires the user to have the appropriate limb to use the shield).

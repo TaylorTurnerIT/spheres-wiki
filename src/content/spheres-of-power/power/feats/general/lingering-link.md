@@ -3,6 +3,7 @@ id: "lingering-link"
 name: "Lingering Link"
 tags: ["general"]
 tier: feat
+summary: "Spend only 1 round of psionic power per minute rather than every round to maintain your mind link psionic effect."
 ---
 
 **Prerequisites:** Psionics class feature, mind link psionic effect.

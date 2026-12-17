@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "supernatural"
   - "utility"
+summary: "Spend 1 use of skill leverage on a recall check to attempt it from another known creature's perspective, uncovering non-secret lost lore."
 ---
 
 **Prerequisites:** Study sphere, Knowledge (any) ranks 10.

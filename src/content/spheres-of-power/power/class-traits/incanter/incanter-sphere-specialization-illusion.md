@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-illusion"
 name: "Illusion Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Extend concentrated illusions by 1/2 level rounds, demoralize foes within 30 ft as a standard action, and turn invisible as a swift action at 8th level."
 ---
 
 **Extended Illusions (Su):** Any illusion you create and maintain through concentration lasts a number of additional rounds equal to 1/2 your incanter level after you stop maintaining concentration (minimum +1 round). At 20th level, you can make one illusion permanent. You can have no more than one illusion made permanent in this way at one time. If you designate another illusion as permanent, the previous permanent illusion ends.

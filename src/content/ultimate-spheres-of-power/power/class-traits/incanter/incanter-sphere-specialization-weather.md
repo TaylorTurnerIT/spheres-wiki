@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-weather"
 name: "Weather Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Reduce weather severity 1-3 steps (3rd), create a 10-ft wind vortex blocking ranged attacks/fliers (8th), and take half energy damage (20th)."
 ---
 
 **Weatherworn (Ex):** At 3rd level, the incanter can treat the effects of any weather as being 1 step lesser in severity for himself. This improves to 2 steps at 12th level, and 3 steps at 20th level.

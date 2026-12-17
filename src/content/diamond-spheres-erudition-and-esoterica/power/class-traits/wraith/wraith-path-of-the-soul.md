@@ -3,6 +3,7 @@ id: "wraith-path-of-the-soul"
 name: "Path of the Soul"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Grant passive hosts refreshing invigorate temp HP, empower their magical healing (Improved), and ignore ability damage/drain or absorb mind effects (Greater)."
 ---
 
 The soul heals and repairs the spirit of those they influence.

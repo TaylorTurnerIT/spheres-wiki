@@ -3,6 +3,7 @@ id: "requisition"
 name: "Requisition"
 tier: "base"
 tags: []
+summary: "Spend 1 hour with faction members to access room and board, favors, prestige awards, or resource budgets using 2 + Faction talents authorizations/day."
 ---
 
 By spending 1 hour finding and interacting with members of your faction, you can access your faction resources in any settlement where your faction has a presence. Factions active in rural areas might be accessible among certain people outside settlements (a ranger band or druid circle might be accessible at farmholds they protect or among allied fey).

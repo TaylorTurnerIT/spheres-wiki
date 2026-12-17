@@ -5,6 +5,7 @@ sphere: destruction
 dualSphere: death
 tags: []
 tier: feat
+summary: "Apply Destruction blast shape talents to your ghost strikes using Death caster level, granting a Will save if none is normally allowed."
 ---
 
 You can make ghost strikes in a variety of configurations.

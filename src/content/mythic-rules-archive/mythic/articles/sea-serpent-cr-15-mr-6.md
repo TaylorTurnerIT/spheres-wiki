@@ -2,6 +2,7 @@
 id: sea-serpent-cr-15-mr-6
 name: Sea Serpent (CR 15/MR 6)
 tags: []
+summary: "Stat block for a CR 15, MR 6 gargantuan aquatic mythic beast with capsize, vortex, and dual initiative."
 ---
 
 Spine-frilled neck arching up from the water like a snake ready to strike, this ship-sized serpent hisses a challenge.

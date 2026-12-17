@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "plan"
   - "utility"
+summary: "Disguise objects rapidly without auto-spoiling on use, use Artistry to forge documents, and copy keys in 10 minutes (or as a plan) with familiarity penalties."
 ---
 
 Whenever you disguise an object as an object (new skill use), you disguise it in the least time possible (usually to 10 minutes), or as part of creating a trinket. Whenever you disguise an object, using it does not automatically spoil the disguise, instead only allowing observers a new chance to attempt a Perception check against the disguise; if the discrepancy is minor, observers do not receive a chance to perceive the disguise.

@@ -3,6 +3,7 @@ id: "alter-time"
 name: "Alter Time"
 tier: base
 tags: []
+summary: "Touch a target to haste (extra full-attack or AoO) or slow (staggered or no AoOs, Will negates) while concentrating, or spend 1 SP for 1 round/CL."
 ---
 
 The base Time sphere grants you two ways to alter time. All alter time effects require a standard action to activate unless otherwise stated and have a range of touch. Effects that target an area are centered on you. Effects maintained through concentration require you to remain within Close range of the target or location after placing the effect.

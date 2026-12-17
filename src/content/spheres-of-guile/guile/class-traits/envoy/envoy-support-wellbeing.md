@@ -5,6 +5,7 @@ className: "envoy"
 featureId: "envoy-envoy-flairs"
 tags: []
 requires: "Connection forte, envoy 7"
+summary: "Spends a swift action (standard for all) to grant rapport allies a new save with +4 morale against ongoing effects, without worsening on failure."
 ---
 
 The envoy can spend a swift action with a creature he shares a rapport with that can hear him to grant them a new saving throw with a +4 morale bonus against all ongoing effects they are currently suffering from that normally grants a saving throw using the original DC, even if they have already failed the initial save and would not normally be granted another.

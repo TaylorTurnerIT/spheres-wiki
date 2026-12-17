@@ -3,6 +3,7 @@ id: "soul-weaver-blessing"
 name: "Blessing"
 tags: []
 featureId: "soul-weaver-blessingblight"
+summary: "Expends Channel Energy on touch for +1 luck to saves for 24 hours (Will negates), unlocking Close-range Heal (10 hp/level), Restore, Revive, and Renew at higher levels."
 ---
 
 At 2nd level, the soul weaver may touch a target and expend a use of Channel Energy to place a blessing on them (unwilling targets may make a Will save to resist). A blessing lasts for 24 hours and grants a +1 luck bonus to all saving throws.

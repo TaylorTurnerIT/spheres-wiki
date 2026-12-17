@@ -2,6 +2,7 @@
 id: path-of-the-living-saint
 name: Path Of The Living Saint
 tags: []
+summary: "Mythic hero path for divine spellcasters featuring vows, temptations, mythic spells, and tiered saintly path abilities."
 ---
 
 The following is a new path that can be selected by heroes who have ascended to mythic power.

@@ -3,6 +3,7 @@ id: warden-fcbs
 name: Warden Favored Class Options
 edition: ultimate
 tags: []
+summary: "Racial favored class bonuses for the warden class across core and Skybourne races."
 ---
 
 The following is a list of favored class bonuses granted to certain races:

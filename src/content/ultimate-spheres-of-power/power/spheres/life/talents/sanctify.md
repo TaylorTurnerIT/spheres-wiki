@@ -3,6 +3,7 @@ id: "sanctify"
 name: "Sanctify"
 tier: basic
 tags: []
+summary: "As a special restore touch or ray, inflict 1d2 (+1 die per 5 CL) temporary negative levels (no save) for 1 hr/CL on foes harmed by positive energy."
 ---
 
 As a special application of restore, you may cause a creature damaged by positive energy to suffer 1d2 temporary negative levels for one hour per caster level (with no save instead of the usual Will save to negate), even if they are normally immune to negative levels. When used this way, this application of restore requires a touch attack or ranged touch attack, and is considered a ray.

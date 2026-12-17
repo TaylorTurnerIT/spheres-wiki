@@ -5,6 +5,7 @@ tier: advanced
 tags:
   - augment
   - gadget
+summary: "Spend 1 charge/min per pair to put Anatomical Structure arms into combat mode for extra attacks, gaining +1 pair per selection at 8, 13, 18 ranks."
 ---
 
 **Prerequisites:** Craft (mechanical) 3 ranks, Tech sphere (Anatomical Structure).

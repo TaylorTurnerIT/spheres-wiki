@@ -3,6 +3,7 @@ id: "dissident-dualistic-mysteries"
 name: "Dualistic Mysteries"
 featureId: "dissident-nuance"
 tags: []
+summary: "Grants two oracle revelations from separate mysteries tied to each side of your struggle (using Charisma); retakeable at 9th and 15th."
 ---
 
 When the dissident gains this nuance, she chooses two oracle revelations from separate mysteries; associating each mystery with a side of her struggle. When the dissident is attuned to the associated side of her struggle, she gains the revelation from the associated mystery.

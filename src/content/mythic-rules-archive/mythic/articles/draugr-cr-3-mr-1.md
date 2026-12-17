@@ -2,6 +2,7 @@
 id: draugr-cr-3-mr-1
 name: Draugr (CR 3/MR 1)
 tags: []
+summary: "Statblocks and special abilities for a CR 3/MR 1 mythic draugr and a CR 12/MR 5 mythic draugr crew."
 ---
 
 These barnacle-encrusted walking corpses look like zombies, but with a fell light in their eyes and dripping with rank water that gives off a nauseating stench.

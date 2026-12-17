@@ -2,6 +2,7 @@
 id: half-rakshasa-creature
 name: Half-Rakshasa Creature (CR +Varies)
 tags: []
+summary: "Template for corporeal offspring of rakshasas gaining alternate form, speed, toughness, and innate casting."
 ---
 
 Like many evil outsiders, rakshasas enjoy tempting good mortals into sinful acts, establishing circles of cultists and worshipers, and passing themselves off as mortals to get to powerful forces of good (the better to destroy or corrupt them). Though most fiends' offpsring have similarities (represented by the half-fiend template), the children of rakshasas are different. They inherit more of the rakshasa's shapeshifting ability along with greater speed and physical toughness, as well as powerful innate spellcasting.

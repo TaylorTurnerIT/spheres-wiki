@@ -4,6 +4,7 @@ name: "Flesh Absorption Master"
 sphere: death
 tags: []
 tier: feat
+summary: "Hold 2 more creatures in Tomb of Flesh with +2 AC/CMD against them; on their death, spend an immediate action and 1 SP for Necrotic Feeding lasting hours per HD."
 ---
 
 Your body reaches peak conditioning for digesting prey and holding corpses for fodder.

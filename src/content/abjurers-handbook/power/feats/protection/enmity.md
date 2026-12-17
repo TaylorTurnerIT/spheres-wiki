@@ -5,6 +5,7 @@ sphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "Create a ward that repels all your favored enemies as a repel ward, adding your favored enemy bonus to hit to its DC."
 ---
 
 **Prerequisites:** Protection sphere, favored enemy class feature.

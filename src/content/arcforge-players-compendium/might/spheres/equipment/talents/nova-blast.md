@@ -3,7 +3,7 @@ id: "nova-blast"
 name: "Nova Blast"
 tier: "advanced"
 tags: []
-
+summary: "Expend all remaining charges on a hit with a charged weapon to deal 1d4 to 1d10 bonus damage per enhancement bonus before deactivating it."
 ---
 
 **Prerequisite:** Equipment sphere.

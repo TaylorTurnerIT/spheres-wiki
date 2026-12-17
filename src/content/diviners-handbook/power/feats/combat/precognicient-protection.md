@@ -4,6 +4,7 @@ name: "Precognicient Protection"
 sphere: divination
 tags: ["combat"]
 tier: feat
+summary: "Gain insight AC equal to active divination senses (max 1 + 1 per 5 HD); as an immediate action, spend 1 SP and dismiss one to turn a crit into a hit."
 ---
 
 **Prerequisite:** Divination sphere, one or more (sense) talents or abilities.

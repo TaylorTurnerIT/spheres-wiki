@@ -6,6 +6,7 @@ tags:
   - "supernatural"
   - "plan"
   - "utility"
+summary: "Standard action touch (or reveal as a plan) transforms your worn gear into nonmagical copies of the touched creature's equipment while worn."
 ---
 
 **Prerequisites:** Subterfuge sphere.

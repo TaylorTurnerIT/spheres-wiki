@@ -2,6 +2,7 @@
 id: demon-locust-cr-12-mr-5
 name: Demon, Locust (CR 12/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 12/MR 5 mythic derakni locust demon with poison and drone."
 ---
 
 The size of a horse, this demonic locust has a scorpion's stinger and an almost-human face. Its front legs end in clawed hands.

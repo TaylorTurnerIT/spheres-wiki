@@ -2,6 +2,7 @@
 id: blackgate-behemoth-cr-16-mr-6
 name: Blackgate Behemoth (CR 16/MR 6)
 tags: []
+summary: "Mythic CR 16 gargantuan mythos aberration stat block with dual initiative, alien presence, and aberrant vomitus."
 ---
 
 This towering alien thing heaves its near-spherical body about with terrifying swiftness upon four clawed legs like tree trunks. Mismatched eyeballs glare from every part of its body, scattered among a host of gnashing maws and a veritable forest of lashing fanged tentacles.

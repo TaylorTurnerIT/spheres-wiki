@@ -4,8 +4,7 @@ name: Restorative Raveling
 tags:
   - ravel
 tier: feat
-summary: Spend spell points as an immediate action to restore an unwoven ravel
-  to its normal state.
+summary: "Spend 1 spell point (plus 1 at 7th, 13th, and 19th level) as an immediate action to restore an unwoven ravel."
 ---
 
 You can infuse an unwoven ravel with your magical power, restoring it to its original state.

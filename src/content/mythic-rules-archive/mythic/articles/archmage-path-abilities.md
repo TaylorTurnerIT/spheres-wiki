@@ -2,6 +2,7 @@
 id: archmage-path-abilities
 name: Archmage Path Abilities
 tags: []
+summary: "First-, third-, and sixth-tier mythic path abilities for the Archmage path, including alchemical archmagery."
 ---
 
 The following are new path abilities that can be taken by mythic characters who follow the path of the Archmage.

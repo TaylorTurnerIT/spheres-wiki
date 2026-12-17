@@ -3,6 +3,7 @@ id: "soul-trap"
 name: "Soul Trap"
 tier: advanced
 tags: []
+summary: "Spends 3 SP as a standard action to trap a recently dead (1 round/CL) creature's soul in a 1,000 gp/HD gem (Will negates), blocking resurrection."
 ---
 
 **Prerequisites:** Death sphere, 15th CL or higher.

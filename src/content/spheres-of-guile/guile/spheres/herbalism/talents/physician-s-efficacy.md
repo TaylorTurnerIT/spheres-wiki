@@ -5,6 +5,7 @@ tier: "base"
 tags:
   - "package"
   - "approach"
+summary: "Adopt as a swift action for +2 (+1/4 ranks) Heal and full-round treat deadly wounds; spend 1 skill leverage for min-5 rolls and double operative mod healing."
 ---
 
 You can adopt this approach as a swift action. While adopting this approach, you gain a +2 insight bonus to Heal checks, +1 per 4 associated ranks. You can also treat deadly wounds as a full-round action (which provokes attacks of opportunity); or one step faster if you can already do so as a full-round action.

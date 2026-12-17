@@ -4,6 +4,7 @@ name: "Barroom Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Choose improvised damage type and add 1/3 BAB while drunk at 3rd, retain drunk status 1 minute with +2 AC/Reflex at 8th, and stay permanently drunk with +2 sizes at 20th."
 ---
 
 **Broken Creativity (Ex):** At 3rd level, a conscript can deal either bludgeoning, piercing, or slashing damage with an improvised weapon, and while drunk a conscript deals additional damage with an improvised weapon equal to 1/3 his base attack bonus (minimum 1).

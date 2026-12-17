@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-altered-defense
+summary: "Activate a medium-range aura as a swift action for 4 plus Intelligence modifier rounds per day to inflict scaling damage, attack, or AC penalties."
 ---
 
 Rather than amplifying her own fortitude, an extricator gains the ability to weaken those around her. As a swift action, the extricator can cause any creatures they choose within medium range to take one of the following penalties. The extricator can use this ability for a number of rounds per day equal to 4 + her intelligence modifier. The extricator can maintain this ability as long as she wants provided she has rounds available, or dismiss it at any time as a free action.

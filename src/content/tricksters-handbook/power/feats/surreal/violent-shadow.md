@@ -3,6 +3,7 @@ id: "violent-shadow"
 name: "Violent Shadow"
 tags: ["surreal"]
 tier: feat
+summary: "Spend 1 shadow point as a full-round action to make shadowmark melee touch attacks (or full BAB attacks) with 10-foot reach and attacks of opportunity."
 ---
 
 **Prerequisites:** Shadowmark 3d6, shadow pool.

@@ -2,6 +2,7 @@
 id: ghoul-mythos
 name: Ghoul, Mythos
 tags: []
+summary: "CR 1/2 living monstrous humanoid stat block with death scent, scrounging traits, and story hooks."
 ---
 
 ## Ghoul, Mythos (CR 1/2)

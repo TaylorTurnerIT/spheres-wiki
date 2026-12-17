@@ -4,6 +4,7 @@ name: "Master of Blood"
 sphere: blood
 tags: ["general"]
 tier: feat
+summary: "Add your forbidden lore bonus to caster level for controlling Extract Blood Constructs and to their natural attack damage."
 ---
 
 **Prerequisites:** Forbidden lore class feature, Extract Blood Construct.

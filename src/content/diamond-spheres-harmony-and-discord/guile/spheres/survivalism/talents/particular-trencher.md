@@ -3,6 +3,7 @@ id: "particular-trencher"
 name: "Particular Trencher"
 tier: "base"
 tags: []
+summary: "Restrict yourself to either harmful or beneficial dredge options permanently, gaining Meticulous Hunter or Complex Preparation as a bonus talent."
 ---
 
 **Prerequisites:** (dredge) package.

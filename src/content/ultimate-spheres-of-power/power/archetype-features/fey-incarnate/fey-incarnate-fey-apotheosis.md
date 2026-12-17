@@ -7,6 +7,7 @@ replaces:
   - shifter-second-skin-ex
 tags:
   - extraordinary
+summary: "At 20th level, become fey with upgraded low-light vision, extraordinary 0-SP permanent self-Fey Body forms, and 1 hr/CL fey-blessings, replacing second skin."
 ---
 
 At 20th level, the fey incarnate's type changes to fey. Do not recalculate hit points, base attack bonus, skill points or other statistics. The fey incarnate gains low-light vision if she does not already possess it. If she already possesses low-light vision, instead increase its effectiveness, allowing her to see three times as far instead of twice as far.

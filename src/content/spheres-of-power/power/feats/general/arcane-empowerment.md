@@ -3,6 +3,7 @@ id: "arcane-empowerment"
 name: "Arcane Empowerment"
 tags: ["general"]
 tier: feat
+summary: "Spend 1 spell point as a free action when casting an arcane or divine spell to increase its caster level by 2 or its save DC by 2."
 ---
 
 **Prerequisites:** Spell pool, the ability to cast arcane or divine spells.

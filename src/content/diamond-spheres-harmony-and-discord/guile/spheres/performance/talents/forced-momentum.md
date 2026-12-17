@@ -4,6 +4,7 @@ name: "Forced Momentum"
 tier: "basic"
 tags:
   - "dance"
+summary: "Use Perform ranks for bull rush CMB and immediate bull rush foes entering reach (10+ ft) or missing melee, up to two sizes larger (+2/+1 per 5 ranks vs 20+ ft)."
 ---
 
 Whenever a dancer attempts a bull rush combat maneuver, the dancer may use your ranks in this package's associated skill instead of their base attack bonus when calculating their CMB.

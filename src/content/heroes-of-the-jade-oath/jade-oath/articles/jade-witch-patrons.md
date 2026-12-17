@@ -2,6 +2,7 @@
 id: jade-witch-patrons
 name: Jade Witch Patrons
 tags: []
+summary: "Four eastern witch patron spell lists covering Dragon, Five Elements, Ghost, and Jade themes."
 ---
 
 The following are new patrons that Witches can select. Spells marked with an asterisk appear in the Advanced Player's Guide.

@@ -2,6 +2,7 @@
 id: mother-hydra
 name: Mother Hydra
 tags: []
+summary: "Staged Elder Influence, cult details, and CR 17 stat block for the elder deep one of mutation."
 ---
 
 ## Mother Hydra

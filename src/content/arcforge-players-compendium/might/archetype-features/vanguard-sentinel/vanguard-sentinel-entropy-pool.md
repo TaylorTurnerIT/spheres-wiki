@@ -5,6 +5,7 @@ level: 1
 tags: ["supernatural"]
 replaces:
   - sentinel-sentinels-reserve
+summary: "Generates combat entropy points (max CAM, start 1; both +1 at 5th and every 4 levels) to boost speed, add +1d4/EP damage, reduce damage, or pay reserve."
 ---
 
 At 1st level, the vanguard gains the supernatural ability to control matter as it changes states. This energy takes the form of a pool of entropy points (EP). A vanguard can have a maximum number of EP in her entropic pool equal to her casting ability modifier. This maximum, as well as the number of EP the vanguard starts each encounter with, increases by 1 at 5th level and every 4 levels thereafter.

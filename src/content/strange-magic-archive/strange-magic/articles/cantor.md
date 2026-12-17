@@ -2,6 +2,7 @@
 id: cantor
 name: Cantor
 tags: []
+summary: "Details the cantor base class, a divine composer combining spells, musical scores, domains, and channel energy."
 ---
 
 **Role:** Cantors combine divine magic with the power of musical composition. Being less offensively-oriented than perhaps any other type of composer, the cantor nevertheless brings the supernatural aspects of divine magic to bear, granting her a level of tactical flexibility that dwarfs most other professions.

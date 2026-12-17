@@ -5,8 +5,7 @@ sphere: sniper
 tags:
   - rune
 tier: feat
-summary: Use rune attack abilities with your Sniper sphere deadly shot as if it
-  were a standard attack action.
+summary: "Use rune attack abilities with your Sniper sphere deadly shot as if it were a standard attack action."
 ---
 
 **Prerequisite:** Runes class feature, Sniper sphere.

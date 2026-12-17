@@ -3,6 +3,7 @@ id: "serpentine-transformation"
 name: "Serpentine Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a serpent form (40-foot speed, 20-foot climb, +2+ NA, bite, Constrictor or Poisonous package) or Death Roll, Strangle, and Swallow Whole traits."
 ---
 
 You may grant **the form of a serpent** with your shapeshift. The target has a head, no limbs, and a tail, but is treated as a quadruped for the purpose of carrying capacity. The target receives a 40 ft. move speed, a climb speed of 20 ft., low-light vision, a +2 natural armor bonus that increases by 1 per 5 caster levels, and a bite attack (primary, 1d6 Medium, 1d4 Small). Serpent forms have no legs so cannot be tripped unless gaining legs from another source.

@@ -2,6 +2,7 @@
 id: "spellzones"
 name: "Spellzones"
 tags: []
+summary: "Creation rules, pricing, and sample effects for large-scale area magic matrices such as negation zones."
 ---
 
 Spellzones are a unique category of magic item due to the fact that they are only sometimes tangible and rarely portable. More often, they are complex matrices of magic which may reside over a building, a city, or some other demarcation. Spellzones use the Talent-Based Item Creation Rules, but their scope, power, and thus cost often far eclipse those of conventional magic items. A character must have the Develop Spellzone feat to create or modify a spellzone 

@@ -3,6 +3,7 @@ id: "mythical-material-maker"
 name: "Mythical Material Maker"
 tier: advanced
 tags: []
+summary: "Lets you create and alter adamantine and similarly rare materials, treating your CL as half for size and duration."
 ---
 
 **Prerequisites:** Creation sphere, Expanded Materials, 15th CL or higher.

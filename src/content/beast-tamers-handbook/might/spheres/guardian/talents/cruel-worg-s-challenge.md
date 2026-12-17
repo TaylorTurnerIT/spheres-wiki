@@ -3,6 +3,7 @@ id: "cruel-worg-s-challenge"
 name: "Cruel Worg’s Challenge"
 tier: "advanced"
 tags: []
+summary: "Challenge mindless creatures, and move up to your speed as an immediate action toward a challenged foe that didn't target you, forcing a Reflex save or prone."
 ---
 
 You channel the wicked cruelty of the worg, demanding the attention of the mighty and cowing the meek.

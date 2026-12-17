@@ -3,6 +3,7 @@ id: "breeze-mastery"
 name: "Breeze Mastery"
 tier: basic
 tags: ["air", "geomancing"]
+summary: "Enhance Breeze with package effects (AC, CMD, smell saves, weather reduction, or 1 SP air-walking), and optionally spend 1 SP for a 15-ft. + 5 ft./5 CL radius."
 ---
 When using Breeze, you may spend a spell point to have it affect an area, granting its benefits to all creatures within a 15-foot radius + 5 feet per 5 caster levels. Additionally, when you use Breeze, you may add any of the following additional effects depending on what other packages you possess.
 

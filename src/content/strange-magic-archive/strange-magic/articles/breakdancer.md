@@ -2,6 +2,7 @@
 id: breakdancer
 name: Breakdancer
 tags: []
+summary: "Details the breakdancer base class, an agile frontline composer combining musical scores, dance moves, and rhythm."
 ---
 
 **Role:** Combining knowledge of composition with knowledge of the dance, breakdancers are agile combatants who, unlike other composers, can be found in the frontlines of most fights.

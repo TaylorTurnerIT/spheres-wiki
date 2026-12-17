@@ -3,6 +3,7 @@ id: "kingking-cruel-hearted-wicked-king-ex"
 name: "Cruel-Hearted Wicked King (Ex)"
 featureId: "kingking-realm-ability"
 tags: ["extraordinary"]
+summary: "Allows an immediate Intimidate check upon meeting creatures (even at initiative) to shift attitudes or leave them shaken while within your presence."
 ---
 
 *The king’s cruelty could be felt as a palpable, smothering curtain–onlookers knew to cower and shrink in their presence, lest they attract the king’s wrath.*

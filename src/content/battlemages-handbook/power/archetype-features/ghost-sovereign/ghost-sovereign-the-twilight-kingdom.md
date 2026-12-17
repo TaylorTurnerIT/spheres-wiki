@@ -4,6 +4,7 @@ name: "The Twilight Kingdom"
 archetypeId: "ghost-sovereign"
 level: 1
 tags: []
+summary: "Rule a private demiplane spirit kingdom of 2,000 spirits that bars living creatures, undead, constructs, and uncarried matter."
 ---
 
 Each ghost sovereign has a twilight kingdom which they will eventually become the ruler of (either by dying or by reaching 20th level). The kingdom is an area covering several square miles and has a physical appearance similar to wherever the ghost sovereign grew up. The population is approximately 2000 spirits, mostly of the same species as the ghost sovereign.

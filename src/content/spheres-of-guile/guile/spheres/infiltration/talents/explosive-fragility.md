@@ -4,6 +4,7 @@ name: "Explosive Fragility"
 tier: "basic"
 tags:
   - "sabotage"
+summary: "Sabotage (DC +2) expends an alchemical item, splash weapon, or poison to strike the triggering creature (at -4 save, flat-footed if unaware)."
 ---
 
 **Target:** as a common Disable Device skill sabotage

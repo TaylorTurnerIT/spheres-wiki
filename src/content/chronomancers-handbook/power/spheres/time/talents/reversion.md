@@ -3,6 +3,7 @@ id: "reversion"
 name: "Reversion"
 tier: advanced
 tags: []
+summary: "Spend 10 SP and maintain contact for 1 minute to let a creature retrain its last gained class level, requiring rest to regain new limited-use abilities."
 ---
 
 **Prerequisites:** Time sphere, 10th CL or higher.

@@ -4,6 +4,7 @@ name: "Alchemical Maintenance"
 className: "blacksmith"
 featureId: "blacksmith-smithing-insight"
 tags: []
+summary: "Gain Alchemy (formulae) and Armor Maintenance Kit, and expend kits to boost polish uses or lubrication armor bonuses."
 ---
 
 You gain the Alchemy sphere for the (formulae) package and must select the Armor Maintenance Kit talent with the free (formulae) talent granted by that package.

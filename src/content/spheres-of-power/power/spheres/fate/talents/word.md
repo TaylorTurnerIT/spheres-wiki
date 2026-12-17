@@ -3,6 +3,7 @@ id: "word"
 name: "Word"
 tier: base
 tags: []
+summary: "Invoke a close-range word; Hallow (1 SP, 1 min/CL) grants +1 (+1/10 CL) AC/attacks/saves and mind-control immunity vs opposed alignment."
 ---
 
 As a standard action, you may invoke a word of power, affecting a single creature within Close range.

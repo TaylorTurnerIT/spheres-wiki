@@ -3,6 +3,7 @@ id: "aura-reading"
 name: "Aura Reading"
 tier: "basic"
 tags: ["ritual", "utility"]
+summary: "Ceremony lets area allies read auras in 1 min for 1 hr; rite reads auras as a full-round action for 10 min, with 1-power boosts to health/emotion/perception."
 ---
 
 This ritual allows you to perform the read aura occult skill unlock in various ways. When performed as a ritual, its use does not count towards the normal daily limit for occult skill unlocks.

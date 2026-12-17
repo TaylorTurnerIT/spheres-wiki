@@ -3,6 +3,7 @@ id: "grant-spirit"
 name: "Grant Spirit"
 tier: basic
 tags: []
+summary: "Touch a willing target to grant a non-concentration spirit ability, or spend 1 extra SP if taken twice to affect 1+1/2 CL targets."
 ---
 
 When activating one of your spirit Nature abilities, you may touch a willing target and grant them the benefit of your (spirit) talent, rather than gaining it yourself. This can only be done with (spirit) talents that have a non-concentration duration, and requires a minimum of a standard action when granting an effect to another.

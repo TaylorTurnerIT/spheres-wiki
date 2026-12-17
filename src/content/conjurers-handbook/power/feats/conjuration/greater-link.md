@@ -4,6 +4,7 @@ name: "Greater Link"
 sphere: conjuration
 tags: []
 tier: feat
+summary: "Receive full sensory input from one companion as a full-round action, leaving you flat-footed until your next turn; counts as concentrating on the summon."
 ---
 
 **Prerequisites:** Conjuration sphere, Link.

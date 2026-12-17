@@ -4,6 +4,7 @@ name: "Swarmheart Haunts"
 archetypeId: "swarmheart"
 level: 1
 tags: []
+summary: "Unlock exclusive haunts granting +4 saves vs single-target spells, 1d2 Con poison on swarm damage, Diminutive weapon immunity at 10th, or perfect swarm flight."
 ---
 
 The swarmheart has exclusive access to the following haunts:

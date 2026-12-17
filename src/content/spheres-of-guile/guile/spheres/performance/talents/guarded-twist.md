@@ -4,6 +4,7 @@ name: "Guarded Twist"
 tier: "basic"
 tags:
   - "dance"
+summary: "Pick up, draw, sheathe, or stand without provoking when joining/maintaining, share a Perform (dance) roll vs AoOs, and gain +1 dodge AC per 6 ranks."
 ---
 
 A creature can pick up an item from the ground, retrieve a stored item, sheathe a weapon, or stand up from prone as part of the movement required to join or maintain this dance. Dancers taking the actions listed above do not provoke an attack of opportunity (including when they initially take the action to become a dancer).

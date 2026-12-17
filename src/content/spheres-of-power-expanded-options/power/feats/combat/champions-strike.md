@@ -3,6 +3,7 @@ id: "champions-strike"
 name: "Champion's Strike"
 tags: ["combat"]
 tier: feat
+summary: "Keep Arcane Strike or Imbued Strike active without an action, and boost its damage bonus by 100% per +5 BAB on single-target, single-roll attack actions."
 ---
 
 **Prerequisite:** Arcane strike or imbued strike.

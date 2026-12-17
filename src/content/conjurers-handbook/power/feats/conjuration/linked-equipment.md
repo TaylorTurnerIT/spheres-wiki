@@ -4,6 +4,7 @@ name: "Linked Equipment"
 sphere: conjuration
 tags: []
 tier: feat
+summary: "Transfer any number of your slotted magic items to one summoned companion for the summon's duration, losing their benefits yourself until it ends."
 ---
 
 **Prerequisites:** Conjuration sphere.

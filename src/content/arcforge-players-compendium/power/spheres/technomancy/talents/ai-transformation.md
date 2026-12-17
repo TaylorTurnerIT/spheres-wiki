@@ -4,6 +4,7 @@ name: "AI Transformation"
 tier: advanced
 edition: "ultimate"
 tags: []
+summary: "Takes 1 hour and 3 SP to encode a willing creature's mind into a storage device or robot (Will negates if unwilling) as a free-willed AI, ending the original mind."
 ---
 
 **Prerequisites:** Technomancy sphere, caster level 10th.

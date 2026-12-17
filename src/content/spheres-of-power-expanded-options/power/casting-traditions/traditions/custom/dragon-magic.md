@@ -13,6 +13,7 @@ boons:
   - id: bound-creature
 notes:
   - "A user of dragon magic must choose a dragon as their bound creature."
+summary: "Uses Int, Wis, or Cha with verbal and focus drawbacks, gaining Conjuration and a permanent wyrm companion."
 ---
 
 Dragons are among the most powerfully magical creatures in the world - and it's no surprise that there are those who have turned to them for power.

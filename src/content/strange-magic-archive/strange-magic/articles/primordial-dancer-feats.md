@@ -2,6 +2,7 @@
 id: primordial-dancer-feats
 name: Primordial Dancer Feats
 tags: []
+summary: "Provides feats for primordial dancers that enhance dances, lamentations, spellcasting, and healing."
 ---
 
 The following are new feats that can be selected by Primordial Dancers.

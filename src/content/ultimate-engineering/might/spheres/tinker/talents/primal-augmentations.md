@@ -3,6 +3,7 @@ id: "primal-augmentations"
 name: "Primal Augmentations"
 tier: "basic"
 tags: ["augmentation", "gizmo"]
+summary: "Craft arachnid, aquatic, ophidian, and tail prosthetics plus animal-inspired leg, natural-attack, and scent secondary functions."
 ---
 
 *You learn to create augmentations that take inspiration from animals and nature.*

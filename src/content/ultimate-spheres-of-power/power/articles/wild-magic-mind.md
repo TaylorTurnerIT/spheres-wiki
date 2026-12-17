@@ -3,6 +3,7 @@ id: "wild-magic-mind"
 name: "Mind Wild Magic Table"
 tags: 
   - "wild-magic"
+summary: "Provides a d100 table of random wild magic outcomes triggered by Mind sphere effects."
 ---
 
 Roll **1d100** on the table below when a wild magic event is triggered by a [Mind sphere](@sphere:mind) effect. See [Wild Magic](@article:wild-magic) for complete wild magic rules.

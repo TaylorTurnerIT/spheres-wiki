@@ -4,6 +4,7 @@ name: "Requested Command"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "A squadron member can spend a standard action to request aid, letting you use a single-target sphere ability on them as a free action if in range."
 ---
 
 **Prerequisites:** Squadron Commander.

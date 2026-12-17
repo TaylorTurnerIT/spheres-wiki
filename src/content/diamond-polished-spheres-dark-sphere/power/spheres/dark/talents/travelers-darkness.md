@@ -5,6 +5,7 @@ tier: basic
 tags:
   - blot
   - meld
+summary: "Open a blot passage 5 + CL feet deep (Reflex avoids falling; +1 SP for 10 ft/CL), or grant a meld to teleport close range between glooms as a move action."
 ---
 
 You gain the following options:

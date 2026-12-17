@@ -3,6 +3,7 @@ id: "sphere-diabolist"
 name: "Sphere Diabolist"
 className: "diabolist"
 tags: []
+summary: "Adapts the Pathfinder 1e diabolist prestige class to advance Spheres talent progression using Conjuration and Destruction."
 ---
 
 The sphere diabolist adapts the Pathfinder 1e diabolist prestige class to advance Spheres talent progression.

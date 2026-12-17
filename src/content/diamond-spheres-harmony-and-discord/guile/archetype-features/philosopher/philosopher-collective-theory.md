@@ -5,6 +5,7 @@ level: 4
 tags: []
 replaces:
   - advisor-shared-experience
+summary: "At 4th level, gain Study and Collaborative Understanding, share theory breakthroughs with synergized allies, and gain an extra notion once per minute."
 ---
 
 At 4th level, the philosopher gains the Study sphere as well as the Collaborative Understanding talent as bonus skill talents.

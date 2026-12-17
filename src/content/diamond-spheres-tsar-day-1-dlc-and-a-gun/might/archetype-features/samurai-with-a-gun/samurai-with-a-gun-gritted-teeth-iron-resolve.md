@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - pf1e-resolve
+summary: "Gain a Charisma-based grit pool at 1st level, spend 2 grit per resolve use, and regain grit on critical hits or kills against challenged foes."
 ---
 
 At 1st level, the samurai with a gun gains the grit class feature, as the gunslinger class feature. The samurai with a gun uses their Charisma modifier in place of their Wisdom modifier for these purposes.

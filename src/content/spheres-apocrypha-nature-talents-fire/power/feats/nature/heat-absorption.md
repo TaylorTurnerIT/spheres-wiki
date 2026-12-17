@@ -4,6 +4,7 @@ name: "Heat Absorption"
 sphere: nature
 tags: []
 tier: feat
+summary: "Whenever you would take fire damage while using Feed on Fire, heal up to your caster level instead, with excess becoming 1-hour temporary HP."
 ---
 
 **Prerequisites:** Nature Sphere, Feed on Fire, 1st caster level or higher.

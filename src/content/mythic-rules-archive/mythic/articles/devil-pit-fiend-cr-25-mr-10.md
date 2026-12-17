@@ -2,6 +2,7 @@
 id: devil-pit-fiend-cr-25-mr-10
 name: Devil, Pit Fiend (CR 25/MR 10)
 tags: []
+summary: "Statblock and special abilities for a CR 25/MR 10 mythic devil general with hellfire and fear aura."
 ---
 
 A pair of gigantic, flame-seared wings and eyes smoldering like embers give this towering devil a truly horrific appearance.

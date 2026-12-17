@@ -3,6 +3,7 @@ id: champion-medium-champion-medium-and-relic-channeler-medium
 name: Champion Medium and Relic Channeler Medium
 level: 1
 tags: []
+summary: "Lock meditative talents per relic legend when combined with relic channeler, gaining +1 talent for Archmage or Hierophant scaling every 3 levels after 1st."
 ---
 
 If a champion medium possesses the relic channeler archetype, he must always select the same talents with meditative talents when he channels a specific legend. If the champion medium can channel multiple spirits, he may select any combination of talents available to any of his spirits with meditative talents. However, the number of meditative talents gained when the champion channels either the archmage or hierophant spirits increases by 1 at 1st level, plus an additional 1 at 4th level and every 3 levels thereafter.

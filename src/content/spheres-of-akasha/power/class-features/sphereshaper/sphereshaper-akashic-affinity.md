@@ -9,6 +9,7 @@ level:
   - 13
   - 17
 tags: []
+summary: "Grants Attuned, Diversified, or Manabond Affinity at 1st level, scaling at 5th, 9th, 13th, and 17th level for attunements, veils, or MSB/MSD/spell points."
 ---
 
 At 1st level, the sphereshaper selects a specific affinity in the nature of their mnemonic channeling known as their akashic adaptation. The available abilities are:

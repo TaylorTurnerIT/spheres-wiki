@@ -3,6 +3,7 @@ id: "armor-squirm"
 name: "Armor Squirm"
 tier: "advanced"
 tags: []
+summary: "Hastily don or doff light armor as a move action, medium as a standard action, or heavy as a full-round action, or any armor during fast disguise."
 ---
 
 **Prerequisites:** Disguise 5 ranks, Escape Artist 5 ranks, Body Control sphere or Subterfuge sphere (Martial Disguise).

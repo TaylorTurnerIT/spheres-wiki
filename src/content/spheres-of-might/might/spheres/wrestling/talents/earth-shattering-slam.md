@@ -4,7 +4,7 @@ name: "Earth-Shattering Slam"
 tier: "advanced"
 tags:
   - "slam"
-
+summary: "Expend focus when dealing unarmed grapple damage as a standard action to Shatter Earth and entangle the target in the ground, ending the grapple."
 ---
 
 **Prerequisites:** Berserker sphere, Shatter Earth, Wrestling sphere, base attack bonus +6.

@@ -2,6 +2,7 @@
 id: phrenic-scourge-cr-10-mr-4
 name: Phrenic Scourge (CR 10/MR 4)
 tags: []
+summary: "Stat block for a CR 10, MR 4 mythic psionic aberration with Wisdom drain, psi-like abilities, and split form."
 ---
 
 Tendrils formed into the shape of hands and feet writhe as a pressure forms inside your mind. The creature before you whispers unintelligible noises as the willingness to fight seems to fade from your mind.

@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Improve your cuazaj lightning breath weapon to deal 1d6 damage per 2 character levels."
 ---
 
 **Prerequisites:** Draconic subtype, cuazaj lightning racial trait.

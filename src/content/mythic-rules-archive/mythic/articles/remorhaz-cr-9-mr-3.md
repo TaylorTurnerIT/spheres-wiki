@@ -2,6 +2,7 @@
 id: remorhaz-cr-9-mr-3
 name: Remorhaz (CR 9/MR 3)
 tags: []
+summary: "Stat block for a CR 9, MR 3 gargantuan giant mythic magical beast with furnace flare, fast swallow, and tunnel worm."
 ---
 
 An immense centipede-like beast erupts from the snow, rows of chitinous plates on its back glowing red-hot.

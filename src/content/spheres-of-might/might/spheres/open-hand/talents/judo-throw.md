@@ -3,7 +3,7 @@ id: "judo-throw"
 name: "Judo Throw"
 tier: "basic"
 tags: []
-
+summary: "With focus, trip without provoking as a standard action to drop the foe adjacent (in natural reach at +10 BAB), and expend focus (free) for unarmed + 1d10 per 5 over CMD."
 ---
 
 As long as you have martial focus, you may make a trip attempt as a standard action which does not provoke an attack of opportunity. If this trip attempt is successful, you may choose for the creature to land in any square adjacent to you.

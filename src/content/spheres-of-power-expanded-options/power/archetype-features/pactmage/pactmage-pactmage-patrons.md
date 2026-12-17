@@ -4,6 +4,7 @@ name: "Pactmage Patrons"
 archetypeId: "pactmage"
 level: 1
 tags: []
+summary: "Choose Celestial, Infernal, or Unspeakable Pact to unlock patron invocations at 2nd, 6th, and 14th levels augmenting forbidden lore and recovery."
 ---
 
 **Celestial Pact:** Your pact is with a good-aligned outsider, such as an angel or azata.

@@ -5,6 +5,7 @@ sphere: illusion
 dualSphere: dark
 tags: []
 tier: feat
+summary: "Create Dark sphere darkness as part of creating a figment and treat areas of your figments and glamers as within your darkness."
 ---
 
 **Prerequisites:** Dark sphere, Illusion sphere.

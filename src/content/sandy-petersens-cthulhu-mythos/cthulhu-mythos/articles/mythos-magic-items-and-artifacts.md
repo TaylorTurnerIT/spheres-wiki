@@ -2,6 +2,7 @@
 id: mythos-magic-items-and-artifacts
 name: Mythos Magic Items And Artifacts
 tags: []
+summary: "Catalog of Cthulhu Mythos magic items, minor artifacts, and major artifacts with prices and CLs."
 ---
 
 **Table: Magic Items**

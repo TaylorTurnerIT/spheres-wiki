@@ -3,6 +3,7 @@ id: "infiltration-set"
 name: "Infiltration Set"
 tier: "basic"
 tags: ["gizmo", "utility"]
+summary: "Craft auto-picks, track cleaners, obfuscation kits, trace erasers, sniping silencers, sound dampeners, and signal jammers."
 ---
 
 *You learn to craft the gizmos that assist in infiltration.*

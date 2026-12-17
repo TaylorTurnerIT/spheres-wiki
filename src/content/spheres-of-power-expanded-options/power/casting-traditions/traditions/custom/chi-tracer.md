@@ -42,6 +42,7 @@ sphereDrawbacks:
     sphere: warp
 boons:
   - id: easy-focus
+summary: "Uses Int, Wis, or Cha with two somatic drawbacks and 16 sphere-specific restrictions (mostly self or touch) for bonus sphere talents and Easy Focus."
 ---
 
 A rarer discipline than the Monastic casting tradition, monks who train their minds as well as their body and spirit have a greater endurance for performing their techniques, though their feats of mentalism now require a knowledge of an enemies' (or allies') pressure points and chi lines, giving them the ability to deliver crippling nerve pinches (or helpful chiropractic alterations) to impart their charms.

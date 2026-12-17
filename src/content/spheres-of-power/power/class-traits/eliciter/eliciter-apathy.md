@@ -3,6 +3,7 @@ id: "eliciter-apathy"
 name: "Apathy"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + Cha/day standard-action action-stealing touch (dazed/paralyzed at higher tiers, Will negates) and 1+/day immediate-action close-range daze (Will)."
 ---
 
 **Minor: Touch of Apathy (Su):** As a standard action, you may make a touch attack against a target, stealing its desire to act. The creature can only take a move action on its next turn, but can defend itself normally. Once a creature has been affected by touch of apathy, it is immune to its effects for 24 hours. You can use this ability a number of times per day equal to 3 + your Charisma modifier.

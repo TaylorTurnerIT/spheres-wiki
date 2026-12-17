@@ -4,6 +4,7 @@ name: "Venom Spitter"
 sphere: alteration
 tags: ["combat"]
 tier: feat
+summary: "Spit your poison as a ranged touch attack out to 20 feet, treating it as a contact poison."
 ---
 
 **Prerequisites:** Poison bestial trait or Alteration sphere and Serpentine Transformation or Vermin Transformation talents, or racial poison ability.

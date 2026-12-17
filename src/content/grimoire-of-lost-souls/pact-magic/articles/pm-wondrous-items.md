@@ -2,6 +2,7 @@
 id: pm-wondrous-items
 name: Pact Magic Wondrous Items
 tags: []
+summary: "Rules for occult auras and binder levels alongside fifteen pact-magic wondrous items."
 ---
 
 ## Item Descriptions
@@ -10,7 +11,7 @@ As a general rule, pact magic items follow the same rules for creation and use f
 
 **Aura:** A pact magic item emits an occult aura that baffles the untrained. A spellcaster without the Amateur Pactmaker feat or the bind spirit class feature takes a –10 penalty on her Spellcraft or Knowledge (arcana) check to identify items with an occult aura.
 
-**Binder Level:** Unlike most wondrous item with which adventurers are familiar, those for use by pactmakers rely on a binder level rather than a caster level. As noted on the [Using Pact Magic](http://spheresofpower.wikidot.com/pactmaking) page, a character's Binder Level is equal to their number of levels in classes that grant the Bind Spirit class feature, plus half their levels in other classes.
+**Binder Level:** Unlike most wondrous item with which adventurers are familiar, those for use by pactmakers rely on a binder level rather than a caster level. As noted on the [Using Pact Magic](/pact-magic/articles/pactmaking/) page, a character's Binder Level is equal to their number of levels in classes that grant the Bind Spirit class feature, plus half their levels in other classes.
 
 **Requirements:** Pact magic items function exactly as other magic items in regards to their prerequisites. You must possess the requisite item creation feat in order to craft the item. Requisites that you do not possess increases the item's crafting DC by +5 per missing requisite.
 

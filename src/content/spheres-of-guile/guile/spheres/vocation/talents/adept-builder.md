@@ -4,6 +4,7 @@ name: "Adept Builder"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Cut building material costs 10% and gain a specialty: hack constructs (standard), halve siege assembly, or situate buildings (10 min/plan, 1 leverage for 1 min)."
 ---
 
 **Specialty Skills:** Profession (architect, dungoneer, engineer, siege engineer)

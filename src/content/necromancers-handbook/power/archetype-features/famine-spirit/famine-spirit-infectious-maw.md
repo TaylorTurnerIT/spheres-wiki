@@ -7,6 +7,7 @@ replaces:
   - "shifter-lingering-transformation"
   - "shifter-enhanced-physicality-ex"
 tags: ["supernatural"]
+summary: "At 4th level, gain bite swallow whole (1d6+level cursed acid; 1 SP reanimate at 7th, digest at 13th), replacing lingering transformation and enhanced physicality."
 ---
 
 At 4th level, a famine spirit gains the swallow whole ability with his bite attack. Creatures he has swallowed take 1d6 acid damage per round + 1 per class level. Creatures who have suffered this damage come under the effects of a curse with a caster level equal to the famine spirit's class level that urges them to consume flesh; similar to starvation damage, this damage cannot be recovered until 24 hours have passed or the target spends a full-round action consuming the corpse of a creature with Intelligence 3 or higher - until then, not even magic that restores hit points heals this damage.

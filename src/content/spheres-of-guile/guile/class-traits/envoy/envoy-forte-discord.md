@@ -4,6 +4,7 @@ name: "Discord Forte"
 className: "envoy"
 featureId: "envoy-envoy-fortes"
 tags: []
+summary: "Grants Bluster forte sphere with quip DC reduction, immediate-action quips, Unsettling/Silencing Words phrases, and 20-foot negative-level aura."
 ---
 
 These envoys thrive during an argument or heated debate, and tend to give little chance for rebuttal during an impassioned tirade. Often seen as belligerent or rude, there are some envoys who argue as a way of protecting those who cannot speak for themselves.

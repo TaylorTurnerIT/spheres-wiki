@@ -4,6 +4,7 @@ name: "Luck, Combatant's"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Increases luck pool by 1 and lets you spend 1 luck to reroll critical confirmations or take no damage on a successful Reflex save for half."
 ---
 
 The technician knows how to stay one step ahead of an opponent and survive situations he should not be able to. His luck pool increases by 1, and he gains the following abilities:

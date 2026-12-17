@@ -2,6 +2,7 @@
 id: "barbarian-rage-powers"
 name: "Barbarian Rage Powers"
 tags: []
+summary: "Ultimate Spheres of Power barbarian rage powers, including the Astral Totem line."
 ---
 
 The following are new barbarian rage powers.

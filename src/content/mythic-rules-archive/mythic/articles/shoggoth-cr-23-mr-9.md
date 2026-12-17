@@ -2,6 +2,7 @@
 id: shoggoth-cr-23-mr-9
 name: Shoggoth (CR 23/MR 9)
 tags: []
+summary: "Stat block for a CR 23, MR 9 mythic mythos ooze with insidious regeneration, chilling paralysis, and dual initiative."
 ---
 
 This immense mound of black slime thunders forward, eyes and mouths and even stranger things forming in its heaving bulk.

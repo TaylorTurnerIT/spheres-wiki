@@ -3,6 +3,7 @@ id: "portal-interstice"
 name: "Portal Interstice"
 tier: advanced
 tags: []
+summary: "Connect both ends of a portal you create to a shared extradimensional room for the portal's duration at no extra SP cost."
 ---
 
 **Prerequisites:** Warp sphere (Extradimensional Room, Mass Teleport [mass], Portal (advanced), Wormhole (space)), caster level 5th.

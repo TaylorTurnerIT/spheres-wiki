@@ -2,6 +2,7 @@
 id: mohrg-cr-10-mr-4
 name: Mohrg (CR 10/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 10/MR 4 mythic skeletal undead with paralyzing tongue."
 ---
 
 A thick tangle of discolored entrails clings to this lurching skeleton's torso and winds upward to loll from its jaw like a clawed tongue.

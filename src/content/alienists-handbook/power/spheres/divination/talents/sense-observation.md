@@ -3,6 +3,7 @@ id: "sense-observation"
 name: "Sense Observation"
 tier: advanced
 tags: ["sense"]
+summary: "Spend 1 SP to detect same-plane creatures observing or thinking of you, their count, and their senses, granting secondhand knowledge for Scrying."
 ---
 **Prerequisites:** Divination sphere (Detect Scrying (sense)).
 

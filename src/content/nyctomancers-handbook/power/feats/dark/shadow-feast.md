@@ -4,6 +4,7 @@ name: "Shadow Feast"
 sphere: dark
 tags: []
 tier: feat
+summary: "Consume your own shadow as a free action once a day to gain 1 spell point per 2 points of casting ability burn, spendable only on Dark talents."
 ---
 
 **Prerequisite:** Dark sphere.

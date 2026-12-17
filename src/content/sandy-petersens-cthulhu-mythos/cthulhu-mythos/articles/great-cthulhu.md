@@ -2,6 +2,7 @@
 id: great-cthulhu
 name: Great Cthulhu
 tags: []
+summary: "Staged Elder Influence, cult details, and combat stats for the CR 21+ Great Old One of cataclysms."
 ---
 
 ## Great Cthulhu

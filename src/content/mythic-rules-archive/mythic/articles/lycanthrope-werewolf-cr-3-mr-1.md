@@ -2,6 +2,7 @@
 id: lycanthrope-werewolf-cr-3-mr-1
 name: Lycanthrope, Werewolf (CR 3/MR 1)
 tags: []
+summary: "Statblocks and special abilities for a CR 3/MR 1 mythic werewolf fighter 2 in hybrid and other forms."
 ---
 
 This muscular creature has a man's body but the snarling head and fur coat of a wolf.

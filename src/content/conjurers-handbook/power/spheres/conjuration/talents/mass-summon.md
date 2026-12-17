@@ -3,6 +3,7 @@ id: "mass-summon"
 name: "Mass Summon"
 tier: advanced
 tags: []
+summary: "Spend 1 additional SP per extra companion (paying separate summon costs) to summon multiple companions at once, each counting as a separate effect."
 ---
 
 **Prerequisites:** Conjuration sphere, Extra Companion.

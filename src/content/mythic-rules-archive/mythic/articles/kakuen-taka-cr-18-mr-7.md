@@ -2,6 +2,7 @@
 id: kakuen-taka-cr-18-mr-7
 name: Kakuen-Taka (CR 18/MR 7)
 tags: []
+summary: "Statblock and special abilities for a CR 18/MR 7 mythic Huge demonic swarm with soul splinters."
 ---
 
 **Mythic Kakuen-Taka CR 18/MR 7**

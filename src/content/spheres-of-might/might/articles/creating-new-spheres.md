@@ -2,6 +2,7 @@
 id: creating-new-spheres
 name: Creating New Spheres
 tags: []
+summary: "Design guidelines and best practices for creating new magical or martial spheres and talent kits."
 ---
 
 Sometimes, the existing spheres don't quite match the concept you want to work with. In these cases, you can create a new martial or magical sphere to focus exclusively on your concept. This page includes some general guidelines and practices to help you make spheres that better integrate with existing systems. **These guidelines are not absolutes**, because any rule can be broken with a good reason, but they should help you better understand the process of creating a new sphere. These are not official guidelines, though they were created in consultation with published writers, and should help regardless of whether you want to make things for home games or submit rules for publication.

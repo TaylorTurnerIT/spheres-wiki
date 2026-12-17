@@ -2,6 +2,7 @@
 id: seraph-prodigy-sequences
 name: Seraph Prodigy Sequences
 tags: []
+summary: "Imbue and finish sequence options for prodigies using the Veilweaving sphere and essence pools."
 ---
 
 ## Imbue Sequence

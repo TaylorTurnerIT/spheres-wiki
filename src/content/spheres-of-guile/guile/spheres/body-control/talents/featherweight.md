@@ -4,6 +4,7 @@ name: "Featherweight"
 tier: "advanced"
 tags:
   - "supernatural"
+summary: "Enhance Decrease Mass to fall 60 ft/rd safely, gain +10 ft speeds and higher jumps, walk/float on liquids, and fly 15 ft (clumsy, no Dex) holding a cloak."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Body Control sphere (Decrease Mass (exceptional)).

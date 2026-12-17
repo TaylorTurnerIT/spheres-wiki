@@ -4,6 +4,7 @@ name: "Mechanical Insight"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Unlocks mechanical options, the clockwork subtype (+2 dodge AC, winding), and Land Mine, Remote (swift action), or Timed detonator triggers."
 ---
 
 The technician unlocks special options for his inventions, as detailed under that section. He may also give his independent inventions the clockwork subtype by adding the following properties (a construct or independent invention cannot possess more than one subtype):

@@ -4,6 +4,7 @@ name: Center of Power
 incompatible:
   - focus-casting
   - galvanized
+summary: "Exposes your magic's physical origin to observers; confirmed criticals or -10 called shots daze you for 1 round and drain 1d4 SP."
 ---
 You have an obvious physical feature which is the source of your magical power. Whenever you cast, any creature observing you can clearly see that your magic originates from your center of power.
 

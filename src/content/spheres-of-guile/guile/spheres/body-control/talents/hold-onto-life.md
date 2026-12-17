@@ -6,6 +6,7 @@ tags:
   - "clarity"
   - "contemplation"
   - "control"
+summary: "Avoid stagger at 0 HP or equal nonlethal, endure death/negative energy saves, and clarity-gain Diehard and temp HP to stay at 0 HP for 1 min/rank."
 ---
 
 **Prerequisites:** Body Control sphere (Staunch Wounds).

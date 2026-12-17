@@ -4,6 +4,7 @@ name: "Improved Goggles"
 level: 5
 tags: []
 isTraitContainer: true
+summary: "Modifies eyewear with swift-action lenses (free with steam-powered insight), imposing -1 attack and Perception per improvement on others."
 ---
 
 Anyone other than the technician suffers a -1 penalty on attack rolls and Perception checks for each improvement the improved goggles possesses (if dividing this penalty in half such as via the aesthetic insight improvement, the -1 penalty alternates between Perception and attack with each improvement).

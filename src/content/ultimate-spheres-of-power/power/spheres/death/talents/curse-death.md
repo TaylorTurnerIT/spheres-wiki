@@ -3,6 +3,7 @@ id: "curse-death"
 name: Curse
 tier: basic
 tags: ["curse", "ghost-strike"]
+summary: "Spends 2 SP on a ghost strike to bestow a permanent curse (Will negates) inflicting ability/roll penalties, action loss, or custom debilities."
 ---
 
 You may spend 2 spell points to make a ghost strike that bestows a permanent curse on the target (Will negates). Curses may be removed with the Break Enchantment Life talent, rituals such as break enchantment or remove curse, wishes, upon your death, or by your choice as a free action, but otherwise cannot be dispelled.

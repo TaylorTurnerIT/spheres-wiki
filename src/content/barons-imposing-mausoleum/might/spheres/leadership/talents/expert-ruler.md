@@ -4,6 +4,7 @@ name: "Expert Ruler"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Increase your effective ability modifier for kingdom leadership roles by +1 (+1 per 6 Diplomacy ranks) and add the bonus again to Stability."
 ---
 
 **Prerequisites:** Leadership sphere ((followers) package)

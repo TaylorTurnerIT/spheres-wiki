@@ -9,6 +9,7 @@ drawbacks:
 sphereDrawbacks: []
 boons:
   - id: easy-focus
+summary: "Uses Int, Wis, or Cha with extended casting times, gaining martial elvish, Alchemy, Duelist, Trap, and move-action Easy Focus."
 ---
 
 - **Martial Training:** Equipment: Elvish Heritage

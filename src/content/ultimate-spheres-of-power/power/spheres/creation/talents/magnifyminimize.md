@@ -3,6 +3,7 @@ id: "magnifyminimize"
 name: "Magnify/Minimize"
 tier: basic
 tags: ["alter"]
+summary: "Alters an object's size by 1 category for 1 minute/CL (1 SP adds 1 + 1 per 5 CL steps), encumbering wearers or destroying tight non-magical gear."
 ---
 
 You may alter an object's size for 1 minute per caster level. When using alter you may cause any object you may affect to increase or decrease by 1 size category. This doubles or halves the object's height and width and multiplies or divides its weight by 8.

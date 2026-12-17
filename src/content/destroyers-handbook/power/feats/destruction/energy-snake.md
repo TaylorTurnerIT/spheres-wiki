@@ -4,6 +4,7 @@ name: "Energy Snake"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Spend 2 spell points instead of 1 on Energy Sphere to form a serpent that grows one 5-ft square per target damaged."
 ---
 
 **Prerequisites:** Destruction sphere, Energy Sphere

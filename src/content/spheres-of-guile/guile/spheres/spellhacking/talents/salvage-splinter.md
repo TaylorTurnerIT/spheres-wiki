@@ -3,6 +3,7 @@ id: "salvage-splinter"
 name: "Salvage Splinter"
 tier: "advanced"
 tags: []
+summary: "Spend an immediate action when a hacked effect ends early to remove your hack and apply Splinter Magic to a new target."
 ---
 
 **Prerequisites:** Associated skill 7 ranks, Spellhacking sphere (Splinter Magic).

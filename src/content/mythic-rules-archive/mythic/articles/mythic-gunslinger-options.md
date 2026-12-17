@@ -2,6 +2,7 @@
 id: mythic-gunslinger-options
 name: Mythic Gunslinger Options
 tags: []
+summary: "Seven mythic class feature options for gunslingers, improving gunsmithing, grit recovery, deeds, and firearm training."
 ---
 
 Mythic gunslingers are deadly ranged combatants and amazingly tough hombres.

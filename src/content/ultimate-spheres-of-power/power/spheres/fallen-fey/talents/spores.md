@@ -3,6 +3,7 @@ id: "spores"
 name: "Spores"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to coat weapons with anxiety spores (1 SP erupts Charisma damage and spreads fear) or hurl a 30-foot entangling fungal snare."
 ---
 
 You may activate the following abilities as fey-blessings:

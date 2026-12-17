@@ -3,6 +3,7 @@ id: "improved-after-image"
 name: "Improved After Image"
 tier: advanced
 tags: []
+summary: "Grant any target under your After Image effect 1 additional move or swift action each round for the duration."
 ---
 
 **Prerequisites:** Time sphere, After Image, CL 9th or higher.

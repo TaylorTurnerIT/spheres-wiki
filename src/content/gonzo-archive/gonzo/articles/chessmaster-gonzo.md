@@ -2,6 +2,7 @@
 id: chessmaster-gonzo
 name: Chessmaster
 tags: []
+summary: "Supernatural tactician class using Edge, Gambits, and Plots to coordinate allies and outwit foes."
 ---
 
 Chessmasters are a breed of strategists who see life as a game to be won. They are not the armored general leading from the front for the sake of great nations but egotistic tricksters whose greatest glory is a fierce personal victory over another mind as keen as theirs. They always abide by the rules of whatever game they are playing but often exploit loopholes and poor wording to find new avenues that allow them to win whatever the game is. Chessmasters are most often employed in adventuring parties as the brains of the group - coordinating their allies in battle and overcoming whatever non-combat challenges they may face.

@@ -3,6 +3,7 @@ id: "protean-mastery"
 name: "Protean Mastery"
 tier: basic
 tags: []
+summary: "Grant protean traits with shapeshift: Belated Shift (1 extra SP), swift Close Wounds, Lycanthropic Hide DR/silver, or Shift Organs fortification."
 ---
 
 You may add the following traits to your forms:

@@ -4,6 +4,7 @@ name: "Auspicious Admixture"
 sphere: destruction
 tags: ["admixture"]
 tier: feat
+summary: "When using Admixture, spend an extra spell point to replace the second blast type with a word effect you know against one damaged target."
 ---
 
 **Prerequisites:** Destruction sphere, Fate sphere, Admixture talent

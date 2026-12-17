@@ -5,7 +5,7 @@ tier: "advanced"
 tags:
   - "tactic"
   - "utility"
-
+summary: "Let allies in close range aid your skill/ability checks as an immediate action, and force creatures touching you to pass Will or shift attitude +1 step."
 ---
 
 **Prerequisites:** Warleader sphere, Diplomacy 7 ranks.

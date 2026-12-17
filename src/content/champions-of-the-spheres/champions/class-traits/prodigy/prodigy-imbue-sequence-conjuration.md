@@ -4,6 +4,7 @@ name: "Conjuration Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Boost companion aid and flanking by half sequence length as an imbue, or spend a standard action to finish by summoning 1 attacking copy per link."
 ---
 
 **Double Team (imbue):** The prodigy adds half the length of her sequence (minimum 1) to any aid another or flanking bonuses granted by her Conjuration companion.

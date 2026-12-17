@@ -3,6 +3,7 @@ id: "astral-projection"
 name: "Astral Projection"
 tier: advanced
 tags: []
+summary: "Spends 1 extra SP on Project Spirit to project indefinitely into the Astral Plane with up to 1 willing linked ally per 2 CL, tethered by a silver cord."
 ---
 
 **Prerequisites:** Death sphere, Project Spirit, 10th CL or higher.

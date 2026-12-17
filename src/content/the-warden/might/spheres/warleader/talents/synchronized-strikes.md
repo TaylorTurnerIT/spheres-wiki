@@ -4,6 +4,7 @@ name: "Synchronized Strikes"
 tier: "basic"
 tags:
   - "tactic"
+summary: "Alternating weapon hits by allies in this tactic allow the next ally's weapon hit against that foe to ignore damage reduction and hardness."
 ---
 
 When an ally within range of this tactic makes a successful weapon attack against a creature, the next successful weapon attack against that creature made by another ally within range of this tactic ignores any damage reduction or hardness the creature may possess.

@@ -3,7 +3,7 @@ id: "dimensional-pierce"
 name: "Dimensional Pierce"
 tier: "advanced"
 tags: []
-
+summary: "Subject creatures impaled by a controlled weapon to a supernatural dimensional lock effect, blocking teleportation and planar travel."
 ---
 
 **Prerequisites:** Lancer sphere, impale ability, base attack bonus +15.

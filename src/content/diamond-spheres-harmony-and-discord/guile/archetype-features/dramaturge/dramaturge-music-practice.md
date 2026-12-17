@@ -5,6 +5,7 @@ level: 2
 tags: []
 alters:
   - advisor-rigorous-teacher
+summary: "Restrict rigorous teacher to Artistry and Perform (+2 max bonus) and let taught allies substitute chosen Perform skills for related skills."
 ---
 
 At 2nd level, the dramaturge's rigorous teacher ability only applies to Artistry and Perform checks, although the maximum bonus that he can grant increases by 2.

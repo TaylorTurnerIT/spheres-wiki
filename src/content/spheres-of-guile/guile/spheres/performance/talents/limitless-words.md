@@ -4,6 +4,7 @@ name: "Limitless Words"
 tier: "advanced"
 tags:
   - "supernatural"
+summary: "Remove language-dependence from lyrics and allow verbal or visual components; take twice at 10 ranks for component-free telepathic lyrics."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Performance sphere (lyric) package.

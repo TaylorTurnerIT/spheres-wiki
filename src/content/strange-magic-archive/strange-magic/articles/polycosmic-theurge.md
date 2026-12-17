@@ -2,6 +2,7 @@
 id: polycosmic-theurge
 name: Polycosmic Theurge
 tags: []
+summary: "Details the polycosmic theurge prestige class, advancing both ethermagic and truemagic progression together."
 ---
 
 **Role:** The polycosmic theurge is a powerful addition to any adventuring party. With access to two brands of exotic magic that each cover a broader range of possibilities than the universe itself, the polycosmic theurge can, by definition, overcome any obstacle.

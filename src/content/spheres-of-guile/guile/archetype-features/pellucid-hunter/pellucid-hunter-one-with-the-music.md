@@ -6,6 +6,7 @@ level: 17
 replaces:
   - pf1e-one-with-the-wild
 tags: []
+summary: "Grants +4 insight on auditory/sonic/language saves and deafened/fascinated immunity at 17th level within 60 feet of companion (shared at 19th)."
 ---
 
 At 17th level, the pellucid hunter gains a +4 insight bonus on saving throws against auditory, sonic, and language-dependent effects, and she is immune to the deafened and fascinated conditions. This ability only functions when her animal companion is within 60 feet.

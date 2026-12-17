@@ -7,6 +7,7 @@ replaces:
   - pf1e-eidolon-from-the-sphere-summoner-archetype
 tags:
   - supernatural
+summary: "Store 2 captured souls (+1 per 5 levels) acting as Conjuration companions with bonus (form) talents and -1 SP summon cost."
 ---
 
 Through arcane ritual or strange phenomena, soul binders have the unnatural ability to store lesser souls within his own soul, and may call them forth to do his bidding. The soul binder can hold a maximum of two captured souls within his soul repository at one time (including those gained through talents), plus an additional soul for every 5 summoner levels he possesses.

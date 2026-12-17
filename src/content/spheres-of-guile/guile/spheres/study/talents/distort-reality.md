@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "research"
   - "theory"
+summary: "Research a non-artifact magic item (CL <=ranks-4) or spell (level <=ranks/2-3) and spend notions to cast or materialize it for 1 round/notion."
 ---
 
 **Prerequisites:** Knowledge (arcana, religion, or planes) 10 ranks, Study sphere.

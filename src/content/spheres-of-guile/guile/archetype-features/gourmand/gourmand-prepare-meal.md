@@ -8,6 +8,7 @@ replaces:
   - opportune-stalker
 alters:
   - forage
+summary: "Prepare an appetizer (normal forage) and a combat-buff main (Hearty Soup, Nature's Medley, Seafood Platter, or Tender Steak) scaling every 5 levels."
 ---
 
 A gourmand has developed a large set of skills that they use in their meal preparation. At 1st level, when preparing a meal using their forage ability, the gourmand instead prepares a single appetizer and main. Abilities that affect the forage ability only affect appetizers, no other dishes within a meal.

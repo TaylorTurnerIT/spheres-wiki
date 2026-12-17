@@ -2,6 +2,7 @@
 id: mythic-psionic-powers-n-s
 name: Mythic Psionic Powers (N-S)
 tags: []
+summary: "Alphabetical list of mythic psionic powers from N to S with enhanced base effects and augmented mythic options."
 ---
 
 ## Natural Healing

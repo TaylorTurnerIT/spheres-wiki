@@ -3,6 +3,7 @@ id: "kingking-noble-faction-ex"
 name: "Noble Faction (Ex)"
 featureId: "kingking-realm-ability"
 tags: ["extraordinary"]
+summary: "Grants Faction sphere, 1 utility talent, and treats your realm as a faction with local presence; may be taken multiple times for talents and faction types."
 ---
 
 The kingking gains the Faction sphere (*Spheres of Guile*) as a bonus sphere and one Faction sphere [utility] talent as a bonus talent.

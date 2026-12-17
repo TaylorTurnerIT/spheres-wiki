@@ -4,6 +4,7 @@ name: "Tech Sphere Specialization"
 className: "conscript"
 featureId: "conscript-list-of-sphere-specializations"
 tags: []
+summary: "Increase max charge pool by practitioner mod at 3rd, increase prepared gadgets by practitioner mod at 8th, and craft 1 self-charging permanent gadget at 20th."
 ---
 
 **Tech Specialization (Ex):** Starting at 3rd level, increase the conscript's maximum charge pool size by his practitioner ability modifier.

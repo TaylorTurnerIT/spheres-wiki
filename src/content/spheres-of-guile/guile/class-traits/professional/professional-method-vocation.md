@@ -4,6 +4,7 @@ name: "Vocation"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain a Vocation talent, +1 skill leverage per method ability, full BAB with trade weapons, leverage take-15, 1-step faster skills, and penalty reduction."
 ---
 
 The professional hones her skills to perfection.

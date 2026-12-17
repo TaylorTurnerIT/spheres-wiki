@@ -3,6 +3,7 @@ id: "advisor-performance-tailored-advice"
 name: "Performance (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Increases entertain numerical benefits by 1 in your base, prevents allies from becoming distracted by undermined foes, and grants +4 circumstance to Perform."
 ---
 
 **Base of Operations:** Whenever a creature within the advisor’s base of operations uses the entertain skill use, any numerical benefits granted by the skill use increase by 1.

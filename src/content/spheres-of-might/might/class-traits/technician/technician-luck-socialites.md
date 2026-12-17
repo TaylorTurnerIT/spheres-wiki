@@ -4,6 +4,7 @@ name: "Luck, Socialite's"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Increases luck pool by 1 and lets you spend 1 luck to reroll Diplomacy/Intimidate or deal double weapon damage to flat-footed Friendly+ targets."
 ---
 
 People are like machines, and can be manipulated just as easily. The technician's luck pool increases by 1, and he gains the following abilities:

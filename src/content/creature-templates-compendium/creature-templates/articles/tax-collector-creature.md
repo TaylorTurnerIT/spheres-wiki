@@ -2,6 +2,7 @@
 id: tax-collector-creature
 name: Tax Collector Creature (CR +2)
 tags: []
+summary: "CR +2 acquired undead template for slain customs officials that continue collecting from beyond the grave."
 ---
 
 Public servant, avaricious private agent, or cruel servant of a tyrant, wrath against the tax collector is a force unto itself that can lead to murder. When a customs official is slain sometimes a unique revenant spirit is created. Tax collector creatures are transparent and often bear the uniform of the office they served in life regardless of how they died; the spectral remains of what they have collected floating along behind them as they continue to collect from beyond the grave.

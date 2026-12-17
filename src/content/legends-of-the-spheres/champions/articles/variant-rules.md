@@ -2,6 +2,7 @@
 id: "variant-rules"
 name: "Variant Rules"
 tags: []
+summary: "Campaign variant rules for skill ranks, talent progression, comfort, ley lines, high-magic economies, and levels past 20."
 ---
 
 The following are some variant rules which can be utilized in your campaign, allowing players and GMs to better customize their characters, worlds, and magical functions.

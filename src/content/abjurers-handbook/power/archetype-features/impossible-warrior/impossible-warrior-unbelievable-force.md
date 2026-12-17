@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-bonus-feat
+summary: "Dispels up to 1d4 effects per improbable strike at 14th level and allows dispelling standing magic effects, illusions, or summoned creatures via melee hit."
 ---
 
 At 14th level, when the impossible warrior uses improbable strike against a creature or object, he may dispel up to 1d4 effects on the target. He may name any number of effects (after having rolled to determine how many effects he will dispel) and leave the rest to be determined randomly or to have not further effects dispelled.

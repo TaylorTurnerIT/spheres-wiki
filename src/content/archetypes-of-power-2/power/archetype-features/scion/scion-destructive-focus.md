@@ -7,6 +7,7 @@ replaces:
   - pf1e-elemental-focus
 tags:
   - supernatural
+summary: "Grants Destruction sphere with full caster level, a blast type talent, and a linked element's basic utility wild talent, replacing elemental focus."
 ---
 
 A scion gains the Destruction sphere as a bonus magic talent and treats her class level as her caster level for this sphere. This stacks normally with caster levels gained from other sources.

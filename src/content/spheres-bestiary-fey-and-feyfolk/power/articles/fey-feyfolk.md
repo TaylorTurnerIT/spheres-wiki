@@ -2,6 +2,7 @@
 id: fey-feyfolk
 name: Fey & Feyfolk
 tags: []
+summary: "Bestiary collection of Spheres-powered fey creatures, including bakemono, gremlins, jogoah, kappa, and sluagh horde."
 ---
 
 ## Spheres Bestiary: Fey and Feyfolk

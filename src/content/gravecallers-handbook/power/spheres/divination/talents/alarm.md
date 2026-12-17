@@ -3,6 +3,7 @@ id: "alarm"
 name: "Alarm"
 tier: basic
 tags: ["utility"]
+summary: "Spend 1 extra SP when divining to place an immobile 10 min/CL sensor (2 extra SP: 1 hr/CL) with optional audible alarm, 1-mile mental ping, or password."
 ---
 When you divine, instead of concentrating on the effect, you may spend an additional spell point to create an immobile sensor within your Divination sphere range which lasts for 10 minutes per caster level or 1 hour per caster level if you spend an additional spell point. This sensor can be detected as though it were a scrying sensor (Perception DC 20 + caster level) and dispelled.
 

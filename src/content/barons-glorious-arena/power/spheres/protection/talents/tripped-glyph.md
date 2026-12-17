@@ -3,6 +3,7 @@ id: "tripped-glyph"
 name: "Tripped Glyph"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP when creating a ward to infuse a glyph that triggers centered on any creature saving against or damaging the ward."
 ---
 
 **Prerequisites:** Protection Sphere (Glyph, Rapid Glyph (advanced))

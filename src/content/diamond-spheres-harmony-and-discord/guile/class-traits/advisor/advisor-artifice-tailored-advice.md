@@ -3,6 +3,7 @@ id: "advisor-artifice-tailored-advice"
 name: "Artifice (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Doubles mundane crafting progress and speeds magic crafting in your base, while letting allies ignore 3+ of an undermined foe's armor/shield AC and hardness."
 ---
 
 **Base of Operations:** Whenever a creature devotes adventuring time when creating a magical item within the base of operations, it nets the full hours worth of work, instead of half. Additionally, creatures that craft mundane items within the base of operations can multiply their check result by 2 when counting their progress–this stacks with the multiplier from the Confident Craftsmanship Artifice sphere talent.

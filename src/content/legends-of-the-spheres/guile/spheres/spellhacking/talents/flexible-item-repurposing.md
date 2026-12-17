@@ -3,7 +3,7 @@ id: "flexible-item-repurposing"
 name: "Flexible Item Repurposing"
 tier: "basic"
 tags: []
-
+summary: "Choose 1 school or sphere (+1 per 5 ranks) and unlock specific spells or non-advanced talents to cast via Repurpose Activated Item."
 ---
 
 **Prerequisites:** Spellhacking sphere (Repurpose Activated Item).

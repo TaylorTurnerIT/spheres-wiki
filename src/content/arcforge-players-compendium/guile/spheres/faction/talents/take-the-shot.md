@@ -4,7 +4,7 @@ name: "Take The Shot"
 tier: "advanced"
 tags:
   - "plan"
-
+summary: "Spend 3 authorizations as a plan to reveal a warden retainer within long range with weapon drawn, letting them immediately take one standard action."
 ---
 
 **Prerequisites:** Faction sphere (Armed Retainer (retainer), Logistical Genius  (plan)).

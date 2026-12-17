@@ -4,6 +4,7 @@ name: Pooka
 archetypeId: grinning-brigand
 level: 1
 tags: []
+summary: "Defines the CR 2 Tiny fey pooka stat block with 30 ft speed, 60 ft good fly, DR 5/cold iron or silver, SR 13, fast healing 2, and spell-like abilities."
 ---
 
 This creature combines the features of a sprightly girl and a black rabbit. A wicked, whimsical grin gleams on her face.

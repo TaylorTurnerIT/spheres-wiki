@@ -2,6 +2,7 @@
 id: blast-manifestations
 name: Blast Manifestations
 tags: []
+summary: "Lists level 1 through 6 blast etherheart manifestations that shape, alter damage types, and add debuffs to ether blasts."
 ---
 
 **Creator's Note:** Most manifestations are compatible with both lesser and greater blast etherhearts, while a few are greater blast only. If it looks too good to be true, double-check the etherheart restriction line. It just might be the case!

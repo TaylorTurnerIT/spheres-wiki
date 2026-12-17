@@ -3,6 +3,7 @@ id: "striker-tension"
 name: "Tension (Ex)"
 level: [1, 2, 4, 5, 7, 10, 11, 13, 16, 17, 19, 20]
 tags: []
+summary: "Builds combat tension up to Con modifier + 1 per 3 levels (min 1) from unarmed hits/maneuvers, taking damage, or moving 10+ feet, resetting after 1 minute out."
 ---
 
 A striker is at home in battle, thriving on the raw energy of combat to fuel her attacks. A striker begins the day with no tension, but can gain tension in the following ways (a striker cannot gain tension from each of these more than once per round and a striker must be in combat to gain tension):

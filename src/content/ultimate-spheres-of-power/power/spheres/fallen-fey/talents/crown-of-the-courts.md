@@ -3,6 +3,7 @@ id: "crown-of-the-courts"
 name: "Crown Of The Courts"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Conjures a court crown that bars aligned fey from attacking you for 1 minute (Will negates) and shakes non-aligned fey within 30 feet."
 ---
 
 You conjure and don a crown representing a chosen court, usually seelie or unseelie (though others may be available depending on setting), gaining an aura of authority over the fey.

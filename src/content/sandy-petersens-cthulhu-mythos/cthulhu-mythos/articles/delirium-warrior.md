@@ -2,6 +2,7 @@
 id: delirium-warrior
 name: Delirium Warrior (Barbarian Archetype)
 tags: []
+summary: "Barbarian archetype that channels madness and dread instead of rage into physical combat might."
 ---
 
 Unlike their cousins who are beholden to reckless rage, barbarians of the Mythos revel in insanity and frenzy. This following archetype is available to any barbarian.

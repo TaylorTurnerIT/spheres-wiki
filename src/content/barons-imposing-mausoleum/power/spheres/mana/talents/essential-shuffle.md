@@ -3,6 +3,7 @@ id: "essential-shuffle"
 name: "Essential Shuffle"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP to keep Shuffle centered on you, and gain Genesis Rewiring (override creature types) and Schematic Rewiring (swap magic and tech)."
 ---
 
 **Prerequisites:** Mana Sphere

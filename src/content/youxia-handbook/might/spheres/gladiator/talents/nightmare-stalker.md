@@ -4,6 +4,7 @@ name: "Nightmare Stalker"
 tier: "advanced"
 tags:
   - "demoralization"
+summary: "Move action: expend martial focus to teleport adjacent to a creature within line of sight that you have demoralized."
 ---
 
 **Prerequisites:** Intimidate 7 ranks, Gladiator sphere.

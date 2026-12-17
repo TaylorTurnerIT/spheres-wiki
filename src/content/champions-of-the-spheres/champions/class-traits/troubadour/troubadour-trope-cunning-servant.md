@@ -4,6 +4,7 @@ name: "Cunning Servant Trope"
 className: "troubadour"
 featureId: "troubadour-method-acting"
 tags: []
+summary: "Gain Int + 1/2 level inspiration (+1d4 skills free, 2 pts attacks/immediate saves), or a bonus sphere at level + 1 ranks using leverage."
 ---
 
 The cunning servant is the only sane creature in a sea of fools. While the protagonists are getting themselves into all sorts of trouble, the cunning servant is the one who always sees through their self-inflicted problems and finds the route to the best resolution. While the plot rarely involves the cunning servant directly, the resolution only comes about because of the cunning servant's well-timed aid.

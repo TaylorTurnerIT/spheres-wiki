@@ -4,6 +4,7 @@ name: "Expert Socialite"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Upgrade Adept Socialite: swift charm wink (Will negates, 1 hr/rank), 1-leverage (+1/use) game reroll, or leverage-free tavern services, gossip, and moderate pardons."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Socialite (specialty)), Profession (courtesan, innkeeper, or gambler) 5 ranks.

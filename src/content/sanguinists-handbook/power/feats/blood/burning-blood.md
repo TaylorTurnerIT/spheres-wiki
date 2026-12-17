@@ -4,6 +4,7 @@ name: "Burning Blood"
 sphere: blood
 tags: []
 tier: feat
+summary: "Splash 1 fire/HD (Ref negates) when critically hit in melee, spend a swift action to grant weapons flaming, and add 1 fire/HD to hemokinesis."
 ---
 
 **Prerequisites:** Blood sphere, ability to cast any sphere effect, spell, or spell-like ability with the [fire] descriptor. You may not take this feat if you possess the Acid Blood feat.

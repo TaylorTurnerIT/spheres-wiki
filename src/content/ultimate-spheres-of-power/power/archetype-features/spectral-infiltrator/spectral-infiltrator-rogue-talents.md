@@ -3,6 +3,7 @@ id: spectral-infiltrator-rogue-talents
 name: Rogue Talents
 level: 1
 tags: []
+summary: "Adds Extra Ghostwalk, Madness, Possess Trap (8th), and Touch of Corruption (1d6/level Fort half) to available rogue talents."
 ---
 
 A spectral infiltrator can choose from the following rogue talents in addition to those available to all rogues:

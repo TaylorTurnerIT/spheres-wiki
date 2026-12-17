@@ -3,6 +3,7 @@ id: "blessingblight-versatility"
 name: "Blessing/Blight Versatility"
 tags: ["channeling"]
 tier: feat
+summary: "Gain the ability to apply both blessings and blights, treating your soul weaver level as 2 lower when using the newly gained type."
 ---
 
 **Prerequisites:** Blessing/Blight class feature, Channel Energy class feature, Versatile Channeler.

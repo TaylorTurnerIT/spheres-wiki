@@ -3,6 +3,7 @@ id: "regenerating-companion"
 name: "Regenerating Companion"
 tier: advanced
 tags: ["form"]
+summary: "Convert your companion's fast healing to regeneration (preventing 0-hp dismissal) bypassed by 2 chosen damage types it lacks permanent immunity/res to."
 ---
 
 **Prerequisites:** Conjuration sphere, Natural Aspect (fast healing option), 10th CL

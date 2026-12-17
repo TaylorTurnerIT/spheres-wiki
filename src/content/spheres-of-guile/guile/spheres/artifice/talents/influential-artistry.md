@@ -6,6 +6,7 @@ tags:
   - "flourish"
   - "artwork"
   - "utility"
+summary: "Apply a 1-day impressive display of skill to artwork engagers, and gain Review (1-week Will attitude shift) and Thought-Provoking (anti-deception/illusion) artworks."
 ---
 
 You can choose to have creatures that engage with your artworks be treated as if you had performed an impressive display of skill against them with a check result equal to 10 + your package’s associated skill modifier; this condition lasts for 1 day on a success.

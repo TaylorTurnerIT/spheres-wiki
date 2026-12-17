@@ -5,6 +5,7 @@ spheres:
   - war
 grants:
   - id: tribal-mark
+summary: "You cannot create totems, though you can still apply totem effects through enhancements using the Tribal Mark feat."
 ---
 You may not create totems, although you can still apply the effects of totems through enhancements from the Tribal Mark feat. 
 

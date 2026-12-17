@@ -2,6 +2,7 @@
 id: triggerman
 name: Triggerman
 tags: []
+summary: "Details the triggerman base class, a firearm specialist using focused firearms, moxie talents, and techniques."
 ---
 
 Being at the forefront of anything is dangerous. Conjurers who push the boundaries of summoning are wont to become an eldritch abomination's lunch, alchemists have a horrible tendency not to have eyebrows, and master abjurers generally need to break out of their newest magical cages dozens of times before casting it quits carrying the inherent risk of hilarious and tactically-suicidal backfires. All of this risk, however, is risk attached to something with centuries - millennia, in some cases of documented research and experimentation. What, then, happens when something brand new comes to the fore?

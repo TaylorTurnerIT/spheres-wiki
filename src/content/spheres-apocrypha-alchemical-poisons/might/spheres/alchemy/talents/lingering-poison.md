@@ -3,6 +3,7 @@ id: "lingering-poison"
 name: "Lingering Poison"
 tier: "basic"
 tags: []
+summary: "Extend poison potency by modifier rounds; expend focus on creation for repeat saves after success or lingering inhaled clouds."
 ---
 
 Your poisons remain potent by an additional number of rounds equal to your practitioner modifier. You can expend martial focus when you create a poison with one of the following additional effects:

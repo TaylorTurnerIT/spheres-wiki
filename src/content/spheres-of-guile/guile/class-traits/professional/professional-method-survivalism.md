@@ -4,6 +4,7 @@ name: "Survivalism"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain Survivalism as a bonus sphere with level+1 ranks, faster dredging, leverage take-20/take-15-or-20 checks, environmental reduction, and universal talismans."
 ---
 
 The professional knows how to thrive in the wilderness, and is often a trapper, guide, or someone who is generally savvy with improvising for survival.

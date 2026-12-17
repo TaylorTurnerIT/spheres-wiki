@@ -2,6 +2,7 @@
 id: etherbomber
 name: Etherbomber (Archetype)
 tags: []
+summary: "Describes the etherbomber etherslinger archetype, specializing in thrown weapons and explosive ether charges."
 ---
 
 ## Class Features

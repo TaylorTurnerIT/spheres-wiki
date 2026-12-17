@@ -8,6 +8,7 @@ replaces:
   - pf1e-favored-terrain
   - pf1e-camouflage
   - pf1e-hide-in-plain-sight
+summary: "At 3rd level, gain scaling dim-light Stealth/init, darkvision, and 1 SP AoE fear at 8th (Will), replacing favored terrain, camouflage, and hide in plain sight."
 ---
 
 At 3rd level, a jikininki gains a +2 bonus to initiative and Stealth checks in areas of dim light or darkness.

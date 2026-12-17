@@ -2,6 +2,7 @@
 id: herald-of-the-void
 name: Herald Of The Void (Archetype)
 tags: []
+summary: "Covers the herald of the void ethermancer archetype, gaining access to optional once-per-day greater manifestations."
 ---
 
 **Note:** The herald of the void uses the optional greater manifestations system.

@@ -3,6 +3,7 @@ id: "kingking-defense-contracting"
 name: "Defense Contracting"
 featureId: "kingking-realm-ability"
 tags: []
+summary: "Increases cover bonuses by +1, grants +2+1/5 levels CMD/forced-movement saves while in cover or total defense, and halves fort/watchtower/repair BP costs."
 ---
 
 *There is no greater safety than fine infrastructure.*

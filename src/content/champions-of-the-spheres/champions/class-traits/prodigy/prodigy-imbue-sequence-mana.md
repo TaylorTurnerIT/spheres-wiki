@@ -4,6 +4,7 @@ name: "Mana Imbue Sequence"
 className: "prodigy"
 featureId: "prodigy-imbue-sequence"
 tags: []
+summary: "Apply a free amp or inflict dissonance points on attacks as an imbue, or spend a 3-link attack finisher for 1d8/point damage (Fortitude negates; 7+ drains SP)."
 ---
 
 **Amped Up (imbue):** The prodigy selects a single (amp) she possesses that does not require spell points. All magic sphere effects she creates count as if they were amplified by that (amp). The sphere effect must still otherwise be eligible to be affected by the (amp), otherwise it is not affected.

@@ -2,6 +2,7 @@
 id: devil-fury-cr-10-mr-4
 name: Devil, Fury (CR 10/MR 4)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 10/MR 4 mythic flying erinyes devil with bow and rope."
 ---
 
 Some calamity has befallen this angelic warrior. Wings stained black shear the air as her merciless eyes search for a target.

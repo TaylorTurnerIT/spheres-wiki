@@ -3,6 +3,7 @@ id: "wraith-path-of-the-ancestor"
 name: "Path of the Ancestor"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Redirect up to half a willing host's damage as a free action and target it with self-only effects, plus grant 1 (Improved) or 2 (Greater) aegises at -1 SP each."
 ---
 
 Rather than a malevolent controller, an ancestor protects those he is attached to.

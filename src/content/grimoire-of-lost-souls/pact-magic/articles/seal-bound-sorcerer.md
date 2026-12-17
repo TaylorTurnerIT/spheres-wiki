@@ -2,6 +2,7 @@
 id: seal-bound-sorcerer
 name: Seal-Bound Sorcerer (Sorcerer Archetype)
 tags: []
+summary: "Sorcerer archetype that gains constellation-restricted pact magic binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A seal-bound sorcerer may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the seal-bound sorcerer must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A soul-bound sorcerer begins play having completed all four Knowledge Tasks for one 1st-level spirit of her choice that belongs to her chosen constellation (see tunneled lore below).

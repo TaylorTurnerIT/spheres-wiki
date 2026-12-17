@@ -2,6 +2,7 @@
 id: jade-traits
 name: Jade Traits
 tags: []
+summary: "Eastern zodiac birth sign character traits with five-element permutations alongside Hero Point rules."
 ---
 
 ## Zodiac Signs (Traits)

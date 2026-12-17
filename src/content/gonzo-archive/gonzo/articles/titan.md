@@ -2,6 +2,7 @@
 id: titan
 name: Titan
 tags: []
+summary: "Architect archetype with fighter base attack progression that melds mechanical towers directly onto its own body."
 ---
 
 Walking war engines, titans are mechanical tinkerers who replace parts of their own body to become a living weapon. Like architects they learn to master towers, but only as a way to augment their own physical form.

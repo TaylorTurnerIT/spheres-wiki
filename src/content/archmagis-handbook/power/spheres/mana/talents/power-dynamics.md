@@ -3,6 +3,7 @@ id: "power-dynamics"
 name: "Power Dynamics"
 tier: basic
 tags: ["amp", "manipulation"]
+summary: "Gain 3 (amp) options: raise minimum damage/healing dice (+1 SP at CL 20+), spend 1 SP to trade 25-50% damage for self-healing, or split single-target damage."
 ---
 You can alter the intensity of magic.
 

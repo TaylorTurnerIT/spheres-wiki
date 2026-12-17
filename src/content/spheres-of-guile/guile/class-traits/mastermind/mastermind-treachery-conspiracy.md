@@ -3,6 +3,7 @@ id: "mastermind-treachery-conspiracy"
 name: "Treachery Conspiracy"
 featureId: "mastermind-conspiracy"
 tags: []
+summary: "Uses Bluff to expose vulnerability as a swift action after lying, creates diversions that provoke attacks of opportunity, and turns foes hostile (Will negates)."
 ---
 
 The mastermind knows all there is to know about bending the truth and convincing others of what they need to believe. Treachery masterminds are notorious as the ideological shields of shadowy authority figures, but other masterminds of this conspiracy are seditionists fighting well-entrenched tyrants, recruiters to unpopular causes (which might be truly noble or not), or smooth charlatans working to part greedy aristocrats from their hoarded wealth.

@@ -6,6 +6,7 @@ dualSphere: war
 tags:
   - dual-sphere
 tier: feat
+summary: "Gain three abilities: totems count as glooms, allies within your gloom can spend momentum, and your rallies can carry a cloak's effects."
 ---
 
 *Noble wars are fought in the light of day. Winning wars are fought beneath the cloak of night.*  

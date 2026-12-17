@@ -3,6 +3,7 @@ id: "randomized-planeshift"
 name: "Randomized Planeshift"
 tier: advanced
 tags: []
+summary: "Send teleported non-native creatures to a random plane once per 24 hours, or apply random planeshifting to your planar zones or portals."
 ---
 
 **Prerequisites:** Warp sphere (Unseeing Teleport), caster level 5th.

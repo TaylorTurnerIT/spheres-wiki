@@ -3,6 +3,7 @@ id: "temporal-projection"
 name: "Temporal Projection"
 tier: advanced
 tags: []
+summary: "Spends 2 extra SP (5 total) with Astral Travel to project into alternate timelines, with optional timeline targeting or self-possession via other talents."
 ---
 
 **Prerequisites:** Death sphere (Astral Projection (advanced), Astral Travel (advanced), Project Spirit (advanced)), Time sphere, caster level 20th.

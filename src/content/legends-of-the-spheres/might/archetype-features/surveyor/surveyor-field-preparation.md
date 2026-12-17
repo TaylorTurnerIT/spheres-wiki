@@ -5,6 +5,7 @@ level: 2
 tags: []
 replaces:
   - scholar-flashbangs
+summary: "Gain Detailed Charting at 2nd level (move action at 5th), combining area impositions and expending focus to apply explosive impositions on attacks."
 ---
 
 At 2nd level, the surveyor gains Detailed Charting as a bonus feat.

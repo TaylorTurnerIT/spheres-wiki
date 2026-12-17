@@ -3,6 +3,7 @@ id: shadow-stash
 name: Shadow Stash
 tier: basic
 tags: []
+summary: "Store up to 20 pounds/CL of objects in your shadow as a move action (1 SP augment for free or immediate action retrieval), immune to normal theft."
 ---
 
 You gain the *shadow stash* sphere ability.

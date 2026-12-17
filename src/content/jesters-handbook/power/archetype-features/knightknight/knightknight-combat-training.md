@@ -9,6 +9,7 @@ replaces:
   - mageknight-spell-pool
   - mageknight-magic-talents
 tags: []
+summary: "Replaces spherecasting with Adept combatant progression using Int, Wis, or Cha, converting mageknight magic talents into combat talents."
 ---
 
 A knightknight may combine combat spheres and talents to create powerful martial techniques. Knightknights are considered Adept combatants and use their choice of Intelligence, Wisdom, or Charisma as their practitioner modifier.

@@ -3,6 +3,7 @@ id: "sphere-witch-patron-magic"
 name: "Patron Magic"
 level: 1
 tags: []
+summary: "Gain a bonus magic talent from your patron's associated sphere at 1st level and every odd level thereafter."
 ---
 
 A sphere witch does not gain bonus spells from her patron. Instead, she gains a bonus magic talent at 1st level and every odd level thereafter chosen from the sphere associated with her patron. The list of patrons and their associated spheres is detailed below:

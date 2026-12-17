@@ -3,6 +3,7 @@ id: "effortless-telekinesis"
 name: "Effortless Telekinesis"
 tier: advanced
 tags: []
+summary: "Extend the duration of Sustained Force to 1 hour per CL instead of 1 minute per CL."
 ---
 
 **Prerequisites:** Telekinesis sphere, 10th CL or higher.

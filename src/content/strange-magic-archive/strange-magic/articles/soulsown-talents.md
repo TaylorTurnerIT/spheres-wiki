@@ -2,6 +2,7 @@
 id: soulsown-talents
 name: Soulsown Talents
 tags: []
+summary: "Catalogs soulsown talents and totem talents that customize a reaper's bound spirit abilities."
 ---
 
 <details>

@@ -3,6 +3,7 @@ id: "boosted-shuffle"
 name: "Boosted Shuffle"
 tier: advanced
 tags: ["amp", "manipulation"]
+summary: "Spend 1 SP as an (amp) to apply a Shuffle exclusively to the amplified sphere effect for its duration, taking effect before the cast resolves."
 ---
 **Prerequisites:** Mana sphere, caster level 1st.
 

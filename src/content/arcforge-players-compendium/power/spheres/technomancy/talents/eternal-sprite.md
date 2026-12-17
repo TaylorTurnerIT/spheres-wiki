@@ -4,6 +4,7 @@ name: "Eternal Sprite"
 tier: advanced
 edition: "ultimate"
 tags: []
+summary: "Spends 2 SP when creating a sprite to increase its duration to permanent."
 ---
 
 **Prerequisites:** Technomancy sphere (Lingering Sprite), caster level 10th.

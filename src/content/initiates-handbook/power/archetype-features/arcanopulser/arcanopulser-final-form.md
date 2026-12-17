@@ -8,6 +8,7 @@ replaces:
   - elementalist-energy-body
 tags:
   - supernatural
+summary: "Choose either Zenith Form (free, indefinite off-turn ascension at 0 SP) or Ultracognition (gain all pathway benefits when ascended)."
 ---
 
 The arcanopulser reaches the peak efficacy of his training. He must make a decision, and choose one of the following abilities:

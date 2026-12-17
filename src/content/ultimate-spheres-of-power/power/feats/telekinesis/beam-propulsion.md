@@ -5,7 +5,7 @@ sphere: telekinesis
 dualSphere: light
 tier: feat
 
-summary: "You can simultaneously lift a target with telekinesis when making it glow with the Light sphere by increasing the casting time, allowing you to maintain both effects with a single concentration action."
+summary: "Increase the casting time when making a target glow to also lift it with telekinesis, maintaining both effects with a single concentration action."
 ---
 
 **Prerequisites:** Light sphere, Telekinesis sphere.

@@ -3,6 +3,7 @@ id: "limitless-preparation"
 name: "Limitless Preparation"
 tier: "advanced"
 tags: []
+summary: "Make refined components and dredged areas enhanced by Efficient Preparation last indefinitely."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Survivalism sphere (Efficient Preparation).

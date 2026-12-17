@@ -3,6 +3,7 @@ id: "kinetic-field"
 name: "Kinetic Field"
 tier: basic
 tags: []
+summary: "Spend 1 SP for a 10-ft (+5 ft per 5 CL) radius field creating friction terrain, catching projectiles, or pushing targets; second pick alters shape."
 ---
 
 You may spend a spell point to apply your telekinesis as kinetic energy across an area instead of directly onto targets. This fills an area with a radius of up to 10 feet + 5 feet per five caster levels with kinetic energy, which manifests in one of the following ways, each of which may be made into a Sustained Force.

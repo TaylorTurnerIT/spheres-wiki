@@ -3,6 +3,7 @@ id: "incanter-familiar-1-2-specialization-points"
 name: "Familiar (1-2 specialization points)"
 tags: []
 featureId: "incanter-incanter-specializations"
+summary: "Gain a wizard familiar (1 pt), or spend 2 pts for a Fey Servant (fey animal, DR/cold iron) or Omnimental Familiar (blast origin at 6th)."
 ---
 
 The incanter gains a familiar, as the wizard's arcane bond option, using his incanter levels as wizard levels for this purpose.

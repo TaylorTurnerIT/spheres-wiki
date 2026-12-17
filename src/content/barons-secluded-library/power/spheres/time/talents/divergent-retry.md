@@ -3,6 +3,7 @@ id: "divergent-retry"
 name: "Divergent Retry"
 tier: advanced
 tags: []
+summary: "Let you choose whether the original or retried turn's actions stand after a target completes a turn forced by Retry."
 ---
 
 **Prerequisites:** Time Sphere (retry)

@@ -4,6 +4,7 @@ name: Animal Friend
 archetypeId: child-of-hope
 level: 16
 tags: []
+summary: "Grants Friend to Wildlife as a bonus talent at 16th level and passively improves all animals' starting attitude by 1 step."
 ---
 
 At 16th level, the child of hope gains the Friend to Wildlife Nature sphere talent as a bonus talent. If he already possesses this talent, he instead gains a different magic talent of his choice.

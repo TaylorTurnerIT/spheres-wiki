@@ -4,6 +4,7 @@ name: "Invocations"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Uses invocations of class level or lower as a free action (even off-turn) casting modifier + 1/2 level times per day, DC 10 + 1/2 level + casting modifier."
 ---
 
 Thaumaturges control power in its purest form; whether through bargains with outsiders, the summoning of primal spirits, or simply an untamable spark in their soul, a thaumaturge can invoke a limited amount of truly wondrous power.

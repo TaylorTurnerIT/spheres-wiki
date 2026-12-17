@@ -5,6 +5,7 @@ sphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "Choose one aegis talent you can create on yourself as a supernatural ability using reserve points, with caster level equal to sentinel level; may be taken multiple times."
 ---
 
 **Prerequisites:** Sentinel's reserve class feature.

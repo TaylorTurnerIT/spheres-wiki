@@ -2,6 +2,7 @@
 id: slimelord
 name: Slimelord
 tags: []
+summary: "Base class of oozologists that brews slime bombs, gradually transforms into an ooze, and includes the rezumar race."
 ---
 
 The ooze is a fascinating kind of creature, blurring the line between what is truly alive and what is a plant. Dungeons are rife with the things and it's impossible to be at least a little curious about them once you've encountered one. Some take this to a whole other level however and attempt to establish some kind of rapport with them. Unfortunately, oozes are mindless and, beyond consuming their flesh, have little interest in anyone.

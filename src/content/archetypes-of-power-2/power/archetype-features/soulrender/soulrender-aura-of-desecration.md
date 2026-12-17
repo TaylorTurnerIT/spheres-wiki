@@ -6,6 +6,7 @@ level: 11
 replaces:
   - pf1e-aura-of-vengeance
 tags: []
+summary: "At 11th level, spend 1 SP when channeling to reanimate in area, and grant nearby undead positive resistance 10 and Cha to saves, replacing aura of vengeance."
 ---
 
 At 11th level, whenever the soulrender would use his channel energy ability, he may spend 1 spell point to reanimate all creatures within the affected area (these creatures still count towards his reanimate limit as normal).

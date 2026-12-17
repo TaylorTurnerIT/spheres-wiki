@@ -3,6 +3,7 @@ id: "wraith-path-of-the-presence"
 name: "Path of the Presence"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Share Perception and Sense Motive with passive hosts, and grant willing hosts 1 (Improved) or 2 (Greater) Divination sense talents at -1 SP each."
 ---
 
 Known to reveal secrets and lost knowledge, a presence attempts to reveal what is lost.

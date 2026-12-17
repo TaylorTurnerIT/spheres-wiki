@@ -8,6 +8,7 @@ replaces:
   - pf1e-well-versed
 tags:
   - extraordinary
+summary: "Grants Artifice using Perform instead of Craft at 1st level and Survivalism with the dredge package at 2nd level."
 ---
 
 At 1st level, the primordia gains the Artifice sphere as a bonus skill sphere. He uses a Perform skill of his choice instead of a Craft skill as his Artifice package's associated skill, and uses the Perform skill whenever he attempts to create a trinket (instead of a Craft check).

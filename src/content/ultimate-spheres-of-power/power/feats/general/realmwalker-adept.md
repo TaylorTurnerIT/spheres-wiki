@@ -5,7 +5,7 @@ tags:
   - general
 tier: feat
 
-summary: "You automatically identify your current plane and can spend an hour attuning to it to gain bonuses on initiative, related skills, and checks against its planar traits and hazards."
+summary: "Automatically know your current plane and spend an hour attuning to it for bonuses on initiative, skills, and checks against its planar traits."
 ---
 Your experiences and travels help you gain new insights in terrains, surviving their natural dangers and navigating with greater ease.
 

@@ -4,6 +4,7 @@ name: "Afterlife Insurance"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Transports your soul to faction custody upon death for intact-body resurrection, or spend 5 authorizations for a 24-hour temporary resurrection."
 ---
 
 **Prerequisites:** Faction sphere

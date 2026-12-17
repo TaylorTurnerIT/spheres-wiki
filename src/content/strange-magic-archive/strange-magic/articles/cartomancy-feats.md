@@ -2,6 +2,7 @@
 id: cartomancy-feats
 name: Cartomancy Feats
 tags: []
+summary: "Lists feats for cartomancers and wildcards that expand hand size, alter seals, and improve portent deck control."
 ---
 
 ## Ace in the Hole

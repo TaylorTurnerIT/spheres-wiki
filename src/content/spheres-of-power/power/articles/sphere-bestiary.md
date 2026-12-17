@@ -2,6 +2,7 @@
 id: "sphere-bestiary"
 name: "Sphere Bestiary"
 tags: []
+summary: "Original Spheres of Power creature entries, starting with blood constructs and their shared abilities."
 ---
 
 ##### Blood Constructs

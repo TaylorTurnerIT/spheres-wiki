@@ -3,6 +3,7 @@ id: "vermin-transformation"
 name: "Vermin Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a vermin form (6 or 8 legs, 30+ feet land and climb, bite, +2+ NA) or Climb, natural-attack Poison, and Web traits."
 ---
 
 You may grant the form of a spider, insect, or other such creature with your shapeshift.

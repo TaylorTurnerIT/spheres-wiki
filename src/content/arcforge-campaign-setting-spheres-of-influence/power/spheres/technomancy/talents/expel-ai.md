@@ -3,6 +3,7 @@ id: "expel-ai"
 name: "Expel AI"
 tier: advanced
 tags: ["program"]
+summary: "Spends 1 SP to force an AI out of a shared host (Will negates) to another host in medium range, destroying the AI if none is available."
 ---
 
 **Prerequisite:** Technomancy sphere, Consume Sprite, 10th caster level or higher.

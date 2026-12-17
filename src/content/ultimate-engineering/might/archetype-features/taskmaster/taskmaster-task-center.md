@@ -5,6 +5,7 @@ level: 1
 tags: ["extraordinary"]
 alters:
   - armiger-customized-weapons
+summary: "Grants Tinker (computation) and Cognitive Set at 1st level, creating 3+ mental-score task-sets with scaling combat talents switchable as a free action."
 ---
 
 At 1st level, the taskmaster gains the Tinker sphere, selecting the (computation) package, and gains the Tinker sphere Cognitive Set talent as a bonus talent.

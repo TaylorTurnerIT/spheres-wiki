@@ -3,6 +3,7 @@ id: "necrotic-conduit"
 name: "Necrotic Conduit"
 tier: basic
 tags: ["dominion"]
+summary: "Commands controlled undead to attack/aid, grants 1d6 + CL temp HP on a drop to 0 HP (immediate; 1 SP off-turn free), or pulses 1d4-round shaken (Will negates)."
 ---
 You gain the following abilities which allow you to direct, manipulate, and command undead creatures you control within your dominion range:
 

@@ -3,6 +3,7 @@ id: "kingking-mastery-fostering"
 name: "Mastery Fostering"
 featureId: "kingking-realm-ability"
 tags: []
+summary: "Grants subjects 2 class skills with 1 bonus rank/HD (or Vocation trade talent), +1+1/2 levels on take 10/20 checks, and 10% cheaper non-magical goods."
 ---
 
 *Your realm fosters and develops the skills and professional talent of its people, teaching them to be greater artisans and trained minds.*

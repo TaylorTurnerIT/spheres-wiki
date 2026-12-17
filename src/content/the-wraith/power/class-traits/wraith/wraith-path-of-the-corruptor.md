@@ -3,6 +3,7 @@ id: "wraith-path-of-the-corruptor"
 name: "Path of the Corruptor"
 tags: []
 featureId: "wraith-list-of-haunt-paths"
+summary: "Animate and possess dead bodies up to 2x level HD, possess undead (Improved), and waive SP on controlled undead and wards (Greater)."
 ---
 
 A corruptor marshals an undead army to spread his influence.

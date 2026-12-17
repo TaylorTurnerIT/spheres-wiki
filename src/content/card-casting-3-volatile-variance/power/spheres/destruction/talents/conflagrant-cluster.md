@@ -3,6 +3,7 @@ id: "conflagrant-cluster"
 name: "Conflagrant Cluster"
 tier: "advanced"
 tags: []
+summary: "Substitute groups of destructive blast dice for larger variant dice per the talent table; retake once for additional die options."
 ---
 
 **Prerequisites:** Destruction sphere, caster level 5th

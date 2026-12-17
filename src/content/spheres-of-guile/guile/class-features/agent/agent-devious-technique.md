@@ -3,6 +3,7 @@ id: "agent-devious-technique"
 name: "Devious Technique (Ex)"
 level: 2
 tags: []
+summary: "Applies sensory slash, throat punch, ploy options, or later sensory shutdown (12th) and memory wipe (20th) to discerning strikes with Reflex or Fortitude saves."
 ---
 
 At 2nd level, the agent learns to take full advantage of a compromised target. Whenever the agent hits with a discerning strike, the agent can choose a single devious technique to apply to the attack. They gain a devious technique option from their ploy.

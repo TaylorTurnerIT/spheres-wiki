@@ -3,6 +3,7 @@ id: "timeline-drift"
 name: "Timeline Drift"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP to teleport to your present time in an aware alternate timeline, arriving 5d100 miles from your intended location."
 ---
 
 **Prerequisites:** Warp sphere (Distant Teleport, Unseeing Teleport), caster level 10th.

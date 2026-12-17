@@ -7,6 +7,7 @@ tags:
 replaces:
   - pf1e-teamwork-feats
   - pf1e-hunter-tactics
+summary: "Gain Adept practitioner progression using casting ability modifier as practitioner modifier, replacing teamwork feats and hunter tactics."
 ---
 
 A greenrunner is considered an Adept practitioner, gaining spheres and talents as appropriate. A greenrunner uses his casting ability modifier as his practitioner modifier.

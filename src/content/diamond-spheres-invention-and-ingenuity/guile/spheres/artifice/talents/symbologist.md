@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "artwork"
   - "flourish"
+summary: "Unlock skill leverage and either absorb magic items (CL <= ranks) into Inkbound Arcana tattoos or set symbol-like triggers on written artworks within 60 feet."
 ---
 
 **Prerequisites:** Artistry (literature) or Craft (books, calligraphy, or tattoos) 5 ranks, Artifice sphere.

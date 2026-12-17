@@ -3,6 +3,7 @@ id: "tandem-bushcraft"
 name: "Tandem Bushcraft"
 tier: "basic"
 tags: []
+summary: "Grant allies +5 saves (auto-pass with leverage/rapport) against your dredges, or remove poison via first aid within 2 + 1 round per 5 ranks."
 ---
 
 If you possess the (dredge) package, your allies gain a +5 bonus to saving throws against your dredged areas–if the chosen option does not grant a save, they avoid any other penalties or detriments associated with the area (such as ignoring difficult terrain, but not simply ignoring a pit created through the Pit talent).

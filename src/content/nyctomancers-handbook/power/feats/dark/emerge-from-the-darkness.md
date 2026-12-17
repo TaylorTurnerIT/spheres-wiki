@@ -4,6 +4,7 @@ name: "Emerge from the Darkness"
 sphere: dark
 tags: []
 tier: feat
+summary: "After buying off the Meld into Dark drawback, retain the ability to use melds in all areas of dim light and darkness."
 ---
 
 **Prerequisite:** Meld into Dark sphere-specific drawback.

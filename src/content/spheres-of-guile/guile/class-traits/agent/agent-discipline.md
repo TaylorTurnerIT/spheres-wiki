@@ -3,6 +3,7 @@ id: "agent-discipline"
 name: "Discipline"
 featureId: "agent-ploy"
 tags: []
+summary: "Gain Body Control, squeeze concealment/cover, -2 (-1/4 lvls from 6th) enemy attack/CMD, swift/free maneuvers, ally meditation, and 1-leverage item aura clue."
 ---
 
 The agent specializes in mastery of the self and the subduing of others.

@@ -3,6 +3,7 @@ id: "agent-propaganda-conspiracy"
 name: "Propaganda Conspiracy"
 featureId: "agent-conspiracy"
 tags: []
+summary: "Gain Performance, spend 1 skill leverage for a free 24-hour settlement Entertain check, and trigger coordinated combat on active performance targets."
 ---
 
 The agent uses the arts as tools of manipulation, expanding or concealing their agenda through pageantry. A propaganda conspiracy may be tied to community organizations seeking to build consciousness, public relations agencies trying to garner support for political action, or disruptive factions attempting to divert public opinion away from pressing matters.

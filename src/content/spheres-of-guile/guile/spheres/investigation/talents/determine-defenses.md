@@ -4,6 +4,7 @@ name: "Determine Defenses"
 tier: "basic"
 tags:
   - "analyze"
+summary: "Analyze (Perception/Sense Motive) to learn 2 defensive stats/categories (exact AC/CMD, saves, DR/SR/resistances, immunities on detailed +5 DC)."
 ---
 
 **Analyze Skills:** Perception or Sense Motive;

@@ -3,6 +3,7 @@ id: "trinket"
 name: "Trinket"
 tier: "base"
 tags: []
+summary: "Craft a temporary, zero-value makeshift object in 1 minute with an artisan's kit, lasting 1 hour plus 10 minutes per point over Craft DC."
 ---
 
 You can create a trinket—a makeshift version of an object—in 1 minute with an artisan’s kit. You must succeed a Craft check against the object’s Craft DC to create a fully-functioning trinket—you can take 10 on this check, even while distracted or in combat. A trinket lasts for 1 hour + 10 minutes per point you exceed the DC (maximum 1 day), or 30 minutes on a failure. After this time, it breaks down into its base components.

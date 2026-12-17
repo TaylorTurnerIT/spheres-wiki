@@ -2,6 +2,7 @@
 id: sleipnir-cr-13-mr-5
 name: Sleipnir (CR 13/MR 5)
 tags: []
+summary: "Stat block for a CR 13, MR 5 mythic eight-legged steed with air walk, breath weapon, and thunderous trample."
 ---
 
 This mighty horse has eight powerful legs. Its hooves leave shimmering hoof prints that quickly fade to mist.

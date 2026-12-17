@@ -5,6 +5,7 @@ sphere: illusion
 dualSphere: creation
 tags: []
 tier: feat
+summary: "Regenerate Creation objects by half your Creation caster level each turn and give shadowstuff objects hardness equal to your Illusion level (min 5)."
 ---
 
 **Prerequisites:** Creation Sphere, Illusion Sphere and either Shadow Infusion or create reality.

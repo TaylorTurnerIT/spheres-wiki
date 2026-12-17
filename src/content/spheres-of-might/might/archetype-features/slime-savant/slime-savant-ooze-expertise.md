@@ -6,6 +6,7 @@ tags: []
 replaces:
   - scholar-scholars-knack
   - scholar-material-imposition
+summary: "Grants the ooze material imposition at 2nd level, and at 3rd lets you maintain and grow up to your Intelligence modifier oozes per 8-hour rest."
 ---
 
 At 2nd level, a slime savant gains the ooze material imposition.

@@ -6,8 +6,7 @@ tags:
   - psionic
   - squadron
 tier: feat
-summary: Scale your squadron size to your collective and treat collective
-  members as within close range.
+summary: "Match your squadron limit to your collective, add members together, and treat collective members as within close range."
 ---
 
 **Prerequisites:** Communication sphere, Posse Commander; or War sphere, Squadron Commander; or Warleader sphere, Troop Commander; collective class feature.

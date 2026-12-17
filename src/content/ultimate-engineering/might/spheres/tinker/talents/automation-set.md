@@ -3,6 +3,7 @@ id: "automation-set"
 name: "Automation Set"
 tier: "advanced"
 tags: ["gizmo"]
+summary: "Craft automated ranged turrets, task-performing automators, swift-action quick switches for other gizmos, and contingency-like automated responses."
 ---
 
 *You learn to make a variety of gizmos for automating various tasks.*

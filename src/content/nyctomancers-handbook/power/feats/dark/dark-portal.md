@@ -4,6 +4,7 @@ name: "Dark Portal"
 sphere: dark
 tags: []
 tier: feat
+summary: "Keep a dark portal open behind you after Step Through Darkness until the start of your next turn, letting any creature follow with a move action."
 ---
 
 **Prerequisites:** Dark sphere, Step Through Darkness.

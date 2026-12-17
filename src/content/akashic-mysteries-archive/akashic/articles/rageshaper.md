@@ -2,6 +2,7 @@
 id: rageshaper
 name: Rageshaper (Barbarian Archetype)
 tags: []
+summary: "Barbarian archetype that trades fast movement for temporary rage essence and temporary Wrath passion veils."
 ---
 
 Rageshapers are those who have learned to use their rage to transform them into creature of pure wrath. While daevas are akashic outsiders born from the powerful emotions of living creatures, rageshapers are among those living creatures that can learn to transcend their mortal coils and become a daeva-like being.

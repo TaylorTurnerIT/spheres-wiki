@@ -5,6 +5,7 @@ sphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "When you create an aegis on yourself, you may use your base attack bonus as your caster level, including for a succor talent on it."
 ---
 
 **Prerequisites:** Base attack bonus +1, Protection sphere.

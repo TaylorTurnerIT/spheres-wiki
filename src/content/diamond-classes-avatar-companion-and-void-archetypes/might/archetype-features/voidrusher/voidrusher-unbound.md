@@ -5,6 +5,7 @@ level: 20
 tags: ["supernatural"]
 replaces:
   - striker-ultimate-tension
+summary: "At 20th level, summon your avatar as a lingering companion sharing tension/techniques, plus 4-tension Desperate Grasp, replacing ultimate tension."
 ---
 
 The voidrusher's avatar walks. The avatar's connection becomes its strongest, allowing the voidrusher to directly call upon them rather than rely on their presence.

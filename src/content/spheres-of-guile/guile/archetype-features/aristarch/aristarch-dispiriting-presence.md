@@ -8,6 +8,7 @@ replaces:
   - envoy-stabilizing-presence
 tags:
   - extraordinary
+summary: "Spend a move action (or full-round to add a phrase) to emit a 30-foot aura applying dispiriting words for 1 round, extending on enemy check failures."
 ---
 
 At 9th level, the aristarch's mere presence is enough to dissuade and demoralize. The aristarch can spend a move action to emit a 30-foot aura of discouragement for 1 round. All enemies within this area suffer the penalties of the aristarch's dispiriting words ability for as long as they remain within the area. The aristarch can instead use this ability as a fullround action to apply a single phrase to this ability.

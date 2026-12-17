@@ -3,6 +3,7 @@ id: "undead-body"
 name: "Undead Body"
 tier: basic
 tags: ["body"]
+summary: "Grant undead traits with shapeshift: Undead Form, Undead Resistances, Undead Skin DR, CL 10 Blood Drain and Fear Aura, or CL 15 Incorporeal (+1 SP)."
 ---
 
 You may grant the following traits to your forms:

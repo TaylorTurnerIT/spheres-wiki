@@ -4,6 +4,7 @@ name: "Thrum of Rain"
 sphere: weather
 tags: []
 tier: feat
+summary: "Activate control weather when starting a bardic performance or raging song and maintain it without concentration or spell points while performing."
 ---
 
 **Prerequisites:** Bardic performance or raging song, Weather sphere.

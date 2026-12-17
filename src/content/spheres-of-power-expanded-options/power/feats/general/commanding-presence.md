@@ -3,6 +3,7 @@ id: "commanding-presence"
 name: "Commanding Presence"
 tags: ["general"]
 tier: feat
+summary: "Command two crews simultaneously instead of one, provided both crews can still see or hear you."
 ---
 
 **Prerequisites:** 3rd level.

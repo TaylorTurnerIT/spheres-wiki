@@ -4,6 +4,7 @@ name: "Sequester Memories"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Bury chosen memories when adopting a Subterfuge approach, blocking extraction unless Sense Motive beats your Disguise check; recover as a swift action."
 ---
 
 **Prerequisites:** Disguise 5 ranks, Subterfuge sphere.

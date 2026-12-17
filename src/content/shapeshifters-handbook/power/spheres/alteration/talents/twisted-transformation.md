@@ -3,6 +3,7 @@ id: "twisted-transformation"
 name: "Twisted Transformation"
 tier: basic
 tags: []
+summary: "Grant Flesh Pocket, Seal Eyes, Twist Legs, or Wrench Stomach (+1 SP to nauseate), or spend 1 SP to deal 1d6/2 CL damage on failed shapeshift saves."
 ---
 
 You may spend a spell point to have your shapeshift **deal 1d6 per two caster levels (minimum 1d6) untyped damage** to all targets that fail their save against the shapeshift.

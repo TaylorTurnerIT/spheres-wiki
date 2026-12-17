@@ -2,6 +2,7 @@
 id: robot-gearsman-cr-5-mr-2
 name: Robot, Gearsman (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic robot construct with hardness 10, adaptive tactics, and electricity spear."
 ---
 
 As this humanoid automaton levels his spear, energy courses down its length.

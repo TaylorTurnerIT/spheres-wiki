@@ -2,6 +2,7 @@
 id: cherufe
 name: Cherufe
 tags: []
+summary: "Playable dinosaur-like humanoid race from Skybourne with Amet and Zavr breeds, magma bloodline, and barbarian archetype."
 ---
 
 **Physical Description:** Cherufe appear to be a mixture of dinosaur and man, with many tribes possessing different variations. Amet have faces similar to most humanoids, save for the excessive bony plates around their skulls, and are stout, not unlike dwarves (although amet beards are unheard of). Zavr possess lithe, tall bodies and prognathic faces that accommodate rows of vicious serrated teeth and a predator's maw.

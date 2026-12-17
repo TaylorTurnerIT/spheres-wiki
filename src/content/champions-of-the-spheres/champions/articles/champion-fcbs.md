@@ -2,6 +2,7 @@
 id: "champion-fcbs"
 name: "Champion Favored Class Options"
 tags: []
+summary: "Favored class bonus options for prodigy, sage, and troubadour across core and other playable races."
 ---
 
 ## Core Races

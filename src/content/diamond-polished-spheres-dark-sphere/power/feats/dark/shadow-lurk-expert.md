@@ -4,6 +4,7 @@ name: Shadow Lurk Expert
 sphere: dark
 tags: []
 tier: feat
+summary: "Learn what your shadow lurks witness, let them access your shadow stash, teleport into their squares, and keep one permanent lurk."
 ---
 
 *The shadows obey your call and enact your will.*  

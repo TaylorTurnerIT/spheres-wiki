@@ -4,7 +4,7 @@ name: Spacetime Drift
 sphere: warp
 dualSphere: time
 tier: feat
-summary: "Teleport a creature you affect with an alter time effect."
+summary: "Spend 1 SP when affecting a creature with alter time to also teleport it within close range."
 ---
 
 **Prerequisites:** Time sphere, Warp sphere.

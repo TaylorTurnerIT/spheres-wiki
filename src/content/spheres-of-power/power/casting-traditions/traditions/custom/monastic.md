@@ -41,6 +41,7 @@ sphereDrawbacks:
     sphere: warp
 boons:
   - id: easy-focus
+summary: "Uses Int, Wis, or Cha with two somatic drawbacks and 15 sphere-specific restrictions (mostly self or touch) for bonus sphere talents and Easy Focus."
 ---
 
 When the power of the spirit is properly cultivated through physical discipline and meditation, it can elevate itself to a form of magic. There are orders of monks who practice this form of magic, using their monastic traditions to guide their pursuit of magical awakening. Renowned for their versatility of power, casters of these monastic orders are often solitary, as the very source that gives them such great power also makes it difficult to manifest that power outside of their own bodies.

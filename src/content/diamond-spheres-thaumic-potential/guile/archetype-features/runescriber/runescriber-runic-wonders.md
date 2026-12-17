@@ -3,6 +3,7 @@ id: runescriber-runic-wonders
 name: Runic Wonders
 level: 1
 tags: []
+summary: "Unlock Dual Charge (6th, two abilities per rune), Extra Rune (gain another rune), and Runic Expansion (8th, add runeguard and bound rune)."
 ---
 
 The following wonders are unique to the runescriber archetype:

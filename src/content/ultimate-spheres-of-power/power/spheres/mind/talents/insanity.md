@@ -3,6 +3,7 @@ id: "insanity"
 name: "Insanity"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on a Confusion charm to make it instantaneous and undispellable, removable only by Make Whole or greater restoration."
 ---
 
 **Prerequisites:** Mind sphere (Confusion (charm)), caster level 10th.

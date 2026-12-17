@@ -4,6 +4,7 @@ name: "Labyrinth Lord"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Spend 1 skill leverage at a junction for augury-like direction intuition, and add half ranks to navigation Survival and maze Int checks."
 ---
 
 **Prerequisite:** Navigation sphere.

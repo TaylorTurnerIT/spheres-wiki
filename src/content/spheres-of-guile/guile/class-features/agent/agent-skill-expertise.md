@@ -3,6 +3,7 @@ id: "agent-skill-expertise"
 name: "Skill Expertise (Ex)"
 level: 1
 tags: []
+summary: "Grants Journeyman operative skill talent progression using Intelligence, Wisdom, or Charisma to unlock skill spheres and talents."
 ---
 
 An agent may combine spheres and talents to perform incredible acts of guile. Whenever the agent gains a skill talent, they must choose a skill sphere to spend it on. The first time a character spends a skill talent on a given skill sphere, they gain that sphere’s base abilities instead of gaining a talent within the sphere.

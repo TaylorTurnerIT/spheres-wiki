@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-enhancement"
 name: "Enhancement Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain +1 to +5 physical ability enhancement, touch-augment ability/natural armor 3 + mod/day, and swift self-buff +1/2 level at 8th level."
 ---
 
 **Physical Enhancement:** You gain a +1 enhancement bonus to one physical ability score (Strength, Dexterity, or Constitution). This bonus increases by +1 for every five incanter levels you possess to a maximum of +5 at 20th level. You can change this bonus to a new ability score when you rest to regain spell points. At 20th level, this bonus applies to two physical ability scores of your choice.

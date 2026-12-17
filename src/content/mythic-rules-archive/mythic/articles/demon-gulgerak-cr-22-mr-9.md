@@ -2,6 +2,7 @@
 id: demon-gulgerak-cr-22-mr-9
 name: Demon, Gulgerak (CR 22/MR 9)
 tags: []
+summary: "Statblock and special abilities for a CR 22/MR 9 mythic Colossal two-headed demon with aura of slaughter."
 ---
 
 This towering six-legged creature lumbers across the battlefield with a horde of demons clinging to its shaggy back like a swarm of fiendish ticks. As the beast's cloven hooves pulverize trees, buildings, and enemies with equal ease, its twin blind, wolf-like heads take turns belching forth tarry acidic sludge, expelling waves of concussive force, and howling battle-cries in a cruel language not meant for mortal ears.

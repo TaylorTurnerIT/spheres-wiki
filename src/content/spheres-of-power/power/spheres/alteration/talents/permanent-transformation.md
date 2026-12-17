@@ -3,6 +3,7 @@ id: "permanent-transformation"
 name: "Permanent Transformation"
 tier: advanced
 tags: []
+summary: "Spend 2 SP to make a shapeshift instantaneous and permanent (undispellable), reversible only by another Permanent Transformation."
 ---
 
 **Prerequisites:** Alteration sphere, 10th CL

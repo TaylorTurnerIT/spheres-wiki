@@ -4,6 +4,7 @@ name: Exemplary Form
 featureId: renowned-warrior-warrior-prowess
 tags:
   - extraordinary
+summary: "Once per round (twice at 7th), automatically aid an ally at range on a matching attack, save, skill, or AC roll (with halved aid-bonus increases)."
 ---
 
 The renowned warrior's technique and form is so clean and precise that it helps those who observe their actions.

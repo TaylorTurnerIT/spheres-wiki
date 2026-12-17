@@ -4,7 +4,7 @@ name: "Enduring Control"
 tier: "advanced"
 tags:
   - "handle-animal"
-
+summary: "Increase the duration of your Beast Tamer talent to 1 hour per rank in Handle Animal."
 ---
 
 **Prerequisites:** Handle Animal 5 ranks, Beastmastery sphere, Beast Tamer.

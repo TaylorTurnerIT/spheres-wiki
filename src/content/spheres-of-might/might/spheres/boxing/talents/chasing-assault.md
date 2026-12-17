@@ -3,7 +3,7 @@ id: "chasing-assault"
 name: "Chasing Assault"
 tier: "advanced"
 tags: []
-
+summary: "When launching a foe with Launching Uppercut, jump adjacent as an immediate action (no AoOs) and make an AoO to slam them down for fall damage and prone."
 ---
 
 **Prerequisites:** Boxing sphere, counter punch ability, Launching Uppercut.

@@ -3,6 +3,7 @@ id: "gift-that-keeps-on-giving"
 name: "Gift That Keeps on Giving"
 tier: advanced
 tags: []
+summary: "Spend 1+ SP when a Gift of Knowledge recipient uses a granted talent to refresh a use, or spend your own SP off-turn to reduce their casting SP cost."
 ---
 
 **Prerequisites:** Mana Sphere (Gift of Knowledge)

@@ -2,6 +2,7 @@
 id: pseudodragon-cr-2-mr-1
 name: Pseudodragon (CR 2/MR 1)
 tags: []
+summary: "Stat block for a CR 2, MR 1 tiny mythic dragon with blindsense, poison sting, and dragon lore."
 ---
 
 This housecat-sized miniature dragon has fine scales, sharp horns, wicked little teeth, and a tail tipped with a barbed stinger.

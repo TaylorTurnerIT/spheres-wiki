@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Gain a +1 natural armor bonus from your tatulani carapace."
 ---
 
 Your carapace has weathered an unfortunate number of blows.

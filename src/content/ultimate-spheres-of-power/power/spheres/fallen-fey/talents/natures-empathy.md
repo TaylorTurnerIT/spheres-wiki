@@ -3,6 +3,7 @@ id: "natures-empathy"
 name: "Nature's Empathy"
 tier: basic
 tags: ["fey-blessing", "utility"]
+summary: "Grants druid wild empathy for animals or vermin using your CL, affecting swarms as single minds and bypassing vermin mind-affecting immunity."
 ---
 
 You may activate the following abilities as fey-blessings:

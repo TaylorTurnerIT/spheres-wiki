@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-blessings
+summary: "Grants Tinker (transportation) and Dedicated Upgrades at 1st level and lets you share fervor healing, fervor spells, and sacred armaments with your shining mech."
 ---
 
 At 1st level, the divinitech pilot gains the Tinker sphere as a bonus sphere, selecting the (transportation) package, and Dedicated Upgrades as a bonus feat. Any *mechanoid* built by the divinitech pilot that is granted additional upgrades with the Dedicated Upgrades feat may be interacted with as the divinitech pilot's "**shining mech**".

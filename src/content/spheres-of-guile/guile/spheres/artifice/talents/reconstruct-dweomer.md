@@ -3,6 +3,7 @@ id: "reconstruct-dweomer"
 name: "Reconstruct Dweomer"
 tier: "advanced"
 tags: []
+summary: "Spend 8 hours and 1 skill leverage to repair a destroyed non-consumable magic item (CL <= ranks) or bypass Industrious Engineer construct repair limits."
 ---
 
 **Prerequisites:** Associated skill 5 ranks, Artifice sphere.

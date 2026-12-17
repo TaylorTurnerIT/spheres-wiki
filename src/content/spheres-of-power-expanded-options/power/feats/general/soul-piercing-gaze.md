@@ -3,6 +3,7 @@ id: "soul-piercing-gaze"
 name: "Soul-Piercing Gaze"
 tags: ["general"]
 tier: feat
+summary: "As a standard action, force a Reflex save on enemies in close range to deliver a touch emotion to one failing foe, disguised with a Bluff check."
 ---
 
 **Prerequisites:** Emotion class feature.

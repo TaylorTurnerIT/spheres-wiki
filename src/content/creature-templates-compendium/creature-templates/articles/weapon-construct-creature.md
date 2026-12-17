@@ -2,6 +2,7 @@
 id: weapon-construct-creature
 name: Weapon Construct Creature (CR +Varies)
 tags: []
+summary: "Variable-CR acquired template turning inanimate magic weapons into animated constructs with bonus Hit Dice."
 ---
 
 Spellcasters carefully craft golems and other constructs to serve as guardians, servants, and attack "beasts." Standard golems, shield guardians, and other constructs are primarily humanoid in form, but some more creative artisans have transformed the very weapons your wielding, have discovered, purchased or simply stolen into their servants.

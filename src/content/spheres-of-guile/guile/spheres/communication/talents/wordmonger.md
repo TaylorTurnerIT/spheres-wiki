@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "plan"
   - "utility"
+summary: "Gather information in 1d4 x 10 min or as a swift-action plan (take 10), and spend 1 skill leverage to goad a target into revealing extra details."
 ---
 
 You can gather information in 1d4 x 10 minutes or as a plan. Revealing this plan is a swift action. When you reveal this plan, you attempt a Diplomacy check to gather information. You can take 10 on this check.

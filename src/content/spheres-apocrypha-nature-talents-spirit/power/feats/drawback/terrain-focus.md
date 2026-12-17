@@ -4,6 +4,7 @@ name: "Terrain Focus"
 sphere: nature
 tags: ["drawback"]
 tier: feat
+summary: "Gain a +2 insight bonus to Nature sphere caster level while casting in one chosen terrain type (taken multiple times for different terrains)."
 ---
 
 **Prerequisites:** Nature sphere, Terrain Casting.

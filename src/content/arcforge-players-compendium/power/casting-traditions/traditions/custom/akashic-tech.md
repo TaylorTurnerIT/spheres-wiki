@@ -23,5 +23,6 @@ boons:
     option: 2 drawbacks
     sourceBook: spheres-of-akasha
 
+summary: "Uses Cha, Int, or Wis with veils, gizmo flaws, imbued limits, signs, and incompatible energies, gaining an essence pool, CL essence burn, and Alien Source."
 ---
 Akasha on Vandara represents a refined integration of technological and magical knowledge, a tool metaphysically sculpted onto its user to augment their abilities.

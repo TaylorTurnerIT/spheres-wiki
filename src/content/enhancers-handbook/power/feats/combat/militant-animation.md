@@ -4,6 +4,7 @@ name: "Militant Animation"
 sphere: enhancement
 tags: ["combat"]
 tier: feat
+summary: "Grant an animated object a bonus Combat feat it qualifies for, or spend an extra spell point to grant a second Combat feat."
 ---
 
 **Prerequisites:** Animate Object, BAB +1.

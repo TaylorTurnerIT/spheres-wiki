@@ -7,6 +7,7 @@ level: 1
 replaces:
   - "thaumaturge-invocations"
 tags: []
+summary: "Replace normal thaumaturge invocations with 10 chaos-themed invocations unlocked from 1st to 19th level that manipulate wild magic and tap chaos."
 ---
 
 *Chaos Shield:* At 1st level, the wild mage may spend an invocation to reduce his wild magic chance by 50% for one round.

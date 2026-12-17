@@ -3,6 +3,7 @@ id: "shape-additional-veil"
 name: "Shape Additional Veil"
 tier: "basic"
 tags: []
+summary: "Shape one additional veil per day (and learn one if without a tradition), selectable again at CL 6th and every 3 CL up to 1 + 1/3 HD."
 ---
 
 **Prerequisites:** Caster level 3rd

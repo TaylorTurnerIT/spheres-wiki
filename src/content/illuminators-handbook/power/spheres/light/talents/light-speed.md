@@ -3,6 +3,7 @@ id: "light-speed"
 name: "Light Speed"
 tier: advanced
 tags: []
+summary: "Multiply straight-line movement under Incarnate Glow by 5, or end the glow to run up to 100 miles per CL in one unobstructed straight line."
 ---
 
 **Prerequisites:** Light Sphere, Flicker, Incarnate Glow, 15th CL or higher.

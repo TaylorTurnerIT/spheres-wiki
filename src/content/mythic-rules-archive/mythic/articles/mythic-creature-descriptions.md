@@ -2,6 +2,7 @@
 id: mythic-creature-descriptions
 name: Mythic Creature Descriptions
 tags: []
+summary: "Formatting guide and notation rules for mythic monster stat blocks, bonus feats, and major mythic abilities."
 ---
 
 The mythic creatures presented in this section follow the stat block format established in the Pathfinder Roleplaying Game Bestiary and its sequels, and all notations and descriptions you'll find in those volumes apply here as well. However, there are some notations unique to these creatures. Some rules elements are described in either the Universal Monster Rules section in Appendix 1 of this volume or in Chapter 6 of Pathfinder Roleplaying Game Mythic Adventures. In addition, the stat blocks call out the places where a given creature has a bonus feat, a mythic feat, or a mythic ability, including "major" mythic abilities that count for two of its allotment.

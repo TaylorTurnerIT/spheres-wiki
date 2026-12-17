@@ -5,6 +5,7 @@ level: 1
 tags: ["spell-like"]
 replaces:
   - fey-adept-shadowstuff
+summary: "Gain CAM + half level word points and spend them as standard actions for elemental, metal, or life word effects scaling at 3rd, 6th, and 12th levels."
 ---
 
 Word witches gain a limited ability to utilize words of creation. With this power, the word witch can create effects by conjuring forth physical manifestations of the words that describe them.

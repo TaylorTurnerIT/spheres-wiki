@@ -3,6 +3,7 @@ id: "eliciter-love"
 name: "Love"
 tags: []
 featureId: "eliciter-emotions"
+summary: "Grants 3 + Cha/day charming touch (Will negates, friendly/helpful) and 1+/day 30-ft. standard-action compulsion to attack foes, gift items, or grovel (Will)."
 ---
 
 **Minor: Charming Touch (Su):** You can charm a living humanoid by touching it. Creatures in combat and those with a hostile attitude toward you are unaffected. Creatures receive a Will saving throw to negate the effect. Creatures that fail their save change their attitude toward you to friendly for 1 round per 2 eliciter levels (minimum 1). The target views you and your words in favorable ways (although this does not grant the ability to communicate with the target if it cannot already understand you). You must succeed at an opposed Charisma check to convince it to do something it wouldn't normally do, and requests that are against its nature or fatal to itself are never obeyed. Any hostile action by you or your allies breaks the effect. You can use this ability a number of times per day equal to 3 + your Charisma modifier.

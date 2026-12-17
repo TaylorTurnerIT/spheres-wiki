@@ -2,6 +2,7 @@
 id: zen-cultivator
 name: Zen Cultivator
 tags: []
+summary: "Covers the zen cultivator archetype, sacrificing herbalism plants to a miniature zen garden to fuel a ki pool."
 ---
 
 **Miniature Zen Garden (Su):** At 3rd level, a zen cultivator gains a miniature zen garden, which can be used to aid in monastic meditation. She also gains a ki pool whose maximum size is equal to twice her zen cultivator level + 1/2 her Wisdom modifier, rounded down (minimum 1).

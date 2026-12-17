@@ -4,6 +4,7 @@ name: "Traceless Presence"
 tier: "advanced"
 tags:
   - "approach"
+summary: "Swift-action approach forces imprecise senses to roll Perception (+6 per sense) to detect you and raises Survival tracking DC by max(4, half Stealth ranks)."
 ---
 
 **Prerequisites:** Stealth 5 ranks, Infiltration sphere.

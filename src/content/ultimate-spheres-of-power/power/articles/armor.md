@@ -2,6 +2,7 @@
 id: "armor"
 name: "Armor"
 tags: []
+summary: "Ultimate Spheres of Power armor and shield enchantment sets combining materials and special abilities."
 ---
 
 ## New Armor And Shield Enchantment Sets

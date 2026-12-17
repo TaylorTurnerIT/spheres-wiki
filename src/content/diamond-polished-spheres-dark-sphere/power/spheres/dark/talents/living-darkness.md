@@ -4,6 +4,7 @@ name: Living Darkness
 tier: basic
 tags:
   - shadow
+summary: "Summon a dark minion for concentration (+1 SP for 1 min/CL; +1 SP/extra with Mass Darkness) or split a target's shadow into a shadow lurk (+1 SP empower/imbue)."
 ---
 
 You gain the *dark calling* sphere ability.  

@@ -3,6 +3,7 @@ id: "the-star"
 name: "The Star"
 tier: basic
 tags: ["motif"]
+summary: "Grant a motif giving +2 (+1/5 CL) insight to AC against attacks of opportunity; discharge to avoid provoking attacks of opportunity for 1 round."
 ---
 
 You may grant a motif that gives guidance in difficult circumstances. The target gains a +2 insight bonus to armor class against attacks of opportunity. This bonus increases by +1 for every 5 caster levels.

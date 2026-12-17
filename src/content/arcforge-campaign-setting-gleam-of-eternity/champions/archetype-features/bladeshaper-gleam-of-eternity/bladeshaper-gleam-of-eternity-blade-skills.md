@@ -3,6 +3,7 @@ id: bladeshaper-gleam-of-eternity-blade-skills
 name: Blade Skills
 level: 1
 tags: []
+summary: "Adds four blade skills for Tech accessories, move-action Enhancement on mind blades, 1-per-die psychic strike, and CL bonuses to a chosen sphere."
 ---
 
 The following blade skills can be selected by any soulknife but complement the bladeshaper particularly well.

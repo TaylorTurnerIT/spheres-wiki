@@ -5,8 +5,7 @@ tags:
   - operative
   - supernatural
 tier: feat
-summary: Deliver an Occultism sphere rite through a weapon attack as a special
-  attack action.
+summary: "Deliver an Occultism rite with a weapon attack as a special attack action, penalizing the save or boosting empowerment."
 ---
 
 **Prerequisites:** Occultism sphere, associated skill 5 ranks.

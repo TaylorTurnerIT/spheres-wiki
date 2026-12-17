@@ -3,6 +3,7 @@ id: "greater-communication"
 name: "Greater Communication"
 tier: advanced
 tags: ["utility"]
+summary: "Spend 1 extra SP on Project Thoughts to reach familiar targets without LoS/LoE across any distance or plane (5% planar fail) with voluntary replies."
 ---
 
 **Prerequisites:** Mind sphere (Project Thoughts (charm)), caster level 10th.

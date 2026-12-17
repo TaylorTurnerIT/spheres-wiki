@@ -2,6 +2,7 @@
 id: archon-trumpet-cr-17-mr-7
 name: Archon, Trumpet (CR 17/MR 7)
 tags: []
+summary: "Mythic CR 17 flying archon stat block featuring dual initiative, soundproof defense, and sonic trumpet blasts."
 ---
 
 Lithe and beautiful, with skin the color of marble, this being hovers upon powerful, white wings and radiates a sense of serenity.

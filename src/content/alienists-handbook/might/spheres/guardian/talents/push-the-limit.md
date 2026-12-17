@@ -3,6 +3,7 @@ id: "push-the-limit"
 name: "Push The Limit"
 tier: "advanced"
 tags: []
+summary: "While maintaining martial focus, spend an immediate action and take 2 Constitution burn to remove all hp damage from your delayed damage pool."
 ---
 
 **Prerequisite:** Guardian sphere.

@@ -3,6 +3,7 @@ id: "shape-veil"
 name: "Shape Veil"
 tier: "base"
 tags: []
+summary: "Shape and optionally bind one known veil to a standard chakra slot when resting to recover spell points for the day."
 ---
 
 When you rest to recover your spell points for the day, you can choose to shape a single veil you know. This follows the normal rules for shaping veils (you can only shape a single veil in any slot).

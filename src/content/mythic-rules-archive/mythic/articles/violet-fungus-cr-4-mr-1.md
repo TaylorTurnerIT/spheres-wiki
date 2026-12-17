@@ -2,6 +2,7 @@
 id: violet-fungus-cr-4-mr-1
 name: Violet Fungus (CR 4/MR 1)
 tags: []
+summary: "Stat block for a CR 4, MR 1 mythic plant with stench aura, rot, and snaring barbed tentacles."
 ---
 
 **Mythic Violet Fungus (CR 4/MR 1)**

@@ -4,6 +4,7 @@ name: "Spherecaster Spirit"
 archetypeId: "psychic-medium"
 level: 1
 tags: []
+summary: "Channel the spherecaster spirit for caster level bonus, temporary SP, and talent-granting or SP-reducing powers at the cost of concentration penalties and taboos."
 ---
 
 ### Spirit Bonus

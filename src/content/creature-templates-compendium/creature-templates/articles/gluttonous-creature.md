@@ -2,6 +2,7 @@
 id: gluttonous-creature
 name: Gluttonous Creature (CR +1)
 tags: []
+summary: "Acquired CR +1 chaotic evil template for ravenous devourers, plus the Inescapable Grip monster feat."
 ---
 
 Gluttony is the most savory, the most sweet, the most delicious of all the sins. These excessive gorgers that partake in the feast that is life oftentimes find themselves transformed by chaos-spreading demon lords into gluttonous creatures, their desires and mores warped to simply be "Devour." Forevermore greatly obese and sporting a paunch with a grinning mouth of gross proportions, these creatures leap from meal to meal, eating everything in their path.

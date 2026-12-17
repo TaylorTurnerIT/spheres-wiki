@@ -3,6 +3,7 @@ id: "focused-power"
 name: "Focused Power"
 tier: advanced
 tags: []
+summary: "Spend 1 SP to lift 1 size larger (concentration +1 step), or 2 SP for 2 sizes larger (move only, no Hostile Lift or Bludgeon)."
 ---
 
 **Prerequisites:** Telekinesis sphere (Powerful Telekinesis), caster level 5th.

@@ -3,6 +3,7 @@ id: "contaminated-blows"
 name: "Contaminated Blows"
 tier: advanced
 tags: ["mantle", "radiation"]
+summary: "In Fallout 3+, mantle bearers deal +1 acid damage (+1 per level above 4) on melee hits and force a Fortitude save or inflict/escalate radiation (up to severity cap)."
 ---
 
 **Prerequisites:** Destruction sphere, Weather sphere (Radiation Lord (advanced)), caster level 10th.

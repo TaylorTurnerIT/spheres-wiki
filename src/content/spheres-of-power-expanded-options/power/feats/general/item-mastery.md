@@ -3,6 +3,7 @@ id: "item-mastery"
 name: "Item Mastery"
 tags: ["general"]
 tier: feat
+summary: "Add your casting ability modifier to 10 + 1/2 CL magic item save DCs and use your CAM for magic item sphere effects that require it."
 ---
 
 **Prerequisites:** Caster level 10th.

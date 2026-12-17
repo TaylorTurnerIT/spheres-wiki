@@ -2,6 +2,7 @@
 id: crystalline
 name: "Crystalline"
 edition: "original"
+summary: "Aegises form sunderable crystal (hardness 5 + 1 per 4 CL, HP 4 + CL) bypassed by incorporeal touch and light attacks, granting a bonus aegis talent."
 ---
 
 Your aegis abilities create a physical lattice of crystal around the creature bearing the aegis. It can not be removed without destroying it, and any part that is broken off disappears. A Spellcraft check against a DC equal to 15 + 1/2 your caster level can identify what the lattice is. This requires some means of perceiving magic (such as the Divination sphere's divine ability).

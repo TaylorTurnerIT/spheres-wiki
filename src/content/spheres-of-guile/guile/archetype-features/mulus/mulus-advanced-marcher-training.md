@@ -4,6 +4,7 @@ name: Advanced Marcher Training
 archetypeId: mulus
 level: 1
 tags: []
+summary: "Lets you trade weapon or armor training upgrades for Military Presence (13th+), Pack Mule, Quartermaster, or Soldier's Edge (skill unlocks and training bonus)."
 ---
 
 Whenever a mulus could select a new weapon group to improve with weapon training or could improve his penalty reduction from armor training, he may instead select one of the following options. He cannot choose the same option more than once.

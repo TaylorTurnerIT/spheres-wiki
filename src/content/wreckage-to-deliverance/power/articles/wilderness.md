@@ -2,6 +2,7 @@
 id: wilderness
 name: Wilderness
 tags: []
+summary: "Provides wilderness travel rules for getting lost in poor visibility or difficult terrain and surviving desert environments."
 ---
 
 ## Getting Lost

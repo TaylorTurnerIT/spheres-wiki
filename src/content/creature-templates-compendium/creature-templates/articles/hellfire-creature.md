@@ -2,6 +2,7 @@
 id: hellfire-creature
 name: Hellfire Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 lawful evil template infusing creatures with infernal flame, fire immunity, and spell resistance."
 ---
 
 Our Dark God of Fire (Asmodeus) and the lords of hell sometimes grant their champions special powers or seek to corrupt a hated foe, infusing them with the essence of damnation's inferno. These fell powers grant this gift only rarely, since its strength can remain in a bloodline for many generations. In fact, hellfire creatures occasionally become races unto themselves. Some sages argue hellfire dragons owe their origins to hellfire-infused red dragons. Hellfire creatures may have bodies enshrouded by fire and have red or orange skin, hair, or scales while some forms of hellfire radiate a bright blue, sickly green, deep red or even black flame.

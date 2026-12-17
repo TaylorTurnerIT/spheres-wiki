@@ -4,6 +4,7 @@ name: "Golemsmith"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Requires level 8 and Greater Craftsman; grants Craft Construct using Craft/Profession ranks for animated objects, matching insight subtypes, or any with crafting feats."
 ---
 
 You gain the Craft Construct feat. You may use your ranks in any relevant Craft or Profession skills as your caster level with this feat and for the required check to create the construct, but you may only use it to create animated objects. These animated objects cannot possess the haunted drawback.

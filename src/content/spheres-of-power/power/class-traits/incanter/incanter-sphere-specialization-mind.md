@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-mind"
 name: "Mind Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain +2 to +6 social skill bonus, provoke attacks of opportunity via terror touch 3 + mod/day, and emit a -2 despair aura at 8th level."
 ---
 
 **Enchanting Smile (Su):** You gain a +2 enhancement bonus on Bluff, Diplomacy, and Intimidate skill checks. This bonus increases by +1 for every five incanter levels you possess, up to a maximum of +6 at 20th level. At 20th level, whenever you succeed at a saving throw against a spell of the enchantment school or an effect from the Mind sphere, that spell or effect does not affect you, and is instead reflected back at its caster.

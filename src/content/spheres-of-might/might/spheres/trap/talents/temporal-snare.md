@@ -4,7 +4,7 @@ name: "Temporal Snare"
 tier: "advanced"
 tags:
   - "snare"
-
+summary: "Place a failing foe into dispellable suspended animation (CL = Craft (traps) ranks) for 1/2 your Craft (traps) ranks rounds."
 ---
 
 **Prerequisites:** Trap sphere, Craft (traps) 15 ranks.

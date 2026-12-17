@@ -3,6 +3,7 @@ id: psychic-medium-spherecaster-spirit
 name: Spherecaster Spirit
 level: 1
 tags: []
+summary: "Channel the spherecaster spirit for caster level bonus, temporary SP, and talent-granting or SP-reducing powers at the cost of concentration penalties and taboos."
 ---
 
 ## Spirit Bonus

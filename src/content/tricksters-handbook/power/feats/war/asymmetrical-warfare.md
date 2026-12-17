@@ -5,6 +5,7 @@ sphere: war
 dualSphere: illusion
 tags: []
 tier: feat
+summary: "Use War rallies on creatures affected by your glamers or inside your figments as if they were within your totem area and could see and hear you."
 ---
 
 **Prerequisites:** Illusion sphere, War sphere.

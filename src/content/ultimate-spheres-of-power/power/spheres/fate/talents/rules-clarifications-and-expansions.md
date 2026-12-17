@@ -3,6 +3,7 @@ id: "rules-clarifications-and-expansions"
 name: "Rules Clarifications and Expansions"
 tier: base
 tags: []
+summary: "Clarifies which talents carry the curse descriptor, optional alignment descriptors, and rules for replacing alignment with Pathfinder Unchained loyalties."
 ---
 
 ### Descriptors

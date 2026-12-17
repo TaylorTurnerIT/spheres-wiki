@@ -3,6 +3,7 @@ id: mechanized-brawler-technical-combinations
 name: Technical Combinations
 level: 1
 tags: []
+summary: "Choose from thirteen technical combinations offering reactions, maneuvers, movement, or temp HP, most enhanced by spending 1 or 2 personal batteries."
 ---
 
 The following are the technical combinations which may be selected by the mechanized brawler. Unless otherwise stated, the saving throw DC of a technical combination is equal to 10 + 1/2 the mechanized brawler's level + the mechanized brawler's practitioner ability modifier.

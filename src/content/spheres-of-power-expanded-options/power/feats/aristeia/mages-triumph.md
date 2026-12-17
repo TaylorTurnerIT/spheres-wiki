@@ -3,6 +3,7 @@ id: "mages-triumph"
 name: "Mage's Triumph"
 tags: ["aristeia"]
 tier: feat
+summary: "Gain +1 CL when Aristeia is usable, plus your Aristeia bonus to CL and that many temporary spell points while in Aristeia."
 ---
 
 Aristeia amplifies your magical abilities.

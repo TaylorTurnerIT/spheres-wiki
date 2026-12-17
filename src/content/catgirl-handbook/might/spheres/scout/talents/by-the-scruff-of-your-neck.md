@@ -3,6 +3,7 @@ id: "by-the-scruff-of-your-neck"
 name: "By The Scruff Of Your Neck"
 tier: "advanced"
 tags: []
+summary: "Immediate action (1/day per target): roll Stealth/Perception vs a scouted foe's attack roll or save DC to halve damage and negate rider effects."
 ---
 
 **Prerequisites:** Stealth 3 ranks or Perception 3 ranks; Scout sphere.

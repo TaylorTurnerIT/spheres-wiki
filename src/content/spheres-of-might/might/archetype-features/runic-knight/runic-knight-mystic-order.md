@@ -7,6 +7,7 @@ replaces:
   - pf1e-cantrips
   - pf1e-medium-armor
   - pf1e-heavy-armor
+summary: "Choose Binding Staves, Poisoned Tomes, or Rune-Crossed Eye at 1st level for bonus spheres and scaling 7th- and 13th-level combat and spellstrike upgrades."
 ---
 
 Each runic knight is trained in the arts of a particular mystic order. Presented below are three such orders, the Binding Staves, the Poisoned Tomes, and the Rune-Crossed Eye. At 1st level, the runic knight selects one of these orders and gains the listed benefits.

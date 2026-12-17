@@ -3,6 +3,7 @@ id: "forage"
 name: Forage
 level: 1
 tags: []
+summary: "Spends 1 hour to forage a meal for 3 + Survival ranks creatures granting 24-hour terrain-specific buffs scaling at 10th and 20th levels."
 ---
 
 A courser is an expert of surviving off of the land and its bounty; whether that be gathering edible berries or hunting and preparing various wild animals, the courser is capable of turning either source of food into a bountiful banquet.

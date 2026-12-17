@@ -3,6 +3,7 @@ id: "extra-electrokinetic-stunt"
 name: "Extra Electrokinetic Stunt"
 tags: ["extra"]
 tier: feat
+summary: "Gain one additional electrokinetic stunt for which you meet the prerequisites."
 ---
 
 **Prerequisites:** Electrokinetic Stunt class feature

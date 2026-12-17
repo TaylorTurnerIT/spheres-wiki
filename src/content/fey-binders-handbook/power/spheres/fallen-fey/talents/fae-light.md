@@ -3,6 +3,7 @@ id: "fae-light"
 name: "Fae Light"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Sheds torchlight on you or a movable light in medium range, optionally fascinating creatures within 30 feet of either light (Will negates)."
 ---
 
 You shed light like a torch. You may alter the color, extinguish, or resume this effect as a free action. If you possess the Light sphere, you may count as being under the effects of your own glow while this fey-blessing is active.

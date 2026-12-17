@@ -3,6 +3,7 @@ id: "forge-construct"
 name: "Forge Construct"
 tags: ["item-creation"]
 tier: feat
+summary: "Craft magical constructs, functioning identically to the core Craft Construct feat."
 ---
 
 *Replaces Craft Construct.*

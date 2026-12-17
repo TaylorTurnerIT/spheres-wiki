@@ -3,7 +3,7 @@ id: "rift-strike"
 name: "Rift Strike"
 tier: "advanced"
 tags: []
-
+summary: "As a full-round action provoking AoOs, tear a supernatural rift up to 100 miles per BAB for you and allies, exhausting you for 1 hour."
 ---
 
 **Prerequisites:** Berserker sphere, base attack bonus +11.

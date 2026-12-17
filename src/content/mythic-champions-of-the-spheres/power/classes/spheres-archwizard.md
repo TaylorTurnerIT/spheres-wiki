@@ -37,6 +37,7 @@ classSkills:
   - Sense Motive
   - Spellcraft
   - Use Magic Device
+description: "Epic-tier master spherecaster prestige class wielding unmatched magical power across attack, defense, and utility."
 ---
 
 **Wiki Note:** This is an updated and official version of the original, unofficial Spheres Archwizard prestige class, which was a conversion of the Archwizard by Frog God Games.

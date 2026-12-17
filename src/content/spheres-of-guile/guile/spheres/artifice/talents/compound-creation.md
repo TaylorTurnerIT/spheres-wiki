@@ -4,6 +4,7 @@ name: "Compound Creation"
 tier: "basic"
 tags:
   - "flourish"
+summary: "Flourish adding 1 (+1 per 6 ranks) non-trinket objects into one switchable item (move action) or +1 (+1 per 6 ranks) trinket functions; special maintenance merges two."
 ---
 
 When you apply this flourish to an object, you incorporate an additional object + 1 object per 6 ranks in the package’s associated skill to it. All objects must be within three size categories of each other, and cannot be a trinket. Each incorporated object is treated as an individual object for all purposes (except that no other objects can have this flourish), including magic item creation (requiring individual magical weapons to be enchanted separately, as though ends of a double weapon). An object with this flourish weighs as much as the heaviest object incorporated within it. If a shield and weapon are wielded in the same hand, the wielder loses the shield bonus to AC when attacking with this weapon unless the possess Improved Shield Bash or a similar ability.

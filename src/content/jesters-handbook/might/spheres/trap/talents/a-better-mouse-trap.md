@@ -4,6 +4,7 @@ name: "A Better Mouse Trap"
 tier: "advanced"
 tags:
   - "snare"
+summary: "Release 1 (+1/10 Craft (traps) ranks) hostile rat swarm for 1 min/rank on trigger; expend focus with Bee Keeper to choose an animal/vermin swarm."
 ---
 
 **Prerequisites:** Craft (traps) 5 ranks, Trap sphere.

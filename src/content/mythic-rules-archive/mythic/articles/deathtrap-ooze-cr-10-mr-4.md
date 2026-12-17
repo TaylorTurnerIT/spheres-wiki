@@ -2,6 +2,7 @@
 id: deathtrap-ooze-cr-10-mr-4
 name: Deathtrap Ooze (CR 10/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 10/MR 4 mythic shapechanging ooze that mimics dungeon traps."
 ---
 
 **Mythic Deathtrap Ooze (CR 10/MR 4)**

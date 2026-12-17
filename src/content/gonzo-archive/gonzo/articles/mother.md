@@ -2,6 +2,7 @@
 id: mother
 name: Mother
 tags: []
+summary: "Sparkle princess archetype that swaps childish abilities for protective daily mommy powers powered by sparkle."
 ---
 
 Even the psychotic eternal children of Sugarland can grow up on occasion. In the rare instance that a group of sparkle princesses forms, one princess takes on the role of 'den mother' for the group. This selfless soul keeps everyone healthy, fed, and generally happy. Far from losing their innate sparkle, these mothers find new and inventive ways to use their joy.

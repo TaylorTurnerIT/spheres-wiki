@@ -6,8 +6,7 @@ dualSphere: nature
 tags:
   - champion
 tier: feat
-summary: Combine Barroom drunk abilities with Nature geomancing packages or
-  Herbalism concoctions and remedies.
+summary: "Gain Barroom synergies with Nature packages, craft alcoholic Herbalism concoctions, or use alcohol to boost Heal checks and gain a remedy drunk ability."
 ---
 
 **Prerequisites:** Barroom sphere plus one other sphere: Nature sphere or Herbalism sphere.

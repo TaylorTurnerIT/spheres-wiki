@@ -3,6 +3,7 @@ id: "advisor-undermine-strategy"
 name: "Undermine Strategy (Ex)"
 level: 3
 tags: []
+summary: "Disrupts 1 foe within 60 feet (more at 9th/15th) as a standard action (maintained swift, free at 8th) to deny flanking or allow 1 unthreatened square of movement."
 ---
 
 At 3rd level, the advisor can spend a standard action and choose a single hostile creature that he can see within 60 feet, plus an additional creature at 9th and 15th level. The advisor points out the flaws in the chosen creature’s methodology in combat to all allies that can hear him within 60 feet, choosing one of the following effects:

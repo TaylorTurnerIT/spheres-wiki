@@ -3,6 +3,7 @@ id: "bravo-quicksilver-celerity"
 name: "Quicksilver Celerity (Ex)"
 level: 13
 tags: []
+summary: "Raises cunning celerity cap to 50% (75% after 10-foot move) at 13th level, and restores 50% (100% if both) by spending focus or stunt as a swift action."
 ---
 
 At 13th level, the maximum miss chance he can gain from his cunning celerity ability increases to 50%, or 75% if the bravo moves at least 10 feet on his turn.

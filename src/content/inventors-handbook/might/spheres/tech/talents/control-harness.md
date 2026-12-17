@@ -7,6 +7,7 @@ tags:
   - drone
   - gadget
   - signal
+summary: "Spend 1 charge/4 hours to pilot a construct-like gadget in signal range via a full-round harness, armor accessory, or drone pilot seat."
 ---
 
 This gadget allows the user to use their full body to control construct-like gadgets (such as collapsible vehicles, turrets or drones). It takes the form of a handheld case that can be unfolded, as a swift action, into a harness of the size of its user. Each harness is created for a specific creature type, and collapses into a size two categories smaller than the creature for transport. Donning the harness when its unfolded is a full-round action which prevents the user from moving from the spot the harness was set up in.

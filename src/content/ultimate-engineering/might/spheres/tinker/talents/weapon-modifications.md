@@ -3,6 +3,7 @@ id: "weapon-modifications"
 name: "Weapon Modifications"
 tier: "basic"
 tags: ["gizmo", "modification"]
+summary: "Craft weapon mods for bonus damage, retractable cording, shared mod amplifiers, weapon special features, hybrids, and weapon shifting."
 ---
 
 *You learn a number of modifications which modify basic weapon abilities or adjust other fundamental properties of your weapons.*

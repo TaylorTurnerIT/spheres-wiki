@@ -4,6 +4,7 @@ name: "Possess Armaments"
 tags: []
 featureId: "wraith-wraith-haunts"
 requires: "object ride or path of the poltergeist, Enhancement sphere"
+summary: "Grant a possessed weapon, shield, or armor 1 enhancement using your class level as caster level, paying any extra SP cost."
 ---
 
 When possessing a weapon, shield, or suit of armor, the wraith may automatically grant it the benefit of one enhancement that he possesses for the duration of the possession. The object must be a valid target for the enhancement.

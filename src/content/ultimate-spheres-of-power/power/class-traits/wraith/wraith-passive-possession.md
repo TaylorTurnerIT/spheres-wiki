@@ -3,6 +3,7 @@ id: "wraith-passive-possession"
 name: "Passive Possession"
 tags: []
 featureId: "wraith-possession-su"
+summary: "Share a host's senses and telepathy (1 SP if unwilling; Stealth hides unobserved attempts), and take control if the host is dazed, stunned, or unconscious."
 ---
 
 Passive possession grants no control over the possessed creature, though shares the creature's senses and may communicate telepathically with it. Attempting to passively possess an unwilling target costs a spell point.

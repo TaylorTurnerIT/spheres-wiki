@@ -3,6 +3,7 @@ id: "capacity-increase"
 name: "Capacity Increase"
 tier: "basic"
 tags: []
+summary: "Increase maximum essence capacity in all your essence receptacles by +1, stacking up to three times at CL 3rd, 9th, and 15th."
 ---
 
 **Prerequisites:** Caster level 3rd

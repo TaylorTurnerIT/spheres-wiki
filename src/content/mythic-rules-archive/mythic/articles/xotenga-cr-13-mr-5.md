@@ -2,6 +2,7 @@
 id: xotenga-cr-13-mr-5
 name: Xotenga (CR 13/MR 5)
 tags: []
+summary: "Stat block for a CR 13, MR 5 large flying mythic monstrous humanoid with aura of famine and bow attacks."
 ---
 
 This long-limbed humanoid is tall and emaciated, its black skin mottled with scabrous sores. Its spreading wings are covered in black and white feathers like a molting vulture, but have clawed finger joints like a bat's. A vulture's head perches atop a slender neck with sunken yellow eyes. It grasps a pair of bony javelins in its prehensile talons.

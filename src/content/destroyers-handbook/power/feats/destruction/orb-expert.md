@@ -4,6 +4,7 @@ name: "Orb Expert"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Treat your caster level as 2 higher for Explosive Orb's range, burst radius, and save DC, and use it without a spell point by shrinking the burst."
 ---
 
 **Prerequisites:** Destruction sphere, Explosive Orb talent

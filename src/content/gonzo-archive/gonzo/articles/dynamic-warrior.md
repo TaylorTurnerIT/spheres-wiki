@@ -2,6 +2,7 @@
 id: dynamic-warrior
 name: Dynamic Warrior
 tags: []
+summary: "Chaotic d10 frontline class channeling soulflame passion, Tension, and Love Beams to overcome odds."
 ---
 
 Dynamic warriors are the masters of the "soulflame", a magical fire fueled by their extreme passion and belief in themselves. They thrive on challenges and seek events that can make their souls truly cry out as they face - and somehow overcome - impossible odds. Some dynamic warriors even go so far as to handicap themselves in order to help ensure they have challenges to face.

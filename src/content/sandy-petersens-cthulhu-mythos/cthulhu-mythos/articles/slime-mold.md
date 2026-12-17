@@ -2,6 +2,7 @@
 id: slime-mold
 name: Slime Mold
 tags: []
+summary: "CR 10 Large ooze stat block immune to piercing and slashing with toxin and combat mitosis splitting."
 ---
 
 ## Slime Mold (CR 10)

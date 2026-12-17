@@ -4,6 +4,7 @@ name: "Foresee Conflict"
 tier: "advanced"
 tags:
   - "demoralization"
+summary: "When a foe fails against Duel of Wills, the GM pre-rolls and reveals their first attack d20 against you (+1 pre-rolled attack at 10 and every 5 ranks)."
 ---
 
 **Prerequisites:** Intimidate 5 ranks, Gladiator sphere (Duel Of Wills).

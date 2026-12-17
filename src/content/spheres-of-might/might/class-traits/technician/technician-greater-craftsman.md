@@ -4,6 +4,7 @@ name: "Greater Craftsman"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Requires level 6; lets you craft permanent inventions costing 500 gp x level x improvements without counting against your invention limit."
 ---
 
 The technician may create permanent inventions. These inventions are still limited by the maximum number of improvements he is able to give them, but do not count against his usual maximum number of inventions. Just as with all inventions, permanent inventions still grant penalties to anyone other than the technician who uses them.

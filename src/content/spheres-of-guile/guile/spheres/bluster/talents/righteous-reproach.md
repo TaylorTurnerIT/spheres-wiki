@@ -4,6 +4,7 @@ name: "Righteous Reproach"
 tier: "basic"
 tags:
   - "quip"
+summary: "Quip (Will negates, +2/+5 DC on motivation conflict) dumbfounds 1 round (full duration if low HD) then uncertain 1 round/rank (uncertain 1 round on save)."
 ---
 
 You shame a creature for their misdeeds. The target must succeed at a Will saving throw or become dumbfounded with shame until the start of your next turn and uncertain for a number of rounds thereafter equal to the number of ranks in Intimidate you possess.

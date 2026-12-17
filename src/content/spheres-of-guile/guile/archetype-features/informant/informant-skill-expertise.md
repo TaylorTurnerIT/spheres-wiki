@@ -9,6 +9,7 @@ replaces:
   - pf1e-social-talents
 tags:
   - extraordinary
+summary: "Grants Journeyman operative skill sphere and talent progression."
 ---
 
 The informant is a Journeyman operative, gaining skill spheres and talents as described in [Using Spheres of Guile](@guile:article:using-spheres-of-guile).

@@ -3,6 +3,7 @@ id: "friend-to-wildlife"
 name: "Friend To Wildlife"
 tier: basic
 tags: ["utility", "spirit"]
+summary: "Spend 1 SP as a standard action for 1 minute/CL to improve non-hostile animal or vermin attitudes (take twice for both) and call the nearest one."
 ---
 
 Choose either animals or vermin. You may take this talent twice to gain both options.

@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - sentinel-guard-wall
+summary: "Gain Tinker (transmission) at 1st level and Arsenal Set at 2nd, attaching tracking devices via touch attack as part of issuing a challenge."
 ---
 
 At 1st level, the iron revenant gains the Tinker sphere as a bonus sphere, selecting the (transmission) package.

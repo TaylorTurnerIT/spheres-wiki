@@ -7,6 +7,7 @@ replaces:
   - envoy-powerful-personality
 tags:
   - extraordinary
+summary: "Adds 1-leverage Dutiful Fans at 3rd level, targets two creatures with influence at 8th, impresses low-HD locals at 13th, and grants Famous By Proxy at 18th."
 ---
 
 The idol can expand his ability to influence people greatly by focusing on his image rather than his personality.

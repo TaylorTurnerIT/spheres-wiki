@@ -3,6 +3,7 @@ id: miracle-soldier-gleam-of-eternity-spell-pool
 name: Spell Pool
 level: 1
 tags: []
+summary: "Grants a daily spell pool equal to class level plus casting ability modifier (minimum 1), replenishing after 8 hours of rest."
 ---
 
 A miracle soldier gains a small reservoir of energy they can call on to create truly wondrous effects, called a spell pool.

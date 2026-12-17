@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-nature"
 name: "Nature Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Gain an animal companion as a druid (3rd), touch-grant the advanced template to an animal 1+/day (8th), and transfer half your HP damage to it (20th)."
 ---
 
 **Animal Companion (Ex):** Beginning at 3rd level, the incanter gains an animal companion, as the druid class feature, treating his incanter levels as druid levels for this purpose.

@@ -4,6 +4,7 @@ name: "Conspiracy"
 level: 1
 tags: []
 isTraitContainer: true
+summary: "Grants a chosen conspiracy at 1st level determining key ability, a bonus skill sphere, and features at 1st, 3rd, 4th, and 8th levels."
 ---
 
 The mastermind chooses a conspiracy (listed at the end of this class description), which grants them another skill sphere and a class feature related to that sphere. Their conspiracy also determines which ability score modifier is their key ability modifier, which is used for certain class features.

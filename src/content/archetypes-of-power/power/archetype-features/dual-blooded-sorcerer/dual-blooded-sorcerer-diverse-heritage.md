@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - pf1e-bloodline
+summary: "Gain a second sorcerer bloodline, with options to trade bloodline arcana for magic talents or bloodline powers for spell points."
 ---
 
 The dual-blooded sorcerer may choose a second sorcerer bloodline. He receives the bonus class skill, bloodline arcana, and bloodline powers of both bloodlines, and when choosing his bloodline feats may choose from either list. Bonuses from different bloodline arcanas do not stack with each other.

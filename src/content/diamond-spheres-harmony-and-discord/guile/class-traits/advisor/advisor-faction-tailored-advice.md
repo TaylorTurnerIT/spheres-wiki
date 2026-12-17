@@ -3,6 +3,7 @@ id: "advisor-faction-tailored-advice"
 name: "Faction (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Allows preparing 1 extra plan in your base (faction access at 11th), and lets allies assess proficiency as a free action with a +3+ bonus against undermined foes."
 ---
 
 **Base of Operations:** Creatures within the base of operations can prepare 1 additional plan.

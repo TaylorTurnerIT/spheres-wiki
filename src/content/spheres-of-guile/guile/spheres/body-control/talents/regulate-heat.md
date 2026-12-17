@@ -6,6 +6,7 @@ tags:
   - "clarity"
   - "contemplation"
   - "control"
+summary: "Ignore -50 to 140F extremes, gain 5 + ranks cold or fire resistance, clarity-gain temp HP on full negation, and contemplation-gain 3x ranks absorption."
 ---
 
 As a (control) talent, while you meditate, you are not harmed by being in a hot or cold environment. You can exist comfortably in conditions between -50 and 140 degrees Fahrenheit (-45 and 60 degrees Celsius) without having to attempt Fortitude saves and you treat more extreme cold or heat as one step less severe. Your equipment is likewise protected. You can also endure saving throws to avoid choking on smoke or against cold, disease, or fire effects.

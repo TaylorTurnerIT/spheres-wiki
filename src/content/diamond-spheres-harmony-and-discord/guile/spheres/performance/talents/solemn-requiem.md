@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "instrumental"
   - "lyric"
+summary: "Impose -3 (-1/5 ranks) initiative/AoOs; instrumental penalizes sleep/fatigue saves, lyric fatigues/-10 ft speed and expends for init 0 + dumbfounded (Will shocked)."
 ---
 
 Enemies affected by this instrumental or lyric suffer a -3 penalty to initiative checks (or reduces their current initiative count by 3, although this does not grant additional actions if they have already acted), and to attack rolls made as part of an attack of opportunity. This penalty increases by 1 for every 5 ranks in this package’s associated Perform skill you possess. If a creature’s initiative would be reduced to 0 by this effect, that creature becomes uncertain for the effect’s duration (Will negates).

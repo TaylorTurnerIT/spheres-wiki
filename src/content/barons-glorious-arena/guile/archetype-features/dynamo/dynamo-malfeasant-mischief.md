@@ -4,6 +4,7 @@ name: Malfeasant Mischief
 level: 2
 tags:
   - extraordinary
+summary: "Triggers a confounding strike against a creature failing a save against your magic sphere at 2nd level, scaling to 2+ targets from 5th level."
 ---
 
 At 2nd level, a dynamo may make a confounding strike against a single creature which failed a saving throw against one of the dynamo's magic sphere effects.

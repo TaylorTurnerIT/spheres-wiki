@@ -2,6 +2,7 @@
 id: triton-cr-3-mr-1
 name: Triton (CR 3/MR 1)
 tags: []
+summary: "Stat block for a CR 3, MR 1 mythic aquatic outsider with horn of the tritons and water summoning."
 ---
 
 This scaly, finned humanoid has an athletic build and blue-green coloration. Its legs end in wide flippers rather than feet.

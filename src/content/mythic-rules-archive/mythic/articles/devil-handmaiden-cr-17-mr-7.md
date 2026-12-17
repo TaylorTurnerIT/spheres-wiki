@@ -2,6 +2,7 @@
 id: devil-handmaiden-cr-17-mr-7
 name: Devil, Handmaiden (CR 17/MR 7)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 17/MR 7 mythic gylou devil with tentacles and blood drain."
 ---
 
 **Mythic Handmaiden Devil (Gylou) (CR 17/MR 7)**

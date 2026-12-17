@@ -5,8 +5,7 @@ tags:
   - combat
   - dominion
 tier: feat
-summary: Gain +1 to attack and damage rolls against creatures possessing
-  Dominion and unlock Dominion divinations.
+summary: "Gain +1 (or your favored enemy bonus) to attack and damage rolls against creatures with Dominion, and use Dominion divinations without possessing Dominion."
 ---
 
 **Benefits:** You gain a +1 bonus to attack and damage rolls against creatures who possess Dominion

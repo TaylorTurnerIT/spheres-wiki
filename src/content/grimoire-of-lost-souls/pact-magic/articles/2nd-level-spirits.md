@@ -2,6 +2,7 @@
 id: 2nd-level-spirits
 name: 2nd Level Spirits
 tags: []
+summary: "Summoning rules, granted abilities, signs, and vestigial bonds for three 2nd-level pact spirits."
 ---
 
 ## Al'kra: The Operated

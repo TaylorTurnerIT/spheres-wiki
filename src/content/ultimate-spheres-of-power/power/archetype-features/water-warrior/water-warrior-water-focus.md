@@ -5,6 +5,7 @@ level: 3
 tags: ["supernatural"]
 replaces:
   - elementalist-favored-element-su
+summary: "Adds 1/2 level damage to frost blasts at 3rd level (1x and Nature Water CL at 9th, 1.5x and +2 Water CL at 15th)."
 ---
 
 At 3rd level, a water warrior adds 1/2 their elementalist level to all damage dealt with frost blasts.

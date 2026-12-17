@@ -2,6 +2,7 @@
 id: addictive-casting
 name: "Addictive Casting"
 drawbackValue: 2
+summary: "Counts as 2 drawbacks; spending SP forces an escalating Fortitude save (DC 10 + 1 per roll) or inflicts worsening minor, moderate, or severe addiction penalties."
 ---
 
 Your magic is addictive. Whenever you spend one or more spell points, you must pass a Fortitude save against your addiction DC (Your addiction DC is 10, + 1 for each roll you have previously made. Thus, your first roll would be a DC 10, the second a DC 11, the third a DC 12, etc.). If you fail this save, you gain a minor addiction, suffering a -2 penalty to Constitution. Spending a spell point mitigates this penalty for 1 minute.

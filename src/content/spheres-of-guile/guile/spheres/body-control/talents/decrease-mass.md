@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "control"
   - "utility"
+summary: "Halve weight while meditating for better jumps, d4 fall damage, standing on quicksand, charging/running on liquids, and 1-leverage immediate Climb/Swim/balance rerolls."
 ---
 
 **Prerequisite:** Body Control sphere.

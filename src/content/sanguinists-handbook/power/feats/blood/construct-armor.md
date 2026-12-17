@@ -4,6 +4,7 @@ name: "Construct Armor"
 sphere: blood
 tags: []
 tier: feat
+summary: "Encase a willing creature in an Extract Blood Construct, granting its physical stats, AC, DR, attacks, and HP shield until reduced to 0 HP."
 ---
 
 **Prerequisites:** Blood sphere, Extract Blood Construct, 5th caster level or higher.

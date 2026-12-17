@@ -3,6 +3,7 @@ id: "mechanical-customization"
 name: "Mechanical Customization"
 tier: advanced
 tags: []
+summary: "Grant mechanical traits with shapeshift: Force Field (1 SP, CL bonus hp), Mechanical Downgrade, Nitroboost (+30-foot speed), or Thundering Crash."
 ---
 
 **Prerequisite:** Alteration sphere.

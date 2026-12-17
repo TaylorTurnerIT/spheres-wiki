@@ -3,6 +3,7 @@ id: "preserve-integrity"
 name: "Preserve Integrity"
 tier: advanced
 tags: ["aegis"]
+summary: "Grant an aegis making the target immune to non-self-inflicted ability damage and ability drain, while suppressing penalties from existing damage/drain."
 ---
 **Prerequisites:** Protection sphere, caster level 10th.
 

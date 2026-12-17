@@ -3,6 +3,7 @@ id: "soul-consumption"
 name: "Soul Consumption"
 tier: advanced
 tags: []
+summary: "Destroy a soul gem with Revitalize to boost fast healing to CL for CR/2 rounds, or use a soul gem as the body for Resurrection."
 ---
 
 **Prerequisites:** Death sphere (Create Soul Gem (advanced)), Life sphere (Revitalize), caster level 5th.

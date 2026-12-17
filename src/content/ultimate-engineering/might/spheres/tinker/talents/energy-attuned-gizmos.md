@@ -3,6 +3,7 @@ id: "energy-attuned-gizmos"
 name: "Energy-Attuned Gizmos"
 tier: "advanced"
 tags: []
+summary: "Choose whether crafted gizmos are repaired by positive energy, negative energy, or both (at half healing if both)."
 ---
 
 **Prerequisite**: Tinker sphere.

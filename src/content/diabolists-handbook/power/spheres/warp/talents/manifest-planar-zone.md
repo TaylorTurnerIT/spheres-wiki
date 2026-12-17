@@ -3,6 +3,7 @@ id: "manifest-planar-zone"
 name: "Manifest Planar Zone"
 tier: advanced
 tags: ["space"]
+summary: "Create a 10-ft cube (+1 per 5 CL) area mimicking a chosen plane's traits while concentrating, or spend 1 SP for 1 min/CL."
 ---
 
 **Prerequisites:** Warp sphere, caster level 5th.

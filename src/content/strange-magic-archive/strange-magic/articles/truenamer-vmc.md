@@ -2,6 +2,7 @@
 id: truenamer-vmc
 name: Truenamer VMC
 tags: []
+summary: "Defines variant multiclassing progression for the truenamer, granting recitations and inflections."
 ---
 
 A character who chooses Truenamer as his secondary class gains the following secondary class features.

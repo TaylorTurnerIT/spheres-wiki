@@ -4,6 +4,7 @@ name: "Blood Potion"
 sphere: blood
 tags: []
 tier: feat
+summary: "Store self-only potions or Alchemy formulae in your blood and activate one as a swift action (or 2 plus 1 per 7 levels as a standard) without AoOs."
 ---
 
 **Prerequisites:** Blood sphere, Brew Potion.

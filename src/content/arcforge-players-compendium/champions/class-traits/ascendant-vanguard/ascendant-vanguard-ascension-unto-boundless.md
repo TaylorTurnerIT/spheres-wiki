@@ -3,6 +3,7 @@ id: "ascendant-vanguard-ascension-unto-boundless"
 name: "Ascension Unto Boundless"
 featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
+summary: "Doubles range scaling, grants daily spell-like boons, lets you raise initiative by 5 as a move or standard action, and doubles ability areas and durations."
 ---
 
 Meditation: Establish a vision of a world where every phenomenon has an explanation and every problem a solution, where suffering and insufficiency are no longer necessary and no avenues of understanding or control are considered unattainable.

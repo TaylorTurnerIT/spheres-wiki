@@ -7,6 +7,7 @@ alters:
   - soul-weaver-bound-nexus
 tags:
   - supernatural
+summary: "Spend souls for initiative mods, scaling raw magic elementals (4th; incorporeal at 8th), or no AoOs for 1 round (16th, free action), altering bound nexus."
 ---
 
 The souls commanded by a cycle watcher manifest as vestiges of times long past and civilizations yet to be. Several of the abilities granted by the cycle watcher's bound nexus are altered as follows.

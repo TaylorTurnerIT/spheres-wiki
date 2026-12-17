@@ -2,6 +2,7 @@
 id: "warpriest-blessings"
 name: "Warpriest Blessings"
 tags: []
+summary: "Fey-themed minor and major warpriest blessings granting d20 rerolls and fey summoning."
 ---
 
 ### Fey Blessings [Fey HB]

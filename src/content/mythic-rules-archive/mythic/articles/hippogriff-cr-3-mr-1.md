@@ -2,6 +2,7 @@
 id: hippogriff-cr-3-mr-1
 name: Hippogriff (CR 3/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 3/MR 1 mythic advanced flying horse-hawk magical beast."
 ---
 
 This large, brown, horse-like creature has a hawk's wings, talons, and hooked beak.

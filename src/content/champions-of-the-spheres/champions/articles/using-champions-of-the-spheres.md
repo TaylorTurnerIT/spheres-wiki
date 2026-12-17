@@ -2,6 +2,7 @@
 id: using-champions-of-the-spheres
 name: "Using Champions of the Spheres"
 tags: []
+summary: "Introduction to Champions of the Spheres, summarizing how the Prodigy, Sage, and Troubadour fuse Might and Power."
 ---
 
 Champions of the Spheres is a companion volume for both [Spheres of Might](/might/) and [Spheres of Power](/power/), containing new classes, new archetypes, and new feats designed to marry the two systems for use on a single character.

@@ -3,6 +3,7 @@ id: "artificery-improved"
 name: "Artificery, Improved"
 tags: ["general"]
 tier: feat
+summary: "Craft magic items using your Artificery skill without possessing the prerequisite base sphere by increasing the crafting skill check DC by 5."
 ---
 
 **Prerequisites:** Any Craft or Profession skill (10 ranks), Artificery

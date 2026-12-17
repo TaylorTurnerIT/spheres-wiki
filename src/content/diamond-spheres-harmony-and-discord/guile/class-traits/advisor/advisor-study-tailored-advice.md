@@ -3,6 +3,7 @@ id: "advisor-study-tailored-advice"
 name: "Study (Tailored Advice)"
 featureId: "advisor-tailored-advice"
 tags: []
+summary: "Grants +2 circumstance to Knowledge in your base (2 starting notions at 11th), and lets you start a theory as an off-turn free action when undermining a foe."
 ---
 
 **Base of Operations:** Any creature attempting a Knowledge check within the base of operations gains a +2 circumstance bonus to the attempt. Additionally, the advisor’s established base of operations is considered to be a suitable repository for knowledge for the purposes of starting a research topic.

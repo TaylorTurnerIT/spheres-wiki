@@ -2,6 +2,7 @@
 id: swashbuckler-deeds
 name: Swashbuckler Deeds
 tags: []
+summary: "Seven Apocrypha deeds for swashbucklers that integrate panache with Athletics, Berserker, and Guardian spheres."
 ---
 
 ## Apocrypha

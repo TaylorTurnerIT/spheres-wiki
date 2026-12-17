@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "flourish"
   - "gear"
+summary: "Unlock skill leverage and gain gear flourishes enhancing firearm capacity, trap crits, bow range/wind, weapon damage minimums, or armor crit defense."
 ---
 
 You unlock skill leverage with one of the Craft skills listed below. Additionally, you gain access to the following flourishes if you have unlocked skill leverage with the appropriate Craft skill.

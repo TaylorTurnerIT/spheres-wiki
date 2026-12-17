@@ -9,7 +9,7 @@ import {
   type BrowseRow,
   browseCategoryOptions,
 } from "@/core/lib/browseRow";
-import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { resolveEntrySummary } from "@/core/lib/entrySummary";
 import { systemIdKey } from "@/core/lib/systems";
 import { url } from "@/core/lib/url";
 import { contentEntryKey } from "@/spheres/lib/entryIdentity";
@@ -54,12 +54,13 @@ function resolvePrestigeSummary(
   collEntriesMap: ReadonlyMap<string, { body?: string }>,
 ): string {
   const cls = maps.classMap.get(systemIdKey(entry.system, entry.id));
+  if (cls?.summary?.trim()) return cls.summary.trim();
   if (cls?.description) return cls.description;
   if (cls?.subtitle) return cls.subtitle;
   const coll = collEntriesMap.get(
     contentEntryKey("class", entry.system, entry.id),
   );
-  return extractEntrySummary(coll?.body) ?? "";
+  return resolveEntrySummary(undefined, coll?.body) ?? "";
 }
 
 function resolvePageSummary(
@@ -70,10 +71,11 @@ function resolvePageSummary(
   if (entry.kind === "prestige-class") {
     return resolvePrestigeSummary(entry, maps, collEntriesMap);
   }
+  const article = maps.articleMap.get(systemIdKey(entry.system, entry.id));
   const coll = collEntriesMap.get(
     contentEntryKey("article", entry.system, entry.id),
   );
-  return extractEntrySummary(coll?.body) ?? "";
+  return resolveEntrySummary(article?.summary, coll?.body) ?? "";
 }
 
 /** Build deterministic `BrowseRow[]` for every live article and prestige class. */

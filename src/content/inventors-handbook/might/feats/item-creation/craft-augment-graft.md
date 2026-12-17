@@ -5,8 +5,7 @@ tags:
   - item-creation
 tier: feat
 sphere: tech
-summary: Create implantable graft versions of Tech sphere augments with doubled
-  charge-spent durations.
+summary: "Create implantable graft versions of Tech sphere augments with doubled charge durations that do not occupy normal augment slots."
 ---
 
 **Prerequisites:** Craft (mechanical) 3 ranks, Tech sphere, Craft Appliances And Contraptions.

@@ -3,6 +3,7 @@ id: "extradimensional-torpor"
 name: "Extradimensional Torpor"
 tier: advanced
 tags: ["space"]
+summary: "Spend 1 SP to put a light-load creature into unconscious torpor (holds 6+1/4 CL, time flows normally; Will negates, 3 fails lock; 2nd pick unlimited/medium)."
 ---
 
 **Prerequisites:** Warp sphere (Extradimensional Storage (space)).

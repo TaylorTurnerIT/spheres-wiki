@@ -4,6 +4,7 @@ name: "Web Mastery"
 sphere: alteration
 tags: ["combat"]
 tier: feat
+summary: "Gain extra uses of your Web trait based on Constitution modifier and spend a full-round action to tie up a web-entangled foe within reach."
 ---
 
 **Prerequisites:** Web bestial trait or Alteration sphere and Vermin Transformation talent.

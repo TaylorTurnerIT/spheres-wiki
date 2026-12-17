@@ -4,6 +4,7 @@ name: "Totem of the Deepest Curse"
 sphere: war
 tags: []
 tier: feat
+summary: "Spend a spell point to create a totem where enemies must succeed at a Will save or suffer the effects of your accumulated backlash."
 ---
 
 **Prerequisites:** War sphere, forbidden lore class feature.

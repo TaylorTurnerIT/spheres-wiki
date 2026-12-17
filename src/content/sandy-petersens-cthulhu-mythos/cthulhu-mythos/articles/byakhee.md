@@ -2,6 +2,7 @@
 id: byakhee
 name: Byakhee
 tags: []
+summary: "CR 6 flying outer-space aberration stat block with starflight, shriek, and blood drain abilities."
 ---
 
 ## Byakhee (CR 6)

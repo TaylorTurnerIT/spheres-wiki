@@ -20,5 +20,6 @@ choiceSelections:
 notes:
   - "+1 spell point"
   - "+1 per level in casting classes"
+summary: "Uses Int, Wis, or Cha with Colored Mana Pool Card Casting (Cooldown, Deckout, Ramp, Stagnant), costly loci, and terrain blight for 2 Deck feats and +1 SP/level."
 ---
 You have studied the planes to construct a powerful arsenal of abilities, gathering their magic through elaborate rituals. These divergent planes require you to invoke a mana pool to harness their full effects

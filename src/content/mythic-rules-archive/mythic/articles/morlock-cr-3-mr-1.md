@@ -2,6 +2,7 @@
 id: morlock-cr-3-mr-1
 name: Morlock (CR 3/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 3/MR 1 mythic subterranean monstrous humanoid."
 ---
 
 Skin pale as a slug's belly, eyes huge and bulging, this thing crawls down the wall like a spider, but its shape is hideously humanoid.

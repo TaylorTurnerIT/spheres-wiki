@@ -5,6 +5,7 @@ tier: advanced
 tags:
   - drone
   - gadget
+summary: "Substitute Craft (mechanical) for Use Magic Device on attached magic items and spend 1 charge to prevent a mishap."
 ---
 
 **Prerequisites:** Tech sphere (Mechanical Tool, at least 3 other Tech sphere talents).

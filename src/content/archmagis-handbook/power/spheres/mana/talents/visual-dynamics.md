@@ -3,6 +3,7 @@ id: "visual-dynamics"
 name: "Visual Dynamics"
 tier: basic
 tags: ["amp", "manipulation"]
+summary: "Gain 4 (amp) options: fascinate viewers (1 SP), hide effects behind Perception checks (1 SP), illuminate an area, or extinguish mundane light and dim."
 ---
 You can manipulate how easy it is to witness your magic.
 

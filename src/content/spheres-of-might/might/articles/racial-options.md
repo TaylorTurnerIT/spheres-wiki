@@ -2,6 +2,7 @@
 id: "racial-options"
 name: "Racial Options"
 tags: []
+summary: "Alternate racial traits for core and non-core races granting combat sphere talents or proficiencies."
 ---
 
 #### Dwarf - Dwarven Battle Training

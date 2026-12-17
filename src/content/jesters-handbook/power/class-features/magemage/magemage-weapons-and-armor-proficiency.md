@@ -5,6 +5,7 @@ edition: ultimate
 className: magemage
 level: 1
 tags: []
+summary: "Grants no additional weapon or armor proficiencies upon taking magemage levels."
 ---
 
 A magemage gains no additional weapon or armor proficiencies.

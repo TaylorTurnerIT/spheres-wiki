@@ -3,6 +3,7 @@ id: "planting-warp"
 name: "Planting Warp"
 tier: advanced
 tags: []
+summary: "Teleport objects onto unwilling creatures' hands or persons (Reflex negates) with an opposed Sleight of Hand check using CL + CAM to hide it."
 ---
 
 **Prerequisites:** Warp Sphere (Teleport Object, Unwilling Teleport)

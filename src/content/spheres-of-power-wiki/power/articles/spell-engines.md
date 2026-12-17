@@ -3,6 +3,7 @@ id: "spell-engines"
 name: "Spell Engines"
 edition: "original"
 tags: []
+summary: "Wiki item rules for crafting and recharging spell-trigger wands with their own caster level and spell points."
 ---
 
 Craft Spell Engine allows a creature to create spell-trigger items, known as wands, which casters can use as if they were their own sphere abilities. A creature must possess a wand's base sphere, or else must activate the wand through the Use Magic Device skill.

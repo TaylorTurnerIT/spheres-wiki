@@ -2,6 +2,7 @@
 id: shantak
 name: Shantak
 tags: []
+summary: "CR 7 Huge starflight magical beast stat block with high fly speed, slippery hide, and fear feeding."
 ---
 
 ## Shantak (CR 7)

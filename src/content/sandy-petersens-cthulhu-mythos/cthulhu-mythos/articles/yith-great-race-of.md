@@ -2,6 +2,7 @@
 id: yith-great-race-of
 name: Yith, Great Race Of
 tags: []
+summary: "CR 14 past and future Yithian aberration stat blocks with mind swap, lightning guns, and lore."
 ---
 
 ## Yithian, Past (CR 14)

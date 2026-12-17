@@ -2,6 +2,7 @@
 id: dragon-turtle-cr-11-mr-4
 name: Dragon Turtle (CR 11/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 11/MR 4 mythic aquatic dragon with steam breath and capsize."
 ---
 
 This long-tailed aquatic beast resembles a massive snapping turtle with draconic features.

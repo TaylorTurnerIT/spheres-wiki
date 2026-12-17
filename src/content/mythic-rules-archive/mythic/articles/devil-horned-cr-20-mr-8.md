@@ -2,6 +2,7 @@
 id: devil-horned-cr-20-mr-8
 name: Devil, Horned (CR 20/MR 8)
 tags: []
+summary: "Statblock and special abilities for a CR 20/MR 8 mythic cornugon devil with spiked chain and fear aura."
 ---
 
 Bristling with terrible spines and a crown of deadly horns, this leering winged terror wields a whirling barbed chain.

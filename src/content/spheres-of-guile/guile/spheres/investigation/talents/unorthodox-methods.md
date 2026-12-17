@@ -5,6 +5,7 @@ tier: "base"
 tags:
   - "package"
   - "alternate-start"
+summary: "Cannot use Perception/Sense Motive to analyze; gain a non-Perception/Sense Motive analyze talent and use one of its skills as associated skill."
 ---
 
 You do not commonly use deduction and awareness to discern information, opting for more specific approaches.

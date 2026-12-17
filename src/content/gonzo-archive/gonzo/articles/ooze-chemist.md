@@ -2,6 +2,7 @@
 id: ooze-chemist
 name: Ooze Chemist (Alchemist Archetype)
 tags: []
+summary: "Alchemist archetype trading bombs for a symbiotic ooze companion that can absorb and use active extracts."
 ---
 
 Among the myriad of alchemy uses their exists an unusual few who take it to an existential level. Bonding to a being of living alchemy, these daring few push the edge on their weird science.

@@ -4,6 +4,7 @@ name: "Caber Toss"
 tier: "basic"
 tags:
   - "discipline"
+summary: "Hurl oversized cabers as exotic thrown weapons creating a Reflex-save damage line of difficult terrain, scaling max size at +7 and +14 BAB."
 ---
 
 You are considered proficient with thrown cabers, which are normally used for breaking up military formations.

@@ -5,8 +5,7 @@ sphere: mana
 tags:
   - psionic
 tier: feat
-summary: Form and simultaneously concentrate on Mana sphere manabonds with
-  creatures added to your collective.
+summary: "Form a Mana sphere manabond when adding a creature to your collective and concentrate on all of them together."
 ---
 
 **Prerequisites:** Mana sphere, collective class feature.

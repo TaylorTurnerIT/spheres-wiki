@@ -3,6 +3,7 @@ id: "death-blossom"
 name: "Death Blossom"
 tier: "advanced"
 tags: []
+summary: "Change Cone Of Death from a cone into a burst of the same range centered on you, excluding yourself from the targeting."
 ---
 
 **Prerequisites:** Barrage sphere (Cone Of Death), base attack bonus +5.

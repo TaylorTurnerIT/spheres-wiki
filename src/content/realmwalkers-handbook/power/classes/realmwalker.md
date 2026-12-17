@@ -25,6 +25,7 @@ classSkills:
   - Perception
   - Survival
   - Swim
+description: "Planar explorer and wayfinder prestige class trained to navigate the cosmos and defend against planar incursions."
 ---
 
 Legendary explorers and wanderers, a realmwalker is a skilled navigator of the planes and cosmos. A realmwalker's training depends on the setting and world they are found in. One realmwalker may be a self-taught warrior whose adventures took them across planar barriers, whereas another realmwalker may have entered through initiation with a secretive sect of realmwalkers sworn to protect the plane against planar incursion.

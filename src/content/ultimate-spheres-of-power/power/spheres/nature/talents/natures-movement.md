@@ -3,6 +3,7 @@ id: "natures-movement"
 name: "Nature's Movement"
 tier: basic
 tags: ["spirit"]
+summary: "Gain a package movement (air ball, burrow, fly, hazard/terrain ignore, climb/brachiate, or water walk) for 1 round, or spend 1 SP for 1 minute/CL."
 ---
 
 You may spend a standard action to gain one of the following benefits for 1 round. You may spend a spell point to gain one of the following benefits for 1 minute per caster level. You may move up to your speed with the granted move type as part of activating this sphere effect, so long as the action used was at least a move action. The movements you can choose are determined by the packages you possess.

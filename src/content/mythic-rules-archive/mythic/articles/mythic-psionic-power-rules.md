@@ -2,6 +2,7 @@
 id: mythic-psionic-power-rules
 name: Mythic Psionic Power Rules
 tags: []
+summary: "Core rules for learning, manifesting, augmenting, and stat-blocking mythic psionic powers and psionic items."
 ---
 
 Mythic powers use the manifester's mythic power to create more powerful magical effects—mythic crystal shard pins affected creatures to the wall, mythic inertial armor can negate critical hits, and so on. These powers aren't separate powers you gain as a power known from your manifesting class, but rather mythically charged versions of powers you already know.

@@ -4,6 +4,7 @@ name: "Arcing Strike"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Spend a spell point to make your destructive blast ignore AC from less than total cover and miss chance from less than total concealment."
 ---
 
 **Prerequisites:** Destruction sphere, Guided Strike, caster level 11th or higher.

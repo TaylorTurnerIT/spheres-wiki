@@ -3,6 +3,7 @@ id: "counterspell-mastery"
 name: "Counterspell Mastery"
 tags: ["counterspell"]
 tier: feat
+summary: "Gain a +2 bonus to MSB checks with Counterspell and spend 1 extra spell point to counter a spell being cast as an immediate action."
 ---
 
 **Prerequisites:** Counterspell, Magic Skill Bonus 7 or higher.

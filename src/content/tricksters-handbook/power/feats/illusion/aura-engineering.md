@@ -5,6 +5,7 @@ sphere: illusion
 dualSphere: divination
 tags: []
 tier: feat
+summary: "Make Use Magic Device checks on objects in close range, take 10 or 20, and apply Deceive Dweomer bonuses, though attended objects get a Will save."
 ---
 
 **Prerequisites:** Illusion sphere, Manipulate Aura, Deceive Dweomer, Divination sphere.

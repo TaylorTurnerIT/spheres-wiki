@@ -5,6 +5,7 @@ sphere: destruction
 dualSphere: illusion
 tags: ["admixture"]
 tier: feat
+summary: "Make an Admixture destructive blast deal nonlethal damage without needing line of effect or allowing cover, or pay 1 SP with Shadow Magic for normal damage."
 ---
 
 **Prerequisites:** Destruction sphere, Admixture, Illusion sphere, Illusionary Touch (twice).

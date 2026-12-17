@@ -4,6 +4,7 @@ name: "Mobile Tactics"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Squadron members can use a swift action to shift an adjacent squadron ally to another square adjacent to them without provoking attacks of opportunity."
 ---
 
 **Prerequisites:** Squadron Commander.

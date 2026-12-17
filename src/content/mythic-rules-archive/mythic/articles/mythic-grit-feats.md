@@ -2,6 +2,7 @@
 id: mythic-grit-feats
 name: Mythic Grit Feats
 tags: []
+summary: "Nine mythic grit feats enhancing firearm attacks, reloading, ricochet shots, and spellcaster disruption."
 ---
 
 ## Casterbane Shot (Combat, Grit, Mythic)

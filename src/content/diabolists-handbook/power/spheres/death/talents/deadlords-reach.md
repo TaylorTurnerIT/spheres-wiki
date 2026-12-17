@@ -3,6 +3,7 @@ id: "deadlords-reach"
 name: "Deadlord's Reach"
 tier: advanced
 tags: ["dominion"]
+summary: "Spends 1 extra SP when creating a sphere effect to originate it from a reanimated undead in dominion range (personal spells affect that undead)."
 ---
 
 **Prerequisites:** Death sphere (Icy Grip, any one (dominion) talent), caster level 5th.

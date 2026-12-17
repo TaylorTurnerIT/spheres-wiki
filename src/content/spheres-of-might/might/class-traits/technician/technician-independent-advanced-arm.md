@@ -5,6 +5,7 @@ className: "technician"
 featureId: "technician-base-forms"
 tags: []
 requires: "Mechanical Insight"
+summary: "Doubles mechanical arm reach and increases slam size by 1 step, or adds a second arm with slam and fine manipulation."
 ---
 
 An invention must possess the mechanical arm form to gain this improvement. The inventions' mechanical arm gains one of two benefits, chosen from the following options:

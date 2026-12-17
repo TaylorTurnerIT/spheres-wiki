@@ -4,7 +4,7 @@ name: "Aligned Liquid"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Throw/pour aligned liquid (DC 20) dealing 2d4 + 1d4/2 ranks damage (1 splash) to opposing alignments, outsiders, undead, constructs, or elementals."
 ---
 
 **Craft DC:** 20

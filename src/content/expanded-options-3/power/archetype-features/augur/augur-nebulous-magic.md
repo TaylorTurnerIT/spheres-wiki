@@ -4,6 +4,7 @@ name: Nebulous Magic
 archetypeId: augur
 level: 7
 tags: []
+summary: "Spend 1 kismet at 7th level when casting Divination or Fate to delay choosing talents and costs for 1 min/level until triggered as an immediate action."
 ---
 
 At 7th level, the augur may spend 1 kismet point as part of casting a Divination or Fate sphere ability to instead create a nebulous sphere effect. A nebulous sphere effect has no effect and does not function until it is activated as an immediate action; once activated, the augur then determines which talents and effects she is using with the sphere effect, paying any associated costs of the ability (including if she wants to concentrate on the effect). The chosen talents must be from the sphere used as part of the original casting.

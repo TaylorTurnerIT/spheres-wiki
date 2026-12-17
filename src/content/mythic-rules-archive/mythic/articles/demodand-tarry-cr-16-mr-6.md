@@ -2,6 +2,7 @@
 id: demodand-tarry-cr-16-mr-6
 name: Demodand, Tarry (CR 16/MR 6)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 16/MR 6 mythic chaotic evil outsider with entangling tar skin."
 ---
 
 This lithe, toothy creature's jet-black skin looks like living tar, and ooze drips from the claws that cap its long arms.

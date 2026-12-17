@@ -2,6 +2,7 @@
 id: "using-spheres-of-power"
 name: "Using Spheres of Power"
 tags: []
+summary: "Explains core Spheres of Power mechanics, including caster level, spell points, MSB/MSD, casting times, and transparency."
 ---
 
 > **Wiki Note:** This wiki focuses on the **Ultimate Spheres of Power** edition of the rules. If you are looking for the original (legacy) Spheres of Power content, it remains available on the [original Spheres of Power Wikidot wiki](http://spheresofpower.wikidot.com/). If you're new to Spheres of Power, we recommend reading everything on this page. For more help, see [How to Build a Spherecaster](@power:article:how-to-build-spherecaster).

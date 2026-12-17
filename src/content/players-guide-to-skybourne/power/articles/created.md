@@ -2,6 +2,7 @@
 id: created
 name: Created
 tags: []
+summary: "Playable artificial humanoid race from Skybourne with customizable creation traits and the Deathmachine fighter archetype."
 ---
 
 ## Player's Guide to Skybourne

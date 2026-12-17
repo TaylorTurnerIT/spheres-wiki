@@ -3,6 +3,7 @@ id: "soaring-blade-weapon-specialist"
 name: "Weapon Specialist"
 level: 1
 tags: []
+summary: "Restrict telekinesis to summoned and bound equipment, though you may buy off this drawback with a magic talent or overlap."
 ---
 
 You may only use your telekinesis on weapons or equipment you have made with your Summon Equipment and Bound Equipment class features.

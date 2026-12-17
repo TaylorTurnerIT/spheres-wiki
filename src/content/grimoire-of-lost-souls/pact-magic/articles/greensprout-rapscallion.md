@@ -2,6 +2,7 @@
 id: greensprout-rapscallion
 name: Greensprout Rapscallion (Prestige Class)
 tags: []
+summary: "Prestige class for binders permanently bound to Tommy Greensprout, granting sprout pool tricks and youth-themed powers."
 ---
 
 Greensprout Rapscallions are the followers of Tommy Greensprout, a spirit devoted to the ideas of eternal youth and life. Of course, the innocence and freedom of childhood aren't necessarily safe for others...

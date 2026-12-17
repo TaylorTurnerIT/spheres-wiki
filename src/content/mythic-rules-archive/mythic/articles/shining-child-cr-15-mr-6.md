@@ -2,6 +2,7 @@
 id: shining-child-cr-15-mr-6
 name: Shining Child (CR 15/MR 6)
 tags: []
+summary: "Stat block for a CR 15, MR 6 mythic evil outsider with blinding light aura, searing rays, and light-fueled fast healing."
 ---
 
 Surrounded by a nimbus of near-blinding light, this strange creature looks something like an emaciated child with clawed hands.

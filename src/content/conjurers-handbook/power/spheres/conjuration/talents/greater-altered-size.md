@@ -3,6 +3,7 @@ id: "greater-altered-size"
 name: "Greater Altered Size"
 tier: advanced
 tags: ["form"]
+summary: "Enlarge a Huge companion to Gargantuan or Gargantuan to Colossal (+4 Str, +2 Con), or shrink Diminutive to Fine (+2 Dex)."
 ---
 
 **Prerequisites:** Conjuration sphere, Altered size, 15th CL

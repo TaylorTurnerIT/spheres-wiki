@@ -4,6 +4,7 @@ name: "Exquisite Equipment"
 tier: "advanced"
 tags:
   - "flourish"
+summary: "Craft masterwork flourishes that with special maintenance (4+ ranks) boost tool bonuses, grant nonmagical weapon attack bonuses, or reduce armor penalty/raise max Dex."
 ---
 
 **Prerequisite:** Artifice sphere.

@@ -5,6 +5,7 @@ level: 4
 tags: ["extraordinary"]
 replaces:
   - sentinel-sentinels-imposition
+summary: "Select a trigger (5-ft step, attacking ally, defensive casting) at 4th level (+1 at 12th, 20th) to provoke 1 AoO/round, replacing sentinel's imposition."
 ---
 
 At 4th level, an adamant guardian selects 1 of the following triggers:

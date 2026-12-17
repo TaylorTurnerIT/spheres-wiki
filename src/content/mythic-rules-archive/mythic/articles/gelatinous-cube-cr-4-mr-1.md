@@ -2,6 +2,7 @@
 id: gelatinous-cube-cr-4-mr-1
 name: Gelatinous Cube (CR 4/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 4/MR 1 mythic Large transparent ooze with engulf and paralysis."
 ---
 
 Bits of broken weapons, coins, and a partially digested skeleton are visible inside this quivering cube of slime.

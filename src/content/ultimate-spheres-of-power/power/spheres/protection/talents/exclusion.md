@@ -3,6 +3,7 @@ id: "exclusion"
 name: "Exclusion"
 tier: basic
 tags: ["ward"]
+summary: "Create a ward excluding one material, energy, or property, forcing a Strength check (Protection DC) to enter with it and imposing -CL on such attacks."
 ---
 
 You can create a ward that prevents entry of a common material or element chosen when you create the ward. You may choose an element based on their physical material (such as stone, metal, water, or acid), form of energy (such as fire or light) or based on their physical properties (such as poisonous materials or living materials). Magical and non-magical materials excluded have great difficulty entering the ward, but are unaffected once inside.

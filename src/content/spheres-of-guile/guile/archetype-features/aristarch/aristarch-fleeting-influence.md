@@ -10,6 +10,7 @@ alters:
   - envoy-epic-socialite
 tags:
   - extraordinary
+summary: "Gain influence only by outwitting as a move action at 1st level, improving to swift at 5th (+10 DC), swift with no penalty at 15th, and free 1/turn at 20th."
 ---
 
 The aristarch can only gain influence over a creature by outwitting them, and not through any other means. Additionally, at 1st level, the aristarch can attempt to gain influence over a creature by outwitting them as a move action.

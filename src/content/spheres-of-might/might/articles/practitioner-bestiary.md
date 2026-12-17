@@ -2,6 +2,7 @@
 id: "practitioner-bestiary"
 name: "Practitioner Bestiary (Part 1 of 2)"
 tags: []
+summary: "First half of the practitioner bestiary covering monster creation, tactics, monster talents, drawbacks, and feats."
 ---
 
 > This reference is split across 2 parts: **Part 1** | [Part 2](@article:practitioner-bestiary-part-2).

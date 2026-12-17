@@ -3,6 +3,7 @@ id: "precious"
 name: "Precious"
 tier: basic
 tags: ["light"]
+summary: "Spend 1 SP on a small object's bright light to compel viewers to seize and admire it (Will negates, new save when admiring; mind-affecting compulsion)."
 ---
 
 You may spend a spell point to create bright light on an object 2 or more sizes smaller than yourself, that compels those who see it to try and acquire it. Those who see the targeted object spend their turn frantically trying to acquire the precious object.

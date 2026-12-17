@@ -3,6 +3,7 @@ id: "theorist-equilibrium-model"
 name: "Equilibrium Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign 1s or 4s; gain +2 (+1/5 levels) dispel DC and concentration, plus free 1/round +theory bonus AC and CMD for 1 round."
 ---
 
 Magic advances the universe towards balanced, stable states, eventually correcting any divergences which may occur.

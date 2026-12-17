@@ -4,6 +4,7 @@ name: "Heart"
 tier: "basic"
 tags:
   - "harvest"
+summary: "Refine a DC 20 heart eaten as a standard action for ranks in temp hp (10 min/rank, replenishing on kills) or a talisman (+1 Fort, +2 Str checks, +1/+2 per 6 ranks)."
 ---
 
 **Refinement DC:** 20

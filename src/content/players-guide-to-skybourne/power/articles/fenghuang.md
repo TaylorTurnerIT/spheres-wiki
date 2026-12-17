@@ -2,6 +2,7 @@
 id: fenghuang
 name: Fenghuang
 tags: []
+summary: "Playable fiery birdlike fey race from Skybourne with flight, fire traits, and the Frenzied Dancer barbarian archetype."
 ---
 
 **Physical Description:** A little shorter than humans and leaner of build, these birds are covered in the bright colors of the sun. Yellows, oranges, and reds make up their fiery coat. While they lack fingers, their beaks are quite capable of manipulating objects with equal grace. Their eyes come in a wide spectrum of colors, from hot to cool shades. Their talons are not as graceful as one would demand of humanoid fingers, but can grasp and carry things while they are flying.

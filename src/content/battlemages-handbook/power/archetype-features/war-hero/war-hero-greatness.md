@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "pf1e-bonus-feat"
 tags: ["extraordinary"]
+summary: "Activate a 30-ft. 0-SP totem aura for 1 minute as a free action after dropping, critting, saving vs, or sundering a foe, replacing your 1st-level bonus feat."
 ---
 
 The war hero is bound for greatness, and when he walks the path fate has laid out for him, it covers him in glory. The war hero can achieve greatness by dropping an enemy to 0 or fewer hit points, confirming a critical hit on them, passing a saving throw against one of their abilities, or by sundering one of their weapons, their shield or their armor so that it is destroyed. The enemy must have at least half as many Hit Dice as the war hero has.

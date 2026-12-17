@@ -2,6 +2,7 @@
 id: "slayer-talents"
 name: "Slayer Talents"
 tags: []
+summary: "Original Spheres of Power slayer talents supporting sneak attack debuffs, chance feats, and sphere magic."
 ---
 
 ##### Adrenal Reaction (Ex)

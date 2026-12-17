@@ -3,6 +3,7 @@ id: "vacuum-cut"
 name: "Vacuum Cut"
 tier: "advanced"
 tags: []
+summary: "Make drawing-round melee attack actions at close range (-1 damage die until +10 BAB, provokes until +5 BAB), or extend reach talents if taken twice."
 ---
 
 **Prerequisite:** Duelist sphere.

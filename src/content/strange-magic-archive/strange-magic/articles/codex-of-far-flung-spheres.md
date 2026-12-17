@@ -2,6 +2,7 @@
 id: codex-of-far-flung-spheres
 name: Codex Of Far-Flung Spheres
 tags: []
+summary: "Lists level 3 through 6 truenaming recitations in the Codex of Far-Flung Spheres for altering terrain and zones."
 ---
 
 ## Codex of Far-Flung Spheres Summaries

@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "function"
   - "gear"
+summary: "Add a +5 DC Weapon function creating a proficient simple melee or 60-ft ranged weapon (1d6/1d8/1d12) with +1 upgrade per 7 ranks."
 ---
 
 You gain the following function:

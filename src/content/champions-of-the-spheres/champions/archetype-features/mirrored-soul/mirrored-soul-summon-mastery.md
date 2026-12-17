@@ -24,6 +24,7 @@ replaces:
   - pf1e-summon-monster-viii
   - pf1e-summon-monster-ix
   - pf1e-gate
+summary: "Gain a bonus Conjuration (form) talent for your soul eidolon at 3rd level and every odd level thereafter."
 ---
 
 The mirrored soul gains a bonus (form) talent drawn from the Conjuration sphere at 3rd level and every odd level thereafter. This (form) talent must be applied to his soul eidolon.

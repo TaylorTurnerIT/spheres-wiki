@@ -4,6 +4,7 @@ name: "Overpower Resistance"
 edition: "original"
 tags: ["wild-magic"]
 tier: feat
+summary: "Increase a sphere effect's wild magic chance by 50% to gain a +2 untyped bonus (+1 per 2 wild magic feats) on magic skill checks against spell resistance."
 ---
 
 **Prerequisites:** Casting class feature.

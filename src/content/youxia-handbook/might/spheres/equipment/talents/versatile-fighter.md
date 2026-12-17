@@ -4,6 +4,7 @@ name: "Versatile Fighter"
 tier: "basic"
 tags:
   - "stance"
+summary: "Gain three stances granting Deadly Aim/Power Attack (battered 1 rnd), Combat Expertise (+1 dodge AC, +1/10 BAB), or Heroic Resolve (no focus cost) on attack-action hits."
 ---
 
 This talent gives you access to three stances, listed below. Feats that list the associated feats as prerequisites only work while the stances that grant the associated feats are active.

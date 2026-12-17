@@ -4,6 +4,7 @@ name: "Intermediate Daredevil"
 tier: "basic"
 tags:
   - "specialty"
+summary: "Gain a Profession (gambler, driver/pilot/sailor, or soldier) specialty: escalating lucky roll bonuses and d% shifts, stunt driving, or cover temp HP and flanking damage."
 ---
 
 **Prerequisites:** Profession (driver, gambler, pilot, sailor, or soldier) 5 ranks.

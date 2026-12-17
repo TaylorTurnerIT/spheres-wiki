@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "harvest"
   - "utility"
+summary: "Harvest a DC 15 + CR preserved trophy with market value to outwit lower-CR foes, or refine a talisman to assess proficiency on recall with a +3 insight bonus."
 ---
 
 **Refinement DC:** 15 + the creature’s CR.

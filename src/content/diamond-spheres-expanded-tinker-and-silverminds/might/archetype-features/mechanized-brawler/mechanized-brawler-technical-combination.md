@@ -8,6 +8,7 @@ replaces:
   - pf1e-knockout-blow
   - pf1e-awesome-blow
   - pf1e-improved-awesome-blow
+summary: "Mark targets on prosthetic attacks at 4th level and expend the mark as a free action once per round to trigger learned technical combinations."
 ---
 
 At 4th level, whenever the mechanized brawler makes an attack action or attack of opportunity using a prosthetic limb (or a weapon attached to their prosthetic arsenal), the target becomes "marked" until the end of their next turn. This mark is applied regardless of whether the attack was successful. Marking a target again removes the prior mark.

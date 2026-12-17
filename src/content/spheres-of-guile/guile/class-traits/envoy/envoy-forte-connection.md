@@ -4,6 +4,7 @@ name: "Connection Forte"
 className: "envoy"
 featureId: "envoy-envoy-fortes"
 tags: []
+summary: "Grants Communication forte sphere with immediate-action damage reduction, rapport range boost, Sedating Words phrase, and a 1/day motivation buff."
 ---
 
 These envoys are driven by the connection they have with an individual, and often lead their interactions with a deep care and empathy.

@@ -3,6 +3,7 @@ id: "aeolian-flautist"
 name: "Aeolian Flautist"
 tags: ["general"]
 tier: feat
+summary: "Treat your bard level and Perform (wind) ranks as 1 higher per wind severity above 1 when using Perform (wind) for bardic performance."
 ---
 
 **Prerequisites:** Bardic performance or raging song.

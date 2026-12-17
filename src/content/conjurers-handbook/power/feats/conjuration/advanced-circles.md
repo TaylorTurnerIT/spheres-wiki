@@ -4,6 +4,7 @@ name: "Advanced Circles"
 sphere: conjuration
 tags: []
 tier: feat
+summary: "Reduce Diagram creation to 1 minute, or 10 minutes when taking 20, and imbue it with a charm or barrier ward."
 ---
 
 **Prerequisites:** Conjuration sphere, Diagram.

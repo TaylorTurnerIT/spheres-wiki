@@ -15,6 +15,7 @@ alters:
   - armiger-customized-weapons
 tags:
   - extraordinary
+summary: "Enter talent-granting stances as a swift or move action, gain prodigy sequence with stance-change links, and unlock focus and free-action upgrades."
 ---
 
 At 1st level, the stancemaster knows three stances. Entering a stance requires a swift or a move action and ends any previous stances. Each stance grants martial talents as per the armiger's customized weapon feature. Stances can be modified or replaced in the same way that a customized weapon can be modified or replaced. If a talent requires making a choice as part of its selection (such as the Critical Genius talent of the Equipment sphere), the choice is made at the time the stance is customized. The stancemaster gains an additional stance whenever an additional customized weapon would normally be gained.

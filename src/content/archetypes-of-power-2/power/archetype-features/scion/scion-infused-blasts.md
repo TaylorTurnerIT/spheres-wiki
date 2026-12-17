@@ -8,6 +8,7 @@ alters:
   - pf1e-wild-talents
 tags:
   - supernatural
+summary: "Uses Destruction DC, CL, and casting modifier for wild talents and applies infusions to destructive blasts, treating form infusions as blast shapes."
 ---
 
 The DC for saving throws against the scion's wild talents and infusions instead use her Destruction sphere DC, and uses her casting ability modifier instead of her Constitution modifier for all class features and wild talents (including the burn class feature).

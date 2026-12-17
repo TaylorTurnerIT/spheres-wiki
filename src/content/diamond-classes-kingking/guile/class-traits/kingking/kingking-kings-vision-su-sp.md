@@ -3,6 +3,7 @@ id: "kingking-kings-vision-su-sp"
 name: "King’s Vision (Su/Sp)"
 featureId: "kingking-realm-ability"
 tags: ["supernatural", "spell-like"]
+summary: "Grants constant suppressible aura sight and see invisibility, plus at-will scrying SLA on creatures or known locations within your realm."
 ---
 
 *The kingking’s* *vigilant gaze reveals all within their kingdom.*

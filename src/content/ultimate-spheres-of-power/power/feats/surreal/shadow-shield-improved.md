@@ -5,7 +5,7 @@ tags:
   - surreal
 tier: feat
 
-summary: "Your shadow shield grants more temporary hit points and reduces all hit point damage taken by an amount equal to its granted temporary hit points instead of providing damage reduction."
+summary: "Your shadow shield grants 1d4+1 temporary hit points per level and reduces all hit point damage from any source by its DR amount instead of providing DR/-."
 ---
 
 **Prerequisite:** Shadow Shield.

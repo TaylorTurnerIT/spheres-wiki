@@ -3,6 +3,7 @@ id: energy-efficient-augments
 name: Energy Efficient Augments
 tier: advanced
 tags: []
+summary: "Extend augment effects lasting 1 minute per charge to 5 minutes per charge, 10 minutes at 10 ranks, and 30 minutes at 15 ranks."
 ---
 
 **Prerequisites:** Craft (mechanical) 5 ranks, Tech sphere (at least 2 (augment) talents).

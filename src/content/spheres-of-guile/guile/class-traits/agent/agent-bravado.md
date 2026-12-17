@@ -3,6 +3,7 @@ id: "agent-bravado"
 name: "Bravado"
 featureId: "agent-ploy"
 tags: []
+summary: "Gain Bluster, free-action diversion/menace on attacks, Will-save muddle/stun, immediate-action ally check interrupt, and 1-leverage hidden item clue."
 ---
 
 The agent specializes in creating and exploiting distractions.

@@ -3,6 +3,7 @@ id: "craft-apparatus"
 name: "Craft Apparatus"
 tags: ["item-creation"]
 tier: feat
+summary: "Craft passive talent-based magic items with hour-measured effects at a base cost of 2,000 gp times caster level times complexity."
 ---
 
 *Replaces Craft Rod.*

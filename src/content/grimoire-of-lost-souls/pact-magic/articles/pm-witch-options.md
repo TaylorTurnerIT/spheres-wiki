@@ -2,6 +2,7 @@
 id: pm-witch-options
 name: Pact Magic Witch Options
 tags: []
+summary: "Pact-magic witch hexes, major and grand hexes, and occult patrons for spirit-aligned witches."
 ---
 
 ## Hexes
@@ -12,7 +13,7 @@ The following new hexes are available to witches who meet their prerequisites, i
 
 #### Binder Secret (Ex)
 
-The witch receives a [binder secret](http://spheresofpower.wikidot.com/pactmaker#toc10) of her choice, using her witch level as her effective pactmaker level when attempting to meet the binder secret's prerequisites. A witch can select this hex once at 1st level, plus one additional time at 6th level and every four witch levels thereafter. A witch must possess either Amateur Pactmaker† or the bind spirit class feature in order to select this hex.
+The witch receives a [binder secret](/pact-magic/articles/pactmaker/#binder-secrets) of her choice, using her witch level as her effective pactmaker level when attempting to meet the binder secret's prerequisites. A witch can select this hex once at 1st level, plus one additional time at 6th level and every four witch levels thereafter. A witch must possess either Amateur Pactmaker† or the bind spirit class feature in order to select this hex.
 
 #### Death Curse (Su)
 

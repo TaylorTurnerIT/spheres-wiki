@@ -3,6 +3,7 @@ id: "hedgewitch-magonian"
 name: "Magonian"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Reduces weather severity by 1 step and grants a 3 + 1/2 level attunement pool for standard-action obscuring/damaging clouds and air-vehicle investments."
 ---
 
 Magonians ride the winds and clouds, using their magic to empower airships and other flying contraptions.

@@ -4,6 +4,7 @@ name: "Beastmastery Integrated Techniques"
 className: "prodigy"
 featureId: "prodigy-integrated-techniques"
 tags: []
+summary: "Open by handling an animal as a move+ action, link via defensive rider, or spend a standard action to finish by granting half-sequence animal allies an attack."
 ---
 
 **Defend Mount (link):** Negate an attack from a hostile creature using the defensive rider ability.

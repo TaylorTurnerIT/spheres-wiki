@@ -4,6 +4,7 @@ name: "Luck, Showman's"
 className: "technician"
 featureId: "technician-list-of-technical-insights"
 tags: []
+summary: "Increases luck pool by 1, lets you spend 1 luck to reroll Bluff/Sense Motive, and adds a standard-action 30-foot Bluff distraction to hide and feint."
 ---
 
 The technician knows how to use showmanship to his advantage. His luck pool increases by 1 point, and he gains the following abilities:

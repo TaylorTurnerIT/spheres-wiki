@@ -4,6 +4,7 @@ name: "Melee Ghost Striker"
 sphere: death
 tags: []
 tier: feat
+summary: "Deliver ghost strikes as melee touch attacks without provoking attacks of opportunity on melee or Cryptic Strike ghost strikes."
 ---
 
 **Prerequisites:** Death sphere, Combat Casting.

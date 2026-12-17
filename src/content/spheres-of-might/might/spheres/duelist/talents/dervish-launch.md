@@ -4,7 +4,7 @@ name: "Dervish Launch"
 tier: "advanced"
 tags:
   - "disarm"
-
+summary: "Make a ranged attack (10-ft thrown increment if melee) with a dropped disarmed weapon as an immediate action, or as an AoO if the foe is bleeding."
 ---
 
 **Prerequisites:** Duelist sphere, base attack bonus +6.

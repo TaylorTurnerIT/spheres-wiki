@@ -3,6 +3,7 @@ id: divinitech-pilot-divinitech-upgrades
 name: Divinitech Upgrades
 level: 3
 tags: []
+summary: "Unlocks shining mech upgrades at 3rd level for sacred weapon dice and at 10th level to add a +1 weapon or armor special ability via shared sacred armaments."
 ---
 
 At 3rd level, the divinitech pilot gains access to the following unique *mechanoid* upgrades. These upgrades may only be granted to a shining mech.

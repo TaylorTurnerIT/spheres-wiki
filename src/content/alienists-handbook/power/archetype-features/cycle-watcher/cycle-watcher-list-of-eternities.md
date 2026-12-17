@@ -4,6 +4,7 @@ name: List of Eternities
 archetypeId: cycle-watcher
 level: 2
 tags: []
+summary: "Spend channel uses to grant 24-hour +1 save eternities, then consume them with channel uses (immediate) to cut damage (6th), move (10th), or negate (18th)."
 ---
 
 ## Eternity

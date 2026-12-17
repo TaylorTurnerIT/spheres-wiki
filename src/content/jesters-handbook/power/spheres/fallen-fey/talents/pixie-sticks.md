@@ -3,6 +3,7 @@ id: "pixie-sticks"
 name: "Pixie Sticks"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to gain insight attack/damage with wooden weapons, spend 1 SP to summon a fey-typed plant (CR up to CL/3), or create healing sugar sticks."
 ---
 
 You may activate the following abilities as fey-blessings:

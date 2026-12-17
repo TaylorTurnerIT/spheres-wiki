@@ -5,6 +5,7 @@ level: 16
 tags: []
 replaces:
   - symbiat-psionics-su
+summary: "Expend martial focus as a full-round action while in kinetic overload to bull rush all hostile creatures within close range."
 ---
 
 At 16th level, while in kinetic overload, the vector may expend martial focus as a fullround action to perform a bullrush maneuver with his Telekinetic Maneuvers talent against all hostile creatures within close range.

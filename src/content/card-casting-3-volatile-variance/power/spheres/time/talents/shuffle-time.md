@@ -3,6 +3,7 @@ id: "shuffle-time"
 name: "Shuffle Time"
 tier: advanced
 tags: ["time"]
+summary: "Force a target to reroll initiative for future rounds (Will negates), or spend 1 SP to make it roll twice and take the lower result."
 ---
 
 **Prerequisites:** Time sphere

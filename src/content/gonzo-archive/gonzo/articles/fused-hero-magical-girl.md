@@ -2,6 +2,7 @@
 id: fused-hero-magical-girl
 name: Fused Hero (Magical Girl)
 tags: []
+summary: "Magical Girl archetype implanting the transformation focus internally, using Constitution and Str/Dex."
 ---
 
 **Wiki Note:** This archetype can be taken by both the Henshin Hero and the Magical Girl.

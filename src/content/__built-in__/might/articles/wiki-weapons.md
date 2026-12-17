@@ -2,6 +2,7 @@
 id: "wiki-weapons"
 name: "Wiki Weapons"
 tags: []
+summary: "Community-created simple and martial weapons built with Lemmy's Custom Weapon Generation System."
 ---
 
 **Wiki Note:** The weapons on this page were developed using [Lemmy's Custom Weapon Generation System](https://docs.google.com/document/d/1VJNynrpwteY3NLoXRMrPXkEdUZMJJxZokWidA16ef_w/edit?pref=2&pli=1#), and are intended to provide flavorful and interesting new options for PCs and NPCs alike.

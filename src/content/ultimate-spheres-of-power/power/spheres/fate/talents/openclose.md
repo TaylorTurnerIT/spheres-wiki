@@ -3,6 +3,7 @@ id: "openclose"
 name: "Open/Close"
 tier: basic
 tags: ["utility", "word"]
+summary: "Spend 1 SP to unlock/open a portal via MSB+10 check vs Disable Device or Stuck DC, or magically close and lock it (+10 DC to open) until forced or picked."
 ---
 
 Rather than targeting creatures, this word targets doors, chests, and other objects that can open or close. You may spend a spell point to open a door or container, as if you were attempting a Disable Device check to unlock it or, if the opening is stuck and no lock is present, a Strength check to force it open. Attempt a magic skill check with a +10 bonus against the lock's Disable Device DC or the door's Stuck DC.

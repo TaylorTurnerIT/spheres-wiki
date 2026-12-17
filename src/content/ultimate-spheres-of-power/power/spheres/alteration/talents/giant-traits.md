@@ -3,6 +3,7 @@ id: "giant-traits"
 name: "Giant Traits"
 tier: basic
 tags: []
+summary: "Grant giant traits with shapeshift: Giant Fortitude (CL temporary hit points and Fortitude bonus), Rock Catching, and 1-1/2 Str Rock Throwing."
 ---
 
 You may add the following traits to your forms:

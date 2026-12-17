@@ -2,6 +2,7 @@
 id: "vigilante-talents"
 name: "Vigilante Talents"
 tags: []
+summary: "Original Spheres of Power vigilante talents, social talents, and supernatural mutation abilities."
 ---
 
 The following talents are available to spherecasting vigilantes.

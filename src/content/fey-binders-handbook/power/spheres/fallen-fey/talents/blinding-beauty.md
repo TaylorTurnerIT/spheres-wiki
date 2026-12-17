@@ -3,6 +3,7 @@ id: "blinding-beauty"
 name: "Blinding Beauty"
 tier: advanced
 tags: ["fey-blessing"]
+summary: "Costs 1 extra SP to blind humanoids within 30 feet who look at you for 1 minute/CL (Fortitude negates, 24-hour immunity on save), toggleable as a free action."
 ---
 
 **Prerequisites:** 10th caster or higher.

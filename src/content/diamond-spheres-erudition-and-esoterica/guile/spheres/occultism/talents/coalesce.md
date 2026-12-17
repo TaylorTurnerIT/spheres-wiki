@@ -3,6 +3,7 @@ id: "coalesce"
 name: "Coalesce"
 tier: "basic"
 tags: ["ritual"]
+summary: "Ceremony makes incorporeals partially corporeal (1 power traps inside); rite grants +3 (+1/4 ranks) vs compulsion/curse/possession and ejects/splits damage."
 ---
 
 **Ceremony**: The ritual area causes incorporeal creatures to become partially corporeal for as long as they remain within the ritual area. This causes the creature to become corporeal for all purposes, except that they still retain their deflection bonus to AC and their ability to fly. They also resolve any touch attacks they possess as melee attacks (adding their Charisma modifier to such attacks), and use their Charisma score as their Strength score when picking up or manipulating physical objects.

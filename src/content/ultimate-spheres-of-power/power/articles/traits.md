@@ -2,6 +2,7 @@
 id: "traits"
 name: "Traits"
 tags: []
+summary: "Provides spherecasting character traits, legacy traits for retired heroes, and a trait-to-talent exchange rule."
 ---
 
 The following are new traits that spherecasting (and other) characters can take.

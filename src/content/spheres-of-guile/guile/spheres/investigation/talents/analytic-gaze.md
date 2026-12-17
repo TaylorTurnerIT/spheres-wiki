@@ -4,6 +4,7 @@ name: "Analytic Gaze"
 tier: "advanced"
 tags:
   - "approach"
+summary: "Adopt as a standard action, choosing one analyze talent to use 1/turn as a free action (simple) or swift action (detailed)."
 ---
 
 **Prerequisites:** Sense Motive 7 ranks, Investigation sphere.

@@ -3,6 +3,7 @@ id: "muensterous-traits"
 name: "Muensterous Traits"
 tier: basic
 tags: ["body"]
+summary: "Grant cheese traits with shapeshift: Cheese Body DR/slashing, Dangerously Cheesy melee sicken, Spray Fondue fire cone, or CL 11 Holey (+1 SP) weapons."
 ---
 
 You may add the following traits to your forms:

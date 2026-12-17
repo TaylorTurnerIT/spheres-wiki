@@ -2,6 +2,7 @@
 id: ch-i
 name: Ch'i (Ki)
 tags: []
+summary: "Rules and lore for ch'i energy, covering yin and yang balance, chakras, resting, and environmental recovery."
 ---
 
 Ch'i, is breath; the mystical breath of the individual and the breath of the universe. It is the unifying force that binds all things in life and death. Ch'i comes from within and without the body. Breath is air from the environment, processed by the body, which is in turn controlled by the mind; a mind which cannot exist without a soul.

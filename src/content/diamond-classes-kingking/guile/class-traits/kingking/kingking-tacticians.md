@@ -3,6 +3,7 @@ id: "kingking-tacticians"
 name: "Tacticians"
 featureId: "kingking-courtier"
 tags: []
+summary: "Grants a bonus teamwork feat (retrainable after 8 hours rest) and a free-action 30-ft. aura sharing one teamwork feat with allies."
 ---
 
 *Sprawling maps of troop movements, convoys of supplies, and planned routes and hopeful routs. A stable of skilled tacticians helps to manage the wartime efforts.*

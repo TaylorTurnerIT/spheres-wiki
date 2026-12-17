@@ -2,6 +2,7 @@
 id: lycanthrope-mythic-template
 name: Lycanthrope, Mythic (Template)
 tags: []
+summary: "Acquired template granting mythic ranks and CR-scaled abilities to base lycanthrope creatures."
 ---
 
 Lycanthropy is one of the most dreaded of all curses, turning allies and friends into ravening beasts. In a mythic campaign, you can use the standard lycanthrope template alongside class levels and mythic tiers, following the standard mythic paths.

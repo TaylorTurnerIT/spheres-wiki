@@ -7,6 +7,7 @@ replaces:
   - envoy-calming-presence
 tags:
   - extraordinary
+summary: "Emit a 20-foot aura while conscious that imposes -4 on enemy saves vs emotion effects and reduces emotion immunity to a +4 save bonus."
 ---
 
 At 12th level, an aristarch exudes an emotionally exhausting and draining aura, causing all enemies within 20 feet to take a -4 penalty on saving throws against emotion effects.

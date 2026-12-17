@@ -3,6 +3,7 @@ id: "homogenize"
 name: "Homogenize"
 tier: advanced
 tags: []
+summary: "Spend 1 additional SP to raise Twisted Shapeshift damage to 10 per CL (Fortitude negates increase), liquefying creatures reduced to 0 hp or less."
 ---
 
 **Prerequisites:** Alteration sphere (Twisted Shapeshift), caster level 15th.

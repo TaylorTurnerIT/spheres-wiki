@@ -3,6 +3,7 @@ id: "raveler-tempestuous-embroidery"
 name: "Tempestuous Embroidery"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven reduces weather severity by 1 (+1/8 CL) step on you; unwoven increases one weather category's severity by 1 (+1/8 CL) step within close range."
 ---
 
 **Associated School/Sphere:** Abjuration/Weather

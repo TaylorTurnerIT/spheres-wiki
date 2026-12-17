@@ -3,6 +3,7 @@ id: "corpse-forge"
 name: "Corpse Forge"
 tier: advanced
 tags: []
+summary: "Destroys 1 controlled undead in close/Master's Presence range as a standard action to add its bonus HD and hp to another (max 20 HD or 2x CL) until duration ends."
 ---
 
 **Prerequisites:** Death sphere, Corpse Manipulation, 3rd CL or higher.

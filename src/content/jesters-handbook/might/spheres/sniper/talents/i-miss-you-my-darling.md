@@ -3,6 +3,7 @@ id: "i-miss-you-my-darling"
 name: "I Miss You My Darling"
 tier: "advanced"
 tags: []
+summary: "Expend focus as a free action on a missed deadly shot to mark prey for 24 hours: take 10 tracking, +2 insight to hit, and auto-confirm 1st crit."
 ---
 
 **Prerequisites:** Stealth ranks 10, Scout sphere (Track The Scene), Sniper sphere.

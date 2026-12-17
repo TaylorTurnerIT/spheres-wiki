@@ -3,7 +3,7 @@ id: "punishment"
 name: "Punishment"
 tier: "advanced"
 tags: []
-
+summary: "When damaging a foe, spend an immediate action and expend focus to deal your delayed pool's damage and stored effects (Fortitude halves damage, negates effects)."
 ---
 
 **Prerequisites:** Guardian sphere, base attack bonus +5.

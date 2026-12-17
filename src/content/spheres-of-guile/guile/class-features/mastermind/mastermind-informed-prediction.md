@@ -3,6 +3,7 @@ id: "mastermind-informed-prediction"
 name: "Informed Prediction (Ex)"
 level: 12
 tags: []
+summary: "Against foes with 1/major/3 known motivations at 12th level, grants Improved Uncanny Dodge, 1-leverage free d20 previews, and 1-leverage take 10."
 ---
 
 Starting at 12th level, the mastermind can more easily predict the tactics of opponents they know about. The more they know about the opponent’s motivations, the more advantages they gain.

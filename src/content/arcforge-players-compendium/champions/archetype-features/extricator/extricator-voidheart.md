@@ -4,6 +4,7 @@ name: Voidheart
 level: 20
 tags:
   - supernatural
+summary: "Select One with the Void as a 20th-level supreme insight to become an outsider immune to energy drain, death, and negative energy."
 ---
 
 At 20th level, an extricator can select the following supreme insight:

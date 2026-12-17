@@ -3,6 +3,7 @@ id: "tentacle-novice"
 name: "Tentacle Novice"
 tags: ["combat"]
 tier: feat
+summary: "Make unarmed strikes with tentacles, gaining +2 racial CMD against grapples and +1 racial CMB on grapple or trip checks."
 ---
 
 You've developed greater control over your tentacles, allowing you to move your center of gravity around to overturn opponents.

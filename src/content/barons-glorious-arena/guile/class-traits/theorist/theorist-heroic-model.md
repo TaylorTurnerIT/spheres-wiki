@@ -3,6 +3,7 @@ id: "theorist-heroic-model"
 name: "Heroic Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign hypothesis dice matching/summing to technique complexity; spend 2 dice per complexity point, and reduce prereq fail chance 5%/theory bonus."
 ---
 
 Magic is advanced by the actions of special and powerful individuals who can rise above their surroundings to excellence.

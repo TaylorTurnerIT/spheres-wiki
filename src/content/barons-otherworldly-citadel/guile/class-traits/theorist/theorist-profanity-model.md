@@ -3,6 +3,7 @@ id: "theorist-profanity-model"
 name: "Profanity Model"
 featureId: "theorist-models"
 tags: []
+summary: "Assign rerolled dice; failed saves vs. your magic give -1 (-1/6 levels) AC/skills for 1 min, and add 2x theory bonus to interact DCs."
 ---
 
 Magic is an abomination against nature and reality, a perversion of how the structures of existence should function which excels at harm.

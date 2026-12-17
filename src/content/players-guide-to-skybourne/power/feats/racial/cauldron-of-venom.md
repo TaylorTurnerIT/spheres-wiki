@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Spend twice your normal daily uses to change your alraun poison to contact, ingested, or inhaled (filling a 5-foot square for half HD rounds)."
 ---
 
 You've carefully developed your poison for greater versatility.

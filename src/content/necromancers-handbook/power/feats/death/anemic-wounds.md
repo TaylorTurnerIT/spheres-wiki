@@ -4,6 +4,7 @@ name: "Anemic Wounds"
 sphere: death
 tags: []
 tier: feat
+summary: "Require an MSB check for magical healing to stop your bleed effects and increase the Heal DC to stop them by your caster level."
 ---
 
 Foes find the wounds you inflict hard to heal.

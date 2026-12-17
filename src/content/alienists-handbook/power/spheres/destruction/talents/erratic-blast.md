@@ -3,6 +3,7 @@ id: "erratic-blast"
 name: "Erratic Blast"
 tier: advanced
 tags: ["blast-type"]
+summary: "Assign 5-30 blast types/Admixture feats to a die roll, using the rolled effect each cast (max roll admixtures with Admixture) at highest SP cost."
 ---
 **Prerequisite:** Destruction sphere.
 

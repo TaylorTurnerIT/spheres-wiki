@@ -2,6 +2,7 @@
 id: devil-contract-cr-12-mr-5
 name: Devil, Contract (CR 12/MR 5)
 tags: []
+summary: "Statblock for a CR 12/MR 5 mythic phistophilus devil plus rules for creating a devilbound creature."
 ---
 
 With rust-colored skin and a jutting crown of ridge-like horns, this muscular devil is draped in lengthy contracts.

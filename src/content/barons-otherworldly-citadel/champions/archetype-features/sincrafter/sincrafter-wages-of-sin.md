@@ -8,6 +8,7 @@ replaces:
   - pf1e-discern-lies
   - pf1e-bane
   - pf1e-greater-bane
+summary: "Exploit branded foes from 5th level with Will penalties, swift SP-costing beneficial-magic SR, free-action bonus damage, and 12th-level ability stripping."
 ---
 
 At 5th level, the sincrafter learns to weaponize any brands they have placed on a creature. While any of the effects of wages of sin are active on a creature, the sincrafter's brand blazes as bright as a torch and becomes visible through clothing for as long as the triggering effect is active. Effects that end the brand on a creature end all effects of wages of sin.

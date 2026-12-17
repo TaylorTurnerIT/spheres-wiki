@@ -2,6 +2,7 @@
 id: the-toon
 name: The Toon
 tags: []
+summary: "Absurdist base class powered by laughter that bends reality through slapstick, gags, and comedic logic."
 ---
 
 **The First Laugh:** Many say when the first laugh escaped mortal lips it gave birth to all mirth, levity, comedy, sarcasm, joy, and sorrow within the universe. There is a power in smiles, in riotous laughter, and in comedy; a power few truly tap into. Toons are the masters of such energies and can tap into it to bring forth more glee. They are empowered by the laughter of others and know just how to make someone smile (even while twisting a knife into his gut).

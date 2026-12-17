@@ -6,7 +6,7 @@ tags:
   - combat
 tier: feat
 
-summary: "You gain a resistance bonus to saving throws based on your active Divination senses, and can dismiss an active sense to reroll a failed saving throw."
+summary: "Gain a resistance bonus to saves from active Divination senses, and spend 1 SP as an immediate action to dismiss one to reroll a failed save."
 ---
 
 **Prerequisites:** Divination sphere (one or more (sense) talents or abilities).

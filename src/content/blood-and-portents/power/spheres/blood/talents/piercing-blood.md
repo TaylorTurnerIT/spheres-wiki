@@ -3,6 +3,7 @@ id: "piercing-blood"
 name: "Piercing Blood"
 tier: basic
 tags: ["blood-art"]
+summary: "Impale (Fort negates) or take blood loss to throw a blood spear (ranged touch, Fort vs. stagger) for blood loss, 1d6/2 CL piercing, and 1-round stagger (1 SP: casting mod)."
 ---
 
 As a standard action, you briefly impale the target on a solidified column, such as a spear or cross, made from their own blood. On a failed Fortitude save, the target suffers blood loss, takes 1d6 piercing damage per 2 caster levels you possess (minimum 1d6), and is staggered for 1 round.

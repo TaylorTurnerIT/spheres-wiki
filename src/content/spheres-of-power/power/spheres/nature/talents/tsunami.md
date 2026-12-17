@@ -3,6 +3,7 @@ id: "tsunami"
 name: "Tsunami"
 tier: advanced
 tags: ["geomancing", "water"]
+summary: "Spend 2 SP to concentrate up to 5 rounds on a huge moving wave dealing 8d6 bludgeoning (Fortitude half), knocking prone, and sweeping creatures/objects."
 ---
 
 **Prerequisites:** Nature sphere, Create Water, Wave, 15th CL or higher.

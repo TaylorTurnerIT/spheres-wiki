@@ -4,6 +4,7 @@ name: Style
 archetypeId: barista
 level: 1
 tags: []
+summary: "Defines four brew styles that determine the escalating crash condition suffered when activating a brew's primary effect."
 ---
 
 How the brew is made determines the effects of its crash.

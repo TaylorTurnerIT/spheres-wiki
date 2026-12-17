@@ -4,6 +4,7 @@ name: "Infuriating Insult"
 tier: "basic"
 tags:
   - "quip"
+summary: "Quip (Intimidate insult; Will negates, outwit forces roll-twice) escalates anger by 2 steps for 1 round and 1 step after (2 steps full duration if low HD)."
 ---
 
 You insult a creature so badly that it cannot think clearly. You attempt an Intimidate check to insult the target (new skill use) and the target attempts a Will saving throw. The target rolls twice and uses the lower result on its Will save if you outwitted on your Intimidate check.

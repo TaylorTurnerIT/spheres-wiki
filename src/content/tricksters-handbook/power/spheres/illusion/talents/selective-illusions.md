@@ -3,6 +3,7 @@ id: "selective-illusions"
 name: "Selective Illusions"
 tier: basic
 tags: []
+summary: "Spend 1 extra SP when creating an illusion to let chosen targets auto-disbelieve and to adjust exemptions or suppress it once per round as a free action."
 ---
 
 By spending an additional spell point at the time you create an illusion, you may designate any number of targets to automatically disbelieve that illusion. Once per round per illusion as a free action, you may allow any number of targets to be treated as automatically disbelieving the illusion or completely suppress the effect without ending it (but must still concentrate if the effect is being maintained via concentration).

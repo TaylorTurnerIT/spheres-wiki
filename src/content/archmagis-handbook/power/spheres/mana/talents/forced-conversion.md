@@ -3,6 +3,7 @@ id: "forced-conversion"
 name: "Forced Conversion"
 tier: advanced
 tags: ["expunge"]
+summary: "Deal 1d8/2 CL unhealable untyped damage (Fort negates; move action on self) to grant 1 temporary SP per die to a creature with a spell pool."
 ---
 **Prerequisites:** Mana sphere (Oversaturation Surge), caster level 1st.
 

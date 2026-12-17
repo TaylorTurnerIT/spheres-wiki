@@ -2,6 +2,7 @@
 id: tsathoggua-father-of-formless-spawn
 name: Tsathoggua, Father Of Formless Spawn
 tags: []
+summary: "Elder Influence, cult details, and CR 18 avatar stats for the subterranean Great Old One of magic."
 ---
 
 ## Tsathoggua, Father Of Formless Spawn

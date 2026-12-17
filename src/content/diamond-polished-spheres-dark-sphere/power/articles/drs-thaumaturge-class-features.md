@@ -2,6 +2,7 @@
 id: "drs-thaumaturge-class-features"
 name: "Thaumaturge Class Features (DRS)"
 tags: []
+summary: "Alternate class features for the thaumaturge, including Occulted Visions with Dark sphere and Clouded Vision synergy."
 ---
 
 ### Thaumaturge Alternate Class Features

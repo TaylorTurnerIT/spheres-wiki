@@ -4,6 +4,7 @@ name: "Cartographer's Knack"
 tier: "basic"
 tags:
   - "utility"
+summary: "Earn double Craft (maps) wages, reduce exploration DCs by 2 + 1/5 ranks, boost map sale prices by 20%, and increase map exploration bonuses."
 ---
 
 When attempting to earn a wage using Craft (maps), you earn double your check result in gold pieces instead of half your check result.

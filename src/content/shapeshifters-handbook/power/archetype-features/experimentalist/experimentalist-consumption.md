@@ -6,6 +6,7 @@ level: 2
 replaces:
   - "thaumaturge-occult-knowledge"
 tags: []
+summary: "Spend 1 minute at 2nd level to harvest up to 3 (+1 per 4 levels after 2nd) dead creature samples, expending them in alchemical boosts for Alteration talents."
 ---
 
 At 2nd level, an experimentalist may preserve portions of dead creatures for later consumption, gaining the ability to take the creature's shape.

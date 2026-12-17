@@ -3,6 +3,7 @@ id: "contingency"
 name: "Contingency"
 tags: ["general"]
 tier: feat
+summary: "Spend 1 spell point and 10 minutes to set one sphere effect on yourself or a nearby creature or location to trigger automatically under specified conditions."
 ---
 
 **Prerequisites:** Casting class feature, 10th caster level or higher.

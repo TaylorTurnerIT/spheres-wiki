@@ -5,6 +5,7 @@ tier: advanced
 tags:
   - gadget
   - moddable
+summary: "Craft a chainsaw (standard activate, 1 charge/hr, +2 Intimidate, -10 Stealth) or touch-AC adamantine-like monowhip (move activate, 1 charge/rnd)."
 ---
 
 **Prerequisites:** Tech sphere (Particle Weapon).

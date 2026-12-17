@@ -3,6 +3,7 @@ id: "necromancy-and-morality"
 name: "Necromancy and Morality"
 tier: base
 tags: []
+summary: "Presents optional neutral, evil, and lawful campaign frameworks and societal attitudes for Death sphere necromancy and undead."
 ---
 
 When you are a living creature, death can be scary. Death is the end of the world we know. For many people, this association between fear and death often leads to avoidance and disgust of all things connected with death - corpses, graveyards, mortuaries, and the like - and a mistrust of those that willing associate themselves with such things.

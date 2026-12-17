@@ -2,6 +2,7 @@
 id: path-of-the-overmind
 name: Path Of The Overmind
 tags: []
+summary: "Mythic hero path for psionic manifesters offering psionic secrets, boundless mind, and tiered overmind path abilities."
 ---
 
 Manifesters learn to use psionic powers in a variety of different ways. From the raw bursts of emotion from the wilder, to the teamwork oriented manifesting of the tactician, to the deep understanding of the psion, each of these manifesters learns to channel psionic energy into effects that alter themselves or the world around them. The overmind takes this ability to new heights, learning not only to weave psionic energy into a variety of effects, but to do it easily and in ways other manifesters could never achieve.

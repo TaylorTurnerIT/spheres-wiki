@@ -2,6 +2,7 @@
 id: mythic-ranger-options
 name: Mythic Ranger Options
 tags: []
+summary: "Seventeen mythic class feature options for rangers, upgrading favored enemies, combat styles, tracking, and hunter's bond."
 ---
 
 Mythic rangers can cross any terrain, and hunt any foe.

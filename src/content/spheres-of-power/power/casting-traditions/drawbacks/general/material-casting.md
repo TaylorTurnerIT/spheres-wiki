@@ -1,6 +1,7 @@
 ---
 id: material-casting
 name: "Material Casting"
+summary: "Requires expending GM-defined material components worth roughly 1 sp per caster level for each sphere ability used."
 ---
 
 Your magic requires the expenditure of specific materials: precious metals, rare components, etc. The exact nature of this material should be worked out with the GM, but as a rule of thumb, this should cost a silver piece worth of materials per caster level per ability used.

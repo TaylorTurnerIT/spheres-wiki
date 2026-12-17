@@ -2,6 +2,7 @@
 id: sidhier
 name: Sidhier
 tags: []
+summary: "Playable fey-blooded race from Skybourne with luck abilities, planar traits, and the Skyscourge swashbuckler archetype."
 ---
 
 **Physical Description:** While they are usually more graceful and fairer than humans, sidhier very much resemble them save for the expressions of their feyblood—silver tongues, mercurial eyes, white or gray (but always whispy and ephemeral) hair, and sometimes even antlers. Curiously, they are completely unable to grow facial hair of any kind.

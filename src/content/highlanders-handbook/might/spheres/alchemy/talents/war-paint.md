@@ -4,6 +4,7 @@ name: "War Paint"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Learn 2 of 11 war paints (DC 15, full-round apply, 2-hour duration) granting scaling resistances, AC, speed, skills, DR, or death-save rerolls."
 ---
 
 **Craft DC:** 15

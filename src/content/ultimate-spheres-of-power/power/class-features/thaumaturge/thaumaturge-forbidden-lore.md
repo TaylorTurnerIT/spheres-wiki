@@ -3,6 +3,7 @@ id: "thaumaturge-forbidden-lore"
 name: "Forbidden Lore"
 level: 1
 tags: []
+summary: "Boosts effect caster level by +2 (+1 at 5th and every 4 levels, max +6 at 17th) with a 15% backlash chance that wastes the casting and imposes cumulative -1s."
 ---
 
 Thaumaturges use bargains, secrets, and dangerous magical practices to push their casting to greater heights than their more careful contemporaries achieve. A thaumaturge may, as part of the action required to use a spell or sphere effect, increase his caster level by 2 for that effect.

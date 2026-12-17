@@ -4,6 +4,7 @@ name: "Athleticism"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Ignore light armor check penalties, gain Dodge, +10 to +25 ft speed, climb/swim speeds, evasion/improved evasion, Fort partial negation, and 2x initiative."
 ---
 
 The professional has unparalleled physical prowess and strength, and may be an athlete, scout, laborer, or any other life path that relies on strength or endurance.

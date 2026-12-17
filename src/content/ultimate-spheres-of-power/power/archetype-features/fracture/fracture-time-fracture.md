@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-bonus-feat
+summary: "At 6th level, expend 2 AoOs as a swift action to move your speed during a standard attack action or full attack, replacing your 6th-level bonus feat."
 ---
 
 Starting at 6th level, the fracture may expend two of his attacks of opportunity for the round as a swift action to enter a state of broken time called a "time fracture" that allows him to accomplish more in a small amount of time than he normally could. When the fracture uses this ability, he may perform either of the following options:

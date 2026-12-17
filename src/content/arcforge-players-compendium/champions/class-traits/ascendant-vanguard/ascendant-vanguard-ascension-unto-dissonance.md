@@ -3,6 +3,7 @@ id: "ascendant-vanguard-ascension-unto-dissonance"
 name: "Ascension Unto Dissonance"
 featureId: "ascendant-vanguard-paths-of-ascension"
 tags: []
+summary: "Reduces daily ability damage, drain, or burn by half level, grants spell-like boons, +2/+4 damage against damaged foes, and d20 boosts via ability burn."
 ---
 
 **Meditation:** Establish a vision of a world where you are fully vindicated, where all of the beliefs that you have held are proven right for all to witness, where irrefutable evidence exists to justify your ideology beyond any shade of reproach.

@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-martial-power
+summary: "At 6th level, expend martial focus to cast or maintain a sphere effect as a free action during an attack action, replacing martial power."
 ---
 
 At 6th level, a miracle soldier may expend martial focus to use a sphere ability with a casting time of 1 standard action or less as a free action at any point when making an attack action. Rather than casting a new sphere effect, the miracle soldier may use martial casting to maintain a sphere effect with a duration of 'concentration'.

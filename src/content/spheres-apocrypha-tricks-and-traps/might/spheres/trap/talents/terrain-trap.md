@@ -3,6 +3,7 @@ id: "terrain-trap"
 name: "Terrain Trap"
 tier: "basic"
 tags: ["snare"]
+summary: "Create a 10 ft. (+5 ft./5 ranks) radius of difficult terrain for 1 minute, optionally adding caltrops/spikes dealing 1d6 (+1d6/6 ranks) damage."
 ---
 
 When a creature fails its Reflex save to avoid this snare, the snare creates an area of difficult terrain in a 10-foot + 5 feet per 5 ranks in Craft (trap) radius centered on one corner of one of the squares it occupies, as determined when this snare is set. You can choose to create such an effect even without creating a trap (treating this as a trap that's immediately triggered).

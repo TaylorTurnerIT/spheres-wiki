@@ -3,6 +3,7 @@ id: "dissolution"
 name: "Dissolution"
 tier: advanced
 tags: ["alter"]
+summary: "Spends 1 SP with destroy to disintegrate a 10-foot cube of unattended matter, or 1 extra SP on attended/magic/living targets for 2d6/CL damage (Fortitude)."
 ---
 
 **Prerequisites:** Creation sphere, Greater Destroy, Potent Alteration.

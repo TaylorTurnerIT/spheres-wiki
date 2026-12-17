@@ -2,6 +2,7 @@
 id: "virtues"
 name: "Virtues"
 tags: []
+summary: "Optional personality subsystem rating Compassion, Control, Daring, and Determination on a 1-to-5 scale."
 ---
 
 Heroes are often passionate people - living, laughing, and loving in ways that often seem larger than life. For some heroes, their passions manifest as Virtues, a sign of their determination and ability to affect the world.

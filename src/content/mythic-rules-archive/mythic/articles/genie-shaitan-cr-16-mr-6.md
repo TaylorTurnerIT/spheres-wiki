@@ -2,6 +2,7 @@
 id: genie-shaitan-cr-16-mr-6
 name: Genie, Shaitan (CR 16/MR 6)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 16/MR 6 mythic noble earth genie with earthquake slam."
 ---
 
 This being resembles a towering human with skin of polished stone and glittering agate eyes.

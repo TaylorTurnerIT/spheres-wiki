@@ -2,6 +2,7 @@
 id: how-to-build-a-champion
 name: "How to Build a Champion"
 tags: []
+summary: "Step-by-step character creation guide for combining Spheres of Power and Spheres of Might into a champion."
 ---
 
 Looking for help building your first champion and fusing the two Spheres systems together? You're in the right place. This page will walk you through the process of creating a character, including the process of selecting a concept and working to flesh it out. Note that this page assumes you know how to create characters under the normal rules of Pathfinder *and* how to create characters in both Spheres of Power and Spheres of Might. If you haven't used either of the two base systems before, you may have difficulty creating a viable character.

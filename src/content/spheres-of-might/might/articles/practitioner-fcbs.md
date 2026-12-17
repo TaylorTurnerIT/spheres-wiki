@@ -2,6 +2,7 @@
 id: "practitioner-fcbs"
 name: "Practitioner Favored Class Options"
 tags: []
+summary: "Core and non-core racial favored class bonuses for Spheres of Might practitioner classes."
 ---
 
 The following are Favored Class Bonuses that Practitioners can select when they take a level in a Spheres of Might class.

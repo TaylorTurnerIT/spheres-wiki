@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Send messages and up to 10 lbs per Diplomacy rank overland at 60 mph/day (+10 per 4 ranks), or fetch items via Merchants."
 ---
 
 Your followers can quickly deliver messages via rider, messenger bird, and other means as appropriate to the setting. While with your followers, you may send written messages and items not exceeding 10 lbs. per rank in Diplomacy to any place reachable by normal travel (not requiring the casting of magical effects) at a base overland speed of 60 miles per day, increasing by 10 miles at 4 ranks in Diplomacy and every 4 ranks thereafter.

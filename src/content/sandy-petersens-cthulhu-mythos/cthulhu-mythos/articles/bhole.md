@@ -2,6 +2,7 @@
 id: bhole
 name: Bhole
 tags: []
+summary: "CR 17 Colossal burrowing magical beast stat block with gloom aura, swallow whole, and trample."
 ---
 
 ## Bhole (CR 17)

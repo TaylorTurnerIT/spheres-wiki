@@ -4,6 +4,7 @@ name: "Blast Tuning"
 tier: "basic"
 tags:
   - "hack"
+summary: "Hack a magical area effect to reshape a line, burst, or emanation into a cone, or a cone into a line (3x length) or burst (1/2 length radius)."
 ---
 
 **Target:** A magical area effect in a line, cone, burst, or emanation

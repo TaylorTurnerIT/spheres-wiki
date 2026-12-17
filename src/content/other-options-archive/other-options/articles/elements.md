@@ -2,6 +2,7 @@
 id: elements
 name: Elements
 tags: []
+summary: "Overview and thematic descriptions for five new kineticist elements: light, sound, poison, time, and viscera."
 ---
 
 The following are new elements that Kineticists can choose from. For more information about their various blasts and talents, see the pages for Simple Blasts, Composite Blasts, Elemental Defenses, Infusion Wild Talents, and Utility Wild Talents. You may also want to check out the Kineticist Feats page.

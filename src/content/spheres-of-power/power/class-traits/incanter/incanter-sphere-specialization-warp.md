@@ -3,6 +3,7 @@ id: "incanter-sphere-specialization-warp"
 name: "Warp Sphere Specialization"
 tags: []
 featureId: "incanter-list-of-sphere-specializations"
+summary: "Add +5 ft/level to Warp teleports, swift-shift 5 ft/2 levels 3 + mod/day, and block teleports/summons within 30 ft as an immediate action at 8th."
 ---
 
 **Warp Mastery (Su):** Whenever you use the teleport ability from the Warp sphere, increase the distance you may teleport by 5 ft per incanter level. At 20th level, double the distance you may teleport, including this bonus.

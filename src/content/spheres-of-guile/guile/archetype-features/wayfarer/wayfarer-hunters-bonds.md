@@ -4,6 +4,7 @@ name: Hunter's Bonds
 archetypeId: wayfarer
 level: 1
 tags: []
+summary: "Choose new hunter's bonds sharing favored terrain and trail-hiding within 120 feet, or gaining courser forage or 2 utility-weighted sphere talents at 4th."
 ---
 
 In place of the normal hunter's bond options, rangers may select the following bonds.

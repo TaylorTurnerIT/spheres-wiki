@@ -15,4 +15,5 @@ sphereDrawbacks:
 boons: []
 notes:
   - "+1 spell point, +1 per odd level in casting classes."
+summary: "Uses Wis as a prepared divine caster with focus, verbal components, and Animal Shaman Mind magic (animals/vermin, not own type), gaining +1 SP (+1/odd level)."
 ---

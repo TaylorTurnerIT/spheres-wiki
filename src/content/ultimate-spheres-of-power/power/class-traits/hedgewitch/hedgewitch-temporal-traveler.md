@@ -3,6 +3,7 @@ id: "hedgewitch-temporal-traveler"
 name: "Temporal Traveler"
 tags: []
 featureId: "hedgewitch-paths"
+summary: "Grants Time sphere and a CAM insight pool (regains 1 on 2+ SP abilities) usable as grit/panache for deeds like +1d6 Knowledge/Disable Device and swift actions."
 ---
 
 The temporal traveler is a time traveler, or at least has explored time and space through the manipulation of magic and esoteric devices, hiding among the locals through a combination of future insights and clever misdirection.

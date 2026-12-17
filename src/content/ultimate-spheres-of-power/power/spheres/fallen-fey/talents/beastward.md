@@ -3,6 +3,7 @@ id: "beastward"
 name: "Beastward"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to make animals or vermin non-hostile or repel and shake them within 30 feet (bypassing vermin immunity); 1 extra SP extends to allies."
 ---
 
 You may activate the following abilities as fey-blessings:

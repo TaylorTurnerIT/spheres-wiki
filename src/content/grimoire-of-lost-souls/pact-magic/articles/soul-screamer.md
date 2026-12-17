@@ -2,6 +2,7 @@
 id: soul-screamer
 name: Soul Screamer (Skald Archetype)
 tags: []
+summary: "Skald archetype that gains constellation-restricted pact magic binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A soul screamer may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the soul screamer must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A soul screamer begins play having completed all four Knowledge Tasks for one 1st-level spirit of his choice that belongs to one of his chosen constellations (see tunneled lore below).

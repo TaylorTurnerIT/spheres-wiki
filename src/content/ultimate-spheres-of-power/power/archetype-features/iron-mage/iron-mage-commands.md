@@ -3,6 +3,7 @@ id: "iron-mage-commands"
 name: "Commands"
 level: 1
 tags: ["extraordinary"]
+summary: "Spend 1 authority point once per round to use 15 scaling War sphere commands from 1st to 17th level for tactical movement, rallies, totems, and mandates."
 ---
 
 Once per round, the iron mage may use a command to enhance her War sphere and other abilities. The iron mage has many different commands available to her, each with its own action cost. Once a command has been used, she can not use another until next turn. If she uses a command outside of her turn, it uses up this action for her next turn, and she can not use another command until after her next turn has ended. The iron mage may not use commands while she is dazed or stunned.

@@ -3,6 +3,7 @@ id: "incredible-inspiration"
 name: "Incredible Inspiration"
 tier: "advanced"
 tags: []
+summary: "When using Inspire (boast), if the ally passes their next save within 1 minute against a partial effect, they avoid the effect completely."
 ---
 
 **Prerequisites:** Intimidate ranks 10, Gladiator sphere (Inspire (boast)).

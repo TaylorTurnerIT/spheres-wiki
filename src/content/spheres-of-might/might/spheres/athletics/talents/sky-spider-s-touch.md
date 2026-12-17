@@ -4,7 +4,7 @@ name: "Sky Spider’s Touch"
 tier: "advanced"
 tags:
   - "climb"
-
+summary: "Climb at full speed taking 10, halve all Climb DCs, climb with one or no hands (-5), and cling to smooth walls, ceilings, or air."
 ---
 
 **Prerequisites:** Athletics sphere, Climb 5 ranks.

@@ -15,6 +15,7 @@ replaces:
   - bravo-capricious
 alters:
   - bravo-cunning-celerity
+summary: "Spend kismet points instead of a dodge pool at 2nd level and perform level-gated luck deeds from 3rd to 19th level in place of dodge features."
 ---
 
 The serendipitist does not gain a normal dodge pool at 2nd level. Rather, the serendipitist may spend a kismet point in place of any amount from his dodge pool. Any effect that would cause the serendipitist to replenish an amount of his dodge pool instead grants him one kismet point.

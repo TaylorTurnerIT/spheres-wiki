@@ -3,6 +3,7 @@ id: "cherufe-sweep"
 name: "Cherufe Sweep"
 tags: ["combat"]
 tier: feat
+summary: "Attempt a free trip combat maneuver that does not provoke AoOs when hitting with a tail attack of opportunity (+2 CMB if trip cannot provoke)."
 ---
 
 With lightning reflexes, you sweep your tail against an opponent that has left them exposed, knocking them down.

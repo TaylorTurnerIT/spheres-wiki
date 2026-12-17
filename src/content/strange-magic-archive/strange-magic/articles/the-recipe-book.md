@@ -2,6 +2,7 @@
 id: the-recipe-book
 name: The Recipe Book
 tags: []
+summary: "Catalogs herbalism recipes with required ingredients, craft DCs, point values, and consumable effects."
 ---
 
 ## List of Recipes

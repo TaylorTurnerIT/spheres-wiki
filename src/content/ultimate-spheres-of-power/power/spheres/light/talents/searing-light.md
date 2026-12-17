@@ -3,6 +3,7 @@ id: "searing-light"
 name: "Searing Light"
 tier: basic
 tags: ["light"]
+summary: "Deal 1 fire damage/CL per round (2/CL to undead, oozes, daylight-harmed) in bright light excluding the target, who may full-round Reflex save to extinguish it."
 ---
 
 You may create bright light that burns targets in its area. All creatures in the area suffer 1 point of fire damage per caster level per round they are within this area of bright light. Undead, oozes, and creatures harmed by daylight take 2 points of fire damage per caster level. This does not affect the target of the glow itself.

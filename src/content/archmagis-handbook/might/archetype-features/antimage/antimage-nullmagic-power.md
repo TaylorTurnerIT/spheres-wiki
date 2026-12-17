@@ -8,6 +8,7 @@ replaces:
   - pf1e-lay-on-hands
   - pf1e-channel-positive-energy-or-touch-of-corruption
   - pf1e-channel-negative-energy
+summary: "At 2nd level, gain Int + 1/2 level daily nullmagic to disrupt items (1 min ritual) and use Counterspell at 5th, replacing lay on hands/corruption and channel."
 ---
 
 At 2nd level, the antimage gains a pool of nullmagic points equal to her Intelligence modifier + 1/2 her antimage level (minimum 1) that refills once per day after 8 hours of rest. An antimage can spend points of nullmagic to fuel several of their class abilities, including the following abilities:

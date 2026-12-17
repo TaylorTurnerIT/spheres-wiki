@@ -5,6 +5,7 @@ level: 7
 tags: ["extraordinary"]
 replaces:
   - striker-pummeling-punisher
+summary: "At 7th level, spend 4 tension to apply an additional (slam) talent as a free action to the same successful grapple check."
 ---
 
 At 7th level, a strong style grappler gains the following tension technique:

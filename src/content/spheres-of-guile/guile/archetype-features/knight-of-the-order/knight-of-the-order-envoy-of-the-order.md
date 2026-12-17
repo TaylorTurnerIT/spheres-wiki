@@ -6,6 +6,7 @@ level: 1
 replaces:
   - pf1e-mount
 tags: []
+summary: "Grants the Faction sphere at 1st level tied to your knightly order, letting you gain a free courier/expert retainer or a free mount within temporary resource limits."
 ---
 
 At 1st level, the knight of the order gains the Faction sphere as a bonus sphere, selecting his knightly order as his faction.

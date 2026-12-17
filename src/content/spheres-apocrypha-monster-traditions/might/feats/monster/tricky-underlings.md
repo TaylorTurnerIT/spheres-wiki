@@ -6,8 +6,7 @@ tags:
   - combat
   - monster
 tier: feat
-summary: Allow cohorts or followers in your base of operations to maintain and
-  reset Trap sphere traps permanently.
+summary: "Allow cohorts or followers in your base of operations to maintain Trap sphere traps indefinitely and repair or reset them."
 ---
 
 Your followers maintain your traps in your stead.

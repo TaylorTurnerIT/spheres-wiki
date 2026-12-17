@@ -6,8 +6,7 @@ tags:
   - gizmo
   - metamagic
 tier: feat
-summary: Transmit targeted spells through active gizmos you crafted without
-  requiring line of sight or line of effect.
+summary: "Spend 1 extra spell point to cast targeted spells through your active gizmos on or held by targets without line of sight or effect."
 ---
 
 **Prerequisites:** Tinker sphere ((transmission) package, Transmission Mastery)

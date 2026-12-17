@@ -3,6 +3,7 @@ id: "incanter-master-of-creation-2-specialization-points"
 name: "Master of Creation (2 specialization points)"
 tags: []
 featureId: "incanter-incanter-specializations"
+summary: "Gain Creation sphere (1st), reduce create SP cost by 1 (3rd), gain +1 create CL (5th), and gain Exquisite Detail (8th)."
 ---
 
 An incanter cannot possess both Master of Creation and Sphere Focus (Creation).

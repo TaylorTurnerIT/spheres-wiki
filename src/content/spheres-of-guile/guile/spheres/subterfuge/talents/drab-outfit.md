@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "disguise"
   - "utility"
+summary: "Disguise grants +4 Stealth in one favored terrain, uses Disguise to seem weak, and leaves only vague memories on failed Perception (at -2 Diplomacy/Intimidate/Perform)."
 ---
 
 You tailor your disguise to blend into an environment without being obviously nefarious in function. Your drab outfit might make you look like a farmer, servant, hunter, beggar, or other person expected to dress in a plain manner. Choose an environment when you create the disguise from the list of ranger’s favored terrain. In that environment, you get a +4 circumstance bonus to your Stealth checks from your camouflage. If anyone uses a skill to assess your proficiency, you can use your Disguise modifier in place of your Bluff modifier to make them underestimate you.

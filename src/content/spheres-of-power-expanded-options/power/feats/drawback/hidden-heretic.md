@@ -3,6 +3,7 @@ id: "hidden-heretic"
 name: "Hidden Heretic"
 tags: ["drawback"]
 tier: feat
+summary: "Spend a full-round action to hide your witchmark for 24 hours, requiring a DC 20 + half CL concentration check when using magic."
 ---
 
 **Prerequisites:** Witchmarked.

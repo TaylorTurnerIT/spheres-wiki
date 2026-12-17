@@ -4,6 +4,7 @@ name: "Hive Workers"
 archetypeId: "gravecrawler"
 level: 1
 tags: ["supernatural"]
+summary: "Treat reanimated undead as drone-implanted without limit, and at 3rd level target mindless drone hosts with Mind and long-range Death."
 ---
 
 At 1st level, undead that a gravewalker reanimates are considered to have an implanted drone. This does not count against the total number of drones a gravewalker can have implanted at once.

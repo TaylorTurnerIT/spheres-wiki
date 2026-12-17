@@ -2,6 +2,7 @@
 id: ethermagic-items
 name: Ethermagic Items
 tags: []
+summary: "Details item creation rules, armor and weapon special abilities, etherstaves, and wondrous items for ethermagic."
 ---
 
 ## Item Creation

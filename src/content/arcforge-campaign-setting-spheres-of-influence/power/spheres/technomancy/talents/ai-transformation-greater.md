@@ -3,6 +3,7 @@ id: "ai-transformation-greater"
 name: "AI Transformation, Greater"
 tier: advanced
 tags: []
+summary: "Modifies AI Transformation with +2 SP to copy without ending the original mind, +1 SP for a deceased brain, or +1 SP to merge two AIs (Will negates)."
 ---
 
 **Prerequisite:** Technomancy sphere, AI Transformation, 15th caster level or higher

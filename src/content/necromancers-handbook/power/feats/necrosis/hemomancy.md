@@ -4,6 +4,7 @@ name: "Hemomancy"
 sphere: death
 tags: ["necrosis"]
 tier: feat
+summary: "Gain 15-ft blindsense per necrosis feat vs bleeding foes; spend 1 SP as a swift action to target them with ghost strikes ignoring sight/effect for 1 round per feat."
 ---
 
 **Prerequisites:** Death sphere.

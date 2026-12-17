@@ -3,6 +3,7 @@ id: "pressure-jack"
 name: "Pressure Jack"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft lifting pressure jacks, load-bearing and jump augmentations, push-back weapon mods, hazard pressure sensors, and mechanoid jacks."
 ---
 
 *You can craft pressurized gizmos that can push, launch, and manipulate with ease.*

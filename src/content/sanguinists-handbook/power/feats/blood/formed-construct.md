@@ -4,6 +4,7 @@ name: "Formed Construct"
 sphere: blood
 tags: []
 tier: feat
+summary: "Grant a Conjuration form talent you possess to any blood construct you create."
 ---
 
 **Prerequisites:** Blood sphere, Extract Blood Construct talent, Conjuration sphere.

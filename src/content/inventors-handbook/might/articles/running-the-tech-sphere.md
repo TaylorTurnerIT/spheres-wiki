@@ -2,6 +2,7 @@
 id: running-the-tech-sphere
 name: Running The Tech Sphere
 tags: []
+summary: "Gamemaster guide for adapting the Tech sphere across genres, firearms rules, setting frameworks, and Starfinder."
 ---
 
 ## Adapting the Tech sphere to your Campaign

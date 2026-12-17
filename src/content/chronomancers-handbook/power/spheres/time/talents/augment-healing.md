@@ -3,6 +3,7 @@ id: "augment-healing"
 name: "Augment Healing"
 tier: basic
 tags: []
+summary: "Spend 1 extra SP on Haste to grant fast healing (1 + 1/5 CL) or on Slow to suppress the target's fast healing and regeneration."
 ---
 
 When you use haste or slow on a creature (or group of creatures, such as with the Group Time talent), you may spend an extra spell point to augment the natural healing abilities of all affected targets. With haste, you can grant them fast healing equal to 1 + 1 per 5 caster levels you possess for the duration of the effect.

@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "harvest"
   - "utility"
+summary: "Divide meat into 1-week rations or refine (DC 10) a 10-min meal healing ranks + mod HP (1/day, 2x Potency; +50%/+100% with Heal) or a +50% deadly-wounds talisman."
 ---
 
 **Refinement DC**: 10

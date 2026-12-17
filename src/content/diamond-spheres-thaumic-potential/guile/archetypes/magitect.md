@@ -3,6 +3,7 @@ id: magitect
 name: Magitect
 className: wizard
 tags: []
+summary: "Adapts the wizard to Spheres of Guile arcane theory and can stack with sphere wizard by trading arcane bond, scribe scroll, and optionally sphere specialization."
 ---
 
 With great knowledge of the construction and sequences of arcane theory, the magitect understands the underlying foundations of magic, and is able to manipulate that to their will.

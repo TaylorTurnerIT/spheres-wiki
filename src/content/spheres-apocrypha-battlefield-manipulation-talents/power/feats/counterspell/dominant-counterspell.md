@@ -5,7 +5,7 @@ sphere: telekinesis
 tags:
   - counterspell
 tier: feat
-summary: "Lift and move a successfully counterspelled effect using the Telekinesis sphere."
+summary: "Spend 1 SP when counterspelling or dismissing a non-targeting magical effect to lift and move it with the Telekinesis sphere instead of ending it."
 ---
 **Prerequisites:** Telekinesis sphere, Counterspell.
 

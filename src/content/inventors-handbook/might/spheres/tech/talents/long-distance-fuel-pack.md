@@ -5,6 +5,7 @@ tier: advanced
 tags:
   - drone
   - gadget
+summary: "Craft a battery powering Jet-boosters for 10 min/charge (1 min/charge overdrive) or Diga Drill breaker form for 10 min/charge as rote functions."
 ---
 
 **Prerequisites:** Craft (mechanical) 6 ranks, Tech sphere.

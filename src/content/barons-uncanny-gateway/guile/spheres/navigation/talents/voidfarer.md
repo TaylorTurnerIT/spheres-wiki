@@ -3,6 +3,7 @@ id: "voidfarer"
 name: "Voidfarer"
 tier: "advanced"
 tags: []
+summary: "Grant zero-gravity fly speed (30 ft + 10 ft/5 ranks, perfect) plus Astral, Dream, Ethereal, or Vacuum Mastery planar acclimations."
 ---
 
 **Prerequisites:** Navigation sphere (Beyonder).

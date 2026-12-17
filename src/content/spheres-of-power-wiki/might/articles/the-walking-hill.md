@@ -2,6 +2,7 @@
 id: the-walking-hill
 name: The Walking Hill
 tags: []
+summary: "First-level half-orc striker sample character build focused on unarmed strikes, rock throwing, and Brute."
 ---
 
 The Walking Hill is a first-level sample character for Spheres of Might, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below. This character was created by the community.

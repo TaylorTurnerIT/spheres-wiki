@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "acclimation"
   - "utility"
+summary: "Grant Cover Tracks (+2/+5 + 1/4 ranks to tracking Survival DCs) or Swift Step (reduce Stealth movement penalty by 10 ft + 5 ft per 7 ranks)."
 ---
 
 You may select the following acclimation benefits:

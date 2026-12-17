@@ -2,6 +2,7 @@
 id: optional-rules-for-obedience-feats
 name: Optional Rules for Obedience Feats
 tags: []
+summary: "Variant rules allowing obedience feats to grant utility talents and interchange prestige class prerequisites."
 ---
 
 When using the Celestial Obedience, Deific Obedience, Fey Obedience, Fiendish Obedience, and Monitor Obedience feats, you may choose to apply any of the following variant rules:

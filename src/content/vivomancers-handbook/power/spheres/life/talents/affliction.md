@@ -3,6 +3,7 @@ id: "affliction"
 name: "Affliction"
 tier: basic
 tags: []
+summary: "Use restore as a touch attack to inflict exhaustion for 2d6 rounds (Will partial, fatigued) or other conditions via Restore talents."
 ---
 
 You may use your restore ability to interfere with the life energy of living creatures. As a standard action, you may use your restore ability as a touch attack that interferes with the life energies of a creature. This costs the same as a normal use of restore would. The creature must make a Will save, or they are exhausted for 2d6 rounds. If they pass their saving throw, they are instead fatigued for 2d6 rounds. Unlike regular fatigue and exhaustion, this condition ends as soon as the duration expires.

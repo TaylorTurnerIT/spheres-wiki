@@ -2,6 +2,7 @@
 id: dragon-metallic-gold-cr-28-mr-10
 name: Dragon, Metallic (Gold) (CR 28/MR 10)
 tags: []
+summary: "Statblock and special abilities for a CR 28/MR 10 mythic great wyrm gold dragon with fire breath."
 ---
 
 Golden scales cover the body of this majestic dragon, and a regal crest of horns arches backward above wise and piercing eyes.

@@ -7,6 +7,7 @@ replaces:
   - agent-just-a-bad-dream
 tags:
   - extraordinary
+summary: "Forces a target to answer a question honestly (Will negates, clue on save) after 1 minute of talk at 12th level, and two questions plus memory wipe at 16th."
 ---
 
 The imposter is not only an individual of subtlety, but also of gathering information, and is able to interrogate people without them even knowing it. At 12th level, the imposter can spend 1 minute or longer talking to a creature, forcing them to succeed at a Will saving throw (DC equal to 10 + 1/2 agent level + operative ability modifier) or make the creature uncertain for 1 minute, and have the creature be forced to answer a single question directly put to it as honestly as they can.

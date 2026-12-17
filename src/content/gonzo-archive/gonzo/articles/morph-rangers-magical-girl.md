@@ -2,6 +2,7 @@
 id: morph-rangers-magical-girl
 name: Morph Rangers (Magical Girl)
 tags: []
+summary: "Magical girl archetype focused on teamwork, modified finishing move dice, and transferring tension points to allies."
 ---
 
 **Wiki Note:** This archetype can be taken by both Henshin Heroes and Magical Girls.

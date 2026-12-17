@@ -4,6 +4,7 @@ name: "Adaptation"
 className: "professional"
 featureId: "professional-professional-methods"
 tags: []
+summary: "Gain temporary skill feats up to 3 + 1/2 lvl/day as a move action (scaling to 3 feats, immediate/swift actions, 1-hr duration, and ally sharing)."
 ---
 
 The professional is a dilettante capable of quickly learning whatever she needs to.

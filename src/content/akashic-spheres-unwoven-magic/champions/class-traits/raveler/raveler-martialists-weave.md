@@ -3,6 +3,7 @@ id: "raveler-martialists-weave"
 name: "Martialist’s Weave"
 featureId: "raveler-ravels"
 tags: []
+summary: "Woven grants +1 insight to attack and weapon damage; unwoven auto-hits 1/unweave for +1d6 insight damage (all three scale by +1 or +1d6 at CL 5 and every 4 CL)."
 ---
 
 **Associated School/Sphere:** Transmutation/War

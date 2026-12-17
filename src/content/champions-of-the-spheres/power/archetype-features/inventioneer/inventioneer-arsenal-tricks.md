@@ -5,6 +5,7 @@ archetypeId: inventioneer
 edition: "original"
 level: 1
 tags: []
+summary: "Adds four inventioneer arsenal tricks to shrink independent inventions, spend 1 SP to repair bound inventions, and share them with allies."
 ---
 
 An inventioneer gains exclusive access to the following arsenal tricks.

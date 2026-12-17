@@ -4,6 +4,7 @@ name: "The Patient Protector"
 tier: "basic"
 tags:
   - "act"
+summary: "Act letting allies ready multiple actions, gain +4 vs Cha/Dex skills and +2 (+1/5 ranks) AoO/opposed checks, and deny target Dex on readied attacks (1 min finale)."
 ---
 
 Your performance depicts the ever-patient protector of a simple group of travelers, and the benefits of waiting for the right moment to react to something.

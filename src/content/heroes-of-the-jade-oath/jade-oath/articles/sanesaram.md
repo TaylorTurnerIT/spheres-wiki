@@ -2,6 +2,7 @@
 id: sanesaram
 name: Sanesaram
 tags: []
+summary: "Racial lore, traits, and paragon class for the sanesaram, hardy northerners descended from a celestial founder."
 ---
 
 These hardy northerners hail primarily from the peninsula, though some clans exist deep in the mountains.  The sanesaram claim to be the descendants of a celestial being who came down from the heavens to bring order to mankind. He first set foot atop an unknown mountain where he would rule the humans and the celestial retainers that came with him. He established the first city in the land, with a name meaning "City of the Gods".

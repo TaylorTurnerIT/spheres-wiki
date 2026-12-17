@@ -4,6 +4,7 @@ name: Refractions
 archetypeId: prismatic-duelist
 level: 1
 tags: []
+summary: "Select from 21 specialized deed, dispersion, and modal refractions offering counterspelling, teleports, blasts, and debuffs."
 ---
 
 ## Astral Drift (dispersion)

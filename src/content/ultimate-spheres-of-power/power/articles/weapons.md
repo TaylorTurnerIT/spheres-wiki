@@ -2,6 +2,7 @@
 id: "weapons"
 name: "Weapons (Part 1 of 2)"
 tags: []
+summary: "First part of Spheres weapons profiling the plasma-bladed Energy Sword and cross-referencing upgrade and Awakening rules."
 ---
 
 > This reference is split across 2 parts: **Part 1** | [Part 2](@article:weapons-part-2).

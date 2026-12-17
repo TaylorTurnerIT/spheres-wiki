@@ -3,6 +3,7 @@ id: "compel-possessor"
 name: "Compel Possessor"
 tier: advanced
 tags: ["curse"]
+summary: "After removing an effect with Exorcism, spend 3 SP and 1 hour to place its originator under your geas or Mark of Judgment at any distance."
 ---
 
 **Prerequisites:** Fate sphere, Exorcism, Mark of Judgment, 15th CL or higher.

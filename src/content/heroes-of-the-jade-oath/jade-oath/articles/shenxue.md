@@ -2,6 +2,7 @@
 id: shenxue
 name: Shenxue
 tags: []
+summary: "Racial lore, traits, and paragon class for the shenxue, spiritblooded mortals tied to the celestial bureaucracy."
 ---
 
 Mortals cannot see the many different spirits. Yet they are there; inhabiting every tree, every stream, and every rock. If the need is great, the correct ceremonies are performed, and the proper effort is expended, spirits sometimes come to life within a manufactured thing, such as when a great sword smith creates a masterwork blade that is used in a great battle.

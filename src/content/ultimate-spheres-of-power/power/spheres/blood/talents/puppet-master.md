@@ -3,6 +3,7 @@ id: "puppet-master"
 name: "Puppet Master"
 tier: advanced
 tags: []
+summary: "Command all creatures under your Blood Puppet control to perform the same action simultaneously when you direct your puppet."
 ---
 
 **Prerequisites:** Blood sphere (Blood Puppet (quicken)), caster level 10th.

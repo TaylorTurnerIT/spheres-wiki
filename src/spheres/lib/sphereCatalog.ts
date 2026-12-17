@@ -5,7 +5,7 @@ import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
 } from "@/core/contracts/entryPolicy";
-import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { resolveEntrySummary } from "@/core/lib/entrySummary";
 import { compactProvenance } from "@/core/lib/preferencesUi";
 import { buildCoreOrderedTagIds, lowerEntryTags } from "@/core/lib/tags";
 import { url } from "@/core/lib/url";
@@ -561,10 +561,7 @@ function resolveCardSummary(
   entry: TalentEntryLike | SphereFeatLike,
   body: string | undefined,
 ): string | undefined {
-  if (entry.type === "feat" && entry.summary?.trim()) {
-    return entry.summary.trim();
-  }
-  return extractEntrySummary(body) ?? undefined;
+  return resolveEntrySummary(entry.summary, body);
 }
 
 function buildRenderedCard(

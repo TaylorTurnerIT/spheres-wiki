@@ -3,6 +3,7 @@ id: "hedgewitch-green-magic"
 name: "Green Magic"
 tags: []
 featureId: "hedgewitch-traditions"
+summary: "Grants wild empathy, woodland stride, an intelligent animal companion (Int 6+) using hedgewitch level as druid level, and nature-focused secrets."
 ---
 
 **Class skills:** Knowledge (Nature), Ride, Survival. Your magic comes from communion with nature.

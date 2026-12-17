@@ -3,6 +3,7 @@ id: renowned-warrior-path-of-the-loyal-brother
 name: Path of the Loyal Brother
 featureId: renowned-warrior-warriors-path
 tags: []
+summary: "Gain +1/2 lvl Sense Motive, immediate move + free attack intercept (2/rd at 10th), reduce intercepted damage by level at 4th, and counter/swap at 8th."
 ---
 
 *"And I told him that I'd be there. Maybe he didn't believe me, but the look on his face when he thought he would die, only for me to be right there. You never give up on your family and friends, and if you do that, they'll never give up on you. Walk and stand proud for what you've accomplished and the heights others have achieved thanks to you."*

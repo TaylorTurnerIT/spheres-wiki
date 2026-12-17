@@ -3,6 +3,7 @@ id: clinging-darkness
 name: Clinging Darkness
 tier: basic
 tags: []
+summary: "Center gloom on a creature/object (Will negates), boost Dark durations (+2 rds or +1 step), or linger glooms 1 rd (+1 SP: 1 rd/2 CL, Reflex ends)."
 ---
 
 You gain the following options:

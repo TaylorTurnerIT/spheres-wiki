@@ -5,6 +5,9 @@ archetypeId: cycle-watcher
 level: 1
 tags:
   - supernatural
+alters:
+  - "soul-weaver-channel-energy"
+summary: "Channel ephemera to damage all creatures or eternity to grant temporary HP for 1 round per level, counting as negative energy for feats."
 ---
 
 At 1st level, instead of choosing to channel positive or negative energy, the cycle watcher chooses to channel ephemera or eternity.

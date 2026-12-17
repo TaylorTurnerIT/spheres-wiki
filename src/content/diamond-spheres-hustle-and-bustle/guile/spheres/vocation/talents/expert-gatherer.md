@@ -3,6 +3,7 @@ id: "expert-gatherer"
 name: "Expert Gatherer"
 tier: "advanced"
 tags: []
+summary: "Gain +2 (+1/10 ranks) attack/damage vs trade foes, plus burrow speed, +1 crit multiplier and plant-terrain immunity, or +1 (+1/10 ranks) hide/leather AC."
 ---
 
 **Prerequisites:** Vocation sphere (Adept Gatherer (specialty)), Profession (farmer, gardener, miner, tanner, woodcutter) 5 ranks.

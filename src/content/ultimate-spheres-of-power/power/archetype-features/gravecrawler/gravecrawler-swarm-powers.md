@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - symbiat-danger-sense-ex
+summary: "Gain 2 swarm powers at 1st level and 1 every 3 levels after, reducing standard-action powers to move (7th) or swift (13th), replacing trap sense."
 ---
 
 Each gravecrawler carries within their body a unique insectile colony with a variety of potential powers. At 1st level, a gravecrawler gains 2 abilities from the following list; at 3rd level and every 3rd level thereafter, he gains an additional ability from this list. The saving throw for any swarm power is equal to 10 + 1/2 his class level + his Intelligence modifier. All swarm powers are considered supernatural abilities unless stated otherwise. He cannot choose a swarm power more than once unless stated otherwise. He must meet all prerequisites before selecting a swarm power.

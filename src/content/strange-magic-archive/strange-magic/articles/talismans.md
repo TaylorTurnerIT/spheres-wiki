@@ -2,6 +2,7 @@
 id: talismans
 name: Talismans
 tags: []
+summary: "Catalogs ofuda and omamori talismans that grant area or single-target wards, healing, and resistances."
 ---
 
 ## Talismans Summary

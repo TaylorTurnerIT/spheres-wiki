@@ -2,6 +2,7 @@
 id: rajah
 name: Rajah
 tags: []
+summary: "Path of War support base class that blends martial maneuvers with Title veils and vassalage abilities to empower allies."
 ---
 
 **Wiki Note:** This class uses the Path of War rules, which are available online [here](http://www.d20pfsrd.com/alternative-rule-systems/path-of-war/).

@@ -3,6 +3,7 @@ id: "sphere-witch"
 name: "Sphere Witch"
 className: "witch"
 tags: []
+summary: "Replaces Pathfinder witch spellcasting with High-Caster Spheres of Power magic and patron sphere talents."
 ---
 
 The Sphere Witch is a Spheres of Power archetype for the Witch class.

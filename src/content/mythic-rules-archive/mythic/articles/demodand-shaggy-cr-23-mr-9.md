@@ -2,6 +2,7 @@
 id: demodand-shaggy-cr-23-mr-9
 name: Demodand, Shaggy (CR 23/MR 9)
 tags: []
+summary: "Statblock and special abilities for a CR 23/MR 9 mythic chaotic evil outsider with channel-blocking aura."
 ---
 
 This toad-faced humanoid is bloated and swollen, with folds of obsidian skin hanging down beneath two immense bat wings.

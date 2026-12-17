@@ -4,6 +4,7 @@ name: Craft Stimulant
 tags:
   - item-creation
 tier: feat
+summary: "You can craft stimulants, taking 1 day per 1,000 gp of base price and consuming raw materials costing half the base price."
 ---
 
 **Prerequisite:** Caster or manifester level 5th.

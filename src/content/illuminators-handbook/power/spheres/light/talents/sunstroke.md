@@ -3,6 +3,7 @@ id: "sunstroke"
 name: "Sunstroke"
 tier: basic
 tags: ["light"]
+summary: "Deal 1d4 nonlethal damage per odd CL each round to a glowing target (Fortitude negates, 2 consecutive saves end), adding fatigue or exhaustion under bright light."
 ---
 
 When you place a glow effect on a creature, you may choose to deal it 1d4 nonlethal damage per odd caster level. The creature takes this damage each round the glow is in effect. A successful Fortitude save negates the damage for that round, while two consecutive Fortitude saves ends the effect.

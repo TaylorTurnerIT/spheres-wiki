@@ -2,6 +2,7 @@
 id: akashic-wondrous-items
 name: Akashic Wondrous Items
 tags: []
+summary: "Wondrous items for veilweavers, including akashic catalysts, blood funnels, and Suqur's gift."
 ---
 
 ## Akashic Catalysts

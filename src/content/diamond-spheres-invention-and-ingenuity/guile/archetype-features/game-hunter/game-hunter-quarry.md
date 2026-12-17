@@ -5,6 +5,7 @@ level: 12
 tags: []
 replaces:
   - pf1e-bonus-feats
+summary: "From 12th level, mark a talisman-matched quarry (standard action) for +2 attack (+4 at 20th), auto-confirm crits, and Survival buffs, replacing 12th/20th feats."
 ---
 
 At 12th level, the game hunter can spend a standard action to choose a creature she can see as her quarry. Whenever she is following the tracks of her quarry, the game hunter can take 10 on her Survival checks while moving at normal speed (without penalty). In addition, she receives a +2 insight bonus to attack rolls made against her quarry, and all critical threats are automatically confirmed. The game hunter can have no more than one quarry at a time, and the creature's type must be the associated creature type of a talisman she is wearing. She can dismiss this quarry as a free action, but she cannot select a new quarry for 24 hours; or 1 hour if the game hunter sees proof that her quarry is dead.

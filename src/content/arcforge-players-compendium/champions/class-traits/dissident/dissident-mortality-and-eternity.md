@@ -3,6 +3,7 @@ id: "dissident-mortality-and-eternity"
 name: "Mortality and Eternity"
 featureId: "dissident-strife"
 tags: []
+summary: "Grants mortality (damage, speed, 1-SP elemental roar) vs eternity (Reflex, DR/-, 1-SP grounding/prone roar) strife powers, shifting on 0 HP or heavy healing."
 ---
 
 This strife posits the value of the timely vs the value of the timeless. Should a person focus on the needs and desires of the people around them or seek higher truth amidst fundamental structures of existence? Is the value of one’s actions defined by the legacy they leave behind or by the experiences they create in the moment?
