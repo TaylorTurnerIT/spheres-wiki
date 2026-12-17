@@ -1,0 +1,620 @@
+---
+import { render } from "astro:content";
+import Breadcrumb from "@/core/components/Breadcrumb.astro";
+import CollapsibleSectionHeading from "@/core/components/CollapsibleSectionHeading.astro";
+import EntryCard from "@/core/components/EntryCard.astro";
+import PageHeading from "@/core/components/PageHeading.astro";
+import type { CoreBaseEntry, RawCollectionEntry } from "@/core/contracts/entryPlugin";
+import { DEFAULT_ENTRY_POLICY, type EntryPolicy } from "@/core/contracts/entryPolicy";
+import WikiPage from "@/core/layouts/WikiPage.astro";
+import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
+import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { compactProvenance } from "@/core/lib/preferencesUi";
+import { createMarkdownRenderer, type FragmentHeading } from "@/core/lib/renderBody";
+import { systemIdKey } from "@/core/lib/systemKey";
+import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
+import { buildCoreOrderedTagIds } from "@/core/lib/tags";
+import { url } from "@/core/lib/url";
+import SphereIcon from "@/spheres/components/SphereIcon.astro";
+import SphereMobileToc from "@/spheres/components/SphereMobileToc.astro";
+import SphereRelatedSections from "@/spheres/components/SphereRelatedSections.astro";
+import SphereRightRail from "@/spheres/components/SphereRightRail.astro";
+import SphereWorkbench from "@/spheres/components/SphereWorkbench.astro";
+import type { SectionResult } from "@/spheres/lib/categorize";
+import {
+  type AssociatedArchetypeLink,
+  buildRenderedSphereSectionsCore,
+  buildSphereFilterFacetsCore,
+  buildSphereMetaDescription,
+  type DualSphereGroup,
+} from "@/spheres/lib/sphereCatalog";
+import { findBaseAbilityByMarker, splitBodyOnMarkers } from "@/spheres/lib/sphereMarkers";
+import {
+  assembleSphereOverview,
+  buildRenderedSphereDrawbacksCore,
+  buildSphereToc,
+  type RenderedOverviewItem,
+  type SphereSupersededState,
+} from "@/spheres/lib/spherePageRoutes";
+import type {
+  CoreBookMeta,
+  CoreTagEntry,
+  SphereEntryLike,
+  SphereFeatLike,
+  TalentEntryLike,
+} from "@/spheres/lib/sphereTypes";
+
+interface MarkdownRendererHooks {
+  renderMarkdownFragment: (
+    markdown: string,
+    options?: {
+      edition?: string;
+      system?: string;
+      headings?: FragmentHeading[];
+      usedSlugs?: Set<string>;
+      minHeadingDepth?: number;
+    },
+  ) => Promise<string>;
+  renderEmbeddedMarkdownBody: (
+    entry: any,
+    renderFn: any,
+    options: {
+      edition?: string;
+      system?: string;
+      minHeadingDepth: number;
+      headingIdPrefix?: string;
+    },
+  ) => Promise<{ Content: any; bodyHtml?: string }>;
+}
+
+interface Props {
+  system: string;
+  sphere: SphereEntryLike;
+  base: readonly TalentEntryLike[];
+  allTalents: readonly TalentEntryLike[];
+  feats: readonly SphereFeatLike[];
+  sections: readonly SectionResult[];
+  dualSpheres: readonly DualSphereGroup[];
+  associatedArchetypes: readonly AssociatedArchetypeLink[];
+  sphereDrawbacks: readonly CoreBaseEntry[];
+  mainCollEntry: RawCollectionEntry | undefined;
+  talentCollEntries: ReadonlyMap<string, RawCollectionEntry>;
+  featCollEntries: ReadonlyMap<string, RawCollectionEntry>;
+  drawbackCollEntries: ReadonlyMap<string, RawCollectionEntry>;
+  sourceBook: CoreBookMeta | undefined;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
+  tagMap: ReadonlyMap<string, CoreTagEntry>;
+  patchBooks: readonly string[];
+  superseded: SphereSupersededState;
+  entryPolicy?: EntryPolicy;
+  markdownRenderer?: MarkdownRendererHooks;
+  resolveTagIds?: (
+    entry: TalentEntryLike | SphereFeatLike | CoreBaseEntry,
+    sphereId: string,
+  ) => string[];
+  advancedTierLabel?: (system: string) => string;
+  talentUrlOf?: (talent: TalentEntryLike) => string;
+  featUrlOf?: (feat: SphereFeatLike) => string;
+  drawbackUrlOf?: (drawback: CoreBaseEntry) => string;
+  drawbacksHref?: string;
+  archetypesHref?: string;
+  systemLabel?: string;
+  searchFilter?: string;
+  siteName?: string;
+  extraEarlyBootScripts?: readonly string[];
+}
+
+const {
+  system,
+  sphere,
+  base,
+  allTalents,
+  feats,
+  sections,
+  dualSpheres,
+  associatedArchetypes,
+  sphereDrawbacks,
+  mainCollEntry,
+  talentCollEntries,
+  featCollEntries,
+  drawbackCollEntries,
+  sourceBook,
+  bookMetaMap,
+  tagMap,
+  patchBooks,
+  superseded,
+  entryPolicy = DEFAULT_ENTRY_POLICY,
+  markdownRenderer,
+  resolveTagIds,
+  advancedTierLabel,
+  talentUrlOf,
+  featUrlOf,
+  drawbackUrlOf,
+  drawbacksHref,
+  archetypesHref,
+  systemLabel: systemLabelProp,
+  searchFilter: searchFilterProp,
+  siteName,
+  extraEarlyBootScripts,
+} = Astro.props;
+
+const sysConfig = resolveSystem(system);
+const systemLabel = systemLabelProp ?? sysConfig?.label ?? system;
+const searchFilter = searchFilterProp ?? getSystemSearchFilter(system);
+
+const defaultRenderer = markdownRenderer ? null : createMarkdownRenderer();
+const renderFragment =
+  markdownRenderer?.renderMarkdownFragment ??
+  defaultRenderer!.renderMarkdownFragment;
+const renderEmbedded =
+  markdownRenderer?.renderEmbeddedMarkdownBody ??
+  defaultRenderer!.renderEmbeddedMarkdownBody;
+
+const talentById = new Map(allTalents.map((t) => [t.id, t]));
+const featById = new Map(feats.map((f) => [f.id, f]));
+const sectionTalents = allTalents.filter((t) => t.tier !== "base");
+
+const sphereEdition = entryPolicy.resolveEntryEdition
+  ? entryPolicy.resolveEntryEdition({
+      sourceBook,
+      entryEdition: sphere.edition,
+      system: sphere.system,
+    })
+  : sphere.edition ?? sourceBook?.edition;
+
+const rawSegments = mainCollEntry ? splitBodyOnMarkers(mainCollEntry.body) : [];
+const reservedSlugs = new Set<string>([
+  "overview",
+  "sphere-catalog",
+  "sphere-drawbacks",
+  "dual-spheres",
+  "associated-archetypes",
+  ...allTalents.map((t) => t.id),
+  ...feats.map((f) => f.id),
+  ...sections.flatMap((sec) => sec.categories.map((cat) => cat.id)),
+]);
+const segmentHeadings: FragmentHeading[][] = rawSegments.map(() => []);
+
+const [
+  markdownHtmlList,
+  talentRenderedList,
+  featRenderedList,
+  drawbackRenderedList,
+] = await Promise.all([
+  Promise.all(
+    rawSegments.map(async (seg, index) =>
+      seg.type === "markdown"
+        ? await renderFragment(seg.text, {
+            edition: sphereEdition,
+            system: sphere.system,
+            headings: segmentHeadings[index],
+            usedSlugs: new Set(reservedSlugs),
+            minHeadingDepth: 2,
+          })
+        : "",
+    ),
+  ),
+  Promise.all(
+    [...talentCollEntries].map(async ([id, entry]) => {
+      const t = talentById.get(id);
+      const rendered = await renderEmbedded(entry, render, {
+        edition: t?.edition ?? sphereEdition,
+        system: t?.system ?? sphere.system,
+        minHeadingDepth: t?.tier === "base" ? 3 : 4,
+        headingIdPrefix: id,
+      });
+      return [id, rendered] as const;
+    }),
+  ),
+  Promise.all(
+    [...featCollEntries].map(async ([id, entry]) => {
+      const f = featById.get(id);
+      const rendered = await renderEmbedded(entry, render, {
+        edition: f?.edition ?? sphereEdition,
+        system: f?.system ?? sphere.system,
+        minHeadingDepth: 4,
+        headingIdPrefix: id,
+      });
+      return [id, rendered] as const;
+    }),
+  ),
+  Promise.all(
+    [...drawbackCollEntries].map(async ([id, entry]) => {
+      const rendered = await renderEmbedded(entry, render, {
+        edition: sphereEdition,
+        system: sphere.system,
+        minHeadingDepth: 4,
+        headingIdPrefix: id,
+      });
+      return [id, rendered] as const;
+    }),
+  ),
+]);
+
+const bodyMapOf = (entries: ReadonlyMap<string, RawCollectionEntry>) =>
+  new Map<string, string>(
+    [...entries].map(([id, entry]) => [id, entry.body ?? ""]),
+  );
+const talentBodyMap = bodyMapOf(talentCollEntries);
+const featBodyMap = bodyMapOf(featCollEntries);
+const drawbackBodyMap = bodyMapOf(drawbackCollEntries);
+
+const splitRendered = (
+  entries: ReadonlyArray<readonly [string, { Content: any; bodyHtml?: string }]>,
+) => {
+  const contentMap = new Map<string, any>();
+  const htmlMap = new Map<string, string>();
+  for (const [id, rendered] of entries) {
+    if (rendered.Content) contentMap.set(id, rendered.Content);
+    if (rendered.bodyHtml) htmlMap.set(id, rendered.bodyHtml);
+  }
+  return { contentMap, htmlMap };
+};
+const { contentMap: talentContentMap, htmlMap: talentHtmlMap } =
+  splitRendered(talentRenderedList);
+const { contentMap: featContentMap, htmlMap: featHtmlMap } =
+  splitRendered(featRenderedList);
+const { contentMap: drawbackContentMap, htmlMap: drawbackHtmlMap } =
+  splitRendered(drawbackRenderedList);
+
+const classifyBaseProvenance = (
+  t: TalentEntryLike,
+  tBook: CoreBookMeta | undefined,
+): string | undefined => {
+  const isSuperseded = superseded.talents.has(systemIdKey(t.system, t.id));
+  const raw = entryPolicy.classifyChildProvenance
+    ? entryPolicy.classifyChildProvenance({
+        sourceBook: tBook,
+        entryEdition: t.edition,
+        system: t.system,
+        ownerEdition: sphereEdition,
+        superseded: isSuperseded,
+      })
+    : entryPolicy.classifyProvenance({
+        sourceBook: tBook,
+        entryEdition: t.edition,
+        system: t.system,
+        superseded: isSuperseded,
+      });
+  return compactProvenance(raw);
+};
+
+const buildBaseAbilityItem = (t: TalentEntryLike): RenderedOverviewItem => {
+  const tBook = bookMetaMap.get(t.sourceBook);
+  const summary = extractEntrySummary(talentBodyMap.get(t.id)) ?? undefined;
+  const href = talentUrlOf
+    ? talentUrlOf(t)
+    : url(`/${system}/${sphere.id}/${t.id}/`);
+  const tagIds = resolveTagIds
+    ? resolveTagIds(t, sphere.id)
+    : buildCoreOrderedTagIds(t, new Set(["talent", t.tier]), tagMap);
+  return {
+    kind: "base-ability",
+    id: t.id,
+    name: t.name,
+    href,
+    sourceBookTitle: tBook?.title,
+    tagIds,
+    Content: talentContentMap.get(t.id),
+    bodyHtml: talentHtmlMap.get(t.id),
+    ...(summary ? { summary } : {}),
+    provenance: classifyBaseProvenance(t, tBook),
+  };
+};
+
+const { overviewItems, overviewSub } = assembleSphereOverview({
+  rawSegments,
+  markdownHtmlList,
+  segmentHeadings,
+  base,
+  reservedSlugs,
+  findBaseAbility: findBaseAbilityByMarker,
+  buildBaseAbilityItem,
+});
+
+const rawDescription = mainCollEntry?.data?.description as string | undefined;
+const metaDescription = buildSphereMetaDescription(
+  sphere.name,
+  systemLabel,
+  rawDescription,
+  siteName,
+);
+
+const { facets, entryFilterTags } = buildSphereFilterFacetsCore({
+  system,
+  sphere,
+  sectionTalents,
+  feats,
+  tagMap,
+  bookMetaMap,
+  advancedTierLabel,
+  resolveTagIds,
+});
+const totalCatalogEntries = sectionTalents.length + feats.length;
+const showWorkbench = totalCatalogEntries > 0;
+const showOverviewJump =
+  showWorkbench && (mainCollEntry?.body?.length ?? 0) > 1500;
+
+const renderedSections = buildRenderedSphereSectionsCore({
+  system,
+  sphereId: sphere.id,
+  sections,
+  talentById,
+  featById,
+  talentContentMap,
+  featContentMap,
+  talentHtmlMap,
+  featHtmlMap,
+  talentBodyMap,
+  featBodyMap,
+  entryFilterTags,
+  bookMetaMap,
+  tagMap,
+  entryPolicy,
+  talentUrlOf,
+  featUrlOf,
+  resolveTagIds,
+  isSuperseded: (entry) => {
+    const set =
+      entry.type === "feat" ? superseded.feats : superseded.talents;
+    return set.has(systemIdKey(entry.system, entry.id));
+  },
+});
+
+const renderedDrawbacks = buildRenderedSphereDrawbacksCore({
+  drawbacks: sphereDrawbacks,
+  drawbackContentMap,
+  drawbackHtmlMap,
+  drawbackBodyMap,
+  bookMetaMap,
+  tagMap,
+  entryPolicy,
+  drawbackUrlOf,
+  resolveTagIds: resolveTagIds
+    ? (d) => resolveTagIds(d, sphere.id)
+    : undefined,
+  supersededDrawbacks: superseded.drawbacks,
+});
+
+const { overview, groups } = buildSphereToc({
+  overviewSub,
+  sections,
+  talentById,
+  featById,
+  renderedDrawbacks,
+  dualSpheres,
+  associatedArchetypes,
+});
+
+const sphereProvenance = compactProvenance(
+  entryPolicy.classifyProvenance({
+    sourceBook,
+    entryEdition: sphere.edition,
+    system: sphere.system,
+    superseded: superseded.sphere,
+  }),
+);
+---
+<WikiPage
+  title={`${sphere.name} — ${systemLabel} Wiki`}
+  description={metaDescription}
+  activeNamespace={system}
+  mobileFlush={true}
+  extraEarlyBootScripts={extraEarlyBootScripts}
+>
+  <slot name="head-style" slot="head-style" />
+  <slot name="sprite" slot="sprite" />
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot name="head" slot="head" />
+
+  <div class="sphere-page" data-sphere-page>
+    <div class="sphere-topbar">
+      <Breadcrumb crumbs={[
+        { label: "Home", href: url("/") },
+        { label: systemLabel, href: url(`/${system}/`) },
+        { label: sphere.name },
+      ]} />
+    </div>
+
+    <div class="content-columns sphere-columns">
+      <div class="content-main">
+
+        <header class="sphere-masthead">
+          <PageHeading
+            name={sphere.name}
+            system={system}
+            type="type:sphere"
+            searchFilter={searchFilter}
+            icon={sphere.icon}
+            provenance={sphereProvenance}
+          >
+            {sphere.icon && (
+              <SphereIcon
+                slot="icon"
+                icon={sphere.icon}
+                system={system}
+                class="page-title-icon"
+                loading="eager"
+              />
+            )}
+          </PageHeading>
+          <slot name="masthead-extra" />
+          {rawDescription && (
+            <p class="sphere-description">{rawDescription}</p>
+          )}
+        </header>
+
+        <SphereMobileToc
+          orderedBase={overviewSub.map((item) => ({ id: item.id, name: item.label }))}
+          groups={groups}
+          showWorkbench={showWorkbench}
+        />
+
+        {showOverviewJump && (
+          <div class="sphere-overview-jump-wrap">
+            <a href="#sphere-catalog" class="sphere-overview-jump">
+              Jump to Talents &amp; Feats <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        )}
+
+        {overviewItems.length > 0 && (
+          <section class="sphere-overview" aria-label="Sphere overview">
+            {overviewItems.map((item) =>
+              item.kind === "markdown" ? (
+                <div class="entry-description" set:html={item.html} />
+              ) : (
+                <EntryCard
+                  id={item.id}
+                  headingTag="h2"
+                  anchorOn="block"
+                  showAnchorLink={true}
+                  collapsible={true}
+                  defaultOpen={true}
+                  summary={item.summary}
+                  pagefindWeight="0.5"
+                  name={item.name}
+                  sourceBookTitle={item.sourceBookTitle}
+                  tagIds={item.tagIds}
+                  Content={item.Content}
+                  bodyHtml={item.bodyHtml}
+                  href={item.href}
+                  tagMap={tagMap}
+                  bookMetaMap={bookMetaMap}
+                  system={system}
+                  provenance={item.provenance}
+                />
+              ),
+            )}
+          </section>
+        )}
+
+        {showWorkbench && (
+          <SphereWorkbench
+            sphereName={sphere.name}
+            facets={facets}
+          />
+        )}
+
+        <div class="sphere-catalog" data-sphere-catalog data-density="full">
+          <div id="sphere-filter-empty" class="sphere-empty-state" hidden>
+            <p class="sphere-empty-title">No {sphere.name} entries match those filters.</p>
+            <p class="sphere-empty-hint">Try broadening the search term, tag, tier, or source book.</p>
+            <div class="sphere-empty-actions">
+              <a id="sphere-empty-prefs" href={url("/preferences/")} class="btn" hidden>Open Content Preferences</a>
+              <button id="sphere-empty-reset" type="button" class="btn">Clear filters</button>
+            </div>
+          </div>
+
+          {renderedSections.map((sec) => (
+            <div class="section-group sphere-catalog-group">
+              {sec.categories.map((cat) => (
+                <div class="section-block">
+                  <CollapsibleSectionHeading
+                    label={cat.label}
+                    id={cat.id}
+                    controls={`${cat.id}-entries`}
+                    dataKey="catId"
+                    dataValue={cat.id}
+                  />
+                  <div class="section-entries" id={`${cat.id}-entries`} aria-hidden="false">
+                    {cat.cards.length === 0 ? (
+                      <p class="section-empty">No entries yet.</p>
+                    ) : (
+                      <div class="talent-list">
+                        {cat.cards.map((card) => (
+                          <EntryCard
+                            id={card.id}
+                            anchorOn="block"
+                            showAnchorLink={true}
+                            collapsible={true}
+                            defaultOpen={true}
+                            summary={card.summary}
+                            catalogData={card.catalogData}
+                            pagefindWeight="0.5"
+                            name={card.name}
+                            href={card.href}
+                            sourceBookTitle={card.sourceBookTitle}
+                            tagIds={card.tagIds}
+                            Content={card.Content}
+                            bodyHtml={card.bodyHtml}
+                            tagMap={tagMap}
+                            bookMetaMap={bookMetaMap}
+                            system={system}
+                            provenance={card.provenance}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              {sec.categories.length === 0 && (
+                <p class="section-empty">No entries yet.</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <SphereRelatedSections
+          system={system}
+          sphereName={sphere.name}
+          drawbacks={renderedDrawbacks}
+          dualSpheres={[...dualSpheres]}
+          associatedArchetypes={[...associatedArchetypes]}
+          tagMap={tagMap}
+          bookMetaMap={bookMetaMap}
+          drawbacksHref={drawbacksHref}
+          archetypesHref={archetypesHref}
+        />
+
+      </div>
+
+      <SphereRightRail
+        overview={overview}
+        groups={groups}
+        sourceBook={sourceBook}
+        patchBookTitles={resolvePatchBookTitles(patchBooks, bookMetaMap)}
+      />
+    </div>
+  </div>
+</WikiPage>
+
+<script>
+  import "@/core/lib/catalogHubClient";
+</script>
+
+<style>
+  .sphere-overview-jump-wrap {
+    margin: 0 0 var(--sp-3);
+  }
+  .sphere-overview-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--clr-active);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid color-mix(in srgb, var(--clr-active) 30%, var(--clr-border));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--clr-active) 6%, var(--clr-surface));
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .sphere-overview-jump:hover,
+  .sphere-overview-jump:focus-visible {
+    border-color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 12%, var(--clr-surface));
+    text-decoration: none;
+  }
+  @media (max-width: 768px) {
+    .sphere-overview-jump {
+      min-height: 44px;
+      padding: 8px 12px;
+    }
+  }
+</style>

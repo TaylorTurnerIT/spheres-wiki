@@ -334,9 +334,11 @@ export function buildTraditionShareUrl(
   token: string,
   origin: string,
   basePath = "/",
+  sharePath = "power/casting-traditions/share/",
 ): string {
   const base = normalizeBasePath(basePath);
-  return `${origin.replace(/\/$/, "")}${base}power/casting-traditions/share/#${token}`;
+  const cleanShare = sharePath.replace(/^\/+/, "");
+  return `${origin.replace(/\/$/, "")}${base}${cleanShare}#${token}`;
 }
 
 /** Build the Builder hydration URL so a shared tradition can be edited in place. */

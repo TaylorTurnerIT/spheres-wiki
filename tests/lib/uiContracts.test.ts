@@ -381,6 +381,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("does not reintroduce arbitrary inventory counts on sphere or index pages", () => {
     const sphereIndex = readSrc("src/pages/[system]/[sphere]/index.astro");
+    const sphereShell = readSrc("src/spheres/components/SpherePageShell.astro");
     const spherePage = readSrc("src/spheres/lib/spherePage.ts");
     const mobileToc = readSrc("src/spheres/components/SphereMobileToc.astro");
     const workbench = readSrc("src/spheres/components/SphereWorkbench.astro");
@@ -390,6 +391,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const entryKinds = readSrc("src/spheres/entryKinds.ts");
 
     expect(sphereIndex).not.toContain("sphere-inventory");
+    expect(sphereShell).not.toContain("sphere-inventory");
     expect(spherePage).not.toContain("buildSphereInventorySummary");
     expect(mobileToc).not.toContain("sphere-mobile-toc-count");
     expect(workbench).not.toContain("sphere-seg-count");
@@ -765,12 +767,14 @@ describe("unified tooltip contract", () => {
   });
 
   it("uses InfoTooltip in casting-traditions builder instead of raw title= builder-catalog-info", () => {
-    const page = readSrc("src/pages/power/casting-traditions/index.astro");
-    expect(page).toContain(
+    const builder = readSrc(
+      "src/spheres/castingTraditions/TraditionBuilder.astro",
+    );
+    expect(builder).toContain(
       'import InfoTooltip from "@/core/components/InfoTooltip.astro"',
     );
-    expect(page).toContain('id="builder-catalog-backup-tip"');
-    expect(page).not.toContain("builder-catalog-info");
+    expect(builder).toContain('id="builder-catalog-backup-tip"');
+    expect(builder).not.toContain("builder-catalog-info");
   });
 
   it("drives both .tag-wrapper[data-tt-name] and [data-tooltip] through #global-tag-tooltip with unified styling", () => {
@@ -931,8 +935,8 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     const sharePage = readSrc(
       "src/pages/power/casting-traditions/share/index.astro",
     );
-    const builderPage = readSrc(
-      "src/pages/power/casting-traditions/index.astro",
+    const builderComponent = readSrc(
+      "src/spheres/castingTraditions/TraditionBuilder.astro",
     );
     const astroConfig = readSrc("astro.config.mjs");
 
@@ -941,23 +945,23 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(sharePage).toContain("data-shared-tradition-page");
     expect(sharePage).toContain('class="detail-summary"');
     expect(sharePage).not.toContain("border-left:");
-    expect(builderPage).toContain('id="builder"');
-    expect(builderPage).toContain('id="tb-share-btn"');
-    expect(builderPage).toContain('id="tb-preview-share-btn"');
-    expect(builderPage).toContain('id="tb-notes"');
-    expect(builderPage).toMatch(
+    expect(builderComponent).toContain('id="builder"');
+    expect(builderComponent).toContain('id="tb-share-btn"');
+    expect(builderComponent).toContain('id="tb-preview-share-btn"');
+    expect(builderComponent).toContain('id="tb-notes"');
+    expect(builderComponent).toMatch(
       /\.builder-save-row--divider\s*\{[^}]*flex-wrap:\s*nowrap;/,
     );
-    expect(builderPage).toMatch(
+    expect(builderComponent).toMatch(
       /\.builder-catalog-row\s*\{[^}]*flex-wrap:\s*wrap;/,
     );
-    expect(builderPage).toContain("minmax(0, 1fr)");
+    expect(builderComponent).toContain("minmax(0, 1fr)");
     expect(astroConfig).toContain("/\\/casting-traditions\\/share(?:\\/|$)/");
   });
 
   it("unifies inline base ability cards with collapsible catalog EntryCards", () => {
     const entryCard = readSrc("src/core/components/EntryCard.astro");
-    const spherePage = readSrc("src/pages/[system]/[sphere]/index.astro");
+    const spherePage = readSrc("src/spheres/components/SpherePageShell.astro");
     const css = readLayeredCss();
     const spheresHeadStyle = readSrc(
       "src/spheres/components/SpheresHeadStyle.astro",
@@ -1063,8 +1067,10 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   it("keeps sequential top-level heading tags on preferences, theme builder, and sphere base abilities", () => {
     const prefs = readSrc("src/pages/preferences/index.astro");
     const themeBuilder = readSrc("src/core/components/ThemeBuilder.astro");
-    const spherePage = readSrc("src/pages/[system]/[sphere]/index.astro");
-    const ctPage = readSrc("src/pages/power/casting-traditions/index.astro");
+    const spherePage = readSrc("src/spheres/components/SpherePageShell.astro");
+    const ctBuilder = readSrc(
+      "src/spheres/castingTraditions/TraditionBuilder.astro",
+    );
 
     expect(prefs).toContain(
       '<h2 id="pref-heading-display" class="sr-only">Display</h2>',
@@ -1074,13 +1080,13 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
       '<h2 id="tb-heading" class="sr-only">Theme Builder</h2>',
     );
     expect(spherePage).toContain('headingTag="h2"');
-    expect(ctPage).toContain(
+    expect(ctBuilder).toContain(
       '<h4 id="tb-summary-name" class="builder-summary-name">',
     );
   });
 
   it("replaces redundant sphere group eyebrows with a major-category separator between visible groups", () => {
-    const spherePage = readSrc("src/pages/[system]/[sphere]/index.astro");
+    const spherePage = readSrc("src/spheres/components/SpherePageShell.astro");
     const related = readSrc(
       "src/spheres/components/SphereRelatedSections.astro",
     );
