@@ -389,10 +389,10 @@ const artStyle = maskSrc2x
   </svg>
 </div>
 
-<style>
+<style is:global>
   .hero-art {
-    --hero-canvas: color-mix(in srgb, var(--clr-surface) 78%, #ffffff);
-    --hero-glow: color-mix(in srgb, var(--clr-surface) 38%, #ffffff);
+    --hero-canvas: var(--hero-canvas-light);
+    --hero-glow: var(--hero-glow-light);
     --hero-ink: color-mix(in srgb, var(--clr-muted) 86%, var(--clr-brand) 14%);
     --hero-ink-op: 0.48;
     --hero-arc: color-mix(in srgb, var(--clr-muted) 54%, var(--clr-border));
@@ -410,7 +410,7 @@ const artStyle = maskSrc2x
       radial-gradient(ellipse 90% 70% at 50% 115%, color-mix(in srgb, var(--clr-brand) 8%, transparent), transparent 70%);
   }
 
-  :global(:root[data-polarity="dark"]) .hero-art {
+  :root[data-polarity="dark"] .hero-art {
     --hero-canvas: var(--clr-bg);
     --hero-glow: color-mix(in srgb, var(--clr-brand) 14%, transparent);
     --hero-ink: color-mix(in srgb, var(--clr-muted) 80%, var(--clr-brand) 20%);
@@ -423,7 +423,7 @@ const artStyle = maskSrc2x
       radial-gradient(ellipse 75% 90% at 50% 52%, color-mix(in srgb, var(--clr-surface) 72%, transparent), transparent 76%);
   }
 
-  :global(:root[data-contrast="high"]) .hero-art {
+  :root[data-contrast="high"] .hero-art {
     --hero-ink-op: 0.22;
   }
 
@@ -461,7 +461,7 @@ const artStyle = maskSrc2x
     opacity: 0;
   }
 
-  :global(:root[data-polarity="dark"]) .hero-dark-stars {
+  :root[data-polarity="dark"] .hero-dark-stars {
     opacity: 0.42;
   }
 

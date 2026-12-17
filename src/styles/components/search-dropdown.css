@@ -9,7 +9,7 @@
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
     box-shadow: var(--shadow-floating);
-    z-index: 1000;
+    z-index: var(--z-popover);
     max-height: clamp(320px, 75vh, 540px);
     overflow-y: auto;
     overflow-x: hidden;
@@ -29,7 +29,7 @@
 
   .search-panel-group-header {
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: var(--fs-3xs);
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -83,7 +83,7 @@
     height: 32px;
     border-radius: 50%;
     display: block;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+    filter: drop-shadow(var(--shadow-drop-panel));
   }
 
   .search-panel-class-img {
@@ -116,7 +116,7 @@
 
   .search-panel-item-title {
     font-family: var(--font-display);
-    font-size: 13.5px;
+    font-size: var(--fs-base);
     font-weight: 700;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -142,7 +142,7 @@
 
   .search-panel-item-sub {
     font-family: var(--font-body);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
     color: var(--clr-muted);
     line-height: 1.25;
     white-space: nowrap;
@@ -174,7 +174,7 @@
     justify-content: space-between;
     gap: 12px;
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     color: var(--clr-muted);
     user-select: none;
     background: var(--clr-bg);
@@ -215,6 +215,6 @@
     color: var(--clr-muted);
     font-family: var(--font-body);
     font-style: italic;
-    font-size: 14px;
+    font-size: var(--fs-base);
   }
 }

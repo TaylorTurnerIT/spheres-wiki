@@ -38,7 +38,7 @@
     flex-direction: column;
   }
   .theme-modal::backdrop {
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--backdrop-modal);
   }
   :root:has(.theme-modal[open]) {
     overflow: hidden;
@@ -100,9 +100,6 @@
     color: var(--clr-muted);
     border: 1px solid transparent;
     border-radius: var(--radius);
-    font-family: var(--font-body);
-    font-size: 1.6rem;
-    line-height: 1;
     cursor: pointer;
   }
   .theme-modal-close:hover {

@@ -122,7 +122,7 @@ const filterLabel = `Filter ${featureName} options`;
   </div>
 </div>
 
-<style>
+<style is:global>
   .trait-catalog-toggle {
     display: flex;
     align-items: center;
@@ -206,13 +206,13 @@ const filterLabel = `Filter ${featureName} options`;
   @media (max-width: 768px) {
     .trait-filter-input {
       min-height: 44px;
-      font-size: 1rem;
+      font-size: var(--fs-input-mobile);
     }
   }
 
   /* Flatten EntryCard's boxed frame into the catalog's row look —
      container concern; the card primitive itself stays canonical */
-  .trait-catalog :global(.entry-card-block) {
+  .trait-catalog .entry-card-block {
     border: none;
     border-left: 3px solid var(--clr-active);
     border-top: 1px solid color-mix(in srgb, var(--clr-active) 15%, transparent);

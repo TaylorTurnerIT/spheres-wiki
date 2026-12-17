@@ -193,10 +193,10 @@ const wikiSubtitle = latestChange
   });
 </script>
 
-<style>
+<style is:global>
   .hero-section {
     position: relative;
-    z-index: 30;
+    z-index: var(--z-hero);
     padding: clamp(6rem, 11vw, 8.25rem) 1rem clamp(2.75rem, 5vw, 4.5rem);
     display: flex;
     flex-direction: column;
@@ -221,13 +221,13 @@ const wikiSubtitle = latestChange
     text-shadow: 0 1px 12px color-mix(in srgb, var(--clr-surface) 82%, transparent);
   }
 
-  :global(:root[data-polarity="dark"]) .hero-title {
+  :root[data-polarity="dark"] .hero-title {
     text-shadow: 0 1px 14px color-mix(in srgb, var(--clr-bg) 88%, transparent);
   }
 
   .hero-search-wrap {
     position: relative;
-    z-index: 40;
+    z-index: var(--z-dropdown);
     width: 100%;
     max-width: 620px;
   }
@@ -241,7 +241,7 @@ const wikiSubtitle = latestChange
     border-radius: var(--radius);
     padding: 0 14px 0 18px;
     height: 52px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow-hero-search);
     transition:
       border-color 0.15s ease,
       box-shadow 0.15s ease,
@@ -289,7 +289,7 @@ const wikiSubtitle = latestChange
     background: none;
     outline: none;
     font-family: var(--font-body);
-    font-size: 1.05rem;
+    font-size: var(--fs-body);
     color: var(--clr-text);
   }
 
@@ -307,7 +307,7 @@ const wikiSubtitle = latestChange
   .hero-results-dropdown {
     top: calc(100% + 8px);
     text-align: left;
-    z-index: 1000;
+    z-index: var(--z-popover);
   }
 
   @media (max-width: 768px) {
@@ -325,7 +325,7 @@ const wikiSubtitle = latestChange
     }
 
     .hero-search-bar input {
-      font-size: 0.95rem;
+      font-size: var(--fs-input-mobile);
     }
   }
 </style>

@@ -96,6 +96,9 @@
   .toc-sub-list a:hover {
     color: var(--clr-active);
   }
+  .toc-sub-list a:focus-visible {
+    outline-offset: -2px;
+  }
   .toc-sub-list a.is-current {
     color: var(--clr-active);
     font-weight: 600;
@@ -134,12 +137,12 @@
 
   /* ── ErrataNotice ───────────────────────────────────────── */
   .errata-notice {
-    background: color-mix(in srgb, var(--clr-might) 8%, transparent);
-    border-left: 3px solid var(--clr-might);
+    background: color-mix(in srgb, var(--clr-active) 8%, transparent);
+    border-left: 3px solid var(--clr-active);
     border-radius: var(--radius);
     padding: 8px 12px;
     font-size: var(--fs-xs);
-    color: var(--clr-might);
+    color: var(--clr-active);
     margin-bottom: 8px;
   }
 }

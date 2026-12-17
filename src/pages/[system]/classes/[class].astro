@@ -641,7 +641,7 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
   import '@/pf1e/lib/classPageClient';
 </script>
 
-<style>
+<style is:global>
   .class-header-row {
     display: flex;
     justify-content: space-between;
@@ -652,12 +652,12 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
     flex-wrap: wrap;
   }
 
-  .class-header-row :global(.page-title) {
+  .class-header-row .page-title {
     margin-bottom: 0;
     flex-shrink: 0;
   }
 
-  .class-header-row :global(.archetype-warning-banner) {
+  .class-header-row .archetype-warning-banner {
     flex: 0 0 100%;
     order: 3;
   }
@@ -713,12 +713,12 @@ const classDescription = `${cls.name}${classSubtitle} — ${sysConfig.label} ${c
     color: var(--clr-muted);
   }
 
-  :global(.class-feature .entry-description table) {
+  .class-feature .entry-description table {
     border: 1px solid var(--clr-border);
   }
 
-  :global(.class-feature .entry-description table th:not(:last-child)),
-  :global(.class-feature .entry-description table td:not(:last-child)) {
+  .class-feature .entry-description table th:not(:last-child),
+  .class-feature .entry-description table td:not(:last-child) {
     border-right: 1px solid color-mix(in srgb, var(--clr-border) 65%, transparent);
   }
 </style>

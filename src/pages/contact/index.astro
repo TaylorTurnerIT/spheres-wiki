@@ -77,7 +77,7 @@ import Breadcrumb from '@/core/components/Breadcrumb.astro';
 
 </WikiPage>
 
-<style>
+<style is:global>
   .contact-blocks {
     display: flex;
     flex-direction: column;
@@ -87,13 +87,13 @@ import Breadcrumb from '@/core/components/Breadcrumb.astro';
   }
 
   /* Accent contact action links — compose over the shared .btn utility */
-  :global(.contact-action-btn) {
+  .contact-action-btn {
     color: var(--clr-active);
     border-color: color-mix(in srgb, var(--clr-active) 40%, transparent);
     text-decoration: none;
   }
 
-  :global(.contact-action-btn:hover) {
+  .contact-action-btn:hover {
     background: color-mix(in srgb, var(--clr-brand) 6%, transparent);
     border-color: var(--clr-brand);
     color: var(--clr-brand);

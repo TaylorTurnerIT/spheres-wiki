@@ -74,6 +74,13 @@
     border: 0;
   }
 
+  .svg-sprite-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
   /* ── Anchor scroll clearance for sticky site header (#107) ─ */
   #overview,
   #theme-builder,
@@ -86,6 +93,7 @@
   .archetype-modification-block[id],
   .class-table-heading[id],
   h2[id^="associated-"],
+  main :is(h1, h2, h3, h4, h5, h6)[id],
   .entry-description :is(h1, h2, h3, h4, h5, h6)[id] {
     scroll-margin-top: calc(
       var(--header-h) +

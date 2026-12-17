@@ -21,7 +21,7 @@ const DRS_DISCORD_DESC =
 
     <div class="sidebar-section">
       <h2 class="sidebar-heading nav">Join Discord</h2>
-      <div class="publisher-buttons" style="margin-top: 0;">
+      <div class="publisher-buttons">
         <a
           href={url("/contact/#dds-discord")}
           class="pub-btn"
@@ -110,18 +110,18 @@ const DRS_DISCORD_DESC =
     display: flex;
     flex-direction: column;
     gap: 4px;
-    margin-top: 3px;
+    margin-top: 0;
     padding: 0 2px;
   }
   .pub-btn {
-    display: flex !important;
+    display: flex;
     align-items: center;
     gap: 5px;
-    padding: 4px !important;
+    padding: 4px;
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
     background: var(--clr-surface);
-    color: var(--clr-text) !important;
+    color: var(--clr-text);
     text-decoration: none;
     position: relative;
     transition: border-color 0.2s, background 0.2s;
@@ -136,7 +136,7 @@ const DRS_DISCORD_DESC =
     object-fit: contain;
     flex-shrink: 0;
     border-radius: 4px;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    filter: drop-shadow(var(--shadow-drop-pub));
   }
   .pub-info {
     display: flex;
@@ -145,7 +145,7 @@ const DRS_DISCORD_DESC =
     overflow: hidden;
   }
   .pub-name {
-    font-size: 0.75rem;
+    font-size: var(--fs-3xs);
     font-weight: 700;
     white-space: normal;
   }

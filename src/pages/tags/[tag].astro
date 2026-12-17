@@ -182,7 +182,7 @@ const tailStatusText = deferTail
   import "@/core/lib/browseFilterClient";
 </script>
 
-<style>
+<style is:global>
   .tag-detail-intro {
     max-width: 720px;
     margin: 0 auto var(--sp-3);
@@ -194,7 +194,7 @@ const tailStatusText = deferTail
     line-height: 1.55;
     margin: 0;
   }
-  .tag-detail-desc :global(p:last-child) {
+  .tag-detail-desc p:last-child {
     margin-bottom: 0;
   }
   .tag-detail-sphere {
@@ -221,7 +221,7 @@ const tailStatusText = deferTail
     line-height: 1.55;
     margin-top: var(--sp-3);
   }
-  .tag-detail-body :global(p:last-child) {
+  .tag-detail-body p:last-child {
     margin-bottom: 0;
   }
 </style>

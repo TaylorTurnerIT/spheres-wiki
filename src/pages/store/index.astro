@@ -72,11 +72,11 @@ const publisherTiers = groupPublishersByTier(storeBooks);
 
   {publisherTiers.length > 0 && (
     <>
-      <SectionHeading level="eyebrow" label="Browse by Publisher" size="md" style="margin-top: 20px;" />
+      <SectionHeading level="eyebrow" label="Browse by Publisher" size="md" class="store-browse-heading" />
 
       {publisherTiers.map(tierGroup => (
         <section class="store-tier-group" data-publisher-tier={tierGroup.tier}>
-          <SectionHeading level="eyebrow" label={tierGroup.label} size="md" style="margin-top: 16px;" />
+          <SectionHeading level="eyebrow" label={tierGroup.label} size="md" class="store-tier-heading" />
           {tierGroup.publishers.map(group => (
             <div class="store-publisher-group">
               <SectionHeading id={`publisher-${publisherSlug(group.name)}`} label={group.name} />
@@ -92,16 +92,26 @@ const publisherTiers = groupPublishersByTier(storeBooks);
 
 </WikiPage>
 
-<style>
-  .store-arrivals {
-    margin-top: var(--sp-5);
-  }
+<style is:global>
+  @layer components {
+    .store-arrivals {
+      margin-top: var(--sp-5);
+    }
 
-  .store-publisher-group {
-    margin-top: 15px;
-  }
+    .store-browse-heading {
+      margin-top: var(--sp-5);
+    }
 
-  .store-publisher-group :global([id^="publisher-"]) {
-    scroll-margin-top: calc(var(--header-h) + 20px + var(--sticky-outline-h, 0px));
+    .store-tier-heading {
+      margin-top: var(--sp-4);
+    }
+
+    .store-publisher-group {
+      margin-top: 15px;
+    }
+
+    .store-publisher-group [id^="publisher-"] {
+      scroll-margin-top: calc(var(--header-h) + 20px + var(--sticky-outline-h, 0px));
+    }
   }
 </style>
