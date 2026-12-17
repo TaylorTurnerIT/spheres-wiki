@@ -6,7 +6,7 @@ tags:
   - champion
 tier: feat
 
-summary: "Once per round, an illusion figment you are concentrating on can contribute to an active scene as if it were an ally."
+summary: "Once per round, have a figment you created contribute to an active scene like an ally, requiring no action if you concentrated on the illusion that turn."
 ---
 
 **Prerequisites:** Illusion sphere, Performance sphere (act) package.

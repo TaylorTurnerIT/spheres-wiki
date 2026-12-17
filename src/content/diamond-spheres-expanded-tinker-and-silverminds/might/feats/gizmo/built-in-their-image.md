@@ -5,8 +5,7 @@ tags:
   - gizmo
   - racial
 tier: feat
-summary: Count as both a silvermind and one chosen race for feats, traits, magic
-  items, and favored class bonuses.
+summary: "Count as both a silvermind and one chosen race for feats, traits, magic items, and other race-dependent effects."
 ---
 
 *The creations are made in the image of the creator.* 

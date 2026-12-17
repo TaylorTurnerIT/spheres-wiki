@@ -5,7 +5,7 @@ sphere: warp
 tags:
   - counterspell
 tier: feat
-summary: "Teleport a successfully counterspelled effect to another location."
+summary: "Spend 1 SP when counterspelling or dismissing a non-targeting magical effect to teleport it within range instead of ending it."
 ---
 **Prerequisites:** Warp sphere, Counterspell.
 

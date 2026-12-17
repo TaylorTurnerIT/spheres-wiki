@@ -4,8 +4,7 @@ name: Ritual Specialization
 tags:
   - operative
 tier: feat
-summary: Improve daily uses, empowerment checks, and effective skill ranks for a
-  chosen ritual talent.
+summary: "Gain an extra daily use without repercussion, +4 to empowerment checks, and +1 effective skill rank for one chosen ritual talent."
 ---
 
 **Prerequisites:** Occultism sphere, associated skill 5 ranks.

@@ -5,8 +5,7 @@ tags:
   - champion
   - gizmo
 tier: feat
-summary: Treat gizmos hosting your sprites as always within signal range and
-  move routines alongside sprites.
+summary: "Treat gizmos hosting your sprites as always within signal range and transfer a crafted routine when moving a sprite."
 ---
 
 **Prerequisites:** Technomancy sphere, Tinker sphere (at least one (gizmo) talent).

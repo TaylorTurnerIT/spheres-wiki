@@ -5,8 +5,7 @@ tags:
   - combat
   - practitioner
 tier: feat
-summary: Select a second parallel alignment that replaces your normal or
-  parallel alignment while maintaining martial focus.
+summary: "Select a second parallel alignment that replaces either your normal or parallel alignment while you have martial focus."
 ---
 
 **Prerequisites:** Essence sphere (Parallel Alignment (potent)), ability to gain martial focus

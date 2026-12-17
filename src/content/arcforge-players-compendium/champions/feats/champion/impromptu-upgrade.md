@@ -5,8 +5,7 @@ tags:
   - champion
   - gizmo
 tier: feat
-summary: Apply Tinker gizmo accommodations to any host entered by one of your
-  Technomancy sprites.
+summary: "Apply any number of Tinker gizmo accommodations to a host while one of your Technomancy sprites remains inside."
 ---
 
 **Prerequisites:** Technomancy sphere, Tinker sphere.

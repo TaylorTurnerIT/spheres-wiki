@@ -4,8 +4,7 @@ name: Dominion Excellence
 tags:
   - dominion
 tier: feat
-summary: Hold up to 100 Dominion points and gain a kingdom, army, or leadership
-  benefit while holding at least 50 points.
+summary: "Hold up to 100 Dominion points and gain a chosen kingdom, army, veil, or Dominion Magic benefit at 50+ Dominion."
 ---
 
 **Prerequisites:** Dominion Attunement, Character level 5th

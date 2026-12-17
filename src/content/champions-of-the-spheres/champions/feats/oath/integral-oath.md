@@ -4,8 +4,7 @@ name: Integral Oath
 tags:
   - oath
 tier: feat
-summary: Increase the Oath points gained from one sworn Oath by 1 while becoming
-  physically unable to break it.
+summary: "Gain 1 additional Oath point from a chosen restrictive Oath while becoming physically unable to perform actions that break it."
 ---
 
 You are physically unable to defy your oath.

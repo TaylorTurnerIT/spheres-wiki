@@ -4,8 +4,7 @@ name: Eldritch Exultation
 tags:
   - damnation
 tier: feat
-summary: Count arcane or psychic spells as divine spells for prestige class
-  prerequisites and progression.
+summary: "Count arcane or psychic spells as divine for prestige class prerequisites and advance them instead of divine casting."
 ---
 
 **Prerequisites:** ability to cast arcane or psychic spells

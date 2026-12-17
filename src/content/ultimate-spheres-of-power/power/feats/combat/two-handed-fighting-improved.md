@@ -4,7 +4,7 @@ name: Two-Handed Fighting, Improved
 tags:
   - combat
 tier: feat
-summary: "Increase the Strength bonus to damage on your first Two-Handed Fighting attack each round, and expand your sweeping strikes to target up to two spaces and include your weapon's enhancement bonus to damage."
+summary: "Increase your Strength bonus to damage on your first two-handed attack each round, and expand sweeping strikes to 2 spaces with your weapon's enhancement bonus."
 ---
 **Prerequisite:** Str 17, Power Attack, Two-Handed Fighting, base attack bonus +6. 
 

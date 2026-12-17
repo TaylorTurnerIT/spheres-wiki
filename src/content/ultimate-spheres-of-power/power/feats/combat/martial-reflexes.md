@@ -5,7 +5,7 @@ tags:
   - combat
 tier: feat
 
-summary: "You can rally yourself using a basic talent by spending martial resource points instead of spell points, treating it as an extraordinary ability and using your base attack bonus as your caster level."
+summary: "Spend 5 stamina or 1 grit/ki/luck/panache per SP to rally yourself with a basic rally talent as an extraordinary ability using your BAB as CL."
 ---
 **Prerequisites:** Combat Stamina or a grit pool, ki pool, luck pool, or panache class feature; base attack bonus +1.
 

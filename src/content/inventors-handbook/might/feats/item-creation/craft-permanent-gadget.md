@@ -5,8 +5,7 @@ tags:
   - item-creation
 tier: feat
 sphere: tech
-summary: Create permanent, masterwork versions of Tech sphere gadgets that do
-  not count against your gadget limit.
+summary: "Create permanent, masterwork versions of Tech sphere gadgets that do not count toward your maintained gadget limit."
 ---
 
 **Prerequisites:** Tech sphere, Craft (mechanical) 3 ranks.

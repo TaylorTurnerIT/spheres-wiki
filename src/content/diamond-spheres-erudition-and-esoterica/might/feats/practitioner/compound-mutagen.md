@@ -5,8 +5,7 @@ sphere: alchemy
 tags:
   - practitioner
 tier: feat
-summary: Choose two options whenever you create a mutagen that offers a choice
-  between multiple options.
+summary: "Choose two options whenever you create an Alchemy mutagen that offers a choice between multiple options."
 ---
 
 **Prerequisites:** Craft (alchemy) 10 ranks, Alchemy sphere ((toxin) package).

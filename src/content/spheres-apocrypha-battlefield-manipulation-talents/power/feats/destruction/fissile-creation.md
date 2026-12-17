@@ -4,7 +4,7 @@ name: Fissile Creation
 sphere: destruction
 dualSphere: creation
 tier: feat
-summary: "Alter or create objects that explode when they hit a target, take damage, or when the spell effect ends."
+summary: "Spend 1 SP when altering or creating an object to make it explode like Explosive Orb on a hit, damage, or effect end."
 ---
 
 **Prerequisites:** Creation sphere, Destruction sphere (Explosive Orb (blast shape)).

@@ -4,7 +4,7 @@ name: Crimson Theurgy
 sphere: death
 dualSphere: blood
 tier: feat
-summary: "You may use the longer of your blood control and ghost strike ranges for both effects, and can spend a spell point as a move action to target a creature damaged by your Bleeding Wounds with blood control."
+summary: "Use the longer of your blood control or ghost strike ranges for both, and spend 1 SP as a move action to target a creature hurt by Bleeding Wounds with blood control."
 ---
 
 **Prerequisites:** Blood sphere, Death sphere.

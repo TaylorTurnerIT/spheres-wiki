@@ -6,7 +6,7 @@ tags:
   - teamwork
 tier: feat
 
-summary: "You can command undead controlled by an ally with this feat and automatically transfer control of your undead to them if you are knocked unconscious or reduced to 0 or fewer hit points."
+summary: "Command undead controlled by an ally with this feat, and optionally transfer control of your undead to them if knocked unconscious or reduced to 0 HP or less."
 ---
 
 Undead you and your allies create resonate with each of your souls.

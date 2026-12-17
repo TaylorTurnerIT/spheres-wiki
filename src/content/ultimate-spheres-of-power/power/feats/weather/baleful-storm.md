@@ -5,7 +5,7 @@ sphere: weather
 dualSphere: death
 tier: feat
 
-summary: "Reanimate corpses as a move action without paying the base spell point cost when controlling severity 4 or higher precipitation."
+summary: "Spend 2 additional spell points when controlling severity 4 or higher precipitation to reanimate corpses in the area as a move action without paying the base spell point cost."
 ---
 
 When thunder rolls and lightning cracks, your minions rise.

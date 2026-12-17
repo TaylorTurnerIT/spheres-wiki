@@ -5,7 +5,7 @@ tags:
   - general
 tier: feat
 
-summary: "You can instantly attune to your current plane to treat it as your native plane, gain energy resistance and immunity to its natural hazards, ignore its difficult terrain, and gain increased speed."
+summary: "Attune to your current plane as a free or immediate action to treat it as native, resist its hazards and weather, ignore its difficult terrain, and gain speed."
 ---
 "And so you walk our path too, and shall experience and be a great many things, be you a traveler, wanderer, savior, or scourge to those you will cross paths with." – A Realmwalker's Initiation
 

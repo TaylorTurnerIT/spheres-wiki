@@ -5,8 +5,7 @@ sphere: athletics
 tags:
   - champion
 tier: feat
-summary: Cross-apply Craft (mechanical) and Athletics skills when piloting
-  mechs, or enhance a vehicle as you mount it.
+summary: "Use Craft (mechanical) for Athletics talents while driving or piloting (and vice versa to repair mechs), or enhance a vehicle or mech as you mount it."
 ---
 
 **Prerequisites:** Athletics sphere; Artifice sphere or Enhancement sphere.

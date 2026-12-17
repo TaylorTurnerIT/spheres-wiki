@@ -5,7 +5,7 @@ sphere: mana
 tags: []
 tier: feat
 
-summary: "You can forego dealing spell point damage with Mana sphere abilities to instead force a target to lose their martial focus, and at 10th level can spend a spell point to temporarily prevent them from expending or regaining it."
+summary: "Forgo Mana sphere SP damage to force a Will save against losing martial focus; at 10th level, add 1 SP to instead temporarily block expending or regaining it."
 ---
 
 **Prerequisite:** Mana sphere.

@@ -6,8 +6,7 @@ tags:
   - proxy
   - psionic
 tier: feat
-summary: Apply the benefits of your Proxy feats to creatures within your
-  collective regardless of range.
+summary: "Apply your Proxy feats to creatures in your collective regardless of range, excluding Circle Casting range."
 ---
 
 **Prerequisites:** Enhancement sphere, Circle Casting, Spell Proxy, casting class feature, collective class feature, magic skill bonus +10.

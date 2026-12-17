@@ -5,7 +5,7 @@ sphere: alteration
 tags:
   - champion
 tier: feat
-summary: "Allies in your threatened area gain an Outsider Body trait matching your alignment, and enemies of opposed alignment take additional damage."
+summary: "As a Guardian patrol (zone) talent, grant allies in your threatened area an aligned Outsider Body trait and +1d6 aligned damage vs. opposed foes in that area."
 ---
 **Prerequisites:** Alteration sphere (Outsider Body), Guardian sphere.
 

@@ -4,8 +4,7 @@ name: Shadowwoven Ravel
 tags:
   - ravel
 tier: feat
-summary: Reassign Conjuration or Evocation ravels to Illusion shadowstuff
-  effects after resting.
+summary: "Reassign Conjuration or Evocation ravels after resting so they count as Illusion shadowstuff effects until your next rest."
 ---
 
 You have learned to form your ravels from shadowstuff.

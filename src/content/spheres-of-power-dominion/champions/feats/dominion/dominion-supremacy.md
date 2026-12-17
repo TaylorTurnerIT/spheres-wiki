@@ -4,8 +4,7 @@ name: Dominion Supremacy
 tags:
   - dominion
 tier: feat
-summary: Hold unlimited Dominion points and gain a potent supernatural benefit
-  while holding at least 500 points.
+summary: "Hold unlimited Dominion points and gain a chosen high-tier combat, skill, or magic benefit at 500+ Dominion."
 ---
 
 **Prerequisites:** Dominion Attunement, Dominion Excellence, Character level 11th

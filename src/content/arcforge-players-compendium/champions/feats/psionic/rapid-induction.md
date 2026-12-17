@@ -4,8 +4,7 @@ name: Rapid Induction
 tags:
   - psionic
 tier: feat
-summary: Add a creature to your collective as a move action rather than a
-  standard action.
+summary: "Add a creature to your collective as a move action instead of a standard action, including unwilling targets."
 ---
 
 **Prerequisite:** Collective class feature.

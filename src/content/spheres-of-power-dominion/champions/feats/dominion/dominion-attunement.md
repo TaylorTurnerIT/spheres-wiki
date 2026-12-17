@@ -4,8 +4,7 @@ name: Dominion Attunement
 tags:
   - dominion
 tier: feat
-summary: Hold up to 20 Dominion points and gain a supernatural benefit while
-  holding at least 10 points.
+summary: "Hold up to 20 Dominion points and gain a chosen supernatural benefit whenever you have at least 10 Dominion."
 ---
 
 **Benefit:** You may possess up to 20 points of Dominion. Whenever you have at least 10 points of Dominion, you gain one of the following benefits, chosen when you gain this feat. All benefits from this feat, Dominion Excellence, and Dominion Supremacy are considered supernatural abilities.

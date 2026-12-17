@@ -4,8 +4,7 @@ name: Ancient Word
 tags:
   - rune
 tier: feat
-summary: Expend martial focus when using a rune to boost attack damage dice and
-  save DC or double movement speed.
+summary: "Expend martial focus when using a rune to scale attack damage dice to class level and add +4 to save DCs, or double speed when moving with a rune."
 ---
 
 **Prerequisite:** Runes class feature.

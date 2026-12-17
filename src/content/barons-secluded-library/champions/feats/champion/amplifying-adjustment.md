@@ -5,7 +5,7 @@ sphere: mana
 tags:
   - champion
 tier: feat
-summary: "Apply an (amp) talent as part of the same action when applying a (hack) talent to a magic effect or item."
+summary: "Apply an (amp) talent with a (hack) on a magic effect, or as a free action when a hacked magic item is next used within 1 minute."
 ---
 **Prerequisites:** Mana sphere (any (amp) talent), Spellhacking sphere
 

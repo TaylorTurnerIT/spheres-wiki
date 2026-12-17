@@ -4,8 +4,7 @@ name: Adaptable Transfer
 tags:
   - gizmo
 tier: feat
-summary: Transfer your crafted routines into others' gizmos, willing robots, and
-  charge-using technological items.
+summary: "Transfer crafted routines into others' gizmos, willing or helpless robots, and charged technological items."
 ---
 
 **Prerequisites:** Tinker sphere ((computation) package).

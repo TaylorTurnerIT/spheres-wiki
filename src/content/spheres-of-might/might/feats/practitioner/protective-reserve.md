@@ -4,8 +4,7 @@ name: Protective Reserve
 tags:
   - practitioner
 tier: feat
-summary: Create a chosen Protection sphere aegis on yourself using sentinel's
-  reserve points in place of spell points.
+summary: "Create a chosen Protection sphere aegis on yourself using points from your sentinel's reserve in place of spell points."
 ---
 
 **Prerequisites:** Sentinel's reserve class feature.

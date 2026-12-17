@@ -4,8 +4,7 @@ name: Unweaving Strike
 tags:
   - combat
 tier: feat
-summary: Add unweaving damage to strike talents or use unweaving assault as a
-  special attack action.
+summary: "Spend a swift action to add scaling unweaving damage to strike talents, or use unweaving assault as a special attack action."
 ---
 
 You have learned to unweave reality with your strikes, combining it with your martial and magical powers.

@@ -4,8 +4,7 @@ name: Biofuel Gizmos
 tags:
   - gizmo
 tier: feat
-summary: Craft implanted biofuel gizmos that grant shared biofuel charges and
-  can be powered with Constitution burn.
+summary: "Craft implanted biofuel gizmos that grant shared biofuel charges, or take 2 points of Constitution burn in place of spending a charge."
 ---
 
 *Your implanted gizmos take on a quality similar to organs, forming a biomechanical network that fuels itself.* 

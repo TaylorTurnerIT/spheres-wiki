@@ -4,8 +4,7 @@ name: Biomimicry
 tags:
   - gizmo
 tier: feat
-summary: Gain a bonus to Disguise checks and craft living gizmos modeled after a
-  chosen creature type.
+summary: "Gain a +2 bonus to Disguise checks (doubled for objects/gizmos) and craft living gizmos modeled after a chosen creature type."
 ---
 
 **Prerequisites:** Tinker associated skill 5 ranks, Tinker sphere (Disguised Gizmo).

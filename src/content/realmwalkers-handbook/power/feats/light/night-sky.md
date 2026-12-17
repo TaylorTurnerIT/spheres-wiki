@@ -4,7 +4,7 @@ name: Night Sky
 sphere: light
 dualSphere: dark
 tier: feat
-summary: "Fill darkness effects with twinkling starlight that dazzles instead of altering light levels."
+summary: "Turn Dark sphere darkness into starlight that dazzles instead of changing light, ignores Light dispelling, and can add a (light) talent or act as bright light."
 ---
 
 It was no longer dark, for the twinkling lights danced and distracted in their own new ways.

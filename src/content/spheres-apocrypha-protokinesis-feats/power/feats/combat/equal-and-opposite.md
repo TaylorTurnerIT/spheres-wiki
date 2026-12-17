@@ -4,7 +4,7 @@ name: Equal and Opposite
 sphere: telekinesis
 tags: []
 tier: feat
-summary: "Perform an opposed bull rush check using your caster level to push away an attacking creature."
+summary: "Spend an immediate action to oppose an enemy's combat maneuver with a bull rush check using your CL and casting modifier, negating it or pushing them back."
 ---
 
 **Prerequisites:** Telekinesis sphere, character level 5th.

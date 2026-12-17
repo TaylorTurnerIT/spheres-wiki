@@ -5,8 +5,7 @@ tags:
   - gizmo
   - racial
 tier: feat
-summary: Create a technological dreamspace using your Tinker sphere DC and
-  associated skill ranks.
+summary: "Create a technological dreamspace using your Tinker sphere DC and associated skill ranks instead of Mind/Warp DC and caster level."
 ---
 
 *Electric sheep jump silicone fences.* 

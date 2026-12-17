@@ -5,7 +5,7 @@ sphere: warp
 tags: []
 tier: feat
 
-summary: "When teleporting, you can simultaneously attempt a Disguise check, create a sensory flourish, demoralize an opponent to prevent attacks of opportunity, or make a Stealth check to vanish unnoticed."
+summary: "When teleporting, simultaneously make a Disguise check, create a flourish, demoralize a foe to avoid attacks of opportunity, or use Stealth to vanish."
 ---
 
 **Prerequisites:** Warp sphere.

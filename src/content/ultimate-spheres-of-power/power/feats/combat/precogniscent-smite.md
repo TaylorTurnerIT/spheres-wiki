@@ -6,7 +6,7 @@ tags:
   - combat
 tier: feat
 
-summary: "You gain an insight bonus to attack and damage rolls based on your active Divination senses, and can dismiss a sense to partially ignore miss chance for one round."
+summary: "Gain an insight bonus to attack and damage from active Divination senses, and spend 1 SP as an immediate action to dismiss one to reduce miss chance."
 ---
 
 **Prerequisites:** Divination sphere (one or more (sense) talents or abilities).

@@ -5,7 +5,7 @@ sphere: death
 tags: []
 tier: feat
 
-summary: "Spend an immediate action to add your Charisma modifier to a Fortitude save, which becomes a passive bonus and unlocks an emergency temporary hit point shield when you possess four Necrosis feats."
+summary: "Add Charisma to a Fort save as an immediate action; at four Necrosis feats, add it passively and 1/day spend 1 SP as an immediate action at 0 or fewer HP for temp HP."
 ---
 
 Your body is sustained by necromantic power.

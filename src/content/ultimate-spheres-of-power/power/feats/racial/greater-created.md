@@ -4,7 +4,7 @@ name: Greater Created
 tags:
   - racial
 tier: feat
-summary: "Gain 1 creation point."
+summary: "Gain 1 creation point (may only be taken at character creation)."
 ---
 Your creators invested greatly into your creation.
 

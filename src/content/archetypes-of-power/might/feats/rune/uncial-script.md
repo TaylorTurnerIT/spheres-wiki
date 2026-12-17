@@ -4,8 +4,7 @@ name: Uncial Script
 tags:
   - rune
 tier: feat
-summary: Roll two extra damage dice and gain +1 to save DCs on rune attacks
-  while maintaining unspent martial focus.
+summary: "While maintaining martial focus, roll two extra damage dice and gain +1 to save DCs on rune attacks when not expending focus to alter them."
 ---
 
 **Prerequisite:** Runes class feature, runesinger level 4.

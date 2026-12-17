@@ -4,8 +4,7 @@ name: Dynamic Magicweaving
 tags:
   - ravel
 tier: feat
-summary: Retain temporary spell points from magicweaving until the start of your
-  next turn across multiple effects.
+summary: "Keep temporary spell points from magicweaving until the start of your next turn and spend them across multiple magic sphere effects."
 ---
 
 **Prerequisites:** Magicweaving

@@ -5,8 +5,7 @@ tags:
   - operative
   - supernatural
 tier: feat
-summary: Spend unused ritual power as a swift action to create a fane that
-  empowers your rites and defenses.
+summary: "Spend unused ritual power as a swift action to create a fane that boosts empowerment checks, effective ranks, and defenses."
 ---
 
 **Prerequisites:** Occultism sphere, associated skill 5 ranks.

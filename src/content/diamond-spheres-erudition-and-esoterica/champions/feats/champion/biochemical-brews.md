@@ -5,8 +5,7 @@ sphere: alchemy
 tags:
   - champion
 tier: feat
-summary: Infuse mutagens with Nature spirit effects or combine mutagens with
-  Barroom drunk abilities.
+summary: "Ignore mutagen toxicity and boost Craft (alchemy) via Barroom drunk abilities, or spend 1 SP as an immediate action to instill Nature spirits into mutagens."
 ---
 
 **Prerequisites:** Alchemy sphere ((toxin) package); either the Barroom sphere or Nature sphere.

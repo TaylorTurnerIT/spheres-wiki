@@ -5,8 +5,7 @@ tags:
   - combat
   - gizmo
 tier: feat
-summary: Deliver a standard-action gizmo alongside a weapon attack or in place
-  of a Dual Wielding off-hand attack.
+summary: "Use a standard-action gizmo on a hit with a special attack action or in place of an off-hand attack during a dual attack."
 ---
 
 **Prerequisites:** Tinker sphere.

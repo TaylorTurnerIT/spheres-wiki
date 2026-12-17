@@ -5,8 +5,7 @@ tags:
   - combat
   - playpiece
 tier: feat
-summary: Reduce target damage reduction or energy resistance based on the
-  physical materials of damage dice rolled.
+summary: "Reduce a target's damage reduction or energy resistance based on the physical materials of the damage dice rolled."
 ---
 
 **Benefit:** Whenever you roll a damage die on an attack or sphere effect, you gain a bonus based on the physical material the die is made out of. If multiple dice of the same material are rolled, their bonuses are cumulative. If a dice is made out of multiple materials, a single die may count as up to two of its materials for the purpose of this feat's benefits.

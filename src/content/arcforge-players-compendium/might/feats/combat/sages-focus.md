@@ -4,8 +4,7 @@ name: Sage's Focus
 tags:
   - combat
 tier: feat
-summary: Maintain and expend martial focus in place of psionic focus and count
-  as having psionic focus.
+summary: "Maintain and expend martial focus in place of psionic focus, and use psionic focus recovery abilities to regain martial focus."
 ---
 
 **Prerequisite:** Ability to gain martial focus.

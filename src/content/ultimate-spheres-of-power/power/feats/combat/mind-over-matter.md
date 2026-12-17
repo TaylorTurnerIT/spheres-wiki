@@ -5,7 +5,7 @@ sphere: mind
 tags:
   - combat
 tier: feat
-summary: "You can spend spell points to temporarily delay incoming damage or alter metabolic functions."
+summary: "Spend SP as a free action (even off-turn) to delay incoming damage (2x Mind CL per SP), or spend 1 SP as a standard action to slow poison and control bodily functions."
 ---
 
 **Prerequisites:** Mind sphere, caster level 5th.

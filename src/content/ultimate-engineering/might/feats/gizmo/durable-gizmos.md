@@ -4,8 +4,7 @@ name: Durable Gizmos
 tags:
   - gizmo
 tier: feat
-summary: Increase the hit points, hardness, and saving throws of your crafted
-  gizmos, AIs, and mechanoids.
+summary: "Increase the hit points, hardness, and saving throws of gizmos, AI, and mechanoids you craft."
 ---
 
 *You create more durable inventions - whether by reinforcing the materials, using better materials, or designing them with fewer exploitable vulnerabilities.*

@@ -4,8 +4,7 @@ name: Signifier of Dominion
 tags:
   - dominion
 tier: feat
-summary: Hold unlimited Dominion solely for transferring it via a Rite of
-  Transference or Rite of Succession.
+summary: "Hold unlimited Dominion solely to transfer it via a Rite of Transference or Rite of Succession."
 ---
 
 **Benefit:** You may possess any amount of Dominion. However, you may not use this Dominion in any way except to transfer it to another creature through a Rite of Transference or Rite of Succession.

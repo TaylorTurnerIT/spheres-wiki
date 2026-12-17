@@ -5,7 +5,7 @@ tags:
   - general
 tier: feat
 
-summary: "Succeeding on a Will save against magic doesn't alert the caster, allowing you to Bluff them into believing you failed and optionally accept supplementary effects to maintain the ruse."
+summary: "Succeeding on a Will save against magic hides the result, letting you Bluff the caster into thinking you failed and optionally accept supplementary effects."
 ---
 **Prerequisites:** Bluff 3 ranks; Deceitful or Skill Focus (Bluff); Iron Will.
 

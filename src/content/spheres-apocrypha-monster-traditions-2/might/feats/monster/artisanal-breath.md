@@ -4,8 +4,7 @@ name: Artisanal Breath
 tags:
   - monster
 tier: feat
-summary: Reshape your breath weapon between cone and line and modify it with
-  Destruction sphere blast shape talents.
+summary: "Reshape your breath weapon between a cone and a line and modify it with Destruction (blast shape) talents."
 ---
 
 You can manipulate your inner breath as a true extension of your body.

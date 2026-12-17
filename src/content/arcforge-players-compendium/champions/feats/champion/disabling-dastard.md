@@ -7,7 +7,7 @@ tags:
   - counterspell
   - gizmo
 tier: feat
-summary: Apply Counterspell or Countergizmo effects as an Infiltration sphere sabotage.
+summary: "Spend 1 spell point (+1 for Improved) to apply Counterspell or 1 charge (+2 for Improved) to apply Countergizmo as an Infiltration sabotage."
 ---
 
 **Prerequisites:** Infiltration sphere; Tinker sphere (Disruption Set (gizmo)) or Counterspell,; casting class feature, magic skill bonus +5.

@@ -4,8 +4,7 @@ name: Extra Frost Motes
 tags:
   - champion
 tier: feat
-summary: Increase both your maximum frost motes and the frost motes gained at
-  the start of the day by 2.
+summary: "Increase both your maximum frost motes and the number of frost motes gained at the start of the day by 2."
 ---
 
 **Prerequisites:** Frost motes class feature.

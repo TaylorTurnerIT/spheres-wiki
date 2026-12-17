@@ -5,8 +5,7 @@ tags:
   - combat
   - gizmo
 tier: feat
-summary: Gain one moldable Tinker talent functioning as the innovator
-  technician's moldable inventorship feature.
+summary: "Gain one moldable Tinker talent functioning as the innovator technician's moldable inventorship class feature."
 ---
 
 **Prerequisites:** Associated skill 10 ranks, Tinker sphere.

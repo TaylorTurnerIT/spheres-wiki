@@ -4,8 +4,7 @@ name: Absolute Poverty
 tags:
   - oath
 tier: feat
-summary: Tighten your Oath of Poverty to gain 15 Oath points and remove the
-  maximum limit on Oath boons.
+summary: "Further restrict your Oath of Poverty to gain 15 Oath points and remove the limit on Oath boon points you can benefit from."
 ---
 
 You have pushed your Oath of Poverty to an extreme version of itself.

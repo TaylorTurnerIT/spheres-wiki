@@ -5,7 +5,7 @@ sphere: mind
 tags: []
 tier: feat
 
-summary: "As a swift action, you can force a target to attempt a Will save or have your Bluff statements treated as one step more reasonable and be treated as one stage friendlier for Diplomacy."
+summary: "As a swift action, force a target within 30 feet to attempt a Will save or treat your Bluff lies as one step more reasonable and your Diplomacy as one stage friendlier."
 ---
 
 **Prerequisite:** Mind sphere.

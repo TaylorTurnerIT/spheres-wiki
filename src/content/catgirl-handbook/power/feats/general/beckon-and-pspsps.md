@@ -4,7 +4,7 @@ name: Beckon And Pspsps
 tags:
   - general
 tier: feat
-summary: "Spend 1 spell point to regain a use of maker's call or phantom recall, and summon your eidolon or phantom as a full-round action."
+summary: "Summon your eidolon or phantom as a full-round action, and spend 1 spell point as a free action to regain a use of maker's call, phantom recall, or a similar ability."
 ---
 **Prerequisites:** Maker's call class feature, phantom recall class feature, or other similar ability; spherecasting.
 

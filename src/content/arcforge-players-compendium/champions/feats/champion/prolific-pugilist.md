@@ -5,8 +5,7 @@ sphere: bluster
 tags:
   - champion
 tier: feat
-summary: Substitute a Bluster quip for a triggered counter punch or outwit foes
-  to trigger counter punches.
+summary: "Substitute a standard-action Bluster quip for a counter punch once per round, or outwit foes to trigger undesignated counter punches."
 ---
 
 **Prerequisites:** Bluster sphere, Boxing sphere.

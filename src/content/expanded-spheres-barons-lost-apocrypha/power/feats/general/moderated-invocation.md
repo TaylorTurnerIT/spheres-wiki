@@ -3,7 +3,7 @@ id: moderated-invocation
 name: Moderated Invocation
 tags: []
 tier: feat
-summary: "When you use Forbidden Lore or strain, you may choose to gain a smaller bonus than normal from these class features, to a minimum of +1 to caster level or base attack bonus."
+summary: "Take a smaller Forbidden Lore or Strain bonus (minimum +1) to avoid backlash or fatigue when your total stays within your character level plus half your maximum bonus."
 ---
 
 **Prerequisites:** Forbidden Lore or Strain class feature

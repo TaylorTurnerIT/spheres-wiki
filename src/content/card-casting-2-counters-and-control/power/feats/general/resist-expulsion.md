@@ -4,7 +4,7 @@ name: Resist Expulsion
 tags:
   - general
 tier: feat
-summary: "Spend spell points to keep a subordinate from being banished or dispelled for additional rounds."
+summary: "Spend 1 spell point as a free action (even outside your turn) to delay a subordinate's banishment or dispelling by 1 round, repeating each turn."
 ---
 **Prerequisites:** Casting class feature
 

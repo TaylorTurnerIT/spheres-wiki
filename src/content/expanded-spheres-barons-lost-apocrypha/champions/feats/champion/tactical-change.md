@@ -4,8 +4,7 @@ name: Tactical Change
 tags:
   - champion
 tier: feat
-summary: Dismiss an ongoing spell effect when using quick change to cast a new
-  magic sphere effect as a swift action.
+summary: "Dismiss an ongoing spell effect during quick change to cast a new persona's sphere effect as a swift action for +2 SP (capped at original cost +2)."
 ---
 
 **Prerequisites:** Method Acting class feature, Quick Change class feature

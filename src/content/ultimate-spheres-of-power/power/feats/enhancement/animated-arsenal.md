@@ -5,7 +5,7 @@ sphere: enhancement
 tags: []
 tier: feat
 
-summary: "Animated objects made from weapons can change a slam attack to piercing or slashing, copy this damage type to other slams for free, and purchase their first ranged attack for 1 CP."
+summary: "Animated weapon objects can change a slam to piercing or slashing, share slam damage-type upgrades to it for free, and buy their first ranged attack for 1 CP."
 ---
 
 **Prerequisites:** Enhancement sphere (Animate Object (enhance)), base attack bonus +1.

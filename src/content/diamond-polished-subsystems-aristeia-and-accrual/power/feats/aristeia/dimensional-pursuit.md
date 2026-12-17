@@ -4,7 +4,7 @@ name: "Dimensional Pursuit"
 edition: "ultimate"
 tags:
   - aristeia
-summary: "Increase concentration DCs against nearby teleportation and immediately follow teleporting foes while in Aristeia."
+summary: "Add 4 to teleport or plane-shift concentration DCs of threatened or recently damaged foes, and spend an immediate action in Aristeia to follow any seen creature doing so."
 ---
 
 **Benefit:** When a creature you threaten or that you have damaged in the last round attempts a concentration check to use an effect that would teleport them or move to another plane, increase the DC of the check by 4.

@@ -4,8 +4,7 @@ name: Defender's Sigil
 tags:
   - rune
 tier: feat
-summary: Use an immediate action to attack with a rune in place of an attack of
-  opportunity while maintaining martial focus.
+summary: "While maintaining martial focus, use an immediate action to attack with a rune in place of an attack of opportunity."
 ---
 
 **Prerequisite:** Runes class feature, runesinger level 4.

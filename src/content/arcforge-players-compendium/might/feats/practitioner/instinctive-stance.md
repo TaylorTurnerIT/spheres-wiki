@@ -5,8 +5,7 @@ tags:
   - combat
   - practitioner
 tier: feat
-summary: Immediately enter a single stance talent you know when rolling
-  initiative or Perception at the start of a surprise round.
+summary: "Immediately enter a known stance talent when rolling initiative or Perception at the start of a surprise round."
 ---
 
 **Prerequisite:** Ability to gain martial focus.

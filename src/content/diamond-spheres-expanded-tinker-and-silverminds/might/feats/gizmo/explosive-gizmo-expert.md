@@ -4,8 +4,7 @@ name: Explosive Gizmo Expert
 tags:
   - gizmo
 tier: feat
-summary: Craft throwable explosive gizmos with selectable energy types, improved
-  evasion against your own blasts, and dual-sphere options.
+summary: "Craft throwable explosive gizmos with selectable energy types and gain improved evasion and item protection against your own gizmo explosions."
 ---
 
 **Prerequisites:** Tinker sphere.

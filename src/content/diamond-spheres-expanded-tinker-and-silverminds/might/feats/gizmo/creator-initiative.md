@@ -6,8 +6,7 @@ tags:
   - gizmo
   - racial
 tier: feat
-summary: Gain +2 to initiative, optionally use your highest mental modifier in
-  non-mechanoid hosts, and count as Improved Initiative.
+summary: "Gain +2 to initiative, count as having Improved Initiative, and use your highest mental modifier instead of Dexterity if not in a mechanoid."
 ---
 
 *::boot sequence::_allocatetostartup_100* 

@@ -5,8 +5,7 @@ sphere: conjuration
 tags:
   - damnation
 tier: feat
-summary: Gain scaling bonuses when bargaining with called fiends, controlling
-  unwilling companions, and casting Call Planar Creature.
+summary: "Gain scaling Damnation benefits for bargaining with called fiends, controlling unwilling companions, and swift-action summoning."
 ---
 
 The lower planes have methods and loopholes which you can exploit.

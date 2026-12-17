@@ -4,7 +4,7 @@ name: Leveraged Magic
 tags:
   - combat
 tier: feat
-summary: "Use your base attack bonus and Strength modifier in place of your caster level and casting ability modifier to calculate your Combat Maneuver Bonus for combat maneuvers delivered via spell effects."
+summary: "Use BAB and Strength (or Dexterity with Agile Maneuvers) instead of caster level and casting modifier for CMB on spell combat maneuvers delivered via melee attacks."
 ---
 **Prerequisites:** Base attack bonus +1
 
