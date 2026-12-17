@@ -2,6 +2,7 @@
 id: quicksilver-ooze-cr-12-mr-5
 name: Quicksilver Ooze (CR 12/MR 5)
 tags: []
+summary: "Stat block for a CR 12, MR 5 mythic metallic ooze with mercuric poison, melt metal, and fluid acceleration."
 ---
 
 A slithering globule of shining silvery metal slides with uncanny speed, flowing almost gracefully across floor and walls. The reflections in its mirror-like surface ripple and distort as it swells and undulates, and its smooth lines and undulant pseudopods morph fluidly into rows of perfectly smooth blades and spines of deadly sharpness.

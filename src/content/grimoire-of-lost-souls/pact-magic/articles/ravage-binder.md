@@ -2,6 +2,7 @@
 id: ravage-binder
 name: Ravage Binder (Prestige Class)
 tags: []
+summary: "Prestige class for binders who embrace dangerous ravager spirits to gain disintegrating rays and essentia powers."
 ---
 
 Ravage binders associate themselves with one of the most dangerous forms of all spirits - Ravager Spirits, who start at making their hosts mentally instable and get rapidly worse from there. Of course, with madness comes power...

@@ -2,6 +2,7 @@
 id: aboleth-psionic-cr-9-mr-3
 name: Aboleth, Psionic (CR 9/MR 3)
 tags: []
+summary: "Mythic CR 9 aquatic psionic aberration stat block with dual initiative, mucus mist, and mythic psi-like abilities."
 ---
 
 A foul mist surrounds this huge, three-eyed, tentacled fish creature, and plates of hardened slime guard its body.

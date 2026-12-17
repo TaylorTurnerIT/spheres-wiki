@@ -2,6 +2,7 @@
 id: mythic-druid-options
 name: Mythic Druid Options
 tags: []
+summary: "Fourteen mythic class feature options for druids, expanding spell lists, spontaneous casting, wild shape, and nature abilities."
 ---
 
 Mythic druids are forces of nature no less feared than storms, earthquakes, and wild fires.

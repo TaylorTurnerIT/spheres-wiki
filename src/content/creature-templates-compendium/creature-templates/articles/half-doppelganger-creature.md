@@ -2,6 +2,7 @@
 id: half-doppelganger-creature
 name: Half-Doppelganger Creature (CR +1)
 tags: []
+summary: "CR +1 template for mortal-doppelganger offspring who develop limited shapechanging abilities at puberty."
 ---
 
 Normally, doppelgangers avoid any relationship outside their own loose, evil culture. Occasionally, however, a doppelganger takes on a role for so long it actually begins to forget its true self. Such self-deluded creatures accept their false roles within a community, finding work, falling in love, and trying to raise families. Most efforts are futile, with no offspring ever blessing such interracial unions.

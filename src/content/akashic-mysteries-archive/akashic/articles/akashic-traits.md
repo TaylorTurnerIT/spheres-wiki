@@ -2,6 +2,7 @@
 id: akashic-traits
 name: Akashic Traits
 tags: []
+summary: "Character traits for veilweavers and constellation users covering akashic weapons, teamwork damage, and pacts."
 ---
 
 ## Ardent Armaments (Equipment)

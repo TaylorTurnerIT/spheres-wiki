@@ -2,6 +2,7 @@
 id: chimney-sweep
 name: Chimney Sweep
 tags: []
+summary: "Non-evil d10 polearm ambush class using smoke and soot to protect the underprivileged."
 ---
 
 These are the masters of polearm ambushes, the lords of smoke and soot. Derived from a tradition of cleaning the slums up as people light fires for warmth, this discipline of mystic combat is applied by gentlemen to protect the potential of the underprivileged.

@@ -2,6 +2,7 @@
 id: "ai-and-mechanoids"
 name: "AI and Mechanoids"
 tags: []
+summary: "Consolidated Tinker sphere rules for crafting, advancing, and operating artificial intelligences and mechanoids."
 ---
 
 This page is a subsection of 4.1: Mastering Gizmos, separated with the Tinker-sphere granted companions AI and *mechanoids* for convenience.

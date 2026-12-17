@@ -2,6 +2,7 @@
 id: dreamlands-cats
 name: Dreamlands Cats
 tags: []
+summary: "Playable race lore, racial traits, and variants for sentient cats that traverse the Dreamlands."
 ---
 
 Everyone knows about cats. They're small, sometimes-obnoxious predators that people often keep as pets or exterminators. Cats are not a sentient species. Like humanoids, they have a dream life, but unlike most people, cats are aware of this dream life. Furthermore, while in their dreams, cats are as intelligent as people, sometimes more so. Of course, they are still cats, with cat personalities and traits.

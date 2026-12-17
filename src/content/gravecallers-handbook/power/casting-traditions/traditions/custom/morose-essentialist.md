@@ -32,5 +32,6 @@ choices:
 notes:
   - "+1 spell point"
   - "+1 per six levels in casting classes"
+summary: "Uses Wis with bonded focus, fragile mental focus, and verbal components, choosing Easy Focus or low-HP CL bonuses (Deathful Magic) plus +1 SP (+1/6 levels)."
 ---
 A morose essentialist possesses a grim, pensive mindset to their applications of magic, often using undead they create or the treated, preserved bones of those they respect.

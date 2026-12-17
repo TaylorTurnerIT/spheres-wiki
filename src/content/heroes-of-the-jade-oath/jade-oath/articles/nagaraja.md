@@ -2,6 +2,7 @@
 id: nagaraja
 name: Nagaraja
 tags: []
+summary: "Racial lore, traits, and paragon class for the nagaraja, long-lived genderless dragon-human hybrids."
 ---
 
 Created from the stuff of dragons and humans to resist corruption, the nagaraja race was made to save humanity.

@@ -2,6 +2,7 @@
 id: quachil-uttaus
 name: Quachil Uttaus
 tags: []
+summary: "Staged Elder Influence, cult profile, and combat stats for the CR 17+ Great Old One of dust and time."
 ---
 
 ## Quachil Uttaus

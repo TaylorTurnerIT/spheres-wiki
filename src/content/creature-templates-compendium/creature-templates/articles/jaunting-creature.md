@@ -2,6 +2,7 @@
 id: jaunting-creature
 name: Jaunting Creature (CR +2)
 tags: []
+summary: "CR +2 template granting evasion, poison and disease immunity, and move-action dimensional hopping."
 ---
 
 Some creatures you cannot bind, fetter, or subjugate. They can transport people and objects from one place to another without traveling the distance in-between. Some creatures are born with this special gift, while the powers that be grant this ability to others, and still others gain it through accident or experimentation with the magic of teleportation. These marvelous and elusive beings are the Jaunting Creatures.

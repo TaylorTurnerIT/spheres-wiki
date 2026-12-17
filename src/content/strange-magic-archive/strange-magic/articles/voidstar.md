@@ -2,6 +2,7 @@
 id: voidstar
 name: Voidstar (Archetype)
 tags: []
+summary: "Describes the voidstar ethermagus archetype, shaping compressed ether into thrown shooting stars."
 ---
 
 **Class Skills:** A voidstar adds Acrobatics (Dex) and Sleight of Hand (Dex) to his list of class skills, in addition to the normal ethermagus class skills.

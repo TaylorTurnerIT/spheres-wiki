@@ -2,6 +2,7 @@
 id: mythic-wizard-options
 name: Mythic Wizard Options
 tags: []
+summary: "Ten mythic class feature options for wizards, enhancing skills, spell lists, arcane bonds, arcane schools, and spellbooks."
 ---
 
 Mythic wizards are scholars without peer, and advisors to the most powerful mortals in their worlds.

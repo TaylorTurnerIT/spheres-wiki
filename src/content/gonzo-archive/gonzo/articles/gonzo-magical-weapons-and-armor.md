@@ -2,6 +2,7 @@
 id: gonzo-magical-weapons-and-armor
 name: Gonzo Magical Weapons And Armor
 tags: []
+summary: "New magical armor, weapon and armor special abilities, and special materials for Gonzo campaigns."
 ---
 
 ## New Magical Armor

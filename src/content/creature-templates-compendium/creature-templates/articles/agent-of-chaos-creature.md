@@ -2,6 +2,7 @@
 id: agent-of-chaos-creature
 name: Agent Of Chaos Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 template turning a creature Chaotic Neutral with magic immunity and law vulnerability."
 ---
 
 Chaos has no true rulers but it does have agents; these beings by pure happenstance become the personification of change, free will, creativity, individualism, and, to its evil extreme, madness, savagery, solipsism, and selfish overindulgence. They serve neither good nor evil but seek to promote their own often bizarre agendas to promote change in the world. These creatures bear markings of slowly evolving and changing skin tones and curving sigils.

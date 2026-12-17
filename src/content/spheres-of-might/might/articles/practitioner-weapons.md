@@ -2,6 +2,7 @@
 id: "practitioner-weapons"
 name: "Practitioner Weapons"
 tags: []
+summary: "New martial weapons, weapon qualities, and weapon modifications for Spheres of Might practitioners."
 ---
 
 **Table: Weapons**

@@ -2,6 +2,7 @@
 id: genie-janni-cr-5-mr-2
 name: Genie, Janni (CR 5/MR 2)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 5/MR 2 mythic Medium genie with size-changing powers."
 ---
 
 This regal figure looks like a tall, well-proportioned human, save that its eyes sparkle with strange light.

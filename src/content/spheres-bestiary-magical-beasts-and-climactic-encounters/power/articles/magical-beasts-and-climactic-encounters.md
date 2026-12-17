@@ -2,6 +2,7 @@
 id: magical-beasts-and-climactic-encounters
 name: Magical Beasts And Climactic Encounters
 tags: []
+summary: "Boss-encounter mechanics, harvested material rules, talent packages, and stat blocks for Spheres magical beasts."
 ---
 
 ## Spheres Bestiary: Magical Beasts and Climactic Encounters

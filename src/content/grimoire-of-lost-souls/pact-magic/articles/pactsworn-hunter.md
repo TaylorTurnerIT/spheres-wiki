@@ -2,6 +2,7 @@
 id: pactsworn-hunter
 name: Pactsworn Hunter (Hunter Archetype)
 tags: []
+summary: "Hunter archetype trading spell slots for pact magic binding up to 6th-level spirits."
 ---
 
 **Diminished Spellcasting:** A pactsworn hunter possesses 1 fewer spell per day at each spell level. A pactsworn hunter who would receive 0 spells per day only receives bonus spells earned at that level as a result of a high Wisdom score.

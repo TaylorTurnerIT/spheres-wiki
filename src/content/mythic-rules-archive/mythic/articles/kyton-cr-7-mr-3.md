@@ -2,6 +2,7 @@
 id: kyton-cr-7-mr-3
 name: Kyton (CR 7/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 7/MR 3 mythic lawful evil chain devil outsider."
 ---
 
 Wickedly barbed chains adorn this lean figure, and gaps in the bindings reveal deathly pale flesh etched with jagged scars.

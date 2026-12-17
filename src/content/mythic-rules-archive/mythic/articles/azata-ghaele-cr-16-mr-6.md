@@ -2,6 +2,7 @@
 id: azata-ghaele-cr-16-mr-6
 name: Azata, Ghaele (CR 16/MR 6)
 tags: []
+summary: "Mythic CR 16 chaotic good azata stat block with beacon of hope, gaze, strobe, and mythic spell-like abilities."
 ---
 
 This elegantly armored sentinel stands alert, her eyes radiating divine light and her noble blade crackling with power.

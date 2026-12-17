@@ -2,6 +2,7 @@
 id: evoker-minstrel
 name: Evoker Minstrel (Bard Archetype)
 tags: []
+summary: "Intelligence-based bard archetype that gains limited kineticist wild talents and blasts alongside arcane spellcasting."
 ---
 
 Bards are well known to blend martial skill with arcane talents. The evoker minstrel brings some of skills gleaned from the newly-discovered kineticists to the table, as well. Though their elemental manipulation is far more limited, it is enough to allow them some extra knowledge most bards haven't access to.

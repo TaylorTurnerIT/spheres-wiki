@@ -2,6 +2,7 @@
 id: "using-tinker-sphere"
 name: "Using the Tinker Sphere"
 tags: []
+summary: "Core rules and glossary for the Tinker sphere covering gizmos, batteries, limits, and crafting times."
 ---
 
 ## Tinker Sphere Overview

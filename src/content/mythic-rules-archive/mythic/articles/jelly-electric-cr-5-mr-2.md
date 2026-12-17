@@ -2,6 +2,7 @@
 id: jelly-electric-cr-5-mr-2
 name: Jelly, Electric (CR 5/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 5/MR 2 mythic Large ooze variant with shock and acid."
 ---
 
 **Mythic Electric Jelly (CR 5/MR 2)**

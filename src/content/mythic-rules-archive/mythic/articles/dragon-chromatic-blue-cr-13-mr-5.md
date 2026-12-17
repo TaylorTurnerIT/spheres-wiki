@@ -2,6 +2,7 @@
 id: dragon-chromatic-blue-cr-13-mr-5
 name: Dragon, Chromatic (Blue) (CR 13/MR 5)
 tags: []
+summary: "Statblock and special abilities for a CR 13/MR 5 giant mythic juvenile blue dragon with lightning breath."
 ---
 
 With scales the color of the desert sky, this large, serpentine dragon moves with an unsettling grace.

@@ -2,6 +2,7 @@
 id: shadow-mastiff-cr-6-mr-2
 name: Shadow Mastiff (CR 6/MR 2)
 tags: []
+summary: "Stat block for a CR 6, MR 2 mythic evil outsider with shadow blend, shadow door, and frightening bay."
 ---
 
 Although shaped like a dog, this muscular creature has a coat that drinks up the light, drawing shadows in around it. Its maw is full of sharp teeth, and a wisp of shadow drips from its writhing tongue.

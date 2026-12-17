@@ -2,6 +2,7 @@
 id: agent-fcbs
 name: Agent Favored Class Options
 tags: []
+summary: "Universal and racial favored class bonus options for the agent class enhancing discerning strike and techniques."
 ---
 
 An agent of any race can choose from the following:

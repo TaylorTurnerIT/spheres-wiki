@@ -2,6 +2,7 @@
 id: hound-of-tindalos-cr-9-mr-3
 name: Hound Of Tindalos (CR 9/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 9/MR 3 mythic extraplanar outsider with bilocation."
 ---
 
 This gaunt, long-limbed quadruped has huge, soulless eyes and a toothy maw. The lean creature moves with a predatory grace.

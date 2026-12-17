@@ -2,6 +2,7 @@
 id: ant-cr-3-mr-1
 name: Ant (CR 3/MR 1)
 tags: []
+summary: "Mythic CR 3 giant vermin stat block featuring acid spray, crushing mandibles, grab, and poison sting."
 ---
 
 A thin, six-legged ant the size of a pony stands at the ready, its mandibles chittering and its stinger dripping with venom.

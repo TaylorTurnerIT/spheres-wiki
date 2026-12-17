@@ -2,6 +2,7 @@
 id: "mythic-rules"
 name: "Mythic Rules"
 tags: []
+summary: "Overview and index of expanded Pathfinder Mythic Adventures abilities, paths, feats, psionics, spells, and creatures."
 ---
 
 In 2013, Paizo Publishing released the first set of mythic rules, bringing a system focused on myths and legends to the Pathfinder Roleplaying Game. The following are new rules published for this system, expanding the options available to players and - in many cases - improving the overall balance of the system.

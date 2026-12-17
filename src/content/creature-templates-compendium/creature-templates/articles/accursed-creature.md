@@ -2,6 +2,7 @@
 id: accursed-creature
 name: Accursed Creature (CR -1/2)
 tags: []
+summary: "Acquired template that halves a creature's CR and warps its existence through curses or deformity."
 ---
 
 Some creatures are born deformed, crippled, or stunted. Others suffer under curses and transformations, becoming mockeries of their former existence. Lastly, there are those that are the creations of cruel or insane deities. These creatures are but mere shadows of their true nature, echoes of bygone power; their very life force has become twisted, turned in upon itself so that now it barely clings to existence. These are the accursed creatures and they know only pain, suffering, and madness. Accursed creatures have a bleached and faded appearance, as something in their essential nature gradually disappears from reality; often times their appearance has also become warped as even their very identity is lost.

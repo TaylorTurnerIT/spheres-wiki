@@ -2,6 +2,7 @@
 id: the-wandering-sage
 name: The Wandering Sage
 tags: []
+summary: "Level 1 halfling sage sample character build using Chi Gong, Alchemy sphere, and unarmed combat stats."
 ---
 
 The Wandering Sage is a first-level sample character for Champions of the Spheres, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below. This character was created by the community.

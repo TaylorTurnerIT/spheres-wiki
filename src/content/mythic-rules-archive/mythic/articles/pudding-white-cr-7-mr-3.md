@@ -2,6 +2,7 @@
 id: pudding-white-cr-7-mr-3
 name: Pudding, White (CR 7/MR 3)
 tags: []
+summary: "Stat block for a CR 7, MR 3 huge mythic cold ooze with avalanche, caustic chill, split, and engulf."
 ---
 
 A glistening white sheet of snow and ice moves across the area.

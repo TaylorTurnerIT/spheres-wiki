@@ -2,6 +2,7 @@
 id: universal-utility-talents
 name: Universal Utility Talents
 tags: []
+summary: "Universal utility wild talents accessible across elements, including domain spell emulation, crafting, and combat boosts."
 ---
 
 ## Advanced Kinesis

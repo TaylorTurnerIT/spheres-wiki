@@ -2,6 +2,7 @@
 id: "investigator-talents"
 name: "Investigator Talents"
 tags: []
+summary: "Original Spheres of Power investigator talents integrating inspiration, studied combat, and magic spheres."
 ---
 
 ##### Arcane Infiltration (Requires Alteration or Illusion sphere)

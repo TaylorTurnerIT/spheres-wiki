@@ -2,6 +2,7 @@
 id: star-vampire
 name: Star Vampire
 tags: []
+summary: "CR 9 Large aberration stat block with bloodless invisibility, tittering, and magic drain."
 ---
 
 ## Star Vampire (CR 9)

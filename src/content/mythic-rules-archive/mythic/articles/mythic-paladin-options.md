@@ -2,6 +2,7 @@
 id: mythic-paladin-options
 name: Mythic Paladin Options
 tags: []
+summary: "Sixteen mythic class feature options for paladins, empowering auras, smite evil, lay on hands, mercies, and divine bonds."
 ---
 
 Mythic paladins are icons of virtue, able to turn the tide of battle against the most monstrous of foes.

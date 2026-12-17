@@ -2,6 +2,7 @@
 id: entomologist
 name: Entomologist
 tags: []
+summary: "Covers the entomologist herbalist archetype, which forages and weaponizes bugs stored in preservation vessels."
 ---
 
 Entomologists have the following class features:

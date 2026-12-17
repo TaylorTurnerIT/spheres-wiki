@@ -2,6 +2,7 @@
 id: giant-robot-rules
 name: Giant Robot Rules
 tags: []
+summary: "Complete rules for building, upgrading, piloting, and fighting with giant mecha using Build Points."
 ---
 
 ### "Mecha"

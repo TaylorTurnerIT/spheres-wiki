@@ -2,6 +2,7 @@
 id: mythic-samurai-options
 name: Mythic Samurai Options
 tags: []
+summary: "Fourteen mythic class feature options for samurai, upgrading challenges, mounts, resolve, banners, and combat feats."
 ---
 
 Mythic samurai are poets of great renown, leaders of great skill, and killers of great efficiency.

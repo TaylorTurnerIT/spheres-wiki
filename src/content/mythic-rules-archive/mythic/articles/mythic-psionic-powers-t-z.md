@@ -2,6 +2,7 @@
 id: mythic-psionic-powers-t-z
 name: Mythic Psionic Powers (T-Z)
 tags: []
+summary: "Alphabetical list of mythic psionic powers from T to Z with enhanced base effects and augmented mythic options."
 ---
 
 ## Telekinetic Force

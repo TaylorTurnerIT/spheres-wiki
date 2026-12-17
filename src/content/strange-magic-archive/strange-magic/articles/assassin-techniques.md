@@ -2,6 +2,7 @@
 id: assassin-techniques
 name: Assassin Techniques
 tags: []
+summary: "Catalogs acupressure, execution, infiltration, initiation, intuition, magehunting, and poison assassin techniques."
 ---
 
 ## Acupressure Techniques

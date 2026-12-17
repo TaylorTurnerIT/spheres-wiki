@@ -3,6 +3,7 @@ id: privacy
 name: "Privacy Policy"
 type: article
 tags: []
+summary: "Explains the wiki's zero-tracking policy and documents browser local and session storage keys used for preferences."
 ---
 
 *Last updated: 2026-12-15.*

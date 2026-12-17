@@ -2,6 +2,7 @@
 id: "cleric-domains"
 name: "Cleric Domains"
 tags: []
+summary: "Ultimate Spheres of Power cleric domains, adding the Congregation domain alongside Fey and Nobility."
 ---
 
 ### Congregation Domain (Cleric/Inquisitor Domain) [Spheres of Guile]

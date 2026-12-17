@@ -2,6 +2,7 @@
 id: cannibal
 name: Cannibal
 tags: []
+summary: "Archetype that inflicts bleed with bite attacks and gains abilities by consuming favored foes."
 ---
 
 Many humanoid societies see cannibalism, the act of consuming the flesh of an intelligent humanoids and other species, as a crime against nature. But there are cultures with far older traditions that recognize that there is power in such acts, a way to draw power from those they have fed on.

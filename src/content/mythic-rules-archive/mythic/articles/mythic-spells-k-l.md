@@ -2,6 +2,7 @@
 id: mythic-spells-k-l
 name: Mythic Spells (K-L)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from K to L detailing enhanced effects and augmented mythic options."
 ---
 
 ## Karmic Blessing

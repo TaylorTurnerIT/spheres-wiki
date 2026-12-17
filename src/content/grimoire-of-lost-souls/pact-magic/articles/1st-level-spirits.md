@@ -2,6 +2,7 @@
 id: 1st-level-spirits
 name: 1st Level Spirits
 tags: []
+summary: "Summoning rules, granted abilities, signs, and vestigial bonds for three 1st-level pact spirits."
 ---
 
 ## Achaelous: The Slumbering God

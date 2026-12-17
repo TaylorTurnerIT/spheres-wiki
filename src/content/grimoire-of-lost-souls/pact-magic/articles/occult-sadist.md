@@ -2,6 +2,7 @@
 id: occult-sadist
 name: Occult Sadist (Inquisitor Archetype)
 tags: []
+summary: "Non-good inquisitor archetype that gains constellation-restricted pact magic up to 6th-level spirits."
 ---
 
 **Alignment:** Any non-good.

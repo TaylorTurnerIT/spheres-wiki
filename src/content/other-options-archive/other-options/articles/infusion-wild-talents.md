@@ -2,6 +2,7 @@
 id: infusion-wild-talents
 name: Infusion Wild Talents
 tags: []
+summary: "Collection of new substance and form infusion wild talents for universal use and twelve kineticist elements."
 ---
 
 The following are new infusion wild talents that can be learned by Kineticists with the appropriate element.

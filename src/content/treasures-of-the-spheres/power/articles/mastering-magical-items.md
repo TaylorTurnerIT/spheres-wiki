@@ -2,6 +2,7 @@
 id: mastering-magical-items
 name: Mastering Magical Items
 tags: []
+summary: "Player and GM guide to selecting, customizing, pricing, and distributing magic items in Spheres games."
 ---
 
 This guide was originally published in [Treasures of the Spheres](https://www.drivethrurpg.com/product/315654/Treasures-of-the-Spheres?affiliate_id=549120), the comprehensive magical item expansion for the spheres systems. The first section is a guide for new players, while the second section is for GMs and covers a variety of principles and concepts for creating and distributing items. These sections are intended mainly for new players, but experienced players and GMs may want to review them as a refresher.

@@ -2,6 +2,7 @@
 id: dreamlands
 name: Dreamlands
 tags: []
+summary: "Planar rules covering normal dreaming, travel, time flow, injury, and death in the Dreamlands."
 ---
 
 When a creature dreams, its mind passes into one of two stages of dreaming. The first stage is normal dreaming, which may be lucid and crystal-clear, or may be a confused distortion of the previous day's worries. It is through these dreams that gods and cosmic entities sometimes send visions to mortals.

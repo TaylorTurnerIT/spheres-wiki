@@ -2,6 +2,7 @@
 id: mythic-fighter-options
 name: Mythic Fighter Options
 tags: []
+summary: "Six mythic class feature options for fighters, upgrading combat feat retraining, bravery, armor, and weapon mastery."
 ---
 
 Mythic fighters are paragons of combat in all forms, often adapting to overcome foes who have previously defeated them.

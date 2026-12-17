@@ -2,6 +2,7 @@
 id: "advanced-talents-explanation"
 name: "Advanced Talents Explanation"
 tags: []
+summary: "Editorial explanation of why Advanced Talents are separated from base sphere pages to prevent accidental selection."
 ---
 
 One of the most common question we get is "Can you move Advanced Talents to their respective Sphere pages, like you did for Legendary Talents in Spheres of Might?", and the answer is no. There are a few reasons for this.

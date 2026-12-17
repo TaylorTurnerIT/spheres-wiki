@@ -2,6 +2,7 @@
 id: jorganth-cr-8-mr-3
 name: Jorganth (CR 8/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 8/MR 3 mythic aquatic serpentine aberration with electric field."
 ---
 
 This hulking serpentine eel is a mass of feelers, tentacles, segmented coils, and slashing scythe-like claws along its underbelly. Its maw is a mass of bristling fangs, and everywhere its dark, slimy scales and chitinous plates spark and hum with crackling current.

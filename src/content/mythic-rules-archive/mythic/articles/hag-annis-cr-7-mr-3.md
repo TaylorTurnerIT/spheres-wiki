@@ -2,6 +2,7 @@
 id: hag-annis-cr-7-mr-3
 name: Hag, Annis (CR 7/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 7/MR 3 mythic Large crone with steelskin and rend."
 ---
 
 This repulsive, hunchbacked crone has skin the color of a fresh bruise. Despite her hunch, she looms taller than a human.

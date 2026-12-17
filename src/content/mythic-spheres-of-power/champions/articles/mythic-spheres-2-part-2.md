@@ -2,6 +2,7 @@
 id: "mythic-spheres-2-part-2"
 name: "Mythic Spheres Class Features (Part 2 of 3)"
 tags: []
+summary: "Second part of mythic class features covering Eliciter, Envoy, Fey Adept, Genius, Hedgewitch, Incanter, and more."
 ---
 
 > This reference is split across 3 parts: [Part 1](@article:mythic-spheres-2) | **Part 2** | [Part 3](@article:mythic-spheres-2-part-3).

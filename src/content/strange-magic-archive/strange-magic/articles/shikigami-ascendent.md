@@ -2,6 +2,7 @@
 id: shikigami-ascendent
 name: Shikigami Ascendent
 tags: []
+summary: "Introduces the shikigami ascendant option, detailing rules and origami folds for playing a bound spirit."
 ---
 
 *"I say to you againe, doe not call up Any that you can not put downe; by the Which I meane, Any that can in Turne call up Somewhat against you, whereby your Powerfullest Devices may not be of use. Ask of the Lesser, lest the Greater shal not wish to Answer, and shal commande more than you."* Jedediah Orne, The Case of Charles DexterWard; H.P. Lovecraft (1927)

@@ -2,6 +2,7 @@
 id: inevitable-arbiter-cr-3-mr-1
 name: Inevitable, Arbiter (CR 3/MR 1)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 3/MR 1 mythic Tiny lawful outsider construct."
 ---
 
 A sphere of bronze and copper set with a single eye, this winged creature has two clawed hands, one of which clutches a knife.

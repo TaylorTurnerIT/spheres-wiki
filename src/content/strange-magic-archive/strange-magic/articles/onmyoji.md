@@ -2,6 +2,7 @@
 id: onmyoji
 name: Onmyoji
 tags: []
+summary: "Details the onmyoji base class, a spirit emissary who binds a shikigami and uses talismans and spirit petitions."
 ---
 
 Onmyōdō can be best described as an occult tradition grounded in the natural world. To the onmyōji, practitioners of onmyōdō, the world is awash in spirits, some the souls of the ancestors, others spirits who tend to and guide the development of the natural world.

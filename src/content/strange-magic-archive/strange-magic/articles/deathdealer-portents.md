@@ -2,6 +2,7 @@
 id: deathdealer-portents
 name: Deathdealer Portents
 tags: []
+summary: "Catalogs least, lesser, and greater portents for the deathdealer deck, focusing on damage, debuffs, and afflictions."
 ---
 
 ## Deathdealer Deck Summaries

@@ -2,6 +2,7 @@
 id: "mythic-spheres-2-part-3"
 name: "Mythic Spheres Class Features (Part 3 of 3)"
 tags: []
+summary: "Third part of mythic class features covering classes from Raveler through Wraith, including Sage, Shifter, and Warden."
 ---
 
 > This reference is split across 3 parts: [Part 1](@article:mythic-spheres-2) | [Part 2](@article:mythic-spheres-2-part-2) | **Part 3**.

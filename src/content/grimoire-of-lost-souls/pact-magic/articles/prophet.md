@@ -2,6 +2,7 @@
 id: prophet
 name: Prophet (Pactmaker Archetype)
 tags: []
+summary: "Pactmaker archetype that gains God Binder as a bonus feat to cast cleric domain spells while bound."
 ---
 
 **Alignment:** A prophet's alignment must be within one step of the alignment of the deity that she selected with the God Binder feat†, along either the law/chaos axis or the good/evil axis.

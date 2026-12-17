@@ -2,6 +2,7 @@
 id: creationist
 name: Creationist
 tags: []
+summary: "Covers the creationist naturalist archetype, granting prepared divine spellcasting from the druid spell list."
 ---
 
 **Spells:** Beginning at 1st level, a creationist gains the ability to cast a small number of divine spells, which are drawn from the druid spell list. A creationist must choose and prepare his spells in advance.

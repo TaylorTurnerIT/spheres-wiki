@@ -2,6 +2,7 @@
 id: eliciter-fcbs
 name: Eliciter Favored Class Options
 tags: []
+summary: "Original Spheres of Power racial favored class bonuses for the eliciter class."
 ---
 
 **Aasimar:** Gain a +1/4 bonus to your effective class level when determining the effects of all abilities associated with one emotion.

@@ -2,6 +2,7 @@
 id: plasma-ooze-cr-20-mr-8
 name: Plasma Ooze (CR 20/MR 8)
 tags: []
+summary: "Stat block for a CR 20, MR 8 gargantuan mythic alien ooze with magnetic repulsion, plasma rays, and focus beam."
 ---
 
 This amorphous blob of violet energy ripples like a globe of floating liquid. It periodically lashes out with tendrils of blue light.

@@ -2,6 +2,7 @@
 id: foe-reaper
 name: Foe Reaper (Ranger Archetype)
 tags: []
+summary: "Ranger archetype that replaces wild empathy and spellcasting with pact magic up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A foe reaper may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the foe reaper must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process.

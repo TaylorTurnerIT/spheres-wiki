@@ -2,6 +2,7 @@
 id: cecaelia
 name: Cecaelia
 tags: []
+summary: "Playable eight-tentacled aquatic race from Skybourne with racial traits, alternate traits, and the Manytouch monk archetype."
 ---
 
 **Physical Description:** Cecaelia are about the height of a human and have many similarities above the torso, but instead of legs they sport eight writhing tentacles. Cecaelia's eyes are always dark, and they always have extremely dark, oily hair—but otherwise they are nearly identical to humans from the waist up.

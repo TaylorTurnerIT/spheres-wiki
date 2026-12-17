@@ -2,6 +2,7 @@
 id: aromatologist
 name: Aromatologist
 tags: []
+summary: "Herbalist archetype that crafts and burns therapeutic incense to grant plant benefits to one chosen ally within 60 feet."
 ---
 
 Aromatologists have the following class feature:

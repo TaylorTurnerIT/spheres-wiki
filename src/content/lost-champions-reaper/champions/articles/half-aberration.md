@@ -2,6 +2,7 @@
 id: half-aberration
 name: Half-Aberration (Template)
 tags: []
+summary: "Acquired CR +2 template that transforms a living corporeal creature into an aberration with fortification and senses."
 ---
 
 When the minds of mortal creatures touch madness, they are never left the same. A select few are able to embrace the alien logic of aberrations without completely losing their minds. Those who choose to walk in two worlds at once become half-aberrations, physical embodiments of a union of disparate realities.

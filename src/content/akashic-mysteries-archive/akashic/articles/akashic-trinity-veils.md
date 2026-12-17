@@ -2,6 +2,7 @@
 id: akashic-trinity-veils
 name: Akashic Trinity Veils
 tags: []
+summary: "Compendium of Akashic Trinity veils organized into themed sets such as Angelic Armaments and Void's Embrace."
 ---
 
 ## Akashic Trinity Veils

@@ -2,6 +2,7 @@
 id: sphereshaper-fcbs
 name: Sphereshaper Favored Class Options
 tags: []
+summary: "Racial favored class bonuses for the sphereshaper class across core and akashic races."
 ---
 
 Sphereshapers belonging to an indicated species below can gain the listed benefit in place of normal benefits (if it is that character's favored class).

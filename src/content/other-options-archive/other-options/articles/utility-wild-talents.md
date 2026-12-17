@@ -2,6 +2,7 @@
 id: utility-wild-talents
 name: Utility Wild Talents
 tags: []
+summary: "Index page organizing new kineticist utility wild talents by universal and elemental categories."
 ---
 
 The following are new utility wild talents that can be selected by Kineticists with the appropriate element. Due to the length of this content, talents have been divided by element onto separate pages.

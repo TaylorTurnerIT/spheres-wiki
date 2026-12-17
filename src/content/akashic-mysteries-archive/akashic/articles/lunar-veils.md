@@ -2,6 +2,7 @@
 id: lunar-veils
 name: Lunar Veils
 tags: []
+summary: "Veil list and new veil descriptions for the lunar orbit, including Apparel of the Merchant Prince and Starry Elements."
 ---
 
 ## Lunar Veil List

@@ -2,6 +2,7 @@
 id: etherslinger
 name: Etherslinger
 tags: []
+summary: "Details the etherslinger base class, combining firearms, grit, and ethermagic as a ranged battlefield specialist."
 ---
 
 **Role:** The etherslinger is a ranged specialist who uses ethermagic and enhanced firearms in a combined arms format to achieve total battleground saturation. The most terrifying place an etherslinger can be is in melee combat, and her relative dearth of useful abilities at close range reflects this.

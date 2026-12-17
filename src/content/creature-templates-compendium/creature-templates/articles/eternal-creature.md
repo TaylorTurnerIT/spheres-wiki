@@ -2,6 +2,7 @@
 id: eternal-creature
 name: Eternal Creature (CR +1)
 tags: []
+summary: "Acquired CR +1 template granting death-defying regeneration and ageless immortality to living creatures."
 ---
 
 The oldest of desires is to counteract the fleeting nature of existence. The ancient oral traditions, religious teachings, and greatest literary works ingrain this yearning into the collective consciousness of all mortal races. However, the power to defeat death itself sometimes is not a boon for some, but a curse as they watch all those they have ever known and love slip away becoming naught but ash and dust. These accused beings spend the whole of their existence seeking death's final embrace. These blessed and cursed beings are the eternal creatures.

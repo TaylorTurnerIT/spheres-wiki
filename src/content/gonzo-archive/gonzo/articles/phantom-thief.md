@@ -2,6 +2,7 @@
 id: phantom-thief
 name: Phantom Thief
 tags: []
+summary: "Rogue and bard hybrid base class using panache, spells, and tricks to steal items, initiative, and magic effects."
 ---
 
 There exists a special class of criminal, masters of elusive and fantastic heists who commit thefts impossible for lesser men. Not content with mere burglary, phantom thieves take more than mere objects from their targets.

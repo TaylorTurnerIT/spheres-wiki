@@ -2,6 +2,7 @@
 id: mythic-sorcerer-options
 name: Mythic Sorcerer Options
 tags: []
+summary: "Seven mythic class feature options for sorcerers, expanding spell lists, bloodline powers, cantrips, and spontaneous casting."
 ---
 
 Mythic sorcerers grow to be more than human, and often establish dynasties that build and rule kingdoms.

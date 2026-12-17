@@ -2,6 +2,7 @@
 id: dimensional-shambler
 name: Dimensional Shambler
 tags: []
+summary: "CR 13 Large extraplanar outsider stat block with dimensional travel, ecology, and GM notes."
 ---
 
 ## Dimensional Shambler (CR 13)

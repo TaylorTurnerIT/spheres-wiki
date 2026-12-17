@@ -2,6 +2,7 @@
 id: base-mythic-abilities
 name: Base Mythic Abilities
 tags: []
+summary: "Core mythic progression rules detailing ability boosts, mythic feats, surge, hard to kill, and immortality."
 ---
 
 Every mythic PC gains a number of base abilities common to all mythic characters, in addition to the special abilities granted by each mythic path. These abilities are gained based on the character's mythic tier, and have been republished here for your convenience.

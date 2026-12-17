@@ -2,6 +2,7 @@
 id: giant-cloud-cr-14-mr-5
 name: Giant, Cloud (CR 14/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 14/MR 5 giant mythic cloud giant with mistsight."
 ---
 
 This towering giant has finely chiseled features. Her skin is pale and smooth, and her long wispy hair flutters as if in a breeze.

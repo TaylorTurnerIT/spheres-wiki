@@ -2,6 +2,7 @@
 id: mantis-deadly-cr-13-mr-5
 name: Mantis, Deadly (CR 13/MR 5)
 tags: []
+summary: "Statblock and special abilities for a CR 13/MR 5 mythic Colossal vermin with rending mandibles."
 ---
 
 This terrifying monstrosity towers taller than the mightiest jungle trees, its forelimbs raised in a meditative, deadly stance.

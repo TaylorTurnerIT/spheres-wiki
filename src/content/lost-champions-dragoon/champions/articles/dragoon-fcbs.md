@@ -2,6 +2,7 @@
 id: dragoon-fcbs
 name: Dragoon Favored Class Options
 tags: []
+summary: "Racial favored class bonus options for the dragoon class across core and supplementary races."
 ---
 
 A dragoon belonging to an indicated species below can gain the listed benefit in place of normal benefits (if it is that character's favored class).

@@ -2,6 +2,7 @@
 id: eldritch-jailer
 name: Eldritch Jailer (Pactmaker Archetype)
 tags: []
+summary: "Pactmaker archetype that traps a reluctant eidolon inside a rune-inscribed effigy and commands it via Handle Animal."
 ---
 
 **Occult Effigy (Su):** An eldritch jailer possesses a ritualistic effigy that houses a terrible, otherworldly being. This effigy can be any object that can be held in one hand and weighs 1 lb. or less. An eldritch jailer's effigy houses an extradimensional space that contains an eidolon, using the eldritch jailer's pactmaker level as her effective summoner level.

@@ -2,6 +2,7 @@
 id: linnorm-tor-cr-26-mr-10
 name: Linnorm, Tor (CR 26/MR 10)
 tags: []
+summary: "Statblock and special abilities for a CR 26/MR 10 mythic Colossal four-armed magma dragon."
 ---
 
 This gigantic, wingless, four-armed dragon has rivulets of bright red magma coursing through its serpentine body.

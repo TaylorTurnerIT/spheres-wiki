@@ -2,6 +2,7 @@
 id: bulette-cr-9-mr-3
 name: Bulette (CR 9/MR 3)
 tags: []
+summary: "Statblocks and special abilities for a CR 9/MR 3 giant mythic burrowing magical beast and its standard mythic form."
 ---
 
 This armor-plated creature's toothy maw gapes wide as a fin-like dorsal plate rises between its shoulders.

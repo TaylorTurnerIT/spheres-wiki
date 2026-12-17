@@ -2,6 +2,7 @@
 id: "inventioneering"
 name: "Inventioneering"
 tags: []
+summary: "Design principles and guidelines for GMs and players creating custom gizmos and Tinker sphere effects."
 ---
 
 ## Inventioneering: Custom Gizmos

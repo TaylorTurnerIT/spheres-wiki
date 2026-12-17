@@ -2,6 +2,7 @@
 id: troll-jotund-cr-18-mr-7
 name: Troll, Jotund (CR 18/MR 7)
 tags: []
+summary: "Stat block for a CR 18, MR 7 huge nine-headed mythic troll with multiple minds, primal vigor, and crushing cudgel."
 ---
 
 This immense green-skinned brute wields a tree branch for a club and has nine heads, each filled with jutting teeth and tusks.

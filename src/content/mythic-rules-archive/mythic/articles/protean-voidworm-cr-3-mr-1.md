@@ -2,6 +2,7 @@
 id: protean-voidworm-cr-3-mr-1
 name: Protean, Voidworm (CR 3/MR 1)
 tags: []
+summary: "Stat block for a CR 3, MR 1 tiny mythic chaotic outsider with confusion tail slap, freedom of movement, and spell-like abilities."
 ---
 
 This tiny, iridescent serpent slithers through empty space, the air around it distorting as if from heat.

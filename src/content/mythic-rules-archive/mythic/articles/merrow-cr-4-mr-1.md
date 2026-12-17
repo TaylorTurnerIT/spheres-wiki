@@ -2,6 +2,7 @@
 id: merrow-cr-4-mr-1
 name: Merrow (CR 4/MR 1)
 tags: []
+summary: "Statblocks and special abilities for a CR 4/MR 1 mythic freshwater merrow and a CR 7/MR 3 saltwater merrow."
 ---
 
 This giant has pale green, scaled skin and large, webbed hands and feet. On either side of its neck are slotted gills.

@@ -2,6 +2,7 @@
 id: drake-fell-cr-12-mr-5
 name: Drake, Fell (CR 12/MR 5)
 tags: []
+summary: "Statblock and special abilities for a CR 12/MR 5 mythic Huge undead-like dragon with carrion breath."
 ---
 
 The stench of death billows forth as this hulking beast spreads its ragged, scabrous wings. Its eyes and maw glow an unwholesome lambent green as it roars its challenge, its sleek scales shining and dark.

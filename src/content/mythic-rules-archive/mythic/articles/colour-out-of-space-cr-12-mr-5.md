@@ -2,6 +2,7 @@
 id: colour-out-of-space-cr-12-mr-5
 name: Colour out of Space (CR 12/MR 5)
 tags: []
+summary: "Statblock for a CR 12/MR 5 mythic incorporeal alien ooze and the mythic-colour-blighted simple template."
 ---
 
 An eerie radiance, a glow unlike anything else, suddenly suffuses the area, bringing with it a stifling sense of latent malignancy.

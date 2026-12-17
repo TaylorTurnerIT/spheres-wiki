@@ -2,6 +2,7 @@
 id: sutra-magic
 name: Sutra Magic
 tags: []
+summary: "Rules for crafting and activating ofuda paper charms inscribed with universal sutras to ward, bind, or punish infernals."
 ---
 
 Sutras are sacred stories, prayers, or other lessons and expressions of the universe. They are often written on paper charms, called ofuda, in order to ward against, reveal, bind, or punish otherworldly creatures referred to as infernals (see below). Ofuda (with the proper sutras) sanctify places and can also be used as good luck charms. The power granted to an ofuda comes from the sutra written on it by its creator. The sutra is a universal truth expressed as a prayer; as such, sutras are tied to both the runes of creation and the Green.

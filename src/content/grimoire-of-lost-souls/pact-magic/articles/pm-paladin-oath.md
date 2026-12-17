@@ -2,6 +2,7 @@
 id: pm-paladin-oath
 name: Pact Magic Paladin Oath
 tags: []
+summary: "Oath Against Spirits for oathbound paladins, trading detect evil for spirit intuition and smite-based suppression."
 ---
 
 The following oath can be taken by paladins with the oathbound paladin archetype. All oaths adhere to the guidelines presented in Pathfinder Roleplaying Game Ultimate Magic.

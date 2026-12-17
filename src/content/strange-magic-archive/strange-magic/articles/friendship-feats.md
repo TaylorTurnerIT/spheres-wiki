@@ -2,6 +2,7 @@
 id: friendship-feats
 name: Friendship Feats
 tags: []
+summary: "Lists exclusive onmyoji friendship feats that empower petitions linked to one of the Seven Lucky Gods."
 ---
 
 **What are Friendship Feats?**

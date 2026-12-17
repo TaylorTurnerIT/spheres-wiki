@@ -2,6 +2,7 @@
 id: mythic-spells-a-b
 name: Mythic Spells (A-B)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from A to B detailing enhanced effects and augmented mythic options."
 ---
 
 ## Aberrant Essence

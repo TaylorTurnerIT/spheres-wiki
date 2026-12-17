@@ -2,6 +2,7 @@
 id: "passion-talents"
 name: "Passion Talents"
 tags: []
+summary: "Advanced talents and compression rules for fertility and pregnancy magic across six Spheres of Power spheres."
 ---
 
 **Content Warning:** The content in the following section draws from Misfit Studios' *The Book of Passion* and as a result draws on the adult topics of fertility and pregnancy explored within that book. Reader discretion is advised.

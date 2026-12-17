@@ -2,6 +2,7 @@
 id: "drs-prodigy-class-features"
 name: "Prodigy Class Features (DRS)"
 tags: []
+summary: "Diamond-Polished Dark sphere prodigy imbue sequences and finishers, including Shadows and Army of Shadows."
 ---
 
 ### Prodigy Imbue Sequence

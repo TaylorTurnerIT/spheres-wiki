@@ -2,6 +2,7 @@
 id: cthugha
 name: Cthugha
 tags: []
+summary: "Staged Elder Influence, cult profile, and combat stats for the CR 20 Great Old One of fire and arson."
 ---
 
 ## Cthugha

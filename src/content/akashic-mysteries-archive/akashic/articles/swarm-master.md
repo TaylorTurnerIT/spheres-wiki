@@ -2,6 +2,7 @@
 id: swarm-master
 name: Swarm Master (Dread Archetype)
 tags: []
+summary: "Dread archetype that trades manifesting and talents for an essence pool, vizier veils, and nightmare insect swarms."
 ---
 
 Beings of true nightmare, swarm masters can unleash hordes of horrific nightmare insects upon their foes, filling them with terror and feeding the swarm master's power.

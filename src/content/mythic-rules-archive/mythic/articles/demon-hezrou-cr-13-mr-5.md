@@ -2,6 +2,7 @@
 id: demon-hezrou-cr-13-mr-5
 name: Demon, Hezrou (CR 13/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 13/MR 5 mythic aquatic demon with stench and mutagenic bite."
 ---
 
 **Mythic Hezrou (CR 13/MR 5)**

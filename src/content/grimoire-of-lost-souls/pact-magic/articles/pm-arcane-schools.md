@@ -2,6 +2,7 @@
 id: pm-arcane-schools
 name: Pact Magic Arcane Schools
 tags: []
+summary: "Two focused arcane schools for wizards specializing in aging necromancy or occult spirit magic."
 ---
 
 ## Focused Arcane Schools

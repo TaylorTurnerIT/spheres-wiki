@@ -2,6 +2,7 @@
 id: sporekeeper
 name: Sporekeeper
 tags: []
+summary: "Class option centered on deploying potted fungus hives that release noxious spores and scale with Wisdom."
 ---
 
 ## Fungus Hive (Su)

@@ -2,6 +2,7 @@
 id: the-mountain
 name: The Mountain
 tags: []
+summary: "Sample 1st-level human armorist build focused on Enhancement sphere self-buffing and heavy melee."
 ---
 
 The Mountain is a first-level sample character for Spheres of Power, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below.

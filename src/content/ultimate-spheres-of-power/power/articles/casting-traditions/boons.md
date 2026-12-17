@@ -2,6 +2,7 @@
 id: boons
 name: "Boons"
 type: "article"
+summary: "Rules for purchasing casting tradition boons using general drawbacks in Ultimate Spheres of Power."
 ---
 
 ## Boons

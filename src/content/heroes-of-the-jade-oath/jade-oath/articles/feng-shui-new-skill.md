@@ -2,6 +2,7 @@
 id: feng-shui-new-skill
 name: Feng Shui (New Skill)
 tags: []
+summary: "Wisdom-based skill for harmonizing with environmental ki and luck during rest to heal, meditate, and sense danger."
 ---
 
 ## Feng Shui (Wisdom)

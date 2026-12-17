@@ -2,6 +2,7 @@
 id: the-ice-knight
 name: The Ice Knight
 tags: []
+summary: "Sample 1st-level elf mageknight build combining martial combat with Destruction frost talents."
 ---
 
 The Ice Knight is a first-level sample character for Spheres of Power, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below. This character was created by the community.

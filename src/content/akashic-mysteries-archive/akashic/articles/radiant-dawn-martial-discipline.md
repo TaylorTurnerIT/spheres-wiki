@@ -2,6 +2,7 @@
 id: radiant-dawn-martial-discipline
 name: Radiant Dawn Martial Discipline
 tags: []
+summary: "Path of War martial discipline and Bank of the Sun tradition with essence-driven maneuvers from 1st to 9th level."
 ---
 
 ### New Martial Tradition

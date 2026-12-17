@@ -2,6 +2,7 @@
 id: ooze-crystal-cr-5-mr-2
 name: Ooze, Crystal (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic aquatic ooze with paralysis, acid, rapid corrosion, and contagious crystallization."
 ---
 
 **Mythic Crystal Ooze (CR 5/MR 2)**

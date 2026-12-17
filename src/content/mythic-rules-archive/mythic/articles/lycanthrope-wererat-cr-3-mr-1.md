@@ -2,6 +2,7 @@
 id: lycanthrope-wererat-cr-3-mr-1
 name: Lycanthrope, Wererat (CR 3/MR 1)
 tags: []
+summary: "Statblocks and special abilities for a CR 3/MR 1 mythic wererat rogue 2 in hybrid and alternate forms."
 ---
 
 This hunched creature looks like a human covered in matted brown fur. Its face is rat-like, and it has a long, naked tail.

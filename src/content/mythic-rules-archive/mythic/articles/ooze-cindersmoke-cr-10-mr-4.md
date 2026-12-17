@@ -2,6 +2,7 @@
 id: ooze-cindersmoke-cr-10-mr-4
 name: Ooze, Cindersmoke (CR 10/MR 4)
 tags: []
+summary: "Stat block for a CR 10, MR 4 mythic fire ooze with acrid gases, poison, lava bombs, and toxic fumarole attacks."
 ---
 
 **Mythic Cindersmoke Ooze (CR 10/MR 4)**

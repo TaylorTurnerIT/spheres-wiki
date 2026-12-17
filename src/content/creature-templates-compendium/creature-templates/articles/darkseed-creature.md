@@ -2,6 +2,7 @@
 id: darkseed-creature
 name: Darkseed Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 chaotic template linking undead creatures to the Negative Energy Plane as living portals."
 ---
 
 Darkseed creatures are undead who are defined by the intense kernel of negative energy they carry within themselves. Whether through divine interference, or some metaphysical quirk of necromancy, each darkseed creature has a strong and unnatural connection to the Negative Energy Plane. Walking planar portals, these monsters literally pulse with dangerous energies and are endemic to all life.

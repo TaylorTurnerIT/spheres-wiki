@@ -2,6 +2,7 @@
 id: time-utility-talents
 name: Time Utility Talents
 tags: []
+summary: "Utility wild talents for the time element, enabling object mending, condition delay, spatial tears, and foresight."
 ---
 
 ## Basic Chronokinesis

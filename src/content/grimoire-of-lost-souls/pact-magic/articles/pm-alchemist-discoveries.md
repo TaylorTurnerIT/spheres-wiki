@@ -2,6 +2,7 @@
 id: pm-alchemist-discoveries
 name: Pact Magic Alchemist Discoveries
 tags: []
+summary: "Five pact-magic alchemist discoveries enabling racial reincarnation, spirit-expelling bombs, and occult formulae."
 ---
 
 The following discoveries may be selected by any alchemist who meets their prerequisites. Discoveries marked with an asterisk (*) modify the bomb class feature and do not stack. Only one such discovery may be applied to an individual bomb.

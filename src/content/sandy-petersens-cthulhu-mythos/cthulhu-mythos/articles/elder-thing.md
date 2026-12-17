@@ -2,6 +2,7 @@
 id: elder-thing
 name: Elder Thing
 tags: []
+summary: "CR 14 aquatic aberration stat block with sorcerer spellcasting, ecology, technology, and society."
 ---
 
 ## Elder Thing (CR 14)

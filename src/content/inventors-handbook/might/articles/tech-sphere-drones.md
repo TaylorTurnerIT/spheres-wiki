@@ -2,6 +2,7 @@
 id: tech-sphere-drones
 name: Tech Sphere Drones
 tags: []
+summary: "Rules and base forms for building, activating, and controlling mindless construct drones with the Tech sphere."
 ---
 
 ## Building Your Tech Sphere Drone

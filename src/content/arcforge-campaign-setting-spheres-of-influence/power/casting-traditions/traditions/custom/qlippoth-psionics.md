@@ -10,4 +10,5 @@ drawbacks:
 sphereDrawbacks: []
 boons:
   - id: techno-miraculous
+summary: "Uses Int, Wis, or Cha with stealth-breaking signs and incompatible energies, gaining counterspell-resistant Techno-Miraculous casting."
 ---

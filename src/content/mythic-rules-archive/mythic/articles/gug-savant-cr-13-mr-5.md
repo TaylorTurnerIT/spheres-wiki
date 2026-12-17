@@ -2,6 +2,7 @@
 id: gug-savant-cr-13-mr-5
 name: Gug Savant (CR 13/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 13/MR 5 mythic Large aberration variant with four arms."
 ---
 
 **Mythic Gug Savant (CR 13/MR 5)**

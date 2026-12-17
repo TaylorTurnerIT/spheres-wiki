@@ -2,6 +2,7 @@
 id: villain-npc-codex
 name: Villain NPC Codex
 tags: []
+summary: "Ready-to-run villain stat blocks from CR 1 to CR 23 across the Blackthorn Consortium, Cult of Kas'shan, Rat Skull Mafia, and mercenaries."
 ---
 
 ## Villain NPC Codex

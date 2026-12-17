@@ -2,6 +2,7 @@
 id: "dominion"
 name: "Dominion"
 tags: []
+summary: "Rules for the Dominion leadership resource, covering faction operations, magic items, monster templates, and divine specie."
 ---
 
 <sup>These rules are from [Spheres of Power: Dominion](https://www.drivethrurpg.com/product/415708/Spheres-of-Power-Dominion-PF1e) by Studio M—</sup>

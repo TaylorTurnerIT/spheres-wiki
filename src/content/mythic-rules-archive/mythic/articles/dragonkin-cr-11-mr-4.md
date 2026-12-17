@@ -2,6 +2,7 @@
 id: dragonkin-cr-11-mr-4
 name: Dragonkin (CR 11/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 11/MR 4 mythic Large alien dragon with fire breath and glaive."
 ---
 
 This sleek-scaled draconic creature looks both regal and intelligent. A leather harness holds a saddle between its wings, and it bears a massive glaive.

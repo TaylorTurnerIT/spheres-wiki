@@ -2,6 +2,7 @@
 id: devotee
 name: Devotee (Prestige Class)
 tags: []
+summary: "Organization-focused prestige class advancing an aligned base class while granting societal boons, secrets, and endurance."
 ---
 
 A devotee is someone who has dedicated themselves to a particular organization - and in return for that devotion, they can acquire great power.

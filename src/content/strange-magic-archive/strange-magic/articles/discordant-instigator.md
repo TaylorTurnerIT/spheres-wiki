@@ -2,6 +2,7 @@
 id: discordant-instigator
 name: Discordant Instigator (Archetype)
 tags: []
+summary: "Details the discordant instigator scion of discordia archetype, gaining rogue-like skills and an expletive pool."
 ---
 
 **Class Skills:** The discordant instigator's class skills (and the key ability for each) are Acrobatics (Dex), Bluff (Cha), Climb (Str), Disable Device (int), Disguise (Cha), Escape Artist (Dex), Knowledge (arcana) (Int), Knowledge (history) (Int), Linguistics (Int), Perception (Wis), Sense Motive (Wis), Sleight of Hand (Dex) Spellcraft (Int), Stealth (Dex), and Use Magic Device (Cha).

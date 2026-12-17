@@ -2,6 +2,7 @@
 id: cantor-vmc
 name: Cantor VMC
 tags: []
+summary: "Defines variant multiclassing progression for the cantor, granting deity alignment rules, scores, and a domain."
 ---
 
 A character who selects Cantor as her secondary class gains the following secondary class features.

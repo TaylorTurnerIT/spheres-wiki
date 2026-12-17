@@ -2,6 +2,7 @@
 id: ape-cr-15-mr-6
 name: Ape (CR 15/MR 6)
 tags: []
+summary: "Mythic CR 15 colossal dire ape stat block with rock throwing, kaiju killer, raging rampage, and rend."
 ---
 
 Sharp teeth fill this enormous ape's mouth, and its long, muscular arms stretch to the ground, ending in wickedly curved claws.

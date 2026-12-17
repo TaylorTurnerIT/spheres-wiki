@@ -2,6 +2,7 @@
 id: sphere-drawbacks
 name: "Sphere-Specific Drawbacks"
 type: "article"
+summary: "Rules for sphere-specific drawbacks that grant bonus magic talents or feats and how to buy them off."
 ---
 
 ## Sphere-Specific Drawbacks

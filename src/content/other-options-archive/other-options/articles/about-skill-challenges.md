@@ -2,6 +2,7 @@
 id: about-skill-challenges
 name: About Skill Challenges
 tags: []
+summary: "Overview of the skill challenge system and its five subtypes: standard challenges, chases, contests, influence, and verbal duels."
 ---
 
 The Skill Challenge Handbook is split into five sections, each describing a specific type of skill challenge. A skill challenge is essentially a full skill-based encounter, possessing similar qualities to combat encounters. Skill challenges progress in cycles, involve checks to earn completion, and are ultimately cleared when a requisite amount of completion is earned.

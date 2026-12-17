@@ -2,6 +2,7 @@
 id: giant-stone-cr-11-mr-4
 name: Giant, Stone (CR 11/MR 4)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 11/MR 4 mythic stone giant elder with rock throwing."
 ---
 
 This giant has chiseled, muscular features and a flat, forward-sloping head, looking almost as if it were carved of stone, with strange tattoos graven into its skin.

@@ -2,6 +2,7 @@
 id: earthbound-creature
 name: Earthbound Creature (CR +2)
 tags: []
+summary: "CR +2 earth-subtype template granting adamantine DR, regeneration, and grappling affinity."
 ---
 
 Earthbound creatures are defined by a potent connection with the elemental power of the earth and a love of grappling. Drawing their might from this elemental connection, they are often found deep beneath the earth or, occasionally, they come to the surface when great earthquakes shatter the landscape, creating rifts that open their domains to the outside world. The typical earthbound creature is broader with colorations that tend towards earthy tones of brass, bronze, brown, yellow, and, or, red.

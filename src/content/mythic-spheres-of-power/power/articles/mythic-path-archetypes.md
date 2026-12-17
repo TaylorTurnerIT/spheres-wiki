@@ -2,6 +2,7 @@
 id: mythic-path-archetypes
 name: Mythic Path Archetypes
 tags: []
+summary: "Adapted mythic path archetypes such as Aeon and Angel that replace standard tier path abilities."
 ---
 
 ## Mythic Path Archetypes

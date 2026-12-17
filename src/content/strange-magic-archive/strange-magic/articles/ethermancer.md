@@ -2,6 +2,7 @@
 id: ethermancer
 name: Ethermancer
 tags: []
+summary: "Details the ethermancer base class, an arcane caster shaping raw ether into blasts, items, and transmutations."
 ---
 
 **Role:** The ethermancer fills the role of an arcane spellcaster and brings to bear both more flexibility than a wizard and less variety than a sorcerer. Specializing in energy blasts, short-term conjuration and transmutation, and the creation of objects from the shapeless ether, a smart ethermancer always has a tool for the job, but always does best when everything looks like a nail.

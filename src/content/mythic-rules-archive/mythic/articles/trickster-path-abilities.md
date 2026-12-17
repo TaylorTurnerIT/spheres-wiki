@@ -2,6 +2,7 @@
 id: trickster-path-abilities
 name: Trickster Path Abilities
 tags: []
+summary: "New 1st-, 3rd-, and 6th-tier path abilities for mythic tricksters, including alien alchemy and analytical eye."
 ---
 
 The following are new path abilities that can be selected by heroes following the path of the Trickster.

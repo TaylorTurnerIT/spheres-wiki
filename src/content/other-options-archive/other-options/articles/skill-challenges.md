@@ -2,6 +2,7 @@
 id: skill-challenges
 name: Skill Challenges
 tags: []
+summary: "Core rules for running and designing structured noncombat skill encounters with CRs, cycles, and completion methods."
 ---
 
 It takes more than a strong arm and an arsenal of spells and weapons to be an adventurer. While adventuring, characters will often stumble upon challenging situations that cannot be solved quickly through combat, situations that require prolonged effort in order to solve. Such challenges always have a specific goal in mind and require dedication (and sometimes teamwork) in order to be overcome.

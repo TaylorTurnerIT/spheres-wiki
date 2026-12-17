@@ -2,6 +2,7 @@
 id: bagman
 name: Bagman
 tags: []
+summary: "Phantom thief archetype that uses panache to transfer afflictions and curses onto touched marks."
 ---
 
 Pushers, magical confidence men, and otherwise charismatic supernatural thieves - bagmen are capable of forcing things on people they didn't want. They are masters at subtly manipulating the will of their marks, leaving them to be caught red-handed while they get away scot-free. However, it goes farther than that; while a phantom thief steals immaterial concepts, bagmen are often willing to shuck off impossible things unto their marks.

@@ -2,6 +2,7 @@
 id: pm-inquisitor-inquisitions
 name: Pact Magic Inquisitor Inquisitions
 tags: []
+summary: "Exorcism inquisition granting inquisitors bonuses against possession and daily spirit-dismissing powers."
 ---
 
 ## Exorcism Inquisition

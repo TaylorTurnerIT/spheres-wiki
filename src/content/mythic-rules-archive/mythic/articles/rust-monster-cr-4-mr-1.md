@@ -2,6 +2,7 @@
 id: rust-monster-cr-4-mr-1
 name: Rust Monster (CR 4/MR 1)
 tags: []
+summary: "Stat block for a CR 4, MR 1 mythic aberration with metal scent, pounce, and rusting antennae."
 ---
 
 This insectile monster has four legs, a strange propeller-shaped protrusion at the end of its tail, and two long, feathery antennae.

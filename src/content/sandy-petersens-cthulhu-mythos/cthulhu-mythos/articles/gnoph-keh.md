@@ -2,6 +2,7 @@
 id: gnoph-keh
 name: Gnoph-Keh
 tags: []
+summary: "CR 15 Large cold magical beast stat block with constant greater invisibility and six claw attacks."
 ---
 
 ## Gnoph-Keh (CR 15)

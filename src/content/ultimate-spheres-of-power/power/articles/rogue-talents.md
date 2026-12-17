@@ -2,6 +2,7 @@
 id: "rogue-talents"
 name: "Rogue Talents"
 tags: []
+summary: "Ultimate Spheres of Power rogue, investigator, and slayer talents integrating sphere magic."
 ---
 
 In addition to rogues, ninjas, and unchained rogues, investigators and slayers may select some of the talents listed here.

@@ -2,6 +2,7 @@
 id: shoggoth
 name: Shoggoth
 tags: []
+summary: "CR 20 Huge aquatic ooze stat block with four pseudopods, consume, trample, and tekeli-li cry."
 ---
 
 ## Shoggoth (CR 20)

@@ -2,6 +2,7 @@
 id: mythic-solutions
 name: Mythic Solutions
 tags: []
+summary: "GM advice and optional variant rules addressing action economy, nova damage, multipliers, and rocket tag in mythic play."
 ---
 
 ## The Challenges of Mythic Play

@@ -2,6 +2,7 @@
 id: yog-sothoth-opener-of-the-way
 name: Yog-Sothoth, Opener Of The Way
 tags: []
+summary: "CR 29 Outer God of gates, time, and space with Elder Influence, cult profile, and GM notes."
 ---
 
 ## Yog-Sothogh, Opener Of The Way

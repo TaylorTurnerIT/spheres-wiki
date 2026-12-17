@@ -2,6 +2,7 @@
 id: shub-niggurath
 name: Shub-Niggurath
 tags: []
+summary: "Staged Elder Influence, cult profile, and combat stats for the CR 21+ Outer Goddess of fertility."
 ---
 
 ## Shub-Niggurath

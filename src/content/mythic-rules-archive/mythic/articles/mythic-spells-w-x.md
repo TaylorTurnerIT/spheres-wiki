@@ -2,6 +2,7 @@
 id: mythic-spells-w-x
 name: Mythic Spells (W-X)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from W to X detailing enhanced effects and augmented mythic options."
 ---
 
 ## Wail Of The Banshee

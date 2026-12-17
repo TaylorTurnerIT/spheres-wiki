@@ -2,6 +2,7 @@
 id: elemental-familiar-fire-cr-2-mr-1
 name: Elemental Familiar (Fire) (CR 2/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 2/MR 1 mythic Small fire elemental familiar with burn."
 ---
 
 This creature looks like a living, mobile bonfire, tongues of flame reaching out in search of things to burn.

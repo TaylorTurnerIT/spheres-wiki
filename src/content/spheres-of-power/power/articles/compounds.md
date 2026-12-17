@@ -2,6 +2,7 @@
 id: "compounds"
 name: "Compounds"
 tags: []
+summary: "Original Spheres of Power item creation rules for single-use potions, oils, and powders."
 ---
 
 A creature with the Distill Compound feat is adept at creating potions, oils, and powders. Potions, oils, and powders are magical effects stored in physical form; they use the talent-based method of item creation, and are usable only once.

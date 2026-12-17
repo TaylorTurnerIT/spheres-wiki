@@ -2,6 +2,7 @@
 id: the-green-witch
 name: The Green Witch
 tags: []
+summary: "Sample 1st-level human hedgewitch build focused on Nature sphere plant magic, with growth notes."
 ---
 
 **The Green Witch**

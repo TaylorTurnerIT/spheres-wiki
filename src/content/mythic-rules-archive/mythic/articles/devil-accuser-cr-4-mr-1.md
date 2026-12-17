@@ -2,6 +2,7 @@
 id: devil-accuser-cr-4-mr-1
 name: Devil, Accuser (CR 4/MR 1)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 4/MR 1 mythic Small flying zebub devil with acid and disease."
 ---
 
 **Mythic Accuser Devil (Zebub) (CR 4/ MR 1)**

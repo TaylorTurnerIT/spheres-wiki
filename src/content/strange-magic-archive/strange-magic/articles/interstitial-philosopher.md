@@ -2,6 +2,7 @@
 id: interstitial-philosopher
 name: Interstitial Philosopher
 tags: []
+summary: "Describes the interstitial philosopher ethermancer archetype, gaining bonus ethermagic and philosophy feats."
 ---
 
 **Scholarly Philosophy**

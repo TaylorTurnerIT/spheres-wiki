@@ -2,6 +2,7 @@
 id: veilweaving-rules
 name: Veilweaving Rules
 tags: []
+summary: "Core rules for akashic magic, covering chakras, essence pools, capacity, essence burn, and weapon-like veils."
 ---
 
 Akasha is the power of creation itself, the very essence of magic. Akasha resonates with arcane, divine, and psionic energy, often acting as a natural amplifier for those power sources, though it is potent in its own right. Sages and scholars have debated whether akasha is the result of those power sources mixing and meshing with the life energy of mortal beings, or if perhaps it is the undiluted source from which those diverse powers sprang. What is known is that all creatures have some facility to access this power or be accessed by it.

@@ -2,6 +2,7 @@
 id: "cleric-domains"
 name: "Cleric Domains"
 tags: []
+summary: "Original Spheres of Power cleric domains, including the Fey domain, Seelie subdomain, and modified Nobility."
 ---
 
 ## Domains

@@ -2,6 +2,7 @@
 id: fey-adept-fcbs
 name: Fey Adept Favored Class Options
 tags: []
+summary: "Ultimate Spheres of Power racial favored class bonuses for the fey adept class."
 ---
 
 **Aasimar:** Gain +1/6 of an additional use of truesight per day.

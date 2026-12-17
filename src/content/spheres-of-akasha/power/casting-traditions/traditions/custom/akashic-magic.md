@@ -17,4 +17,5 @@ boons:
     option: "2 drawbacks"
 notes:
   - "Magic Type: Akashic."
+summary: "Uses Cha, Int, or Wis with sunderable veils, 1-hour imbued limits, and signs, gaining an essence pool and CL-boosting essence burn."
 ---

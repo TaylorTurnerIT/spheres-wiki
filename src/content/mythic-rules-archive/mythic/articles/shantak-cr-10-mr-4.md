@@ -2,6 +2,7 @@
 id: shantak-cr-10-mr-4
 name: Shantak (CR 10/MR 4)
 tags: []
+summary: "Stat block for a CR 10, MR 4 huge mythic magical beast with slippery slime, channel the void, and disemboweling flyby."
 ---
 
 **Mythic Shantak (CR 10/MR 4)**

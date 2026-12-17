@@ -2,6 +2,7 @@
 id: devourer-cr-13-mr-5
 name: Devourer (CR 13/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 13/MR 5 mythic Large undead that drains energy and devours souls."
 ---
 
 **Devourer, Mythic (CR 13/MR 5)**

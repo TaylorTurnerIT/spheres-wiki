@@ -2,6 +2,7 @@
 id: mad-evangelist
 name: Mad Evangelist (Archetype)
 tags: []
+summary: "Covers the mad evangelist archetype, using a metamorphosis pool to raise slain foes as zombies and gain eldritch gifts."
 ---
 
 ## Class Features

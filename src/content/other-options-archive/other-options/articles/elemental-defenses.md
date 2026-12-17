@@ -2,6 +2,7 @@
 id: elemental-defenses
 name: Elemental Defenses
 tags: []
+summary: "Five new kineticist elemental defenses covering poison, light, sound, and other elements."
 ---
 
 The following are new elemental defenses that can be acquired by characters with the appropriate element(s).

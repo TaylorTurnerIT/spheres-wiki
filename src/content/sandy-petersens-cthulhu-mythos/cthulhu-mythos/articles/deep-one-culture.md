@@ -2,6 +2,7 @@
 id: deep-one-culture
 name: Deep One Culture
 tags: []
+summary: "Lore on deep one biology, life cycle, interbreeding, and undersea society created by Cthulhu."
 ---
 
 The deep ones are an incredibly strange species. Though they live undersea, they are capable of operating on land. They are unusually fecund and can interbreed with other species, producing (eventually) more deep ones rather than hybrids. They are able to grow (or shrink) to different sizes, based on diet. They have their own culture, ancient and independent, yet integrally tied to and invested in humanity and other mortal cultures.

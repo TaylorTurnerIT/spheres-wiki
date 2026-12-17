@@ -2,6 +2,7 @@
 id: pm-cleric-options
 name: Pact Magic Cleric Options
 tags: []
+summary: "Occult cleric domain and variant channel energy options for deities who sanction pact magic."
 ---
 
 ## Cleric Domains & Subdomains

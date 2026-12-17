@@ -2,6 +2,7 @@
 id: "skill-rules"
 name: "Skill Rules"
 tags: []
+summary: "Clarifications, variants, and expanded uses for Pathfinder skills, distinguishing general and situational modifiers."
 ---
 
 Skills are perhaps the most pervasive part of the Pathfinder Roleplaying Game. They provide options whether you are exploring, conversing, or in the thick of combat. This section provides new uses for every skill, as well as some rules options that apply to skills more generally.

@@ -2,6 +2,7 @@
 id: dread-revenant-creature-alternate
 name: Dread Revenant Creature - Alternate (CR +2?)
 tags: []
+summary: "Alternate lawful evil undead template for vengeful revenants hunting their perceived murderers."
 ---
 
 Dread revenants are driven by the deities of wrath and vengeance. A dread revenant rises from the grave to hunt and kill its murderer, or who in life it perceived to be its murder, for a revenant is driven by a roaring rampage of revenge, not a quest for justice. They are single-minded in their purpose and sometimes become monsters in their quest to destroy one. They cannot rest until they have found vengeance against the person they perceive to have wronged them.

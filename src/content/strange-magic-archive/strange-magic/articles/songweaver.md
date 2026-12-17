@@ -2,6 +2,7 @@
 id: songweaver
 name: Songweaver (Archetype)
 tags: []
+summary: "Covers the songweaver archetype for composer classes, using scores built from melodies without intros or outros."
 ---
 
 **Compatible Classes:** Breakdancer, Cantor, Harmonicist, Maestro.

@@ -2,6 +2,7 @@
 id: ethermagus
 name: Ethermagus
 tags: []
+summary: "Details the ethermagus base class, a martial caster wielding compressed ether void blades and voidmeld magic."
 ---
 
 **Role:** The ethermagus combines martial competence with mastery over voidmeld ethermagic. Never without a weapon, ethermagi can create custom weaponry made of compressed ether at will.

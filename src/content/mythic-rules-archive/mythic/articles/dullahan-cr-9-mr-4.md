@@ -2,6 +2,7 @@
 id: dullahan-cr-9-mr-4
 name: Dullahan (CR 9/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 9/MR 4 mythic headless undead rider that summons nightmares."
 ---
 
 Clad in ragged black robes and tarnished armor, this grim, headless rider is surrounded by an aura of menace.

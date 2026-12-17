@@ -2,6 +2,7 @@
 id: additional-non-mythic-feats
 name: Additional Non-Mythic Feats
 tags: []
+summary: "Eighteen non-mythic feats from Mythic Hero's Handbook covering aquatic survival, dragon blessings, combat, and metamagic."
 ---
 
 The following are new feats introduced in the *Mythic Hero's Handbook*.

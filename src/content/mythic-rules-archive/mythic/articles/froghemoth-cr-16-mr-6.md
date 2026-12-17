@@ -2,6 +2,7 @@
 id: froghemoth-cr-16-mr-6
 name: Froghemoth (CR 16/MR 6)
 tags: []
+summary: "Statblock and special abilities for a CR 16/MR 6 mythic Huge alien aberration with tentacles and tongue."
 ---
 
 This immense, three-eyed frog-like creature rears up on powerful hind legs. In place of arms, four huge tentacles thrash and writhe.

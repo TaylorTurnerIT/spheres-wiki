@@ -2,6 +2,7 @@
 id: clockwork-goliath-cr-23-mr-9
 name: Clockwork Goliath (CR 23/MR 9)
 tags: []
+summary: "Statblock, special abilities, and construction rules for a CR 23/MR 9 mythic Gargantuan clockwork construct."
 ---
 
 The gears of this enormous, four-armed mechanical giant shriek and grind in a deafening cacophony as it lumbers forth.

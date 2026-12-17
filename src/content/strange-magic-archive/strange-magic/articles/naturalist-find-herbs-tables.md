@@ -2,6 +2,7 @@
 id: naturalist-find-herbs-tables
 name: Naturalist Find Herbs Tables
 tags: []
+summary: "Provides 6-point herbalism foraging tables across nine terrain biomes for the naturalist class."
 ---
 
 ## 6-Point Desert Find Herbs Table

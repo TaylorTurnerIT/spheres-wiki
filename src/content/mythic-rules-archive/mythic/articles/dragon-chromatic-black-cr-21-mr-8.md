@@ -2,6 +2,7 @@
 id: dragon-chromatic-black-cr-21-mr-8
 name: Dragon, Chromatic (Black) (CR 21/MR 8)
 tags: []
+summary: "Statblock and special abilities for a CR 21/MR 8 giant mythic ancient black dragon with acid breath."
 ---
 
 Hissing green acid drips from the fanged maw of this black-scaled, horned dragon.

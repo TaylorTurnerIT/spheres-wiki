@@ -3,6 +3,7 @@ id: "wild-magic-blood"
 name: "Blood Wild Magic Table"
 tags: 
   - "wild-magic"
+summary: "Provides a d100 table of random wild magic outcomes triggered by Blood sphere effects."
 ---
 
 Roll **1d100** on the table below when a wild magic event is triggered by a [Blood sphere](@sphere:blood) effect. See [Wild Magic](@article:wild-magic) for complete wild magic rules.

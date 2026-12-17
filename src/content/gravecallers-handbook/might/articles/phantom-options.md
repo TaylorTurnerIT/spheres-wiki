@@ -2,6 +2,7 @@
 id: phantom-options
 name: Phantom Options
 tags: []
+summary: "Martial phantom archetype granting combat sphere progression and the ability to shape slams into proficient weapons."
 ---
 
 ## The Gravecaller's Handbook

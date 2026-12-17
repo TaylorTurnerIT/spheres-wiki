@@ -2,6 +2,7 @@
 id: genie-efreeti-cr-12-mr-5
 name: Genie, Efreeti (CR 12/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 12/MR 5 mythic noble fire genie with conflagration."
 ---
 
 This muscular giant has crimson skin, smoldering eyes, and small black horns. Smoke rises in curls from its flesh.

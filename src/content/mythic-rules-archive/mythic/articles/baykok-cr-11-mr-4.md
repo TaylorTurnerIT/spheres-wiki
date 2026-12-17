@@ -2,6 +2,7 @@
 id: baykok-cr-11-mr-4
 name: Baykok (CR 11/MR 4)
 tags: []
+summary: "Mythic CR 11 flying undead archer stat block featuring bane longbow, slaying arrows, dread howl, and devour soul."
 ---
 
 **Baykok, Mythic (CR 11/MR 4)**

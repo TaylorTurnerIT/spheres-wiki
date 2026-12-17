@@ -2,6 +2,7 @@
 id: mythos-eidolons
 name: Mythos Eidolons
 tags: []
+summary: "Protoplasmic Mythos eidolon base form and 1- to 4-point eldritch evolutions for summoners."
 ---
 
 A summoner's eidolon is an outsider drawn from another realm, shaped and influenced by the summoner's personality and mind. Sometimes, when a summoner is himself unhinged or mentally unstable, or when he throws caution to the wind and casts his magic into eldritch realms where mortals were not meant to tread, his eidolons become tainted by the unspeakable influence of the Mythos.

@@ -2,6 +2,7 @@
 id: devil-barbed-cr-13-mr-5
 name: Devil, Barbed (CR 13/MR 5)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 13/MR 5 mythic hamatula devil with barbed defense and impale."
 ---
 
 From the tip of its lashing tail to the serrated features of its fang-filled visage, this fiery-eyed sentinel bristles with barbs.

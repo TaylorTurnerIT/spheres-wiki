@@ -2,6 +2,7 @@
 id: genesis-manifestations
 name: Genesis Manifestations
 tags: []
+summary: "Lists level 3 through 6 genesis etherheart manifestations that solidify ether into weapons, shields, and tools."
 ---
 
 ## Genesis Manifestation Summaries

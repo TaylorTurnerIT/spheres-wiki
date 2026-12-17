@@ -2,6 +2,7 @@
 id: maldonado-cr-6-mr-2
 name: Maldonado (CR 6/MR 2)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 6/MR 2 mythic incorporeal fiend with malevolence."
 ---
 
 This transparent humanoid seems comprised of sloughing bluish mist with pale, anguished faces pressing to the surface in silent screams. It darts quickly from person to person, looming like a terrifying shadow.

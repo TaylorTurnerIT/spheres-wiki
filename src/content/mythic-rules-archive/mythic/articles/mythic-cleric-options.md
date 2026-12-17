@@ -2,6 +2,7 @@
 id: mythic-cleric-options
 name: Mythic Cleric Options
 tags: []
+summary: "Mythic class feature upgrades for clerics covering aura, channel energy, domains, and spontaneous casting."
 ---
 
 Mythic clerics are powerful and renowned representatives of their deities, often with access to all of their god's available domains.

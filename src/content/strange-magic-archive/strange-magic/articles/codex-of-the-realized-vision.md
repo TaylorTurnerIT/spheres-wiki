@@ -2,6 +2,7 @@
 id: codex-of-the-realized-vision
 name: Codex Of The Realized Vision
 tags: []
+summary: "Lists level 4 through 6 truenaming recitations in the Codex of the Realized Vision for conjuring objects and effects."
 ---
 
 ## Codex of the Realized Vision Summaries

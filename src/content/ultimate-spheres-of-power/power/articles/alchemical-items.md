@@ -2,6 +2,7 @@
 id: "alchemical-items"
 name: "Alchemical Items"
 tags: []
+summary: "Ultimate Spheres of Power alchemical remedies, beverages, and herbs with spontaneous alchemy recipes."
 ---
 
 ##### Fish Liver Grog

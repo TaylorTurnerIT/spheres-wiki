@@ -2,6 +2,7 @@
 id: eagle-giant-cr-4-mr-1
 name: Eagle, Giant (CR 4/MR 1)
 tags: []
+summary: "Statblocks and special abilities for a CR 4/MR 1 mythic giant eagle and a CR 8/MR 3 advanced variant."
 ---
 
 This immense eagle's feathers are golden brown and shimmer in the light. Its sharp beak and curved talons are dark yellow.

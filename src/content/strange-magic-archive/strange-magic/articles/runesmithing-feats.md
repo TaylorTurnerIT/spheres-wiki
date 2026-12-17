@@ -2,6 +2,7 @@
 id: runesmithing-feats
 name: Runesmithing Feats
 tags: []
+summary: "Lists feats for runesmiths that boost rune DCs, inscription capacity, and soldier-themed rune abilities."
 ---
 
 ### Equipment Focus (Rune)

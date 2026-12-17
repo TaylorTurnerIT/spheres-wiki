@@ -2,6 +2,7 @@
 id: scion-of-discordia-vmc
 name: Scion Of Discordia VMC
 tags: []
+summary: "Defines variant multiclassing progression for the scion of discordia, granting recitations, discordant zones, and talents."
 ---
 
 A character who chooses Scion of Discordia as her secondary class gains the following secondary class features.

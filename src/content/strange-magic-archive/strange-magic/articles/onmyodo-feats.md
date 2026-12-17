@@ -2,6 +2,7 @@
 id: onmyodo-feats
 name: Onmyodo Feats
 tags: []
+summary: "Lists feats for onmyoji that expand minor kami aid, shikigami abilities, petitions, and talismans."
 ---
 
 ## Aid of the Arcane

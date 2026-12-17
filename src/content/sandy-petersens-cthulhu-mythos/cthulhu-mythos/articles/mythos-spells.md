@@ -2,6 +2,7 @@
 id: mythos-spells
 name: Mythos Spells
 tags: []
+summary: "New Mythos spells and class spell lists exploring alien geometries and eldritch forces."
 ---
 
 Lovecraft's approach to magic was unique. Magic was not, technically, supernatural but followed natural laws as yet unknown. His creations did not arise from some sort of religious heaven or hell, but from other dimensions or distant corners of the universe.

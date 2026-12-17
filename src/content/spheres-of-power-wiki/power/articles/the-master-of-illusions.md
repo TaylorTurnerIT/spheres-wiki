@@ -2,6 +2,7 @@
 id: the-master-of-illusions
 name: The Master of Illusions
 tags: []
+summary: "Sample 1st-level half-elf fey adept build focused on Illusion and shadow magic, with growth notes."
 ---
 
 The Master of Illusions is a first-level sample character for Spheres of Power, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below.

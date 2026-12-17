@@ -2,6 +2,7 @@
 id: simple-blasts
 name: Simple Blasts
 tags: []
+summary: "Six new simple kinetic blasts for poison, viscera, time, light, and sound elements."
 ---
 
 The following are new simple blasts that characters with the appropriate element(s) can select.

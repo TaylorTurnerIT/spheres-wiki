@@ -2,6 +2,7 @@
 id: denizen-of-leng-cr-10-mr-4
 name: Denizen Of Leng (CR 10/MR 4)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 10/MR 4 mythic mythos outsider slaver with Dexterity drain."
 ---
 
 Shrouded in tattered leather robes, this strange humanoid looks more alien and horrific the more one studies its twitching visage.

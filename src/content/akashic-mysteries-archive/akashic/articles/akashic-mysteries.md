@@ -2,6 +2,7 @@
 id: akashic-mysteries
 name: Akashic Mysteries
 tags: []
+summary: "Overview and index of Akashic Mysteries classes, prestige classes, and archetypes, with notes on City of 7 Seraphs."
 ---
 
 The Akashic Mysteries are a form of ancient power where one's life energy is mixed with the raw magic of the natural world to create incredible effects. Some of the options presented below require the use of Ultimate Psionics or Path of War from Dreamscarred Press (and available online at d20pfsrd.com).

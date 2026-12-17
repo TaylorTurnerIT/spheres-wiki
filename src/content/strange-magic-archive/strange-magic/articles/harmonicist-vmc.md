@@ -2,6 +2,7 @@
 id: harmonicist-vmc
 name: Harmonicist VMC
 tags: []
+summary: "Defines variant multiclassing progression for the harmonicist, granting scores, traveling wave, and counterpoint."
 ---
 
 A character who selects Harmonicist as his secondary class gains the following secondary class features.

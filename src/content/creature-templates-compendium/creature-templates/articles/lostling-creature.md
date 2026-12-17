@@ -2,6 +2,7 @@
 id: lostling-creature
 name: Lostling Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 chaotic evil undead template for travelers who died lost in the wilds and doom others."
 ---
 
 Lostlings are the pitiful corpses of disoriented individuals who died in the wilderlands from starvation, accident, or madness. These pitiful undead beings despise their likeness to their former self, they possesses virtually no understanding or recollection of their former life; consumed as they are by their bewilderment, they seek to share their pain by damning their victims to share the same fate that caused their unnatural lives. A solitary lostling is usually the sole survivor of some catastrophe, while larger gatherings of these creatures consist of entire parties that lost their way in the woods or a lostling's transformed victims.

@@ -2,6 +2,7 @@
 id: sonic-slime-cr-11-mr-4
 name: Sonic Slime (CR 11/MR 4)
 tags: []
+summary: "Stat block for a CR 11, MR 4 incorporeal mythic ooze with sonic attacks, doppler drag, and shatter."
 ---
 
 A nearly invisible shimmering hum undulates through the air, which seems to bend and ripple as compressed waves of sound compact and distort the air itself as waves and walls of sound cascade and fade as it moves.

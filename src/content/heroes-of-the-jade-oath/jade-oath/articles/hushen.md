@@ -2,6 +2,7 @@
 id: hushen
 name: Hushen
 tags: []
+summary: "Racial lore, traits, and paragon class for the hushen, tiger-like former ruishishen sworn to hunt infernals."
 ---
 
 The hushen were once ruishishen. When the ruishishen could not return to the spirit lands, they turned their back on their heavenly duties. But not all ruishishen felt this way. Those who did not began to search for another way to return to the spirit lands or to keep on the mission to protect the mortal realm. The largest tribe who felt this way was the Hushen. Other ruishishen who felt the same joined the Hushen.

@@ -2,6 +2,7 @@
 id: leng-spider
 name: Leng Spider
 tags: []
+summary: "CR 12 Large extraplanar magical beast stat block with trapmaking, poison, and toxic webs."
 ---
 
 ## Leng Spider (CR 12)

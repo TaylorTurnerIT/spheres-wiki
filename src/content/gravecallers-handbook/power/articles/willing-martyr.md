@@ -2,6 +2,7 @@
 id: willing-martyr
 name: Willing Martyr (Familiar Archetype)
 tags: []
+summary: "Familiar archetype for spherecasters and spellcasters that resurrects from its remains and aids its master."
 ---
 
 ## The Gravecaller's Handbook

@@ -2,6 +2,7 @@
 id: mythic-general-t-z-feats
 name: Mythic General (T-Z) Feats
 tags: []
+summary: "Alphabetical collection of mythic general feats from T to Z covering demoralization, survival, traps, and spirit abilities."
 ---
 
 ## Taunt (Mythic)

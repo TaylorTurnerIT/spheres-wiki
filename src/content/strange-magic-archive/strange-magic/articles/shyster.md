@@ -2,6 +2,7 @@
 id: shyster
 name: Shyster
 tags: []
+summary: "Describes the shyster cartomancer archetype, rigging probability with Monty decks and shuffle feats."
 ---
 
 Some cartomancers don't really see their profession from a fortunetelling point of view. Such shysters believe themselves to be masters of the fixation of probability, be that anything from gambling to freak wind shear on an incoming arrow. If chance exists, it can be rigged.

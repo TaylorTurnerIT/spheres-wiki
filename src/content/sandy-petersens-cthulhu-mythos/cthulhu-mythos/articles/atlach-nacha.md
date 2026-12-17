@@ -2,6 +2,7 @@
 id: atlach-nacha
 name: Atlach-Nacha
 tags: []
+summary: "Staged Elder Influence, cult profile, and CR 21 avatar stats for the Great Old One of spiders and futility."
 ---
 
 ## Atlach-Nacha

@@ -2,6 +2,7 @@
 id: "drs-shifter-class-features"
 name: "Shifter Class Features (DRS)"
 tags: []
+summary: "Bestial trait option for shifters granting concealment during shapeshift and synergy with the Dark sphere."
 ---
 
 The following are new bestial traits available to the shifter class:

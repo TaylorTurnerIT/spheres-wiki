@@ -2,6 +2,7 @@
 id: yog-sothoth-bloodline
 name: Yog-Sothoth Bloodline
 tags: []
+summary: "Sorcerer bloodline bolstering summoned creatures' AC and granting a stalked proboscis bite."
 ---
 
 You trace your ancestry to a terrible abomination of Yog-Sothoth.

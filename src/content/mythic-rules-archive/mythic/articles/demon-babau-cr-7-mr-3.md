@@ -2,6 +2,7 @@
 id: demon-babau-cr-7-mr-3
 name: Demon, Babau (CR 7/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 7/MR 3 mythic sneak-attacking demon with protective acid slime."
 ---
 
 This emaciated figure looks like a horned human skeleton smothered within a bone-tight hide of slimy leather.

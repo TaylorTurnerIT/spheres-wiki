@@ -2,6 +2,7 @@
 id: "mythic-spheres"
 name: "Mythic Spheres (Part 1 of 2)"
 tags: []
+summary: "First part of Mythic Spheres introducing mythic traditions, universal path abilities, and the Spheremaster path."
 ---
 
 > This reference is split across 2 parts: **Part 1** | [Part 2](@article:mythic-spheres-part-2).

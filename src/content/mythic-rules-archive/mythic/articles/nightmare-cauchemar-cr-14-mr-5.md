@@ -2,6 +2,7 @@
 id: nightmare-cauchemar-cr-14-mr-5
 name: Nightmare Cauchemar (CR 14/MR 5)
 tags: []
+summary: "Stat block for a CR 14, MR 5 mythic evil outsider mount with hellfire, dream smoke, trample, and plane shift."
 ---
 
 **Mythic Nightmare Cauchemar (CR 14/MR 5)**

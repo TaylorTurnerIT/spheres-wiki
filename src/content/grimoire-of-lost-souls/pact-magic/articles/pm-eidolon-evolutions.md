@@ -2,6 +2,7 @@
 id: pm-eidolon-evolutions
 name: Pact Magic Eidolon Evolutions
 tags: []
+summary: "Eidolon evolutions allowing summoners to imbue eidolons with minor spirit abilities or occult energy absorption."
 ---
 
 The following new evolutions are available to eidolons if they meets the prerequisites, if any.

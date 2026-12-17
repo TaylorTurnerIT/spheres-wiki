@@ -2,6 +2,7 @@
 id: salamander-cr-8-mr-3
 name: Salamander (CR 8/MR 3)
 tags: []
+summary: "Stat block for a CR 8, MR 3 mythic fire outsider with regeneration, conflagration, and fiery tail grab."
 ---
 
 **Mythic Salamander (CR 8/MR 3)**

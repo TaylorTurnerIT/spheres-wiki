@@ -2,6 +2,7 @@
 id: cheater
 name: Cheater
 tags: []
+summary: "Fallen dealer archetype that spends Sense points to manipulate nearby d20 rolls up or down."
 ---
 
 A cheater is a slang term for a dealer who has lost his way. A lot of them give into the seductive opportunities the Sense presents them with, forsaking the more traditional path in favor of personal gains. Cheaters are banned for gambling establishments and often persecuted by dealers. They don't enjoy the same level of cross-cultural welcome that dealers tend to, rather once their nature is discovered cheaters tend to be eyed with suspicion, doubt, or even outright contempt.

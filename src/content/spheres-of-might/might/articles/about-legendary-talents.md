@@ -2,6 +2,7 @@
 id: "about-legendary-talents"
 name: "About Legendary Talents"
 tags: []
+summary: "Introduction and gamemaster guidance for using superhuman legendary combat talents inspired by myth and wuxia."
 ---
 
 Legend and myth are filled with the exploits of heroes who defied logic, reason, and the very laws of physics. Whether the hero in question is Cu Chulainn, Beowulf, Hercules, Pecos Bill, Coyote, Son Goku, or any of the numberless other heroes whose stories are scattered across the world, the one thing these heroes all have in common is abilities that exceed the mortal limitations average people are familiar with.

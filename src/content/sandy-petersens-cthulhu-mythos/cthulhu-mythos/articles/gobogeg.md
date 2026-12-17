@@ -2,6 +2,7 @@
 id: gobogeg
 name: Gobogeg
 tags: []
+summary: "Staged Elder Influence, cult profile, and CR 21+ stats for the Great Old One of moons and extinctions."
 ---
 
 ## Gobogeg

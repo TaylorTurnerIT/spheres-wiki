@@ -2,6 +2,7 @@
 id: other-races-and-the-mythos
 name: Other Races And The Mythos
 tags: []
+summary: "How twelve standard fantasy races from boggards to tengu interact with Mythos cults and entities."
 ---
 
 Many creatures of the Mythos can't or don't distinguish between the humanoid races. In most cases, cults of the Great Old Ones or the Outer Gods can't be considered traditional religions; they are typically transactional and related to status, recruiting folk for what they can offer, not who or what they are.

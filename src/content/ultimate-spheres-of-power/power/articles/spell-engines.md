@@ -2,6 +2,7 @@
 id: spell-engines
 name: Spell Engines [Wands]
 tags: []
+summary: "Ultimate Spheres of Power rules for spell-trigger wands and other shaped spell engines."
 ---
 
 Craft Spell Engine allows a creature to create spell-trigger items, known as spell engines, which casters can use as if they were their own sphere abilities. A creature must possess a spell engine's base sphere, or else must activate the spell engine through the Use Magic Device skill.

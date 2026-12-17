@@ -2,6 +2,7 @@
 id: horse-cr-6-mr-2
 name: Horse (CR 6/MR 2)
 tags: []
+summary: "Statblocks and special abilities for a CR 6/MR 2 mythic heavy war horse and related equine variants."
 ---
 
 This proud horse thunders across the grassy plain with fluid grace, wind tugging at its mane.

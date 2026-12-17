@@ -2,6 +2,7 @@
 id: mythic-spells-u-v
 name: Mythic Spells (U-V)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from U to V detailing enhanced effects and augmented mythic options."
 ---
 
 ## Unadulterated Loathing

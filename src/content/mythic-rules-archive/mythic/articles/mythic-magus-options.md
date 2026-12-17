@@ -2,6 +2,7 @@
 id: mythic-magus-options
 name: Mythic Magus Options
 tags: []
+summary: "Eighteen mythic class feature options for magi, upgrading arcane pool, spell combat, spellstrike, arcana, and armor training."
 ---
 
 The mythic magus is a cunning combatant and spectacular spellcaster.

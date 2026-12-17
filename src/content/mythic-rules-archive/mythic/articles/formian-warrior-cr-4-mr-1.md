@@ -2,6 +2,7 @@
 id: formian-warrior-cr-4-mr-1
 name: Formian, Warrior (CR 4/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 4/MR 1 mythic insectile monstrous humanoid with poison sting."
 ---
 
 Armored from head to toe in gleaming black-and-red chitin, this insectile warrior's tail ends in a wickedly barbed stinger.

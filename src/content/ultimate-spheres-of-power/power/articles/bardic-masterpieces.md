@@ -2,6 +2,7 @@
 id: bardic-masterpieces
 name: Bardic Masterpieces
 tags: []
+summary: "Ultimate Spheres of Power rules for trading magic talents for bardic masterpieces and new masterpiece options."
 ---
 
 Bardic masterpieces are special uses of the bardic performance ability, initially introduced in Ultimate Magic. Only bards or skalds can learn a bardic masterpiece (a skald can learn "sagas", which function nearly identically) and must meet the associated cost to learn it. Each bardic masterpiece has an effect, use, and action required. Bardic masterpieces are supernatural unless otherwise stated and an unwilling creature may attempt a Will save against the effects of a masterpiece (DC equal to 10 + 1/2 the bard's level + the bard's Charisma modifier).

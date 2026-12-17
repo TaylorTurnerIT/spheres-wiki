@@ -2,6 +2,7 @@
 id: viscera-utility-talents
 name: Viscera Utility Talents
 tags: []
+summary: "Utility wild talents for the viscera element, granting bone armor, adaptive skin, osteotomy tricks, and physical alterations."
 ---
 
 ## Adaptive Skin

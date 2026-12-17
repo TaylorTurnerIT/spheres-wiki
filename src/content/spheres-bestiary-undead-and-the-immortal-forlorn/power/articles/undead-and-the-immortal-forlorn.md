@@ -2,6 +2,7 @@
 id: undead-and-the-immortal-forlorn
 name: Undead And The Immortal Forlorn
 tags: []
+summary: "GM guidance, plot hooks, talent packages, and bestiary stat blocks for running Spheres-powered undead."
 ---
 
 ## The Gravecaller's Handbook

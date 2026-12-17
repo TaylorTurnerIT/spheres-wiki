@@ -2,6 +2,7 @@
 id: deadly-prankster
 name: Deadly Prankster (CR +3)
 tags: []
+summary: "Acquired CR +3 evil template for malicious tricksters with lethal practical-joke powers like Banana Peel."
 ---
 
 Practical jokes are often fun and amusing, and many enjoy the high and mighty suffering a lesson in humility via some clever and humorous jest. However, some pranks can go horribly wrong, or vicious and malevolent beings perform them with cruel and malicious intent, resulting in injury, mutilation, or even death. Those that find amusement in the suffering of others, whose practical jokes the fell powers of damnation notice often become what one calls a deadly prankster creature.

@@ -2,6 +2,7 @@
 id: witchfire-creature
 name: Witchfire Creature (CR +3)
 tags: []
+summary: "CR +3 evil incorporeal undead template raising vile female spellcasters wreathed in sickly green witchflame."
 ---
 
 The fell powers of undeath rejoice when an exceptionally vile female monstrosity dies (especially hags and witches), transforming these wicked crones into incorporeal undead known as witchfires. These ghostly creatures appear much as they did in life, although the grotesque undead energy that births them allows them to appear young and attractive if they wish and wreathes their insubstantial bodies in a powerful aura of sickly green flame, referred to as "witchflame" in local legends.

@@ -2,6 +2,7 @@
 id: savant-of-heart-and-mind
 name: Savant Of Heart And Mind (Archetype)
 tags: []
+summary: "Covers the savant of heart and mind truenamer archetype, specializing solely in the Codex of Heart and Mind."
 ---
 
 **Truemagic:** This works like the truenamer class feature of the same name, with the following exceptions.

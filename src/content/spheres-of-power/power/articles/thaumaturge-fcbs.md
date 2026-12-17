@@ -2,6 +2,7 @@
 id: thaumaturge-fcbs
 name: Thaumaturge Favored Class Options
 tags: []
+summary: "Original Spheres of Power racial favored class bonuses for the thaumaturge class."
 ---
 
 **Aasimar:** Increase the temporary hit points granted by Lingering Blessing by +1/2.

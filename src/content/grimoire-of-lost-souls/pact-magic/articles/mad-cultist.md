@@ -2,6 +2,7 @@
 id: mad-cultist
 name: Mad Cultist (Pactmaker Archetype)
 tags: []
+summary: "Pactmaker archetype restricted to one constellation that gains Furious Strike and barbarian-like rage toward favored enemies."
 ---
 
 **Furious Strike:** At 1st level, a mad cultist receives Furious Strike† as a bonus feat.

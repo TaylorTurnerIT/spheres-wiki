@@ -2,6 +2,7 @@
 id: herald-of-madness
 name: Herald Of Madness (Archetype)
 tags: []
+summary: "Covers the herald of madness ethermancer archetype, gaining eldritch gifts from beyond through pacts."
 ---
 
 **Class Skills:** A herald of madness adds Climb (Str), Fly (Dex), and Swim (Str) to his list of class skills, in addition to the normal ethermancer class skills.

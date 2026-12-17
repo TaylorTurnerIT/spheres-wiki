@@ -2,6 +2,7 @@
 id: unified-traditions
 name: "Unified Traditions"
 tags: []
+summary: "Pre-built hybrid martial and casting traditions like Arcane Archer, Spellsword, and Death Knight, plus customization rules."
 ---
 
 Casting traditions are a great way to customize a caster's history, style, and build. Martial traditions fulfill a similar role for martial characters. However, choosing one of each, particularly finding ones that combine well and aid in creating a unified character concept, can be a daunting task. To help with this process, we present to you a series of unified traditions, presented below.

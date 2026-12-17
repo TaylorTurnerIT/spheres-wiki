@@ -2,6 +2,7 @@
 id: raven-swarm-murder-of-crows-cr-4-mr-1
 name: Raven Swarm, Murder Of Crows (CR 4/MR 1)
 tags: []
+summary: "Stat block for a CR 4, MR 1 mythic animal swarm with eye rake, disperse, and expand abilities."
 ---
 
 A screeching cawing whirlwind of buffeting wings, clawing talons and pecking beaks.

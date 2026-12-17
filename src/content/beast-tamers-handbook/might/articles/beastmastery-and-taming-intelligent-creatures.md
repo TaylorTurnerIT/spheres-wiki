@@ -2,6 +2,7 @@
 id: "beastmastery-and-taming-intelligent-creatures"
 name: "Sphere-Specific Variant Rule: Beastmastery and Taming Intelligent Creatures"
 source: beast-tamers-handbook
+summary: "Optional legendary variant rule allowing Beastmastery practitioners to tame intelligent creatures as cohort-like allies."
 ---
 
 As a variant-rule to the Beastmastery sphere Mindless Mastery legendary talent, GMs may allow characters to “tame” other intelligent creatures to aid and assist them as companions.

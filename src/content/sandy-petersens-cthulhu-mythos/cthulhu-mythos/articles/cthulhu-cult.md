@@ -2,6 +2,7 @@
 id: cthulhu-cult
 name: Cthulhu Cult
 tags: []
+summary: "Coastal cult lore, member types, and cult gifts for followers seeking Great Cthulhu's awakening."
 ---
 
 The sole purpose of a Cthulhu cult is reverence for—and service to—Great Cthulhu and his siblings. Their goal is to provide sacrifices for abyssal monsters, keep the cult secret by murdering nosy outsiders, and ultimately to awaken Cthulhu when his time inevitably comes.

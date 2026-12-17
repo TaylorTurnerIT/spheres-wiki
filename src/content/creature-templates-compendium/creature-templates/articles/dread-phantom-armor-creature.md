@@ -2,6 +2,7 @@
 id: dread-phantom-armor-creature
 name: Dread Phantom Armor Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 evil template animating gifted armor worn by a traitor into deceptive undead constructs."
 ---
 
 Dread Phantom Armor arises only from the corpse of a trusted ally who murders his comrades in a sudden betrayal; the armor also must have been a gift from his former allies. Dread phantom armors appear as suits of animate armor, walking or floating of their own accord. Most dread phantom armors seek to fool, betray, or slaughter those foolish enough to don them or trust them, oftentimes disguising themselves as intelligent magical armor.

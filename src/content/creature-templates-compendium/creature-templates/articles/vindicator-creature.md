@@ -2,6 +2,7 @@
 id: vindicator-creature
 name: Vindicator Creature (CR +3)
 tags: []
+summary: "CR +3 acquired template for avenging spirits with regeneration, epic damage reduction, and acid immunity."
 ---
 
 Sometimes, rather than executing a creature, or simply killing it in battle, an enemy seeks to suck the marrow from its foe's bones, to grind its enemies' skulls to powder. Tear down their cities, blacken their sky, sow their ground with salt! Completely and utterly eradicate them! This kind of foe, rather than simply achieving victory, commits atrocities. It is from this defeat that sometimes the deities of retribution reincarnate an avenging spirit.

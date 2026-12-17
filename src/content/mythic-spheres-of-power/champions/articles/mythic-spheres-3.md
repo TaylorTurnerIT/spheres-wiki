@@ -2,6 +2,7 @@
 id: "mythic-spheres-3"
 name: "Mythic Spheres Prestige, Monster & Variant Rules"
 tags: []
+summary: "Mythic prestige class abilities, mythic feats, monster templates, and GM solutions for mythic play balance."
 ---
 
 ## Mythic Prestige Class Abilities

@@ -2,6 +2,7 @@
 id: pactsworn-pagan
 name: Pactsworn Pagan (Druid Archetype)
 tags: []
+summary: "Druid archetype that gains constellation-restricted pact magic binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A pactsworn pagan may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the pactsworn pagan must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A pactsworn pagan begins play having completed all four Knowledge Tasks for one 1stlevel spirit of her choice that belongs to her chosen constellation (see tunneled lore below).

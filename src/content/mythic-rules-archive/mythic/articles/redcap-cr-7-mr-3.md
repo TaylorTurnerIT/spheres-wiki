@@ -2,6 +2,7 @@
 id: redcap-cr-7-mr-3
 name: Redcap (CR 7/MR 3)
 tags: []
+summary: "Stat block for a CR 7, MR 3 mythic fey with fast healing, bleeding scythe attacks, and irreligious outrage."
 ---
 
 Like some miniscule, wicked old man, this snarling little humanoid wears metal boots and a blood-red pointed cap.

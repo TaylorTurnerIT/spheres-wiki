@@ -2,6 +2,7 @@
 id: pudding-dun-cr-9-mr-3
 name: Pudding, Dun (CR 9/MR 3)
 tags: []
+summary: "Stat block for a CR 9, MR 3 huge mythic burrowing ooze with split, acid slams, and grinding grit."
 ---
 
 **Mythic Dun Pudding (CR 9/MR 3)**

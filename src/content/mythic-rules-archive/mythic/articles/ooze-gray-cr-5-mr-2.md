@@ -2,6 +2,7 @@
 id: ooze-gray-cr-5-mr-2
 name: Ooze, Gray (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic ooze with absorptive camouflage, caustic trail, and rapid acid corrosion."
 ---
 
 **Mythic Gray Ooze (CR 5/MR 2)**

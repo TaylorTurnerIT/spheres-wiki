@@ -2,6 +2,7 @@
 id: pm-ki-powers
 name: Pact Magic Ki Powers
 tags: []
+summary: "Two unchained monk ki powers, Exorcising Palm and Banishing Palm, for breaking mental control and dismissing spirits."
 ---
 
 The following are new Ki Powers that can be selected by Unchained Monks.

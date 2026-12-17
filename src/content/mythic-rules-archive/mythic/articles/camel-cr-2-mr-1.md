@@ -2,6 +2,7 @@
 id: camel-cr-2-mr-1
 name: Camel (CR 2/MR 1)
 tags: []
+summary: "Statblock and desert survival abilities for a CR 2/MR 1 mythic Large herd animal with spitting attacks."
 ---
 
 **Mythic Camel (CR 2/MR 1)**

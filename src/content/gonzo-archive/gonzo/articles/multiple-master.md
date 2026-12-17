@@ -2,6 +2,7 @@
 id: multiple-master
 name: Multiple Master
 tags: []
+summary: "Full d8 martial base class specializing in battlefield control through temporary clones, unity talents, and mirror tricks."
 ---
 
 The multiple master is a combination of warrior and stage magician, creating temporary duplicates of himself and using numbers to turn the tide to his advantage.

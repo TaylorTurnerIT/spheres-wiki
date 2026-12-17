@@ -2,6 +2,7 @@
 id: mythic-item-creation-feats
 name: Mythic Item Creation Feats
 tags: []
+summary: "Ten mythic item creation feats accelerating crafting speed and expanding limits for potions, constructs, arms, and wondrous items."
 ---
 
 ## Brew Potion (Item Creation, Mythic)

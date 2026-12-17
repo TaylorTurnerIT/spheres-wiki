@@ -2,6 +2,7 @@
 id: pm-witch-options
 name: Pact Magic Witch Options
 tags: []
+summary: "Pact-magic witch hexes, major and grand hexes, and occult patrons for spirit-aligned witches."
 ---
 
 ## Hexes

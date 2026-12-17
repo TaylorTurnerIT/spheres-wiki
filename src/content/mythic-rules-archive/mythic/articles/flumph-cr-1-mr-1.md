@@ -2,6 +2,7 @@
 id: flumph-cr-1-mr-1
 name: Flumph (CR 1/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 1/MR 1 mythic lawful good floating aberration with acid spikes."
 ---
 
 This pale, jellyfish-like creature floats gently in the air, two long eyestalks extending from either side of its puckered mouth.

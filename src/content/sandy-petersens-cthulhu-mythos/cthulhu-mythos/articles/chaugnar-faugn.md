@@ -2,6 +2,7 @@
 id: chaugnar-faugn
 name: Chaugnar Faugn
 tags: []
+summary: "Staged Elder Influence, cult details, and CR 19 avatar stats for the Great Old One of blood and patience."
 ---
 
 ## Chaugnar Faugn

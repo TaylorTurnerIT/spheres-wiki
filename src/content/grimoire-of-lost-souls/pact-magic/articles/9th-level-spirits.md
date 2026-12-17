@@ -2,6 +2,7 @@
 id: 9th-level-spirits
 name: 9th Level Spirits
 tags: []
+summary: "Summoning rules, granted abilities, signs, and vestigial bonds for three 9th-level pact spirits."
 ---
 
 ## Alabaster: Timeless Tester

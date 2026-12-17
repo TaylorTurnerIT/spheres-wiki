@@ -2,6 +2,7 @@
 id: poker-card-equivalence-table
 name: Poker Card Equivalence Table
 tags: []
+summary: "Maps standard poker deck cards across suits and jokers to cartomancy portent equivalents."
 ---
 
 ## Table: Hearts Equivalence

@@ -62,4 +62,5 @@ sphereDrawbacks:
 boons: []
 notes:
   - "+1 spell point per level gained in casting classes."
+summary: "Uses Int with 1-minute extended casting, materials, and 23 brew or narrowing sphere drawbacks for potion-style casting, gaining +1 SP per casting level."
 ---

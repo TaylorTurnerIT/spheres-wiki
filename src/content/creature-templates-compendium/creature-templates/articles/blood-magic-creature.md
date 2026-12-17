@@ -2,6 +2,7 @@
 id: blood-magic-creature
 name: Blood Magic Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 evil template granting blood-fueled regeneration and four new blood magic spells."
 ---
 
 Bloodletting is binding, symbolic, magical, and disturbing even more so in a world of high fantasy. Blood may be a symbolic sacrifice, or the draining of life force can feed fell eldritch powers. Some forms of blood depending on the world and even the region within that world can be more powerful than other forms of blood. Common types are sorcerous blood, royal blood, the blood of a special lineage, dragon's blood, unicorn's blood, a innocent child's blood, or the blood of virgin. Those who make use of this power and become corrupted by it are sometimes transformed into a blood magic creature, their coloring quickly taking on a reddish tone.

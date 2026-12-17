@@ -2,6 +2,7 @@
 id: goblin-battle-clown
 name: Goblin Battle Clown (Rogue Archetype)
 tags: []
+summary: "Non-good goblinoid rogue archetype using terrifying clown makeup and Intimidate to enable sneak attacks."
 ---
 
 **Requirements:**

@@ -2,6 +2,7 @@
 id: breakdancer-vmc
 name: Breakdancer VMC
 tags: []
+summary: "Defines variant multiclassing progression for the breakdancer, granting scores, rhythm, and breakdancer talents."
 ---
 
 A character who selects Breakdancer as his secondary class gains the following secondary class features.

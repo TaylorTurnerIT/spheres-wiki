@@ -2,6 +2,7 @@
 id: faerie-dragon-cr-3-mr-1
 name: Faerie Dragon (CR 3/MR 1)
 tags: []
+summary: "Statblock and spellcasting for a CR 3/MR 1 mythic Tiny winged dragon with euphoria breath."
 ---
 
 A pair of brightly colored butterfly wings sprouts from the back of this miniature dragon.

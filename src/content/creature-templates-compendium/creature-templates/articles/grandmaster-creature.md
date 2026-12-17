@@ -2,6 +2,7 @@
 id: grandmaster-creature
 name: Grandmaster Creature (CR +4)
 tags: []
+summary: "Acquired CR +4 template creating a destined rival mastermind who assembles a cabal against heroes."
 ---
 
 A rare few creatures embrace the ethos of competition and rivalry to such an extent that the divine powers of the multiverse respond. These forces conspire to place this "grandmaster" in opposition to a destined group of heroes. It gains the ability to assemble a group of villains or rivals to oppose a group of designated champions. This group does not necessarily mirror the heroes; in fact, many grandmasters and their opposing forces are in place even before the fellowship of heroes is. Grandmasters can change the membership of their assembled force, if they quit or are captured/killed, but the assembled cabal cannot change who the grandmaster is. Most grandmasters have an inner circle of minions to do their bidding and often lead armies as well. Grandmasters can be difficult to distinguish from other creatures unless they chose to identify themselves.

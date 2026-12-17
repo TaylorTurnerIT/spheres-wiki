@@ -2,6 +2,7 @@
 id: bakemono
 name: Bakemono
 tags: []
+summary: "Racial lore, traits, and paragon class levels for the bakemono, a shapeshifting goblinoid race that eats metals."
 ---
 
 The word "bakemono" means "a changed thing", something gone beyond its natural state into a perversion. These small goblinoids have the latent capacity to become shapeshifters. Their penchant for mischief is legendary, especially where it concerns technology and magic items. They avidly collect magic items and they have a love/hate relationship with mechanical things. The individual bakemono's clan and his or her current appetite indicate if they try to sabotage machines or if they become inventors and tinkerers of machinery themselves.

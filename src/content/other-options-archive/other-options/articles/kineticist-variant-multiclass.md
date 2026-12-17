@@ -2,6 +2,7 @@
 id: kineticist-variant-multiclass
 name: Kineticist Variant Multiclass
 tags: []
+summary: "Variant multiclassing rules allowing characters to trade five level-based feats for secondary kineticist class features."
 ---
 
 This optional system allows a character to trade out half their feats in order to gain the benefits of a secondary class. These rules enable characters to gain many of the benefits of multiclassing without sacrificing advancement in their primary classes, and creates opportunities to explore novel character concepts, such as a barbarian whose rage stems from being afflicted by the gods with an oracle's curse and revelations. Under the standard rules, multiclassing can lead to a wide disparity in character ability. With this system, each character can choose a secondary class at 1st level that they train in throughout their career, without giving up levels in their primary class. Once selected, this choice is permanent (though if using the retraining rules, the secondary class can be retrained by paying half the cost of retraining all their class levels).

@@ -2,6 +2,7 @@
 id: jigsaw-man-cr-12-mr-5
 name: Jigsaw Man (CR 12/MR 5)
 tags: []
+summary: "Statblock and special abilities for a CR 12/MR 5 mythic floating-limb undead with severing sawblade."
 ---
 
 This humanoid's dismembered limbs and head float independently from its emaciated, rotting body. It fingers a cruel, sawblade while surveying you with empty eye sockets oozing bright scarlet tears.

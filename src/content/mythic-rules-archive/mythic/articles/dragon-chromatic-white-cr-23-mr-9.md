@@ -2,6 +2,7 @@
 id: dragon-chromatic-white-cr-23-mr-9
 name: Dragon, Chromatic (White) (CR 23/MR 9)
 tags: []
+summary: "Statblock and special abilities for a CR 23/MR 9 giant mythic great wyrm white dragon with cold breath."
 ---
 
 This dragon's scales are a frosty white. Its head is crowned with slender horns, with a thin membrane stretched between them.

@@ -2,6 +2,7 @@
 id: pm-cavalier-orders
 name: Pact Magic Cavalier Orders
 tags: []
+summary: "Three cavalier orders dedicated to secret societies, occult investigation, or planar guardianship."
 ---
 
 ## Order of the Company

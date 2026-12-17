@@ -2,6 +2,7 @@
 id: title-veils
 name: Title Veils
 tags: []
+summary: "Descriptions of rajah Title veils, including The Demiurge, that bestow akashic effects on allies and rulers."
 ---
 
 ##### The Demiurge

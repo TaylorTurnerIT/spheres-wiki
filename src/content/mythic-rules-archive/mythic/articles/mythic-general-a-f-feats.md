@@ -2,6 +2,7 @@
 id: mythic-general-a-f-feats
 name: Mythic General (A-F) Feats
 tags: []
+summary: "Alphabetical collection of mythic general feats from A to F covering monster abilities, revelations, traits, and movement."
 ---
 
 ## Ability Focus (Mythic)

@@ -2,6 +2,7 @@
 id: hag-night-cr-11-mr-4
 name: Hag, Night (CR 11/MR 4)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 11/MR 4 mythic evil outsider with dream haunting."
 ---
 
 Grisly fetishes and the rags of once fine clothes hang off the corpse-thin frame of this horrifying, sharp-fanged crone.

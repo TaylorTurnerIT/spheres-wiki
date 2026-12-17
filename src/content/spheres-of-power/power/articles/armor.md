@@ -2,6 +2,7 @@
 id: "armor"
 name: "Armor"
 tags: []
+summary: "Original Spheres of Power armor options, featuring light dancing scarves that grant AC when moving."
 ---
 
 ## New Armor

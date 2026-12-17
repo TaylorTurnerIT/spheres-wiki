@@ -2,6 +2,7 @@
 id: the-mind-mage
 name: The Mind Mage
 tags: []
+summary: "Sample 1st-level human eliciter build focused on Mind sphere enchantments and Telekinesis."
 ---
 
 **The Mind Mage**

@@ -2,6 +2,7 @@
 id: ooze-brain-cr-9-mr-3
 name: Ooze, Brain (CR 9/MR 3)
 tags: []
+summary: "Stat block for a CR 9, MR 3 mythic flying ooze with psychic noise aura, brain drain, and charm or dominate abilities."
 ---
 
 **Mythic Brain Ooze (CR 9/MR 3)**

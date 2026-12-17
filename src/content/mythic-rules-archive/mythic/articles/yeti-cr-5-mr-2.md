@@ -2,6 +2,7 @@
 id: yeti-cr-5-mr-2
 name: Yeti (CR 5/MR 2)
 tags: []
+summary: "Mythic stat block and cold-based special attacks for a CR 5, MR 2 monstrous humanoid."
 ---
 
 **Mythic Yeti (CR 5/MR 2)**

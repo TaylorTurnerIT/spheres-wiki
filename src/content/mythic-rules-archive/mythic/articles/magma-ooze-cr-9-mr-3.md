@@ -2,6 +2,7 @@
 id: magma-ooze-cr-9-mr-3
 name: Magma Ooze (CR 9/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 9/MR 3 mythic Large molten rock ooze with lava bombs."
 ---
 
 This seething mass of bubbling molten rock churns and moves of its own hungry accord.

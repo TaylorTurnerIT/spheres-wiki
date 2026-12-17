@@ -2,6 +2,7 @@
 id: classic-portents
 name: Classic Portents
 tags: []
+summary: "Catalogs least, lesser, and greater portents for the classic cartomancy deck, offering buffs, penalties, and rerolls."
 ---
 
 ## Classic Deck Summaries

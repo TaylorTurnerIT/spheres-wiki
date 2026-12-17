@@ -2,6 +2,7 @@
 id: pactsworn-champion
 name: Pactsworn Champion (Paladin Archetype)
 tags: []
+summary: "Paladin archetype protecting binder communities with pact magic binding up to 6th-level spirits."
 ---
 
 Pactsworn champions are found serving binder communities by protecting their secrets and their citizens from harm.

@@ -2,6 +2,7 @@
 id: dog-cr-1-mr-1
 name: Dog (CR 1/MR 1)
 tags: []
+summary: "Statblocks and special abilities for a CR 1/MR 1 mythic riding dog and a CR 5/MR 2 advanced riding dog."
 ---
 
 This burly dog is fitted with a small saddle. A low, menacing growl rumbles up from its chest.

@@ -2,6 +2,7 @@
 id: crassodov-cr-5-mr-2
 name: Crassodov (CR 5/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 5/MR 2 mythic lupine monstrous humanoid warrior wielding a greataxe."
 ---
 
 This lean lupine humanoid rises from a crouch on back-bending knees up to a towering height, its white fur flecked with foam and old blood and its armor hammered into anguished faces. It hefts a great axe with accustomed ease.

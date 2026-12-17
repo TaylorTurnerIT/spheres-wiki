@@ -2,6 +2,7 @@
 id: deep-one-bloodline
 name: Deep One Bloodline
 tags: []
+summary: "Sorcerer bloodline granting aquatic adaptations, bonus spells, and distorted-time defensive powers."
 ---
 
 One of your ancestors was a deep one. While many of your family have disappeared mysteriously in their old age, your fate might yet be different.

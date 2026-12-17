@@ -2,6 +2,7 @@
 id: "mythic-spheres-2"
 name: "Mythic Spheres Class Features (Part 1 of 3)"
 tags: []
+summary: "First part of mythic class features covering universal options plus classes from Advisor through Elementalist."
 ---
 
 > This reference is split across 3 parts: **Part 1** | [Part 2](@article:mythic-spheres-2-part-2) | [Part 3](@article:mythic-spheres-2-part-3).

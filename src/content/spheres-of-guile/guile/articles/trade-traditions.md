@@ -2,6 +2,7 @@
 id: trade-traditions
 name: "Trade Traditions"
 tags: []
+summary: "Rules for trade traditions that replace class skills with specialized skill talents, plus creation rules and samples."
 ---
 
 Like your character's class or race, you choose their trade tradition at character creation. A trade tradition represents the character's background, practice, and training at a variety of tasks. Trade traditions allow you to exchange the usual class skills of a class for a more limited and specialized set of class skills and one or two other skill talents.

@@ -2,6 +2,7 @@
 id: 4th-level-spirits
 name: 4th Level Spirits
 tags: []
+summary: "Summoning rules, granted abilities, signs, and vestigial bonds for three 4th-level pact spirits."
 ---
 
 ## Anajira: Prideless King

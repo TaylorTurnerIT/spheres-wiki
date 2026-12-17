@@ -2,6 +2,7 @@
 id: pm-rage-powers
 name: Pact Magic Rage Powers
 tags: []
+summary: "Totem and mettle rage powers for barbarians channeling astral, celestial, eldritch, genie, and skull spirits."
 ---
 
 Any barbarian meeting the prerequisites can take the following new rage powers. Totem rage powers grant powers in a theme. A barbarian cannot select from more than one group of totem rage powers.

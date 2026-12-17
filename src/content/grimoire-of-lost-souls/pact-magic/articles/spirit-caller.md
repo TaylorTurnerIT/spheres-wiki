@@ -2,6 +2,7 @@
 id: spirit-caller
 name: Spirit Caller (Summoner Archetype)
 tags: []
+summary: "Summoner archetype that gains constellation-restricted pact magic binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A spirit caller may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the spirit caller must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A spirit caller begins play having completed all four Knowledge Tasks for one 1st-level spirit of his choice that belongs to one of his chosen constellations (see tunneled summoning below).

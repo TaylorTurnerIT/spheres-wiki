@@ -2,6 +2,7 @@
 id: orator
 name: Orator (Archetype)
 tags: []
+summary: "Covers the orator truenamer archetype, gaining social skills and truenaming bonuses when sharing a target's language."
 ---
 
 **Skills:** An orator loses Appraise (Int), Knowledge (arcana) (Int), Knowledge (planes) (Int), and Use Magic Device (Cha) as class skills; instead, he gains Bluff (Cha), Diplomacy (Cha), Knowledge (local) (Int), Knowledge (nobility) (Int), and Sense Motive (Wis) as class skills.

@@ -2,6 +2,7 @@
 id: void-utility-talents
 name: Void Utility Talents
 tags: []
+summary: "Utility wild talents for the void element, featuring healing-suppressing atrophy fields, ash auras, and dimensional rips."
 ---
 
 ## Atrophy Field

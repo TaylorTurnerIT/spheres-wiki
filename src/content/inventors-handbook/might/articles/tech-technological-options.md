@@ -2,6 +2,7 @@
 id: tech-technological-options
 name: Technological Options
 tags: []
+summary: "Rules for creating and installing artificial intelligence in gadgets and constructs, plus technological procedures."
 ---
 
 ## Artificial Intelligence

@@ -2,6 +2,7 @@
 id: byatis-the-serpent-bearded
 name: Byatis the Serpent-Bearded
 tags: []
+summary: "Staged Elder Influence, cult profile, and CR 21 avatar stats for the Great Old One of forgetfulness."
 ---
 
 ## Byatis the Serpent-Bearded

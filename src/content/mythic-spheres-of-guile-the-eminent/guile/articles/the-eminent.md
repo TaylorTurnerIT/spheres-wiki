@@ -2,6 +2,7 @@
 id: "the-eminent"
 name: "The Eminent Mythic Path"
 tags: []
+summary: "Mythic path for skill-focused characters and guile champions offering first-, third-, and sixth-tier path abilities."
 ---
 
 Through a mixture of excellence and fate, the Eminent are given the opportunity to seize the reins of history. Their knowledge of the world couples with keen deduction and powerful influence to guide events as a scholar, saboteur, or luminary. The words and actions of an Eminent can ripple across the battlefield and greater world, shifting success and failure through a thousand factors.

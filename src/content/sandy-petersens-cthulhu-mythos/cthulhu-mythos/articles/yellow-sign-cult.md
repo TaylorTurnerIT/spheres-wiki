@@ -2,6 +2,7 @@
 id: yellow-sign-cult
 name: Yellow Sign Cult
 tags: []
+summary: "Cult structure and patronage gifts for artistic sociopaths serving the King in Yellow."
 ---
 
 Cultists of the Yellow Sign tend to have an artistic temperament, and to view their horrible master, the King in Yellow, as the ultimate performance artist. They see the destruction and havoc he wreaks as a great display, and in a sense, they are absolutely correct. Of course, only the cultists are fully able to appreciate the king's creativity.

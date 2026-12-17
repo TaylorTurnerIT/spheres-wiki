@@ -2,6 +2,7 @@
 id: sakathan-cr-15-mr-6
 name: Sakathan (CR 15/MR 6)
 tags: []
+summary: "Stat block for a CR 15, MR 6 mythic reptilian undead with energy drain, blood drain, and infernal regalia."
 ---
 
 This tall, green-scaled humanoid is crowned with a spired diadem of gold and emeralds. Its glittering red eyes are full of menace. Golden bracers encircle its wrists and it hefts a massive trident in its clawed hands.

@@ -2,6 +2,7 @@
 id: sprite-cr-1-mr-1
 name: Sprite (CR 1/MR 1)
 tags: []
+summary: "Stat block for a CR 1, MR 1 diminutive mythic fey with blinding burst and color spray."
 ---
 
 This lithe, diminutive creature looks like a humanoid with wispy, moth-like wings and long, thin ears.

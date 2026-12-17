@@ -2,6 +2,7 @@
 id: "card-casting-variants"
 name: "Card Casting Variants"
 tags: []
+summary: "Optional rules for applying Card Casting decks to Combat Stamina pools and Vancian spellcasting."
 ---
 
 Presented below are numerous options for using Card Casting outside of Spheres of Power.

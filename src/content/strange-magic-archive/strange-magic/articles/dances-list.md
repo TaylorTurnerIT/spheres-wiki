@@ -2,6 +2,7 @@
 id: dances-list
 name: Dances List
 tags: []
+summary: "Catalogs passive and active dances across elemental and primal themes for primordial dancers."
 ---
 
 The following are dances that can be selected by Primordial Dancers.

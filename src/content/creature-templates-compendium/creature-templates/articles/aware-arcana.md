@@ -2,6 +2,7 @@
 id: aware-arcana
 name: Aware Arcana (CR Varies)
 tags: []
+summary: "Construct template applied directly to spells, creating Diminutive living spell sentinels with ray attacks."
 ---
 
 Known as prized sentinels for capable spellcasters, Aware Arcana require no sustenance and function until destroyed. They need nothing material and understand simple directions. Aware Arcana often collect small items such as coins, daggers, etc., for no discernible reason. They appear as giant ioun stones, slowly sifting through a variety of angular forms, radiating an eerie emerald inner candle light.

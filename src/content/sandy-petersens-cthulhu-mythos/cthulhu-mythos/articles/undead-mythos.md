@@ -2,6 +2,7 @@
 id: undead-mythos
 name: Undead, Mythos
 tags: []
+summary: "Template guidelines for creating Mythos undead and a CR 12 Deathless Sorcerer stat block."
 ---
 
 ## Deathless Sorcerer (CR 12)

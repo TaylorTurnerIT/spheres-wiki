@@ -2,6 +2,7 @@
 id: veil-list-and-descriptions
 name: Veil List And Descriptions
 tags: []
+summary: "Master index of akashic veils organized by chakra slot, with full veil descriptions and BAB FAQ notes."
 ---
 
 ## List of Veils

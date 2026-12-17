@@ -2,6 +2,7 @@
 id: cerebric-fungus-cr-4-mr-1
 name: Cerebric Fungus (CR 4/MR 1)
 tags: []
+summary: "Statblock and mind-affecting abilities for a CR 4/MR 1 mythic plant with star-shriek and unsettling aura."
 ---
 
 **Mythic Cerebric Fungus (CR 4/MR 1)**

@@ -2,6 +2,7 @@
 id: "drs-traits"
 name: "Traits (DRS)"
 tags: []
+summary: "Magic, region, and social character traits from Polished Spheres books supporting augments and the Dark sphere."
 ---
 
 This section contains traits printed in DRS content, such as Polished Spheres and other books. These traits are in addition to the ones normally available (see traits).

@@ -2,6 +2,7 @@
 id: mythic-spells-y-z
 name: Mythic Spells (Y-Z)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from Y to Z detailing enhanced effects and augmented mythic options."
 ---
 
 ## Yarila's Bounty

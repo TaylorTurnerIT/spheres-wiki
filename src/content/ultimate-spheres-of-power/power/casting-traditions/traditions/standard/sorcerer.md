@@ -13,4 +13,5 @@ sphereDrawbacks: []
 boons: []
 notes:
   - "+1 spell point per odd level in casting classes."
+summary: "Uses Cha with verbal and double somatic components for arcane casting, gaining +1 SP per odd casting level."
 ---

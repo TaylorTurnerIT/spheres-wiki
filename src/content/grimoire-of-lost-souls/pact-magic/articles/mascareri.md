@@ -2,6 +2,7 @@
 id: mascareri
 name: Mascareri (Prestige Class)
 tags: []
+summary: "Mask-crafting prestige class for spirit binders that grants a mask pool, corpse masks, and expanded spirit designs."
 ---
 
 Mascareri are experts in the art of crafting masks - whether it's for plays or funerals, or even as a way of deepening their connection to spirits, there are few masks they can't show the world.

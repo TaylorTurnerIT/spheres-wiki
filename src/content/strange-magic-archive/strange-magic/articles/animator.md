@@ -2,6 +2,7 @@
 id: animator
 name: Animator
 tags: []
+summary: "Details the animator runesmith archetype, which inscribes runes to animate objects with customizable construction points."
 ---
 
 **Wiki Note:** Unlike the other Runesmith archetypes, this archetype was published in *Runesmithing Expanded: The Animator Archetype* as an expansion to the system.

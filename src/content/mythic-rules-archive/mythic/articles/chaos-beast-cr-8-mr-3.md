@@ -2,6 +2,7 @@
 id: chaos-beast-cr-8-mr-3
 name: Chaos Beast (CR 8/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 8/MR 3 mythic chaotic outsider that inflicts corporeal instability."
 ---
 
 This thing is a horrid mass of barbed tentacles, glaring eyes, and gnashing teeth, twisting upon itself and reshaping into new forms.

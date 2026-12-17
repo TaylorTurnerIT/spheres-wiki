@@ -2,6 +2,7 @@
 id: champion-path-abilities
 name: Champion Path Abilities
 tags: []
+summary: "Collection of 1st-tier, 3rd-tier, and 6th-tier path abilities for mythic heroes following the Champion path."
 ---
 
 The following are new path abilities that can be chosen by mythic heroes following the path of the Champion.

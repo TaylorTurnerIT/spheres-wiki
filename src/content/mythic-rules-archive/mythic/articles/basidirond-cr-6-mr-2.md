@@ -2,6 +2,7 @@
 id: basidirond-cr-6-mr-2
 name: Basidirond (CR 6/MR 2)
 tags: []
+summary: "Mythic CR 6 medium plant stat block featuring hallucination cloud, poisonous blood, entrap, and sweet nectar."
 ---
 
 **Mythic Basidirond (CR 6/MR 2)**

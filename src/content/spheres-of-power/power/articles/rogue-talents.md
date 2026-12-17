@@ -2,6 +2,7 @@
 id: "rogue-talents"
 name: "Rogue Talents"
 tags: []
+summary: "Original Spheres of Power rogue talents supporting War mandates, stealth casting, and sphere talents."
 ---
 
 ##### A Pact Made in Shadows (Su) (Requires Rogue 10)

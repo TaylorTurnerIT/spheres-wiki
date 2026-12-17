@@ -2,6 +2,7 @@
 id: tiger-cr-10-mr-4
 name: Tiger (CR 10/MR 4)
 tags: []
+summary: "Stat block for a CR 10, MR 4 mythic dire tiger with pounce, rake, evasion, and tear limb."
 ---
 
 This large tiger grumbles a warning as it crouches. Two saber-like fangs jut downward from its powerful jaws.

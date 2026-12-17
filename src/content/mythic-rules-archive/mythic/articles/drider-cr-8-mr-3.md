@@ -2,6 +2,7 @@
 id: drider-cr-8-mr-3
 name: Drider (CR 8/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 8/MR 3 mythic Large drow-spider aberration with webs."
 ---
 
 The dry rasping of spidery legs brings this hideous monstrosity into view—a nightmarish, centaurian fusion of drow and spider.

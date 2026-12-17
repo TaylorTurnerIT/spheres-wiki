@@ -2,6 +2,7 @@
 id: nightmare-cr-6-mr-2
 name: Nightmare (CR 6/MR 2)
 tags: []
+summary: "Stat block for a CR 6, MR 2 mythic evil outsider steed with flaming hooves, dream smoke, trample, and plane shift."
 ---
 
 This eerie horse-like creature's skin is an inky blackness. Fire spurts from its hair and nostrils, and its hooves spray sparks.

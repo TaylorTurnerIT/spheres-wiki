@@ -2,6 +2,7 @@
 id: order-of-the-scion
 name: Order Of The Scion (Cavalier Order)
 tags: []
+summary: "Cavalier order devoted to preserving elemental balance through daily rituals and protective challenges."
 ---
 
 A caste of cavaliers that exist to keep the world in balance, individuals of the order of the scion revere the power bestowed upon beings of the Material Plane from other planes. Although individual cavaliers of this order focus on certain elemental abilities, the order's ultimate goal isn't the domination of one element over the others, but rather to keep them on equal standing with one another.

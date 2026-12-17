@@ -2,6 +2,7 @@
 id: "alternate-racial-traits"
 name: "Alternate Racial Traits"
 tags: []
+summary: "Original Spheres of Power alternate racial traits granting sphere training across core and featured races."
 ---
 
 ## Any Race

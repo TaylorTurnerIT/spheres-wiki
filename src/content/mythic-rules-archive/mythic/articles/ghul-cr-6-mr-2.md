@@ -2,6 +2,7 @@
 id: ghul-cr-6-mr-2
 name: Ghul (CR 6/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 6/MR 2 mythic shapechanging undead with cursed claws."
 ---
 
 **Mythic Ghul (CR 6/MR 2)**

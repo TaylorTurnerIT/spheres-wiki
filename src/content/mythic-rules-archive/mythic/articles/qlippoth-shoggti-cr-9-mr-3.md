@@ -2,6 +2,7 @@
 id: qlippoth-shoggti-cr-9-mr-3
 name: Qlippoth, Shoggti (CR 9/MR 3)
 tags: []
+summary: "Stat block for a CR 9, MR 3 mythic qlippoth outsider with braincloud, mind wrack, and mental subjugation."
 ---
 
 **Qlippoth, Mythic Shoggti (CR 9/ MR 3)**

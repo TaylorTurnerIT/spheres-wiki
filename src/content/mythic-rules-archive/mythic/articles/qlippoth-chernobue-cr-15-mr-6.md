@@ -2,6 +2,7 @@
 id: qlippoth-chernobue-cr-15-mr-6
 name: Qlippoth, Chernobue (CR 15/MR 6)
 tags: []
+summary: "Stat block for a CR 15, MR 6 mythic qlippoth outsider with misery aura, poisonous blood, and mythic spell-like abilities."
 ---
 
 **Qlippoth, Mythic Chernobue (CR 15/MR 6)**

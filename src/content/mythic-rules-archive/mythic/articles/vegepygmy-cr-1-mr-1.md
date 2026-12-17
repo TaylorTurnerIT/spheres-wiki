@@ -2,6 +2,7 @@
 id: vegepygmy-cr-1-mr-1
 name: Vegepygmy (CR 1/MR 1)
 tags: []
+summary: "Stat block for a CR 1, MR 1 small mythic plant humanoid with greensight, blowgun poison, and fungal synthesis."
 ---
 
 Short, thin, and muddy green and russet red, this small humanoid wields a spear. Tendrils of fungus dangle from its arms, midsection, and legs.

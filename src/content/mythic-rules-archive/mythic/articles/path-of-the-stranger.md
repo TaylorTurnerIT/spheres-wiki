@@ -2,6 +2,7 @@
 id: path-of-the-stranger
 name: Path Of The Stranger
 tags: []
+summary: "Mythic hero path for scouts and enigmatic wanderers with stranger maneuvers, evasion, and tiered path abilities."
 ---
 
 The following is a new path that can be chosen by heroes who have ascended to mythic power.

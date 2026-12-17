@@ -2,6 +2,7 @@
 id: the-bear-caller
 name: The Bear Caller
 tags: []
+summary: "Sample 1st-level human incanter build focused on Conjuration summoning, with growth and adjustment notes."
 ---
 
 ~~The Bear Caller is a first-level sample character for Spheres of Power, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below.~~

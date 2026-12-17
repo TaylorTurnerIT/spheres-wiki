@@ -3,6 +3,7 @@ id: "wild-magic-divination"
 name: "Divination Wild Magic Table"
 tags: 
   - "wild-magic"
+summary: "Provides a d100 table of random wild magic outcomes triggered by Divination sphere effects."
 ---
 
 Roll **1d100** on the table below when a wild magic event is triggered by a [Divination sphere](@sphere:divination) effect. See [Wild Magic](@article:wild-magic) for complete wild magic rules.

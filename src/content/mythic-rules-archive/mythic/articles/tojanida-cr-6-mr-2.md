@@ -2,6 +2,7 @@
 id: tojanida-cr-6-mr-2
 name: Tojanida (CR 6/MR 2)
 tags: []
+summary: "Stat block for a CR 6, MR 2 mythic water outsider with all-around vision, ink cloud, and deadly stain."
 ---
 
 **Mythic Tojanida (CR 6/MR 2)**

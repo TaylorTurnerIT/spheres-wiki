@@ -2,6 +2,7 @@
 id: dark-young
 name: Dark Young
 tags: []
+summary: "Stat blocks for adolescent (CR 7), adult (CR 11), and mature (CR 15) aberrations serving Shub-Niggurath."
 ---
 
 ## Dark Young, Adolescent (CR 7)

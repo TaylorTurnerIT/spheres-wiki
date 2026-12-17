@@ -2,6 +2,7 @@
 id: seugathi-cr-7-mr-3
 name: Seugathi (CR 7/MR 3)
 tags: []
+summary: "Stat block for a CR 7, MR 3 mythic aberration with madness aura, infectious insanity, and acid breath weapon."
 ---
 
 This worm-like monster has a hideous face of eyes and hooked jaws. It wields a wand and a sword in its twin tentacle tails.

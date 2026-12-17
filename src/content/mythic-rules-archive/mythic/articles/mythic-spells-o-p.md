@@ -2,6 +2,7 @@
 id: mythic-spells-o-p
 name: Mythic Spells (O-P)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from O to P detailing enhanced effects and augmented mythic options."
 ---
 
 ## Oath Of Peace

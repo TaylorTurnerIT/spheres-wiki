@@ -2,6 +2,7 @@
 id: mythic-shadow-assassin-options
 name: Mythic Shadow Assassin Options
 tags: []
+summary: "Nine mythic class feature options for the shadow assassin class, enhancing shadowmeld, deadly focus, evasion, and talents."
 ---
 
 The shadow assassin class can be located in The Genius Guide to the Shadow Assassin, from Rogue Genius Games and can also be found on d20pfsrd.com. Its mythic class features are included here as the result of popular voting among patrons of the project.

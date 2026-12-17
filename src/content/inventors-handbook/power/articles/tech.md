@@ -3,6 +3,7 @@ id: "tech"
 name: "Tech"
 edition: "original"
 tags: []
+summary: "Overview of the Tech sphere, covering charge pools, gadgets, drones, routines, crafting, and talent categories."
 ---
 
 Training in the Tech sphere teaches you how to quickly and efficiently use devices to build drones, gadgets, and grafts.

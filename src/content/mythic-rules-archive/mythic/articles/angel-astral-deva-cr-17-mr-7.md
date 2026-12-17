@@ -2,6 +2,7 @@
 id: angel-astral-deva-cr-17-mr-7
 name: Angel, Astral Deva (CR 17/MR 7)
 tags: []
+summary: "Mythic CR 17 good angel outsider stat block with dual initiative, faithful haven, and empyreal litany."
 ---
 
 This tall, human-like creature has feathery wings and a gentle inner radiance that makes it difficult to look directly at her.

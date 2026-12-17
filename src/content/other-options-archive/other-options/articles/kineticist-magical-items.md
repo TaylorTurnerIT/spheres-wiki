@@ -2,6 +2,7 @@
 id: kineticist-magical-items
 name: Kineticist Magical Items
 tags: []
+summary: "Magic weapons, armor qualities, wondrous items, and artifacts tailored for kineticist blasts and burn."
 ---
 
 The following are new magical items that are useful for Kineticists.

@@ -2,6 +2,7 @@
 id: nihilicist
 name: Nihilicist (Kineticist Archetype)
 tags: []
+summary: "Neutral-aligned kineticist archetype that rejects all standard elements to wield empty and zero blasts of pure nothingness."
 ---
 
 Sometimes a kineticist's powers come from a source so obscure that they never find the very matter they were born to manipulate. Rather than waste their lives seeking out whatever impossibly rare substance they were meant to manipulate, they simply use… nothing. Some find this nothingness a place of calm in their minds, while for others this emptiness serves only to echo screams of psychological trauma.

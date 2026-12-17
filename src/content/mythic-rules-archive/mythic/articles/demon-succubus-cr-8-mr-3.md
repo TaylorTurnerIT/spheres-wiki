@@ -2,6 +2,7 @@
 id: demon-succubus-cr-8-mr-3
 name: Demon, Succubus (CR 8/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 8/MR 3 mythic winged demon with energy drain and profane gift."
 ---
 
 Tiny horns, bat-like wings, and a sinuous tail betray the demonic nature of this alluring woman.

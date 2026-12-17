@@ -2,6 +2,7 @@
 id: radiances
 name: Radiances
 tags: []
+summary: "Rules for hovering luminous disc magic items that occupy head, neck, or shoulder slots."
 ---
 
 ## Treasures of the Spheres: Weapons and Tools

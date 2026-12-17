@@ -2,6 +2,7 @@
 id: shikigami-feats
 name: Shikigami Feats
 tags: []
+summary: "Lists shikigami feats for shikigami ascendants to wear equipment, empower petitions, and extend master bonds."
 ---
 
 Shikigami feats are available to Shikigami Ascendants.

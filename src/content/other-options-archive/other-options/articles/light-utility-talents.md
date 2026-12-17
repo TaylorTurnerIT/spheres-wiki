@@ -2,6 +2,7 @@
 id: light-utility-talents
 name: Light Utility Talents
 tags: []
+summary: "Utility wild talents for the light element, focusing on illusions, blinding cones, light manipulation, and crystal skin."
 ---
 
 ## Additional Illusion

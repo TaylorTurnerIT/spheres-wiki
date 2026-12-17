@@ -2,6 +2,7 @@
 id: willshackler
 name: Willshackler
 tags: []
+summary: "Details the willshackler prestige class, advancing recitations while learning command words over creature subtypes."
 ---
 
 **Role:** Collecting common proper noun syllables in the same manner their unspecialized colleagues collect recitations, willshacklers resemble truenamers in form and function. Though their growth of understanding of the various codices is somewhat retarded, they bring to bear a number of potent command words that affect specific races and creature subtypes.

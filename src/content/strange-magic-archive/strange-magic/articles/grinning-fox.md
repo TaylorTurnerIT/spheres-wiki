@@ -2,6 +2,7 @@
 id: grinning-fox
 name: Grinning Fox
 tags: []
+summary: "Describes the grinning fox onmyoji archetype, trading shikigami service for kitsune cantrips and tail magic."
 ---
 
 Just as no two kami are alike, the personalities of their onmyōji are legion. Those who find a certain affinity for being tricksters tend to gravitate toward the magic of the kitsune rather than bind a shikigami to their service, and, as a result, require no connection with a servant to tap into the magic of the spirit world. Those lesser kami who aren't fond of being trapped in a paper shell are profoundly grateful whenever this is the case.

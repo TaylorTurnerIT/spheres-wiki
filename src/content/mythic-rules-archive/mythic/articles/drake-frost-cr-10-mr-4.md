@@ -2,6 +2,7 @@
 id: drake-frost-cr-10-mr-4
 name: Drake, Frost (CR 10/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 10/MR 4 mythic Huge cold dragon with freezing mist breath."
 ---
 
 This two-legged dragon has dull blue scales tinged with bright blue ice. A freezing mist issues from between its powerful jaws.

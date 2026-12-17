@@ -2,6 +2,7 @@
 id: xill-cr-8-mr-3
 name: Xill (CR 8/MR 3)
 tags: []
+summary: "Stat block for a CR 8, MR 3 mythic outsider with four-armed attacks, paralysis, and implanting ovipositor."
 ---
 
 **Mythic Xill (CR 8/MR 3)**

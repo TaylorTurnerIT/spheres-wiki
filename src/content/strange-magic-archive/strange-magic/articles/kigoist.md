@@ -2,6 +2,7 @@
 id: kigoist
 name: Kigoist
 tags: []
+summary: "Describes the kigoist warrior poet archetype, dedicating haiku to seasons to fuel seasonal spell-like abilities."
 ---
 
 Those warrior poets who shed the trappings of the former portion of their name in order to focus on the latter portion of their name tend to take on the moniker of kigoist. This is derived from kigo, the seasonal reference found in traditional haiku.

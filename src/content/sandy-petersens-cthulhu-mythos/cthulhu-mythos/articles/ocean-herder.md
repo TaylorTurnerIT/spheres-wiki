@@ -2,6 +2,7 @@
 id: ocean-herder
 name: Ocean Herder (Druid Archetype)
 tags: []
+summary: "Druid archetype favored by Dreamlands gnorri focused on defending undersea wilds from corruption."
 ---
 
 Druids of the Mythos are often bound to strange places like the Dreamlands. The following archetype is available to any druid, but is usually applied to gnorri druids.

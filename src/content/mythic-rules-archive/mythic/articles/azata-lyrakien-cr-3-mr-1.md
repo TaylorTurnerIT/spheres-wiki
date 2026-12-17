@@ -2,6 +2,7 @@
 id: azata-lyrakien-cr-3-mr-1
 name: Azata, Lyrakien (CR 3/MR 1)
 tags: []
+summary: "Mythic CR 3 tiny butterfly-winged azata stat block featuring freedom of movement, greensight, and starlight blast."
 ---
 
 This tiny woman has a lithe form with delicate butterfly wings. She is surrounded by sparkling lights and gentle rainbow arcs.

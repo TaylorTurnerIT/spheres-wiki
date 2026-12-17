@@ -2,6 +2,7 @@
 id: air-utility-talents
 name: Air Utility Talents
 tags: []
+summary: "Utility wild talents for the air element, expanding flight combat, electricity control, and atmospheric manipulation."
 ---
 
 ## Aerial Supremacy

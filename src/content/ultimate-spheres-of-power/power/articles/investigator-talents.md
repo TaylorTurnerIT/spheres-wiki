@@ -2,6 +2,7 @@
 id: "investigator-talents"
 name: "Investigator Talents"
 tags: []
+summary: "Ultimate Spheres of Power investigator talents for inspiration, counterspelling, and sphere synergy."
 ---
 
 The following are new investigator talents. In addition, see the generic Rogue Talents they also have access to.

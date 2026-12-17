@@ -2,6 +2,7 @@
 id: mythic-spells-c-d
 name: Mythic Spells (C-D)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from C to D detailing enhanced effects and augmented mythic options."
 ---
 
 ## Cackling Skull

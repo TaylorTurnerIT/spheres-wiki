@@ -2,6 +2,7 @@
 id: gonzo-wondrous-items
 name: Gonzo Wondrous Items
 tags: []
+summary: "Catalog of eccentric wondrous items, cursed trinkets, and motif baubles for Gonzo characters."
 ---
 
 ## Book of Lewd Desires

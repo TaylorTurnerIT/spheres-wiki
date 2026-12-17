@@ -2,6 +2,7 @@
 id: herbalist
 name: Herbalist
 tags: []
+summary: "Details the herbalist base class, which gathers herbs, fruits, and fungi for poisons, healing, and recipes."
 ---
 
 While some learn to coexist with nature, others learn the means to exploit it. Herbalists take a path between these two extremes. Nature has much to give, but her secrets must be coaxed from her bosom, for who other than nature herself is most qualified to reveal them?

@@ -2,6 +2,7 @@
 id: envoy-fcbs
 name: Envoy Favored Class Options
 tags: []
+summary: "Universal and aasimar favored class bonus options for the envoy class boosting confidence, flairs, and diplomacy."
 ---
 
 An envoy of any race can choose from the following:

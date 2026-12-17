@@ -2,6 +2,7 @@
 id: ruination-creature
 name: Ruination Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 template for bone-spurred agents of rust and decay with silver and electricity vulnerability."
 ---
 
 Ruination creatures bring rust and rot with them everywhere. These living agents of decay and corrosion, whether they intend it or not, spread destruction and death wherever they go, leaving wreckage in their wake. Some ruination creatures relish this power, but others despise and fear it. A ruination creature looks like a distorted and aberrant version of a normal member of its species, jutting with strange, discolored bone spurs, its breathing labored and difficult, every movement eliciting a groan.

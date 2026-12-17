@@ -2,6 +2,7 @@
 id: verrik
 name: Verrik
 tags: []
+summary: "Racial lore, traits, and paragon class for the verrik, red-skinned intellectuals who pioneered sutra magic."
 ---
 
 This wise and mentally tough race appears like red-skinned humans, but is quite different. They dislike making rash decisions, striving to understand the entire context and ramifications of any decision. They always try to consider what their decisions will bring about many years into the future. They are also very open-minded, inquisitive, inventive, practical, and pragmatic. While very spiritual, they never base their decisions solely on spiritualism. The race is well-known for their innate mental abilities and accomplishments.

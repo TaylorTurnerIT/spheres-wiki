@@ -2,6 +2,7 @@
 id: "shadow-familiar"
 name: "Shadow Familiar (Familiar Archetype)"
 tags: []
+summary: "Original Spheres of Power familiar archetype that merges with shadows and reforms after resting."
 ---
 
 **Class Skills:** Sleight of Hand and Stealth become class skills for a shadow familiar.

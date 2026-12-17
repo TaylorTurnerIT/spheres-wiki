@@ -2,6 +2,7 @@
 id: unsighted-creature
 name: Unsighted Creature (CR +2)
 tags: []
+summary: "CR +2 evil acquired template replacing a living creature's eyes with extradimensional darkness and insight AC."
 ---
 
 In a fantasy world where all the myths are true and darkness has an actual physical manifestation, the blind are sometimes the servants of darkness as they have a physical tie to what is normally an ephemeral property; sometimes the darkness speaks to these creatures and the few who listen to powers of lightless lands become the unsighted. Unsighted often hide their lack of eyes with darkly tinted spectacles, or a blindfold, for there is nothing but gaping extradimensional black holes where eye sockets should be. The body of an unsighted creature often grows emaciated while it loses its skin tones gaining the pale skin tones of the dead.

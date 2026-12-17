@@ -2,6 +2,7 @@
 id: pact-magic-feats
 name: Pact Magic Feats
 tags: []
+summary: "Combat, extra-feature, and general feats supporting pact magic binding, spirit strikes, and occult slayer builds."
 ---
 
 **Wiki Note:** The feats on this page have been sorted into categories for ease of reference - however, unless they have a listed type, they do not actually qualify as that type for any purpose (most commonly, that's being selected as a bonus feat). Some feats found here fall into multiple categories. In these cases, they are included in the category that best represents their theme.

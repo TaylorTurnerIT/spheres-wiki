@@ -2,6 +2,7 @@
 id: dream-killer-creature
 name: Dream Killer Creature (CR +2)
 tags: []
+summary: "CR +2 chaotic outsider template for nightmare stalkers able to invade marked targets' dreams."
 ---
 
 A dream killer is a creature able to enter the dreams of those it has marked, through its dreamscape mark or by deal damage to a creature. (For more information on dreamscapes and the Dimension of Dreams see Pathfinder Roleplaying Game Occult Adventures). Sages debate if dream killers are the result of typical creatures being trapped in a nightmarish dreamscape until they absorb part of its power, or are the result of the dream figments of particularly powerful entities gaining independent life. It has been suggested that if the gods dream, dream killers are their unpleasant nightmares, banished from the gods' dreams and thrust into the reality of mere mortals.

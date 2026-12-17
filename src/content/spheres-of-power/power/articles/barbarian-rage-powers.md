@@ -2,6 +2,7 @@
 id: "barbarian-rage-powers"
 name: "Barbarian Rage Powers"
 tags: []
+summary: "Original Spheres of Power barbarian rage powers interacting with bleed, healing, light, and weather."
 ---
 
 The following are new Barbarian Rage Powers.

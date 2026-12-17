@@ -2,6 +2,7 @@
 id: 7th-level-spirits
 name: 7th Level Spirits
 tags: []
+summary: "Summoning rules, granted abilities, signs, and vestigial bonds for three 7th-level pact spirits."
 ---
 
 ## Bercilak Hautdesert: The Green Knight

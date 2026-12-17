@@ -2,6 +2,7 @@
 id: shub-niggurath-daughter-of
 name: Shub-Niggurath, Daughter Of
 tags: []
+summary: "CR 20 Huge aberration stat block with aphrodisiac aura, swallow whole, and spawn creation."
 ---
 
 ## Daughter of Shub-Niggurath (CR 20)

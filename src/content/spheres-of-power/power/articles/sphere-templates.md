@@ -2,6 +2,7 @@
 id: "sphere-templates"
 name: "Sphere Templates"
 tags: []
+summary: "Original Spheres of Power monster and NPC templates, starting with the cooperative Blood Brothers template."
 ---
 
 ##### Blood Brothers (CR +2)

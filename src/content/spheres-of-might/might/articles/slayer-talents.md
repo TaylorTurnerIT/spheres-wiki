@@ -2,6 +2,7 @@
 id: "slayer-talents"
 name: "Slayer Talents"
 tags: []
+summary: "Standard and advanced slayer talents that integrate combat spheres, chance feats, and martial abilities."
 ---
 
 ##### Adrenal Reaction (Ex)

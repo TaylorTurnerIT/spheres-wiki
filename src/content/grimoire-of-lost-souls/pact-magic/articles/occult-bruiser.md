@@ -2,6 +2,7 @@
 id: occult-bruiser
 name: Occult Bruiser (Brawler Archetype)
 tags: []
+summary: "Brawler archetype that replaces martial training with pact magic binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** An occult bruiser may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the occult bruiser must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. An occult bruiser begins play having completed all four Knowledge Tasks for one 1st-level spirit of her choice.

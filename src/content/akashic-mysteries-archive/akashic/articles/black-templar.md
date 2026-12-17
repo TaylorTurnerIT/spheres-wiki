@@ -2,6 +2,7 @@
 id: black-templar
 name: Black Templar
 tags: []
+summary: "Evil-leaning veilweaving prestige class that drains life force and essence from foes to create unliving husks."
 ---
 
 Black templars are blights upon the living. Training in dark techniques that allow them to steal the life-force of others and transform it into akashic energy, they can turn to their own purposes, black templars are reviled as vampires and necromancers by the unenlightened. The fear they inspire in those who know of their true nature is even more terrible, as those who practice the akashic arts are particularly vulnerable to a templar's powers; when a black templar's wrath is turned against such a target, he can deplete not only their life, but their essence, draining them until nothing is left but an unliving husk under the templar's control.

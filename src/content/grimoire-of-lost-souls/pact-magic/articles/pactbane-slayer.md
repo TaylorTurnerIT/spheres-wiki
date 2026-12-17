@@ -2,6 +2,7 @@
 id: pactbane-slayer
 name: Pactbane Slayer (Slayer Archetype)
 tags: []
+summary: "Slayer archetype trading two slayer talents for bonuses to identify, study, and defend against occult binders."
 ---
 
 **Occult Animosity (Ex):** At 2nd level, the slayer adds half his level on Knowledge skill checks when making skill checks to identify the abilities and weaknesses of occult creatures and creatures with a binder level. If he successfully identifies such an opponent, he can make that opponent his studied target as an immediate action.

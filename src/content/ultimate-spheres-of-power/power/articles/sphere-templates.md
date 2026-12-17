@@ -2,6 +2,7 @@
 id: "sphere-templates"
 name: "Sphere Templates (Part 1 of 2)"
 tags: []
+summary: "Presents creature templates adapted for Spheres of Power, including the alchemy-implanted template."
 ---
 
 > This reference is split across 2 parts: **Part 1** | [Part 2](@article:sphere-templates-part-2).

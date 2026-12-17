@@ -2,6 +2,7 @@
 id: timebreaker-creature
 name: Timebreaker Creature (CR +3)
 tags: []
+summary: "CR +3 acquired template for paradox survivors granting evasion, fast healing, and temporal distortion."
 ---
 
 Most people dream of traveling through time as a safe, amusing journey where they can change the course of the future or visit events long past. Chronomancy is not like that; its perilous, trivial mistakes can kill you, or leave you in some very unsafe place. In some places time flows differently, you could end up aged to within the last moment of your life. Worse yet is what happens when you cause a temporal paradox, a contradiction of causality within the timeline. Timebreaker creatures are what remain of those that survive this tear in the fabric of reality. Things always appear disjointed around timebreakers: moving faster, slower, or sometimes seeming to freeze, yet the timebreakers continue to move with an unnatural grace and speed.

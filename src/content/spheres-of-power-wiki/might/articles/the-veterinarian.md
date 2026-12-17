@@ -2,6 +2,7 @@
 id: the-veterinarian
 name: The Veterinarian
 tags: []
+summary: "First-level human scholar sample character build pairing Alchemy healing with Beastmastery animal companions."
 ---
 
 The Veterinarian is a first-level sample character for Spheres of Might, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below. This character was created by the community.

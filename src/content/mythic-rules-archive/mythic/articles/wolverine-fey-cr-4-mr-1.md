@@ -2,6 +2,7 @@
 id: wolverine-fey-cr-4-mr-1
 name: Wolverine Fey (CR 4/MR 1)
 tags: []
+summary: "Stat block for a CR 4, MR 1 mythic fey wolverine with regeneration, adamant claws, and death curse."
 ---
 
 This wolverine's eyes possess the unmistakable glint of intelligence, and its mouth seems to twitch as if it were about to laugh.

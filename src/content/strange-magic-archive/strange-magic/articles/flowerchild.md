@@ -2,6 +2,7 @@
 id: flowerchild
 name: Flowerchild
 tags: []
+summary: "Covers the flowerchild archetype, replacing earthenware jars and recipes with a familiar and walking garden."
 ---
 
 **Natural Bond (Ex):** At 1st level, a flowerchild forges a bond with a creature in the same manner that a wizard selects a familiar. A flowerchild's familiar follows the same rules as a wizard's familiar with the exception that it uses the progression table shown below.

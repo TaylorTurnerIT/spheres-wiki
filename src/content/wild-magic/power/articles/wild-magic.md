@@ -3,6 +3,7 @@ id: "wild-magic"
 name: "Wild Magic"
 edition: "original"
 tags: ["wild-magic"]
+summary: "Covers full wild magic rules, including wild magic chance, event rolls, traditional casting conversion, and variant rules."
 ---
 
 Wild Magic represents the unpredictability of magic. It could occur as a result of magic going wild in a region, as a curse from a deity, or as a deliberate attempt by the caster after they learn how to trigger it. Whatever the cause of wild magic, only one thing's for sure: it's never easy to predict.

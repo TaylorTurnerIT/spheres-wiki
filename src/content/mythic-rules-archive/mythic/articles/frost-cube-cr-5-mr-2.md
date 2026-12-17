@@ -2,6 +2,7 @@
 id: frost-cube-cr-5-mr-2
 name: Frost Cube (CR 5/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 5/MR 2 mythic Large cold-draining gelatinous cube variant."
 ---
 
 **Mythic Frost Cube (CR 5/MR 2)**

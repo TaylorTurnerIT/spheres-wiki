@@ -2,6 +2,7 @@
 id: gelatinous-cube-sorcerous-cr-13-mr-5
 name: Gelatinous Cube (Sorcerous) (CR 13/MR 5)
 tags: []
+summary: "Statblock and sorcerer spells for a CR 13/MR 5 mythic Large ooze that commands other oozes."
 ---
 
 **Mythic Sorcerous Cube (CR 13/MR 5)**

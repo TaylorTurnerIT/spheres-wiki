@@ -2,6 +2,7 @@
 id: ooze-plasma-cr-20-mr-8
 name: Ooze, Plasma (CR 20/MR 8)
 tags: []
+summary: "Stat block for a CR 20, MR 8 gargantuan mythic ooze with magnetic pulse, plasma rays, and focused energy beams."
 ---
 
 **Mythic Plasma Ooze (CR 20/MR 8)**

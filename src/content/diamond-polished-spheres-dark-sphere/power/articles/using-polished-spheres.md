@@ -2,6 +2,7 @@
 id: "using-polished-spheres"
 name: "Using Polished Spheres"
 tags: []
+summary: "Core terminology and superseding rules for Polished Spheres expansions across Power, Might, and Guile."
 ---
 
 As part of the Polished Spheres project, clearly defining terms is important. This section introduces the terms and other basic rules used by a Polished Sphere.

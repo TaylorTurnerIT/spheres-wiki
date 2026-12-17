@@ -2,6 +2,7 @@
 id: alraun
 name: Alraun
 tags: []
+summary: "Playable plant-blooded humanoid race from Skybourne with racial traits, subtypes, and racial archetypes."
 ---
 
 **Physical Description:** Alraun are subtle creatures that appear to be regular humanoids (such as halflings, dwarves, elves, half-orcs, humans, and so on) when looked upon from afar, though up close the greenish cast around their eyes or their green or rose-red hair marks them as different. Most appear very much like their parent race, only appearing to be more than they seem when using their unique physical abilities, but more 'exotic' alraun do exist with green or patterned skin.

@@ -2,6 +2,7 @@
 id: marshal-path-abilities
 name: Marshal Path Abilities
 tags: []
+summary: "Collection of 1st-tier, 3rd-tier, and 6th-tier path abilities for mythic heroes following the Marshal path."
 ---
 
 The following are new path abilities that can be selected by heroes following the path of the Marshal.

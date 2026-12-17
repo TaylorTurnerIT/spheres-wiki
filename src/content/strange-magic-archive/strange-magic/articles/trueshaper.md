@@ -2,6 +2,7 @@
 id: trueshaper
 name: Trueshaper
 tags: []
+summary: "Details the trueshaper prestige class, advancing recitations and mastering the Codex of Far-Flung Spheres."
 ---
 
 **Role:** Trueshapers are masters of the Codex of Far-Flung Spheres, and can temporarily transform their immediate surroundings into anything they desire.

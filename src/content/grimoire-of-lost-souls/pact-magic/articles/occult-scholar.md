@@ -2,6 +2,7 @@
 id: occult-scholar
 name: Occult Scholar (Pactmaker Archetype)
 tags: []
+summary: "Pactmaker archetype adding Intelligence to binding and Knowledge checks while replacing pact augmentation with lore revelations."
 ---
 
 **Class Skills:** All Knowledge skills are class skills for an occult scholar.

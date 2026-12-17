@@ -2,6 +2,7 @@
 id: leshy-fungus-cr-3-mr-1
 name: Leshy, Fungus (CR 3/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 3/MR 1 mythic Small plant creature with explosive puffballs."
 ---
 
 **Mythic Leshy, Fungus (CR 3/MR 1)**

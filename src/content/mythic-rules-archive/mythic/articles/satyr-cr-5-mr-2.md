@@ -2,6 +2,7 @@
 id: satyr-cr-5-mr-2
 name: Satyr (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 mythic fey with pipes, mythic spell-like abilities, and enchantment magic."
 ---
 
 This handsome, grinning man has the furry legs of a goat and a set of curling ram horns extending from his temples.

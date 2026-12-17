@@ -2,6 +2,7 @@
 id: sphereshaper-veils
 name: Sphereshaper Veils
 tags: []
+summary: "Rules and veil list for sphereshaper veils that grant combat, magic, or skill spheres and talents."
 ---
 
 Sphereshaper veils store the knowledge of ancient traditions, fighting styles, skills, and magics within the vaults of the akashic archive, allowing a skilled veilweaver to shape this accumulated knowledge into veils that grant them new abilities or augment their existing talents. In addition to the normal rules that all veils follow (see Chapter 2), sphereshaper veils have the following additional properties:

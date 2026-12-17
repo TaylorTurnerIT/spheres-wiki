@@ -2,6 +2,7 @@
 id: "gestalt-rules"
 name: "Spheres Gestalt Rules"
 tags: []
+summary: "Optional gestalt character rules adapting dual-class progression and overlapping spherecasting features."
 ---
 
 **Wiki Note:** The following have become an official (albeit optional) rule for Spheres of Power.

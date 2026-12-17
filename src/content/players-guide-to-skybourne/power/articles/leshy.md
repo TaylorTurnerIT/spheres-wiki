@@ -2,6 +2,7 @@
 id: leshy
 name: Leshy
 tags: []
+summary: "Playable plant-bodied humanoid race from Skybourne with xylem healing, ancestral memory, and Force of Nature archetype."
 ---
 
 **Physical Description:** Leshy are stout humanoids that might be mistaken for dwarves from a distance, but up close they are clearly creatures of the forest—in the most real sense. Their thick arms and legs are covered with thick bark that extends over their entire bodies, and their "hair" is made of numerous tiny branches, bits of moss, and other vegetation. Were it not for the chilling hue from a leshy's eyes, it would be easy to mistake a one for a misshapen plant rather than a treeperson.

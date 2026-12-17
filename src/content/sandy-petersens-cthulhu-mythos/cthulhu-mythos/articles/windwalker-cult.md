@@ -2,6 +2,7 @@
 id: windwalker-cult
 name: Windwalker Cult
 tags: []
+summary: "Three-stage cult progression and gifts for cannibalistic arctic followers of Ithaqua."
 ---
 
 Those who worship Ithaqua the Windwalker know that their ultimate fate is likely to become a wendigo—a cannibalistic monster that moves with the wind. The Windwalker attracts mostly wild folk, trappers, or other explorers who dwell in the polar regions and form unsophisticated but brutal and murderous cults. In a very real sense, worship of the Windwalker is not a choice, but a logical consequence of his followers' increasing blood lust and ferocity.

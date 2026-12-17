@@ -2,6 +2,7 @@
 id: walking-weapon-creature
 name: Walking Weapon Creature (CR +0)
 tags: []
+summary: "CR +0 neutral evil construct template animating battlefield weapon hoards into a living body."
 ---
 
 Sometimes the massive collection of wrathful emotion on a battlefield carries beyond the physical world. When it does, this empathic force animates the very collection of weapons which can gain a life of its own. These piles of animated armaments are known as walking weapons and do nothing but seek out more arms to add to its own "body." Walking weapon creatures always take on the appearance and nature of the creature that collected these remnants of war.

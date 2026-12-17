@@ -2,6 +2,7 @@
 id: "adventuring-gear"
 name: "Adventuring Gear"
 tags: []
+summary: "Equipment, tools, food, and drink items designed for martial practitioners and adventurers."
 ---
 
 ### Adventuring Gear

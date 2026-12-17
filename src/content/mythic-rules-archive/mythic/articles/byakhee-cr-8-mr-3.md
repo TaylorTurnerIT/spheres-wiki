@@ -2,6 +2,7 @@
 id: byakhee-cr-8-mr-3
 name: Byakhee (CR 8/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 8/MR 3 mythic flying mythos monstrous humanoid with venom and rend."
 ---
 
 Its wings rhythmically flapping, a hideous thing rears before you, its disjointed limbs ending in cruel claws and its scabrous tail dripping dark venom. Its skin seems to split in a welter of weeping sores and creases, as though its inward parts were ready to burst.

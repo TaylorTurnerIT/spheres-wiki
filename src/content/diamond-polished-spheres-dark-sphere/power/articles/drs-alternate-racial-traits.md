@@ -2,6 +2,7 @@
 id: "drs-alternate-racial-traits"
 name: "Alternate Racial Traits (DRS)"
 tags: []
+summary: "Alternate racial traits for drow, fetchlings, half-orcs, orcs, tieflings, and wayangs tailored to Polished Dark sphere."
 ---
 
 This section contains alternate racial traits printed in DRS content, such as Polished Spheres and other books. These alternate racial traits are in addition to the ones normally available (see alternate racial traits).

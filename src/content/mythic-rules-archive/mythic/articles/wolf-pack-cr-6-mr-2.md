@@ -2,6 +2,7 @@
 id: wolf-pack-cr-6-mr-2
 name: Wolf Pack (CR 6/MR 2)
 tags: []
+summary: "Stat block for a CR 6, MR 2 mythic animal troop with trip, hamstring, and hungry howl."
 ---
 
 **Mythic Wolf Pack (CR 6/MR 2)**

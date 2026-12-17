@@ -2,6 +2,7 @@
 id: mythic-shaman-options
 name: Mythic Shaman Options (New Paths Compendium ver.)
 tags: []
+summary: "Thirteen mythic class feature options for Kobold Press's shaman class, covering spell lists, spirits, totems, and wild shape."
 ---
 
 Mythic shamans are spiritualists who blend elements of the arcane and divine in a spiritual communion with all things. The shaman class is described in the New Paths Compendium from Kobold Press and online at d20pfsrd.com. (**Wiki Note:** This class is not the same as the Shaman class released by Paizo Publishing.)

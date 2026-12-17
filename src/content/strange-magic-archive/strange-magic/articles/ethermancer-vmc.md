@@ -2,6 +2,7 @@
 id: ethermancer-vmc
 name: Ethermancer VMC
 tags: []
+summary: "Defines variant multiclassing progression for the ethermancer, granting lesser blast, ether points, and philosophies."
 ---
 
 A character who selects Ethermancer as his secondary class gains the following secondary class features.

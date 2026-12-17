@@ -2,6 +2,7 @@
 id: warrior-poet
 name: Warrior Poet
 tags: []
+summary: "Details the warrior poet base class, a frontline onmyodo combatant combining custom haiku, talismans, and blades."
 ---
 
 All but the most barbaric of warriors are thinking men, even if the information they process is far different than that of the wizard, tinker, or priest. The aforementioned, cerebral professions would be wont to call the majority of warriors unrefined, even coarse, but it is not as though being a frontline combatant precludes one from taking up the arts. Combining calligraphy pen and blade, song and sword, the warrior poet is onmyōdō's answer to the bard, a lyrical combatant with an innate connection to the spirit world rather than to the magic of the heart.

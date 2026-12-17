@@ -2,6 +2,7 @@
 id: the-edgewitch
 name: The Edgewitch
 tags: []
+summary: "Level 1 oni-spawn tiefling martial hedgewitch sample character build with full stats and progression notes."
 ---
 
 The Edgewitch is a first-level sample character for Champions of the Spheres, suitable for use as a PC or as an NPC. Information on its build rules, and how to adjust for different rules, is included below. This character was suggested by the community and created by the Wiki.

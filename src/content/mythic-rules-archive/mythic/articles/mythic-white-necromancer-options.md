@@ -2,6 +2,7 @@
 id: mythic-white-necromancer-options
 name: Mythic White Necromancer Options
 tags: []
+summary: "Fifteen mythic class feature options for the white necromancer class, expanding spell lists, healing, and undead control."
 ---
 
 Mythic white necromancers are enlightened arcanists who have studied deeply the lore of life and death and come away uncorrupted by it, wielding their power for the preservation of life and the eradication of the undead. The white necromancer class is described in the New Paths Compendium from Kobold Press and online at d20pfsrd.com.

@@ -2,6 +2,7 @@
 id: poetry-book
 name: The Poetry Book
 tags: []
+summary: "Lists kireji endings and haiku topics used by warrior poets during combat performances."
 ---
 
 ## Kireji List

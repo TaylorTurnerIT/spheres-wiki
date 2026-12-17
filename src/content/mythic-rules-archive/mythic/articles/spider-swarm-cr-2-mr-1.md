@@ -2,6 +2,7 @@
 id: spider-swarm-cr-2-mr-1
 name: Spider, Swarm (CR 2/MR 1)
 tags: []
+summary: "Stat block for a CR 2, MR 1 diminutive mythic vermin swarm with poison, cling, and cocooning."
 ---
 
 An awful, scuttling mass of legs and mandibles scrambles forward out of the darkness.

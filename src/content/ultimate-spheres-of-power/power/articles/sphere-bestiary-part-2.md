@@ -2,6 +2,7 @@
 id: "sphere-bestiary-part-2"
 name: "Sphere Bestiary (Part 2 of 2)"
 tags: []
+summary: "Second part of Ultimate Spheres bestiary featuring blood constructs, cat familiars, and new monsters."
 ---
 
 > This reference is split across 2 parts: [Part 1](@article:sphere-bestiary) | **Part 2**.

@@ -2,6 +2,7 @@
 id: psionic-path-abilities
 name: Psionic Path Abilities
 tags: []
+summary: "Mythic path abilities for psionic characters across the champion, guardian, marshal, trickster, and universal paths."
 ---
 
 In addition to the overmind path itself, the following path abilities can be used by psionic characters who follow any of the following mythic paths, either as their primary path or through the use of the Dual Path feat, the path dabbling path ability, or any similar ability or effect.

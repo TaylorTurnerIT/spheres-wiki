@@ -2,6 +2,7 @@
 id: "operative-gear"
 name: "Operative Gear"
 tags: []
+summary: "Equipment, expressive and logic texts, bribes, gifts, instruments, and services tailored for skilled operatives."
 ---
 
 The following services and equipment are widely used or created by skilled operatives.

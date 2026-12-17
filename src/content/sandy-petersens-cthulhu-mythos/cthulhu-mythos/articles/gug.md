@@ -2,6 +2,7 @@
 id: gug
 name: Gug
 tags: []
+summary: "CR 11 Large monstrous humanoid stat block with four claws, cleric spells, and curse abilities."
 ---
 
 ## Gug (CR 11)

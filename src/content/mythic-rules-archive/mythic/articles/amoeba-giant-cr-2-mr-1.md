@@ -2,6 +2,7 @@
 id: amoeba-giant-cr-2-mr-1
 name: Amoeba, Giant (CR 2/MR 1)
 tags: []
+summary: "Mythic CR 2 amphibious ooze stat block with acid grab, constrict, fissile filth splitting, and symbiotic grappler."
 ---
 
 **Mythic Amoeba, Giant (CR 2/MR 1)**

@@ -2,6 +2,7 @@
 id: slithering-tracker-cr-5-mr-2
 name: Slithering Tracker (CR 5/MR 2)
 tags: []
+summary: "Stat block for a CR 5, MR 2 small mythic ooze with blood drain, paralysis, and absorptive camouflage."
 ---
 
 **Mythic Slithering Tracker (CR 5/MR 2)**

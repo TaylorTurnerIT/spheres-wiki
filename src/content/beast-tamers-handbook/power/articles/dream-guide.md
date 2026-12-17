@@ -3,6 +3,7 @@ id: dream-guide
 name: Dream Guide (Familiar Archetype)
 edition: ultimate
 tags: []
+summary: "Familiar archetype that grants the Dreamspace feat to its master and joins them in dreamscapes."
 ---
 
 The dream guide is often a reflection of its master's own spirit, ethics, and subconscious. Unlike a figment familiar, which eventually learns to manifest these properties in the waking realm, the dream guide joins its master in the dream, serving as a guide and aide.

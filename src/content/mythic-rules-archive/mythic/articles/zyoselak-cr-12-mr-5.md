@@ -2,6 +2,7 @@
 id: zyoselak-cr-12-mr-5
 name: Zyoselak (CR 12/MR 5)
 tags: []
+summary: "Mythic stat block and ooze-swarm abilities for a CR 12, MR 5 flying aberration with acid slams and mind ablation."
 ---
 
 A transparent, gelatinous mass distends and distorts as it floats through the air; a shoal of minuscule matter, suspended throughout yet moving within it, flows into tendrils of ooze that extrude from the central clot.

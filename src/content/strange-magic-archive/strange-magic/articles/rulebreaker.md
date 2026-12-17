@@ -2,6 +2,7 @@
 id: rulebreaker
 name: Rulebreaker (Archetype)
 tags: []
+summary: "Covers the rulebreaker archetype, spending loophole points to bypass the universal laws of truenaming."
 ---
 
 **Skills:** A rulebreaker loses Appraise (Int), Knowledge (planes) (Int), and Use Magic Device (Cha) as class skills; instead, she gains Bluff (Cha), Diplomacy (Cha), and Sense Motive (Wis) as class skills.

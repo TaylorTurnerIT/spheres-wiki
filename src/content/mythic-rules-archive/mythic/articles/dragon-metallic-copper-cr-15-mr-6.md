@@ -2,6 +2,7 @@
 id: dragon-metallic-copper-cr-15-mr-6
 name: Dragon, Metallic (Copper) (CR 15/MR 6)
 tags: []
+summary: "Statblock and special abilities for a CR 15/MR 6 mythic adult copper dragon with acid breath and banter."
 ---
 
 Bright, shining copper scales run from the horn-crowned head to the ridged tail of this long-winged dragon.

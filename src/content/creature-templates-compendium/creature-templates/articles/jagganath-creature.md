@@ -2,6 +2,7 @@
 id: jagganath-creature
 name: Jagganath Creature (CR +3)
 tags: []
+summary: "Acquired CR +3 template creating an unstoppable, heavily armored pursuer with broad immunities."
 ---
 
 The unstoppable force powered by the endless forward motion of the universe sent to pursue those who offend the powers that be. The creature blessed by this divine mantle will purse you implacably and unrelentingly. You cannot stop it, you cannot kill it, and you cannot destroy it. If you are fortunate, you might slow it down. Sometimes this creature mocks you for your inability to hinder it other times it is simply mute. It always keeps on walking after you, for it is the Jagganath creature.

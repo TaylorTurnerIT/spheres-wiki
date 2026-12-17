@@ -2,6 +2,7 @@
 id: mythic-fusilier-options
 name: Mythic Fusilier Options
 tags: []
+summary: "Nine mythic class feature options for the fusilier alternate class, improving panache, deeds, defense, and weapon training."
 ---
 
 The fusilier alternate class can be located in *Ultimate Options: Grit and Gunslingers*, from Rogue Genius Games.

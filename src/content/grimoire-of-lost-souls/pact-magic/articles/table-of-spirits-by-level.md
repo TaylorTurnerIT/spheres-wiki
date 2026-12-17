@@ -2,6 +2,7 @@
 id: table-of-spirits-by-level
 name: Table Of Spirits
 tags: []
+summary: "Index table organizing pact magic spirits and ravager spirits by level, alignment, constellation, and granted abilities."
 ---
 
 **Wiki Note:** This page provides a quick overview of Pact Magic's spirits, including their names, titles, alignments, constellations, and granted abilities. You can click the header for each table to jump right to the page containing that spirit. You can quickly search for spirits by alignment or constellation by using your browser's search function.

@@ -2,6 +2,7 @@
 id: "universal-deific-talents"
 name: "Universal Deific Talents"
 tags: []
+summary: "Unofficial champion-tier deific talent categories such as Dragon, Lich, Fey Queen, and Peak Human."
 ---
 
 Universal Deific Talents are a special category of talents separate from the standard martial and magical choices. Unlike those talents, these may be taken by any creature that meets their requirements. Each is sorted into categories based on the kind of creature that can take them.

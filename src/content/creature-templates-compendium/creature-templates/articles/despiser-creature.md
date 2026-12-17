@@ -2,6 +2,7 @@
 id: despiser-creature
 name: Despiser Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 chaotic evil template turning creatures into incorporeal extraplanar aberrations of despair."
 ---
 
 There are eldritch abominations in non-Euclidian and subtle realms beyond our reality that hold ours in contempt. They wish to do nothing but destroy all that is good and healthy in this world. They often turn creatures from the mortal world, which accidentally travel into their fractured dimension, into their agents. These despiser creatures seek to destroy all sense of hope. They do not just want to ruin things; they love ruining people, driving them to suicide.

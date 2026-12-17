@@ -2,6 +2,7 @@
 id: "tinker-optional-and-variant-rules"
 name: "Tinker Optional and Variant Rules"
 tags: []
+summary: "Gamemaster toolkit of optional Tinker rules, setting technology adjustments, and mechanoid companion replacements."
 ---
 
 The Tinker sphere is a massive project and undertaking, but prioritizes customization. As part of creating Tinker traditions for a setting, certain technologies may be more or less available, accessibility to new inventions may be easier, and overall a GM may want to heavily adjust accessibility with the sphere as well as aspects for how the sphere interacts with the setting (common technology, permanent gizmos, and so on).

@@ -2,6 +2,7 @@
 id: speaker-of-the-word
 name: Speaker Of The Word
 tags: []
+summary: "Details the speaker of the word prestige class, blending divine spellcasting, channel energy, and truenaming."
 ---
 
 **Role:** Speakers of the word combine divine magic and the First Language, both aspects of their god's will, into a single, cohesive whole. Their channeled energy carries the will to change the universe itself, making them particularly terrifying opponents at close quarters.

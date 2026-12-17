@@ -2,6 +2,7 @@
 id: totem-pactmaster
 name: Totem Pactmaster (Barbarian Archetype)
 tags: []
+summary: "Barbarian archetype trading uncanny dodge for an animal companion matching its chosen totem."
 ---
 
 Some barbarians who venerate a totem form a bond with an animal of the same type as their totem. These totem pactmasters learn to fight side by side with their animal companion. A totem pactmaster has the following class features:

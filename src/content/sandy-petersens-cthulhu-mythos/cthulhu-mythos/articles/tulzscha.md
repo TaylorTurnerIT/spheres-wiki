@@ -2,6 +2,7 @@
 id: tulzscha
 name: Tulzscha
 tags: []
+summary: "CR 16 Outer God of green fire and truth with Elder Influence, corrosion, and combat stats."
 ---
 
 ## Tulzscha

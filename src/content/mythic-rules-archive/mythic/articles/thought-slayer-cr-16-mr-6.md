@@ -2,6 +2,7 @@
 id: thought-slayer-cr-16-mr-6
 name: Thought Slayer (CR 16/MR 6)
 tags: []
+summary: "Stat block for a CR 16, MR 6 huge mythic psionic aberration with mind-consuming gaze and psionic leech."
 ---
 
 Towering over you, the creature has transparent skin that seems to flow away from its body, allowing you to see its internal organs and bones. Glowing eyes peer out from an avian head, topping a notably feline form.

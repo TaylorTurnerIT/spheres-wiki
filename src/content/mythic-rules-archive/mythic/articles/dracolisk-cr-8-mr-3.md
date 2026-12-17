@@ -2,6 +2,7 @@
 id: dracolisk-cr-8-mr-3
 name: Dracolisk (CR 8/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 8/MR 3 mythic six-legged dragon with acid breath and gaze."
 ---
 
 This smallish six-legged dragon flaps its bat-like wings as it lowers its head to glare with hideous glowing eyes.

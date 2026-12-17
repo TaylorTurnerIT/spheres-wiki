@@ -2,6 +2,7 @@
 id: soul-weaver-fcbs
 name: Soul Weaver Favored Class Options
 tags: []
+summary: "Original Spheres of Power racial favored class bonuses for the soul weaver class."
 ---
 
 **Aasimar:** Add +1/3 to the amount of damage dealt or damage healed when using the Channel Energy class feature.

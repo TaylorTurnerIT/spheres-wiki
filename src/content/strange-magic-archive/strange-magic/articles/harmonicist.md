@@ -2,6 +2,7 @@
 id: harmonicist
 name: Harmonicist
 tags: []
+summary: "Details the harmonicist base class, a composer who induces harmonic vibrations to run multiple single-target scores."
 ---
 
 **Role:** Harmonicists are unique among composers thanks to their ability to induce harmonic vibration in bodies. As a result, a harmonicist's music generally affects one creature at a time, but his method allows him to strike up multiple scores at any one time.

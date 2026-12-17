@@ -2,6 +2,7 @@
 id: cayhound-cr-6-mr-2
 name: Cayhound (CR 6/MR 2)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 6/MR 2 mythic chaotic good outsider hound with sonic attacks."
 ---
 
 This reddish-colored mastiff stands eye to eye with most dwarves. Within its powerful frame rumbles the distant sound of thunder.

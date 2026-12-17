@@ -2,6 +2,7 @@
 id: composite-blasts
 name: Composite Blasts
 tags: []
+summary: "New kineticist composite blasts across twelve elements, including rules clarifications for infused blast effects."
 ---
 
 The following are new Composite Blasts that can be used by Kineticists who meet their prerequisites. When Kineticists gain access to a new element through the Expanded Element feature, they immediately gain all composite blasts they qualify for.

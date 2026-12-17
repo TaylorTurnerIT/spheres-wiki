@@ -2,6 +2,7 @@
 id: pactsworn-knight
 name: Pactsworn Knight (Cavalier Archetype)
 tags: []
+summary: "Cavalier archetype trading order skills for occult Knowledge skills and constellation-limited 6th-level pact magic."
 ---
 
 **Class Skills:** Add Knowledge (arcana) (Int), Knowledge (history) (Int), Knowledge (planes) (Int), and Knowledge (religion) (Int) to the cavalier's list of class skills.

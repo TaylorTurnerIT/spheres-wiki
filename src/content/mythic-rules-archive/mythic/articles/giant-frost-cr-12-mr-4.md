@@ -2,6 +2,7 @@
 id: giant-frost-cr-12-mr-4
 name: Giant, Frost (CR 12/MR 4)
 tags: []
+summary: "Statblock and special abilities for a CR 12/MR 4 giant mythic frost giant with numbing sleet aura."
 ---
 
 This giant looks like a thick, muscular human. It has frost-white skin and long, light blue hair that it wears braided.

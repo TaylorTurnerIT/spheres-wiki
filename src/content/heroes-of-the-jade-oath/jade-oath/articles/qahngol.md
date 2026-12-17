@@ -2,6 +2,7 @@
 id: qahngol
 name: Qahngol (Variant Half-Orc)
 tags: []
+summary: "Racial lore, traits, and paragon class for the qahngol, a variant half-orc race descended from a demon-goddess."
 ---
 
 Once there was a race that lived in abundance upon the earth. They called themselves orcs. They had skin the color of blood, yellow eyes, strong bodies, and fierce tusks. They claimed to be the children of a powerful earth demon-goddess. Their goddess objected to the gods' decree that the races of man would rule the earth. Should not demon-kind have as much right to the earth as the gods? This demon-goddess created the orcs from earth mixed with her blood and the blood of other animals: badgers, horses, falcons, and wild boars.

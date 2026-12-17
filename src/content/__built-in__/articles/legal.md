@@ -3,6 +3,7 @@ id: legal
 name: "Legal & OGL"
 type: article
 tags: []
+summary: "Provides Open Game License, Creative Commons, Pathfinder compatibility, and copyright notices for the wiki."
 ---
 
 ## Licensing & Product Identity

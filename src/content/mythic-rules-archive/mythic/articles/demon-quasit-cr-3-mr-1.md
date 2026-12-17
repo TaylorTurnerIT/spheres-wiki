@@ -2,6 +2,7 @@
 id: demon-quasit-cr-3-mr-1
 name: Demon, Quasit (CR 3/MR 1)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 3/MR 1 mythic Tiny winged demon with insidious poison."
 ---
 
 Ram horns curl back from the twisted head of this tiny winged demon, and its body is thin and wiry.

@@ -2,6 +2,7 @@
 id: path-of-the-genius
 name: Path Of The Genius
 tags: []
+summary: "Mythic hero path focused on intellect, inventions, tinker supplies, and tiered path abilities for brilliant characters."
 ---
 
 The following is a new path that can be selected by mythic heroes.

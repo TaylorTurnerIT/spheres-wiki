@@ -2,6 +2,7 @@
 id: "character-roles"
 name: "Character Roles"
 tags: []
+summary: "Player guide explaining party roles like controller, buffer, tank, and healer for Spheres characters."
 ---
 
 ### Why take a Character Role?

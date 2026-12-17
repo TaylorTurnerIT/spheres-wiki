@@ -2,6 +2,7 @@
 id: devil-imp-cr-3-mr-1
 name: Devil, Imp (CR 3/MR 1)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 3/MR 1 mythic Tiny winged devil with poisonous sting."
 ---
 
 Fiendish wings and a whipping scorpion-like tail lash behind this diminutive, red-skinned nuisance.

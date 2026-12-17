@@ -2,6 +2,7 @@
 id: opener-of-the-way-cult
 name: Opener Of The Way Cult
 tags: []
+summary: "Cult lore and gifts for solitary wizards and bloodlines serving the Outer God Yog-Sothoth."
 ---
 
 The Opener's followers are typically lone sorcerers, wizards, or other outcasts who seek Yog-Sothoth's power and knowledge. They walk a reckless path, as the Opener wants them to help him return to the world, which is likely to destroy everything mortal.

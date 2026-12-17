@@ -2,6 +2,7 @@
 id: mythic-teamwork-feats
 name: Mythic Teamwork Feats
 tags: []
+summary: "Eighteen mythic teamwork feats boosting allied spellcasting, flanking defense, coordinated charges, and combat maneuvers."
 ---
 
 ## Allied Spellcaster (Mythic, Teamwork)

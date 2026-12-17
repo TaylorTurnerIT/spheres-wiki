@@ -2,6 +2,7 @@
 id: pm-bardic-masterpieces
 name: Pact Magic Bardic Masterpieces
 tags: []
+summary: "Thirteen bardic masterpieces rooted in spirit legends that grant magical performances and fulfill Knowledge Tasks."
 ---
 
 Bards can learn or create masterpieces, unusual applications of the bardic performance ability requiring specific training. All bardic masterpieces adhere to the guidelines presented in Pathfinder Roleplaying Game Ultimate Magic.

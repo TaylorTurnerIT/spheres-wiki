@@ -2,6 +2,7 @@
 id: centaur-cr-4-mr-1
 name: Centaur (CR 4/MR 1)
 tags: []
+summary: "Statblock and special abilities for a CR 4/MR 1 mythic Large monstrous humanoid archer and charger."
 ---
 
 This creature has the sun-bronzed upper body of a seasoned warrior and the lower body of a sleek warhorse.

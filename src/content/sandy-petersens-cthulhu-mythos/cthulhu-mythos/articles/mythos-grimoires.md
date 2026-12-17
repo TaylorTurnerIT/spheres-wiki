@@ -2,6 +2,7 @@
 id: mythos-grimoires
 name: Mythos Grimoires
 tags: []
+summary: "Research rules, sanity risks, and profiles for fourteen iconic Mythos tomes like the Necronomicon."
 ---
 
 Ancient tomes of lore and their various translations and versions are a core theme and signature of the Mythos. These books are a major source of power, for both heroes and villains alike, and even the grisly monsters of the Mythos value them.

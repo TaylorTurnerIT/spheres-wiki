@@ -2,6 +2,7 @@
 id: watcher-of-green-pyramid
 name: Watcher Of Green Pyramid
 tags: []
+summary: "CR 20 Large construct stat block for the Eye of the Watcher with force beams and true seeing."
 ---
 
 ## Eye of the Watcher (CR 20)

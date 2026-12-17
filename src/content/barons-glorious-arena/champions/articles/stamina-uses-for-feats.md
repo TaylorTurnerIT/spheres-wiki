@@ -2,6 +2,7 @@
 id: "stamina-uses-for-feats"
 name: "Stamina Uses for Feats"
 tags: []
+summary: "Combat stamina pool rules and combat tricks for Spheres feats such as Combat Sphere Focus and Great Focus."
 ---
 
 When you have an ability that grants you stamina points, you gain a stamina pool with a maximum number of stamina points equal to your base attack bonus + your Constitution modifier. During combat, you can spend stamina points from this pool to perform a combat trick, the specific effects of which are dictated by a combat feat you possess. Spending stamina points in this way is not an action, but you can't do so if you are unconscious, fatigued, or exhausted. You can use as many combat tricks on the same action or attack as you like (as long as you have the stamina points to spend), but you can't use the same combat trick twice within its scope. For instance, if you have a combat trick that affects a single attack, you can't use that combat trick more than once on the same attack.

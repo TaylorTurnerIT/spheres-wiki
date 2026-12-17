@@ -2,6 +2,7 @@
 id: phlogiston-construct-creature
 name: Phlogiston Construct Creature (CR +0)
 tags: []
+summary: "CR +0 construct template replacing magic with steam, gears, and variable phlogiston cores."
 ---
 
 The so-called "natural philosophies" like alchemy and clockwork lag behind their flashier arcane counterparts; the phlogiston construct combines them. A phlogiston construct substitutes gears and steam for magic as its motive force. These creations demand more care in their construction and maintenance, but offer reliability even in the face of any magic. Phlogiston Constructs resemble their arcane counterparts, though most bear clockwork machinations like boilers, smoke stacks, or cooling towers.

@@ -2,6 +2,7 @@
 id: comrade
 name: Comrade (Paladin Archetype)
 tags: []
+summary: "Revolutionary good-aligned paladin archetype empowered by the oppressed masses rather than deities."
 ---
 
 When a paladin beats a commoner for stealing the bread they need to survive, a comrade will be there to avenge him. When a commoner is hungry and cold and tired, a comrade will be there to feed him. Every time the rich robber baron takes more than he is owed, a comrade will be there to beat him and redistribute his wealth. A comrade is equality. A comrade is strong. A comrade is the people's hero.

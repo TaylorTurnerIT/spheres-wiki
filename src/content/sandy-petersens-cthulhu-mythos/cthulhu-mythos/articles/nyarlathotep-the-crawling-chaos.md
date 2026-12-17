@@ -2,6 +2,7 @@
 id: nyarlathotep-the-crawling-chaos
 name: Nyarlathotep, the Crawling Chaos
 tags: []
+summary: "CR 25 Outer God of conspiracies with Elder Influence, cult domains, and Howler avatar stats."
 ---
 
 ## Nyarlathotep, the Crawling Chaos

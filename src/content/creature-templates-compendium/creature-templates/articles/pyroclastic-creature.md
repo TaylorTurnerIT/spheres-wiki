@@ -2,6 +2,7 @@
 id: pyroclastic-creature
 name: Pyroclastic Creature (CR +1)
 tags: []
+summary: "CR +1 template infusing corporeal creatures with air, earth, and fire subtypes and brimstone resilience."
 ---
 
 Deities and extradimensional lords with dominion over volcanoes sometimes grant their agents special powers, infusing them with the essence of the combined elemental forces of air, earth and fire. These powers remain a legacy to the creature's descendants and, sometimes, can even be passed on in secret ceremonies in such a way that pyroclastic creatures occasionally become races unto themselves.

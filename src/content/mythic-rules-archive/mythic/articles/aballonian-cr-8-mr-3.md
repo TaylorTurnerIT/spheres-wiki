@@ -2,6 +2,7 @@
 id: aballonian-cr-8-mr-3
 name: Aballonian (CR 8/MR 3)
 tags: []
+summary: "Mythic CR 8 alien insectile construct stat block featuring deflector screen, electrostunner, and electricity sparks."
 ---
 
 This insectile construct skitters around on metallic legs, its manipulators clacking and glowing eyes searching.

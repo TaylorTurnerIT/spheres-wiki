@@ -2,6 +2,7 @@
 id: herald-of-the-lucky-god
 name: Herald Of The Lucky God
 tags: []
+summary: "Describes the herald of the lucky god onmyoji archetype, dedicating worship to one of the Seven Lucky Gods."
 ---
 
 While the Seven Lucky Gods get along quite well, they have a special place in their hearts for those mortals who choose one of them above the others. This creates a bit of a friendly rivalry, and though a mortal who dedicates himself to one of the Seven finds himself without the gifts of the other six, it's not like it's anything personal. It just makes the game more interesting for the deities.

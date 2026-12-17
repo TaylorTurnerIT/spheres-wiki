@@ -2,6 +2,7 @@
 id: fiends-of-the-cosmos
 name: Fiends Of The Cosmos
 tags: []
+summary: "Bestiary of Spheres-converted fiends and outsiders with immunity-point customization rules for resistances."
 ---
 
 ## Spheres Bestiary: Fiends of the Cosmos

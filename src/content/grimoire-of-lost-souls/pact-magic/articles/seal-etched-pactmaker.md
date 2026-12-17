@@ -2,6 +2,7 @@
 id: seal-etched-pactmaker
 name: Seal Etched Pactmaker (Pactmaker Archetype)
 tags: []
+summary: "Pactmaker archetype starting with a free spirit binding tattoo that empowers pact augmentations."
 ---
 
 **Scribe Binding Tattoo:** At 1st level, a seal-etched pactmaker gains the scribe binding tattoo binder secret, ignoring its prerequisites. In addition, she begins play with one tattoo of a 1st-level spirit of her choice; she does not need to pay for this tattoo, but it must be one of the spirits that she chooses to begin play with via the bind spirit class feature.

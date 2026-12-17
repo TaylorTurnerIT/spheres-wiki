@@ -2,6 +2,7 @@
 id: seng
 name: Seng (Monk Archetype)
 tags: []
+summary: "Ascetic warrior monk archetype emphasizing speed, linear strikes, and avoiding attacks of opportunity."
 ---
 
 These monks are among those most commonly encountered in some lands. They live an ascetic lifestyle, hoping to find the path to enlightenment. By escaping the bonds of this reality and the karmic wheel of birth, death, and rebirth, they become one with nirvana.

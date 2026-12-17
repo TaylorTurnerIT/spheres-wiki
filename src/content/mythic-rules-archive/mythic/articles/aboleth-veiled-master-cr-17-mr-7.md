@@ -2,6 +2,7 @@
 id: aboleth-veiled-master-cr-17-mr-7
 name: Aboleth, Veiled Master (CR 17/MR 7)
 tags: []
+summary: "Mythic CR 17 shapechanging aberration stat block featuring consume memory, thoughtlance tentacles, and mythic magic."
 ---
 
 This monstrosity has a six-eyed face and six long tentacles–four ending in glowing spheres and two in what look like hands.

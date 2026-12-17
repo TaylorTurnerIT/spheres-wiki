@@ -2,6 +2,7 @@
 id: justicar
 name: Justicar (Prestige Class)
 tags: []
+summary: "Lawful good prestige class for elite paladins of truth, granting celestial companions, truth magic, and anti-evil powers."
 ---
 
 The Holy Order of Justicars is the living embodiment of the first and most important of the triune virtues — Truth. As an embodiment of truth, and in keeping with the strictness of the teachings of their goddess, a Justicar must follow an extremely strict moral code beyond that required of a common paladin. The benefit of this purity and stricture is awe-inspiring — eventually allowing the Justicar to become an avatar of the goddess herself.

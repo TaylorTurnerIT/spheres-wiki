@@ -3,6 +3,7 @@ id: "wild-magic-fallen-fey"
 name: "Fallen Fey Wild Magic Table"
 tags: 
   - "wild-magic"
+summary: "Provides a d100 table of random wild magic outcomes triggered by Fallen Fey sphere effects."
 ---
 
 Roll **1d100** on the table below when a wild magic event is triggered by a [Fallen Fey sphere](@sphere:fallen-fey) effect. See [Wild Magic](@article:wild-magic) for complete wild magic rules.

@@ -2,6 +2,7 @@
 id: body-jumper-creature
 name: Body Jumper Creature (CR +3)
 tags: []
+summary: "Acquired CR +3 template for disembodied intelligent spirits that possess and pilot host bodies."
 ---
 
 Some creatures transcend their physical form, becoming nothing more than a possessing spirit, able to move from body to body, they see other creatures as mere meat-dresses for their supernatural essence. These creatures are not always demonic or undead spirits, they have simply ascended to a higher plane of being where physical bodies are no longer required, but that does not mean they don't enjoy taking over someone; they are the puppeteers behind the scenes. Not all body jumpers, however, are self-serving or vindictive, some few seek to help the world from behind the scenes or work in a symbiotic relationship with the host bodies.

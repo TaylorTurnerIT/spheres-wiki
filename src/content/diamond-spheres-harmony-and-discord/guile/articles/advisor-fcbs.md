@@ -2,6 +2,7 @@
 id: advisor-fcbs
 name: Advisor Favored Class Options
 tags: []
+summary: "Universal favored class bonus options for the advisor class improving lessons, rapport, synergy, and aid another."
 ---
 
 An advisor of any race can choose from the following:

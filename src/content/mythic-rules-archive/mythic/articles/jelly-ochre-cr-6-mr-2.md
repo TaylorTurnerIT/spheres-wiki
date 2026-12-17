@@ -2,6 +2,7 @@
 id: jelly-ochre-cr-6-mr-2
 name: Jelly, Ochre (CR 6/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 6/MR 2 mythic Large ooze with splitting and toxic tendrils."
 ---
 
 **Mythic Ochre Jelly (CR 6/MR 2)**

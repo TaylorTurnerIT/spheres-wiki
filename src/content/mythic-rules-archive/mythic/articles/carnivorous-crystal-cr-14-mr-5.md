@@ -2,6 +2,7 @@
 id: carnivorous-crystal-cr-14-mr-5
 name: Carnivorous Crystal (CR 14/MR 5)
 tags: []
+summary: "Statblock and special abilities for a CR 14/MR 5 mythic earth ooze that entraps and crystallizes victims."
 ---
 
 **Mythic Carnivorous Crystal (CR 14/MR 5)**

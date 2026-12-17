@@ -2,6 +2,7 @@
 id: "card-sleeves"
 name: "Card Sleeves"
 tags: []
+summary: "Magic item rules for card sleeves that enhance caster level and add implement abilities to Card Casting decks."
 ---
 
 A card sleeve is a special magic item which can be applied to a single card in a character’s Card Casting deck. For casting traditions where Card Casting is not represented by a physical deck, card sleeves may be represented by beads on a necklace, decorations sewn into a blanket, or some other small trinket which can be rearranged and reconfigured for variable effects. 

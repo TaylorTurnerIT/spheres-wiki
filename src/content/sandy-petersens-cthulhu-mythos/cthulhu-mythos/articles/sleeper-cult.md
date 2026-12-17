@@ -2,6 +2,7 @@
 id: sleeper-cult
 name: Sleeper Cult
 tags: []
+summary: "Lifecycle stages, rational organization, and cult gifts for followers of the Great Old One Tsathoggua."
 ---
 
 Tsathoggua is keenly interested in worshipers because he is always hungry for sacrifice. His cult follows the same natural cycle in almost every case (see below). All the stages of the cult may be present simultaneously on a world or continent, but in any one region or nation, only one stage manifests at a time.

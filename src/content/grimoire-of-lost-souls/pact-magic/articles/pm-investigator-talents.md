@@ -2,6 +2,7 @@
 id: pm-investigator-talents
 name: Pact Magic Investigator Talents
 tags: []
+summary: "Investigator talents and pact-magic alchemist discoveries for disrupting enemy supernatural abilities."
 ---
 
 An investigator can select from the following new talents whenever he gains an investigator talent, provided he meets the talent's prerequisites.

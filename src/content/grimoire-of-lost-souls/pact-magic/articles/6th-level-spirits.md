@@ -2,6 +2,7 @@
 id: 6th-level-spirits
 name: 6th Level Spirits
 tags: []
+summary: "Summoning rules, granted abilities, signs, and vestigial bonds for three 6th-level pact spirits."
 ---
 
 ## Alrik of Malkeborne: Albino Prince of Chaos

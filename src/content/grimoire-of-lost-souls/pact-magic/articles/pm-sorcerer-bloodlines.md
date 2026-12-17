@@ -2,6 +2,7 @@
 id: pm-sorcerer-bloodlines
 name: Pact Magic Sorcerer Bloodlines
 tags: []
+summary: "Ergon and Ravaged sorcerer bloodlines offering aberration-warped resilience, bonus spells, and unnatural healing."
 ---
 
 ## Ergon

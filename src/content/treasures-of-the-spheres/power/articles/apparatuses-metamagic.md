@@ -3,6 +3,7 @@ id: apparatuses-metamagic
 name: Metamagic Apparatuses
 edition: ultimate
 tags: []
+summary: "Rules, pricing, and new items for metamagic apparatuses that apply metamagic to sphere effects three times daily."
 ---
 
 Metamagic apparatuses grant the ability to use a metamagic effect on a sphere effect three times per day, without needing to know the metamagic feat, increase the time spent casting, or spend additional spell points for the metamagic. This is done as part of casting the sphere effect and requires holding the apparatus in at least one hand (or otherwise wearing it as appropriate for its form). Normal Metamagic apparatuses work on sphere effects up to caster level 13th. Lesser Metamagic apparatuses work on sphere effects up to caster level 7th, but cost half as much as a normal metamagic apparatus. Greater Metamagic apparatuses work on sphere effects of any caster level, but cost twice as much as a normal metamagic apparatus. Remember that you may always choose to cast sphere effects at a lower caster level than your maximum (as long as you still meet any caster level prerequisites, which are common for advanced talents). Metamagic apparatuses normally cost 10,000 gp x spell level adjustment or maximum spell point cost. Metamagic with an effective adjustment of +0 cost half as much.

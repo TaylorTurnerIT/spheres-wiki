@@ -2,6 +2,7 @@
 id: akashic-weapons
 name: Akashic Weapons
 tags: []
+summary: "Weapon special abilities for akashic characters, including essence forged weapons that scale with invested essence."
 ---
 
 ## Weapon Special Abilities

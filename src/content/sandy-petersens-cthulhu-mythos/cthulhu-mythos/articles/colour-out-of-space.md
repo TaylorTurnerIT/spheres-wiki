@@ -2,6 +2,7 @@
 id: colour-out-of-space
 name: Colour Out Of Space
 tags: []
+summary: "Environmental hazard rules and life cycle for an alien presence that blights regions and mutates life."
 ---
 
 ## Colour Out Of Space (CR ?)

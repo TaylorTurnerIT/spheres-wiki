@@ -2,6 +2,7 @@
 id: cantor-hymns
 name: Cantor Hymns
 tags: []
+summary: "Five replacement cantor hymns for non-Aethera campaigns, granting planar spells, divine performances, and hymn verses."
 ---
 
 The following cantor hymns are not appropriate for the Aethera Campaign Setting but may be selected by cantors in other settings which use the corresponding planes

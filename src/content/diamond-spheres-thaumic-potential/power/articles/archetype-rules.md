@@ -2,6 +2,7 @@
 id: "archetype-rules"
 name: "Archetype Rules"
 tags: []
+summary: "Compatibility rules for applying core Pathfinder class archetypes to spherecasting classes and diminished spellcasting."
 ---
 
 **Core Classes:** Although archetypes for core classes alter the spells class feature of their classes, they are still compatible with many existing archetypes, feats, and other options using the following special rules. These rules only apply to the effects of archetypes, not to other things like favored class bonuses (unless specified otherwise).

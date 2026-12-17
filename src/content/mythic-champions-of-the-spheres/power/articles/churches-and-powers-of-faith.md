@@ -3,6 +3,7 @@ id: churches-and-powers-of-faith
 name: Churches And Powers Of Faith
 edition: ultimate
 tags: []
+summary: "Rules for founding and advancing churches with six attributes and faith powers for mythic characters."
 ---
 
 While mythic heroes do not always act as deities or demigods in the world, some - particularly those who take the Divine Source<sup>MA</sup> universal path ability - create churches and actively recruit followers that they grant power to. This page includes rules, guidelines, and principles for establishing churches.

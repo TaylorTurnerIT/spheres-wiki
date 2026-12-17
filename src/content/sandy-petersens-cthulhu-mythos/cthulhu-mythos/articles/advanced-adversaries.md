@@ -2,6 +2,7 @@
 id: advanced-adversaries
 name: Advanced Adversaries
 tags: []
+summary: "Twelve ready-made Mythos boss stat blocks (CR 5 to 20) built by adding class levels to bestiary monsters."
 ---
 
 The monsters presented in the Mythos Bestiary represent a wide range of adversaries for use in your games, but they're also presented in a "baseline" form—as average specimens of their kind. When constructing your own adventures, you should feel free to adjust these creatures by giving them additional hit dice, expanding their powers with templates, or granting them class levels to make them more unique and more powerful.

@@ -2,6 +2,7 @@
 id: dahren
 name: Dahren
 tags: []
+summary: "Lore, racial traits, paragon levels, and class features for the dahren, a large, patient, earth-bound race."
 ---
 
 Dahren are big, patient, powerful, often well-intentioned, and just as often long-winded. That is, when they speak, they are. They are also prone to long periods of silence. They seldom say something unless they feel it worth saying. When they say anything, they use the most grandiose way possible. They might seem slow at times, but their wits are quite sharp. They are deliberate and proactive thinkers who are patient in the extreme. Like the earth itself they are quiet, yet resolute. However, when they choose to speak or act, there is no ignoring them.

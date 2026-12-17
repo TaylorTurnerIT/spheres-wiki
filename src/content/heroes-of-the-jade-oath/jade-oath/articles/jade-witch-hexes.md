@@ -2,6 +2,7 @@
 id: jade-witch-hexes
 name: Jade Witch Hexes
 tags: []
+summary: "Themed witch hexes, major hexes, and grand hexes organized around dragon, five elements, ghost, and jade."
 ---
 
 Presented below are a number of new hexes to help you customize your witch. Each of the new hexes belongs to a specific theme: dragon, five elements, ghost, or jade. Some of them require you to learn other hexes from the same theme to get the full advantage of them. If you choose six hexes from the same theme and also have that theme for your witch patron, you are considered a witch of that theme (i.e. a dragon witch or a jade witch). When you choose your first dragon hex, you must also select a dragon type from the table below. That dragon's energy type will be the energy type you use for your dragon hexes. Some spells mentioned here appear in the Advanced Player's Guide.

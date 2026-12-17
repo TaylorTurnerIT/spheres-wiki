@@ -2,6 +2,7 @@
 id: avaricious-creature
 name: Avaricious Creature (CR +3)
 tags: []
+summary: "CR +3 sin-forged template driven by insatiable greed and obsession with wealth and luxury."
 ---
 
 While simply attempting to earn more gold or certain goods to make oneself better off is not a sin, this simple need to create a better life through the accusation of wealth can easily transform into avarice, the desire for things. As attempts to garner ever greater amounts of treasure simply for the sake of having more than everyone else it drives the individual to perform immoral acts all in the pursuit of things at the cost of mortal lives and livelihood, as the love of money is the root of many kinds of evil. For greed is never satisfied - as soon as one obtains the thing sought after, the obtainer starts craving more, and more, and more, ad infinitum. This addiction in the worlds touched by the fiends of sin transform one into an avaricious creature.

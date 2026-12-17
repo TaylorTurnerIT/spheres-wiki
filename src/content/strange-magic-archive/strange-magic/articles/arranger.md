@@ -2,6 +2,7 @@
 id: arranger
 name: Arranger (Archetype)
 tags: []
+summary: "Covers the arranger archetype for cantors and maestros, replacing daily masterpieces with a flexible masterpiece pool."
 ---
 
 **Compatible Classes:** Cantor, Maestro.

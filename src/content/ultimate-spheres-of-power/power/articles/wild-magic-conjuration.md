@@ -3,6 +3,7 @@ id: "wild-magic-conjuration"
 name: "Conjuration Wild Magic Table"
 tags: 
   - "wild-magic"
+summary: "Provides a d100 table of random wild magic outcomes triggered by Conjuration sphere effects."
 ---
 
 Roll **1d100** on the table below when a wild magic event is triggered by a [Conjuration sphere](@sphere:conjuration) effect. See [Wild Magic](@article:wild-magic) for complete wild magic rules.

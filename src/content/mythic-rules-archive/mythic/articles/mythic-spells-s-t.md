@@ -2,6 +2,7 @@
 id: mythic-spells-s-t
 name: Mythic Spells (S-T)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from S to T detailing enhanced effects and augmented mythic options."
 ---
 
 ## Sacred Bond

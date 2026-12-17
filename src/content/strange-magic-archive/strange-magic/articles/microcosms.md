@@ -2,6 +2,7 @@
 id: microcosms
 name: Microcosms
 tags: []
+summary: "Presents an optional ruleset for harvesting unique herbalism plants from localized magical and environmental microcosms."
 ---
 
 ## Optional Ruleset: Microcosms

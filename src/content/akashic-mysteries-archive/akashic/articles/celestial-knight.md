@@ -2,6 +2,7 @@
 id: celestial-knight
 name: Celestial Knight (Cavalier Archetype)
 tags: []
+summary: "Cavalier archetype that replaces orders with a champion constellation steed and essence-fueled mounted bonuses."
 ---
 
 **Weapon and Armor Proficiency:** The celestial knight is not proficient with heavy armor. He is always proficient with the weapon and armor forms of any constellation he can manifest.

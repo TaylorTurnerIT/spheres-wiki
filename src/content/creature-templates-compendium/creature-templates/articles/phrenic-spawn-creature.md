@@ -2,6 +2,7 @@
 id: phrenic-spawn-creature
 name: Phrenic Spawn Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 template for parasitic imitators spawned from mutated phrenic scourge larvae."
 ---
 
 Sometimes when a phrenic scourge's (see Psionic Bestiary by Dreamscarred Press) tendrils implant themselves within one of its victims, there is an eldritch mutation, and rather than becoming a larva, it becomes a parasitic aberration that assimilates other organisms and in turn imitates them. These imitations are so good that often times even the creature is not consciously aware that it is a phrenic spawn until its foes force it to reveal itself. Even the smallest part of these creatures can form an independent organism, if parts get chopped off it, these parts will grow new appendages and scuttle off. These are the phrenic spawn. Phrenic spawn creatures in their true from are inexplicably shaped to the point of defying description, with their body parts merging in unfathomable ways.

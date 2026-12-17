@@ -2,6 +2,7 @@
 id: fused-hero
 name: Fused Hero (Henshin Hero)
 tags: []
+summary: "Henshin Hero archetype implanting the transformation focus internally, using Constitution and Str/Dex."
 ---
 
 **Wiki Note:** This archetype can be taken by both the Henshin Hero and the Magical Girl.

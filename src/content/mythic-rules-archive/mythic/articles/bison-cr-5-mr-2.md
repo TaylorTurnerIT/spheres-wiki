@@ -2,6 +2,7 @@
 id: bison-cr-5-mr-2
 name: Bison (CR 5/MR 2)
 tags: []
+summary: "Mythic CR 5 large herd animal stat block with spirit stampede, trample, rollover, and shaggy coat."
 ---
 
 **Mythic Bison (CR 5/MR 2)**

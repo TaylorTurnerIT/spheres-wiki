@@ -2,6 +2,7 @@
 id: shadow-templar
 name: Shadow Templar (Paladin/Antipaladin Archetype)
 tags: []
+summary: "Paladin and antipaladin archetype founded to purge pact magic with smite occult and altered class skills."
 ---
 
 The Shadow Templars were an order of paladins founded to expunge pact magic from the world.

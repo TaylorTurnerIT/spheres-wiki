@@ -2,6 +2,7 @@
 id: jade-rage-powers
 name: Jade Rage Powers
 tags: []
+summary: "New barbarian rage powers including the centipede totem chain granting climbing, mandibles, and natural attacks."
 ---
 
 ## Rage Powers (Ex)

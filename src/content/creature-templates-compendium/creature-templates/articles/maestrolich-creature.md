@@ -2,6 +2,7 @@
 id: maestrolich-creature
 name: Maestrolich Creature (CR +2)
 tags: []
+summary: "CR +2 template for obsessive artists who achieve undeath for their craft, featuring corpse cacophonies."
 ---
 
 While some creatures seek the state of lichdom to extend their own existence, some move to reach a state of powerful undeath purely for their art. These crazed seekers of some dread truth wish to understand death and undeath, not to extend their own power, or to gain years of time to research, or to seek wealth, but as the only way to truly understand those horrors well enough to create art that expresses the true nature of these fell powers. While this is most often the case with evil bards and skalds, anyone willing to sacrifice everything for their art has the dedication, or more accurately, the obsession, to continue to make more and more dreadful art, until they woo undeath itself, and accept that unholy condition's embrace … in the name of music and art.

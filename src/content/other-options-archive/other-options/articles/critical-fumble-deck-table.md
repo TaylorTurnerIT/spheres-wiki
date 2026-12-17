@@ -2,6 +2,7 @@
 id: critical-fumble-deck-table
 name: Critical Fumble Deck/Table
 tags: []
+summary: "Optional 52-card critical fumble table and determination methods for introducing random combat mishaps."
 ---
 
 ## The Critical Fumble Deck/Table

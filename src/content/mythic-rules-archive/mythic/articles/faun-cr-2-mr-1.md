@@ -2,6 +2,7 @@
 id: faun-cr-2-mr-1
 name: Faun (CR 2/MR 1)
 tags: []
+summary: "Statblock and bard spellcasting for a CR 2/MR 1 mythic fey with panpipes and sleep arrows."
 ---
 
 This capricious figure has the upper torso, arms, and head of a man, but goat-like legs, a tail, and curling horns on his head.

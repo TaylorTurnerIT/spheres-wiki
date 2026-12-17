@@ -2,6 +2,7 @@
 id: mu-spore-cr-26-mr-10
 name: Mu Spore (CR 26/MR 10)
 tags: []
+summary: "Statblock and special abilities for a CR 26/MR 10 mythic Colossal floating fungal monster."
 ---
 
 Tentacles and eyes cover this floating, fungoid monster, and its vast mouth opens like a toothy cavern.

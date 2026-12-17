@@ -2,6 +2,7 @@
 id: ethermagus-vmc
 name: Ethermagus VMC
 tags: []
+summary: "Defines variant multiclassing progression for the ethermagus, granting a void blade and voidmeld etherspells."
 ---
 
 A character who selects Ethermagus as his secondary class gains the following secondary class features.

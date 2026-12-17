@@ -2,6 +2,7 @@
 id: spectre-cr-9-mr-3
 name: Spectre (CR 9/MR 3)
 tags: []
+summary: "Stat block for a CR 9, MR 3 incorporeal mythic undead with desecration aura, energy drain, and incorporeal blitz."
 ---
 
 This translucent, ghostly figure fades into view from the damp mist, its face distorted by wrath into a hideous mask.

@@ -2,6 +2,7 @@
 id: swan-maiden-cr-7-mr-3
 name: Swan Maiden (CR 7/MR 3)
 tags: []
+summary: "Stat block for a CR 7, MR 3 mythic shapechanging fey with aerial evasion and dazzling transformation."
 ---
 
 This tall, regal woman is clad in a long cloak of pristine white swan feathers and silvery armor with a winged helm.

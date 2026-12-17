@@ -2,6 +2,7 @@
 id: bodythief-cr-17-mr-7
 name: Bodythief (CR 17/MR 7)
 tags: []
+summary: "Statblocks for a CR 17/MR 7 mythic plant and a CR 9 pod-paragon guard captain, plus pod-paragon creation rules."
 ---
 
 This immense plant has jaws inside its central flower and vines that thresh the air. Its ovular seedpods throb like beating hearts.

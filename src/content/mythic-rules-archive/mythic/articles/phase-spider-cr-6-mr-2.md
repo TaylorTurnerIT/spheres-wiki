@@ -2,6 +2,7 @@
 id: phase-spider-cr-6-mr-2
 name: Phase Spider (CR 6/MR 2)
 tags: []
+summary: "Stat block for a CR 6, MR 2 mythic magical beast with ethereal jaunt, dimensional breach, and virulent venom."
 ---
 
 This large spider-like monster has an eerie, humanoid face surrounded by a shaggy mane of fur.

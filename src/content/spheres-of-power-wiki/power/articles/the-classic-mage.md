@@ -2,6 +2,7 @@
 id: the-classic-mage
 name: The Classic Mage
 tags: []
+summary: "Sample 1st-level human incanter build combining Destruction, Divination, and Life spheres for a classic wizard feel."
 ---
 
 **The Classic Mage**

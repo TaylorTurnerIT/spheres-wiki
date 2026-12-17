@@ -2,6 +2,7 @@
 id: using-spheres-of-might
 name: "Using Spheres of Might"
 tags: []
+summary: "Core rules for Spheres of Might explaining combat spheres, attack actions, martial focus, stances, and traditions."
 ---
 
 Spheres of Might is a new way of doing martial combat for the Pathfinder Roleplaying Game. Rather than standing still and trading blows, Spheres of Might is a system of dynamics, allowing each round to become a contest of strategy as each combatant delves into their repertoire of tricks to out-maneuver and ultimately defeat their opponent.

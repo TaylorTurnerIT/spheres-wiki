@@ -2,6 +2,7 @@
 id: fire-utility-talents
 name: Fire Utility Talents
 tags: []
+summary: "Utility wild talents for the fire element, covering speed boosts, elemental summoning, damage absorption, and flame attacks."
 ---
 
 ## Elemental Acceleration

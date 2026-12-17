@@ -2,6 +2,7 @@
 id: enhanced-veils
 name: Enhanced Veils
 tags: []
+summary: "Rules for enhancing veils with the Enhanced descriptor as masterwork armor, shields, or weapons."
 ---
 
 This page includes additional rules from Spheres of Akasha.

@@ -2,6 +2,7 @@
 id: poisoner
 name: Poisoner
 tags: []
+summary: "Describes the poisoner archetype, which combines herbalism poisons into multi-effect cocktails stored in vessels."
 ---
 
 **Toxicology (Su):** At 1st level, a poisoner learns how to combine his herbalism poisons (plants that can be applied to weapons as though they were poisons). If the poisoner has an empty preservation vessel, he may expend two poisonous 1point herbalism plants as a full-round action that provokes attacks of opportunity to create a poisonous plant product. This plant product can be applied to a weapon as though it were a poison that applies the effects of all herbalism plants expended to make it. Poisons produced with toxicology must be kept in a preservation vessel, else they spoil immediately. A preservation vessel containing a toxicology poison is considered to be totally filled; no other plants, plant products, or poisons may be added to it. Even when stored in a preservation vessel, poisons made with toxicology spoil and become useless overnight.

@@ -2,6 +2,7 @@
 id: flying-polyp
 name: Flying Polyp
 tags: []
+summary: "CR 14 Huge air aberration stat block with wind manipulation, partial existence, and history."
 ---
 
 ## Flying Polyp (CR 14)

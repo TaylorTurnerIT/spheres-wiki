@@ -2,6 +2,7 @@
 id: occult-medium
 name: Occult Medium (Oracle Archetype)
 tags: []
+summary: "Oracle archetype that trades mystery spells for pact magic binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** An occult medium may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the occult medium must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. An occult medium begins play having completed all four Knowledge Tasks for one 1st-level spirit of her choice.

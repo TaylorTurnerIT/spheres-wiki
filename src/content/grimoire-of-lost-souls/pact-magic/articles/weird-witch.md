@@ -2,6 +2,7 @@
 id: weird-witch
 name: Weird Witch (Witch Archetype)
 tags: []
+summary: "Witch archetype that binds spirits from a chosen constellation directly to her familiar's soul up to 6th-level spirits."
 ---
 
 **Bind Spirit:** A weird witch may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the weird witch must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. A weird witch begins play having completed all four Knowledge Tasks for one 1st-level spirit of her choice that belongs to her chosen constellation (see soul-bound familiar).

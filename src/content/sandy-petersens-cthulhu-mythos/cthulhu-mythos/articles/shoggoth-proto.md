@@ -2,6 +2,7 @@
 id: shoggoth-proto
 name: Shoggoth, Proto-
 tags: []
+summary: "CR 13 Medium ooze stat block with masquerade disguise, acid slams, and explosive ambush."
 ---
 
 ## Proto-Shoggoth (CR 13)

@@ -2,6 +2,7 @@
 id: primalist
 name: Primalist
 tags: []
+summary: "Covers the primalist primordial dancer archetype, specializing in life dances and elemental vitality."
 ---
 
 Primordial dancers do not speak with nature, for the nature they revere is so elemental, so primal, that there is no sapient entity with which they can commune. The patrons of druids, animists, and others are products of these primal forces, and not the primal forces themselves. One of the most telling observations one can make, then, is that the very idea of life, of an entity that makes copies of itself and interacts with the world around it, is one of these primal, ultimately voiceless, forces. Primalists are specialist primordial dancers who find this observation to be so intriguing that further understanding its implications becomes the basis of their entire career.

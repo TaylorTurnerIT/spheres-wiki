@@ -2,6 +2,7 @@
 id: gnorri-mythos
 name: Gnorri, Mythos
 tags: []
+summary: "CR 1/2 Large aquatic monstrous humanoid stat block with deepsight and gnorri weaponry."
 ---
 
 ## Gnorri, Mythos (CR 1/2)

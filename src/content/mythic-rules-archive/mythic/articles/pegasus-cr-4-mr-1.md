@@ -2,6 +2,7 @@
 id: pegasus-cr-4-mr-1
 name: Pegasus (CR 4/MR 1)
 tags: []
+summary: "Stat block for a CR 4, MR 1 mythic winged horse with aerobatics, unbridled glory, and constant alignment detection."
 ---
 
 This magnificent horse has great bird-like wings upon its back and moves with a quiet and proud grace.

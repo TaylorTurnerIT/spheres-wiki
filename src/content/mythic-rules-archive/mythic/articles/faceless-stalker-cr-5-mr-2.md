@@ -2,6 +2,7 @@
 id: faceless-stalker-cr-5-mr-2
 name: Faceless Stalker (CR 5/MR 2)
 tags: []
+summary: "Statblock and special abilities for a CR 5/MR 2 mythic shapechanging aberration with blood drain."
 ---
 
 **Mythic Faceless Stalker (CR 5/MR 2)**

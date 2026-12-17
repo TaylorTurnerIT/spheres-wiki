@@ -2,6 +2,7 @@
 id: demilich-cr-17-mr-7
 name: Demilich (CR 17/MR 7)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 17/MR 7 mythic Tiny undead skull that devours souls and spells."
 ---
 
 Glittering jewels encrust this leering skull as it floats up into the air on a swirling vortex of dust and shimmering magic.

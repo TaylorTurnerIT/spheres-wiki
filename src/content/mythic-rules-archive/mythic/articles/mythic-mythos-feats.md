@@ -2,6 +2,7 @@
 id: mythic-mythos-feats
 name: Mythic Mythos Feats
 tags: []
+summary: "Seven mythic mythos feats for eldritch horror themes, including heart-ripping strikes, sacrifices, and star-spawn summoning."
 ---
 
 ## Heart Ripper (Combat, Mythic, Mythos)

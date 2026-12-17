@@ -2,6 +2,7 @@
 id: pm-rogue-talents
 name: Pact Magic Rogue Talents
 tags: []
+summary: "Seven pact-magic rogue talents granting binder secrets, constellation aspects, sneak attack disruption, and pact feats."
 ---
 
 The following rogue talents are available to rogues with the ability to bind spirits. Note that rogue talents marked with an asterisk (*) in this list add effects to a rogue's sneak attack. Only one of these talents can be applied to an individual attack, and the decision must be made before the attack roll is made.

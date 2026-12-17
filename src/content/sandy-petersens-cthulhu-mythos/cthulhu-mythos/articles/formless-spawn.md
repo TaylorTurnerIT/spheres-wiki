@@ -2,6 +2,7 @@
 id: formless-spawn
 name: Formless Spawn
 tags: []
+summary: "CR 8 Huge ooze stat block with shifting tentacle attacks, fast swallow, and combat tactics."
 ---
 
 ## Formless Spawn (CR 8)

@@ -2,6 +2,7 @@
 id: xorn-cr-8-mr-3
 name: Xorn (CR 8/MR 3)
 tags: []
+summary: "Stat block for a CR 8, MR 3 mythic earth outsider with earth glide, eruption, and metaleater abilities."
 ---
 
 **Mythic Xorn (CR 8/MR 3)**

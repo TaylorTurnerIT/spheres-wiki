@@ -2,6 +2,7 @@
 id: "mastering-gizmos"
 name: "Mastering Gizmos"
 tags: []
+summary: "Comprehensive reference for Tinker package rules, prosthetics, projects, scavenging, and customizing gizmos."
 ---
 
 This section contains the lengthier rules for the Tinker packages, as well as specific abilities with more involved rules (such as AI or *mechanoids*) as a consolidated reference section.

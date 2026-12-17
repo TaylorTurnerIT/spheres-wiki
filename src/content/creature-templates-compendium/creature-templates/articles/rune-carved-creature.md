@@ -2,6 +2,7 @@
 id: rune-carved-creature
 name: Rune Carved Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 template carving sigils of power into a creature, granting glyph immunity but erase weakness."
 ---
 
 Words have meaning, names have power, but nothing has more power than the written word. All the secrets of the world begin and end as words, capturing these words, carving them into beings and granting them the personified power that those words represent. Such is the nature of the Rune-Carve Creature. Rune-carved creatures are always easily to identify by the prominent complex sigils they display.

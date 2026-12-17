@@ -2,6 +2,7 @@
 id: neh-thalggu-cr-10-mr-4
 name: Neh-thalggu (CR 10/MR 4)
 tags: []
+summary: "Stat block for a CR 10, MR 4 mythic aberration with sorcerer spellcasting, poison bite, rend, and behold the horror."
 ---
 
 **Mythic Neh-thalggu (CR 10/MR 4)**

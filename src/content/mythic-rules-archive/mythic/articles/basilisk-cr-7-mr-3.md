@@ -2,6 +2,7 @@
 id: basilisk-cr-7-mr-3
 name: Basilisk (CR 7/MR 3)
 tags: []
+summary: "Mythic CR 7 eight-legged magical beast stat block with petrifying gaze, camouflage, and poisonous blood."
 ---
 
 This squat, reptilian monster has eight legs, bony spurs jutting from its back, and eyes that glow with pale green fire.

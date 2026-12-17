@@ -2,6 +2,7 @@
 id: qomok-cr-14-mr-5
 name: Qomok (CR 14/MR 5)
 tags: []
+summary: "Stat block for a CR 14, MR 5 mythic shapechanging aberration with regeneration, split, and frightful presence."
 ---
 
 A slight tremor in the man's face heralds the arrival of a ghastly horror. What was a man moments ago suddenly rips itself apart: its flesh bursts open, blood and viscera spray in all directions, and its internal organs liquefy and ooze to the floor. As the man-thing contorts and expands in impossible directions, great multi-jointed insectoid legs and a sickening array of clawed limbs, oily tentacles, and sucking mouths sprout from its ruined torso and its face ruptures to form an awful split-faced maw of jagged teeth.

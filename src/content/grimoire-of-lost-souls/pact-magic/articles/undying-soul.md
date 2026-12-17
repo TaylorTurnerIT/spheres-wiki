@@ -2,6 +2,7 @@
 id: undying-soul
 name: Undying Soul (Prestige Class)
 tags: []
+summary: "Ten-level d12 prestige class for spirit binders focused on endurance, survivability, and advancing binder level."
 ---
 
 Sometimes, people become fixated on one goal above all others - protecting what's important to them. The Undying Soul is the epitome of this ideal, training to endure overwhelming odds and still get through.

@@ -2,6 +2,7 @@
 id: hero-killer-creature
 name: Hero Killer Creature (CR +5)
 tags: []
+summary: "Acquired CR +5 template for creatures transformed by a cursed gem to sense and hunt legendary heroes."
 ---
 
 A hero killer creature discovers a strange gem that transforms it from its humbler original form into a virtual engine of destruction. The gem also imparts an overwhelming desire in the creature: destroy great heroes of the land. It can sense the greatest living legend within hundreds of miles, and it will track this creature resolutely, brooking no interruptions to its destiny. If the hero killer creature encounters a group of adventurers that could count one of its members as a potential target, the creature will casually cast aside all obstacles to achieve its overriding goal.

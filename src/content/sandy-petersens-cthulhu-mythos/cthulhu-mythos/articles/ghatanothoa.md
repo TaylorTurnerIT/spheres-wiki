@@ -2,6 +2,7 @@
 id: ghatanothoa
 name: Ghatanothoa
 tags: []
+summary: "Staged Elder Influence, cult details, and CR 19 rootling stats for the Great Old One of mummification."
 ---
 
 ## Ghatanothoa

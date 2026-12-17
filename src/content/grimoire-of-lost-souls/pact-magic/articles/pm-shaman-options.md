@@ -2,6 +2,7 @@
 id: pm-shaman-options
 name: Pact Magic Shaman Options
 tags: []
+summary: "Shaman hexes and the Spirit Realm wandering spirit for spirit communication and binder secret access."
 ---
 
 ## Shaman Hexes

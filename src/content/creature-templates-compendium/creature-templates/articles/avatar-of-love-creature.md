@@ -2,6 +2,7 @@
 id: avatar-of-love-creature
 name: Avatar of Love Creature (CR +2)
 tags: []
+summary: "CR +2 good-aligned template for dragons and outsiders transformed by an extraordinary act of true love."
 ---
 
 An avatar of love is a supernatural creature that has, through the power of true love, been transformed into a creature that exists to spread love, both in specific expressions and as a general concept, and protect her beloved or beloveds. Normally some rare, precious moment of true love alters the supernatural nature of a creature that becomes an avatar of love, which may be love at first sight, finding a soulmate, or being moved by the art or actions of another creature. Indeed, any Perform check that hits a DC of 75 or higher has a 1% chance of turning any dragon or outsider exposed to it into an avatar of love, though each such creature checks for this only once over the course of their entire existence.

@@ -2,6 +2,7 @@
 id: invisible-stalker-cr-9-mr-3
 name: Invisible Stalker (CR 9/MR 3)
 tags: []
+summary: "Statblock and special abilities for a CR 9/MR 3 mythic air elemental assassin with natural invisibility."
 ---
 
 No true form can be detected, yet a sense of force and hulking malevolence is undeniable in this creature's presence.

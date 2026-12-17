@@ -2,6 +2,7 @@
 id: etherslinger-vmc
 name: Etherslinger VMC
 tags: []
+summary: "Defines variant multiclassing progression for the etherslinger, granting firearm proficiency, grit, and talents."
 ---
 
 A character who chooses Etherslinger as her secondary class gains the following secondary class features.

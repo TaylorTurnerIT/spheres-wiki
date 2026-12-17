@@ -2,6 +2,7 @@
 id: "drs-incanter-class-features"
 name: "Incanter Class Features (DRS)"
 tags: []
+summary: "New and reworked incanter sphere specializations, including the Dark specialization for Polished Spheres."
 ---
 
 ### Incanter Specializations

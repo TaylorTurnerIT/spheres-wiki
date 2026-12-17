@@ -2,6 +2,7 @@
 id: ankheg-cr-4-mr-1
 name: Ankheg (CR 4/MR 1)
 tags: []
+summary: "Mythic CR 4 burrowing magical beast stat block with caustic quicksand, tunnel tugger, and acid spit."
 ---
 
 This burrowing, bug-like monster scuttles about on six legs, drooling noxious green ichor from its clacking mandibles.

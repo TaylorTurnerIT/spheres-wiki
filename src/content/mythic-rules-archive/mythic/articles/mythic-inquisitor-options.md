@@ -2,6 +2,7 @@
 id: mythic-inquisitor-options
 name: Mythic Inquisitor Options
 tags: []
+summary: "Eighteen mythic class feature options for inquisitors, enhancing spell lists, domains, judgments, bane, and solo tactics."
 ---
 
 Mythic inquisitors are the feared enforcers and huntsmen of the gods.

@@ -2,6 +2,7 @@
 id: nightfang-servant
 name: Nightfang Servant (Druid Archetype)
 tags: []
+summary: "Druid archetype that replaces nature bond with pact magic binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** At 1st level, a Nightfang servant may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the Nightfang servant must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process.

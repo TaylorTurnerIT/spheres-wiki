@@ -10,6 +10,7 @@ sphereDrawbacks:
     sphere: alteration
     option: "Cybernetics"
 boons: []
+summary: "Uses Int, Wis, or Cha with silver-vulnerable, obvious shapeshifting, gaining martial savant skills, Scoundrel, Scout, Trap, and Alteration."
 ---
 
 - **Martial Training:** Equipment: Mechanical Savant

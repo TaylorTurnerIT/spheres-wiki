@@ -2,6 +2,7 @@
 id: couatl-cr-12-mr-5
 name: Couatl (CR 12/MR 5)
 tags: []
+summary: "Statblocks and special abilities for a CR 12/MR 5 mythic winged serpent outsider and its psionic variant."
 ---
 
 This great serpent has multicolored wings and eyes that glimmer with intense awareness.

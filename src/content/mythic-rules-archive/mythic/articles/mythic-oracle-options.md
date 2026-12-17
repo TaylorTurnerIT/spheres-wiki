@@ -2,6 +2,7 @@
 id: mythic-oracle-options
 name: Mythic Oracle Options
 tags: []
+summary: "Fourteen mythic class feature options for oracles, covering spell lists, ten mysteries, curses, and bonus orisons."
 ---
 
 Mythic oracles are the voices of the gods.

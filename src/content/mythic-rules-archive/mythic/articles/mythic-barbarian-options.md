@@ -2,6 +2,7 @@
 id: mythic-barbarian-options
 name: Mythic Barbarian Options
 tags: []
+summary: "Mythic class feature upgrades for barbarians covering fast movement, rage, uncanny dodge, and rage powers."
 ---
 
 Mythic barbarians are masters of survival and possess legendary rages.

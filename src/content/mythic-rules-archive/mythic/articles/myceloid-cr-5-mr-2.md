@@ -2,6 +2,7 @@
 id: myceloid-cr-5-mr-2
 name: Myceloid (CR 5/MR 2)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 5/MR 2 mythic fungus creature with spore cloud."
 ---
 
 This shambling fungus creature bears a strong resemblance to a rotund human, but with a mushroom cap for a head.

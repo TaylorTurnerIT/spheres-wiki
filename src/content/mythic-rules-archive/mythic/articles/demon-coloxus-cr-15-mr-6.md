@@ -2,6 +2,7 @@
 id: demon-coloxus-cr-15-mr-6
 name: Demon, Coloxus (CR 15/MR 6)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 15/MR 6 mythic fly-headed demon with mesmerizing drone and siphon."
 ---
 
 This figure would be the picture of elegance and refinement were it not for its grotesque fly head and shivering insectile wings.

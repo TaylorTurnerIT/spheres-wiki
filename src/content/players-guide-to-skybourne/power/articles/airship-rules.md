@@ -2,6 +2,7 @@
 id: "airship-rules"
 name: "Airship Rules (Part 1 of 2)"
 tags: []
+summary: "First part of Skybourne airship rules covering upkeep, reputation, sailing, carrying capacity, and airship combat."
 ---
 
 > This reference is split across 2 parts: **Part 1** | [Part 2](@article:airship-rules-part-2).

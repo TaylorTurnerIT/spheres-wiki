@@ -2,6 +2,7 @@
 id: demon-balor-cr-25-mr-10
 name: Demon, Balor (CR 25/MR 10)
 tags: []
+summary: "Statblock and special abilities for a CR 25/MR 10 mythic demon lord champion with vorpal weapons and fire."
 ---
 
 This winged fiend's horned head and fanged visage present the perfection of the demonic form, fire spurting from its flesh.

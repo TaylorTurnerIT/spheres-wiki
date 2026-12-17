@@ -2,6 +2,7 @@
 id: mitotic-warrior
 name: Mitotic Warrior
 tags: []
+summary: "Multiple master archetype that splits into cellular clones when damaged by non-cold, non-slashing attacks."
 ---
 
 While the multiple masters derived their understanding of mirror mastery from studying blink dogs, a completely separate group studied oozes and arrived at a similar end. They learned how to control the division of their own cells through biological tampering. Mitotic warriors are more clannish and becoming one is often a family affair. Regarded as freaks and outcasts, mitotic warriors are most commonly found in backwater societies or in highly toxic environments. Rezumar make natural mitotic warrior and they are highly regarded in their societies.

@@ -2,6 +2,7 @@
 id: hastur-the-unspeakable
 name: Hastur The Unspeakable
 tags: []
+summary: "Staged Elder Influence, cult profile, and GM notes for the CR 21+ Great Old One of decadence."
 ---
 
 ## Hastur the Unspeakable

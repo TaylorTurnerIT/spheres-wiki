@@ -2,6 +2,7 @@
 id: earth-utility-talents
 name: Earth Utility Talents
 tags: []
+summary: "Utility wild talents for the earth element, including acid pits, natural armor, crystal skin, and stone-shaping abilities."
 ---
 
 ## Acid Pit

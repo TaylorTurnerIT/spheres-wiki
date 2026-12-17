@@ -2,6 +2,7 @@
 id: pm-slayer-talents
 name: Pact Magic Slayer Talents
 tags: []
+summary: "Six pact-magic rogue talents plus Studied Disruption for slayers hunting supernatural and spirit-bound foes."
 ---
 
 A slayer can select the following [rogue talents](http://spheresofpower.wikidot.com/pm-rogue-talents) as slayer talents if he meets the talent's prerequisites: binder secret†, constellation aspect†, disrupting offense†, monstrous aspect†, pact feat†, and supernatural slayer†.

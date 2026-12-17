@@ -2,6 +2,7 @@
 id: goushen
 name: Goushen
 tags: []
+summary: "Racial lore, traits, and paragon class for the goushen, hardy warrior descendants of foo dog spirits."
 ---
 
 This hardy warrior race descends from the tian gou, the foo dog spirits. When they were given mortal form, they put the weapons and tools of mankind to good use fighting a great evil. Today, they are fiercely dedicated to the continued protection of their lands.

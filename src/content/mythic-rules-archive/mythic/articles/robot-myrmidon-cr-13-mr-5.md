@@ -2,6 +2,7 @@
 id: robot-myrmidon-cr-13-mr-5
 name: Robot, Myrmidon (CR 13/MR 5)
 tags: []
+summary: "Stat block for a CR 13, MR 5 large flying mythic robot with force field, quantum lashes, and integrated laser rifle."
 ---
 
 This metallic creature has pincer-tipped arms and a single red eye–it flies with eerie grace via blasts of fire from its back.

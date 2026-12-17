@@ -2,6 +2,7 @@
 id: "marvelous-items"
 name: "Marvelous Items"
 tags: []
+summary: "Original Spheres of Power rules and catalog for activated marvelous items crafted with talent-based rules."
 ---
 
 A marvelous item is a device that produces a magical effect that must be activated (usually activated as a standard action), often through the touch of a button, the speaking of a command word, or some other action such as striking the item against the ground, holding it against the intended target, throwing the item through the air. Marvelous items use the talent-based method of magic item creation. If a wondrous item's effect requires a saving throw from any creature, the DC is equal to 10 + 1/2 the item's caster level.

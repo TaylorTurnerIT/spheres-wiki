@@ -2,6 +2,7 @@
 id: pm-warpriest-blessing
 name: Pact Magic Warpriest Blessing
 tags: []
+summary: "Occult warpriest blessing granting swift-action spirit damage strikes and daily constellation aspects."
 ---
 
 The following new warpriest blessing is available to warpriests who follow the few, esoteric deities that sanctify the practice of pact magic.

@@ -22,5 +22,6 @@ choiceSelections:
 notes:
   - "+1 spell point"
   - "+1 per level in casting classes"
+summary: "Uses Int, Wis, or Cha with Card Casting (Cooldown, Deckout), card focus, signs, verbal, and somatic limits, gaining a Deck feat and +1 SP (+1/level)."
 ---
 Drawing upon ancient traditions of summoning magic, Millennium Duelists utilize a physical deck of cards as the focus for their magical abilities. They typically view the use of their magic as a ritual game, physically playing their cards and declaring their attacks to cast spells.

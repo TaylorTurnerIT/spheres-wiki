@@ -2,6 +2,7 @@
 id: alchemical-mythos-items
 name: Alchemical Mythos Items
 tags: []
+summary: "Twelve Mythos alchemical items, venoms, and concoctions with prices, crafting DCs, and rules."
 ---
 
 **Table: Alchemical Mythos Items**

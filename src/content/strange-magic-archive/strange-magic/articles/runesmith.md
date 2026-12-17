@@ -2,6 +2,7 @@
 id: runesmith
 name: Runesmith
 tags: []
+summary: "Details the runesmith base class, an arcane support specialist who inscribes and activates equipment and projection runes."
 ---
 
 **Role:** Dependent as they are upon physical aids, runesmiths are, by necessity, proficient with a wide array of equipment. This makes them competent in a pitched battle, while also indispensable as arcane support.

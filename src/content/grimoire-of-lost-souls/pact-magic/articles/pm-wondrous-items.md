@@ -2,6 +2,7 @@
 id: pm-wondrous-items
 name: Pact Magic Wondrous Items
 tags: []
+summary: "Rules for occult auras and binder levels alongside fifteen pact-magic wondrous items."
 ---
 
 ## Item Descriptions

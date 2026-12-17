@@ -2,6 +2,7 @@
 id: gonzo-drugs
 name: Gonzo Drugs
 tags: []
+summary: "Five alchemical drugs with addiction DCs, initial boosts, and secondary withdrawal penalties."
 ---
 
 ## Experience

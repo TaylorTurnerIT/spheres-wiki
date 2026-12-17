@@ -2,6 +2,7 @@
 id: bestow-manifestations
 name: Bestow Manifestations
 tags: []
+summary: "Lists level 2 through 6 bestow etherheart manifestations for buffing allies or debuffing enemies with ether."
 ---
 
 ## Bestow Manifestation Summaries

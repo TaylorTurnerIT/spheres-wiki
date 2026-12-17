@@ -2,6 +2,7 @@
 id: pm-bloodrager-bloodlines
 name: Pact Magic Bloodrager Bloodlines
 tags: []
+summary: "Two occult bloodrager bloodlines, Ergon and Ravaged, granting aberration mutations and spirit-fueled rage powers."
 ---
 
 The following new bloodlines are available to bloodragers, which represent generations of occult dabbling that manifest themselves as strange, supernatural powers.

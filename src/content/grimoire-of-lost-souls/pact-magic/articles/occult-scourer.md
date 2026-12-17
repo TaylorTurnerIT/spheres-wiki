@@ -2,6 +2,7 @@
 id: occult-scourer
 name: Occult Scourer (Warpriest Archetype)
 tags: []
+summary: "Warpriest archetype trading blessings and sacred weapon features for the exorcism inquisition and an anti-occult order."
 ---
 
 **Class Skills:** Remove Knowledge (engineering) (Int) from the warpriest's list of class skills.

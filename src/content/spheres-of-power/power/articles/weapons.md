@@ -2,6 +2,7 @@
 id: "weapons"
 name: "Weapons"
 tags: []
+summary: "Original Spheres of Power weapons and ammunition, featuring touch-attack plasma energy swords."
 ---
 
 The following are new weapons and weapon special abilities. If you want to enchant a staff with new abilities, see the [Staves](@power:article:implements) page.

@@ -2,6 +2,7 @@
 id: "mythic-spheres-part-2"
 name: "Mythic Spheres (Part 2 of 2)"
 tags: []
+summary: "Second part of Mythic Spheres introducing the Gifted martial mythic path, mythic sphere talents, and utility abilities."
 ---
 
 > This reference is split across 2 parts: [Part 1](@article:mythic-spheres) | **Part 2**.

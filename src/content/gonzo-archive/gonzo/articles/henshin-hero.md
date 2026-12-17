@@ -2,6 +2,7 @@
 id: henshin-hero
 name: Henshin Hero
 tags: []
+summary: "d10 transforming martial class building Tension to unleash motif powers and finishing moves."
 ---
 
 In dire times, fate itself intercedes on behalf of the earthly realm and empowers a scion. These chosen ones serve as the first and last line of defense against otherworldly evils.

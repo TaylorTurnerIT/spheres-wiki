@@ -2,6 +2,7 @@
 id: "spellcrafting"
 name: "Spellcrafting"
 tags: []
+summary: "Original Spheres of Power rules for combining spheres and talents into custom spells and spellbooks."
 ---
 
 **Wiki Note:** The use of this system requires the Spellcrafting feat (unless your GM rules otherwise).

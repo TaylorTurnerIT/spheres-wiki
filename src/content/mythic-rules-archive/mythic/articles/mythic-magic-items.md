@@ -2,6 +2,7 @@
 id: mythic-magic-items
 name: Mythic Magic Items
 tags: []
+summary: "New legendary item properties alongside mythic armor, weapons, rings, rods, and wondrous items."
 ---
 
 ## New Legendary Item Abilities

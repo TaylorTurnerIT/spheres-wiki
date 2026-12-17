@@ -2,6 +2,7 @@
 id: symbiat-fcbs
 name: Symbiat Favored Class Options
 tags: []
+summary: "Original Spheres of Power racial favored class bonuses for the symbiat class."
 ---
 
 **Aasimar:** When using a Mind sphere ability on an evil creature, increase the DC by +1/4.

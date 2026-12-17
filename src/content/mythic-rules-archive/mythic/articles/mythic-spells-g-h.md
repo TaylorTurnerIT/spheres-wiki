@@ -2,6 +2,7 @@
 id: mythic-spells-g-h
 name: Mythic Spells (G-H)
 tags: []
+summary: "Alphabetical list of mythic spell upgrades from G to H detailing enhanced effects and augmented mythic options."
 ---
 
 ## Gallant Inspiration

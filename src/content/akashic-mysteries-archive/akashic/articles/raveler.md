@@ -2,6 +2,7 @@
 id: raveler
 name: Raveler (Cryptic Archetype)
 tags: []
+summary: "Cryptic archetype that pairs psionic abilities with guru veilweaving across distinct chakra slots."
 ---
 
 Ravelers have the ability to shape and control the flow of life energy within their own physical forms, creating veils and reinforcing them with their inherent psionic abilities.

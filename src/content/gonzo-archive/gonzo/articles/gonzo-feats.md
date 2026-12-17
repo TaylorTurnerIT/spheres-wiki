@@ -2,6 +2,7 @@
 id: gonzo-feats
 name: Gonzo Feats
 tags: []
+summary: "Combat, Extra, General, Metamagic, and Style feats supporting Gonzo classes and archetypes."
 ---
 
 ## Combat Feats

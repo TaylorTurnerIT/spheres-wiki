@@ -2,6 +2,7 @@
 id: lesser-cults
 name: Lesser Cults
 tags: []
+summary: "Brief cult profiles for eleven lesser-worshiped Great Old Ones and Outer Gods such as Yig and Abhoth."
 ---
 
 Many of the Elder Beings not noted above have cults, though they are rarer and less powerful, but not necessarily less dangerous.

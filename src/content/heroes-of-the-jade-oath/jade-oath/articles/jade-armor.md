@@ -2,6 +2,7 @@
 id: jade-armor
 name: Jade Armor
 tags: []
+summary: "Eastern-themed armor and bladed shields including waterproof jigap paper armor, mardu, and sainte."
 ---
 
 ## Armor

@@ -2,6 +2,7 @@
 id: scion-of-discordia
 name: Scion Of Discordia
 tags: []
+summary: "Details the scion of discordia base class, using Truespeech recitations, discordant zones, and inflections."
 ---
 
 **Role:** Like a truenamer, a scion of dicordia leverages her substantial editorial control over the universe through her talents in Truespeech. A scion's focus on tearing apart established norms makes her less flexible than her peers, but the ability to actively direct the thrashings of an enraged universe is too powerful to discount.

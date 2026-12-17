@@ -2,6 +2,7 @@
 id: pudding-black-cr-8-mr-3
 name: Pudding, Black (CR 8/MR 3)
 tags: []
+summary: "Stat block for a CR 8, MR 3 huge mythic ooze with split, concentrated acid, engulf, and amorphous attacks."
 ---
 
 This black, amorphous blob piles up on itself, a quivering mound of midnight sludge that glistens darkly before surging forward.

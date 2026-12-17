@@ -2,6 +2,7 @@
 id: soulfire-creature
 name: Soulfire Creature (CR +2)
 tags: []
+summary: "Acquired CR +2 good template infusing creatures with celestial flame, fire immunity, and spell resistance."
 ---
 
 Our Smiling Lady of Hearth and Home and the sovereigns of heaven sometimes grant their champions special powers or seek to redeem a vile foe, infusing them with the essence of celestial flame. These righteous powers grant this gift only rarely, since its strength can remain in a bloodline for many generations. In fact, soulfire creatures occasionally become races unto themselves. Soulfire creatures may have bodies enshrouded by fire and have green-gold skin, hair, or scales, while some forms of soulfire radiate a blue, verdant green, brilliant gold or even white flame.

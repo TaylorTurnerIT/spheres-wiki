@@ -2,6 +2,7 @@
 id: vegepygmy-chieftain-cr-3-mr-1
 name: Vegepygmy Chieftain (CR 3/MR 1)
 tags: []
+summary: "Stat block for a CR 3, MR 1 mythic plant leader with greensight, fungal synthesis, and woodland stride."
 ---
 
 **Mythic Vegepygmy Chieftain (CR 3/MR 1)**

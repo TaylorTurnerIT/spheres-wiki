@@ -2,6 +2,7 @@
 id: "compounds"
 name: "Compounds (Potions)"
 tags: []
+summary: "Ultimate Spheres of Power rules for single-use potions, oils, powders, packs, and transformation potions."
 ---
 
 A creature with the Distill Compound feat is adept at creating potions, oils, and powders. Potions, oils, and powders are magical effects stored in physical form; they use the talent- based method of item creation, and are usable only once. A potion targets the creature who drinks the potion (one target with a range of personal), while oils target the creature or object is applied to (one target with a range of touch), while any effect that targets an area is a powder. It is possible to place a compound-like effect into another item as well (for example, a jewel that explodes when thrown or an apple that applies a potion-like effect when eaten, etc.).

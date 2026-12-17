@@ -2,6 +2,7 @@
 id: morph-rangers
 name: Morph Rangers (Henshin Hero)
 tags: []
+summary: "Henshin hero archetype focused on teamwork, modified finishing move dice, and transferring tension points to allies."
 ---
 
 **Wiki Note:** This archetype can be taken by both Henshin Heroes and Magical Girls.

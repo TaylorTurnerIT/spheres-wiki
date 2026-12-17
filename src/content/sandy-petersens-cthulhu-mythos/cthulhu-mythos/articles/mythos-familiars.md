@@ -2,6 +2,7 @@
 id: mythos-familiars
 name: Mythos Familiars
 tags: []
+summary: "Rules for brain cylinder, brazen head, and Dreamlands cat familiars for Mythos spellcasters."
 ---
 
 Sorcerers, wizards, and witches who delve into the mind-bending secrets of the Mythos often find that mundane familiars like ravens or owls make for poor companions along their journey. They choose less mundane creatures to aid them in unraveling these eldritch mysteries.

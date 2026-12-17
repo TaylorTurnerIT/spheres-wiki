@@ -2,6 +2,7 @@
 id: henchling
 name: Henchling
 tags: []
+summary: "d10 support and combat class for veteran hirelings who wield heavy loot packs as weapons."
 ---
 
 Henchlings are henchmen, hirelings, and pack mules who have survived great ordeals, crafting what is normally a terrible life choice into a refined battle art. What separates a henchling from a "very strong henchmen" is a touch of greatness born from their experiences.

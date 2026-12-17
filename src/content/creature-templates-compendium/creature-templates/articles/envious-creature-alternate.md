@@ -2,6 +2,7 @@
 id: envious-creature-alternate
 name: Envious Creature - Alternate (CR +3)
 tags: []
+summary: "Alternate acquired CR +3 neutral evil template for green-eyed, goat-horned embodiments of envy."
 ---
 
 Envy is the most selfish, the most personal, and often the most self-destructive of all the sins. Envious creatures covet objects or some abstract notion (such as love, friendship, or belonging) to such a point that their hatred of the possessor(s) of said object draws the notice of the fell powers of Damnation so that they transform the creature into the embodiment of envy. Envious creatures always seek to eliminate and replace the possessor of what they covet to the exclusion of all other goals. Moreover, if the envious creature cannot possess the object, then no one will. While envious creatures are gifted chameleons, their true from is marked by goat horns and their eyes are always some shade of green; in their true form, the eyes have a bright, glowing green radiance.

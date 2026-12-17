@@ -2,6 +2,7 @@
 id: mycologist
 name: Mycologist (Herbalist)
 tags: []
+summary: "Covers the mycologist herbalist archetype, foraging mushrooms from a unique 10-point fungus forest biome."
 ---
 
 ### Find Mushrooms (Ex)

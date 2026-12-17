@@ -2,6 +2,7 @@
 id: wolf-dire-cr-4-mr-1
 name: Wolf, Dire (CR 4/MR 1)
 tags: []
+summary: "Stat block for a CR 4, MR 1 large mythic wolf with trip bite, shake prey, and pack leader abilities."
 ---
 
 This immense black wolf is the size of a horse, its fangs as large and sharp as knives.

@@ -2,6 +2,7 @@
 id: mi-go-the-fungi-from-yuggoth
 name: Mi-Go, The Fungi From Yuggoth
 tags: []
+summary: "CR 8 flying plant stat block for alien Mi-Go scientists with sneak attack, madness, and starflight."
 ---
 
 ## Mi-Go, The Fungi From Yuggoth (CR 8)

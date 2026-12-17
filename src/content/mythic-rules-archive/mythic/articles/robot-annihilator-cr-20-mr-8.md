@@ -2,6 +2,7 @@
 id: robot-annihilator-cr-20-mr-8
 name: Robot, Annihilator (CR 20/MR 8)
 tags: []
+summary: "Stat block for a CR 20, MR 8 gargantuan mythic robot with force field, integrated chain guns, and dual initiative."
 ---
 
 This metallic creature has pincer-tipped arms and a single red eye–it flies with eerie grace via blasts of fire from its back.

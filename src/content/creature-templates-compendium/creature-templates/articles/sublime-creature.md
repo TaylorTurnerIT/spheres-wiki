@@ -2,6 +2,7 @@
 id: sublime-creature
 name: Sublime Creature (CR +2)
 tags: []
+summary: "CR +2 template for beings infused with positive energy, granting natural armor, speed, and fast healing."
 ---
 
 Positive energy fills and enlivens all naturally born beings to one degree or another. It is the very essence of life. Sublime creatures are individuals and beings with a much stronger connection to this wellspring of energy than is normal. Preternaturally strong and healthy, they nearly glow, so strong is the life force within them. While some sublime creatures are born with their abilities, others are beings who have been blessed by the gods or have been exposed to sources of pure positive energy.

@@ -2,6 +2,7 @@
 id: mythos-bardic-masterpieces
 name: Mythos Bardic Masterpieces
 tags: []
+summary: "Four eldritch bardic masterpieces for bards and skalds using Perform or Craft skills."
 ---
 
 Bardic masterpieces are new options for bardic performance that any bard or skald can gain in place of a feat or a bard/skald spell known, provided he meets the prerequisites. Masterpiece descriptions adhere to the following guidelines. Bardic masterpieces first appeared in Pathfinder Roleplaying Game: Ultimate Magic.

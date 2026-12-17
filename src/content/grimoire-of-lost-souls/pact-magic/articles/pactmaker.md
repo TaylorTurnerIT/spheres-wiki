@@ -2,6 +2,7 @@
 id: pactmaker
 name: Pactmaker
 tags: []
+summary: "Core pact magic base class featuring spirit binding, binder secrets, pact augmentations, and constellation aspects."
 ---
 
 Pactmakers are extremely versatile characters. With their undisputed mastery of the ability to bind spirits, a Pactmaker can adjust themselves from day to day to help overcome the challenges they face. As they grow stronger, they learn to bind more spirits to themselves and access ever-deeper wells of power. While they require some degree of foresight in order to be truly effective, a Pactmaker can soon fulfill almost any role in a party.

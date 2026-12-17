@@ -2,6 +2,7 @@
 id: jade-feats
 name: Jade Feats
 tags: []
+summary: "Collection of eastern-themed arcana, chakra, combat, crafting, ki, metamagic, sutra, and talent feats."
 ---
 
 ## Arcana Feats

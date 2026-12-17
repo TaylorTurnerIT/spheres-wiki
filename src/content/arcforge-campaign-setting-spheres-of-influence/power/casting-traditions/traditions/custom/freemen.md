@@ -9,6 +9,7 @@ sphereDrawbacks:
   - id: lycanthropic
     sphere: alteration
 boons: []
+summary: "Uses Int, Wis, or Cha with self-only shapeshift, gaining Peasant Training, Athletics, Barroom, Guardian, and the Alteration sphere."
 ---
 
 - **Martial Training:** Equipment: Peasant Training

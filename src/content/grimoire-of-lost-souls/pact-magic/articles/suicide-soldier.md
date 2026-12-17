@@ -2,6 +2,7 @@
 id: suicide-soldier
 name: Suicide Soldier (Barbarian Archetype)
 tags: []
+summary: "Barbarian archetype joining the Company of the Dead to gain Diehard, Raging Vitality, and 4th-level spirit binding."
 ---
 
 **Amateur Binder:** At 1st level, a suicide soldier gains Amateur Pactmaker† as a bonus feat. This ability replaces fast movement.

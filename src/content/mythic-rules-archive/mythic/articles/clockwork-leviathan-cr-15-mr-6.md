@@ -2,6 +2,7 @@
 id: clockwork-leviathan-cr-15-mr-6
 name: Clockwork Leviathan (CR 15/MR 6)
 tags: []
+summary: "Statblock and special abilities for a CR 15/MR 6 mythic Huge aquatic clockwork construct with fire breath."
 ---
 
 **Clockwork Leviathan, Mythic (CR 15/MR 6)**

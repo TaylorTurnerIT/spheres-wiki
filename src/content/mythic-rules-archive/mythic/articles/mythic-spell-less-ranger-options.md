@@ -2,6 +2,7 @@
 id: mythic-spell-less-ranger-options
 name: Mythic Spell-Less Ranger Options
 tags: []
+summary: "Twenty-one mythic class feature options for the spell-less ranger class, upgrading favored enemies, stealth attacks, and talents."
 ---
 
 Mythic spell-less rangers are wilderness warriors par excellence, who rule the wilds the cunning and skill but without the aid of nature magic. The spell-less ranger class is described in the New Paths Compendium from Kobold Press and online at d20pfsrd.com.

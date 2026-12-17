@@ -2,6 +2,7 @@
 id: maestro-vmc
 name: Maestro VMC
 tags: []
+summary: "Defines variant multiclassing progression for the maestro, granting scores, refrain, and an opus."
 ---
 
 A character who selects Maestro as his secondary class gains the following secondary class features.

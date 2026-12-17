@@ -2,6 +2,7 @@
 id: investitures
 name: Investitures (SM—)
 tags: []
+summary: "Kingdom-building rules allowing veilbinding leaders with Dominion Attunement to grant settlement investiture boons."
 ---
 
 Investitures are a series of boons which akashic characters can provide as part of the action to rule a kingdom.

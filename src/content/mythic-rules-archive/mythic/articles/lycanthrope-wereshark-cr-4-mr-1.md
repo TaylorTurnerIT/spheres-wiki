@@ -2,6 +2,7 @@
 id: lycanthrope-wereshark-cr-4-mr-1
 name: Lycanthrope, Wereshark (CR 4/MR 1)
 tags: []
+summary: "Statblocks and special abilities for a CR 4/MR 1 mythic wereshark fighter 3 in hybrid and other forms."
 ---
 
 This muscular creature has a human body, but the head of a ravenous shark, complete with jet-black eyes and razor-like teeth.

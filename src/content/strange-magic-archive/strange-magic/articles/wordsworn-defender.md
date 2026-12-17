@@ -2,6 +2,7 @@
 id: wordsworn-defender
 name: Wordsworn Defender
 tags: []
+summary: "Details the wordsworn defender prestige class, combining tower shields, martial prowess, and truemagic."
 ---
 
 **Role:** Wordsworn defenders are frontline fighters who are also capable of fairly potent truemagic. This gives them a distinct advantage against other martial specialists.

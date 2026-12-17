@@ -2,6 +2,7 @@
 id: sound-utility-talents
 name: Sound Utility Talents
 tags: []
+summary: "Utility wild talents for the sound element, offering silence fields, auditory hallucinations, echolocation, and sonic buffs."
 ---
 
 ## Absolute Silence

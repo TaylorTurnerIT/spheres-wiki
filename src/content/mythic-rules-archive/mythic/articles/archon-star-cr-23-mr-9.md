@@ -2,6 +2,7 @@
 id: archon-star-cr-23-mr-9
 name: Archon, Star (CR 23/MR 9)
 tags: []
+summary: "Mythic CR 23 large archon stat block with dual initiative, explosive rebirth, regeneration, and starknife attacks."
 ---
 
 This powerful humanoid floats in the air on a nimbus of pearly light. He grips a golden starknife in one hand.

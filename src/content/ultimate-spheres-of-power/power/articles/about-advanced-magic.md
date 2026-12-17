@@ -2,6 +2,7 @@
 id: "about-advanced-magic"
 name: "About Advanced Magic"
 tags: []
+summary: "Ultimate Spheres of Power overview of optional advanced magic systems: advanced talents, incantations, rituals, spellcrafting, and wild magic."
 ---
 
 For the most part, there is nothing included in the Advanced Magic section that is beyond the scope and capabilities of many spells included in the standard magic system of the Pathfinder Roleplaying Game. However, as Spheres of Power is, by definition, designed for those who wish to augment the standard Pathfinder Roleplaying Game, these abilities are listed here as optional rules, so that they may be used or discarded as the game demands and the players and GM see fit.

@@ -2,6 +2,7 @@
 id: introduction-to-cults
 name: Introduction To Cults
 tags: []
+summary: "Overview of Mythos cult motivations, materialistic worship, and adapting cults to your campaign."
 ---
 
 Mythos cults typically center around the worship of a particular Great Old One or Outer God. They seek to please or at least placate this deity figure in order to avoid its dreadful attention, earn some tiny fragment of its vast power or knowledge, or nudge its terrible influence toward a personally satisfying end, such as destroying the cult's enemies, real or perceived.

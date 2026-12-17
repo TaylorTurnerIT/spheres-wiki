@@ -2,6 +2,7 @@
 id: genie-djinni-cr-10-mr-4
 name: Genie, Djinni (CR 10/MR 4)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 10/MR 4 mythic noble air genie with whirlwind powers."
 ---
 
 This creature stands nearly twice as tall as a human, although its lower torso trails away into a vortex of mist and wind.

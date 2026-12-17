@@ -2,6 +2,7 @@
 id: mercane-cr-6-mr-2
 name: Mercane (CR 6/MR 2)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 6/MR 2 mythic Large planar merchant outsider."
 ---
 
 **Mythic Mercane (CR 6/MR 2)**

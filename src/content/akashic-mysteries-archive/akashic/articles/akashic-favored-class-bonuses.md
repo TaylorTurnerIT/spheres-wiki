@@ -2,6 +2,7 @@
 id: akashic-favored-class-bonuses
 name: Akashic Favored Class Bonuses
 tags: []
+summary: "Racial favored class bonuses for daevic, guru, and vizier characters across dwarves, elves, gnomes, halflings, humans, and orcs."
 ---
 
 ## Dwarves

@@ -2,6 +2,7 @@
 id: "alternate-racial-traits"
 name: "Alternate Racial Traits"
 tags: []
+summary: "Ultimate Spheres of Power alternate racial traits, including cybernetic, psionic, and akashic options."
 ---
 
 ### Any Race

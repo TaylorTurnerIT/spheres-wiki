@@ -2,6 +2,7 @@
 id: pact-magic-traits-and-backgrounds
 name: Pact Magic Traits And Backgrounds
 tags: []
+summary: "Character traits, drawbacks, and a background generator for characters tied to or opposing pact magic."
 ---
 
 ## Character Traits

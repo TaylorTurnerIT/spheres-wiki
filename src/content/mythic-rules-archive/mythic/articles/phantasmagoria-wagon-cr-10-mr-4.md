@@ -2,6 +2,7 @@
 id: phantasmagoria-wagon-cr-10-mr-4
 name: Phantasmagoria Wagon (CR 10/MR 4)
 tags: []
+summary: "Stat block for a CR 10, MR 4 mythic construct wagon with bardic music, bedraggled bondage, and spectral portal hazards."
 ---
 
 This ramshackle peddler's wagon is covered with strangely carved doors and cupboards, with eerie light leaking through the cracks. A hooded figure drives a lonely, bedraggled steed before it, but a glowing mist seeps out of doors left ajar to form a spectral staircase leading up to an eldritch portal filled with kaleidoscopic lights and jangling, discordant music that is equal parts disturbing and enchanting.

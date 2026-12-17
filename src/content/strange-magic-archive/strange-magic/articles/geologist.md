@@ -2,6 +2,7 @@
 id: geologist
 name: Geologist
 tags: []
+summary: "Covers the geologist archetype, which forages permanent area-effect rocks alongside daily herbalism plants."
 ---
 
 ### Find Rocks (Ex)

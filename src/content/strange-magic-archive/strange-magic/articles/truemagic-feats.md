@@ -2,6 +2,7 @@
 id: truemagic-feats
 name: Truemagic Feats
 tags: []
+summary: "Provides truemagic feats for counter-recitation, bypassing truenaming laws, and expanding inflections."
 ---
 
 ## Counter-recitation Adept

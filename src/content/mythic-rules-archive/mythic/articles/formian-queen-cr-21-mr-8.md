@@ -2,6 +2,7 @@
 id: formian-queen-cr-21-mr-8
 name: Formian, Queen (CR 21/MR 8)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 21/MR 8 mythic hive-mind monstrous humanoid ruler."
 ---
 
 This large and majestic creature is nearly immobile, her massive abdomen swollen with her impending brood.

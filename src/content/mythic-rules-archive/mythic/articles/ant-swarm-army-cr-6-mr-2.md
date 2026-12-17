@@ -2,6 +2,7 @@
 id: ant-swarm-army-cr-6-mr-2
 name: Ant, Swarm Army (CR 6/MR 2)
 tags: []
+summary: "Mythic CR 6 fine army ant swarm stat block with dispersal, choke, cling, and consume abilities."
 ---
 
 A seething mass of angry arthropods swarms over everything in its path.

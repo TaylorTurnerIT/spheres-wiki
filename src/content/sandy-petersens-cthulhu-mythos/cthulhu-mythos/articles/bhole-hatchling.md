@@ -2,6 +2,7 @@
 id: bhole-hatchling
 name: Bhole Hatchling
 tags: []
+summary: "CR 14 Huge burrowing magical beast stat block with sensory blank aura and combat abilities."
 ---
 
 ## Bhole Hatchling (CR 14)

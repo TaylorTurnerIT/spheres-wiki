@@ -2,6 +2,7 @@
 id: mythos-entities-and-religion
 name: Mythos Entities And Religion
 tags: []
+summary: "Lore on how Mythos species view and transactionally worship Great Old Ones and Outer Gods."
 ---
 
 The most consistent quality among Mythos religions is that they are, at their core, materialistic. Cthulhu is worshiped not for his greatness and glory, but because when he returns to power, his worshipers will be able to kill and take joy as they please. The King in Yellow provides his cultists with wisdom and emotions beyond the ken of normal folk. Nyarlathotep inspires endless indulgence and appeals to cultists' greed and base desires.

@@ -2,6 +2,7 @@
 id: giant-storm-cr-17-mr-6
 name: Giant, Storm (CR 17/MR 6)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 17/MR 6 giant mythic storm giant with thunderbolt."
 ---
 
 This giant is a towering, muscular human of heroic proportions, with bronze skin, dark hair, and sparkling green eyes.

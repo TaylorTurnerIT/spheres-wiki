@@ -2,6 +2,7 @@
 id: zoog-mythos
 name: Zoog, Mythos
 tags: []
+summary: "CR 1/2 Small forest humanoid stat block with prehensile tail, trap mastery, and sneak attack."
 ---
 
 ## Zoog, Mythos (CR 1/2)

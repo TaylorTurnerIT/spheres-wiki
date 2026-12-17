@@ -2,6 +2,7 @@
 id: demon-glabrezu-cr-16-mr-6
 name: Demon, Glabrezu (CR 16/MR 6)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 16/MR 6 mythic four-armed Huge demon with vorpal pincers."
 ---
 
 Four arms grace the torso of this towering monstrosity. The monster's eyes shine with a mix of intelligence and cruelty.

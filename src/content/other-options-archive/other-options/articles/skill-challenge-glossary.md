@@ -2,6 +2,7 @@
 id: skill-challenge-glossary
 name: Skill Challenge Glossary
 tags: []
+summary: "Reference glossary defining core terms shared across standard skill challenges, chases, contests, and verbal duels."
 ---
 
 One of the draws of the skill challenge system is the fact that similar terminology is used throughout the Skill Challenge Handbook to provide a common ground for GMs and players. Additionally, although the specifics of terms change between different types of skill challenges, the overall meaning and purpose of that term does not change. For example, even though verbal duels and influence challenges have different time intervals from contests, the term "frequency" refers to the amount of time one cycle represents across all skill challenges that make use of that term.

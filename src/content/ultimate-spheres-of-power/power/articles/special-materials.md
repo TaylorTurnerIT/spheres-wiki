@@ -2,6 +2,7 @@
 id: "special-materials"
 name: "Special Materials"
 tags: []
+summary: "Ultimate Spheres of Power special materials, featuring electrically charged arcsilver."
 ---
 
 ## New Materials

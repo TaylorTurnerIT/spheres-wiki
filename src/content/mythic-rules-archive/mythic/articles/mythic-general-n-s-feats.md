@@ -2,6 +2,7 @@
 id: mythic-general-n-s-feats
 name: Mythic General (N-S) Feats
 tags: []
+summary: "Alphabetical collection of mythic general feats from N to S covering social skills, naval leadership, spell resistance, and wild shape."
 ---
 
 ## Natural Charmer (Mythic)

@@ -2,6 +2,7 @@
 id: mythic-summoner-options
 name: Mythic Summoner Options
 tags: []
+summary: "Fifteen mythic class feature options for summoners, empowering eidolons, summon monster, life link, and aspect abilities."
 ---
 
 A mythic summoner is master and ally of his own private demigod.

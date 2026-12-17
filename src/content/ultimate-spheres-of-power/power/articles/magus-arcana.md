@@ -2,6 +2,7 @@
 id: "magus-arcana"
 name: "Magus Arcana"
 tags: []
+summary: "Ultimate Spheres of Power magus arcana for weapon bonding, counterspelling, and spherecasting."
 ---
 
 Magi may choose the following arcana:

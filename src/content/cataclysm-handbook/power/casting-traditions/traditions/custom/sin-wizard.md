@@ -17,6 +17,7 @@ boons:
   - id: other-boon-based-upon-chosen-sin
 notes:
   - "+1 spell point per level in casting classes"
+summary: "Uses Int as a prepared arcane caster whose seven sin variants add (or for Sloth, swap) drawbacks, granting a sin-matched boon and +1 SP per level."
 ---
 Scattered among ancient tomes and strange relics are archives of an arcane tradition known as sin magic, a dangerous tradition which allows a wizard to unleash their unbridled vice upon the world. Sin magic comes in seven varieties, each tied to a deadly sin that serves as a foundation for their unique magic.
 

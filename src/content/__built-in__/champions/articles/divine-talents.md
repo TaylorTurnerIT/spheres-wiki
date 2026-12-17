@@ -2,6 +2,7 @@
 id: "divine-talents"
 name: "Deific Talents"
 tags: []
+summary: "Unofficial Godbound-inspired optional rules for granting extreme, world-altering deific powers to NPCs."
 ---
 
 **Special Thanks:** Much of the content in this section was inspired by material from Sine Nomine Publishing, though it has undergone significant revisions to be more appropriate for use with the Spheres systems and is no longer compatible with the original format. If you enjoy high-powered games, we strongly recommend checking out SNP's [Godbound](https://www.drivethrurpg.com/product/185959/Godbound-A-Game-of-Divine-Heroes-Free-Edition?affiliate_id=549120) game system. (This link is to a free version of that game's rules. Physical copies of Godbound are also available at DriveThruRPG and from other fine RPG stores.)

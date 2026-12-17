@@ -2,6 +2,7 @@
 id: great-old-ones-outer-gods-and-elder-influences
 name: Great Old Ones, Outer Gods, And Elder Influences
 tags: []
+summary: "Overview of Elder Influence stat blocks, encounter rules, and major Great Old Ones and Outer Gods."
 ---
 
 The universe is ruled by entities known variously as the Great Old Ones, Old Ones, Ancient Ones, Outer Gods, Elder Gods, Other Gods, and similar terms. All the races and beings of the Mythos are aware of these entities—some view them as equals, some treat them as enemies, and some even worship them. Many have cults among humanity or other races, which serve these beings in hopes of terrible returns.

@@ -2,6 +2,7 @@
 id: nightgaunt
 name: Nightgaunt
 tags: []
+summary: "CR 3 faceless flying monstrous humanoid stat block with grappling clutches and tickle attacks."
 ---
 
 ## Nightgaunt (CR 3)

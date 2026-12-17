@@ -2,6 +2,7 @@
 id: brain-ooze-cr-9-mr-3
 name: Brain Ooze (CR 9/MR 3)
 tags: []
+summary: "Statblock and psychic spell-like abilities for a CR 9/MR 3 mythic Tiny ooze with flying tentacles and neural pulse."
 ---
 
 Two slimy tentacles protrude from the sides of this brain-shaped mass of quivering ooze.

@@ -2,6 +2,7 @@
 id: pm-oracle-mystery
 name: Pact Magic Oracle Mystery
 tags: []
+summary: "Spirit Realm oracle mystery granting spirit communication, occult detection revelations, and spirit-themed bonus spells."
 ---
 
 ## Spirit Realm

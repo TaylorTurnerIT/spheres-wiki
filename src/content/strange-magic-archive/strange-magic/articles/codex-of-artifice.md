@@ -2,6 +2,7 @@
 id: codex-of-artifice
 name: Codex Of Artifice
 tags: []
+summary: "Lists level 2 through 6 truenaming recitations in the Codex of Artifice for altering items, constructs, and clothing."
 ---
 
 ## Codex of Artifice Summaries

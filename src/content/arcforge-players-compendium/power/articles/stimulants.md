@@ -2,6 +2,7 @@
 id: "stimulants"
 name: "Stimulants"
 tags: []
+summary: "Equipment rules for addictive magical and psionic stimulants, covering consumption times, durations, and addiction save DCs."
 ---
 
 Stimulants are a unique category of equipment capable of enhancing an individual’s magical or psionic abilities dramatically, altering the user’s mind to remove limitations on their abilities for a brief period. However, this power does not come freely, and most stimulants are quite addictive. Each stimulant has an addiction DC which the imbibing character must attempt a Fortitude save against when they consume the stimulant. Failure indicates that they suffer from the stimulant’s listed addiction.

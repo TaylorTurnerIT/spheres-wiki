@@ -2,6 +2,7 @@
 id: insanity-and-dread
 name: Insanity And Dread
 tags: []
+summary: "Rules for dread stages, sanity damage, phobias, obsessions, and roleplaying madness in Mythos games."
 ---
 
 Mortal minds are, by definition, limited. When exposed to that which lies beyond, they can be damaged. When filled with the unknown, they can overflow. In the face of the Elder Beings, they can break entirely.

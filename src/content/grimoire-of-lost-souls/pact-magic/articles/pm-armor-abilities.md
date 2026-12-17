@@ -2,6 +2,7 @@
 id: pm-armor-abilities
 name: Pact Magic Armor Abilities
 tags: []
+summary: "Six magical armor and shield special abilities designed to bolster binders or resist polymorph and planar effects."
 ---
 
 The following are new special abilities that can be added to enchanted armor, following the rules in the Pathfinder Roleplaying Game Core Rulebook.

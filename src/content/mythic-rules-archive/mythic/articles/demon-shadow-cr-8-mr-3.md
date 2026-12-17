@@ -2,6 +2,7 @@
 id: demon-shadow-cr-8-mr-3
 name: Demon, Shadow (CR 8/MR 3)
 tags: []
+summary: "Statblock and spell-like abilities for a CR 8/MR 3 mythic incorporeal demon with cold attacks and pounce."
 ---
 
 Only this shadowy bat-winged demon's teeth and claws have any sense of physicality to them—the rest is lost in darkness.

@@ -2,6 +2,7 @@
 id: codex-of-heart-and-mind
 name: Codex Of Heart And Mind
 tags: []
+summary: "Lists level 1 through 6 truenaming recitations in the Codex of Heart and Mind affecting living creatures and undead."
 ---
 
 ## Codex of Heart and Mind Summaries

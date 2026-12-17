@@ -2,6 +2,7 @@
 id: wickerman-cr-16-mr-6
 name: Wickerman (CR 16/MR 6)
 tags: []
+summary: "Stat block for a CR 16, MR 6 colossal mythic fire construct with fire healing, burning brands, and wicker cage."
 ---
 
 This humanoid-shaped colossus is a towering fury of burning wicker and wood.

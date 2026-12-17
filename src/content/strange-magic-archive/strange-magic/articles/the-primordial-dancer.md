@@ -2,6 +2,7 @@
 id: the-primordial-dancer
 name: The Primordial Dancer
 tags: []
+summary: "Details the primordial dancer base class, blending six-level primal spellcasting with elemental dances."
 ---
 
 **Class Stats:**

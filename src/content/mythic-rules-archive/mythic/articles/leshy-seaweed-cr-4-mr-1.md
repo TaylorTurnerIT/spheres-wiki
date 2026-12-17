@@ -2,6 +2,7 @@
 id: leshy-seaweed-cr-4-mr-1
 name: Leshy, Seaweed (CR 4/MR 1)
 tags: []
+summary: "Statblock and creation rules for a CR 4/MR 1 mythic Small aquatic plant creature with water jet."
 ---
 
 **Mythic Leshy, Seaweed (CR 4/MR 1)**

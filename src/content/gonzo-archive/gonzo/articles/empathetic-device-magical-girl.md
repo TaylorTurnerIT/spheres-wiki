@@ -2,6 +2,7 @@
 id: empathetic-device-magical-girl
 name: Empathetic Device (Magical Girl)
 tags: []
+summary: "Magical Girl archetype replacing the transformation trinket with a scaling intelligent item ally."
 ---
 
 **Wiki Note:** This archetype can be taken by both the Henshin Hero and the Magical Girl.

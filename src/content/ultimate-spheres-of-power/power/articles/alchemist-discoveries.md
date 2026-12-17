@@ -2,6 +2,7 @@
 id: "alchemist-discoveries"
 name: "Alchemist Discoveries"
 tags: []
+summary: "Ultimate Spheres of Power alchemist discoveries, including bomb synthesis and mutagen improvements."
 ---
 
 The following are new discoveries that can be selected by characters with the discoveries class feature.

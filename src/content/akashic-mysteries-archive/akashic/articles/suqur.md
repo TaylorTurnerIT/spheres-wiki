@@ -2,6 +2,7 @@
 id: suqur
 name: Suqur
 tags: []
+summary: "Nomadic falcon-headed winged humanoid race with gliding ability, lore, and racial traits."
 ---
 
 The suqur have humanoid bodies with the heads, wings, and talons of a falcon. They are a solitary and nomadic folk, difficult to befriend and fierce when offended.

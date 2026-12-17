@@ -2,6 +2,7 @@
 id: irresistible-creature
 name: Irresistible Creature (CR +1)
 tags: []
+summary: "Inherited CR +1 template granting charm and compulsion immunity plus supernatural persuasive magnetism."
 ---
 
 Some beings have such personal magnetism that it extends into the supernatural; it is capable of persuading others, even the most unlikely ally, to join it in its quest. These allies quickly develop no qualms about killing or even dying for this being, even if the ally has known it for a short time, and regardless of the odds set against this being. These are the Irresistible Creatures.

@@ -2,6 +2,7 @@
 id: bebilith-cr-13-mr-5
 name: Bebilith (CR 13/MR 5)
 tags: []
+summary: "Mythic CR 13 huge arachnid outsider stat block featuring withering rot, negate armor claws, pounce, and web."
 ---
 
 A spider the size of an elephant, this dark blue arachnid rears up on its six hind legs to raise its barbed and razor-edged front claws.

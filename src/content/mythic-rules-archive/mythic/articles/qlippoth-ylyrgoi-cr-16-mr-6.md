@@ -2,6 +2,7 @@
 id: qlippoth-ylyrgoi-cr-16-mr-6
 name: Qlippoth, Ylyrgoi (CR 16/MR 6)
 tags: []
+summary: "Stat block for a CR 16, MR 6 huge mythic qlippoth outsider with gestation aura, draining maws, and implanting stings."
 ---
 
 This huge, hydra-like monster has four stinger-like heads on long necks and hundreds of shrieking, fanged maws and blinking eyes, each a color of the rainbow, covering its pale-blue, serpentine body.

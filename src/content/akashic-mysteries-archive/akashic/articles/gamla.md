@@ -2,6 +2,7 @@
 id: gamla
 name: Gamla
 tags: []
+summary: "Desert-dwelling bipedal camel-like humanoid race with lore, physical description, and racial traits."
 ---
 
 The gamla are a race of bipedal humanoids who appear to be a cross between a half-giant and a camel. These sturdy nomads travel in small communities throughout the deserts they call home, always seeking new sources of water and shelter.

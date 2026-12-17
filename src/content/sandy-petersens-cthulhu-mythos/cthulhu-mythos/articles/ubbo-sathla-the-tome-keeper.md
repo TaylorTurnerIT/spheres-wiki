@@ -2,6 +2,7 @@
 id: ubbo-sathla-the-tome-keeper
 name: Ubbo-Sathla, the Tome Keeper
 tags: []
+summary: "Staged Elder Influence, cult profile, and CR 24+ stats for the Outer God guarding primeval lore."
 ---
 
 ## Ubbo-Sathla, the Tome Keeper

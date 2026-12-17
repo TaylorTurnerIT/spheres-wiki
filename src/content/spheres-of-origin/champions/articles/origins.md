@@ -2,6 +2,7 @@
 id: "origins"
 name: "Spheres of Origin (Part 1 of 2)"
 tags: []
+summary: "First part of Spheres of Origin introducing origin traditions, origin talents, monster design, and the Aptitude sphere."
 ---
 
 > This reference is split across 2 parts: **Part 1** | [Part 2](@article:origins-part-2).

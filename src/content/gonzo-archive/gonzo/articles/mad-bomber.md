@@ -2,6 +2,7 @@
 id: mad-bomber
 name: Mad Bomber
 tags: []
+summary: "Chaotic archetype gaining alchemist bombs under a strict code requiring regular destruction."
 ---
 
 A mad bomber has learned to love the bomb - romancing it with his sweet, sweet insanity. A mad bomber revels in destruction in all of its forms. They are often well trained in the art of bomb-making, guerilla warfare, and terrorism. While some have a sort of vague agenda, the only thing that truly sets their soul ablaze is watching something else explode. It's a good life, if a short one.

@@ -2,6 +2,7 @@
 id: mokusei
 name: Mokusei
 tags: []
+summary: "Describes the mokusei onmyoji archetype, binding shikigami into wooden staves rather than origami paper."
 ---
 
 Literally "wooden", the jury is out on whether the sect of onmyōji known as mokusei are considered priests, mokusei no shisai, or jailers, mokusei no keimusho. Unique among the practitioners of onmyōdō, the mokusei do not bind shikigami to articulated bodies of origami paper, but rather to staves of straight wood whose form the bound spirits cannot easily manipulate. Some view this stance as cruel, while others simply see it as a splinter cult insisting on wood rather than the void as the fifth element.

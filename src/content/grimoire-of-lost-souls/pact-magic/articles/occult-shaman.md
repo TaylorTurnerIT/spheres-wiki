@@ -2,6 +2,7 @@
 id: occult-shaman
 name: Occult Shaman (Shaman Archetype)
 tags: []
+summary: "Shaman archetype that replaces its spirit features with pact magic binding up to 6th-level spirits."
 ---
 
 **Bind Spirit:** An occult shaman may seal pacts with otherworldly entities known as spirits. In order to summon a spirit, the occult shaman must learn the spirit's ceremony, constellation, personality, and seal by completing its four Knowledge Tasks; see Researching the Spirit for more information on this process. An occult shaman begins play having completed all four Knowledge Tasks for one 1st-level spirit of her choice.

@@ -2,6 +2,7 @@
 id: mythic-sinful-feats
 name: Mythic Sinful Feats
 tags: []
+summary: "Rules for the mythic Lustful feat, granting mythic-tier bonuses to Bluff and Diplomacy checks."
 ---
 
 ## Lustful (Mythic, Sinful)

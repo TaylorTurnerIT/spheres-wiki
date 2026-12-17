@@ -2,6 +2,7 @@
 id: the-reaper
 name: The Reaper
 tags: []
+summary: "Details the reaper base class, a necromancer who customizes and binds soulsown to gain versatile abilities."
 ---
 
 **Difficulty to Play (1-5):** 3

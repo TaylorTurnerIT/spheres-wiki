@@ -2,6 +2,7 @@
 id: poison-utility-talents
 name: Poison Utility Talents
 tags: []
+summary: "Utility wild talents for the poison element, enabling acid manipulation, toxic vapors, fungal infections, and oozing forms."
 ---
 
 ## Acid Fog

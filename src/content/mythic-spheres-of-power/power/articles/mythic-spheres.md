@@ -3,6 +3,7 @@ id: "mythic-spheres"
 name: "Mythic Spheres"
 edition: "original"
 tags: []
+summary: "Official mythic expansion rules covering mythic traditions, the Spheremaster path, mythic talents, and spellcrafting."
 ---
 
 ## Introduction

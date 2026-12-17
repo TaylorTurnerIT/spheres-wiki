@@ -2,6 +2,7 @@
 id: starspawn
 name: Starspawn
 tags: []
+summary: "Stat blocks for adult (CR 20) and larval (CR 17) aberrations serving Great Cthulhu."
 ---
 
 ## Starspawn (CR 20)

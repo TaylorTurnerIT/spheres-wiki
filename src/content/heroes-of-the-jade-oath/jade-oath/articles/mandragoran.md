@@ -2,6 +2,7 @@
 id: mandragoran
 name: Mandragoran
 tags: []
+summary: "Racial lore, traits, and paragon class for the mandragoran, contract-bound plant humanoids with headvines."
 ---
 
 Mandragorans are an exotic plant-like humanoid species known for their unique, tapered, headvines called "nahmaun gorah". They live in a very stratified society. Known for their deliberate and patient manner, they like to weigh the positive and negative aspects of a situation before making a decision. They are not slow to act though. Quite the contrary: the mandragorans can be very quick when the occasion calls for it. Thanks to their patient attitude and dependability, mandragorans have aptitude as merchants. Many mandragorans take great pains to ensure their position by making all agreements as written contracts.

@@ -2,6 +2,7 @@
 id: pm-staves
 name: Pact Magic Staves
 tags: []
+summary: "Three occult staves providing charges for spirit binding, spirit dismissal, and time manipulation."
 ---
 
 ## Cyclopean Staff

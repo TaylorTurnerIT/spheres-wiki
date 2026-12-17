@@ -2,6 +2,7 @@
 id: pactmaking
 name: Pactmaking
 tags: []
+summary: "Glossary and core mechanics defining binder level, binding checks, constellations, and granted abilities for pact magic."
 ---
 
 ## Key Terms for Pact Magic

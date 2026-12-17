@@ -2,6 +2,7 @@
 id: raven-swarm-carrionstorm-cr-2-mr-1
 name: Raven Swarm, Carrionstorm (CR 2/MR 1)
 tags: []
+summary: "Stat block for a CR 2, MR 1 mythic undead swarm with ghoul fever, distraction, and shield of wings."
 ---
 
 Bits of feather and flesh buzz around this swarm of rotting ravens like flies, countless lifeless eyes staring out from the chaos.

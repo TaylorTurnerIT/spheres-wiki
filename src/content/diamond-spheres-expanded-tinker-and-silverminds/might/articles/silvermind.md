@@ -2,6 +2,7 @@
 id: "silvermind"
 name: "Silvermind"
 tags: []
+summary: "Racial traits, favored class bonus, feats, drawback, and unique gizmo for the silvermind artificial intelligence race."
 ---
 
 ## Silvermind, the AI Race
