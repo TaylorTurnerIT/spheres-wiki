@@ -1,7 +1,8 @@
 ---
-import TagBadge from "@/core/components/TagBadge.astro";
 import EntryCardDetails from "@/core/components/EntryCardDetails.astro";
+import TagBadge from "@/core/components/TagBadge.astro";
 import type { CoreBookMeta, CoreTagMeta } from "@/core/contracts/entryPlugin";
+import { entryCardRecipe } from "@/core/styles/entryCard.recipes.css";
 
 interface Props {
   name: string;
@@ -57,7 +58,11 @@ const {
 } = Astro.props;
 
 const metaEntries = metadata ? Object.entries(metadata) : [];
-const cardClasses = ["entry-card-block", "accent-card"];
+const cardClasses = [
+  "entry-card-block",
+  "accent-card",
+  entryCardRecipe({ collapsible }),
+];
 if (collapsible) cardClasses.push("entry-card--collapsible");
 const cardClass = cardClasses.join(" ");
 const headerClass = collapsible
@@ -84,6 +89,7 @@ const preview = collapsible ? summary : undefined;
 ---
 <div
   class={cardClass}
+  data-entry-card=""
   id={blockId}
   data-open={openStateAttr}
   data-pagefind-weight={pagefindWeight}

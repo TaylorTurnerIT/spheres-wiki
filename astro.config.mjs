@@ -7,6 +7,7 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import rehypeRaw from "rehype-raw";
 import { parse as parseYaml } from "yaml";
+import { vanillaExtractIntegration } from "./src/core/astro/vanillaExtractIntegration.ts";
 import { wikiConfigIntegration } from "./src/core/astro/wikiConfigIntegration.ts";
 import rehypeSanitizeContent from "./src/core/lib/rehypeSanitizeContent.ts";
 import rehypeScopeSubentryHeadingIds from "./src/core/lib/rehypeScopeSubentryHeadingIds.ts";
@@ -91,6 +92,7 @@ export default defineConfig({
     }),
   },
   integrations: [
+    vanillaExtractIntegration(),
     wikiConfigIntegration({
       siteConfigPath: fileURLToPath(
         new URL("./src/config/wiki.site.config.ts", import.meta.url),
@@ -128,6 +130,9 @@ export default defineConfig({
     },
     css: {
       transformer: "lightningcss",
+    },
+    resolve: {
+      tsconfigPaths: true,
     },
     plugins: [yamlPlugin],
     server: {

@@ -1,4 +1,5 @@
 import { fileURLToPath } from "node:url";
+import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 import { defineConfig } from "vitest/config";
 import { createWikiConfigVitePlugin } from "./src/core/astro/wikiConfigIntegration.ts";
 
@@ -8,6 +9,7 @@ const isCi = Boolean(
 
 export default defineConfig({
   plugins: [
+    vanillaExtractPlugin(),
     createWikiConfigVitePlugin({
       siteConfigPath: fileURLToPath(
         new URL("./src/config/wiki.site.config.ts", import.meta.url),

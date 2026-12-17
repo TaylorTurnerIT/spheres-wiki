@@ -13,6 +13,15 @@
  * enhances them via `createTomSelect()` on `astro:page-load` (SPEC §5, V25).
  */
 import { url } from "@/core/lib/url";
+import {
+  browseControlsClass,
+  browseFilterLabelClass,
+  browseHeadingClass,
+  browseSearchbarClass,
+  browseSearchIconClass,
+  browseSearchInputClass,
+  browseSearchInputWrapClass,
+} from "@/core/styles/browse.css";
 
 type Option = { value: string; text: string };
 
@@ -118,7 +127,7 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
 ---
 
 <div
-  class="browse-controls"
+  class={`browse-controls ${browseControlsClass}`}
   data-browse-root={idPrefix}
   data-browse-noun={noun}
   data-hash-mode={hashMode || undefined}
@@ -128,7 +137,7 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
 >
   <slot name="heading">
     <Heading
-      class="browse-heading"
+      class={`browse-heading ${browseHeadingClass}`}
       id={`${idPrefix}-heading`}
       data-browse-noun={noun}
       aria-live="polite"
@@ -138,13 +147,13 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
   </slot>
   <slot name="intro" />
 
-  <div class="browse-searchbar">
-    <div class="browse-search-input-wrap">
-      <svg aria-hidden="true" class="browse-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M13 13l3.5 3.5"></path></svg>
+  <div class={`browse-searchbar ${browseSearchbarClass}`}>
+    <div class={`browse-search-input-wrap ${browseSearchInputWrapClass}`}>
+      <svg aria-hidden="true" class={`browse-search-icon ${browseSearchIconClass}`} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M13 13l3.5 3.5"></path></svg>
       <input
         id={`${idPrefix}-search`}
         type="search"
-        class="browse-search-input"
+        class={`browse-search-input ${browseSearchInputClass}`}
         placeholder={searchPlaceholder}
         autocomplete="off"
         aria-label={searchLabel}
@@ -155,7 +164,7 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
   <div class="browse-filters" id={`${idPrefix}-filters`}>
     {singleFilters.map((filter) => (
       <div class="browse-filter-group" id={filter.groupId}>
-        <label for={`${idPrefix}-${filter.key}`} class="browse-filter-label">{filter.label}</label>
+        <label for={`${idPrefix}-${filter.key}`} class={`browse-filter-label ${browseFilterLabelClass}`}>{filter.label}</label>
         <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id={`${idPrefix}-${filter.key}-placeholder`}>
           <div class="ts-control">
             {filter.value && <div class="item">{filter.displayText}</div>}
@@ -169,7 +178,7 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
     ))}
     {hasTagFilter && (
       <div class="browse-filter-group browse-filter-group-tags" id={`${idPrefix}-tag-group`}>
-        <label for={`${idPrefix}-tags`} class="browse-filter-label">{tagLabel}</label>
+        <label for={`${idPrefix}-tags`} class={`browse-filter-label ${browseFilterLabelClass}`}>{tagLabel}</label>
         <div class="ts-wrapper multi plugin-remove_button ts-placeholder-wrapper" id={`${idPrefix}-tags-placeholder`}>
           <div class="ts-control">
             {activeTagPills.map((pill) => (
@@ -187,7 +196,7 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
       </div>
     )}
     <div class="browse-filter-group">
-      <label for={`${idPrefix}-sort`} class="browse-filter-label">Sort</label>
+      <label for={`${idPrefix}-sort`} class={`browse-filter-label ${browseFilterLabelClass}`}>Sort</label>
       <div class="browse-sort-wrap">
         <select id={`${idPrefix}-sort`} class="browse-sort" autocomplete="off">
           {sortOptions.map((o) => <option value={o.value}>{o.text}</option>)}
@@ -200,70 +209,6 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
 
 <style is:global>
   @layer components {
-  .browse-controls {
-    margin-bottom: var(--sp-3);
-  }
-  .browse-heading {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 2.25rem;
-    letter-spacing: 0.02em;
-    color: var(--clr-active);
-    text-align: center;
-    margin: 0 0 var(--sp-3);
-  }
-
-  /* Centered search bar with a comfortable max width (§12.1). */
-  .browse-searchbar {
-    max-width: 720px;
-    margin: 0 auto var(--sp-3);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-  }
-  .browse-search-input-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--clr-surface);
-    border: 1px solid var(--clr-border);
-    border-radius: var(--radius);
-    padding: 10px 14px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .browse-search-input-wrap:focus-within {
-    border-color: var(--clr-brand);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--clr-brand) 15%, transparent);
-    outline: none;
-  }
-  .browse-search-icon {
-    width: 18px;
-    height: 18px;
-    color: var(--clr-muted);
-    flex-shrink: 0;
-  }
-  .browse-search-input {
-    flex: 1;
-    background: none;
-    border: none;
-    outline: none;
-    font-family: var(--font-body);
-    font-size: var(--fs-md);
-    color: var(--clr-text);
-  }
-  .browse-search-input::placeholder {
-    color: var(--clr-muted);
-  }
-
-  .browse-filter-label {
-    font-family: var(--font-display);
-    font-size: var(--fs-3xs);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--clr-muted);
-    white-space: nowrap;
-  }
   .browse-sort-wrap {
     position: relative;
     display: inline-flex;

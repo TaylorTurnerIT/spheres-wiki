@@ -25,14 +25,17 @@ const css = rawGlobalCss.replace(/\/\*[\s\S]*?\*\//g, "");
 const flatCss = css.replace(/\s+/g, " ").replace(/\( /g, "(");
 
 const parsed = parseThemePalettes(rawGlobalCss);
-const cssThemes = parsed.themes;
-const cssThemeIds = Object.keys(cssThemes);
+const themeIds = THEMES.map((t) => t.id);
 const ACCENTS = ["brand", "power", "might", "guile", "champ"] as const;
 const AAA_THEMES = new Set(["light-high-contrast", "dark-high-contrast"]);
 const minContrastFor = (id: string) => (AAA_THEMES.has(id) ? 7.0 : 4.5);
 
 describe("design tokens and theme contrast", () => {
-  it("matches every built-in theme 1:1 between src/styles/tokens.css and src/config/themes.ts", () => {
+  it("generates all built-in themes from src/config/themes.ts via Vanilla Extract themes.css.ts", () => {
+    const themesVe = readSrc("src/spheres/styles/themes.css.ts");
+    const spheresHead = readSrc(
+      "src/spheres/components/SpheresHeadStyle.astro",
+    );
     expect(LIGHT_THEMES.map((t) => t.id)).toEqual([
       "light",
       "light-vellum",
@@ -48,28 +51,23 @@ describe("design tokens and theme contrast", () => {
     expect(THEME_BY_ID.light.isDefault).toBe(true);
     expect(LIGHT_THEMES.every((t) => t.heroVariant === "light")).toBe(true);
     expect(DARK_THEMES).toHaveLength(11);
-    expect(cssThemeIds).toHaveLength(THEMES.length);
-    expect([...cssThemeIds].sort()).toEqual(THEMES.map((t) => t.id).sort());
+    expect(THEMES).toHaveLength(21);
     expect(parsed.tierMixes).toEqual(DEFAULT_TIER_MIXES);
+    expect(themesVe).toContain("for (const theme of THEMES)");
+    expect(themesVe).toContain("`:root[data-theme=");
+    expect(spheresHead).toContain('import "@/spheres/styles/themes.css"');
 
     for (const theme of THEMES) {
-      const cssTokens = cssThemes[theme.id];
-      expect(cssTokens).toBeDefined();
-      expect(parsed.themePolarity[theme.id]).toBe(theme.polarity);
-      expect(parsed.isDark[theme.id]).toBe(theme.polarity === "dark");
       for (const key of THEME_TOKEN_KEYS) {
-        expect(cssTokens[key]).toBe(theme.tokens[key]);
+        expect(theme.tokens[key]).toMatch(/^#[0-9a-f]{6}$/i);
       }
     }
   });
 
   it("uses Cyan D (#19dae3) for Dark Night Power accent and removes temporary test variants", () => {
     expect(THEME_BY_ID["dark-night"].tokens["--clr-power"]).toBe("#19dae3");
-    expect(cssThemes["dark-night"]["--clr-power"]).toBe("#19dae3");
     expect(Object.hasOwn(THEME_BY_ID, "dark-night-glacier")).toBe(false);
     expect(Object.hasOwn(THEME_BY_ID, "dark-night-d")).toBe(false);
-    expect(Object.hasOwn(cssThemes, "dark-night-glacier")).toBe(false);
-    expect(Object.hasOwn(cssThemes, "dark-night-d")).toBe(false);
   });
 
   it("keeps DEFAULT_TIER_MIXES identical to the tag-tier mixes in layered stylesheets", () => {
@@ -81,12 +79,12 @@ describe("design tokens and theme contrast", () => {
     );
   });
 
-  it.each(cssThemeIds)(
+  it.each(themeIds)(
     "keeps solid accent buttons readable in the %s theme",
     (name) => {
-      const tokens = cssThemes[name];
+      const tokens = THEME_BY_ID[name].tokens;
       const minRatio = minContrastFor(name);
-      for (const fill of ["--clr-champ", "--clr-brand", "--clr-cta"]) {
+      for (const fill of ["--clr-champ", "--clr-brand", "--clr-cta"] as const) {
         expect(
           wcagContrast(parseHex(tokens["--clr-bg"]), parseHex(tokens[fill])),
         ).toBeGreaterThanOrEqual(minRatio);
@@ -94,10 +92,10 @@ describe("design tokens and theme contrast", () => {
     },
   );
 
-  it.each(cssThemeIds)(
+  it.each(themeIds)(
     "keeps subtle CTA pill text readable on 12% tinted backgrounds in the %s theme",
     (name) => {
-      const tokens = cssThemes[name];
+      const tokens = THEME_BY_ID[name].tokens;
       const minRatio = minContrastFor(name);
       const cta = parseHex(tokens["--clr-cta"]);
       const mix12 = (
@@ -115,12 +113,13 @@ describe("design tokens and theme contrast", () => {
     },
   );
 
-  it.each(cssThemeIds)(
+  it.each(themeIds)(
     "keeps every tag pill tier readable in the %s theme",
     (name) => {
       expect(parsed.tierMixes).toHaveLength(4);
-      const tokens = cssThemes[name];
-      const isDark = parsed.isDark[name];
+      const theme = THEME_BY_ID[name];
+      const tokens = theme.tokens;
+      const isDark = theme.polarity === "dark";
       const minRatio = minContrastFor(name);
       const rulesRgb = parseHex(tokens["--clr-tag-rules"]);
       expect(worstPillContrast(tokens, rulesRgb)).toBeGreaterThanOrEqual(
@@ -135,7 +134,7 @@ describe("design tokens and theme contrast", () => {
           );
         }
       }
-      expect(THEME_BY_ID[name]).toBeDefined();
+      expect(theme).toBeDefined();
     },
   );
 
@@ -145,7 +144,7 @@ describe("design tokens and theme contrast", () => {
     "passes all 8 palette audit checks in the %s theme",
     (id) => {
       const { wcagSummary } = auditThemePalette(
-        cssThemes[id],
+        THEME_BY_ID[id].tokens,
         false,
         parsed.tierMixes,
         minContrastFor(id),
