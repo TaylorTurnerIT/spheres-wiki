@@ -29,7 +29,7 @@
 
   .search-panel-group-header {
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: var(--fs-3xs);
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -116,7 +116,7 @@
 
   .search-panel-item-title {
     font-family: var(--font-display);
-    font-size: 13.5px;
+    font-size: var(--fs-base);
     font-weight: 700;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -142,7 +142,7 @@
 
   .search-panel-item-sub {
     font-family: var(--font-body);
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
     color: var(--clr-muted);
     line-height: 1.25;
     white-space: nowrap;

@@ -544,7 +544,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       min-height: 0;
       padding: 0;
       font-family: var(--font-display);
-      font-size: 10px;
+      font-size: var(--fs-3xs);
       font-weight: 700;
       line-height: 1;
       color: var(--clr-muted);
@@ -578,7 +578,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       width: 44px;
       height: 44px;
       font-family: var(--font-display);
-      font-size: 1.35rem;
+      font-size: var(--fs-xl-base);
       font-weight: 700;
       color: var(--clr-active);
       background: var(--clr-surface);
@@ -644,7 +644,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       padding: 2px 0;
     }
     .browse-jump-btn {
-      font-size: 9px;
+      font-size: var(--fs-3xs);
     }
     body:has(.browse-jump) #scroll-to-top {
       right: 36px;

@@ -7,7 +7,7 @@
   .toc-sub-list a[hidden],
   .browse-table tr[hidden],
   .browse-table tbody[hidden],
-  .theme-icon[hidden] {
+  .theme-icon[data-hidden] {
     display: none;
   }
 
@@ -401,6 +401,18 @@
     }
     .sphere-right-rail {
       padding: 0 var(--sp-4);
+    }
+    /* Prevent iOS Safari auto-zoom on focused form controls on mobile (Issue #313) */
+    input:not([type]),
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="url"],
+    input[type="number"],
+    textarea,
+    select,
+    .ts-control > input {
+      font-size: var(--fs-input-mobile);
     }
   }
 
