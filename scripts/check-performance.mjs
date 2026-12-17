@@ -85,7 +85,7 @@ const budgets = [
 const jsonBudgets = [
   {
     label: "search data JSON",
-    max: 3_200_000,
+    max: 620_000,
     matches: (file) => file === "search/data.json",
   },
   {

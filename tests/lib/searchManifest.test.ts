@@ -1,4 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  encodeCompactSearchManifest,
+  type ManifestEntry,
+} from "../../src/core/lib/searchManifest";
+import {
+  decodeCompactSearchManifest,
+  isCompactSearchManifest,
+  slugifyManifestTitle,
+} from "../../src/core/lib/searchManifestDecoder";
+import { GET as getSearchDataJson } from "../../src/pages/search/data.json";
 import * as entryStore from "../../src/spheres/entryStore";
 import { buildSearchManifest } from "../../src/spheres/lib/searchManifest";
 import type { ArticleEntry, BookMeta } from "../../src/spheres/types";
@@ -218,5 +228,130 @@ describe("buildSearchManifest article URLs", () => {
     expect(provByTitle.get("Champions USoP Feat")).toBe(
       "pub:drop-dead-studios",
     );
+  });
+});
+
+describe("compact search manifest codec (#322)", () => {
+  it("round-trips entries losslessly across default slugs, custom slugs, edge URLs, tags, and optional fields", () => {
+    const entries: ManifestEntry[] = [
+      {
+        url: "/power/dark/",
+        title: "Dark",
+        system: "Spheres of Power",
+        type: "sphere",
+        tags: "sphere",
+        provenance: "pub:diamond-recreational-studios edition:polished",
+        icon: "dark",
+      },
+      {
+        url: "/power/dark-sop/",
+        title: "Dark",
+        system: "Spheres of Power",
+        type: "sphere",
+        tags: "sphere",
+        provenance: "pub:drop-dead-studios edition:original",
+        icon: "dark",
+      },
+      {
+        url: "/power/dark/flaming-riastrad/",
+        title: "Flaming Ríastrad",
+        system: "Spheres of Power",
+        type: "talent",
+        sphere: "Dark",
+        tags: "talent, basic, has-prerequisites",
+        provenance: "pub:drop-dead-studios edition:ultimate",
+      },
+      {
+        url: "/power/magic-items/charm/amulet-of-spell-warding/",
+        title: "Amulet of Spell Warding",
+        system: "Spheres of Power",
+        type: "magic-item",
+        tags: "magic-item, charm",
+        subtitle: "Charm",
+      },
+      {
+        url: "/",
+        title: "Home",
+        system: "General",
+        type: "article",
+        tags: "",
+      },
+      {
+        url: "/articles/no-trailing-slash",
+        title: "No Trailing Slash",
+        system: "",
+        type: "",
+      },
+    ];
+
+    const compact = encodeCompactSearchManifest(entries);
+    expect(compact.v).toBe(2);
+    // Title-matching slug ("Dark" -> "dark", "Amulet of Spell Warding" -> "amulet-of-spell-warding") is elided as 0
+    expect(compact.c.slug[0]).toBe(0);
+    expect(compact.c.slug[1]).toBe("dark-sop");
+    expect(compact.c.slug[2]).toBe(0);
+    expect(compact.c.slug[3]).toBe(0);
+    expect(slugifyManifestTitle("Flaming Ríastrad")).toBe("flaming-riastrad");
+
+    const decoded = decodeCompactSearchManifest(compact);
+    expect(decoded).toEqual(
+      entries.map(({ icon: _icon, image: _image, ...rest }) => {
+        const cleaned = { ...rest };
+        if (!cleaned.tags) delete cleaned.tags;
+        return cleaned;
+      }),
+    );
+  });
+
+  it("handles empty manifests and rejects malformed payloads", () => {
+    const emptyCompact = encodeCompactSearchManifest([]);
+    expect(decodeCompactSearchManifest(emptyCompact)).toEqual([]);
+
+    expect(isCompactSearchManifest(null)).toBe(false);
+    expect(isCompactSearchManifest([])).toBe(false);
+    expect(isCompactSearchManifest({ v: 1 })).toBe(false);
+    expect(isCompactSearchManifest({ v: 2, invalid: true })).toBe(false);
+    expect(() =>
+      decodeCompactSearchManifest({
+        ...emptyCompact,
+        c: { ...emptyCompact.c, title: ["Only Title"] },
+      }),
+    ).toThrow("Invalid search manifest payload");
+    expect(() =>
+      decodeCompactSearchManifest({
+        ...emptyCompact,
+        c: { ...emptyCompact.c, sub: [0] },
+      }),
+    ).toThrow("Invalid search manifest payload");
+  });
+
+  it("serves compact v2 JSON from /search/data.json", async () => {
+    vi.stubEnv("BASE_URL", "/");
+    const store = entryStore.buildSpheresEntryStore(
+      [
+        {
+          slug: powerBook.slug,
+          publishedDate: powerBook.publishedDate,
+          sourceBookTitle: powerBook.title,
+          entries: [makeArticle("wild-magic", "Wild Magic", "power")],
+        },
+      ],
+      { bookMetaMap: new Map([[powerBook.slug, powerBook]]) },
+    );
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
+
+    const response = await getSearchDataJson();
+    expect(response.headers.get("Content-Type")).toContain("application/json");
+    const payload = await response.json();
+    expect(isCompactSearchManifest(payload)).toBe(true);
+    expect(decodeCompactSearchManifest(payload)).toEqual([
+      {
+        url: "/power/articles/wild-magic/",
+        title: "Wild Magic",
+        system: "Spheres of Power",
+        type: "article",
+        provenance: "pub:drop-dead-studios",
+      },
+    ]);
   });
 });
