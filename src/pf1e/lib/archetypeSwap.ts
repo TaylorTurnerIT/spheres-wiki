@@ -452,6 +452,24 @@ function alterationsOf<F extends SwapFeature>(
   return alterations;
 }
 
+/** Return unique features by `featureId` in deterministic `(minLevel, featureId)` order. */
+export function orderUniqueSwapFeatures<F extends SwapFeature>(
+  features: readonly F[],
+): F[] {
+  const seen = new Set<string>();
+  const unique: F[] = [];
+  for (const feature of features) {
+    if (seen.has(feature.featureId)) continue;
+    seen.add(feature.featureId);
+    unique.push(feature);
+  }
+  return unique.sort(
+    (a, b) =>
+      minLevel(a.level) - minLevel(b.level) ||
+      a.featureId.localeCompare(b.featureId),
+  );
+}
+
 /** What a conflict-free selection does to the class features `baseIds`. */
 export function planArchetypeSwap<F extends SwapFeature>(
   baseIds: ReadonlySet<string>,
@@ -459,11 +477,7 @@ export function planArchetypeSwap<F extends SwapFeature>(
   kept: ReadonlySet<string> = new Set(),
   baseLevels?: ReadonlyMap<string, number>,
 ): SwapPlan<F> {
-  const ordered = [...features].sort(
-    (a, b) =>
-      minLevel(a.level) - minLevel(b.level) ||
-      a.featureId.localeCompare(b.featureId),
-  );
+  const ordered = orderUniqueSwapFeatures(features);
   const replaced = groupByBase(ordered, baseIds, (f) => f.replaces);
   const cards = planCards(ordered, baseIds, kept, baseLevels);
   const slots = new Set(cards.map((card) => card.slot));

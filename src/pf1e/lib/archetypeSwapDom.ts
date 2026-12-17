@@ -7,6 +7,7 @@
 import { levelLabel, ordinal } from "@/core/lib/levelLabel";
 import {
   minLevel,
+  orderUniqueSwapFeatures,
   partlyReplaced,
   planArchetypeSwap,
   type SwapAlteration,
@@ -65,8 +66,8 @@ function escapeSelectorId(id: string): string {
 function restorer(node: HTMLElement): () => void {
   const { className, id, hidden } = node;
   const level = node.getAttribute("data-level");
+  const styleAttr = node.getAttribute("style");
   const html = node.innerHTML;
-  const display = node.style.display;
   return () => {
     node.innerHTML = html;
     if (node.className !== className) node.className = className;
@@ -74,7 +75,8 @@ function restorer(node: HTMLElement): () => void {
     if (level === null) node.removeAttribute("data-level");
     else node.setAttribute("data-level", level);
     node.hidden = hidden;
-    node.style.display = display;
+    if (styleAttr === null) node.removeAttribute("style");
+    else node.setAttribute("style", styleAttr);
   };
 }
 
@@ -495,7 +497,7 @@ function applyClassOverrides(
   features: readonly RenderedSwapFeature[],
   names: SwapNames,
 ): void {
-  for (const feature of features) {
+  for (const feature of orderUniqueSwapFeatures(features)) {
     const archetype = names.archetype(feature.archetypeId);
     for (const [key, value] of Object.entries(feature.classOverrides)) {
       applyClassOverrideEntry(root, key, value, archetype);

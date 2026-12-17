@@ -63,6 +63,7 @@ const {
 } = await renderEntryDetailBody(collEntry, render, {
   edition: edition?.currentEdition ?? feature.edition,
   system: feature.system,
+  minHeadingDepth: 2,
 });
 const orderedTagIds = buildOrderedTagIds(feature, bookMetaMap, tagMap, {});
 ---

@@ -384,11 +384,16 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     cursor: pointer;
     transition:
       color 0.15s ease,
-      border-color 0.15s ease;
+      border-color 0.15s ease,
+      transform 0.1s ease;
   }
   .browse-jump-btn:hover:not(:disabled) {
     color: var(--clr-active);
     border-color: var(--clr-active);
+  }
+  .browse-jump-btn:active:not(:disabled) {
+    transform: scale(0.92);
+    color: var(--clr-active);
   }
   .browse-jump-btn:disabled {
     opacity: 0.35;

@@ -340,6 +340,10 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
     background: color-mix(in srgb, var(--clr-text) 4%, var(--clr-bg));
   }
 
+  .tab:active:not(.active) {
+    background: color-mix(in srgb, var(--clr-text) 9%, var(--clr-bg));
+  }
+
   .tab:focus-visible {
     outline-offset: -2px;
   }
@@ -350,6 +354,14 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
     z-index: 2;
     margin-bottom: -0.5px;
     box-shadow: 0 1px 0 var(--clr-surface);
+  }
+
+  .tab.active:hover {
+    text-decoration: underline;
+  }
+
+  .tab.active:active {
+    opacity: 0.85;
   }
 
   .tab--builder::after {
@@ -398,7 +410,7 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
   .sphere-filter select {
     max-width: min(100%, 18rem);
     padding: 0.35rem 1.75rem 0.35rem 0.5rem;
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     background: var(--clr-bg);
     color: var(--clr-text);
@@ -434,6 +446,13 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
       margin-right: 0;
       padding-left: var(--sp-4);
       padding-right: var(--sp-4);
+    }
+    /* Expand inner tab buttons to 44px minimum touch height on mobile (#313). */
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 12px;
     }
   }
 

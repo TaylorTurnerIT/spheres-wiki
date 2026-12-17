@@ -115,6 +115,7 @@ const {
 } = await renderEntryDetailBody(collEntry, render, {
   edition: edition?.currentEdition ?? trait.edition,
   system: trait.system,
+  minHeadingDepth: 2,
 });
 const classHref = url(`/${system}/classes/${cls.id}/`);
 const featureHref = featureId

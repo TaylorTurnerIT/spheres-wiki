@@ -49,6 +49,10 @@
     transform: translateX(2px);
     text-decoration: none;
   }
+  .home-index-row:active {
+    background: color-mix(in srgb, var(--clr-ns) 10%, transparent);
+    transform: translateX(1px);
+  }
   .home-index-icon {
     width: 22px;
     height: 22px;

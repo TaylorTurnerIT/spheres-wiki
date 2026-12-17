@@ -420,6 +420,16 @@ function setCollapsibleCardOpen(card: HTMLElement, open: boolean): void {
     card.open = open;
     return;
   }
+  if (open) {
+    const pageRoot = card.closest<HTMLElement>(
+      "[data-catalog-page], [data-sphere-page]",
+    );
+    if (pageRoot) pageRoot.dataset.sphereReady = "true";
+    const catalogRoot = card.closest<HTMLElement>(
+      "[data-catalog-root], [data-sphere-catalog]",
+    );
+    if (catalogRoot) catalogRoot.dataset.sphereReady = "true";
+  }
   card.dataset.open = String(open);
   const summary = findDirectCardChild(card, "entry-card-summary");
   const toggle =
@@ -534,6 +544,34 @@ function copyTextToClipboard(text: string): void {
   void navigator.clipboard?.writeText(text).catch(() => {});
 }
 
+const INTERACTIVE_NON_TOGGLE_SELECTOR =
+  "a, button:not(.entry-card-toggle), input, select, textarea, summary, label";
+
+function resolveCollapsibleToggleTarget(
+  target: HTMLElement,
+): { card: HTMLElement; nextOpen: boolean } | null {
+  if (target.closest(INTERACTIVE_NON_TOGGLE_SELECTOR)) return null;
+
+  const toggleOrSummary = target.closest<HTMLElement>(
+    ".entry-card-toggle, .entry-card-summary, .entry-card-preview",
+  );
+  if (toggleOrSummary) {
+    const card = toggleOrSummary.closest<HTMLElement>(
+      ".entry-card--collapsible",
+    );
+    if (card) return { card, nextOpen: !isCollapsibleCardOpen(card) };
+    return null;
+  }
+
+  if (
+    target.classList.contains("entry-card--collapsible") &&
+    !isCollapsibleCardOpen(target)
+  ) {
+    return { card: target, nextOpen: true };
+  }
+  return null;
+}
+
 function bindCardInteractions(
   dom: SphereCatalogDom,
   signal: AbortSignal,
@@ -543,16 +581,16 @@ function bindCardInteractions(
     "click",
     (event) => {
       const target = event.target as HTMLElement | null;
-      const toggleBtn =
-        target?.closest<HTMLButtonElement>(".entry-card-toggle");
-      if (toggleBtn) {
-        const card = toggleBtn.closest<HTMLElement>(".entry-card--collapsible");
-        if (card) setCollapsibleCardOpen(card, !isCollapsibleCardOpen(card));
+      if (!target) return;
+
+      const toggleAction = resolveCollapsibleToggleTarget(target);
+      if (toggleAction) {
+        setCollapsibleCardOpen(toggleAction.card, toggleAction.nextOpen);
+        if (hasLegacyRuntimeLock) event.stopPropagation();
         return;
       }
 
-      const anchorBtn =
-        target?.closest<HTMLButtonElement>("[data-anchor-copy]");
+      const anchorBtn = target.closest<HTMLButtonElement>("[data-anchor-copy]");
       if (anchorBtn) {
         const anchorId = anchorBtn.dataset.anchorCopy;
         if (!anchorId) return;
@@ -560,10 +598,11 @@ function bindCardInteractions(
         window.history.replaceState(null, "", `#${anchorId}`);
         copyTextToClipboard(fullUrl);
         showCopiedFeedback(anchorBtn, "link", timers);
+        if (hasLegacyRuntimeLock) event.stopPropagation();
         return;
       }
 
-      const textBtn = target?.closest<HTMLButtonElement>("[data-text-copy]");
+      const textBtn = target.closest<HTMLButtonElement>("[data-text-copy]");
       if (!textBtn) return;
       const card = textBtn.closest<HTMLElement>(".entry-card-block");
       if (!card) return;
@@ -571,8 +610,9 @@ function bindCardInteractions(
       if (!copied) return;
       copyTextToClipboard(copied);
       showCopiedFeedback(textBtn, "text", timers);
+      if (hasLegacyRuntimeLock) event.stopPropagation();
     },
-    { signal },
+    { signal, capture: hasLegacyRuntimeLock },
   );
 
   dom.root.addEventListener(
@@ -1006,10 +1046,39 @@ export function teardownSpherePage(): void {
   cleanupSpherePage = () => {};
 }
 
-const runtimeKey = "__spheresWikiSpherePageRuntime";
-const win = globalThis as typeof globalThis & { [runtimeKey]?: boolean };
-if (typeof document !== "undefined" && !win[runtimeKey]) {
-  win[runtimeKey] = true;
-  document.addEventListener("astro:before-swap", teardownSpherePage);
-  document.addEventListener("astro:page-load", initializeSpherePage);
+interface SpherePageRuntimeHandle {
+  dispose: () => void;
 }
+
+const runtimeKey = "__spheresWikiSpherePageRuntime";
+const win = globalThis as typeof globalThis & {
+  [runtimeKey]?: boolean | SpherePageRuntimeHandle;
+};
+const hasLegacyRuntimeLock = win[runtimeKey] === true;
+
+function installSpherePageRuntime(): void {
+  if (typeof document === "undefined") return;
+  const existing = win[runtimeKey];
+  if (existing && typeof existing === "object") {
+    existing.dispose();
+  }
+  const controller = new AbortController();
+  const { signal } = controller;
+  document.addEventListener("astro:before-swap", teardownSpherePage, {
+    signal,
+  });
+  document.addEventListener("astro:page-load", initializeSpherePage, {
+    signal,
+  });
+  win[runtimeKey] = {
+    dispose: () => {
+      controller.abort();
+      teardownSpherePage();
+    },
+  };
+  if (document.readyState !== "loading") {
+    initializeSpherePage();
+  }
+}
+
+installSpherePageRuntime();

@@ -14,6 +14,8 @@ export const renderMarkdownFragment = spheresRenderer.renderMarkdownFragment;
 export const renderMarkdownWithHeadings =
   spheresRenderer.renderMarkdownWithHeadings;
 export const renderEntryDetailBody = spheresRenderer.renderEntryDetailBody;
+export const renderEmbeddedMarkdownBody =
+  spheresRenderer.renderEmbeddedMarkdownBody;
 export const renderPrerequisitesHtml = spheresRenderer.renderPrerequisitesHtml;
 
 type BodySegment =

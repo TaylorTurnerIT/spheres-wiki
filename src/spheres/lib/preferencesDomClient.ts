@@ -118,10 +118,13 @@ function restoreCatalogWrapper(
 ): void {
   if (allPrefHidden) {
     wrapper.hidden = true;
+    wrapper.setAttribute("aria-hidden", "true");
   } else if (toggle?.getAttribute("aria-expanded") === "false") {
     wrapper.setAttribute("hidden", "until-found");
+    wrapper.setAttribute("aria-hidden", "true");
   } else {
     wrapper.hidden = false;
+    wrapper.setAttribute("aria-hidden", "false");
   }
 }
 

@@ -26,6 +26,7 @@ import type {
 interface RenderedTrait {
   trait: ClassTraitEntry;
   Content: any;
+  bodyHtml?: string;
   sourceBookTitle: string | null;
 }
 
@@ -33,6 +34,7 @@ interface Props {
   feature: ClassFeatureEntry;
   /** Pre-rendered markdown content for the feature body */
   Content: any;
+  bodyHtml?: string;
   sourceBookTitle: string | null;
   /** All traits attached to this feature (container and non-container) */
   traits: RenderedTrait[];
@@ -48,6 +50,7 @@ interface Props {
 const {
   feature,
   Content,
+  bodyHtml,
   sourceBookTitle,
   traits,
   tagMap,
@@ -92,14 +95,16 @@ function classifyTraitProvenance(trait: ClassTraitEntry): string | undefined {
 
   {Content
     ? <div class="entry-description"><Content /></div>
-    : null
+    : bodyHtml
+      ? <div class="entry-description" set:html={bodyHtml} />
+      : null
   }
 
   {feature.isTraitContainer ? (
     <TraitCatalogSection
       featureId={feature.id}
       featureName={feature.name}
-      entries={traits.map(t => ({ trait: t.trait, Content: t.Content, sourceBookTitle: t.sourceBookTitle }))}
+      entries={traits.map(t => ({ trait: t.trait, Content: t.Content, bodyHtml: t.bodyHtml, sourceBookTitle: t.sourceBookTitle }))}
       tagMap={tagMap}
       bookMetaMap={bookMetaMap}
       ownerEdition={ownerEdition}
@@ -107,7 +112,7 @@ function classifyTraitProvenance(trait: ClassTraitEntry): string | undefined {
       entryPolicy={entryPolicy}
     />
   ) : (
-    traits.map(({ trait, Content: TraitContent, sourceBookTitle: traitSourceTitle }) => (
+    traits.map(({ trait, Content: TraitContent, bodyHtml: traitBodyHtml, sourceBookTitle: traitSourceTitle }) => (
       <EntryCard
         id={trait.id}
         name={trait.name}
@@ -115,6 +120,7 @@ function classifyTraitProvenance(trait: ClassTraitEntry): string | undefined {
         sourceBookTitle={traitSourceTitle}
         tagIds={buildCoreOrderedTagIds(trait, ["class-trait"], tagMap)}
         Content={TraitContent}
+        bodyHtml={traitBodyHtml}
         metadata={trait.requires ? { Prerequisites: trait.requires } : undefined}
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}

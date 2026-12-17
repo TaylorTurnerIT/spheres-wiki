@@ -132,3 +132,18 @@ export function groupByPublisher<TBook extends CoreBookMeta>(
       (a, b) => b.books.length - a.books.length || a.name.localeCompare(b.name),
     );
 }
+
+/** Resolve unique human-readable titles for books that patched an entry. */
+export function resolvePatchBookTitles(
+  patchBooks: readonly string[] | undefined,
+  bookMetaMap: ReadonlyMap<string, Pick<CoreBookMeta, "title">>,
+): string[] {
+  if (!patchBooks?.length) return [];
+  return [
+    ...new Set(
+      patchBooks
+        .map((slug) => bookMetaMap.get(slug)?.title ?? slug)
+        .filter(Boolean),
+    ),
+  ];
+}

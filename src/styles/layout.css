@@ -83,6 +83,13 @@
     background: color-mix(in srgb, var(--clr-text) 4%, var(--clr-bg));
     text-decoration: none;
   }
+  .tab:active:not(.active) {
+    background: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 12%,
+      var(--clr-bg)
+    );
+  }
   .tab.active {
     background: var(--clr-surface);
     z-index: 2;
@@ -90,6 +97,9 @@
   }
   .tab.active:hover {
     text-decoration: underline;
+  }
+  .tab.active:active {
+    opacity: 0.85;
   }
   /* Keep site tabs on one crisp row across desktop/tablet/mobile without awkward 2-row wrapping. */
   .main > .tab-nav {
@@ -318,6 +328,10 @@
   .search-icon-btn:hover {
     color: var(--clr-brand);
   }
+  .search-icon-btn:active {
+    color: var(--clr-brand);
+    transform: scale(0.9);
+  }
   .search-bar input {
     border: none;
     background: none;
@@ -411,6 +425,12 @@
     cursor: pointer;
     padding: 4px;
     color: var(--clr-text);
+    transition:
+      color 0.15s ease,
+      transform 0.1s ease;
+  }
+  .hamburger:active {
+    transform: scale(0.92);
   }
   .hamburger svg {
     display: block;
@@ -432,11 +452,15 @@
     transform: translateY(-3px);
     transition:
       border-color 0.15s ease,
-      background 0.15s ease;
+      background 0.15s ease,
+      transform 0.1s ease;
   }
   .a11y-trigger:hover {
     border-color: var(--clr-brand);
     background: color-mix(in srgb, var(--clr-brand) 6%, transparent);
+  }
+  .a11y-trigger:active {
+    transform: translateY(-3px) scale(0.92);
   }
   .a11y-trigger:focus-visible {
     outline: 2px solid var(--clr-brand);
@@ -521,10 +545,17 @@
     font-size: var(--fs-title);
     line-height: 1;
     color: var(--clr-muted);
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.1s ease;
   }
   .sidebar-close:hover {
     color: var(--clr-brand);
     border-color: var(--clr-border);
+  }
+  .sidebar-close:active {
+    transform: scale(0.92);
   }
 
   /* ── Three-column layout ────────────────────────────────── */

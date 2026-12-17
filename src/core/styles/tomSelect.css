@@ -44,7 +44,7 @@
     position: relative;
     z-index: 1;
     box-sizing: border-box;
-    border: 1px solid var(--clr-border);
+    border: 1px solid var(--clr-control-border);
     border-radius: var(--radius);
     background: var(--clr-bg);
     box-shadow: none;
@@ -286,7 +286,9 @@
     border: none;
     padding: 0;
     color: var(--clr-muted);
-    transition: opacity 0.5s;
+    transition:
+      opacity 0.5s,
+      transform 0.1s ease;
     cursor: pointer;
   }
 
@@ -297,6 +299,10 @@
 
   .plugin-clear_button .clear-button:hover {
     color: var(--clr-text);
+  }
+
+  .plugin-clear_button .clear-button:active {
+    transform: translateY(-50%) scale(0.9);
   }
 
   .sp-filter-group .ts-control .clear-button:hover {

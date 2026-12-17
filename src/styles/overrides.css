@@ -81,9 +81,14 @@
    media-query rules, so these overrides only apply when defined after
    them. Do not move responsive overrides for these selectors above. */
   @media (max-width: 1024px) {
+    /* Expand mobile drawer trigger tap area to 44x44 without shifting icon alignment (#313). */
     .hamburger {
       display: flex;
       align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      margin-left: -10px;
     }
     .header-nav {
       display: none;
@@ -401,6 +406,38 @@
     }
     .sphere-right-rail {
       padding: 0 var(--sp-4);
+    }
+    /* Primary mobile nav tabs, search bars, TomSelect filters, and action buttons meet 44px touch targets (#313). */
+    .tab-nav > .tab,
+    .main > .tab-nav > .tab {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 12px;
+    }
+    .browse-search-input-wrap,
+    .search-page-bar {
+      padding: 0 14px;
+    }
+    .browse-search-input,
+    .search-page-input {
+      min-height: 44px;
+      padding: 8px 0;
+    }
+    .ts-control {
+      min-height: 44px;
+      padding: 0 12px 0 8px;
+      align-items: center;
+    }
+    .ts-control > input {
+      min-height: 44px;
+      padding: 8px 0;
+    }
+    #sp-load-more,
+    .pages-other-links .btn,
+    .pref-actions .btn,
+    .pref-scale-btn {
+      min-height: 44px;
     }
     /* Prevent iOS Safari auto-zoom on focused form controls on mobile (Issue #313) */
     input:not([type]),

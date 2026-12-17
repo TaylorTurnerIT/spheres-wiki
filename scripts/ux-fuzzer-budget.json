@@ -1,0 +1,7 @@
+{
+  "$comment": "Conflict-free UX fuzzer warning ratchet (Issues #110, #313). Errors must always be 0. CI fails if any warning category exceeds its ceiling; lower ceilings as warnings are burned down.",
+  "warnings": {
+    "missing-hover": 1,
+    "touch-target-small": 4282
+  }
+}

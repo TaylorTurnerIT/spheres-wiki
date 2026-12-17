@@ -103,6 +103,7 @@ const { html: itemHtml, headings: itemHeadings } = formattedBody
   ? await renderMarkdownWithHeadings(formattedBody, {
       edition: edition?.currentEdition ?? item.edition,
       system: item.system,
+      minHeadingDepth: 2,
     })
   : { html: "", headings: [] };
 const orderedTagIds = buildOrderedTagIds(item, bookMetaMap, tagMap);
