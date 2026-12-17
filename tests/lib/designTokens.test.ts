@@ -138,6 +138,22 @@ describe("design tokens and theme contrast", () => {
     },
   );
 
+  it.each(themeIds)(
+    "keeps --clr-control-border at >= 3.0:1 WCAG 1.4.11 contrast against bg and surface in the %s theme",
+    (name) => {
+      const theme = THEME_BY_ID[name];
+      const tokens = theme.tokens;
+      const controlBorder = parseHex(tokens["--clr-control-border"]);
+      const bg = parseHex(tokens["--clr-bg"]);
+      const surface = parseHex(tokens["--clr-surface"]);
+      const minRatio = theme.contrast === "aaa" ? 4.5 : 3.0;
+      expect(wcagContrast(controlBorder, bg)).toBeGreaterThanOrEqual(minRatio);
+      expect(wcagContrast(controlBorder, surface)).toBeGreaterThanOrEqual(
+        minRatio,
+      );
+    },
+  );
+
   // The hand-tuned default `light` theme predates the synthesizer and misses
   // the audit's stricter APCA text target, so only synthesized presets gate.
   it.each(LIGHT_THEMES.map((t) => t.id).filter((id) => id !== "light"))(
@@ -177,6 +193,35 @@ describe("design tokens and theme contrast", () => {
       ':root[data-theme="custom"][data-polarity="dark"]',
     );
     expect(flatCss).toContain("color-scheme: light !important;");
+    expect(flatCss).toContain("--clr-control-border:");
+    expect(readSrc("src/styles/print.css")).toContain("--clr-control-border:");
+  });
+
+  it("wires form control borders to --clr-control-border", () => {
+    expect(readSrc("src/core/styles/tomSelect.css")).toMatch(
+      /\.ts-control\s*\{[^}]*var\(--clr-control-border\)/s,
+    );
+    expect(readSrc("src/core/components/BrowseControls.astro")).toMatch(
+      /\.browse-sort\s*\{[^}]*var\(--clr-control-border\)/s,
+    );
+    expect(readSrc("src/styles/components/sphere-page.css")).toMatch(
+      /\.sphere-wb-select\s*\{[^}]*var\(--clr-control-border\)/s,
+    );
+    expect(readSrc("src/core/components/ThemeBuilder.astro")).toMatch(
+      /\.tb-input\s*\{[^}]*var\(--clr-control-border\)/s,
+    );
+    expect(readSrc("src/pages/power/casting-traditions/index.astro")).toMatch(
+      /\.builder-select\s*\{[^}]*var\(--clr-control-border\)/s,
+    );
+    expect(readSrc("src/pages/import-queue/index.astro")).toMatch(
+      /\.iq-select\s*\{[^}]*var\(--clr-control-border\)/s,
+    );
+    expect(readSrc("src/pages/search/index.astro")).toMatch(
+      /\.search-page-bar\s*\{[^}]*var\(--clr-control-border\)/s,
+    );
+    expect(readSrc("src/pages/index.astro")).toMatch(
+      /\.hero-search-bar\s*\{[^}]*var\(--clr-control-border\)/s,
+    );
   });
 
   it("does not reference the removed undefined colour tokens", () => {

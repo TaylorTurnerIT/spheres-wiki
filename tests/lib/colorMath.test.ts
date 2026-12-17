@@ -297,6 +297,7 @@ describe("themeSynth.ts", () => {
       const text = parseHex(neutrals["--clr-text"]);
       const muted = parseHex(neutrals["--clr-muted"]);
       const border = parseHex(neutrals["--clr-border"]);
+      const controlBorder = parseHex(neutrals["--clr-control-border"]);
 
       expect(
         Math.abs(rgbToOklch(surface).L - rgbToOklch(bg).L),
@@ -314,6 +315,12 @@ describe("themeSynth.ts", () => {
         Math.min(wcagContrast(muted, bg), wcagContrast(muted, surface)),
       ).toBeGreaterThanOrEqual(5);
       expect(wcagContrast(border, surface)).toBeGreaterThanOrEqual(1.4);
+      expect(
+        Math.min(
+          wcagContrast(controlBorder, bg),
+          wcagContrast(controlBorder, surface),
+        ),
+      ).toBeGreaterThanOrEqual(3.0);
     }
   });
 

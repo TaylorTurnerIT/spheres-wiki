@@ -26,7 +26,9 @@ describe("Vanilla Extract token contract and post-build compiled theme verifier 
   it("maps coreColorVars and themeVars 1:1 to exact unhashed CSS custom properties", () => {
     expect(coreColorVars.bg).toBe("var(--clr-bg)");
     expect(coreColorVars.surface).toBe("var(--clr-surface)");
+    expect(coreColorVars.controlBorder).toBe("var(--clr-control-border)");
     expect(coreColorVars.tagRules).toBe("var(--clr-tag-rules)");
+    expect(themeVars.color.controlBorder).toBe("var(--clr-control-border)");
     expect(themeVars.color.active).toBe("var(--clr-active)");
     expect(themeVars.font.display).toBe("var(--font-display)");
     expect(themeVars.fontSize["3xs"]).toBe("var(--fs-3xs)");
