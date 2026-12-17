@@ -3,7 +3,7 @@ id: "elemental-convergence"
 name: "Elemental Convergence"
 tier: "advanced"
 tags: []
-
+summary: "Apply up to two separate Elemental Disruption effects when dealing multiple energy damage types with one attack."
 ---
 
 **Prerequisites:** Equipment sphere (Elemental Disruption).

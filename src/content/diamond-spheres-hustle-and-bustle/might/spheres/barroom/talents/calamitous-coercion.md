@@ -4,6 +4,7 @@ name: "Calamitous Coercion"
 tier: "basic"
 tags:
   - "smash"
+summary: "Break a weapon to add its hardness (max 2 + BAB) to Bluff, Intimidate, or Perform, or break an object as a standard action to AoE demoralize."
 ---
 
 You can break a weapon as part of attempting a Bluff, Intimidate, or Perform check to gain a circumstance bonus to the attempt equal to the object’s hardness (minimum +1, maximum equal to 2 + your base attack bonus).

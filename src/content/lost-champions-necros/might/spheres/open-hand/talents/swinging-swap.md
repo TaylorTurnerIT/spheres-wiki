@@ -3,6 +3,7 @@ id: "swinging-swap"
 name: "Swinging Swap"
 tier: "basic"
 tags: []
+summary: "Swap places on an unarmed attack action hit; doing so two consecutive rounds forces a Will save or 1 round confusion (practitioner mod at BAB +10)."
 ---
 
 Whenever you make a successful unarmed strike against a creature using the attack action, you can swap positions with that creature (creatures larger than you must end this talent's movement occupying at least one space that you did, allowing them to choose their exact position). If you successfully use this talent on the same creature during two consecutive rounds, that creature must make a successful Will saving throw or be confused for 1 round.

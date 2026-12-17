@@ -4,7 +4,7 @@ name: "Spell Sunder"
 tier: "advanced"
 tags:
   - "exertion"
-
+summary: "Sunder an ongoing spell effect (CMD 15 + CL, or creature CMD +5) to suppress it for 1–2 rounds or dispel it on +10 over CMD."
 ---
 
 **Prerequisites:** Berserker sphere, base attack bonus +6.

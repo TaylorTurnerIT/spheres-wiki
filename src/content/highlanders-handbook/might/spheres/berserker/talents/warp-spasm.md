@@ -3,6 +3,7 @@ id: "warp-spasm"
 name: "Warp Spasm"
 tier: "advanced"
 tags: []
+summary: "While berserking or raging, gain a 25% chance (+25% per 5 BAB, max 100%) to negate critical hits and precision damage."
 ---
 
 **Prerequisites:** Berserker sphere, base attack bonus +5.

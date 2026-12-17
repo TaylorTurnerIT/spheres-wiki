@@ -5,6 +5,7 @@ tier: basic
 tags:
   - gadget
   - moddable
+summary: "Wear or integrate an airtight leather-equivalent bodysuit that seals against airborne/vacuum hazards as a free action and adds a body augment slot."
 ---
 
 This gadget is an airtight bodysuit designed to integrate with other technological options.

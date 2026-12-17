@@ -3,6 +3,7 @@ id: "improved-animal-companion"
 name: "Improved Animal Companion"
 tier: "advanced"
 tags: []
+summary: "Select special creatures such as Beast Speaker or Monstrous Mount options as your animal companion or mount if you meet their prerequisites."
 ---
 
 **Prerequisites:** Beastmastery sphere; animal companion, mount, or other similar ability; additional requirements (see details).

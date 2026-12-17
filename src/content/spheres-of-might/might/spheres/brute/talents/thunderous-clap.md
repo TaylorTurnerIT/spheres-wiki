@@ -3,7 +3,7 @@ id: "thunderous-clap"
 name: "Thunderous Clap"
 tier: "advanced"
 tags: []
-
+summary: "Expend focus (full-round) for a close burst or medium cone dealing 1d8 per 2 BAB sonic and deafening 1d4+1 rounds (Fort halves, negates deaf), plus free sizeless bull rushes."
 ---
 
 **Prerequisites:** Brute sphere, base attack bonus +5.

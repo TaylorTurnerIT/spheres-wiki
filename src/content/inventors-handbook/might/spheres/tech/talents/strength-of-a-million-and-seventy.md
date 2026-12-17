@@ -3,6 +3,7 @@ id: strength-of-a-million-and-seventy
 name: Strength Of A Million And Seventy
 tier: advanced
 tags: []
+summary: "Add 5 x Craft (mechanical) ranks to Strength and +1 effective size category for carrying capacity when using Load Bearer augments."
 ---
 
 **Prerequisites:** Craft (mechanical) 5 ranks, Tech sphere (Load Bearer).

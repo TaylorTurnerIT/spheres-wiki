@@ -3,6 +3,7 @@ id: "cognitive-set"
 name: "Cognitive Set"
 tier: "basic"
 tags: ["gizmo", "utility"]
+summary: "Craft mental augmentors, memory-storing brain jacks, self-training translator routines, and mental-skill tutor routines."
 ---
 
 *You learn to craft gizmos which interface, improve, or teach new cognitive functions.*

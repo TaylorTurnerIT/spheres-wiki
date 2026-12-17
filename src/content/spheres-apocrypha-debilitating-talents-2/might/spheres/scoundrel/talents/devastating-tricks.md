@@ -3,6 +3,7 @@ id: "devastating-tricks"
 name: "Devastating Tricks"
 tier: "advanced"
 tags: ["trick"]
+summary: "Upgrade Savage Tricks conditions even further (such as stunned, dazed, pinned, exhausted, panicked, or nauseated) when expending martial focus."
 ---
 
 **Prerequisites:** Sleight of Hand 10 ranks, Scoundrel sphere (Savage Tricks (trick)).

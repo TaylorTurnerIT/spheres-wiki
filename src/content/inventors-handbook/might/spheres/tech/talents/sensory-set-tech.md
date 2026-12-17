@@ -5,6 +5,7 @@ tier: basic
 tags:
   - augment
   - gadget
+summary: "Spend 1 charge/24 hours to grant hearing, smell, taste, touch, or vision sensors plus one selectable improvement such as blindsense or x-ray."
 ---
 
 You gain access to the following attachable gadget schematics meant to grant and enhance the existing sense types. If all the extremities created are in place of pre-existing extremities they do not occupy an augment slot (so a creature without a nose can wear a smell set without requiring an additional slot). When creating these sensors you may always choose to create less sensors than listed.

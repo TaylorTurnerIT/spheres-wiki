@@ -4,7 +4,7 @@ name: "Bomb Jump"
 tier: "advanced"
 tags:
   - "leap"
-
+summary: "Jump as a free action when caught in a Reflex area effect, or attack your own space (including Alchemy splash weapons) using Acrobatics as your Reflex save."
 ---
 
 **Prerequisites:** Athletics sphere, Acrobatics 3 ranks.

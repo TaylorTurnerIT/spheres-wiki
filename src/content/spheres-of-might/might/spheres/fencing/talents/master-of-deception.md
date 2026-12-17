@@ -3,7 +3,7 @@ id: "master-of-deception"
 name: "Master Of Deception"
 tier: "advanced"
 tags: []
-
+summary: "Force targets you successfully feint to pass a Will save or become confused for 1 round as a supernatural effect."
 ---
 
 **Prerequisites:** Fencing sphere, Expert Feint, Bluff 10 ranks.

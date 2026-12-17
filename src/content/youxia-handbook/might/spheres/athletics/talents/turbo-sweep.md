@@ -3,6 +3,7 @@ id: "turbo-sweep"
 name: "Turbo Sweep"
 tier: "advanced"
 tags: []
+summary: "Combine Mobile Striker and Sweeping Defense to target multiple foes threatened during movement (unlimited targets at +15 BAB)."
 ---
 
 **Prerequisites:** Athletics sphere (Mobile Striker), Guardian sphere (Sweeping Defense), base attack bonus +10.

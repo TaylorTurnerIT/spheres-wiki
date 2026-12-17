@@ -4,7 +4,7 @@ name: "Stair Shot"
 tier: "advanced"
 tags:
   - "utility"
-
+summary: "Attack action (immediate if expending martial focus) with 10 arrows/bolts: create a wall staircase up to 5 ft per BAB at up to a 45-degree angle."
 ---
 
 **Prerequisite:** Barrage sphere.

@@ -4,6 +4,7 @@ name: "Final Stand"
 tier: "advanced"
 tags:
   - "stance"
+summary: "Stance: boast 1/round as an off-turn free action when a visible ally drops to 0 HP or less; boasts affect and stabilize dying allies."
 ---
 
 **Prerequisites:** Intimidate ranks 4, Gladiator sphere.

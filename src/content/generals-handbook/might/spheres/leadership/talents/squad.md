@@ -4,6 +4,7 @@ name: "Squad"
 tier: "basic"
 tags:
   - "cohort"
+summary: "Recruit a troop cohort dealing scaling damage (+1 die per 3 Diplomacy ranks) with profession special abilities instead of a single creature."
 ---
 
 You may recruit a troop in place of a single creature. Use the base statistics of a cohort, but apply the troop subtype. Your troop does one die of damage, increasing by one die at 3 ranks in Diplomacy and again every 3 ranks thereafter. This damage becomes magical when you reach 5 ranks in Diplomacy. Once per turn, a single creature that receives this troop damage or the damage from a special ability granted by the squad’s profession may be affected as if the damage was an attack action for the purpose of sphere effects that apply to or modify attack actions. If a Leadership sphere talent would grant a cohort an attack, the squad may inflict its troop damage on all creatures within its reach.

@@ -3,6 +3,7 @@ id: "multifunctional-gizmos"
 name: "Multifunctional Gizmos"
 tier: "basic"
 tags: []
+summary: "Craft multi-option gizmos, activate bundled routines together, gain +1 mechanoid upgrade, and swap transforming parts via battery."
 ---
 
 *You learn how to make gizmos which contain multiple sets of options as a compact bundle.*

@@ -3,7 +3,7 @@ id: "burn-the-chaff"
 name: "Burn The Chaff"
 tier: "advanced"
 tags: []
-
+summary: "Melee attacks against feared foes with CR less than half your BAB automatically critically hit and force a Fortitude save (DC 10 + damage) or die."
 ---
 
 **Prerequisites:** Gladiator sphere, base attack bonus +10.

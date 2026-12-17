@@ -4,7 +4,7 @@ name: "Bleed Air"
 tier: "advanced"
 tags:
   - "bleed"
-
+summary: "Punctures a bleeding foe's lung to start 3-round suffocation in 1d4 rounds (Fort negates; 5 HP healing or Heal check ends; repeats advance it)."
 ---
 
 **Prerequisites:** Duelist sphere, base attack bonus +10.

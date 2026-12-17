@@ -3,7 +3,7 @@ id: "titan"
 name: "Titan"
 tier: "advanced"
 tags: []
-
+summary: "Increase Giant's carrying capacity to x10, always count as 1 size larger (2 with Muscular Surge focus), and wield any oversized weapon without extra effort."
 ---
 
 **Prerequisites:** Brute sphere, Muscular Surge, Giant, base attack bonus +10.

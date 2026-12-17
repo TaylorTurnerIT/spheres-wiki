@@ -3,6 +3,7 @@ id: "mass-interface"
 name: "Mass Interface"
 tier: "basic"
 tags: []
+summary: "Activate gizmos within reach as a full-round action, plus package perks for faster AI commands, remote transmitter use, or multi-mechanoid piloting."
 ---
 
 As a full-round action, you may activate any number of gizmos within your natural reach so long as each gizmo activated this way has an activation time of a standard action or less (unless otherwise stated, a gizmo may be activated as a move action).

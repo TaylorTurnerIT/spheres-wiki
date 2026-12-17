@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "climb"
   - "stance"
+summary: "Stance: climb with one or no hands without penalty and add your BAB as a competence bonus on Climb checks to avoid falling when damaged."
 ---
 
 **Prerequisite:** Athletics sphere.

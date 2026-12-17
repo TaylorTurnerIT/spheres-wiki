@@ -4,6 +4,7 @@ name: "Strange Bedfellows"
 tier: "advanced"
 tags:
   - "cohort"
+summary: "Recruit exotic cohorts built from a Small or Medium Conjuration companion form with 1 form talent, using Diplomacy ranks for CL."
 ---
 
 **Prerequisite:** Leadership sphere.

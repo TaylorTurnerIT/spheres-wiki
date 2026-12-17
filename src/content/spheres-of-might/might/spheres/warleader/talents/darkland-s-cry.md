@@ -4,7 +4,7 @@ name: "Darkland’s Cry"
 tier: "advanced"
 tags:
   - "shout"
-
+summary: "Expend martial focus for a supernatural shout inflicting 1d4 temporary negative levels for 1 day (Fortitude negates); move action warns allies."
 ---
 
 **Prerequisites:** Warleader sphere, Diplomacy 15 ranks.

@@ -3,7 +3,7 @@ id: "animal-companion"
 name: "Animal Companion"
 tier: "basic"
 tags: []
-
+summary: "Gain a combat-trained animal companion with Light Armor Proficiency at druid level equal to your highest of BAB, Handle Animal, or Ride minus 3 (min 1; full if taken twice)."
 ---
 
 You gain an animal companion as the druid class feature. Your effective druid level for this companion is the highest between your base attack bonus, Handle Animal ranks, or Ride ranks - 3 (minimum 1). Your companion always counts as an animal ally. If you possess the Broad Skills talent, you may instead choose a plant or vermin companion.

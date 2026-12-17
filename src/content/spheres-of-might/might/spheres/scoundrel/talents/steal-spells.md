@@ -4,7 +4,7 @@ name: "Steal Spells"
 tier: "advanced"
 tags:
   - "trick"
-
+summary: "Transfer an ongoing valid spell effect from a foe to yourself on a steal check for 1 round per Sleight of Hand rank (1 min/rank at 10+ ranks)."
 ---
 
 **Prerequisites:** Scoundrel sphere, Sleight of Hand 9 ranks.

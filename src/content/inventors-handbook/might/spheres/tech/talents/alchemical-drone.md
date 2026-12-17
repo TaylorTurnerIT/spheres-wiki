@@ -3,6 +3,7 @@ id: alchemical-drone
 name: Alchemical Drone
 tier: advanced
 tags: []
+summary: "Grant a drone the alchemical subtype (+1d6 acid natural attacks, acid splash on melee hit, bleed on crit, 150% fire damage, +50% time/cost)."
 ---
 
 **Prerequisites:** Tech sphere (Drone).

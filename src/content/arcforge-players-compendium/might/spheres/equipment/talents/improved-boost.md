@@ -3,7 +3,7 @@ id: "improved-boost"
 name: "Improved Boost"
 tier: "advanced"
 tags: []
-
+summary: "Extend boosting or kicking weapon damage to a second attack before next turn ends, or expend martial focus to activate as a free action."
 ---
 
 **Prerequisite:** Equipment sphere.

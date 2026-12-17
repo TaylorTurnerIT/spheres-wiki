@@ -3,6 +3,7 @@ id: "advanced-arsenal"
 name: "Advanced Arsenal"
 tier: "advanced"
 tags: ["gizmo"]
+summary: "Craft complex/special-material arsenal gizmos, area disruptors, force/positive/negative/sonic energy options, and extended-range disruptors and blasters."
 ---
 
 **Prerequisite**: Tinker sphere.

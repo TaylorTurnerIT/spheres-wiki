@@ -3,7 +3,7 @@ id: "alter-terrain"
 name: "Alter Terrain"
 tier: "advanced"
 tags: []
-
+summary: "Reduce ground to 0 HP with Shatter Earth to dig a 5-ft. deep hole (Reflex or prone) and optionally raise adjacent squares by 5 ft."
 ---
 
 **Prerequisites:** Berserker sphere, Shatter Earth, base attack bonus +7.

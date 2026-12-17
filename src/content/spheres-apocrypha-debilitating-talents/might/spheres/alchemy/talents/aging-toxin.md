@@ -4,6 +4,7 @@ name: "Aging Toxin"
 tier: "advanced"
 tags:
   - "toxin"
+summary: "Replace poison fatigue by permanently advancing age category (1 per failed save, non-lethal), removable via Break Enchantment."
 ---
 
 **Prerequisites:** Craft (alchemy) 10 ranks, Alchemy sphere.

@@ -3,6 +3,7 @@ id: "rugged-brutality"
 name: "Rugged Brutality"
 tier: "basic"
 tags: []
+summary: "Bull rushing, dragging, or repositioning foes through physical difficult terrain deals 1d4 per 5 ft. moved, plus +2 CMB/CMD on Brute/trip maneuvers when both are in it."
 ---
 
 Whenever you successfully bull rush, drag, or reposition a creature through difficult terrain, the creature suffers 1d4 points of damage for every 5 feet they are forced to move this way (this damage is combined before applying damage reduction), in addition to any other damage the difficult terrain may cause due to moving through it–this damage is either bludgeoning, piercing, or slashing damage depending on the nature of the terrain (up to GMs discretion). This difficult terrain must be physical in nature (such as underbrush, rubble, etc.), and not caused by ‘visual’, mental, or illusory forms of difficult terrain (such as the Disorienting Patterns Light sphere talent).

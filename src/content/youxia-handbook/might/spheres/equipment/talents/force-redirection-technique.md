@@ -3,6 +3,7 @@ id: "force-redirection-technique"
 name: "Force Redirection Technique"
 tier: "advanced"
 tags: []
+summary: "Use Strength instead of Dexterity for AC up to 3 + 1/2 BAB (or 3 + 1 per 2 Climb/Swim ranks), toggleable free at turn start."
 ---
 
 **Prerequisite:** Equipment sphere.

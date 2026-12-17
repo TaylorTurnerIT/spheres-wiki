@@ -4,7 +4,7 @@ name: "Improved Itching Powder"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Throw a powder (DC 25) inflicting a -2 poison penalty to attacks, saves, skills, and ability checks in 5 ft (+5 save at 10 ft) until washed off."
 ---
 
 **Craft DC:** 25

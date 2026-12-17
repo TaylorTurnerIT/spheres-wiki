@@ -4,6 +4,7 @@ name: "Armor Maintenance Kit"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Craft (DC 20) an armor polish giving 20% ray deflection once/24 hr or a 2-hr lubricant cutting ACP by 1 + 1/10 ranks and halving don/doff time."
 ---
 
 **Craft DC:** 20

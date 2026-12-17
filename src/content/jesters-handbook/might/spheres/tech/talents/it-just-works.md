@@ -3,6 +3,7 @@ id: it-just-works
 name: It Just Works
 tier: advanced
 tags: []
+summary: "Ignore the broken condition on non-drone gadgets in your possession, or spend 1 charge from a destroyed one to run it for 1 minute."
 ---
 
 **Prerequisites:** Craft (mechanical) 5 ranks, Tech sphere (any one (gadget)).

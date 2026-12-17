@@ -3,6 +3,7 @@ id: "final-judgement"
 name: "Final Judgement"
 tier: "advanced"
 tags: []
+summary: "Trap a slain foe's soul in your fists for 1 week to alter its alignment (Will resists) or resurrect it with 2 temp negative levels (1/year)."
 ---
 
 **Prerequisites:** Open Hand sphere, base attack bonus +20.

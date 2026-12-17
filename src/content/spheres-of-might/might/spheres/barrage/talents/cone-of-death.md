@@ -3,7 +3,7 @@ id: "cone-of-death"
 name: "Cone Of Death"
 tier: "advanced"
 tags: []
-
+summary: "Full-round action, expend focus (10 ammo): roll one attack vs. all creatures and swarms in a close cone (medium/long if taken 2x/3x; max once per 5 BAB)."
 ---
 
 **Prerequisite:** Barrage sphere, base attack bonus +5.

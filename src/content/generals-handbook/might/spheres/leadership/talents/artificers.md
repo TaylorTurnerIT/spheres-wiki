@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Provide an engineering kit, +2 (+1 per 8 Diplomacy ranks) Craft (mechanical) aid, gadget/Tinker help, and Goods capital generation."
 ---
 
 (This talent utilizes the Tech sphere from The Inventor’s Handbook.)

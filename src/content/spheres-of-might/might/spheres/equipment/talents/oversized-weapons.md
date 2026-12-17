@@ -3,7 +3,7 @@ id: "oversized-weapons"
 name: "Oversized Weapons"
 tier: "advanced"
 tags: []
-
+summary: "Wield weapons one size larger without extra hand effort, or treat two-handed as one-handed and one-handed as light, at -2 (-4 on full attacks)."
 ---
 
 **Prerequisites:** Equipment sphere, base attack bonus +6.

@@ -3,7 +3,7 @@ id: "vacuum-slice"
 name: "Vacuum Slice"
 tier: "advanced"
 tags: []
-
+summary: "Spend a move action and martial focus when using Vacuum Cut to make one melee attack roll against all creatures in a close-range cone."
 ---
 
 **Prerequisites:** Duelist sphere, Vacuum Cut, base attack bonus +11.

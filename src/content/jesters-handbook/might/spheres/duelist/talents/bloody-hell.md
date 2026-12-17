@@ -4,6 +4,7 @@ name: "Bloody Hell"
 tier: "advanced"
 tags:
   - "bleed"
+summary: "Expend two martial focuses on bleed to banish a foe to an evil plane (Will negates, backlashes for 6d6 fire and fatigue, 1/day per target)."
 ---
 
 **Prerequisites:** Duelist sphere, Great Focus, base attack bonus +15.

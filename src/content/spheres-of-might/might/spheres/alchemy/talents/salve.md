@@ -4,7 +4,7 @@ name: "Salve"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Apply a poultice (DC 15, standard) to heal 1d8/2 ranks + mod hp (up to half ranks + mod times/day per target) and stop bleeding."
 ---
 
 **Craft DC:** 15

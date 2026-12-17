@@ -3,6 +3,7 @@ id: "adamantine-bulwark"
 name: "Adamantine Bulwark"
 tier: "advanced"
 tags: []
+summary: "While fighting defensively in heavy armor, deal 1/2 BAB bludgeoning damage to melee attackers once per round (+1 per 5 BAB)."
 ---
 
 **Prerequisites:** Base attack bonus +4.

@@ -3,6 +3,7 @@ id: "security-measures"
 name: "Security Measures"
 tier: "basic"
 tags: ["utility"]
+summary: "Add +10 Disable Device DC and bypass codes to gizmos, penalizing unauthorized users and triggering alarm, damage, trap, or self-destruct."
 ---
 
 *Your gizmos are designed with other people in mind, making them easier to use for allies and harder to use for others.*

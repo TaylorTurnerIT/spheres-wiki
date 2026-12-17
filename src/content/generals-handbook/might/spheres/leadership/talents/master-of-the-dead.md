@@ -4,6 +4,7 @@ name: "Master Of The Dead"
 tier: "advanced"
 tags:
   - "cohort"
+summary: "Reanimate mindless undead cohorts with +1 natural armor and DR 5/bludgeoning or slashing at any HD without a check, or intelligent ones if taken twice."
 ---
 
 **Prerequisites:** Leadership sphere, (cohort) package.

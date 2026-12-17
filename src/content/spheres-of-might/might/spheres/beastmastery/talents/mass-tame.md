@@ -4,7 +4,7 @@ name: "Mass Tame"
 tier: "advanced"
 tags:
   - "handle-animal"
-
+summary: "Increase Beast Tamer's action by 1 step (normally standard to full-round) to affect multiple creatures within range up to your HD cap."
 ---
 
 **Prerequisites:** Handle Animal 5 ranks, Beastmastery sphere, Beast Tamer.

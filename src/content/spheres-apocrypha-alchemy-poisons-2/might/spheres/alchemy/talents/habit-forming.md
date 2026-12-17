@@ -3,6 +3,7 @@ id: "habit-forming"
 name: "Habit Forming"
 tier: "basic"
 tags: []
+summary: "Force a Fortitude save on poison failure or inflict escalating minor (-2 Con), moderate (-4 Str/Con), or severe (-6 Str/Dex/Con) addiction."
 ---
 
 You can imbue poisons you create with the Alchemy sphere with highly addictive qualities. Whenever a creature fails a saving throw against your Alchemy sphere poison, it must attempt a Fortitude saving throw against your Alchemy sphere poison DC. On a failed saving throw, the creature develops an addiction to that poison. Creatures who fail their saving throw gain a minor addiction, which increases to moderate and severe with additional subsequent failed saving throws against this talent. Penalties from this addiction begin 24 hours after first becoming addicted.

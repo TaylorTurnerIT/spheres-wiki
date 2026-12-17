@@ -4,6 +4,7 @@ name: "Vitiating Venom"
 tier: "basic"
 tags:
   - "toxin"
+summary: "Replace poison fatigue with weakness 2 (+1/3 ranks) against one chosen damage type."
 ---
 
 Instead of making the creature fatigued, the creature gains weakness 2 against a damage type of your choice (chosen when the poison is created), +1 per 3 ranks in Craft (alchemy) you possess.

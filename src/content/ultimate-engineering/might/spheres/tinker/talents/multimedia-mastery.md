@@ -3,6 +3,7 @@ id: "multimedia-mastery"
 name: "Multimedia Mastery"
 tier: "advanced"
 tags: ["gizmo"]
+summary: "Project Will-disbelieved 3D holograms (optionally with disruptor or blaster effects), forge memories, and edit virtual forgeries faster."
 ---
 
 *Some might call you the sire of new media, others an untalented hack. But to you, it's just a hobby and sometimes gets you a paycheck.*

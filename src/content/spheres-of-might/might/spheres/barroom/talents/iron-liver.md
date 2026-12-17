@@ -3,7 +3,7 @@ id: "iron-liver"
 name: "Iron Liver"
 tier: "basic"
 tags: []
-
+summary: "Double your sickening drink limit, prevent alcohol addiction, and gain +2 (+5 at +10 BAB) Fortitude against poisons, sickened, and nauseated."
 ---
 
 Double the number of drinks you can consume before gaining the sickened condition. You cannot develop an addiction to alcohol.

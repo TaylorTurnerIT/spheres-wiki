@@ -4,6 +4,7 @@ name: "Advanced Cohorts"
 tier: "advanced"
 tags:
   - "cohort"
+summary: "Recruit intelligent creatures of any type up to CR equal to 1/2 Diplomacy ranks (+10 DC if different type), using CR-based HD pool costs."
 ---
 
 **Prerequisites:** Leadership sphere, (cohort) package, Diplomacy 5 ranks.

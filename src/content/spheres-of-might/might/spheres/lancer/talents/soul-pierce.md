@@ -3,7 +3,7 @@ id: "soul-pierce"
 name: "Soul Pierce"
 tier: "advanced"
 tags: []
-
+summary: "Supernatural: inflict 1 negative level at the start of each round a creature remains impaled, lasting for a number of hours equal to your BAB."
 ---
 
 **Prerequisites:** Lancer sphere, impale ability, base attack bonus +10.

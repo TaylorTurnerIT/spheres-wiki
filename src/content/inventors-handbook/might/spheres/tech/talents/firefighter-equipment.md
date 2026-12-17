@@ -5,6 +5,7 @@ tier: basic
 tags:
   - drone
   - gadget
+summary: "Craft a 15-ft cone fire extinguisher (1 charge/use), 60-ft/120-ft flashlight (1 charge/8 hr), or breathable respirator (1 charge/hr)."
 ---
 
 You gain access to the following gadget schematics.

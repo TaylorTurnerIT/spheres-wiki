@@ -3,6 +3,7 @@ id: "hemorrhaging-poison"
 name: "Hemorrhaging Poison"
 tier: "advanced"
 tags: []
+summary: "Convert Painful Venin damage into bleed damage, still dealing normal damage to creatures immune to bleed."
 ---
 
 **Prerequisites:** Alchemy sphere (Painful Venin).

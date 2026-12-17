@@ -3,6 +3,7 @@ id: "desperate-feint"
 name: "Desperate Feint"
 tier: "advanced"
 tags: []
+summary: "Spend martial focus to feint as a swift or immediate action, regaining focus as a free action on success if you have Focusing Feint."
 ---
 
 **Prerequisites:** Fast Feint.

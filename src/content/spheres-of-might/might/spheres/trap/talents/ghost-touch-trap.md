@@ -3,7 +3,7 @@ id: "ghost-touch-trap"
 name: "Ghost-Touch Trap"
 tier: "advanced"
 tags: []
-
+summary: "Increase Craft (traps) placement DC by +10 to make a trap a supernatural effect with the ghost touch weapon special ability."
 ---
 
 **Prerequisites:** Trap sphere.

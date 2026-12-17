@@ -4,7 +4,7 @@ name: "Cerebral Severance"
 tier: "advanced"
 tags:
   - "bleed"
-
+summary: "Block a creature's telepathy and telepathic mind-linking abilities for as long as it suffers bleed damage you inflicted."
 ---
 
 **Prerequisite:** Duelist sphere.

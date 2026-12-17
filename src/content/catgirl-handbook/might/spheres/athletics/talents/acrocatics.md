@@ -3,6 +3,7 @@ id: "acrocatics"
 name: "Acrocatics"
 tier: "basic"
 tags: []
+summary: "Expend focus (immediate) to avoid falling prone; (run) take 10 on narrow surfaces and auto-balance while focused; (leap) hide after undamaged 10-foot falls."
 ---
 
 You gain the following ability:

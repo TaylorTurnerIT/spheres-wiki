@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Treat followers as a research library, identify magic items, grant +2 Knowledge/Linguistics/Spellcraft/UMD aid, discount scrolls, and earn Magic."
 ---
 
 Some of your followers are well-versed in lore and arcane studies. Any allied creature may treat the followers as an extensive library for the purpose of researching knowledge checks (normally requiring 1d4 hours).

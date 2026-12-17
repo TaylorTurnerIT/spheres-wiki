@@ -6,6 +6,7 @@ tags:
   - augment
   - drone
   - gadget
+summary: "Spend 1 charge for 8 hours (or 1 hr/1 min/10 min boost) to attach arms (body), a darkvision head (brain), or 30-ft legs (legs) as augments."
 ---
 
 You gain access to the following attachable gadget schematics. If all the limbs created are in place of pre-existing lost limbs they do not occupy an augment slot. When creating these limbs you may always choose to create less limbs than listed.

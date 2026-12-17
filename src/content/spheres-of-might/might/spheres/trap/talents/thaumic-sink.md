@@ -5,7 +5,7 @@ tier: "advanced"
 tags:
   - "dart"
   - "snare"
-
+summary: "Apply an antimagic field spell-like effect (CL = Craft (traps) ranks) for 1 round/rank to dart-struck foes or a 10-ft. snare radius."
 ---
 
 **Prerequisites:** Trap sphere, Craft (traps) 15 ranks.

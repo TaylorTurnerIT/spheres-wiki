@@ -3,6 +3,7 @@ id: "all-part-of-the-plan"
 name: "All Part of the Plan"
 tier: "advanced"
 tags: []
+summary: "Expend focus as an immediate action when a flat-footed or Dex-denied foe moves in close range to place a basic dart or tripwire; take twice for other types and items."
 ---
 
 **Prerequisites:** Craft (traps) 5 ranks, Trap sphere (Rapid Placement).

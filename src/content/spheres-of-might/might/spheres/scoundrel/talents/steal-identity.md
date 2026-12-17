@@ -5,7 +5,7 @@ tier: "advanced"
 tags:
   - "trick"
   - "utility"
-
+summary: "Expend martial focus on a steal check to gain +10 Disguise to impersonate the target for 1 hour and halve observers' familiarity bonuses."
 ---
 
 **Prerequisites:** Scoundrel sphere, Sleight of Hand 3 ranks.

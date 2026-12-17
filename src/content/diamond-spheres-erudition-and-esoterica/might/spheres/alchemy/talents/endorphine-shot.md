@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "mutagen"
   - "toxin"
+summary: "Grant a stackable delayed damage pool equal to 2 x Craft (alchemy) ranks via mutagen; toxicity fatigues for 10 minutes."
 ---
 
 A creature subject to this mutagen gains a delayed damage pool equal to twice your ranks in Craft (alchemy). If the creature already has a delayed damage pool, it stacks.

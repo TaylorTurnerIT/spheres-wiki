@@ -4,6 +4,7 @@ name: "Improved Liquid Ice"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Pour (DC 25) to freeze liquid or throw as a 10-ft splash dealing 1d6 + 1d6/3 ranks cold, staggering and halving speed for 1 round (Fort negates)."
 ---
 
 **Craft DC:** 25

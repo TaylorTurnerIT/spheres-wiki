@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Have followers craft magic items 8 hours daily using your abilities, grant +2 crafting aid, boost cohort gear, and generate Magic capital."
 ---
 
 Your followers may craft magic items using your skill ranks, feats, and other abilities, even in your absence, allowing 8 hours of progress to be made each day in addition to any time spent by you or your allies. This does not increase the number of magic items that may be crafted at one time nor in one day. An allied PC may share his skills, feats, and abilities in place of yours, but all checks to craft the item take a -2 penalty.

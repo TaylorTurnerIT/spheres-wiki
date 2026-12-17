@@ -3,6 +3,7 @@ id: "emergency-gear"
 name: "Emergency Gear"
 tier: "basic"
 tags: ["gizmo", "utility"]
+summary: "Craft climate controllers, emergency breathers, fire extinguishers, blinding flashlights, purifiers, and 5-mile distress signals."
 ---
 
 *You can craft gizmos which help provide support or tools for emergency situations.*

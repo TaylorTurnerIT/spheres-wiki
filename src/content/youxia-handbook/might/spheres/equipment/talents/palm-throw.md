@@ -3,6 +3,7 @@ id: "palm-throw"
 name: "Palm Throw"
 tier: "basic"
 tags: []
+summary: "Throw two identical shuriken on attack actions, AoOs, or bonus attacks to increase base damage by three steps instead of hitting twice."
 ---
 
 Whenever you perform an attack action, attack of opportunity, or additional attack granted by a class feature or talent with shuriken, you may throw two identical shuriken at once. If you do so, increase the size of the shuriken’s base damage die by three steps (1d6 Medium, 1d4 Small) instead of hitting twice.

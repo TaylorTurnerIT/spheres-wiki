@@ -3,6 +3,7 @@ id: "savage-tricks"
 name: "Savage Tricks"
 tier: "basic"
 tags: ["trick"]
+summary: "Add battered and fatigued to dirty trick, and at 5+ Sleight of Hand ranks expend focus as a free action to upgrade dirty trick conditions (e.g., shaken to frightened)."
 ---
 
 Whenever you successfully perform a dirty trick combat maneuver, you may also inflict the battered or fatigued conditions to a creature when selecting a condition to apply to the affected creature.

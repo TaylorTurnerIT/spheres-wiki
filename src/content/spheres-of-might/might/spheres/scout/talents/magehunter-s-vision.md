@@ -4,7 +4,7 @@ name: "Magehunter’s Vision"
 tier: "advanced"
 tags:
   - "utility"
-
+summary: "Standard action (1-2 rounds): count and locate magic auras from Heightened Awareness, and expend focus for a bonus to identify them."
 ---
 
 **Prerequisite:** Scout sphere, Heightened Awareness, Knowledge (arcana) 3 ranks, Perception 3 ranks.

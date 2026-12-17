@@ -3,6 +3,7 @@ id: "excavation-set"
 name: "Excavation Set"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft excavators, pipes, gas/liquid pumps, burrower augmentations, DR-bypassing drills, density sensors, and digging mechanoids."
 ---
 
 *You learn methods of excavation, including rock and dirt as well as liquids and gas, as well as developing more advanced means of excavation and coordinating civil engineering.*

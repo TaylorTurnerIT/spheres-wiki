@@ -3,7 +3,7 @@ id: "fragmenting-shot"
 name: "Fragmenting Shot"
 tier: "advanced"
 tags: []
-
+summary: "Instantly kill a creature/object reduced to <= 0 HP by deadly shot, dealing weapon die + BAB bludgeoning/piercing in 10 ft. (Reflex half)."
 ---
 
 **Prerequisites:** Sniper sphere, base attack bonus +7.

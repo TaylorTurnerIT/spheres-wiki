@@ -3,6 +3,7 @@ id: "tinker-savvy"
 name: "Tinker Savvy"
 tier: "basic"
 tags: ["utility"]
+summary: "Substitute your associated skill at -5 for mechanical skill checks, and expend martial focus to take 13 on associated skill checks even in combat."
 ---
 
 *Your expertise gives you immense intuition for anything technological.*

@@ -3,6 +3,7 @@ id: "redundant-systems"
 name: "Redundant Systems"
 tier: "basic"
 tags: []
+summary: "Gizmos and mechanoids survive 0 HP until negative HP reach 10 + practitioner mod (or mod), gain Break DC, and recover 50% project gold."
 ---
 
 *The gizmos and technology you craft have backup systems that allow them to be restored from near complete destruction.*

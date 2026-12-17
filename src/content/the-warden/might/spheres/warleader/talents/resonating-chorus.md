@@ -4,6 +4,7 @@ name: "Resonating Chorus"
 tier: "advanced"
 tags:
   - "shout"
+summary: "Add 1d6 (+1d6 at 10 ranks and every 5 after; d8s at 10+) sonic damage to allies' metal weapons; expend focus to affect all weapon types."
 ---
 
 **Prerequisites:** Diplomacy 5 ranks, Warleader sphere.

@@ -5,6 +5,7 @@ tier: basic
 tags:
   - drone
   - gadget
+summary: "Create a photograph camera (10 photos/charge, 10/4 ranks max) or video recorder (1 hour/charge, 1 hour/rank max) with handheld display."
 ---
 
 You gain access to the following gadget schematics, each of which come with a small remote handheld display:

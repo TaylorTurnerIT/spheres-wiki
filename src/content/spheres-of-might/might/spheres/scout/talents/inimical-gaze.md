@@ -3,7 +3,7 @@ id: "inimical-gaze"
 name: "Inimical Gaze"
 tier: "advanced"
 tags: []
-
+summary: "Free action: activate scout as a 60-foot gaze attack until next turn's end, automatically scouting foes who fail a Will save."
 ---
 
 **Prerequisites:** Scout sphere, Perception 5 ranks.

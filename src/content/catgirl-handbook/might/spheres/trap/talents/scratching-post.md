@@ -4,6 +4,7 @@ name: "Scratching Post"
 tier: "basic"
 tags:
   - "snare"
+summary: "Erect a difficult-terrain scratching post for 1 min/Craft (traps) rank forcing nearby foes to pass Will or take -2 (-1/5 ranks) on other attacks."
 ---
 
 When triggered, this trap erects a distracting, scratchable pole which occupies the nearest unoccupied square to the triggering square. The scratching post is an object which remains in that square for 1 minute per rank of Craft (traps) you possess and the square it occupies is treated as difficult terrain. The creature which triggered this trap must immediately attempt a saving throw or suffer the scratching post’s penalties.

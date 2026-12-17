@@ -4,6 +4,7 @@ name: "Dulled Senses"
 tier: "basic"
 tags:
   - "drunk"
+summary: "Expend drunk status for DR 3/piercing or slashing (+1 per 4 BAB) and ignore pain/disorientation for practitioner-modifier rounds, with a Fortitude save next turn."
 ---
 
 For a number of rounds equal to your practitioner modifier (minimum 1), you gain DR 3/piercing or slashing and ignore all disorientation and pain effects that you would suffer from, the effects’ duration elapsing normally during this time—this DR increases by 1 per 4 points of base attack bonus you possess.

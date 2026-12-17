@@ -3,6 +3,7 @@ id: "phantom-operatives"
 name: "Phantom Operatives"
 tier: "advanced"
 tags: []
+summary: "Allies under Covert Operations can hide while observed and gain concealment until their next turn when breaking stealth."
 ---
 
 **Prerequisites:** Stealth 10 ranks, Scout sphere (Lurker, Walk Unseen, Vanish), Warleader sphere (Covert Operations (tactic)).

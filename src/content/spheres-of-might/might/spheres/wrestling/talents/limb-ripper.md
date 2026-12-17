@@ -4,7 +4,7 @@ name: "Limb Ripper"
 tier: "advanced"
 tags:
   - "slam"
-
+summary: "Expend focus as an immediate action when maintaining a pin to end the grapple and sever a limb (Fort negates), causing 1d6+ bleed and severe penalties."
 ---
 
 **Prerequisites:** Wrestling sphere, base attack bonus +10.

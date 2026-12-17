@@ -3,6 +3,7 @@ id: "stubborn-serpent-s-coils"
 name: "Stubborn Serpent’s Coils"
 tier: "basic"
 tags: []
+summary: "Force non-teleport effects moving your grappled foe to beat your defense too, or when moved away spend an immediate action (AoO if battered) to grapple-pull them along."
 ---
 
 You channel the serpent, improving your tenacity and grip.

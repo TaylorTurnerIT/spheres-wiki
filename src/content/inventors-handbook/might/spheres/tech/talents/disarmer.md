@@ -5,6 +5,7 @@ tier: basic
 tags:
   - accessory
   - gadget
+summary: "Spend 1 charge to disarm a melee attacker who misses by 5+ (decreasing by 1/10 ranks) unless they pass a Reflex save."
 ---
 
 This accessory adds some way for weapons used to parry attacks to steal away weapons used on them, such as a magnet or an alchemical adhesive. This accessory can only be attached to melee weapons or weapons the wielder knows how to use in melee.

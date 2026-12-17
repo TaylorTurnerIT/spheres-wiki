@@ -5,6 +5,7 @@ tier: basic
 tags:
   - gadget
   - moddable
+summary: "Spend 2 charges as a full-round action (standard at 10 ranks) to fire 1 + 1/rank homing 1d4 B/fire missiles in 5-ft bursts (Reflex half)."
 ---
 
 A seeker missile cannon is a martial two-handed technological firearm. As a full-round action, you can expend 2 charges in order to launch an advanced homing missile against a creature or object within long range (400 ft. + 40 ft. per rank in Craft (mechanical)). You can even choose to designate a target that you have no line of sight to, as long as it broadcasts a signal, and you are within its signal range. The missiles travels up to 800 ft. on your turn towards its target, following a path of least deviation. However the missiles are capable of course correction, turning itself on your turn 90 degrees a number of times equal to 1 + 1 per 5 ranks you have in Craft (mechanical). If the missile does not reach its target in the same round it is launched, the missile may be attacked, having a touch AC equal to your Craft (mechanical) modifier, 1 hit point, and automatically fails any saves as an unattended object. Any missiles that reach their maximum range before reaching their target, stop flying and becomes a harmless dud.

@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "leap"
   - "stance"
+summary: "Stance: free-action levitate 5 ft (+5/5 Acrobatics ranks) with +2 CMD (+1/5 ranks) vs lower foes and a free 5-foot step on melee attack-action hits."
 ---
 
 **Prerequisite:** Athletics sphere.

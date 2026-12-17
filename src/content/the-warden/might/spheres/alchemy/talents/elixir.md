@@ -4,6 +4,7 @@ name: "Elixir"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Brew a vial (DC 20) healing 1d4 ability damage to one score (half ranks + mod times/day), adding scores, 2 drain heal, or die steps per +5 DC."
 ---
 
 **Craft DC:** 20

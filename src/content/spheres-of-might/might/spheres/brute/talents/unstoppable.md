@@ -3,7 +3,7 @@ id: "unstoppable"
 name: "Unstoppable"
 tier: "basic"
 tags: []
-
+summary: "Charge across difficult terrain and make free non-provoking overruns or Strength break checks on 1 (+1 per 5 BAB) targets (-2 cumulative), even without line of sight."
 ---
 
 When making a charge, you can push your way through obstacles blocking your path, be they creatures, objects, or others.

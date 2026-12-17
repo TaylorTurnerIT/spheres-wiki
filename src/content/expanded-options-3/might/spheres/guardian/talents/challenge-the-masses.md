@@ -3,6 +3,7 @@ id: "challenge-the-masses"
 name: "Challenge The Masses"
 tier: "advanced"
 tags: []
+summary: "Use Mass Challenge to challenge all hostile creatures (including swarms) within close range, or expend martial focus to extend the range to medium."
 ---
 
 **Prerequisites:** Guardian sphere (Mass Challenge), base attack bonus +7.

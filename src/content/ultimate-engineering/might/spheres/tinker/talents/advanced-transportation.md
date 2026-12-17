@@ -3,6 +3,7 @@ id: "advanced-transportation"
 name: "Advanced Transportation"
 tier: "advanced"
 tags: ["gizmo", "transportation"]
+summary: "Add +1 mechanoid upgrade, free lightweight upgrade, faster transforming parts, construct templates, and up to +4/-4 size categories."
 ---
 
 *Your skill at crafting mechanoids is unrivaled - larger, stronger, more diverse.*

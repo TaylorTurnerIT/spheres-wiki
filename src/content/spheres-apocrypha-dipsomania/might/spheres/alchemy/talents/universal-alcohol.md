@@ -4,6 +4,7 @@ name: "Universal Alcohol"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Craft practitioner-modifier doses (DC 10) of nine beneficial alcohols (save bonuses, temp hp, wakefulness, rest healing, poison masking, or sobering)."
 ---
 
 **Craft DC:** 10

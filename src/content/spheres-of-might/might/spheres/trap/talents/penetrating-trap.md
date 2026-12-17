@@ -3,7 +3,7 @@ id: "penetrating-trap"
 name: "Penetrating Trap"
 tier: "advanced"
 tags: []
-
+summary: "Damage-dealing traps bypass DR by Craft (traps) ranks: magic (4+), cold iron/silver (8+), adamantine (12+), and all alignment DR (16+)."
 ---
 
 **Prerequisites:** Trap sphere, Craft (traps) 4 ranks.

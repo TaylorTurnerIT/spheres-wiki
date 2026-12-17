@@ -3,7 +3,7 @@ id: "relentless-carnage"
 name: "Relentless Carnage"
 tier: "advanced"
 tags: []
-
+summary: "Remove the adjacency requirement between Advancing Carnage targets and raise the maximum additional attacks to your full BAB (min 1)."
 ---
 
 **Prerequisites:** Berserker sphere (Advancing Carnage x2), base attack bonus +10.

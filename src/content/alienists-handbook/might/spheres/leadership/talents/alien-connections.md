@@ -3,6 +3,7 @@ id: "alien-connections"
 name: "Alien Connections"
 tier: "advanced"
 tags: []
+summary: "Recruit Small or Medium aberration cohorts with Conjuration's Aberrant Creature talent from outside settlements as if in a 50%-race metropolis."
 ---
 
 **Prerequisite:** Leadership sphere.

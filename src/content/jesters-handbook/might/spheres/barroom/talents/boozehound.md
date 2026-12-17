@@ -4,6 +4,7 @@ name: "Boozehound"
 tier: "basic"
 tags:
   - "utility"
+summary: "With martial focus, gain 30-foot blindsense for alcohol and drunk creatures, plus +2 (+1 per 5 BAB) competence to Perception and Survival while drunk."
 ---
 
 As long as you have martial focus, you can sense nearby alcohol or creatures with the drunk condition within 30 feet. This effect functions as blindsense.

@@ -3,7 +3,7 @@ id: "steady-gunner"
 name: "Steady Gunner"
 tier: "advanced"
 tags: []
-
+summary: "Use Strength for attacks with scatter or area weapons, and add Strength to damage while maintaining martial focus."
 ---
 
 **Prerequisite:** Equipment sphere.

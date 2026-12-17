@@ -4,6 +4,7 @@ name: Transporter
 tier: advanced
 tags:
   - gadget
+summary: "Unfold paired 5-ft disks (full-round) and spend 4 charges as a move action to teleport one creature/object within signal range (+2 charges to bring disk)."
 ---
 
 **Prerequisites:** Craft (mechanical) 10 ranks, Tech sphere (Remote Control, Tracking Chip).

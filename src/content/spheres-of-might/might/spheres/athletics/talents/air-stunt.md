@@ -5,7 +5,7 @@ tier: "advanced"
 tags:
   - "leap"
   - "run"
-
+summary: "Midair Wall Stunt jump (leap: high-jump DC 1/ft while focused, -10 ft fall) or run on air up to 45 degrees (run) and balance on any solid surface regardless of weight."
 ---
 
 **Prerequisites:** Athletics sphere, Wall Stunt, Acrobatics 5 ranks.

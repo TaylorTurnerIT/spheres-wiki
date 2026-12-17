@@ -4,7 +4,7 @@ name: "Explosive Ululation"
 tier: "advanced"
 tags:
   - "shout"
-
+summary: "Deal 1d8 (+1d8/4 Diplomacy ranks) sonic damage and deafen 1 + 1/4 ranks rounds (Fort half/negates); expend focus to bull rush failing foes."
 ---
 
 **Prerequisites:** Warleader sphere, Diplomacy 1 rank.

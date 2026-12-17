@@ -4,6 +4,7 @@ name: "Agonizing Bruise"
 tier: "basic"
 tags:
   - "exertion"
+summary: "Grant a pain-effect weakness of 2 + 1 per 3 BAB to your brutal strike weapon's damage type while the target remains battered."
 ---
 
 For as long as the creature damaged by your brutal strike remains battered, the creature gains a weakness against the same damage type of the weapon that dealt the brutal strike (or one of them if it dealt multiple types of damage, chosen when you use this ability) equal to 2 + 1 per 3 points of base attack bonus you possess. This is a pain effect.

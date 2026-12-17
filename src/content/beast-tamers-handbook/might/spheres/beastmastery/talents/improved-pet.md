@@ -3,6 +3,7 @@ id: "improved-pet"
 name: "Improved Pet"
 tier: "advanced"
 tags: []
+summary: "Grant your familiar full wizard familiar benefits (with normal replacement cost) and select Improved Familiar options within one alignment step."
 ---
 
 **Prerequisites:** Beastmastery sphere; Beastmastery sphere (Pet) or ability to acquire a new familiar, compatible alignment, sufficiently high level (see details).

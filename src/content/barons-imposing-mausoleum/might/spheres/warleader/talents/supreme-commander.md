@@ -4,6 +4,7 @@ name: "Supreme Commander"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Grant yourself and your army +1 (+1/5 Diplomacy ranks) on Morale checks, plus 1 bonus boon (+1 per 7 Diplomacy ranks)."
 ---
 
 **Prerequisites:** Warleader sphere

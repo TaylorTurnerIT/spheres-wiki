@@ -5,6 +5,7 @@ tier: basic
 tags:
   - gadget
   - accessory
+summary: "Grant Stealth circumstance bonus equal to Craft ranks (1 charge/10 min), or concealment as a swift action (free with focus) for 1+1/move charge/min."
 ---
 
 This gadget is attached to any kind of armor, and when activated with 1 or more charges, grants the user a circumstance bonus to Stealth checks equal to your ranks in Craft (mechanical). This does not stack with similar abilities such as invisibility or the Light sphere Chameleon talent. This requires 1 charge for every 10 minutes in use.

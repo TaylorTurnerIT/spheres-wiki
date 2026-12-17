@@ -4,6 +4,7 @@ name: "Contagion"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Create 1-week diseases (1h onset, daily saves) instead of poisons, becoming contagious within 30 ft for 30 min if taken again at 10 ranks."
 ---
 
 **Prerequisites:** Alchemy sphere.

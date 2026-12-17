@@ -5,6 +5,7 @@ tier: basic
 tags:
   - accessory
   - gadget
+summary: "Convert a fire-dealing moddable gadget into a touch-AC laser passing through force and transparent barriers (retaining other types at 10 ranks)."
 ---
 
 You may choose a gadget with the (moddable) descriptor that deals fire damage to deal laser damage, removing all other damage types except fire. This choice must be taken at the time of the gadget's creation. If you have 10 ranks in Craft (mechanical) you may have the weapon retain its other damage types (instead of dealing only fire damage), but still be treated as a laser weapon.

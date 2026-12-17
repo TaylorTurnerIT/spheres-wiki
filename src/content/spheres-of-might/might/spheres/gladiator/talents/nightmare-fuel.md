@@ -3,7 +3,7 @@ id: "nightmare-fuel"
 name: "Nightmare Fuel"
 tier: "advanced"
 tags: []
-
+summary: "Off-turn free action: expend focus on a demoralized/fear-failed foe for a Will save or permanently become shaken whenever aware of you within 60 feet."
 ---
 
 **Prerequisites:** Gladiator sphere, Intimidate 10 ranks.

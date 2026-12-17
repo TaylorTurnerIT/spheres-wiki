@@ -3,7 +3,7 @@ id: "armies-of-the-dead"
 name: "Armies Of The Dead"
 tier: "advanced"
 tags: []
-
+summary: "Use Diplomacy on undead (even mindless) so friendly+ undead obey orders and benefit from morale bonuses, teamwork feats, and mind-affecting shouts."
 ---
 
 **Prerequisites:** Warleader sphere, Diplomacy 6 ranks.

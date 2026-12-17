@@ -2,6 +2,7 @@
 id: "momentous-force"
 name: "Momentous Force"
 tier: "advanced"
+summary: "Move with targets during swift-action maneuvers without provoking AoOs, and move up to your speed without provoking toward targets moved by Throw or Launching Rush."
 ---
 
 **Prerequisites:** Brute Sphere (Quick Force), base attack bonus +10.

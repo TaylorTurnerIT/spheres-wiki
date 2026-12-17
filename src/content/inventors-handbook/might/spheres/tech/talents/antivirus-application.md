@@ -5,6 +5,7 @@ tier: basic
 tags:
   - gadget
   - routine
+summary: "Grant a gadget +2 + 1/5 ranks to saves/MSD vs. hacking with a 1-charge reroll; a second selection detects and purges foreign routines (Will negates)."
 ---
 
 When activated, and part of a gadget, this routine protects the gadget from outside interference.

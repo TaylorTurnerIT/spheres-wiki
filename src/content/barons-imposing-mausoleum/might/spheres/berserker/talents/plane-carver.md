@@ -3,6 +3,7 @@ id: "plane-carver"
 name: "Plane Carver"
 tier: "advanced"
 tags: []
+summary: "Turn the area of a floor-destroying Shatter Earth into a Rift Strike portal (or Universal Rift Strike with focus), leaving you exhausted."
 ---
 
 **Prerequisites:** Berserker sphere (Rift Strike (legendary), Shatter Earth), base attack bonus +11.

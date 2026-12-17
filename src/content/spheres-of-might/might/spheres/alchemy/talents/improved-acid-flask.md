@@ -4,7 +4,7 @@ name: "Improved Acid Flask"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Throw an acid splash (DC 15) dealing 1d6 + 1d6/2 ranks acid on hit (half at 5 ft, 1/die at 10 ft) plus half total damage next round."
 ---
 
 **Craft DC:** 15

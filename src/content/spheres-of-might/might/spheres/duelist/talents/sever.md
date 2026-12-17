@@ -4,7 +4,7 @@ name: "Sever"
 tier: "advanced"
 tags:
   - "disarm"
-
+summary: "Expend martial focus as an immediate action on a natural-threat disarm to sever a hand (Reflex negates), dealing 1d6 (+1d6 per 4 BAB) bleed."
 ---
 
 **Prerequisites:** Duelist sphere, base attack bonus +11.

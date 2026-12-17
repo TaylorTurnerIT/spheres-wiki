@@ -4,6 +4,7 @@ name: "Contractors"
 tier: "advanced"
 tags:
   - "cohort"
+summary: "Hire powerful creatures as cohorts outside your HD cap for 10 gp/HD/day (100-1,000 gp/HD/day for combat) or equivalent favors."
 ---
 
 **Prerequisites:** Leadership sphere, (cohort) package, Diplomacy 5 ranks.

@@ -3,6 +3,7 @@ id: "calibrating-wiggle"
 name: "Calibrating Wiggle"
 tier: "basic"
 tags: []
+summary: "Move up to half speed away after a swift scout, dealing +1/2 Perception ranks precision damage on your first charge hit before next turn's end."
 ---
 
 Whenever you spend a swift action and successfully scout a target, you may move up to 1/2 your movement speed, provided that your movement ends in a space further away from the scouted target. This movement provokes attacks of opportunity as normal.

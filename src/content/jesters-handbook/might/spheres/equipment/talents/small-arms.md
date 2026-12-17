@@ -3,6 +3,7 @@ id: "small-arms"
 name: "Small Arms"
 tier: "basic"
 tags: []
+summary: "Ignore penalties for wielding smaller-sized weapons and gain +1 to Sleight of Hand to conceal them per size category smaller."
 ---
 
 You do not take penalties for using weapons sized for smaller creatures. For example, a Medium creature could wield a two-handed weapon sized for smaller creatures in one hand without incurring the penalty for wielding inappropriately sized weapons.

@@ -4,6 +4,7 @@ name: "Eye for Peril"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Roll twice and choose either result on kingdom/settlement event tables, or once per week on building/organization downtime event tables."
 ---
 
 **Prerequisites:** Leadership sphere ((followers) package)

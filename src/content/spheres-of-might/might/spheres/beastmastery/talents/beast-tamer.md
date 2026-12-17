@@ -4,7 +4,7 @@ name: "Beast Tamer"
 tier: "advanced"
 tags:
   - "handle-animal"
-
+summary: "Expend martial focus as a standard action to tame a creature within close range for 1 min per Handle Animal rank (Will negates, +2 for non-animals)."
 ---
 
 **Prerequisites:** Handle Animal 5 ranks, Beastmastery sphere (handle animal) package.

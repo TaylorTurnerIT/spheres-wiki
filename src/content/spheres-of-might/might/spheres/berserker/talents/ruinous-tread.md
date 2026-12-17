@@ -3,7 +3,7 @@ id: "ruinous-tread"
 name: "Ruinous Tread"
 tier: "advanced"
 tags: []
-
+summary: "Turn squares you leave into difficult terrain whenever your BAB exceeds the surface's hardness until cleared or repaired."
 ---
 
 **Prerequisites:** Berserker sphere, Shatter Earth.

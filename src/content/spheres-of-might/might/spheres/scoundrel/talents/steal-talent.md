@@ -3,7 +3,7 @@ id: "steal-talent"
 name: "Steal Talent"
 tier: "advanced"
 tags: []
-
+summary: "Use Steal Skill to steal a feat or talent instead of a skill, with +2 target CMD per dependent feat/talent or sphere talent."
 ---
 
 **Prerequisites:** Scoundrel sphere, Steal Skill, Sleight of Hand 7 ranks.

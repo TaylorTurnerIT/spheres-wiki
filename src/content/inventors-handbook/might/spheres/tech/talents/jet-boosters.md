@@ -5,6 +5,7 @@ tier: basic
 tags:
   - drone
   - gadget
+summary: "Grant 60-ft poor fly/swim speed (1 charge/round), 30-ft perfect slow burn (1/4 hr), 90-ft overdrive (2/round), or 30-ft forced movement."
 ---
 
 Jet-boosters consist of a pair of cylindrical tanks which may be attached to any empty item slot as a move action (although are normally used with the feet or shoulder slot) and are created with a pair of motion-sensitive rings worn on the thumbs that are used as wireless thrust and attitude controls. The jet-boosters once activated, grant a fly speed of 60 ft. with poor maneuverability. If the wearer successfully hovers near ground level, she obscures visibility as though she was Large size and had the Hover feat. The exhaust isn't hot or concentrated enough to be used as a weapon. The jet-boosters use up 1 charge per round of use.

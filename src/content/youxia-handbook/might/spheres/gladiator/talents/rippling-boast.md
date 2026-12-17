@@ -3,6 +3,7 @@ id: "rippling-boast"
 name: "Rippling Boast"
 tier: "advanced"
 tags: []
+summary: "Deal Intimidate ranks sonic damage (Fortitude negates) to one target in range when boasting, and raise your voice volume as one size larger."
 ---
 
 **Prerequisite:** Gladiator sphere.

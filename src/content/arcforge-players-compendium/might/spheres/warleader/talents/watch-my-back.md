@@ -4,7 +4,7 @@ name: "Watch My Back"
 tier: "advanced"
 tags:
   - "tactic"
-
+summary: "Allow allies affected by this tactic to share AC bonuses from fighting defensively or total defense with allies within their reach."
 ---
 
 **Prerequisites:** Guardian sphere (Extended Guard*), Warleader sphere.

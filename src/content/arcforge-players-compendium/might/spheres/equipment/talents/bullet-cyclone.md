@@ -3,7 +3,7 @@ id: "bullet-cyclone"
 name: "Bullet Cyclone"
 tier: "advanced"
 tags: []
-
+summary: "Expend martial focus when attacking with a scatter weapon to turn its cone into a self-centered burst of the same radius."
 ---
 
 **Prerequisite:** Equipment sphere.

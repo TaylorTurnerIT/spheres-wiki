@@ -3,6 +3,7 @@ id: "turbo-sweep-guardian"
 name: "Turbo Sweep"
 tier: "advanced"
 tags: []
+summary: "When using Mobile Striker with Sweeping Defense, target multiple (or any number at +15 BAB) creatures threatened during your movement after moving."
 ---
 
 **Prerequisites:** Athletics sphere (Mobile Striker), Guardian sphere (Sweeping Defense), base attack bonus +10.

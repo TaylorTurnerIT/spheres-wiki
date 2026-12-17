@@ -3,7 +3,7 @@ id: "air-cannon"
 name: "Air Cannon"
 tier: "advanced"
 tags: []
-
+summary: "Expend focus as a standard action to blast a close-range cone (25 ft. + 5 ft. per 2 BAB) for twice your unarmed die (Reflex half)."
 ---
 
 **Prerequisites:** Open Hand sphere, base attack bonus +5.

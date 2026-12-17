@@ -3,6 +3,7 @@ id: "arsenal-set"
 name: "Arsenal Set"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft masterwork weapon/armor/shield gizmos, targeting routines, elemental infusers, tracking devices, and mechanoid arsenal upgrades."
 ---
 
 *You learn to craft combat-ready equipment quickly and easily.*

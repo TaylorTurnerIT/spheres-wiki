@@ -4,6 +4,7 @@ name: "Murky Brew"
 tier: "advanced"
 tags:
   - "drunk"
+summary: "Gain +2 (+1 per 6 BAB) AC/saves vs alignment effects and UMD while drunk with no aura, or expend drunk status free to count as unaligned for 1 round per 2 BAB."
 ---
 
 **Prerequisites:** Barroom sphere.

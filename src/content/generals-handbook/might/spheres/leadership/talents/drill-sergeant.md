@@ -4,6 +4,7 @@ name: "Drill Sergeant"
 tier: "basic"
 tags:
   - "cohort"
+summary: "Train cohorts 1 hour for +1 HD (Diplomacy DC 10 + new HD), spend 4 or 8 hours retraining feats/talents/skills, and recruit 1-HD cohorts from followers weekly."
 ---
 
 You may increase the power of a cohort through intense training. You may grant a cohort creature 1 bonus Hit Die for every hour you spend training it with a Diplomacy check with a DC of 10 + the creature’s new Hit Dice total.

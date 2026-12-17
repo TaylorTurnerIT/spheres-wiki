@@ -4,7 +4,7 @@ name: "Focusing Formula"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Craft a formula (DC 15) drunk as a move action (standard to ally) to restore martial focus, gaining +1 use per +10 Craft DC."
 ---
 
 **Craft DC:** 15

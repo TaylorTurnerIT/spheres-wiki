@@ -3,6 +3,7 @@ id: "unexpected-rebound"
 name: "Unexpected Rebound"
 tier: "basic"
 tags: []
+summary: "Expend martial focus as an immediate action on a missed thrown attack to target another creature as flat-footed without Strength to damage."
 ---
 
 Whenever you miss a thrown weapon attack made against a creature, you can expend your martial focus as an immediate action to have the attack go wide—choose a new target for the attack, determining your range from the previously attacked target. Make a new attack against the chosen creature, who is flat-footed against the attack. You do not add your Strength modifier to the damage of such an attack.

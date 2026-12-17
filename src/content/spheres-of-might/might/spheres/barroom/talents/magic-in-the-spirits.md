@@ -3,7 +3,7 @@ id: "magic-in-the-spirits"
 name: "Magic In The Spirits"
 tier: "advanced"
 tags: []
-
+summary: "Grant any wielded weapon a supernatural +1 enhancement bonus per 4 BAB (max +5, non-stacking) while drunk."
 ---
 
 **Prerequisite:** Barroom sphere, base attack bonus +4.

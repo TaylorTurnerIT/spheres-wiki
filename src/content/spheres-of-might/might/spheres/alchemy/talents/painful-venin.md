@@ -4,7 +4,7 @@ name: "Painful Venin"
 tier: "basic"
 tags:
   - "toxin"
-
+summary: "Deal half Craft (alchemy) ranks damage (min 1) before resolving fatigue, or apply that damage to all your poisons if taken twice."
 ---
 
 In addition to making the target fatigued, the target also suffers damage equal to 1/2 your ranks in Craft (alchemy) (minimum 1). This damage happens before resolving the effect of the poison.

@@ -4,6 +4,7 @@ name: "Earthswimmer"
 tier: "advanced"
 tags:
   - "swim"
+summary: "Increase burrow speed to swim speed (or half base), apply underwater abilities underground, and take twice to leave 1-minute tunnels."
 ---
 
 **Prerequisites:** Athletics Sphere (swim package, terrain glide), Swim 5 ranks.

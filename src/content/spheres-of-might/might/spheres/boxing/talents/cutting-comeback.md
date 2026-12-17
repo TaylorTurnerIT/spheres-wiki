@@ -4,7 +4,7 @@ name: "Cutting Comeback"
 tier: "advanced"
 tags:
   - "counter"
-
+summary: "Ready demoralize, an offensive Warleader shout, or Verbal Feint as a counter punch, dealing 2x counter punch bonus nonlethal damage within 30 ft. on success."
 ---
 
 **Prerequisites:** Boxing sphere, counter punch ability, Diplomacy or Intimidate or Bluff 5 ranks.

@@ -5,6 +5,7 @@ tier: basic
 tags:
   - drone
   - gadget
+summary: "Unfold a box as a full-round action into a Medium or Large 1-HD construct vehicle using 1 charge/10 min (covered if taken twice)."
 ---
 
 You may create a small box about 2 ft. in diameter that can expanded as a full-round action to become a Medium or Large vehicle (chosen at the time of its creation). A vehicle can remain in its expanded form even without charges.

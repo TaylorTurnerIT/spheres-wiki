@@ -3,7 +3,7 @@ id: "ceaseless-ammo"
 name: "Ceaseless Ammo"
 tier: "advanced"
 tags: []
-
+summary: "Supernatural: fire unlimited non-magical ammunition without expending your supply as long as you hold at least 10 pieces of that type."
 ---
 
 **Prerequisite:** Barrage sphere.

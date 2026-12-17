@@ -3,6 +3,7 @@ id: improved-user-interface
 name: Improved User Interface
 tier: basic
 tags: []
+summary: "Give gadgets a +5 activation bonus or a -5 lock penalty (+1 Will vs. hacking), increasing by +5 (+2 Will) if taken again at 10 ranks."
 ---
 
 Gadgets you create can be designed to be more or less user friendly to users that are not you. You can create gadgets with superior user interface, granting a +5 to the check to activate the gadget.

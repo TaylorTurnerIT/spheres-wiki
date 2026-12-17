@@ -3,7 +3,7 @@ id: "true-sight"
 name: "True Sight"
 tier: "advanced"
 tags: []
-
+summary: "While maintaining martial focus, gain extraordinary 120-foot true seeing (sees darkness, invisibility, illusions, polymorph, and Ethereal)."
 ---
 
 **Prerequisites:** Scout sphere, Discern Illusions, Piercing Eye, Perception 15 ranks.

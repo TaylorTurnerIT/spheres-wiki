@@ -4,6 +4,7 @@ name: "Eviscerating Shot"
 tier: "advanced"
 tags:
   - "snipe"
+summary: "Ignore all armor, natural armor, and shield AC bonuses on a target when making a deadly shot."
 ---
 
 **Prerequisites:** Sniper sphere, base attack bonus +15.

@@ -3,6 +3,7 @@ id: "fast-stow"
 name: "Fast Stow"
 tier: "basic"
 tags: []
+summary: "Sheathe weapons without provoking AoOs as part of another move action, and stow picked-up or stolen items as part of the same action."
 ---
 
 You do not provoke attacks of opportunity when sheathing a weapon, and you can do so as part of taking another move action.

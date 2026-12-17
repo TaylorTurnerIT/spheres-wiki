@@ -5,6 +5,7 @@ tier: basic
 tags:
   - drone
   - gadget
+summary: "Attach a disc via 15-ft touch attack to create/normalize light or heavy gravity (1 charge/round or 1/hour), resize weapon damage, or alter weight."
 ---
 
 A gravity clip is a small, disc-shaped device that can be attached to an area, creature, melee weapon, or object with different effects based on target. Attaching a clip to a square in your space, yourself, or an object or melee weapon you are holding requires only a move action, which automatically activates the device. Removing an attached clip is a standard action, which immediately deactivates and expends any remaining charges.

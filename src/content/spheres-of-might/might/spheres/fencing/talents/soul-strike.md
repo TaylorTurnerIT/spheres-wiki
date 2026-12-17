@@ -4,7 +4,7 @@ name: "Soul Strike"
 tier: "advanced"
 tags:
   - "exploit"
-
+summary: "Inflict a supernatural -2 penalty to all saving throws for 1d4 + 1 per 5 BAB rounds."
 ---
 
 **Prerequisites:** Fencing sphere.

@@ -4,6 +4,7 @@ name: "Virulent Basilisk’s Cloak"
 tier: "basic"
 tags:
   - "stance"
+summary: "Stance: expend a poison (or create expending focus) so melee attackers and foes starting in reach save, and hitting poisoned foes imposes -2 on their next poison save."
 ---
 
 You channel the basilisk, wrapping yourself in virulent toxins.

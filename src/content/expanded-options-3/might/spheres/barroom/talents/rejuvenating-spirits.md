@@ -3,6 +3,7 @@ id: "rejuvenating-spirits"
 name: "Rejuvenating Spirits"
 tier: "advanced"
 tags: []
+summary: "Gain fast healing equal to 1/2 BAB (regeneration vs cold/negative at +15 BAB) while drunk, capped at half maximum HP."
 ---
 
 **Prerequisites:** Barroom sphere (Good For What Ails Ya), base attack bonus +6.

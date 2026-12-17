@@ -5,7 +5,7 @@ tier: "advanced"
 tags:
   - "handle-animal"
   - "utility"
-
+summary: "Speak with animals as a constant ability, allowing you to ask questions and receive answers from any animal."
 ---
 
 **Prerequisites:** Beastmastery sphere, Handle Animal 5 ranks.

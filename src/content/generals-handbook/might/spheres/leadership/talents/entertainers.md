@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Grant +4 (+1 per 8 Diplomacy ranks) Perform bonuses, shift Knowledge DCs about you, earn weekly Perform gp or Influence, and aid reputation."
 ---
 
 Your followers include actors, musicians, and other performers, and they possess props, backdrops, and the other accoutrements required for a dazzling performance.

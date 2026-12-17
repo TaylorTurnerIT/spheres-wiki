@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "demoralization"
   - "stance"
+summary: "Stance: demoralized foes missing you with an attack take Intimidate ranks nonlethal damage 1/round unless they pass a Will save."
 ---
 
 **Prerequisite:** Gladiator sphere.

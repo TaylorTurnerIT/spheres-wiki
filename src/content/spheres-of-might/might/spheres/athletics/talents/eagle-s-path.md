@@ -4,7 +4,7 @@ name: "Eagle’s Path"
 tier: "advanced"
 tags:
   - "fly"
-
+summary: "Increase your fly speed to equal your base speed with average maneuverability."
 ---
 
 **Prerequisites:** Athletics sphere, Sparrow’s Path, Fly 9 ranks.

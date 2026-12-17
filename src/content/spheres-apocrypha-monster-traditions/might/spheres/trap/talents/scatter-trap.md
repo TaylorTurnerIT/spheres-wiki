@@ -2,6 +2,7 @@
 id: "scatter-trap"
 name: "Scatter Trap"
 tier: "basic"
+summary: "Add +1 5-ft. square per 4 Craft (traps) ranks to placed traps, and expend martial focus to place squares non-contiguously within close range."
 ---
 
 When you place a trap, increase the area it normally occupies by an additional contiguous 5-foot space for every 4 ranks in Craft (traps) you possess (minimum 1).

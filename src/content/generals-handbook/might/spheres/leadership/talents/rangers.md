@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Boost caravan speed to 64 miles/day or map hexes, capture 1 HD of local animals per Diplomacy rank daily, aid Handle Animal/Survival, and earn Goods."
 ---
 
 You add your practitioner ability modifier to the Survival check your caravan makes to subsist in the wilderness. You may increase your overland travel speed with your caravan to 6 miles per hour and can travel 64 miles a day.

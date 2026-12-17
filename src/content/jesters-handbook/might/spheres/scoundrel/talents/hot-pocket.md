@@ -4,6 +4,7 @@ name: "Hot Pocket"
 tier: "advanced"
 tags:
   - "trick"
+summary: "Designate a container and expend martial focus on a successful steal to teleport the stolen item into it on the same plane (any plane at 15+ ranks)."
 ---
 
 **Prerequisites:** Sleight of Hand 10 ranks, Scoundrel sphere.

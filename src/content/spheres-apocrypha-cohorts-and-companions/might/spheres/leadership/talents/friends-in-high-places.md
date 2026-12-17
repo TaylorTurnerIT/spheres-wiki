@@ -4,6 +4,7 @@ name: "Friends In High Places"
 tier: "advanced"
 tags:
   - "cohort"
+summary: "Recruit Small or Medium outsider (extraplanar) cohorts with Conjuration's Planar Creature talent anywhere as if in a 50%-race metropolis."
 ---
 
 **Prerequisite:** Leadership sphere.

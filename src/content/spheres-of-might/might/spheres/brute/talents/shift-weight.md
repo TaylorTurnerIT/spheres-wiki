@@ -3,7 +3,7 @@ id: "shift-weight"
 name: "Shift Weight"
 tier: "basic"
 tags: []
-
+summary: "Expend focus to bull rush, drag, or reposition as an immediate action on a missed attack/maneuver, or bull rush/reposition as an AoO (halting movement or disrupting spells)."
 ---
 
 When a creature fails on an attack roll or combat maneuver check against you, you may expend your focus to perform a bull rush, drag, or reposition combat maneuver against that creature as an immediate action.

@@ -3,7 +3,7 @@ id: "god-hand"
 name: "God Hand"
 tier: "advanced"
 tags: []
-
+summary: "Suppress fast healing/regeneration for 1 round on unarmed hits and disintegrate foes or objects reduced to 0 HP by an unarmed attack action."
 ---
 
 **Prerequisites:** Open Hand sphere, Mystic Fists, base attack bonus +10.

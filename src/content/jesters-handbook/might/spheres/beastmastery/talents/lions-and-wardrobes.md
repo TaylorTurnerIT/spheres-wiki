@@ -4,6 +4,7 @@ name: "Lions And Wardrobes"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Teach animals the Civilized trick (DC 20) to act politely in society, and use Handle Animal for Disguise checks on animals without size or type penalties."
 ---
 
 **Prerequisites:** Disguise 1 rank, Beastmastery sphere (handle animal) package.

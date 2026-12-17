@@ -3,6 +3,7 @@ id: "prizefighter"
 name: "Prizefighter"
 tier: "basic"
 tags: []
+summary: "Gain one extra counter punch trigger and four new trigger options: failed save, skill check, expending martial focus, or standard-action supernatural ability."
 ---
 
 When you ready a counter punch, you can decide on an additional trigger for your prepared attack.

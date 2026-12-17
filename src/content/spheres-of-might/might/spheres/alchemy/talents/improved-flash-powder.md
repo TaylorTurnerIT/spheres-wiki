@@ -4,7 +4,7 @@ name: "Improved Flash Powder"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Throw flash powder (DC 20, 20-ft increment) blinding targets in a 10-ft burst for 1 round (Fortitude negates), scaling radius/duration with +10 DC."
 ---
 
 **Craft DC:** 20

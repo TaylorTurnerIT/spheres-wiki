@@ -2,7 +2,7 @@
 id: "deathless"
 name: "Deathless"
 tier: "basic"
-
+summary: "With martial focus, double negative HP before death and act as disabled (staggered, 1 damage per strenuous action)."
 ---
 
 As long as you have martial focus, the number of hit points you can be reduced to below 0 without dying is doubled and you may choose to act as if you were disabled, rather than dying. You must make this decision as soon as you are reduced to negative hit points (even if it isn't your turn). If you do not choose to act as if you were disabled, you immediately fall unconscious.

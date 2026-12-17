@@ -4,7 +4,7 @@ name: "Philosopher’s Stone"
 tier: "advanced"
 tags:
   - "formulae"
-
+summary: "Craft a stone monthly (1 day) yielding quicksilver for 24 hours to transmute iron/lead to silver/gold or mix with a cure potion for true resurrection."
 ---
 
 **Prerequisites:** Alchemy sphere (formulae) package, Craft (alchemy) 20 ranks

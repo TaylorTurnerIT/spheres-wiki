@@ -5,6 +5,7 @@ tier: "advanced"
 tags:
   - "followers"
   - "utility"
+summary: "Equip your caravan for overland flight so terrain and ground obstacles no longer hinder its travel speed."
 ---
 
 **Prerequisites:** Leadership sphere, (followers) package, Diplomacy 10 ranks.

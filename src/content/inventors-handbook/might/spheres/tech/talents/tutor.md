@@ -6,6 +6,7 @@ tags:
   - drone
   - gadget
   - routine
+summary: "Install a routine granting a +2 competence bonus and untrained use for a chosen skill (1 charge/8 hours), or 3 + half ranks for one check."
 ---
 
 You create a routine can be used to enhance a user's understanding of a subject chosen at the time of the routine's creation. When crafting this gadget, pick a skill from the list: Appraise, Bluff, Diplomacy, Disguise, Handle Animal, Heal, Intimidate, Knowledge (any), Linguistics, Perform, Profession (any), Sense Motive, Survival or Spellcraft.

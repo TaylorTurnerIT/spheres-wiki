@@ -3,7 +3,7 @@ id: "optimize-magic-weapon"
 name: "Optimize Magic Weapon"
 tier: "advanced"
 tags: []
-
+summary: "Treat magic weapon enhancement bonuses as +1 higher (+1 per 5 BAB, max +6) for calculating special ability effects, not attack or damage."
 ---
 
 **Prerequisite:** Equipment sphere.

@@ -4,7 +4,7 @@ name: "Recall Spirit"
 tier: "advanced"
 tags:
   - "shout"
-
+summary: "Expend focus to heal a creature dead <= 1 round by Diplomacy ranks + Cha mod, reviving it above -Con HP with 1 temporary negative level for 1 day."
 ---
 
 **Prerequisites:** Warleader sphere, Rousing Claxon, Diplomacy 10 ranks.

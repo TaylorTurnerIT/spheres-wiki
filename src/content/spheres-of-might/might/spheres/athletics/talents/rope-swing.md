@@ -4,7 +4,7 @@ name: "Rope Swing"
 tier: "basic"
 tags:
   - "climb"
-
+summary: "Secure a rope or flail weapon by five methods and move up to 30 feet (+5 per 4 Climb ranks) as a move action via Climb vs adjacent CMDs."
 ---
 
 If you have a secured rope, a set piton, thrown a grappling hook, or wrapped a whip or similar weapon around a point, you may use the attached rope or weapon to spring around the battlefield.

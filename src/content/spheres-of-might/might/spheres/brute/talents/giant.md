@@ -3,7 +3,7 @@ id: "giant"
 name: "Giant"
 tier: "advanced"
 tags: []
-
+summary: "Make Muscular Surge's base bonus permanent (free action, no fatigue) with x2 carrying capacity, and expend focus as a free action for full BAB +1 size with only fatigue."
 ---
 
 **Prerequisites:** Brute sphere, Muscular Surge.

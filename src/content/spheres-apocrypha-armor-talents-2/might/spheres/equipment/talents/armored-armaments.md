@@ -3,6 +3,7 @@ id: "armored-armaments"
 name: "Armored Armaments"
 tier: "advanced"
 tags: []
+summary: "While wearing heavy armor, grant gauntlets and armor spikes an enhancement bonus equal to your armor's AC enhancement instead of their own."
 ---
 
 **Prerequisite:** Equipment sphere.

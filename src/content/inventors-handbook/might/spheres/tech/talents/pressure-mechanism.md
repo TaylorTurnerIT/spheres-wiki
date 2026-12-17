@@ -6,6 +6,7 @@ tags:
   - accessory
   - augment
   - gadget
+summary: "Spend 2 charges as a move action to add 1d6 + 1d6/2 ranks damage and 5 ft/rank push on next round's first hit, knocking prone on impact."
 ---
 
 This gadget greatly increase the user's impact with their attacks.

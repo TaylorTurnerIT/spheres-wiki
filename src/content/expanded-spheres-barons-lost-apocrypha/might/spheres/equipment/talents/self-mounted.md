@@ -2,6 +2,7 @@
 id: "self-mounted"
 name: "Self-Mounted"
 tier: "basic"
+summary: "Gain lance proficiency, wield lances one-handed, and count as mounted when making charge attacks."
 ---
 
 **Prerequisites:** Four or more legs

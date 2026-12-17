@@ -3,6 +3,7 @@ id: "machine-horde"
 name: "Machine Horde"
 tier: "basic"
 tags: ["transportation"]
+summary: "Craft a mechanoid as a swarm (Tiny or smaller) or troop (Small+) dealing 1d6 + 1d6/3 gizmo levels damage as a standard action."
 ---
 
 You may craft a *mechanoid* as a group of cohesive, smaller *mechanoids* known as a "machine horde". A machine horde uses the statistics of a *mechanoid* you can craft, but gains the swarm subtype if the *mechanoid* is size Tiny or smaller, or the troop subtype if size Small or greater (*Bestiary 6*). The machine horde does not lose access to any of its upgrades, limbs, senses, or normal capabilities, but does not gain additional uses of any such functions.

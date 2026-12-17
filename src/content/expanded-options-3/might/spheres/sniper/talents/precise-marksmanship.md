@@ -4,6 +4,7 @@ name: "Precise Marksmanship"
 tier: "advanced"
 tags:
   - "snipe"
+summary: "Make a called shot as part of a deadly shot special attack action, reducing the called shot penalty by 2 (minimum 0)."
 ---
 
 **Prerequisites:** Sniper sphere, base attack bonus +5.

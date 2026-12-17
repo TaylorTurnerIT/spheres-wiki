@@ -3,6 +3,7 @@ id: return-to-sender
 name: Return to Sender
 tier: advanced
 tags: []
+summary: "Reprogram a purged foreign routine back onto its sender with no check, or deal 1d8/rank damage (Will half) if the origin is a creature."
 ---
 
 **Prerequisites:** Tech sphere (Antivirus Software x2).

@@ -4,7 +4,7 @@ name: "Aura Of Fear"
 tier: "advanced"
 tags:
   - "demoralization"
-
+summary: "Extraordinary aura (25 ft + 5/2 BAB) forces Will saves vs escalating fear on equal/lower HD foes (suppressible free action; 24h immunity on pass)."
 ---
 
 **Prerequisites:** Gladiator sphere, Intimidate 7 ranks.

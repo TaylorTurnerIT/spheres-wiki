@@ -2,6 +2,7 @@
 id: "underhanded-blades"
 name: "Underhanded Blades"
 tier: "advanced"
+summary: "Roll d16s instead of d20s on dual attack rolls to reduce dual attack penalties by 2 and threaten criticals on a natural 16 before threat-range modifiers."
 ---
 
 **Prerequisites:** Dual Wielding sphere.

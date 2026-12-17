@@ -4,7 +4,7 @@ name: "Sparrow’s Path"
 tier: "advanced"
 tags:
   - "fly"
-
+summary: "Gain a fly speed equal to half base speed (clumsy), lasting only on your turn unless you hit in melee, becoming permanent at 8 Fly ranks."
 ---
 
 **Prerequisites:** Athletics sphere, Fly 3 ranks.

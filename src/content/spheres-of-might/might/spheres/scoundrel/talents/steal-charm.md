@@ -5,7 +5,7 @@ tier: "advanced"
 tags:
   - "trick"
   - "utility"
-
+summary: "Expend martial focus on a steal check to inflict an unnoticed -4 Cha-skill penalty (-2 per 4 Sleight of Hand ranks) for 10 min (1 hour at 10+ ranks)."
 ---
 
 **Prerequisites:** Scoundrel sphere.

@@ -4,6 +4,7 @@ name: "Guillotine"
 tier: "advanced"
 tags:
   - "snare"
+summary: "Inflict a called shot to a chosen limb on snare-failing foes, or critical called shot penalties if they also fail a Fortitude save."
 ---
 
 **Prerequisites:** Craft (traps) 10 ranks, Trap sphere.

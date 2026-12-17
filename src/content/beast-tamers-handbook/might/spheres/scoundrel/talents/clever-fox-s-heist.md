@@ -3,6 +3,7 @@ id: "clever-fox-s-heist"
 name: "Clever Fox’s Heist"
 tier: "basic"
 tags: []
+summary: "Perform dirty trick or steal as an AoO (spend focus or extra AoO for tricks) and move half speed as an immediate action on success."
 ---
 
 You channel the fox, weaving expert thievery with grace. You may perform the dirty trick or steal combat maneuver as an attack of opportunity. You cannot apply (trick) talents to a combat maneuver performed this way unless you expend martial focus or spend an additional attack of opportunity.

@@ -4,6 +4,7 @@ name: "Spell Scent"
 tier: "advanced"
 tags:
   - "utility"
+summary: "Spend 3 rounds examining a magic aura with Heightened Awareness to track its creator with aura-strength bonuses (+1 to +16)."
 ---
 
 **Prerequisites:** Knowledge (arcana) 6 ranks, Perception 6 ranks, Scout sphere (Heightened Awareness, Magehunter’s Vision).

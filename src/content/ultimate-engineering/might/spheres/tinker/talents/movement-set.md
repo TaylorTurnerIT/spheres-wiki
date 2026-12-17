@@ -3,6 +3,7 @@ id: "movement-set"
 name: "Movement Set"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft rail tracks, speed-boosting accelerators, wheel/tread/rail prosthetics, difficult-terrain routines, and speed radars."
 ---
 
 *You learn multiple different methods of transportation and can apply this knowledge in different ways depending on your Tinker packages.*

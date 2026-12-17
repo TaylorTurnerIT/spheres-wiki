@@ -3,6 +3,7 @@ id: superior-mechanical-ranged-weaponry
 name: Superior Mechanical Ranged Weaponry
 tier: advanced
 tags: []
+summary: "Unlock modern exotic firearms (1st) and electrical/fire plasma weapons (2nd) for Mechanical Ranged Weaponry, with automatic/semi-auto rules."
 ---
 
 **Prerequisites:** Tech sphere (Mechanical Ranged Weaponry x3).

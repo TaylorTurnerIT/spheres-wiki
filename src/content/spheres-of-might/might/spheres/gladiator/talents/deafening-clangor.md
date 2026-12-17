@@ -3,7 +3,7 @@ id: "deafening-clangor"
 name: "Deafening Clangor"
 tier: "advanced"
 tags: []
-
+summary: "Strike your shield during Strike Fear to deafen targets in range for 1d4+1 rounds (Fortitude negates; +5 enemy save if you warn allies)."
 ---
 
 **Prerequisites:** Gladiator sphere, Strike Fear (demoralization), Shield sphere, Intimidate 5 ranks.

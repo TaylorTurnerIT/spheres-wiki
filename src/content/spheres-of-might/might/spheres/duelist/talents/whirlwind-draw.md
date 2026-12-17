@@ -4,7 +4,7 @@ name: "Whirlwind Draw"
 tier: "basic"
 tags:
   - "disarm"
-
+summary: "Sheathe your weapon as a free action after a successful disarm, and threaten with sheathed/carried weapons by drawing them for AoOs."
 ---
 
 Whenever you succeed at a disarm attempt, you may immediately sheathe your weapon as a free action.

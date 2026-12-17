@@ -3,6 +3,7 @@ id: "slippery-weasel-s-tumble"
 name: "Slippery Weasel’s Tumble"
 tier: "basic"
 tags: []
+summary: "Succeeding at Acrobatics to tumble grants 5-foot bonus movement (+5 per 10 package ranks) and +1 attack (+1 per 7 ranks) until next turn."
 ---
 
 You channel the weasel, darting and slipping just out of grasp before striking.

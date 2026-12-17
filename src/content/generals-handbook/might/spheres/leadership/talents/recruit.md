@@ -3,6 +3,7 @@ id: "recruit"
 name: "Recruit"
 tier: "base"
 tags: []
+summary: "Spend 8 hours in a settlement with a Diplomacy check (DC 10 + HD + modifiers) to recruit loyal cohorts up to your Diplomacy ranks in total HD."
 ---
 
 You may recruit adventurers, mercenaries, and sellswords to actively assist you. Recruiting requires spending 8 hours in a settlement and making a Diplomacy check. You may select the profession and martial tradition you are looking for, and may also specify a particular race from those available. Not all races, professions, and traditions will be available in all locations; the available pool is determined by the GM. The base DC of this check is 10 + the Hit Dice of the person you are looking to recruit, modified per Settlement Size Modifier and Miscellaneous Modifier tables. Modifiers are cumulative. You may take 10 on this check.

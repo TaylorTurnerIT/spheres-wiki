@@ -4,6 +4,7 @@ name: "Stoneswimmer"
 tier: "advanced"
 tags:
   - "swim"
+summary: "While maintaining martial focus, gain the earth glide universal monster ability."
 ---
 
 **Prerequisites:** Athletics Sphere (swim package, earthswimmer, terrain glide), Swim 10 ranks.

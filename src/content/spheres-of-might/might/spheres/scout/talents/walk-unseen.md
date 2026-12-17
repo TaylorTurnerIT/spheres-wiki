@@ -3,7 +3,7 @@ id: "walk-unseen"
 name: "Walk Unseen"
 tier: "advanced"
 tags: []
-
+summary: "While maintaining martial focus, retain Stealth for one round when ending your turn without cover or concealment."
 ---
 
 **Prerequisites:** Scout sphere, Lurker, Stealth 7 ranks.

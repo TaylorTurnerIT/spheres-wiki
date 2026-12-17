@@ -4,6 +4,7 @@ name: "Genie’s Wrath"
 tier: "advanced"
 tags:
   - "exertion"
+summary: "Apply one of four supernatural energy exertion effects (drop items, AoE damage, miss chance/reposition, or difficult terrain/DR bypass) with Elemental Might."
 ---
 
 **Prerequisites:** Berserker sphere, Elemental Might, base attack bonus +5.

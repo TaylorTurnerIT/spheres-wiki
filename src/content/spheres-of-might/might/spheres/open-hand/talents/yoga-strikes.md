@@ -3,7 +3,7 @@ id: "yoga-strikes"
 name: "Yoga Strikes"
 tier: "advanced"
 tags: []
-
+summary: "Spend a move action on your turn to extend your unarmed attack action or combat maneuver reach by +5 ft. per 5 BAB."
 ---
 
 **Prerequisites:** Open Hand sphere, base attack bonus +5.

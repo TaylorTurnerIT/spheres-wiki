@@ -4,6 +4,7 @@ name: Automator
 tier: basic
 tags:
   - gadget
+summary: "Create up to your practitioner modifier in 1-HD Tiny/Small constructs that perform non-combat skill or ability checks for 8 hours/charge."
 ---
 
 An automator is a catch all type of gadget that exists to automate basic actions. Such as opening doors or lighting a gaslamp. Automators do not possess much agility, but are still capable of doing basic functions.

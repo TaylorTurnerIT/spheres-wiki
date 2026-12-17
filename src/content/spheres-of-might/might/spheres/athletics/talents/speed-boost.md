@@ -4,7 +4,7 @@ name: "Speed Boost"
 tier: "advanced"
 tags:
   - "run"
-
+summary: "Run at 10x speed (8x heavy armor/load) with +8 jump, or expend focus (swift) for +50 feet speed for Con mod rounds then 1d4 rounds fatigue."
 ---
 
 **Prerequisites:** Athletics sphere.

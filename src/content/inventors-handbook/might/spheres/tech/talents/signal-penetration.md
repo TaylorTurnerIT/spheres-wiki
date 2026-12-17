@@ -3,6 +3,7 @@ id: signal-penetration
 name: Signal Penetration
 tier: advanced
 tags: []
+summary: "Increase barrier thickness required to halve gadget signal range to 5 ft stone, 6 in metal, 0.5 in lead, or 15 ft wood, doubled if taken twice."
 ---
 
 **Prerequisites:** Craft (mechanical) 5 ranks, Tech sphere (Signal Attenuator).

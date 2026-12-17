@@ -4,6 +4,7 @@ name: "Esoteric Link"
 tier: "advanced"
 tags:
   - "impale"
+summary: "Immediate action: redirect a single-target Fort, Will, or harmless magic sphere effect between you and an impaled foe (Will negates; requires HD >= half your level)."
 ---
 
 **Prerequisites:** Lancer sphere, base attack bonus +7.

@@ -3,7 +3,7 @@ id: "devil-s-strikes"
 name: "Devil’s Strikes"
 tier: "advanced"
 tags: []
-
+summary: "Move action (1 round): add +BAB fire to your next unarmed strike, treat unarmed strikes as magic (full if magic) vs. incorporeal, and require CL 10 + BAB to resurrect kills."
 ---
 
 **Prerequisites:** Open Hand sphere, base attack bonus +6.

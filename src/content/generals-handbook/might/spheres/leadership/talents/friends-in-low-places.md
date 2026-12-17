@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Sell stolen goods at normal sale value without fence fees, Diplomacy-bribe officials to escape penalties, steal items at half price, and cut illegal downtime costs."
 ---
 
 Your followers have many contacts in the criminal underworld. You gain the following abilities in any settlement in which your followers have been in for at least 1 day.

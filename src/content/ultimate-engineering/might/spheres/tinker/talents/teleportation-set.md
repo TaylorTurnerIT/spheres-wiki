@@ -3,6 +3,7 @@ id: "teleportation-set"
 name: "Teleportation Set"
 tier: "advanced"
 tags: ["gizmo", "transmission"]
+summary: "Craft teleporters, swift self-shifters, teleport-blocking sensors, and teleporter mechanoids."
 ---
 
 *You learn to craft all kinds of gizmos which transport physical matter, rather than just signals.*

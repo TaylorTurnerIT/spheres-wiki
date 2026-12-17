@@ -5,7 +5,7 @@ tier: "advanced"
 tags:
   - "trick"
   - "utility"
-
+summary: "Expend martial focus on a steal check to steal all ranks in one named skill (up to your HD) for 1 round per Sleight of Hand rank (1 min/rank at 10+)."
 ---
 
 **Prerequisites:** Scoundrel sphere, Sleight of Hand 5 ranks.

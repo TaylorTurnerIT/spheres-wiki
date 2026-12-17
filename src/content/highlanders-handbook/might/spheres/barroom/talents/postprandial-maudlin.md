@@ -3,6 +3,7 @@ id: "postprandial-maudlin"
 name: "Postprandial Maudlin"
 tier: "basic"
 tags: []
+summary: "Eat meals for double drunk-status duration, eat poor meals as a move action with Hard Drinker, and double meal sickening thresholds with Iron Liver."
 ---
 
 You may eat a meal instead of imbibing an alcoholic drink to gain the drunk status, but you gain the status for double the duration (twice Constitution modifier rounds + 1 per 2 points of base attack bonus). When using hard drinker, you may as a move action, retrieve and eat a poor quality meal (or a meal created by an iron chef) instead of an alcoholic drink. If you possess the Iron Liver talent, you also double the number of meals you can consume before gaining the sickened condition.

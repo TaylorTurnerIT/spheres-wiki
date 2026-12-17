@@ -4,6 +4,7 @@ name: "Perfect Rider"
 tier: "advanced"
 tags:
   - "ride"
+summary: "Share any non-teleportation movement-granting or movement-altering abilities with your mount while mounted, using its speeds and modes as a joint action."
 ---
 
 **Prerequisites:** Athletics sphere, Beastmastery sphere (ride) package, Mounted Athlete.

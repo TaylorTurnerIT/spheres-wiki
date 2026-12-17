@@ -4,6 +4,7 @@ name: "Blackblood Strike"
 tier: "advanced"
 tags:
   - "bleed"
+summary: "Curse bled foes so anyone healing or giving temp HP is sickened 1 round (nauseated if sickened, Fort negates); +10 BAB suppresses fast healing/regeneration below your bleed."
 ---
 
 **Prerequisites:** Duelist sphere(Long Cuts), base attack bonus +5.

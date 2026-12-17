@@ -4,6 +4,7 @@ name: "Wiggling Kitten, Lunging Lion"
 tier: "advanced"
 tags:
   - "stance"
+summary: "While in this stance, jump (DC 10 + distance, up to land speed) when readying counter punch, and add +5 ft. (+5 ft./5 BAB) reach to Gazelle Punch."
 ---
 
 **Prerequisites:** Acrobatics 3 ranks, Athletics sphere (leap) package, Boxing sphere (Gazelle Punch).

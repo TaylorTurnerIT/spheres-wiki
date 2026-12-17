@@ -3,6 +3,7 @@ id: hammerspace-augment
 name: Hammerspace Augment
 tier: advanced
 tags: []
+summary: "Compress objects extradimensionally inside an Internal Tool augment so it can store objects 2 size categories larger."
 ---
 
 **Prerequisites:** Craft (mechanical) 3 ranks, Tech sphere (Internal Tool).

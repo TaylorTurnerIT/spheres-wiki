@@ -4,7 +4,7 @@ name: "Petrifying Poison"
 tier: "advanced"
 tags:
   - "toxin"
-
+summary: "Replace poison fatigue with staggered, escalating to immobilized on two consecutive failed saves and petrified on three."
 ---
 
 **Prerequisites:** Alchemy sphere, Craft (alchemy) 10 ranks.

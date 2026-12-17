@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Trade with followers as a scaling settlement, earn weekly Profession gp or Goods/Influence capital, and gain +2 (+1 per 8 Diplomacy ranks) Appraise aid."
 ---
 
 Your followers includes merchants that can trade with you. Treat your followers as a settlement with a size according to your ranks in Diplomacy per **Table: Merchant Equivalent Settlement Size** to determine what items can be purchased and sold. Note that if a roll for availability determines that a given item is not available, another roll for that item cannot be attempted until having passed a settlement, traveling merchants, or other potential source of resupply.

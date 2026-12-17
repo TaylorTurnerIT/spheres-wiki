@@ -3,6 +3,7 @@ id: "death-valley-driver"
 name: "Death Valley Driver"
 tier: "advanced"
 tags: ["slam"]
+summary: "Slam: end grapple for 1 negative level (BAB hrs) and Reflex or prone (expend focus for +1 per 10 BAB on fail); negative-level foes attacking you provoke an AoO grapple 1/rd."
 ---
 
 You ceremoniously swing the creature's body up over your back before dropping them onto their back.

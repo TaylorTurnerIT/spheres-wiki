@@ -3,6 +3,7 @@ id: "draft"
 name: "Draft"
 tier: "advanced"
 tags: []
+summary: "Expend martial focus as a standard action to recruit a creature within close range for 1 min per Diplomacy rank (Will negates, +2 non-humanoids)."
 ---
 
 **Prerequisites:** Leadership sphere, Diplomacy 5 ranks.

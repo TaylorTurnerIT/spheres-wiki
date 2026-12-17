@@ -3,6 +3,7 @@ id: "disarm-natural-ferocity"
 name: "Disarm Natural Ferocity"
 tier: "advanced"
 tags: []
+summary: "Disarm unarmed creatures of one natural attack or unarmed strikes, battering them until your next turn and blocking those attacks while battered."
 ---
 
 **Prerequisites:** Duelist sphere.

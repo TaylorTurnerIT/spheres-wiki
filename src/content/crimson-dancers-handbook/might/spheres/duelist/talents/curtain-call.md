@@ -3,6 +3,7 @@ id: "curtain-call"
 name: "Curtain Call"
 tier: "advanced"
 tags: []
+summary: "Spend a move action and martial focus (no focus cost with Defiant Focus) to sheathe a weapon and end your Duelist bleeds in 30 ft. for 1d6 (+1d6 per 3 BAB) damage."
 ---
 
 **Prerequisites:** Duelist sphere (Iai Slash (bleed)), base attack bonus +5.

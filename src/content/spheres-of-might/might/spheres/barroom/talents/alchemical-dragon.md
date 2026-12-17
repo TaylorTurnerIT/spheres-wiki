@@ -3,7 +3,7 @@ id: "alchemical-dragon"
 name: "Alchemical Dragon"
 tier: "advanced"
 tags: []
-
+summary: "Drink a liquid alchemical weapon and spit it as a standard action within practitioner-modifier rounds in a 10-foot (+5 feet per 5 BAB) Reflex-half cone."
 ---
 
 **Prerequisites:** Alchemy sphere, Barroom sphere.

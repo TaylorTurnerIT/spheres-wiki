@@ -4,7 +4,7 @@ name: "Jugular Cut"
 tier: "advanced"
 tags:
   - "bleed"
-
+summary: "Force a bleeding foe to pass a Fortitude save each round after 3 rounds of unhealed bleed damage or die."
 ---
 
 **Prerequisites:** Duelist sphere, Bleed Air, base attack bonus +15.

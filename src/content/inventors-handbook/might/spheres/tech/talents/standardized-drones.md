@@ -3,6 +3,7 @@ id: standardized-drones
 name: Standardized Drones
 tier: basic
 tags: []
+summary: "Build standardized drones with 3 x BAB bonus hp, BAB/2 natural armor, 12 Str and Dex (+1 per HD), and max-size material cost."
 ---
 
 You can create standardized drones. Standardized drones benefit from standardized bonus hit points, natural armor bonus, and base ability scores in place of those granted by their size. Standardized drones have bonus hit points equal to 3 times their base attack bonus, and a natural armor bonus equal to half their base attack bonus.

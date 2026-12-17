@@ -4,6 +4,7 @@ name: "Improved Smelling Salts"
 tier: "basic"
 tags:
   - "formulae"
+summary: "Throw salts (DC 20) in a 10-ft burst to wake unconscious/dying targets (Craft check vs. magic sleep) and grant +4 vs. sleep for 1 min."
 ---
 
 **Craft DC:** 20

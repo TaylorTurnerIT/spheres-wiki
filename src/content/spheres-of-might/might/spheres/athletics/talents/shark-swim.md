@@ -4,7 +4,7 @@ name: "Shark Swim"
 tier: "advanced"
 tags:
   - "swim"
-
+summary: "Swim at full speed as a move (2x full-round), run, take 10, ignore hourly fatigue, and hold breath for Con mod hours with Strong Lungs."
 ---
 
 **Prerequisites:** Athletics sphere.

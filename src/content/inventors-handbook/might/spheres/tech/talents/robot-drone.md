@@ -3,6 +3,7 @@ id: robot-drone
 name: Robot Drone
 tier: advanced
 tags: []
+summary: "Grant a drone the robot subtype (Int 10, skills/feats, DC 15 Fort or stunned/staggered on crit, 150% electricity damage, +50% time/cost)."
 ---
 
 **Prerequisites:** Tech sphere (Drone).

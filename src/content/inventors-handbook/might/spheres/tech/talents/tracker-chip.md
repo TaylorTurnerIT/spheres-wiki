@@ -5,6 +5,7 @@ tier: basic
 tags:
   - gadget
   - signal
+summary: "Attach a Fine tracker (1 charge/4 hours, 15-ft touch) to locate targets within 10 ft, or let your gadgets radiate signals (and others' if taken twice)."
 ---
 
 You create a gadget that usually appears to be a Fine-sized object composed of metal or circuit-board. When activated with 1 or more charges, the tracker chip pulses a signal that is usually traced using a remote control gadget or similar device. The tracker chip uses up 1 charge per 4 hours of use (in 4 hour increments). As a melee or ranged touch attack (range 15 ft.), you may attach the tracker chip to a creature or object. Finding a tracker chip that has been attached to a creature or object requires a Perception check made against your Tech sphere DC. Once the tracker chip has been located, it can be removed from a creature or object as a standard action. It tracks creatures or objects with a margin of error of 10 feet.

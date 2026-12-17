@@ -7,6 +7,7 @@ tags:
   - augment
   - drone
   - gadget
+summary: "Spend 1 charge on a charge, withdraw, or run to add 10 ft/rank speed (30 ft/rank on run) and +1d6/6 ranks melee damage; Reflex vs. Remote Control."
 ---
 
 This gadget greatly increase the user's speed to a nearly uncontrollable extent.

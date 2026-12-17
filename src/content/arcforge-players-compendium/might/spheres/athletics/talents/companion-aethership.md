@@ -3,7 +3,7 @@ id: "companion-aethership"
 name: "Companion Aethership"
 tier: "advanced"
 tags: []
-
+summary: "Gain a companion aethership at level (max of BAB, Fly, or Pilot) - 3 (full level if taken twice); choosing a space-only gunship makes this a utility talent."
 ---
 
 **Prerequisites:** Athletics sphere (fly) package or Ace Pilot.

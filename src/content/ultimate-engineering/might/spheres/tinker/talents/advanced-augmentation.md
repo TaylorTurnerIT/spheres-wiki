@@ -3,6 +3,7 @@ id: "advanced-augmentation"
 name: "Advanced Augmentation"
 tier: "advanced"
 tags: ["augmentation", "gizmo"]
+summary: "Craft ability-score enhancing augmentations, sustenance gizmos, and upgraded aerobic, load-bearing, and air-jumping augmentors."
 ---
 
 *Your augmentation gizmos grant benefits directly to their users, rather than indirectly augmenting their potential.*

@@ -3,6 +3,7 @@ id: "essence-manipulation-duelist"
 name: "Essence Manipulation"
 tier: "advanced"
 tags: []
+summary: "Ignore all bleed immunity and bypass bleed and Fortitude-save immunities for Blood sphere abilities targeting a creature's blood."
 ---
 
 **Prerequisites:** Blood sphere or Duelist sphere (Ooze Ichor); base attack bonus +1 or caster level 1st.

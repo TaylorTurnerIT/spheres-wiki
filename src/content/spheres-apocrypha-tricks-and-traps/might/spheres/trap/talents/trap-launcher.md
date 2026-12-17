@@ -3,6 +3,7 @@ id: "trap-launcher"
 name: "Trap Launcher"
 tier: "basic"
 tags: []
+summary: "Increase placement DC by +10 to launch traps within 1 range increment, or use as a (snipe) talent to fire snare traps via deadly shot."
 ---
 
 You're capable of setting traps at a distance. When placing a trap with a creation time of a standard action or less, you may increase the DC to create the trap by 10 in order to place the trap within the first range increment of a ranged weapon you are wielding. This is considered a ranged attack and as such provokes attacks of opportunity and is subject to conditions that affect ranged attacks (such as wind).

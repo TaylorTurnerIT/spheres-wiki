@@ -4,6 +4,7 @@ name: "Witch Doctor’s Curse"
 tier: "advanced"
 tags:
   - "curse"
+summary: "Expend martial focus when creating a poison to make its negative effects a permanent magical curse curable only by curse-removal effects."
 ---
 
 **Prerequisites:** Craft (alchemy) 5 ranks, Alchemy sphere (poison) package, Food Poisoning, Potent Poison.

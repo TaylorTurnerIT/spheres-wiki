@@ -3,7 +3,7 @@ id: "sword-shooter"
 name: "Sword Shooter"
 tier: "advanced"
 tags: []
-
+summary: "Fire lances, longswords, spears, or (with Barroom) one-handed improvised weapons from bows/crossbows for unmultiplied weapon-die bonus damage at -2 (-4 full attack)."
 ---
 
 **Prerequisites:** Equipment sphere, base attack bonus +6.

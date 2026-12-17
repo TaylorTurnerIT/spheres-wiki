@@ -3,6 +3,7 @@ id: "magic-cohort"
 name: "Magic Cohort"
 tier: "advanced"
 tags: []
+summary: "Recruit Acolyte, Mage, or Pact-bound spellcasting cohorts with a casting tradition and 1/2 HD CL, plus magical troop options with Squad."
 ---
 
 **Prerequisites:** Leadership sphere, (cohort) package.

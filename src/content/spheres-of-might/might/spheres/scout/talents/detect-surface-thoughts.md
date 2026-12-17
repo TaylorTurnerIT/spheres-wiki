@@ -4,7 +4,7 @@ name: "Detect Surface Thoughts"
 tier: "advanced"
 tags:
   - "utility"
-
+summary: "Standard action (1-3 rounds): discern thought presence, Intelligence (stunned if >=26 and +10 over yours), and surface thoughts of a scouted foe."
 ---
 
 **Prerequisites:** Scout sphere, Perception 5 ranks.

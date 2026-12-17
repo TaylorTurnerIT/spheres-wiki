@@ -3,6 +3,7 @@ id: "disruption-set"
 name: "Disruption Set"
 tier: "basic"
 tags: ["gizmo"]
+summary: "Craft touch-attack status or countergizmo disruptors, harness/weapon add-ons, infrasonic transmitters, and remote-disabling detectors."
 ---
 
 *You learn to craft gizmos which disrupt and interfere with their targets.*

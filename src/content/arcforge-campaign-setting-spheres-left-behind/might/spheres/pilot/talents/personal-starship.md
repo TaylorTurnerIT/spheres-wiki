@@ -3,6 +3,7 @@ id: personal-starship
 name: Personal Starship
 tier: advanced
 tags: []
+summary: "Gain a personal starship of tier 1/4 at 10 ranks in an associated skill, scaling to tier 1/3 (11), 1/2 (12), 1 (13), and +1 per rank up to tier 8 at 20."
 ---
 
 **Prerequisites:** Stellar Package, 10 ranks in an associated skill

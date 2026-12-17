@@ -6,6 +6,7 @@ tags:
   - drone
   - gadget
   - routine
+summary: "Create and install Beta AIs into gadgets at 2 extra charges per 8 hours (not a rote action for drones)."
 ---
 
 **Prerequisites:** Tech sphere (Artificial Intelligence).

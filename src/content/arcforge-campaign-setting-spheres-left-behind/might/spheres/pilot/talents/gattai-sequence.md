@@ -3,6 +3,7 @@ id: gattai-sequence
 name: Gattai Sequence
 tier: advanced
 tags: []
+summary: "Expend focus as a full-round action to fuse willing constructs/vessels in close range for skill-rank rounds, combining hp, enhancements, and +1-3 size."
 ---
 
 **Prerequisite:** 11 ranks in an associated skill

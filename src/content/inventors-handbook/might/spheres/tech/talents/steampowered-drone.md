@@ -3,6 +3,7 @@ id: steampowered-drone
 name: Steampowered Drone
 tier: advanced
 tags: []
+summary: "Grant a drone the steampowered subtype (water refills 1 day/HD, +2 + 2/size above Medium Str, 150% cold damage, +50% time/cost)."
 ---
 
 **Prerequisites:** Tech sphere (Drone).

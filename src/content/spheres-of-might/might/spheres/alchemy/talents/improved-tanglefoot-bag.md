@@ -4,7 +4,7 @@ name: "Improved Tanglefoot Bag"
 tier: "basic"
 tags:
   - "formulae"
-
+summary: "Throw goo (DC 25) entangling target (-2 attack, -4 Dex) and gluing to floor or grounding fliers for 3d4 rounds (Reflex half speed)."
 ---
 
 **Craft DC:** 25

@@ -3,6 +3,7 @@ id: "spiteful-finish"
 name: "Spiteful Finish"
 tier: "advanced"
 tags: []
+summary: "Resolve Bloody Counter or Sword Eater attacks even if the trigger kills or disables you, automatically threatening a critical hit if it does."
 ---
 
 **Prerequisites:** Berserker Sphere (Bloody Counter or Sword Eater)

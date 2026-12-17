@@ -3,7 +3,7 @@ id: "triangle-slash"
 name: "Triangle Slash"
 tier: "advanced"
 tags: []
-
+summary: "Expend focus and forgo extra attacks when making a dual attack to treat all three attacks as attack actions (allowing Vital Strike, not extra triggers)."
 ---
 
 **Prerequisites:** Dual Wielding sphere, Three-Sword Style, base attack bonus +16.

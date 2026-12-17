@@ -3,6 +3,7 @@ id: "soul-punch"
 name: "Soul Punch"
 tier: "advanced"
 tags: []
+summary: "Expend focus as a free action on an unarmed attack action to inflict 1 permanent negative level per hit until turn end (Fort negates, 2 saves at BAB +20)."
 ---
 
 **Prerequisites:** Open Hand sphere, base attack bonus +10.

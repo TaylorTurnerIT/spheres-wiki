@@ -3,6 +3,7 @@ id: "transportation-mastery"
 name: "Transportation Mastery"
 tier: "basic"
 tags: ["gizmo", "transportation"]
+summary: "Craft remote piloting harnesses, ejector/compact seats, immersive cockpits, lightweight frames, magic item slots, and weapon mounts."
 ---
 
 *You can build gizmos that directly improve how you interface with mechanoids, as well as greatly improve your mechanoids as vehicles for both passenger use and combat.*

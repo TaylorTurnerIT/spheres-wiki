@@ -4,6 +4,7 @@ name: "Pertinacious Conditioning"
 tier: "advanced"
 tags:
   - "manhandle"
+summary: "Manhandled foe must pass a Will save (move-action retry 1/round) or cannot willingly move for 1 round per 5 BAB; beat CMD by 5+ to demoralize as an immediate action."
 ---
 
 **Prerequisites:** Brute sphere, base attack bonus +5.

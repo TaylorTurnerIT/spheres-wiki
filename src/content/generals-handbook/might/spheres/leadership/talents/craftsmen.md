@@ -5,6 +5,7 @@ tier: "basic"
 tags:
   - "followers"
   - "utility"
+summary: "Repair broken items (magical at 5+ Diplomacy ranks) overnight, craft non-magical gear, give +2 Craft aid, and generate Goods capital."
 ---
 
 Your followers includes crafters who can repair broken weapons, armor, and other non-magical items while you rest. The followers can remove the broken condition from and restore to full hit points to one non-magic weapon, shield, suit of armor, or other object of no greater than large size during an eight-hour rest. If repairing an object larger than this maximum size, the amount of hit points restored is halved for every size category the object is above the maximum. The followers can repair an additional item for every 3 ranks in Diplomacy you possess. You may choose to count a Huge object as two Large objects, a Gargantuan object as two Huge objects, etc.

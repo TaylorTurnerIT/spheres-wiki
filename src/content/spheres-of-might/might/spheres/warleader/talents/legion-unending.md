@@ -4,7 +4,7 @@ name: "Legion Unending"
 tier: "advanced"
 tags:
   - "tactic"
-
+summary: "Tactic: when an ally would drop to 0 or fewer HP, grant 2x Diplomacy ranks temp HP vs. that hit as an immediate action, or free off-turn expending focus and ending it."
 ---
 
 **Prerequisites:** Warleader sphere, Rousing Claxon, Diplomacy 10 ranks.
