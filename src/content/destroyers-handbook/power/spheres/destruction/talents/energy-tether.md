@@ -3,6 +3,7 @@ id: "energy-tether"
 name: "Energy Tether"
 tier: basic
 tags: ["blast-shape"]
+summary: "Tether a Close-range foe via ranged touch (concentrate, or spend 1 SP for 1 rd/CL) dealing blast damage each round and restricting separation."
 ---
 
 You may send out a tendril of energy to bind your foe to you. Make a ranged touch attack against a target within Close range (this range does not increase through talents such as Extended Range). If successful, the targets suffers your destructive blast damage. You may concentrate each round to maintain this tether each round, or may spend a spell point as a free action to allow it to persist for 1 round per caster level without concentration.

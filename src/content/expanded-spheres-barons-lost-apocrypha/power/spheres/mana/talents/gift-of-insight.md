@@ -3,6 +3,7 @@ id: "gift-of-insight"
 name: "Gift of Insight"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Gift of Knowledge to share the same talents with 1+CL/2 creatures, letting recipients use their own CL and general boons/drawbacks."
 ---
 
 **Prerequisites:** Mana Sphere (Gift of Knowledge (manipulation)), caster level 5th

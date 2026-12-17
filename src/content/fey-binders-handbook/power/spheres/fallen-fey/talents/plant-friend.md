@@ -3,6 +3,7 @@ id: "plant-friend"
 name: "Plant Friend"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings for plant wild empathy, preventing uncompelled plants from attacking you or allies in 30 feet, or gaining DR equal to CL against wood."
 ---
 
 You may activate the following abilities as fey-blessings:

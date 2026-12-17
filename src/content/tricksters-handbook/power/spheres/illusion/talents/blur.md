@@ -3,6 +3,7 @@ id: "blur"
 name: "Blur"
 tier: basic
 tags: ["figment", "glamer"]
+summary: "Create a 5-ft. distortion trick or figment (20% + 5%/CL miss chance, max 50%; Will negates 1 round), or a glamer granting that miss chance with no save."
 ---
 
 As a trick you may designate a single 5-ft. cube as distorting to perception. This distortion lasts for one round per caster level. Any effect originating from a source whose line of sight crosses this area incurs a 20% miss chance + 5% per caster level (maximum 50%) due to concealment. Any creature may make a Will save to ignore this miss chance for 1 round. You may only have one such disruption at a time. Using this trick a second time immediately end the duration of the previous casting of this trick.

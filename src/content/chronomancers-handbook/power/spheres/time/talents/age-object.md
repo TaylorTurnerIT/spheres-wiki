@@ -3,6 +3,7 @@ id: "age-object"
 name: "Age Object"
 tier: basic
 tags: []
+summary: "Touch an object (Will negates if attended) to restore broken items (1 SP), suppress enchantments (MSC), spoil/unspoil food, or cut hardness by CL (1 SP: 1 min/CL)."
 ---
 
 You may touch an object, aging or restoring it. Attended objects are permitted a Will save to negate this ability. Unless noted, the chosen effect persists for as long as you concentrate, or for 1 minute per caster level if you spend an additional spell point. Applications with a duration may be dismissed as an immediate action. Choose from the following effects:

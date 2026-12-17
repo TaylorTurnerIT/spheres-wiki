@@ -3,6 +3,7 @@ id: "magnifying-blast"
 name: "Magnifying Blast"
 tier: advanced
 tags: ["blast-type"]
+summary: "Use only with Energy Strike to deal the weapon's damage types, combining weapon and blast damage before DR and energy resistance."
 ---
 
 **Prerequisites:** Destruction sphere (Energy Strike [strike])

@@ -3,6 +3,7 @@ id: "illusionary-touch"
 name: "Illusionary Touch"
 tier: basic
 tags: ["sensory", "touch"]
+summary: "Give illusions temperature and texture without bearing weight; take twice to deal nonlethal damage (CL + casting mod) 1/round on a failed disbelief save."
 ---
 
 You may make an illusion that feels real to the touch, including temperature and texture. Your illusion still cannot hold weight (thus while touching the wall would only grant a new saving throw, being thrown into the wall would still cause the creature to pass through).

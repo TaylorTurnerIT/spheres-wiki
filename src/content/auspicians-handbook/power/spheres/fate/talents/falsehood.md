@@ -3,6 +3,7 @@ id: "falsehood"
 name: "Falsehood"
 tier: advanced
 tags: ["curse", "word"]
+summary: "Block lie detection/truth magic without an MSB check, optionally force only lies (Will negates), and spend 1 extra SP for +5+CL Bluff (1 SP: 1 min/CL)."
 ---
 
 **Prerequisites:** Fate sphere, 1st CL or higher.

@@ -3,6 +3,7 @@ id: "overclock"
 name: "Overclock"
 tier: advanced
 tags: []
+summary: "Spend 3 extra SP on Control Oxygenation (quicken) for an extra non-casting standard action/round for Con mod rounds, dealing 1d4-1d8 Con burn and exhausting."
 ---
 
 **Prerequisites:** Control Oxygenation, 18th CL

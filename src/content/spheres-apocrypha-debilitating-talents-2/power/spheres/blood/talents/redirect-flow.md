@@ -3,6 +3,7 @@ id: "redirect-flow"
 name: "Redirect Flow"
 tier: basic
 tags: ["quicken", "still"]
+summary: "Quicken: +10 (+5/5 CL) ft speed that fatigues; Still: Acrobatics or prone on >1/2 move, -2 (-1/5 CL) Int/Wis checks, or -2 (-1/4 CL) disarm CMD (1 SP: Fort or drop)."
 ---
 
 You gain the following abilities:

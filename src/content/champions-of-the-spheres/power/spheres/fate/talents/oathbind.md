@@ -4,6 +4,7 @@ name: "Oathbind"
 tier: "advanced"
 tags:
   - "curse"
+summary: "Spend 1 SP to bind a close creature swearing an Oath at your behest so breaking it kills them (death effect, prevents forswearing, removable by Break Enchantment)."
 ---
 
 **Prerequisites:** Fate sphere, caster level 5th.

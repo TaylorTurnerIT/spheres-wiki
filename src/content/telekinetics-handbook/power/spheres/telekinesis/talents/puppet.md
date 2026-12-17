@@ -3,6 +3,7 @@ id: "puppet"
 name: "Puppet"
 tier: advanced
 tags: []
+summary: "Spend 1 SP when lifting a creature to control its physical actions, attacks, and skills using your BAB/ranks + CAM (Will negates if Hostile Lift)."
 ---
 
 **Prerequisites:** Telekinesis Sphere, Finesse, Telekinetic Maneuver, 10th CL or higher

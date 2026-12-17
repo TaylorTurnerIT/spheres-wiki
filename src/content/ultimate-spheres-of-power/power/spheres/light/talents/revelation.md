@@ -3,6 +3,7 @@ id: "revelation"
 name: "Revelation"
 tier: basic
 tags: ["light"]
+summary: "Reveal all written or hidden text on a glowing book or object to any viewer as a free action and grant +2 (+1/4 CL) on related Knowledge checks for 1 hour."
 ---
 
 You may place a glow on a source of written information, such as a book, to cause it to reveal any information deliberately recorded in it. Anyone who takes even a moment to examine the light (a free action) can read the entire body of work, regardless of length, damage to the text or language barriers - the observer does not even need to be able to read. Even erased text can be read.

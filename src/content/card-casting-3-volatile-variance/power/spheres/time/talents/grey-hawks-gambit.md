@@ -3,6 +3,7 @@ id: "grey-hawks-gambit"
 name: "Grey Hawk's Gambit"
 tier: "advanced"
 tags: []
+summary: "Create a 10 + 5 ft/2 CL aura (1 SP for 1 round/CL) forcing all creatures inside to reroll initiative each round, plus 2 SP with Declare Fate to penalize initiative."
 ---
 
 **Prerequisites:** Time sphere (shuffle time)

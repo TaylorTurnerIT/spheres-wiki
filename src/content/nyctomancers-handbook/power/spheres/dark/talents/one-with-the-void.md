@@ -3,6 +3,7 @@ id: "one-with-the-void"
 name: "One with the Void"
 tier: advanced
 tags: []
+summary: "Spend 2 SP as a standard action for 1 minute/CL to become incorporeal darkness with 30-foot fly (good), resizable area, and one active darkness talent."
 ---
 
 **Prerequisites:** Dark sphere, Step Through the Darkness, 10th CL or higher.

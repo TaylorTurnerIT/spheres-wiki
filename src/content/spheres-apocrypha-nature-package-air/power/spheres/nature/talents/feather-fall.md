@@ -3,6 +3,7 @@ id: "feather-fall"
 name: "Feather Fall"
 tier: basic
 tags: ["air", "spirit"]
+summary: "Spend 1 SP as an immediate action to concentrate and slow your fall to 60 ft./round, taking no falling damage while active."
 ---
 
 *Requires air.*

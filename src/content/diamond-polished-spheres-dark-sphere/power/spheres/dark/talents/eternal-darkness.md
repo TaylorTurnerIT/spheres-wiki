@@ -3,6 +3,7 @@ id: eternal-darkness
 name: Eternal Darkness
 tier: advanced
 tags: []
+summary: "Remove shadow lurk range limits, make a cloak or unmoving gloom permanent (+2 SP), track shadow tags plane-wide, or make shadow tags permanent (+1 SP blindsense)."
 ---
 
 You gain the following options:

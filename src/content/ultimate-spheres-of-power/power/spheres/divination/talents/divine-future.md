@@ -3,6 +3,7 @@ id: "divine-future"
 name: "Divine Future"
 tier: basic
 tags: ["divine"]
+summary: "Divine to store a 1d4 + 1/5 CL insight bonus for one d20 roll (or grant an ally as an immediate action), holding 1 waiting use per talent taken (max 5)."
 ---
 
 You may divine for a glimpse of the future, giving yourself insight into the happenings of that day. At any time during that day, you may add an insight bonus equal to 1d4 + 1 per 5 caster levels to one attack roll, skill check, saving throw, ability check, initiative roll, or combat maneuver roll you are about to make.

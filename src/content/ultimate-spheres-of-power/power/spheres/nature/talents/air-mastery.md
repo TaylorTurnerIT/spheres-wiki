@@ -3,6 +3,7 @@ id: "air-mastery"
 name: "Air Mastery"
 tier: basic
 tags: ["air", "geomancing"]
+summary: "Shape Gust Of Wind as a cone, inhale clouds to exhale later as a 60-ft. cone, or slow falls to 60 ft./round (1 SP for immediate action)."
 ---
 
 When you use the Gust Of Wind ability, you may create a cone area of effect instead of a line. Additionally, you gain the following geomancing abilities:

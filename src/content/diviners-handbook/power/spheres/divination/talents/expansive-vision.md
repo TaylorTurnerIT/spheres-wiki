@@ -3,6 +3,7 @@ id: "expansive-vision"
 name: "Expansive Vision"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP to increase sense range from close to medium, or to long if taken twice."
 ---
 
 **Prerequisites:** Divination sphere, Widen Sight, 10th CL or higher.

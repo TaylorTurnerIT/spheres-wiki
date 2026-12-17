@@ -3,6 +3,7 @@ id: "communal-knowledge"
 name: "Communal Knowledge"
 tier: advanced
 tags: []
+summary: "Use Knowledge Drain without preventing the target from using the stolen talent, and trigger Gift of Knowledge on another creature as a free action."
 ---
 
 **Prerequisites:** Mana Sphere (Knowledge Drain (advanced), Manathief (advanced, expunge), Gift of Knowledge (manipulation)), caster level 1st

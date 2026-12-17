@@ -3,6 +3,7 @@ id: "recommend"
 name: "Recommend"
 tier: basic
 tags: ["charm"]
+summary: "Grant +1 morale on a failed roll's next check of that type for 1 round/CL; greater increases to +1+1 per 4 CL for 1 min/CL, powerful lasts 1 hr/CL."
 ---
 
 You point out obvious things the target did wrong, hoping they'll do better next time.

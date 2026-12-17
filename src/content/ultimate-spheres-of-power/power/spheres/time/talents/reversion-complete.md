@@ -3,6 +3,7 @@ id: "reversion-complete"
 name: "Reversion, Complete"
 tier: advanced
 tags: ["utility"]
+summary: "Expand Reversion to let the target retrain all class levels, classes, feats, and skills, requiring rest to regain newly gained limited-use abilities."
 ---
 
 **Prerequisites:** Time sphere (Reversion (advanced)), caster level 15th.

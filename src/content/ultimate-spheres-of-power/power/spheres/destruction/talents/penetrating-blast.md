@@ -3,6 +3,7 @@ id: "penetrating-blast"
 name: "Penetrating Blast"
 tier: advanced
 tags: []
+summary: "Ignore energy resistance equal to CL, or spend 1 SP for twice CL, treating energy immunity as resistance 40."
 ---
 
 **Prerequisites:** Destruction sphere, caster level 5th.

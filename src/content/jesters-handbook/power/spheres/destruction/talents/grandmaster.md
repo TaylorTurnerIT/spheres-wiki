@@ -3,6 +3,7 @@ id: "grandmaster"
 name: "Grandmaster"
 tier: advanced
 tags: []
+summary: "When using Knight's Blast, turn up to 90 degrees up to CL times within the total close-range-plus-half distance."
 ---
 
 **Prerequisites:** Destruction sphere (Knight's Blast (blast shape)).

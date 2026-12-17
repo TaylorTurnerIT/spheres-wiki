@@ -3,6 +3,7 @@ id: "sandstone"
 name: "Sandstone"
 tier: basic
 tags: ["earth", "geomancing"]
+summary: "Spend 1 SP to turn dirt/sand into stone or encase targets in 1-inch stone (Reflex avoids encasement, leaving them entangled and immobilized up to 1 minute/CL)."
 ---
 
 *Requires dirt or sand.*

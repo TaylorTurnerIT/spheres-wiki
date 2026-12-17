@@ -3,6 +3,7 @@ id: "daylight-light"
 name: "Daylight"
 tier: advanced
 tags: ["light"]
+summary: "Spend 2 additional SP when creating bright light to extend bright light to a 2-mile radius and normal light for 5 miles beyond."
 ---
 
 **Prerequisites:** Light sphere, 10th CL or higher.

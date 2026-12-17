@@ -3,6 +3,7 @@ id: "enchanting-music"
 name: "Enchanting Music"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Summons a masterwork instrument (move action) and lets you play songs that penalize charm/sleep saves, stagger dancing foes (Will negates), or aid sonic saves."
 ---
 
 As a move action, you may summon one masterwork musical instrument, be it a percussion, string, or wind, of a size no greater than 1 size smaller than your own size. The instrument is weightless and has hardness 5 and 5 hit points per caster level.

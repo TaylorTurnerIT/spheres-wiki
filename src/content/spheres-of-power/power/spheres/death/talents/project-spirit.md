@@ -3,6 +3,7 @@ id: "project-spirit"
 name: "Project Spirit"
 tier: advanced
 tags: []
+summary: "Spends 1 SP to project your invisible ethereal spirit (half speed, 60-ft. Material sight) for 1 round/CL while your body is in suspended animation."
 ---
 
 **Prerequisites:** Death sphere, 10th CL or higher.

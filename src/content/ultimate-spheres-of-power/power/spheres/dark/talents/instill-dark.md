@@ -3,6 +3,7 @@ id: "instill-dark"
 name: "Instill Dark"
 tier: basic
 tags: ["instill"]
+summary: "Touch a small liquid or food container as a standard action to instill a meld or shadow effect as a potion or oil until you rest to regain SP."
 ---
 
 As a standard action you may touch a small container of liquid and instill a meld or shadow effect inside it, which functions as a potion or oil.

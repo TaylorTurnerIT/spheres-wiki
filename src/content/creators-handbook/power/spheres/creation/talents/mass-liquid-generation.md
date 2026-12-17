@@ -3,6 +3,7 @@ id: "mass-liquid-generation"
 name: "Mass Liquid Generation"
 tier: basic
 tags: []
+summary: "Lets you create water without Expanded Materials, treating 5 cubic feet of liquid as a Small object (or 125 cubic feet for 1 extra SP)."
 ---
 
 You may create water even if you do not possess Expanded Materials: Classic Substances.

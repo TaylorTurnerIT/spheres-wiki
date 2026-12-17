@@ -3,6 +3,7 @@ id: "sanguine-creature"
 name: "Sanguine Creature"
 tier: basic
 tags: ["form"]
+summary: "Grant bleed (1d2+, scales/4 HD) on a natural attack, Con-damaging blood drain on grapple, or temp hp on blood drain; pick multiple for different options."
 ---
 
 Choose one of the following abilities. This talent may be taken more than once; each time a different ability may be gained:

@@ -3,6 +3,7 @@ id: "mind-control"
 name: "Mind Control"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on powerful Enthrall for 1 day/CL total obedience, telepathic commands, and sensory link (must concentrate 1 rd/day or target saves)."
 ---
 
 **Prerequisites:** Mind Sphere, Enthrall, Powerful Charm, Project thoughts, 10th CL or higher.

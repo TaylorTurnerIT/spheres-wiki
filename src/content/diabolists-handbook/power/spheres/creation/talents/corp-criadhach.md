@@ -3,6 +3,7 @@ id: "corp-criadhach"
 name: "Corp Criadhach"
 tier: advanced
 tags: []
+summary: "Spends 1 extra SP on Duplicate to link a replica to its original, transmitting damage/magic (Fortitude), detonating on contact, or unsettling on sight."
 ---
 
 **Prerequisites:** Creation sphere (Duplicate (advanced), Fleshcraft (advanced, material)), caster level 10th.

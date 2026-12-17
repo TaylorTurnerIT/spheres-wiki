@@ -3,6 +3,7 @@ id: "instill-aegis"
 name: "Instill Aegis"
 tier: basic
 tags: ["instill"]
+summary: "Spend a standard action to instill an aegis into a liquid or food as a potion or oil, remaining potent until you rest to regain spell points."
 ---
 
 As a standard action you may touch a small container of liquid and instill an aegis inside it, which functions as a potion or oil.

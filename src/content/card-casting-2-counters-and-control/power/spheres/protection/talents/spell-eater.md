@@ -3,6 +3,7 @@ id: "spell-eater"
 name: "Spell-Eater"
 tier: advanced
 tags: ["aegis"]
+summary: "Spend 3 SP for an aegis that counterspells one attacker-chosen effect on each attacker via MSC once per creature per round (unaffected by Improved Negation)."
 ---
 
 **Prerequisites:** Protection sphere (Negation (succor)), caster level 10th

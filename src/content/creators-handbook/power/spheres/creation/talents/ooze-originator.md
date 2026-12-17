@@ -3,6 +3,7 @@ id: "ooze-originator"
 name: "Ooze Originator"
 tier: advanced
 tags: ["create"]
+summary: "Creates and animates a mindless ooze (costs 1 extra SP per 4 HD, max HD/control limit equal to CL) that obeys basic commands."
 ---
 
 **Prerequisites:** Creation sphere, Expanded Materials: Acidic Creation, CL 5th or higher.

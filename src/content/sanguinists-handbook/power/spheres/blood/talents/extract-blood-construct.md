@@ -3,6 +3,7 @@ id: "extract-blood-construct"
 name: "Extract Blood Construct"
 tier: basic
 tags: []
+summary: "Animate a dead creature's blood as a construct (up to 3 HD/CL total) via concentration, or spend 1 SP for 1 min/CL; sacrifice one to heal another."
 ---
 
 You may drain the blood of a dead creature within blood control range and animate it as a blood construct as a standard action within 1 minute per caster level of the creature's death. If the creature (or creatures) were under the effects of your blood control at the time of their death, you may reduce the required time to a swift action. This blood construct is of a size according to the below table, but may not be larger than one size smaller than the dead creature's size. See the Sphere Bestiary for the statistics of the blood construct. Extracted constructs are under your control. While they can be dispelled, blood constructs are neither called nor summoned creatures, so are not affected by banishment, dismissal, or the Hallow word of the Fate sphere. The construct obeys your commands to the best of its ability, even harmful or suicidal commands and will generally act to protect you in the absence of other commands.

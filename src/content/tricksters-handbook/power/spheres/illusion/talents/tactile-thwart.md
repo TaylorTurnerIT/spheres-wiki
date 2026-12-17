@@ -3,6 +3,7 @@ id: "tactile-thwart"
 name: "Tactile Thwart"
 tier: advanced
 tags: ["suppression"]
+summary: "Spend 1 extra SP on Silence to suppress touch, granting immunity to pain, nonlethal, and fatigue, +2 Str/Con, +10 Sleight of Hand, and tactile unawareness."
 ---
 
 **Prerequisites:** Illusionary Touch (twice), Silence, 10th CL or higher.

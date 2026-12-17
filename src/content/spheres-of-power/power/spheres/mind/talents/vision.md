@@ -3,6 +3,7 @@ id: "vision"
 name: "Vision"
 tier: basic
 tags: ["charm"]
+summary: "Alter 1 sense of a single subject for 1 rd/CL (Will negates, +4 vs. pain); greater alters all 5 senses, powerful alters perception of all surroundings."
 ---
 
 You may make someone see things that are not there.

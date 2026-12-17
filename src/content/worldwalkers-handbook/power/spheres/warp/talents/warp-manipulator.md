@@ -3,6 +3,7 @@ id: "warp-manipulator"
 name: "Warp Manipulator"
 tier: advanced
 tags: []
+summary: "Spend 1 SP to use dimensional anchor as an immediate action, and spend 1 SP to redirect a blocked teleport (Will negates)."
 ---
 
 **Prerequisites:** Warp sphere, Plane Manipulator, Unwilling Teleport, 1st CL

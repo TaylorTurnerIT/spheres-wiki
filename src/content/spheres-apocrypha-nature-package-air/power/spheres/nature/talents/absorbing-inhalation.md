@@ -3,6 +3,7 @@ id: "absorbing-inhalation"
 name: "Absorbing Inhalation"
 tier: basic
 tags: ["air", "spirit"]
+summary: "Inhale a gas or cloud up to 10 ft. + 5 ft./5 CL radius while concentrating (MSC if magical, Reflex negates for gaseous creatures) and exhale it as a 60-ft. cone."
 ---
 
 As a concentration effect, you may as a standard action grant your lungs inhuman strength and capacity, allowing you to harmlessly and completely inhale one gas, fog, smoke, mist, or similar cloud-like effect during the duration of the talent. The cloud-like effect can have no larger of a radius than 10 ft. + 5 ft. per 5 caster levels. If the targeted cloud is a magical effect, you must succeed at a magic skill check to inhale it. Inhaling the cloud removes it from the area, leaving normal breathable air in its place. Gaseous creatures gain a Reflex save to avoid being inhaled. This talent can only affect an instantaneous-duration cloud (such as a breath weapon) if you ready an action to utilize the talent in response.

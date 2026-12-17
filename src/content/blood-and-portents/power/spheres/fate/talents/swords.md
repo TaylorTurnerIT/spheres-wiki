@@ -3,6 +3,7 @@ id: "swords"
 name: "Swords"
 tier: basic
 tags: ["motif", "arcana"]
+summary: "Grant an arcana motif giving +1 (+1/10 CL) to attack rolls; discharge for 1 min to ignore concealment miss chance and add 1/2 CL once to confirm a crit."
 ---
 
 You actualize the target's power to bring about action. When granted as a motif, the target gains a +1 bonus on attack rolls. This bonus increases by +1 for every 10 caster levels.

@@ -3,6 +3,7 @@ id: "duplicate"
 name: "Duplicate"
 tier: advanced
 tags: []
+summary: "Touches an object (full-round action) to create an exact non-magical replica (2 extra SP for instantaneous), or a half-HD creature with Fleshcraft and Bestow Life."
 ---
 
 **Prerequisites:** Creation sphere, Exquisite Detail, 5th CL

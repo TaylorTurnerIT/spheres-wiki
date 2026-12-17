@@ -3,6 +3,7 @@ id: "cups"
 name: "Cups"
 tier: basic
 tags: ["motif", "arcana"]
+summary: "Grant an arcana motif giving +2 (+1/10 CL) to Int/Wis/Cha skills; discharge to roll 2d20 (+1d20/7 CL) and bank results for skill checks for 1 min/CL."
 ---
 
 You actualize the target's heightened empathy and creativity. When granted as a motif, the target gains a +2 bonus on Intelligence-, Wisdom-, and Charisma-based skill checks. This bonus increases by +1 for every 10 caster levels.

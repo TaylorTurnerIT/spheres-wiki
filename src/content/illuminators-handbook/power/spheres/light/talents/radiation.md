@@ -3,6 +3,7 @@ id: "radiation"
 name: "Radiation"
 tier: advanced
 tags: ["light"]
+summary: "Spend 1 extra SP with Irradiance bright light so creatures failing the nausea save contract radiation sickness (1d2 Con damage, 1 Con drain)."
 ---
 
 **Prerequisites:** Light sphere, Irradiance, 10th CL or higher.

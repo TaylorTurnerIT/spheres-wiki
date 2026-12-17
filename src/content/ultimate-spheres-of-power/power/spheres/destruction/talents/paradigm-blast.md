@@ -3,6 +3,7 @@ id: "paradigm-blast"
 name: "Paradigm Blast"
 tier: basic
 tags: ["blast-type", "holy"]
+summary: "If lawful or chaotic, spend 1 SP to deal axiomatic or anarchic damage (full to incorporeal, bypasses DR, counts as law/chaos-aligned)."
 ---
 
 If you are of lawful alignment, you may spend a spell point to make your destructive blast deal axiomatic damage. If you are of chaotic alignment, you may spend a spell point to have your destructive blast deal anarchic damage. You cannot use this blast type if you are of neither alignment.

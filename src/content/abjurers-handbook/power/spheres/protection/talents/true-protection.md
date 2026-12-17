@@ -4,6 +4,7 @@ name: "True Protection"
 tier: advanced
 edition: "original"
 tags: []
+summary: "Tie an aegis or ward to one uniquely identified creature, granting +10 circumstance CL against it and its minions while failing against others."
 ---
 
 **Prerequisites:** 10th CL or higher.

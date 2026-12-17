@@ -3,6 +3,7 @@ id: "planar-refuge"
 name: "Planar Refuge"
 tier: advanced
 tags: ["aegis", "ward"]
+summary: "Create a ward protecting against harmful environmental effects and negative planar traits, and also grant those protections through Breathless aegises."
 ---
 
 Your magics create refuge against the dangers of space and planes unknown.

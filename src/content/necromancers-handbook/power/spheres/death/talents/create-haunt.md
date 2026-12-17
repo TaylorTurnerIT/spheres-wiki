@@ -3,6 +3,7 @@ id: "create-haunt"
 name: "Create Haunt"
 tier: advanced
 tags: []
+summary: "Binds a sphere ability (1 standard action or less) as a permanent haunt up to CR equal to CL via full-round action, counting against your Haunting Apparition limit."
 ---
 
 **Prerequisites:** Death sphere, Haunting Apparition, 5th CL or higher.

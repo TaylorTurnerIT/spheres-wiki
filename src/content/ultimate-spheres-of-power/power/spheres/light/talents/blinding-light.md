@@ -3,6 +3,7 @@ id: "blinding-light"
 name: "Blinding Light"
 tier: basic
 tags: ["light"]
+summary: "Dazzle a glowing creature, or spend 1 SP for bright light that blinds creatures in the area for 1 round each round (Fortitude reduces to dazzled)."
 ---
 
 When you cause a creature to glow, you may choose to make that target dazzled, giving it a -1 penalty to attack rolls and Perception checks.

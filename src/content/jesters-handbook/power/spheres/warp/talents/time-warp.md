@@ -3,6 +3,7 @@ id: "time-warp"
 name: "Time Warp"
 tier: advanced
 tags: []
+summary: "Spend 5 SP to teleport up to 100 years per CL backward or forward in time using True Teleport accuracy based on Knowledge (history)."
 ---
 
 **Prerequisites:** Time sphere, Warp sphere (Distant Teleport, True Teleport (advanced), Unseeing Teleport), caster level 20th.

@@ -3,6 +3,7 @@ id: "water-of-life"
 name: "Water of Life"
 tier: basic
 tags: []
+summary: "Imbue 1 potion, alchemical agent, or food/drink in hand with a Life ability until rest, letting a drinker gain both effects."
 ---
 
 You can imbue a fluid or small portion of food with your Life sphere abilities. This is performed in the same way as using the Life sphere ability, but targeting the consumable instead of a creature. The consumable must be in hand, and you may only imbue one consumable at a time, even if you can affect multiple creature with your Life sphere abilities (such as with Mass Healing). A consumable can only be imbued once with this ability.

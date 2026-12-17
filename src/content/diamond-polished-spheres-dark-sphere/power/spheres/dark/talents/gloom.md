@@ -3,6 +3,7 @@ id: gloom
 name: Gloom
 tier: base
 tags: []
+summary: "Create a medium-range emanation reducing light 1-2 steps for concentration (+1 SP for 1 minute/CL), optionally modified by one blot or darkness option."
 ---
 
 **Descriptor(s):** darkness  

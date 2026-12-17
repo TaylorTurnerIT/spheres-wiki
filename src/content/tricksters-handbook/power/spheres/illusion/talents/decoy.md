@@ -3,6 +3,7 @@ id: "decoy"
 name: "Decoy"
 tier: basic
 tags: ["figment", "glamer"]
+summary: "Create a defensive or AoO-baiting decoy as a trick, or surround a target with 2 + 1/3 CL decoys as a glamer granting a 50% miss chance."
 ---
 
 As a trick you may create an illusionary creature in the same square as the target. This illusionary creature follows and occupies the same square as the target. Anyone attempting to attack the target must make a Will save or suffer a 50% miss chance. On a miss caused by this effect, the attacker targets the illusionary creature instead. The illusionary creature has an AC of 5 and is unaffected by area attacks. Illusionary creatures created by this trick last 1 round per two caster levels (minimum 1) or until struck with a single target effect.

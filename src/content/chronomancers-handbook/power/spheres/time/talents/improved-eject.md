@@ -3,6 +3,7 @@ id: "improved-eject"
 name: "Improved Eject"
 tier: advanced
 tags: ["time"]
+summary: "Spend 5 SP on a touch to permanently banish a target from space-time in suspended animation (Will negates), reversible only by freedom or Reclamation."
 ---
 
 **Prerequisites:** Time sphere, Eject, CL 17th and higher.

@@ -3,6 +3,7 @@ id: "diagram"
 name: "Diagram"
 tier: advanced
 tags: []
+summary: "Prepare a circle (10 min, DC 20 Spellcraft) so Summoning-trapped hostiles cannot use SR, teleport, or cross borders, and +5 to Charisma escape DC."
 ---
 
 **Prerequisites:** Conjuration sphere, Summoning, 1st CL

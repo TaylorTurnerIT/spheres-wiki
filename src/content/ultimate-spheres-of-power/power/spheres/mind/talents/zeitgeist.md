@@ -3,6 +3,7 @@ id: "zeitgeist"
 name: "Zeitgeist"
 tier: advanced
 tags: ["cloud"]
+summary: "Spend 1, 2, or 3 extra SP and 10 min to apply a lesser or greater charm to 200, 2,000, or 5,000 people for CL hrs (<=3 HD auto-affected, 4+ HD save at +4)."
 ---
 
 **Prerequisites:** Mind sphere (Mass Charm [mass], Project Thoughts (charm)), caster level 10th.

@@ -3,6 +3,7 @@ id: "haboob-lord"
 name: "Haboob Lord"
 tier: advanced
 tags: []
+summary: "Create a dust storm when combining Wind 4+ with Aridity 3+ even without sand, obscuring vision, smothering flames, and choking/damaging at Wind 5+."
 ---
 
 **Prerequisites:** Weather sphere, 5th CL or higher

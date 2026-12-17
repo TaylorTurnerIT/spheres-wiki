@@ -3,6 +3,7 @@ id: "gravity-wardwell"
 name: "Gravity Ward/Well"
 tier: basic
 tags: []
+summary: "Create a 10-ft (+5 ft per 5 CL) radius area that drags creatures in or bull rushes them out (CMB CL + CAM) while concentrating or Sustained Force."
 ---
 
 As a standard action, you can create an area of gravity that either pulls objects in or keeps them out. Select either yourself or a spot within range of your telekinesis, and choose either to attract or repel.

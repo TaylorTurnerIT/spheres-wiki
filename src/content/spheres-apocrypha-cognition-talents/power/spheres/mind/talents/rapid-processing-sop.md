@@ -4,6 +4,7 @@ name: "Rapid Processing"
 tier: basic
 edition: "original"
 tags: ["cognition"]
+summary: "Read, Appraise, Sense Motive, track, or search as a swift or move action, or spend 1 SP as a swift action to make them passive for 1 hour/CL."
 ---
 
 You can analyze information with a glance. As a swift or move action you can read up to 500 words or analyze a complex work of art, value an item with Appraise, get a hunch or sense enchantment with Sense Motive, search for tracks with Survival, or intentionally search with Perception.

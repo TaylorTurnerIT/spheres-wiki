@@ -3,6 +3,7 @@ id: "possession"
 name: "Possession"
 tier: advanced
 tags: []
+summary: "Spends 1 SP as a full-round action while projecting via Project Spirit to possess a souled physical body for 1 hour/CL (Will negates; 2 negative levels if slain)."
 ---
 
 **Prerequisites:** Death sphere (Project Spirit (advanced)), caster level 10th.

@@ -3,6 +3,7 @@ id: "psychic-backlash"
 name: "Psychic Backlash"
 tier: advanced
 tags: []
+summary: "Reflect the exact charm talent used against you when triggering Psychic Vengeance, even if you do not possess that charm talent."
 ---
 **Prerequisites:** Mind sphere (Psychic Vengeance).
 

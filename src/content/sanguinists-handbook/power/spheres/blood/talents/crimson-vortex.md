@@ -3,6 +3,7 @@ id: "crimson-vortex"
 name: "Crimson Vortex"
 tier: basic
 tags: []
+summary: "Create a movable 5-ft spread (1 SP: +10 ft + 5 ft/7 CL) imposing blood control and 1 quicken/still ability (Fort negates); spend 1 SP for 1 round/CL."
 ---
 
 As a standard action you may create a crimson spread with a 5 ft. radius within your blood control range. Creatures that are within this area when it is cast or that start their turn within the area must make a Fortitude save or be under the effects of your blood control until the end of a turn in which they did not start within the affected area. Select a (quicken) or (still) ability as part of creating this area; you may apply the selected ability to the affected creatures.

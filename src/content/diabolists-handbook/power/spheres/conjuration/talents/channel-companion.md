@@ -3,6 +3,7 @@ id: "channel-companion"
 name: "Channel Companion"
 tier: advanced
 tags: []
+summary: "Spend 1 additional SP when summoning to have your companion possess you as a wraith (effective wraith level equal to your CL), switching active/passive as a swift action."
 ---
 
 **Prerequisites:** Conjuration sphere, caster level 5th.

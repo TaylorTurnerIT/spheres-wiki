@@ -3,6 +3,7 @@ id: "harness-ambient-knowledge"
 name: "Harness Ambient Knowledge"
 tier: advanced
 tags: []
+summary: "When you successfully counterspell an effect, spend 1 extra SP to gain one random unowned base sphere or talent used in it for 1 round."
 ---
 
 **Prerequisites:** Mana sphere (Gift Of Knowledge (manipulation)), Counterspell, caster level 5th, magic skill bonus +5.

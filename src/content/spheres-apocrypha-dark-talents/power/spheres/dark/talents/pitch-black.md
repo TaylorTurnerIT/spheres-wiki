@@ -3,6 +3,7 @@ id: "pitch-black"
 name: "Pitch Black"
 tier: advanced
 tags: []
+summary: "Apply Pure Darkness without using your darkness slot, or spend 1 additional SP to suppress all light, negate darkvision/see in darkness, and cut senses to 5 feet."
 ---
 
 **Prerequisites:** Dark sphere, Pure Darkness, 10th CL or higher

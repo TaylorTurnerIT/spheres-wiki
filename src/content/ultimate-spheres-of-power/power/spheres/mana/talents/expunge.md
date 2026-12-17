@@ -3,6 +3,7 @@ id: "expunge"
 name: Expunge
 tier: base
 tags: []
+summary: "Use expunge talents at close range as a standard action, starting with Spellburn (1+1/10 CL SP damage, Will negates; +1 SP for ongoing spellburn)."
 ---
 
 As a standard action, you may expunge the energy from a creature within close range, applying the effects of a single (expunge) talent that you possess upon the creature.

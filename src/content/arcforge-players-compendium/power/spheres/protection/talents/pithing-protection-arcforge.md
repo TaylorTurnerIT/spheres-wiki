@@ -3,6 +3,7 @@ id: "pithing-protection-arcforge"
 name: "Pithing Protection [Arcforge Addendum]"
 tier: advanced
 tags: []
+summary: "Extend Spell Selectivity to target individual casting talents/feats (and their dependents) or specific gizmos, items, or technological creatures."
 ---
 **Prerequisites:** Protection sphere (Spell Selectivity (advanced); Spell Ward (aegis, ward) or Technological Suppression (aegis, ward)), caster level 10th.
 

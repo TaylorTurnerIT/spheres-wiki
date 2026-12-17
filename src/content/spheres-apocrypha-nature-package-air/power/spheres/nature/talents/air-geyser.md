@@ -3,6 +3,7 @@ id: "air-geyser"
 name: "Air Geyser"
 tier: basic
 tags: ["air", "geomancing"]
+summary: "Hurl a Medium (+1 size/5 CL) target 5 ft./CL into the air with an instantaneous standard-action blast of air (Reflex negates)."
 ---
 
 *Requires air.*

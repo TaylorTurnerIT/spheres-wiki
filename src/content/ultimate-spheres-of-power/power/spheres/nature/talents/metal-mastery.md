@@ -3,6 +3,7 @@ id: "metal-mastery"
 name: "Metal Mastery"
 tier: basic
 tags: ["metal", "geomancing"]
+summary: "Expand Recover Ore metals (iron/lead/steel, cold iron/silver at CL 5, mithral at CL 10), Reforge Magnetize missiles (1 SP), and Fortify objects (2 SP)."
 ---
 
 Whenever you use Recover Ore, you gain the ability to Recover Ore of iron, lead, or steel. Upon reaching caster level 5th, you add cold iron and silver to the types of ore you may recover. At caster level 10th, you gain the ability to recover mithral ore.

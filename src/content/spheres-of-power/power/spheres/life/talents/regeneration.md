@@ -3,6 +3,7 @@ id: "regeneration"
 name: "Regeneration"
 tier: advanced
 tags: []
+summary: "Heal broken bones, severed limbs, ruined organs, and permanent sense loss with restore, regrowing missing parts in 2d10 rounds."
 ---
 
 **Prerequisites:** Life Sphere, CL 10th or higher.

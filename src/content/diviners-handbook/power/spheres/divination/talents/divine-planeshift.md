@@ -3,6 +3,7 @@ id: "divine-planeshift"
 name: "Divine Planeshift"
 tier: advanced
 tags: ["divine"]
+summary: "Divine the exact plane a seen creature teleported to within 10 minutes, then track its general direction once you reach that plane."
 ---
 
 **Prerequisites:** Divination sphere, Detect Teleportation, 10th CL or higher.

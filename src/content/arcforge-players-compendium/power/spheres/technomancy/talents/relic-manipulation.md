@@ -4,6 +4,7 @@ name: "Relic Manipulation"
 tier: advanced
 edition: "ultimate"
 tags: []
+summary: "Treats magic items as technological hosts for sprites, allowing Drain and 1/day Power on charged spell trigger items up to your Technomancy CL."
 ---
 
 **Prerequisite:** Technomancy sphere.

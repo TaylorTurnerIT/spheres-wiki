@@ -3,6 +3,7 @@ id: "runic-magic"
 name: "Runic Magic"
 tier: advanced
 tags: ["amp", "manipulation"]
+summary: "Gain 3 (amp) options: spend 2 SP to bind curses or reversible buffs to spoken/written pacts, or spend 1 SP to store an instantaneous effect as a readable trap."
 ---
 **Prerequisites:** Mana sphere, caster level 5th.
 

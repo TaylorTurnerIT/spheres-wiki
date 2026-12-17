@@ -5,6 +5,7 @@ tier: basic
 tags:
   - meld
   - shadow
+summary: "Grant silhouette disguise meld (+1 SP withdraw), anti-divination obfuscation (+1 SP stun), or face-shrouding shadow (+1 SP swift demoralize)."
 ---
 
 You gain the following options:

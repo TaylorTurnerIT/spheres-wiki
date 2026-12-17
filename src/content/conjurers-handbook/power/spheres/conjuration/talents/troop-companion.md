@@ -3,6 +3,7 @@ id: "troop-companion"
 name: "Troop Companion"
 tier: advanced
 tags: ["form"]
+summary: "Grant the troop subtype to a Small/Medium companion dealing 1d6 + 1d6/3 HD troop damage with its attack reach and enhancement bonus."
 ---
 
 **Prerequisites:** Conjuration sphere.

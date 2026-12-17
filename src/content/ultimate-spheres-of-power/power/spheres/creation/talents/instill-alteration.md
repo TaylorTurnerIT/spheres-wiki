@@ -3,6 +3,7 @@ id: "instill-alteration"
 name: "Instill Alteration"
 tier: basic
 tags: ["instill"]
+summary: "Instills an alter effect into a small liquid container as an oil (standard action, minimum 1 SP cost), remaining potent until you rest to regain SP."
 ---
 
 As a standard action you may touch a small container of liquid and instill an alter effect inside it, which functions as an oil. Effects that do not cost a spell point have their cost increased to 1 spell point when used in this manner.

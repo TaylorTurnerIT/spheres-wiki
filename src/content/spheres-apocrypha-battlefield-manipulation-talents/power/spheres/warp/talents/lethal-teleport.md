@@ -3,6 +3,7 @@ id: "lethal-teleport"
 name: "Lethal Teleport"
 tier: advanced
 tags: []
+summary: "Teleport unwilling creatures into midair or solid objects with Unwilling Teleport, granting them a +4 bonus on their saving throw."
 ---
 
 **Prerequisites:** Warp sphere (Unwilling Teleport), caster level 5th.

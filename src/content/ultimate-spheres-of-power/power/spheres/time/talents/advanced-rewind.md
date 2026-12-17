@@ -3,6 +3,7 @@ id: "advanced-rewind"
 name: "Advanced Rewind"
 tier: advanced
 tags: []
+summary: "Spend 2 SP and succeed on a magic skill check with Age to remove a permanent or ongoing enchantment from a creature, object, or area (no artifacts)."
 ---
 
 **Prerequisites:** Time sphere (Age (time)), caster level 10th.

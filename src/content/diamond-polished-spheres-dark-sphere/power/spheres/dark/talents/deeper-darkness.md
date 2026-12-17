@@ -5,6 +5,7 @@ tier: basic
 tags:
   - darkness
   - shadow
+summary: "Add concealment/blind shadow (+1 SP), Clearsight, 1-step dampen light, light/fire extinguish (+1 SP dispel), or true darkness (+1 SP supernatural/sense-halving)."
 ---
 
 You gain the following options:

@@ -3,6 +3,7 @@ id: "reanimated-warriors"
 name: "Reanimated Warriors"
 tier: basic
 tags: ["dominion"]
+summary: "Grants one chosen combat talent, combat feat, or teamwork feat (swappable on rest; qualifies for feats) to controlled undead within dominion range."
 ---
 Choose a combat talent, combat feat, or teamwork feat you possess. Undead you reanimate and control gain the benefit of this talent or feat when they are within your dominion range. You cannot choose a feat that has another feat as a prerequisite nor feats that grant open-ended bonuses (such as Extra Combat Talent), but your undead do not otherwise need to meet the feat's prerequisites.
 

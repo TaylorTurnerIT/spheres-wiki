@@ -3,6 +3,7 @@ id: one-with-darkness
 name: One With Darkness
 tier: advanced
 tags: []
+summary: "Nullify alignment effects (+1 SP), force worst-case alignment, become your gloom (+1 SP), upgrade obfuscation (+1 SP 1-ft lead), or foil special senses."
 ---
 
 You gain the following options:

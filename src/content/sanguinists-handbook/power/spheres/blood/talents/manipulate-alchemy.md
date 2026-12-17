@@ -3,6 +3,7 @@ id: "manipulate-alchemy"
 name: "Manipulate Alchemy"
 tier: basic
 tags: ["quicken", "still"]
+summary: "Still: delay potion/poison/formulae (immediate) or slow poison/DC -2 (swift); Quicken: speed poison/DC +2, or expel it (immediate, MSC; Fort negates if unwilling)."
 ---
 
 This talent requires that the target be under the effects of your blood control and cannot be used as part of initiating blood control.

@@ -3,6 +3,7 @@ id: "mythbound-sustenance"
 name: "Mythbound Sustenance"
 tier: advanced
 tags: []
+summary: "Spend 3 extra SP with revitalize (duration reduced to 1 round/CL) to trigger cure or restore once/round when targets spend mythic power."
 ---
 
 **Prerequisites:** Life Sphere (Revitalize), caster level 10th

@@ -3,6 +3,7 @@ id: "invisibility"
 name: "Invisibility"
 tier: basic
 tags: ["glamer"]
+summary: "Hide small items with +1/2 CL Sleight of Hand as a trick, or turn a target invisible (+CL Stealth, 50% miss chance, +2 attack, hides aura, Perception to detect)."
 ---
 
 You may make things disappear. As a trick, you may add 1/2 your caster level to Sleight of Hand checks made to palm a small object or hide a light weapon

@@ -3,6 +3,7 @@ id: "deadly-vision"
 name: "Deadly Vision"
 tier: advanced
 tags: ["charm"]
+summary: "Spend 2 SP to project a deadly phantasm that forces a Will save to disbelieve, then a Fortitude save or die from fear."
 ---
 
 **Prerequisites:** Mind sphere, Vision, 10th CL or higher.

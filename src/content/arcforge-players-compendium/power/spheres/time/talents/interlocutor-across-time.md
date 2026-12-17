@@ -3,6 +3,7 @@ id: "interlocutor-across-time"
 name: "Interlocutor Across Time"
 tier: advanced
 tags: []
+summary: "Allow your cross-planar communication and non-teleportation abilities to send or receive across known alternate timelines and time periods."
 ---
 
 **Prerequisites:** Time sphere (Witness Across Time (advanced)), caster level 10th.

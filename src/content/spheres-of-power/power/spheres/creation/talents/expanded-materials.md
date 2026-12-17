@@ -3,6 +3,7 @@ id: "expanded-materials"
 name: "Expanded Materials"
 tier: basic
 tags: []
+summary: "Grants one selectable material group (Classic Substances, Acidic Creation, Gaseous Generation, or Plasma Production) for create and alter effects."
 ---
 
 When you take this talent, you may choose one of the following options. You may take this talent multiple times. Each time, choose another option you haven't taken yet.

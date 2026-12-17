@@ -3,6 +3,7 @@ id: "grace-of-the-sidhe"
 name: "Grace Of The Sidhe"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings for evasion (in light or no armor) or a 20% miss chance against ranged attacks after moving 20 feet (1 extra SP for all attacks)."
 ---
 
 You may activate the following abilities as fey-blessings:

@@ -3,6 +3,7 @@ id: "destructive-blast"
 name: "Destructive Blast"
 tier: base
 tags: []
+summary: "As a standard action, deliver an SR-subject melee or close ray touch attack for 1d6 bludgeoning per odd CL, or spend 1 SP for 1d6/CL (min 2d6)."
 ---
 
 As a standard action, you may deliver a burst of blunt magical force as a melee touch attack or a ranged touch attack within close range. A destructive blast is subject to spell resistance, and while it bypasses DR/magic, it does not automatically bypass other forms of damage reduction if it deals physical damage (bludgeoning, slashing, or piercing). A ranged destructive blast counts as a ray attack.

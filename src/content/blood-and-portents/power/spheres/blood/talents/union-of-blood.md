@@ -3,6 +3,7 @@ id: "union-of-blood"
 name: "Union Of Blood"
 tier: advanced
 tags: []
+summary: "Spend 10 minutes and 3 SP to permanently combine the current and max HP pools of two willing targets (+1/2 CL with Mass Blood Magic) until 0 HP or death."
 ---
 
 **Prerequisites:** Blood sphere, caster level 10th.

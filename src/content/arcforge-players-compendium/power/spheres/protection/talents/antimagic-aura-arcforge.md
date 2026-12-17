@@ -3,6 +3,7 @@ id: "antimagic-aura-arcforge"
 name: "Antimagic Aura [Arcforge Addendum]"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Spell Ward or Technological Suppression wards to block magic or tech without MSC/penetration checks, rolling MSC only vs. SR."
 ---
 
 **Prerequisites:** Protection sphere (Spell Ward (aegis, ward) or Technological Suppression (aegis, ward)), caster level 10th.

@@ -3,6 +3,7 @@ id: "mental-archive"
 name: "Mental Archive"
 tier: basic
 tags: ["cognition", "utility"]
+summary: "Archive up to mod+CL/2 sensory or written memories by concentrating for later recall, or spend 1 SP over 24 hours to make one permanent."
 ---
 
 You construct a magical mental system to perfectly memorize information. By concentrating as long it requires to perceive something (such as the duration of a speech or while reading a book), you can archive it. Once a memory is archived you can concentrate to remember it. This can allow you to notice new details by attempting Perception checks. This does not allow you to use senses or similar abilities that you did not use or possess at the time of memorization (such as a Divination sphere effect, or blindsight).

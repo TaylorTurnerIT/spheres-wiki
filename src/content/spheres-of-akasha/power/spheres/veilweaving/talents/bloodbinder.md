@@ -3,6 +3,7 @@ id: "bloodbinder"
 name: "Bloodbinder"
 tier: "advanced"
 tags: []
+summary: "Shape and bind Neck, Head, Headband, or Body veils in your Blood slot, taking damage equal to twice their invested essence each turn start and reallocation."
 ---
 
 **Prerequisites:** Caster level 12th, Bind Obscure Chakra, ability to bind Blood veils

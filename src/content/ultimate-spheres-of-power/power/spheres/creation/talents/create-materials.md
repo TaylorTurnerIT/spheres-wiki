@@ -3,6 +3,7 @@ id: "create-materials"
 name: "Create Materials"
 tier: advanced
 tags: []
+summary: "Spends 2 SP to instantaneously create permanent non-complex raw materials (or complex items with Fabricate), excluding gems and precious/rare metals."
 ---
 
 **Prerequisites:** Creation sphere (Lengthened Creation), caster level 10th.

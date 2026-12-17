@@ -3,6 +3,7 @@ id: "excise-triumph"
 name: "Excise Triumph"
 tier: advanced
 tags: ["curse", "word"]
+summary: "Force a target to roll a d16 instead of a d20 (threatening critical hits on 16) while you concentrate, or spend 1 SP for 1 min/CL without concentration."
 ---
 
 **Prerequisites:** Fate Sphere, caster level 5th

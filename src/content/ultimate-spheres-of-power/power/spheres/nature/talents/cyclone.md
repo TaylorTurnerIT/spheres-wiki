@@ -3,6 +3,7 @@ id: "cyclone"
 name: "Cyclone"
 tier: advanced
 tags: ["air", "geomancing"]
+summary: "Spend 2 SP to concentrate (or 1 extra SP for 1 round/CL) on a moving cyclone dealing 3d6 damage and suspending Medium or smaller targets (Reflex negates)."
 ---
 
 **Prerequisites:** Nature sphere (air) package, Manipulate Nature (geomancing), caster level 15th.

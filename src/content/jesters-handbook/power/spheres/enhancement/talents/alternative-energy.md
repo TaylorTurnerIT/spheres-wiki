@@ -3,6 +3,7 @@ id: "alternative-energy"
 name: "Alternative Energy"
 tier: advanced
 tags: []
+summary: "Allow Energy Enhancement on a weapon to deal sonic damage, or force damage starting at 10th caster level."
 ---
 
 **Prerequisites:** Enhancement sphere (Energy Enhancement (enhance)), caster level 5th.

@@ -3,6 +3,7 @@ id: "divine-relationships"
 name: "Divine Relationships"
 tier: basic
 tags: ["utility", "divine"]
+summary: "Divine creatures over 1-3 rounds to learn if they share a relationship, its category, and exact bond (Will negates exact bond; cannot detect legal ties)."
 ---
 
 You can determine whether or not two or more creatures have any sort of relationship. The amount of information gleaned depends on how long you study a particular area or set of subjects.

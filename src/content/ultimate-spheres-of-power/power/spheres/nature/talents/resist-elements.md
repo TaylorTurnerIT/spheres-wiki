@@ -3,6 +3,7 @@ id: "resist-elements"
 name: "Resist Elements"
 tier: basic
 tags: ["spirit"]
+summary: "Gain 10+CL energy resistance or 1+1/5 CL DR/adamantine for 1 round (swift/move), 1 round immediate (1 SP), or 1 minute/CL (1 SP); +1 extra SP to heal."
 ---
 
 As a swift or move action, you may grant yourself one of the following benefits for 1 round, depending on what packages you possess. You may spend a spell point to gain one of these benefits for 1 minute per caster level, or to gain it for one round as an immediate action.

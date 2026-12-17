@@ -3,6 +3,7 @@ id: "extreme-range"
 name: "Extreme Range"
 tier: advanced
 tags: []
+summary: "Extend blast range to 1,000 ft + 100 ft/CL; blasts beyond long range target only squares or large objects and take effect 1 round later."
 ---
 
 **Prerequisites:** Destruction sphere (Extended Range [range] x2), caster level 5th.

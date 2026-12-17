@@ -3,6 +3,7 @@ id: "arc-of-change"
 name: "Arc of Change"
 tier: advanced
 tags: ["utility"]
+summary: "Learn if a divined quality changed within 1 hr/CL (3 rounds: exact time), or spend 1 extra SP for 1 day/CL (1 year/CL at CL 10th)."
 ---
 
 **Prerequisites:** Divination Sphere, Time Sphere

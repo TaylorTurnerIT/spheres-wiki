@@ -3,6 +3,7 @@ id: "eternal-steel"
 name: "Eternal Steel"
 tier: advanced
 tags: ["geomancing", "metal", "plant"]
+summary: "Spend 3 SP as a standard action to permanently grant a metal creature or object regeneration 1 + 1/10 CL (acid/rust), making 0-HP Con-less targets helpless/broken."
 ---
 
 **Prerequisites:** Nature sphere (metal) package, (plant) package, Living Steel (advanced), caster level 8th.

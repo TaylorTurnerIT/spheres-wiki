@@ -3,6 +3,7 @@ id: "spell-mastery"
 name: "Spell Mastery"
 tier: basic
 tags: ["amp", "manipulation"]
+summary: "Gain 3 (amp) options: mark failed-save foes for cumulative -1 save penalties on repeats, spend 1 SP for SR penetration, or spend 1 SP for +2+1/10 CL MSD."
 ---
 You can empower and bolster your magic as you create it.
 

@@ -3,6 +3,7 @@ id: "totem-of-doom"
 name: "Totem Of Doom"
 tier: basic
 tags: ["totem"]
+summary: "Spend 1 SP to make enemies shaken (no save) while in the totem; taking this talent 2 or 3 times lets it escalate to frightened or panicked."
 ---
 
 You must spend a spell point to place a totem of doom. All enemies in the area become shaken (no save). This effect lasts as long as they remain within the totem's effect area. The effects of this totem are not cumulative with itself or other sources of fear.

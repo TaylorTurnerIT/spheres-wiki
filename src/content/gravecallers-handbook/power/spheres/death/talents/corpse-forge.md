@@ -4,6 +4,7 @@ name: "Corpse Forge"
 tier: advanced
 edition: "ultimate"
 tags: ["dominion"]
+summary: "Destroys 1 controlled undead in dominion range as a standard action to add its HD and hp to another (above 20 HD allowed, max 2x CL) until duration ends."
 ---
 **Prerequisites:** Death sphere (Corpse Manipulation), caster level 3rd.
 

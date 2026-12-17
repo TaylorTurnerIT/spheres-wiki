@@ -3,6 +3,7 @@ id: "shadow-double"
 name: "Shadow Double"
 tier: advanced
 tags: ["shadow"]
+summary: "Spend 3 SP as a standard action for 1 hour/CL to split off a full-stat, half-HP shadow double anywhere on your plane that shares your slots and SP."
 ---
 
 **Prerequisites:** Dark sphere (Animated Shadow (advanced, shadow), Shadow Lurk (shadow)), caster level 15th.

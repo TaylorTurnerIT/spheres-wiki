@@ -3,6 +3,7 @@ id: "divided-creation"
 name: "Divided Creation"
 tier: basic
 tags: ["mass"]
+summary: "Lets you create multiple objects of the same type or a multi-part object, drop multiple objects on targets, or bury foes under small objects."
 ---
 
 When creating an object, you may instead create multiple objects within range. Each created object must be of the same general type (suits of armor, wall sections, catapults, etc.), and the total size of all created objects cannot exceed your maximum creation size. Alternatively, you may create a single 'object' that would normally consist of a multitude of parts (i.e., if creating a tavern with this talent, it would appear with chairs, beds, barrels, etc.).

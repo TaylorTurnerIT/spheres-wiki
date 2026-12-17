@@ -3,6 +3,7 @@ id: "persistent-fog-cloud"
 name: "Persistent Fog Cloud"
 tier: advanced
 tags: ["water", "spirit"]
+summary: "Spend 2 extra SP when using Fog to make it permanent and movable at half speed while concentrating, immune to non-magical weather."
 ---
 
 **Prerequisites:** Nature sphere (water) package, Deep Nature, caster level 10th.

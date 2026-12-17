@@ -3,6 +3,7 @@ id: "radiation-blast"
 name: "Radiation Blast"
 tier: advanced
 tags: ["blast-type", "fire", "light"]
+summary: "Spend 2 extra SP for half fire, half untyped damage inflicting escalating radiation (Fort negates; Con drain/Str damage) and 1 min/CL irradiated squares."
 ---
 
 **Prerequisites:** Destruction sphere (any two (blast type) talents in the fire blast type group), caster level 5th.

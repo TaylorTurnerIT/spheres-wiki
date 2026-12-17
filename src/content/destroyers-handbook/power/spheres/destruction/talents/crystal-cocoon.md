@@ -3,6 +3,7 @@ id: "crystal-cocoon"
 name: "Crystal Cocoon"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP with Crystal Blast to encase failed-Reflex targets in sight- and effect-blocking crystal, rendering them helpless."
 ---
 
 **Prerequisites:** Destruction sphere, any two blast type talents in the crystal blast type group, CL 10th or higher.

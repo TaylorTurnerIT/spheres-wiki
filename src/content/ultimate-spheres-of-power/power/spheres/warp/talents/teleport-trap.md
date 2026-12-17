@@ -3,6 +3,7 @@ id: "teleport-trap"
 name: "Teleport Trap"
 tier: basic
 tags: []
+summary: "Set an active latent teleport trap on an adjacent square for 10 min/CL, with Mass Teleport (+1 SP) allowing multiple triggers."
 ---
 
 You may lay a teleport effect onto an adjacent, unoccupied 5-foot square. If you possess the Ranged Warp talent, you may place this effect anywhere within that range. This is a latent teleport effect, except it only activates when a creature steps onto the target square, and must target the triggering creature.

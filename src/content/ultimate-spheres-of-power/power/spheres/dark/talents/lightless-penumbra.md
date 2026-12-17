@@ -3,6 +3,7 @@ id: "lightless-penumbra"
 name: "Lightless Penumbra"
 tier: advanced
 tags: ["shadow"]
+summary: "Spend 1 additional SP to make shadowed mien opaque (even on shadowless foes), blocking daylight harm, adding +CL vs light/vision, and averting gaze."
 ---
 
 **Prerequisites:** Dark sphere (Shadowed Mien (shadow)), caster level 1st.

@@ -3,6 +3,7 @@ id: "witness-across-time"
 name: "Witness Across Time"
 tier: advanced
 tags: []
+summary: "Allow your cross-planar information-receiving talents and feats to observe known alternate timelines and different time periods."
 ---
 
 **Prerequisites:** Time sphere, caster level 10th.

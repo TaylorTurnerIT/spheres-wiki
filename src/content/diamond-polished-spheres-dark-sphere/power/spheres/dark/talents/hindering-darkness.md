@@ -5,6 +5,7 @@ tier: basic
 tags:
   - blot
   - shadow
+summary: "Add entangling difficult-terrain blot (Reflex; +1 SP Black Tentacles grapple), 5-ft entangling shadow anchor, or tripping blot (Reflex; +1 SP per 10 ft moved)."
 ---
 
 You gain the following options:

@@ -3,6 +3,7 @@ id: "bulwark-mana"
 name: Bulwark
 tier: basic
 tags: ["manipulation"]
+summary: "Spend 1 SP for 1+1/10 CL 1-min/CL barrier layers (magical or physical) forcing attackers or casters to pass a magic skill check vs. your MSD or fail."
 ---
 
 You can manipulate magic into a magical or physical barrier by spending a spell point. This barrier has 1 layer, plus 1 layer per 10 caster levels, the type of which can vary between each layer:

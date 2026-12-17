@@ -3,6 +3,7 @@ id: "spell-disruption"
 name: "Spell Disruption"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Blur to add a spell failure chance equal to its miss chance against spells and supernatural abilities matching its miss-chance scope."
 ---
 
 **Prerequisites:** Illusion sphere (Blur (glamer), Manipulate Aura (sensory, magic)), caster level 5th.

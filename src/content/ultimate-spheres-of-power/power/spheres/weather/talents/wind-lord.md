@@ -3,6 +3,7 @@ id: "wind-lord"
 name: "Wind Lord"
 tier: advanced
 tags: []
+summary: "Increase max Wind severity by 1, turn wind up to 90 degrees, and optionally shape an 80-foot calm eye with downdraft, updraft, or rotational wind patterns."
 ---
 
 **Prerequisites:** Weather sphere, caster level 1st.

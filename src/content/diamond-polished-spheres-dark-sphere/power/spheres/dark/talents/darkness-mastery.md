@@ -3,6 +3,7 @@ id: darkness-mastery
 name: Darkness Mastery
 tier: basic
 tags: []
+summary: "Add two same-tag options (+1 SP), enlarge gloom (+1 SP), apply a blot or darkness as a shadow (+1 SP for 1 rd/CL), or deliver cloak via weapon strike."
 ---
 
 You gain the following options:

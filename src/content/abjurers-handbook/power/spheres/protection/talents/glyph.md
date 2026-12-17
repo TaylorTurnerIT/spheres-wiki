@@ -4,6 +4,7 @@ name: "Glyph"
 tier: basic
 edition: "original"
 tags: []
+summary: "Spend 1 round/CL and 1 extra SP to set a 5-foot ward-triggering glyph lasting 1 hour/CL until triggered (active 1 round/CL), spotted/disabled at DC 25 + 1/2 CL."
 ---
 
 At the time of casting a ward you may choose to shape the ward into a glyph: a magical trap whose effects are not immediately active until triggered. A glyph is cast upon a 5 ft. by 5 ft. area and takes the form of a 6 inch tall symbol, faintly visible on a surface. The glyph lasts for 1 hour per caster level or until activated by a trigger specified by the caster at the time it is created. When activated, the glyph become the center point for the ward, and it performs its function for a number of rounds equal to your caster level, and then the ability ends. Once cast, the glyph can not be moved from its location, and any attempt to do so fails. Destroying the surface the glyph is on destroys it, but doesn't end the glyph effect once it has been triggered.

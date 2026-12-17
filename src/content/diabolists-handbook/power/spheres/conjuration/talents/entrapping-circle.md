@@ -3,6 +3,7 @@ id: "entrapping-circle"
 name: "Entrapping Circle"
 tier: advanced
 tags: []
+summary: "Spend 2 SP as a standard action to trap a callable creature within close range (Will negates), plus 1 additional SP to apply Diagram instantly."
 ---
 
 **Prerequisites:** Conjuration sphere (Call Planar Creature (advanced)).

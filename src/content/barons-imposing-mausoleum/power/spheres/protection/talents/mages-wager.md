@@ -3,6 +3,7 @@ id: "mages-wager"
 name: "Mage's Wager"
 tier: advanced
 tags: []
+summary: "Bind a glyph to willing game participants, triggering on outcomes with no saving throw allowed for participants and immunity for non-participants."
 ---
 
 **Prerequisites:** Protection Sphere (glyph, complex glyph (advanced)), caster level 10th

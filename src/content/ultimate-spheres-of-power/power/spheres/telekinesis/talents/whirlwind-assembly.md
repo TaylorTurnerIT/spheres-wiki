@@ -3,6 +3,7 @@ id: "whirlwind-assembly"
 name: "Whirlwind Assembly"
 tier: basic
 tags: []
+summary: "As a swift action, draw/stow up to two items, don/swap armor, call a visible light object within 20 ft + 5 ft/5 CL, or reload a ranged weapon."
 ---
 
 You can use your telekinesis to ready yourself for any given situation. You may perform any of the following actions as a swift action:

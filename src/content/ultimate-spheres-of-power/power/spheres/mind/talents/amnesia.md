@@ -3,6 +3,7 @@ id: "amnesia"
 name: "Amnesia"
 tier: basic
 tags: ["charm"]
+summary: "Erase memories of the last round (Will negates); greater erases 1 min/CL or one subject, and powerful erases up to 1 day/CL (Restore Senses/wish to cure)."
 ---
 
 You may reach into a subject's memory and remove information and awareness of people, places, things, or events.

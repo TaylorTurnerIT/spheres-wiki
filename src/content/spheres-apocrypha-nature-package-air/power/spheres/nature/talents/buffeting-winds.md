@@ -3,6 +3,7 @@ id: "buffeting-winds"
 name: "Buffeting Winds"
 tier: basic
 tags: ["air", "geomancing"]
+summary: "Spend 1 SP as an immediate action to gain +1+1/5 CL deflection AC vs. melee or 10%+10%/5 CL miss chance vs. ranged, plus 50% fortification for 1 round."
 ---
 
 *Requires air.*

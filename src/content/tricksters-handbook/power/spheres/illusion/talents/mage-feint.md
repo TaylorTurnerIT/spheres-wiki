@@ -3,6 +3,7 @@ id: "mage-feint"
 name: "Mage Feint"
 tier: basic
 tags: []
+summary: "Use tricks to aid another, force a Will save or lose Dex to AC as a feint, or trigger readied actions on a failed Will save; spend 1 SP for a swift action."
 ---
 
 As a trick you may aid another on any target within your illusion range with attack or defense.

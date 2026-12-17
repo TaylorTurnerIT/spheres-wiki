@@ -3,6 +3,7 @@ id: "eternal-steel"
 name: "Eternal Steel"
 tier: advanced
 tags: ["geomancing", "metal", "plant"]
+summary: "Spend 3 SP as a standard action to instantaneously grant a metal creature or object regeneration 1 + 1/10 CL (acid)."
 ---
 
 **Prerequisite:** Nature Sphere, Metal Geomancing, Plantlife Geomancing, Living Steel, 8th CL or higher.

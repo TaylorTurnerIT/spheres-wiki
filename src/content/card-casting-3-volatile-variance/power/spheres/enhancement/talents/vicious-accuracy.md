@@ -3,6 +3,7 @@ id: "vicious-accuracy"
 name: "Vicious Accuracy"
 tier: advanced
 tags: ["enhance"]
+summary: "Enhance a weapon so its attack rolls use a d24 instead of a d20 (d16 to d20, d24 to d30) without expanding its critical threat range."
 ---
 
 **Prerequisites:** Enhancement Sphere (Deadly Weapon), caster level 5th

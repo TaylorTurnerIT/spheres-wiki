@@ -3,6 +3,7 @@ id: "telekinetic-tools"
 name: "Telekinetic Tools"
 tier: basic
 tags: []
+summary: "Mimic tools, tie up grappled targets with telekinetic bonds (with Telekinetic Maneuver), or make Bludgeon attacks with pure telekinetic force up to your size limit."
 ---
 
 You may use your telekinesis to mimic simple tools, such as shovels, hammers, or scissors by using your telekinesis as if manipulating an item of the appropriate size.

@@ -3,6 +3,7 @@ id: "contamination-lord"
 name: "Contamination Lord"
 tier: advanced
 tags: []
+summary: "In Fallout 4+ with Wind 4+, bypass poison, ability damage, and ability drain immunities, dealing 1d8 fire per prevented Str/Con point if scores are absent."
 ---
 
 **Prerequisites:** Destruction sphere, Weather sphere (Radiation Lord), caster level 10th.

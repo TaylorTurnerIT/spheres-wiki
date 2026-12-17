@@ -3,6 +3,7 @@ id: "gravity-manipulation"
 name: "Gravity Manipulation"
 tier: advanced
 tags: []
+summary: "Spend 2 SP with Gravity Shift to create or alter no gravity or objective gravity areas (Reflex to grab an adjacent surface)."
 ---
 
 **Prerequisites:** Telekinesis Sphere, Gravity Shift, 15th CL or higher.

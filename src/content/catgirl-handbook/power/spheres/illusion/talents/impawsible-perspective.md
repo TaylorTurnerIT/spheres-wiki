@@ -3,6 +3,7 @@ id: "impawsible-perspective"
 name: "Impawsible Perspective"
 tier: advanced
 tags: []
+summary: "Prevent informed allies from getting auto-saves to disbelieve your illusions, and reduce auto-disbelief effects like true seeing to a single Will save."
 ---
 
 Whenever you create an illusion, you may empower it to be incredibly difficult to perceive and disbelieve.

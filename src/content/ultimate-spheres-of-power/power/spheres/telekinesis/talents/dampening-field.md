@@ -3,6 +3,7 @@ id: "dampening-field"
 name: "Dampening Field"
 tier: basic
 tags: []
+summary: "Grant lifted objects +1 (+1 per 5 CL) hardness/deflection AC and no bludgeon self-damage, or grant lifted creatures DR/piercing equal to half CL."
 ---
 
 You may use your telekinetic force to protect and stabilize creatures and objects that you are lifting.

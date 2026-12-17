@@ -3,6 +3,7 @@ id: "segmented-warp"
 name: "Segmented Warp"
 tier: basic
 tags: []
+summary: "Spend 1 SP to split your self-teleport into two teleports totaling your max range, taking one remaining action between them."
 ---
 
 You may spend a spell point to split a teleport in two. You cast a single teleport on yourself and pay any spell point costs once, but may teleport yourself twice in quick succession.

@@ -3,6 +3,7 @@ id: "cardiovascular-mastery"
 name: "Cardiovascular Mastery"
 tier: basic
 tags: ["quicken", "still"]
+summary: "Spend 1 SP (immediate) for Diehard via 1 bleed; Quicken: convert healing to 1-min temp HP; Still (1 SP): paralyze and appear dead (Fort ends)."
 ---
 
 Creatures under your control have the rhythm of their hearts closely monitored and controlled.

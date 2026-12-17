@@ -3,6 +3,7 @@ id: "existential-crisis"
 name: "Existential Crisis"
 tier: advanced
 tags: []
+summary: "Force a Will save (DC 10 + prevented damage) when your nonlethal spell/sphere damage is reduced or prevented, stunning for 1 round (bypasses immunity)."
 ---
 
 **Prerequisites:** Illusionary Touch (twice), 5th CL or higher.

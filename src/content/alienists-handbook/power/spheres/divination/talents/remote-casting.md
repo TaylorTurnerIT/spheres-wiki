@@ -3,6 +3,7 @@ id: "remote-casting"
 name: "Remote Casting"
 tier: advanced
 tags: ["divine"]
+summary: "Spend 1 SP (plus the effect's SP) to cast one magic sphere effect from your Viewing or Scrying sensor's position, ending the sensor afterward."
 ---
 **Prerequisites:** Divination sphere (Viewing (divine)), caster level 5th.
 

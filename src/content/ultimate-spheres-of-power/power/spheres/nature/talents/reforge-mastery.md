@@ -3,6 +3,7 @@ id: "reforge-mastery"
 name: "Reforge Mastery"
 tier: basic
 tags: ["metal", "geomancing"]
+summary: "Concentrate to apply Reforge to attended objects: alter weapon crit range or reach, or chill/heat metal (requires water or fire package)."
 ---
 
 As a concentration effect, you may use a limited form of Reforge that can even affect attended objects. When targeting an attended object, you may apply one of the following effects.

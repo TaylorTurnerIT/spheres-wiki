@@ -3,6 +3,7 @@ id: "penetrating-totems"
 name: "Penetrating Totems"
 tier: advanced
 tags: []
+summary: "Allow your totems to expand through barriers without line of effect, cutting harmlessly through intervening objects and creatures."
 ---
 **Prerequisites:** War sphere, caster level 5th.
 

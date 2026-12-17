@@ -3,6 +3,7 @@ id: "sensitive-divinations"
 name: "Sensitive Divinations"
 tier: advanced
 tags: []
+summary: "Detect lingering magic and alternate divination auras for up to 1 day/CL regardless of original aura strength."
 ---
 **Prerequisites:** Divination sphere, caster level 1st.
 

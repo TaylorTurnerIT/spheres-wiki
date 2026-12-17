@@ -3,6 +3,7 @@ id: "heart-of-hope-and-fear"
 name: "Heart of Hope and Fear"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Normalize to roll 2d12 (hope and fear), granting 1 + 1/5 CL Reliance Points if hope wins or Folly Points if fear wins."
 ---
 
 **Prerequisites:** Enhancement sphere (normalize), Fate sphere (hold on hope)

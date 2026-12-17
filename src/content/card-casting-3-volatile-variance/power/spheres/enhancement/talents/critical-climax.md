@@ -3,6 +3,7 @@ id: "critical-climax"
 name: "Critical Climax"
 tier: advanced
 tags: []
+summary: "Cause confirmed critical hits by an enhanced creature or weapon to apply a drawn or rolled Critical Hit Deck/Table effect."
 ---
 
 **Prerequisites:** Enhancement Sphere (Deadly Weapon), caster level 5th

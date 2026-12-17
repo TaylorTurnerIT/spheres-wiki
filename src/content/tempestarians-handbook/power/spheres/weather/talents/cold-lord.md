@@ -3,6 +3,7 @@ id: "cold-lord"
 name: "Cold Lord"
 tier: advanced
 tags: []
+summary: "Increase the maximum Cold severity you can create or alter by 1 and optionally exclude an 80-foot-diameter central area from the temperature change."
 ---
 
 **Prerequisites:** Weather sphere

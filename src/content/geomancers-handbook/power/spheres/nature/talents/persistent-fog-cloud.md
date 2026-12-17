@@ -3,6 +3,7 @@ id: "persistent-fog-cloud"
 name: "Persistent Fog Cloud"
 tier: advanced
 tags: ["spirit", "water"]
+summary: "Spend 2 extra SP when using Fog to make it permanent and movable at half speed while concentrating, immune to non-magical weather."
 ---
 
 **Prerequisites:** Nature sphere, Water Geomancing, Lingering Nature, 10th CL or higher.

@@ -3,6 +3,7 @@ id: "discern-alien-cognition"
 name: "Discern Alien Cognition"
 tier: advanced
 tags: []
+summary: "Spend 1 SP to make a Mind sphere effect ignore racial or subtype immunities to fear, sleep, paralysis, and mind-affecting effects (not type immunities)."
 ---
 **Prerequisite:** Mind sphere.
 

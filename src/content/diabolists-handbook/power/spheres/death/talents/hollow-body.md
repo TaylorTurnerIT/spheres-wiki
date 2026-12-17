@@ -3,6 +3,7 @@ id: "hollow-body"
 name: "Hollow Body"
 tier: advanced
 tags: []
+summary: "Leaves Death-slain foes alive as soulless catatonic bodies treated as willing for possession and functioning like living zombies (or reanimatable with Life sphere)."
 ---
 
 **Prerequisites:** Death sphere.

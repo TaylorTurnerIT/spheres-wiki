@@ -4,6 +4,7 @@ name: Distorting Darkness
 tier: basic
 tags:
   - darkness
+summary: "Make a gloom one-way opaque, or disorient creatures to move in random d8 directions (Will negates; +1 SP to pick direction, +2 SP total to pick targets)."
 ---
 
 You gain the following options:

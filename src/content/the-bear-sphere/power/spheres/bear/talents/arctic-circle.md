@@ -3,6 +3,7 @@ id: "arctic-circle"
 name: "Arctic Circle"
 tier: advanced
 tags: []
+summary: "Spend 2 SP instead of 1 on Antarctic Circle to attract or summon a black (10th CL), grizzly (15th CL), or dire (20th CL) bear troop for 1 min/CL."
 ---
 
 **Prerequisites:** Bear sphere, Antarctic Circle, 10th caster  level or higher.

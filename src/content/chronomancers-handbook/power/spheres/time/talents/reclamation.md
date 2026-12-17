@@ -3,6 +3,7 @@ id: "reclamation"
 name: "Reclamation"
 tier: advanced
 tags: ["time"]
+summary: "Spend 5 SP at the ejection site to free a target from Improved Eject, imprisonment, or maze, or to instantly dispel any ongoing Time sphere effect."
 ---
 
 **Prerequisites:** Time sphere, Eject, 17th CL 17th or higher.

@@ -3,6 +3,7 @@ id: "bear-arms"
 name: "Bear Arms"
 tier: basic
 tags: ["bearacteristic"]
+summary: "Replace up to two hands with 1d6 (+1 die size per 5 CL) bite attacks until turn end as a swift action (1 SP: bear spirit duration), stacking with polymorph."
 ---
 
 As a swift action, you may grow up to two bite attacks in place of up to two hands you possess, one per hand, until the end of your turn. This is a polymorph effect, but can be added on top of other polymorph effects and does not override them.

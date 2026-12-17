@@ -3,6 +3,7 @@ id: "crown-of-the-courts"
 name: "Crown of the Courts"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Crowns you with court authority, barring aligned fey from attacking you for 1 minute (Will negates) and shaking non-aligned fey within 30 feet."
 ---
 
 You don a crown representing a chosen court, usually seelie or unseelie (though others may be available depending on setting), gaining an aura of authority over the fey. The fey-blessing gains the descriptor matching the chosen court. The crown is weightless and has hardness 5 and 5 hit points per caster level. If the crown is destroyed, this fey-blessing ends immediately. If the crown is not in your possession at the end of your turn, you lose the benefits of this fey-blessing until it returns to your possession. You can summon it to yourself as a move action as long as you have line of sight it it. You may only have one crown active at a time; activating this ability again automatically ends any previous instances.

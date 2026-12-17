@@ -3,6 +3,7 @@ id: "flash-of-arcana"
 name: "Flash of Arcana"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP to cast a manipulation effect as an immediate action, reducing its duration to 1 unextendable round."
 ---
 
 **Prerequisites:** Mana Sphere

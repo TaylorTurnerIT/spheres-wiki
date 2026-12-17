@@ -3,6 +3,7 @@ id: "penetrating-divination"
 name: "Penetrating Divination"
 tier: advanced
 tags: []
+summary: "Allow divine and sense abilities to penetrate 15 ft wood/dirt, 5 ft stone, 6 in metal, or 1/2 in lead (doubled if taken twice)."
 ---
 
 **Prerequisites:** Divination sphere, caster level 1st.

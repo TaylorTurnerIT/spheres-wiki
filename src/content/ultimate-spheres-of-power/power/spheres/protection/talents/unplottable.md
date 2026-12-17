@@ -3,6 +3,7 @@ id: "unplottable"
 name: "Unplottable"
 tier: advanced
 tags: ["aegis"]
+summary: "Grant an aegis making the target undetectable by all divination magic (including scrying, detect spells, and miracle/wish information-gathering)."
 ---
 
 **Prerequisites:** Protection sphere (Resistance (aegis)), caster level 15th.

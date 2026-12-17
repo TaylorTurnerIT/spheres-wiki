@@ -3,6 +3,7 @@ id: "instant-burial"
 name: "Instant Burial"
 tier: basic
 tags: ["geomancing"]
+summary: "Spend 1 SP (standard action, or immediate when a creature dies) to encase a corpse or willing target in a coffin and bury, sink, cremate, or (with Death) delay-reanimate it."
 ---
 
 As a standard action or immediate action whenever a creature within range of your geomancing would die, you may spend a spell point to create a coffin around a dead body or willing creature. The coffin is up to 1 inch thick per caster level on all sides and can be made of either stone (if you possess the earth package), iron (if you possess the metal package), wood (if you possess the plant package), or ice (if you possess the water package). You may choose whether the coffin is solid or has holes, openings, or lids.

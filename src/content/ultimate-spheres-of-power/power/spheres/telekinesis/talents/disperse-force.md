@@ -3,6 +3,7 @@ id: "disperse-force"
 name: "Disperse Force"
 tier: advanced
 tags: []
+summary: "Spend 2 SP as an immediate action when taking physical, energy, or environmental damage to negate it."
 ---
 
 **Prerequisites:** Telekinesis sphere (Quick Reactions, Telekinetic Push), caster level 10th.

@@ -3,6 +3,7 @@ id: "portal-security"
 name: "Portal Security"
 tier: advanced
 tags: ["space"]
+summary: "Add Illusion glamor (1 SP), Protection entry filters (1 SP), or Divination surveillance (2 SP) to your portals or beaten MSD portals."
 ---
 
 **Prerequisites:** Warp sphere, caster level 5th.

@@ -3,6 +3,7 @@ id: "freezing-blast"
 name: "Freezing Blast"
 tier: basic
 tags: ["blast-type", "cold"]
+summary: "Deal cold damage and inflict bludgeoning and cold weakness equal to 1/2 the number of damage dice for 1d4 rounds (Fortitude negates)."
 ---
 
 Your destructive blast deals cold damage. Any creature struck by the attack or that failed their Reflex saving throw (if one was required) must succeed at a Fortitude save or gain bludgeoning and cold weakness equal to 1/2 the number of damage dice of the destructive blast for 1d4 rounds.

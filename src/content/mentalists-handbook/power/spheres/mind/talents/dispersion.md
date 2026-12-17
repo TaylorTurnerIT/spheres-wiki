@@ -3,6 +3,7 @@ id: "dispersion"
 name: "Dispersion"
 tier: basic
 tags: ["cloud"]
+summary: "Boost Disguise/Perception DCs by 1+CL/2 and allow hiding in plain sight for CL hrs; greater makes observers forget, powerful forces Will saves to interact."
 ---
 
 You imbue a creature or object with a field of refracting cogitative energy that makes it difficult to focus on what or where the field masks.

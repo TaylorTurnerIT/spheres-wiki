@@ -3,6 +3,7 @@ id: "portal-network"
 name: "Portal Network"
 tier: advanced
 tags: []
+summary: "Redirect creatures entering your portal to any other existing portal you created (or let them choose), and sense all portal entries."
 ---
 
 **Prerequisites:** Warp sphere (Enduring Portal, Mass Teleport [mass], Portal (advanced), Teleport Beacon (space), Unwilling Teleport, Wormhole (space)), caster level 15th.

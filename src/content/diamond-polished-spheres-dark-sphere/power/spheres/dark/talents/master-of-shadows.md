@@ -4,6 +4,7 @@ name: Master Of Shadows
 tier: advanced
 tags:
   - shadow
+summary: "Gain 2 attacking shadow limbs (+1 SP), affect shadowless targets, wear items in shadow stash with free retrieval, or spend +2 SP for 50-mph Shadow Walk."
 ---
 
 You gain the following options:

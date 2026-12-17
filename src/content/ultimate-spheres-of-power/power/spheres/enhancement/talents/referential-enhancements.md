@@ -3,6 +3,7 @@ id: "referential-enhancements"
 name: "Referential Enhancements"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP with Mass Enhancement to affect a 30-ft. burst for days/CL, affecting valid targets inside and excluding targets by visible/audible criteria."
 ---
 
 **Prerequisites:** Enhancement sphere (Deep Enhancement, Mass Enhancement [mass]), caster level 15th.

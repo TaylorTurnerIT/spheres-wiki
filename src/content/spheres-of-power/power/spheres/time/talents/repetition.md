@@ -3,6 +3,7 @@ id: "repetition"
 name: "Repetition"
 tier: basic
 tags: ["time"]
+summary: "Spend 1 SP (swift action if self-only without Group Time) to let a target take 20 on a Strength or Dexterity skill check taking 1 round or less."
 ---
 
 You may spend a spell point to momentarily extend time for a target, allowing them to take extra care when performing an action. This allows the target to take 20 on a Strength or Dexterity-based skill check without increasing the time required to perform the action, even if stress or distractions would normally prevent the target from taking 10 or taking 20.

@@ -3,6 +3,7 @@ id: "planar-creature"
 name: "Planar Creature"
 tier: basic
 tags: ["type"]
+summary: "Choose anarchic, axiomatic, celestial, or fiendish and gain 2 of its 4 DR, energy/save, or aligned-attack traits; take twice for all 4."
 ---
 
 Your Conjuration companion is strongly tied to the alignment planes. Choose one of the following alignment groups. Your companion gains two of the options listed under than alignment group. Taking this talent a second time grants the remaining two options under that alignment.

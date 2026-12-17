@@ -3,6 +3,7 @@ id: "subtle"
 name: "Subtle"
 tier: advanced
 tags: ["aegis"]
+summary: "Grant an aegis hiding the bearer from magic triggers, category-based abilities, and ally/enemy-discerning effects (unaffected or treated as an ally)."
 ---
 
 **Prerequisites:** Protection sphere, caster level 5th.

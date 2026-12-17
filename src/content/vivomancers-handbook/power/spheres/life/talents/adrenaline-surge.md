@@ -3,6 +3,7 @@ id: "adrenaline-surge"
 name: "Adrenaline Surge"
 tier: basic
 tags: []
+summary: "Spend 1 SP when using a Life ability on another ally to let them attack, move, draw, stand, or Escape Artist as an immediate action (2 SP for multiple allies)."
 ---
 
 When you use a Life sphere talent or ability on an ally other than yourself, you may spend one spell point to also give them an adrenaline surge. The ally may do one of the following as an immediate action:

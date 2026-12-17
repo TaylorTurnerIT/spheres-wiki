@@ -3,6 +3,7 @@ id: "autopilot"
 name: "Autopilot"
 tier: advanced
 tags: ["program"]
+summary: "Forces a mech or vehicle host to take a move or standard action (full-round with 2 sprites); a controller gets a Reflex save to negate."
 ---
 
 **Prerequisite:** Technomancy Sphere, 10th caster level or higher

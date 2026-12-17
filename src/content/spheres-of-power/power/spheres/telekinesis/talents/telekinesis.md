@@ -3,6 +3,7 @@ id: "telekinesis"
 name: "Telekinesis"
 tier: base
 tags: []
+summary: "Lift and move an unattended object or willing creature in close range (unwilling for 1 SP, Will negates), bludgeon, or catch projectiles."
 ---
 
 As a standard action you can use telekinesis to lift one unattended object or willing creature within Close range and move it up to 20 ft, + 5 ft per 5 caster levels. The object levitates as long as you concentrate, have line of sight, and the object remains within Close range.

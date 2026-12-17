@@ -3,6 +3,7 @@ id: "primordial-branches"
 name: "Primordial Branches"
 tier: basic
 tags: ["plant", "geomancing"]
+summary: "Enhance Pummel branches based on your packages: longer reach/Dex, fast healing, catching fire, metal hardness/DR bypass, movement/grapple, or maneuvers."
 ---
 
 When you use the Pummel geomancing ability, you can add one of the following additional effects depending on what other packages you possess.

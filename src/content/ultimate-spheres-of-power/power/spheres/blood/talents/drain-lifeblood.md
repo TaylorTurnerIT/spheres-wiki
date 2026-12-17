@@ -3,6 +3,7 @@ id: "drain-lifeblood"
 name: "Drain Lifeblood"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Bleed to inflict 1 point of Constitution bleed instead of HP bleed damage (not increased by Hemorrhage)."
 ---
 
 **Prerequisites:** Blood sphere, caster level 1st.

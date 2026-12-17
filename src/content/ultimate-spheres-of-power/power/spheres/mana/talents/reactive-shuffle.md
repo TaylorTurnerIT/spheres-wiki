@@ -3,6 +3,7 @@ id: "reactive-shuffle"
 name: "Reactive Shuffle"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP to use Shuffle as an immediate action with a fixed 1-round duration (cannot concentrate)."
 ---
 
 **Requirements:** Mana sphere, caster level 7th.

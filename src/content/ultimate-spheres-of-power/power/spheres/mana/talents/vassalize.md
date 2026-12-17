@@ -3,6 +3,7 @@ id: "vassalize"
 name: "Vassalize"
 tier: advanced
 tags: []
+summary: "With Flow active, force a Will save to make the recipient pay your SP costs, dealing casting-mod ability damage for any shortfall you must cover."
 ---
 
 **Prerequisites:** Mana sphere (Flow (manabond)), caster level 7th.

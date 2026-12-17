@@ -3,6 +3,7 @@ id: "antimagic-aegis"
 name: "Antimagic Aegis"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP when combining Magic Sink and Spell Ward to keep the target's aegises and enhancements active inside antimagic."
 ---
 
 **Prerequisites:** Enhancement sphere (Magic Sink (enhance)), Protection sphere (Spell Ward (aegis, ward)), caster level 1st.

@@ -3,6 +3,7 @@ id: "store-structure"
 name: "Store Structure"
 tier: advanced
 tags: []
+summary: "Spend 1 SP to store touched objects up to Medium (+1 size at CL 5/10/15/20) in extradimensional storage without counting against weight."
 ---
 
 **Prerequisites:** Warp sphere (Extradimensional Storage (space)), caster level 1st.

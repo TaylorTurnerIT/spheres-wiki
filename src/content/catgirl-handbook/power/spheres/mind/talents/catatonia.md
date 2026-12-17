@@ -3,6 +3,7 @@ id: "catatonia"
 name: "Catatonia"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on a powerful Sleep charm to make it permanent with disadvantage (no +4) on wake saves, or only 1 wake save per 24 hours at CL 15+."
 ---
 
 You wrap the weary kittens in a soft and warm blanket so they might drift off to sleep.

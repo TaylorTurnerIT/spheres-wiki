@@ -3,6 +3,7 @@ id: "instill-glamer"
 name: "Instill Glamer"
 tier: basic
 tags: ["instill"]
+summary: "Touch liquid or food as a standard action to instill a non-concentration glamer (or trick for 1 extra SP) as a potion/oil lasting until you rest."
 ---
 
 As a standard action you may touch a small container of liquid and instill a glamer inside it, which functions as a potion or oil. The glamer cannot have a duration of concentration, and cannot be augmented by Committed Deception. You must spend an additional spell point to instill a trick.

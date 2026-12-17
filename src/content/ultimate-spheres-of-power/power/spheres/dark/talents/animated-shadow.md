@@ -3,6 +3,7 @@ id: "animated-shadow"
 name: "Animated Shadow"
 tier: advanced
 tags: ["shadow"]
+summary: "Spend 1 SP to animate your shadow for 1 hour/CL as two 10-foot-reach arms using your stats to wield weapons, items, and skills without extra attacks or actions."
 ---
 
 **Prerequisites:** Dark sphere (Shadow Lurk (shadow)), caster level 5th.

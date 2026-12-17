@@ -3,6 +3,7 @@ id: "greater-curse"
 name: "Greater Curse"
 tier: advanced
 tags: []
+summary: "Increases Curse removal DC by +5 and unlocks stronger curses including aging, daybane, dayblind, famine, truth-telling, insanity, lycanthropy, and unluck."
 ---
 
 **Prerequisites:** Death sphere (Curse (ghost strike)), caster level 15th.

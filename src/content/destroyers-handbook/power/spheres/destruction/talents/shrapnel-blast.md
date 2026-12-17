@@ -3,6 +3,7 @@ id: "shrapnel-blast"
 name: "Shrapnel Blast"
 tier: basic
 tags: ["blast-type"]
+summary: "Deal slashing d4s (ignores SR and antimagic) and inflict bleed equal to the number of damage dice rolled; blades vanish after 1 minute."
 ---
 
 Your destructive blast becomes a stream of jagged blades, dealing slashing damage, and using d4s for damage dice instead of d6s. Any creature damaged by the attack suffers bleed damage equal to the number of damage die rolled.

@@ -3,6 +3,7 @@ id: "make-whole"
 name: "Make Whole"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP with restore soul to heal/regrow organs, limbs, and senses (2d10 rds) and remove 1 permanent negative level (all at CL 15; +1 SP for wish/miracle)."
 ---
 
 **Prerequisites:** Life sphere (Break Enchantment, Restore Senses (cure), Restore Spirit (cure)), caster level 10th.

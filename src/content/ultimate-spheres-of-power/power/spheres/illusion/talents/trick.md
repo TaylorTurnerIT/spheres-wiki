@@ -3,6 +3,7 @@ id: "trick"
 name: "Trick"
 tier: base
 tags: []
+summary: "Create obviously fake 1 min/CL minor figments as a standard action, or apply minor cosmetic glamers to objects or creatures up to your maximum size."
 ---
 
 As a standard action, you may create small, simple illusions called tricks. Unless otherwise stated, a trick persists for 1 minute per level or until dismissed.

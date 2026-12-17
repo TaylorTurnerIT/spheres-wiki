@@ -3,6 +3,7 @@ id: "impact-burst"
 name: "Impact Burst"
 tier: advanced
 tags: []
+summary: "Spend 1 SP when Energy Strike deals at least 2 dice to halve its blast dice and unleash an area blast shape with the removed dice."
 ---
 
 **Prerequisites:** Destruction Sphere (Energy Strike, any (blast shape) talent which can target an area)

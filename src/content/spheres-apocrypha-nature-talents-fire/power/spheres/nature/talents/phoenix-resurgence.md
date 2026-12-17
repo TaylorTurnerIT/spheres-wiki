@@ -3,6 +3,7 @@ id: "phoenix-resurgence"
 name: "Phoenix Resurgence"
 tier: advanced
 tags: ["fire", "spirit"]
+summary: "Spend 3 SP as an immediate action when disabled or dying to explode for 1d6 fire/CL in 10+5 ft./5 CL and revive next round at 0 HP plus CL temp HP for 1 hour."
 ---
 
 **Prerequisites:** Nature Sphere, Feed on Flames, Fire Wielder, Wreath of Flames, 1st CL or higher.

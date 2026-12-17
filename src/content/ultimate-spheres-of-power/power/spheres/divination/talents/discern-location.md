@@ -3,6 +3,7 @@ id: "discern-location"
 name: "Discern Location"
 tier: advanced
 tags: ["utility", "divine"]
+summary: "Spend 3 SP to learn the exact location and plane of a seen creature or touched object at any range, blocked only by mind blank, Unplottable, or deities."
 ---
 
 **Prerequisites:** Divination sphere (Dowsing (divine), Greater Divine [range]), caster level 15th.

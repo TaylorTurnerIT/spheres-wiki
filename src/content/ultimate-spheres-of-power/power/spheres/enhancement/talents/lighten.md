@@ -3,6 +3,7 @@ id: "lighten"
 name: "Lighten"
 tier: basic
 tags: ["enhance"]
+summary: "Spend 1 SP to halve weight, make weightless, or float targets at 20 ft./round, affecting effective size, armor penalties, CMD, and attack stability."
 ---
 
 You may spend a spell point to enhance an item or creature, reducing its weight or even making it weightless. The maximum sized object you can affect is given on Table: Lighten Object.

@@ -3,6 +3,7 @@ id: "layered-glyph"
 name: "Layered Glyph"
 tier: advanced
 tags: []
+summary: "Place up to 2 + 1/5 CL glyphs in the same location in one casting by paying all SP costs, though at most one may activate per turn."
 ---
 
 **Prerequisites:** Protection sphere (glyph)

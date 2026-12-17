@@ -3,6 +3,7 @@ id: "unseelie-aura"
 name: "Unseelie Aura"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to shake hostile creatures entering within 30 feet (Will negates) or strip shaken or worse foes in 30 feet of teamwork and flanking."
 ---
 
 You may activate the following abilities as fey-blessings:

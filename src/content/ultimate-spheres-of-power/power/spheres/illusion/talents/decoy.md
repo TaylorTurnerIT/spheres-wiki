@@ -3,6 +3,7 @@ id: "decoy"
 name: "Decoy"
 tier: basic
 tags: ["glamer"]
+summary: "Create a coaxing or defensive decoy (50% miss chance, 1 rd/2 CL) as a trick, or surround a target with 2 + 1/3 CL defensive decoys as a glamer."
 ---
 
 As a trick you may create an illusionary creature in the same square as a real creature, called a decoy. A decoy may perform any of the following actions.

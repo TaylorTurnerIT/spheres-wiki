@@ -3,6 +3,7 @@ id: "empathic-healing"
 name: "Empathic Healing"
 tier: basic
 tags: []
+summary: "Reduce a Life effect's SP cost by 1 (min 0) by taking the removed conditions, ability damage/drain, or negative levels yourself."
 ---
 
 You may restore others by taking on their injuries yourself. Doing so reduces the cost of the Life sphere effect by 1 spell point to a minimum of 0 spell points.

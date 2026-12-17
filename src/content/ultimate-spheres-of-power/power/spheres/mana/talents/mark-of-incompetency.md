@@ -3,6 +3,7 @@ id: "mark-of-incompetency"
 name: "Mark Of Incompetency"
 tier: advanced
 tags: ["expunge"]
+summary: "Spend 1 SP to impose 1 (+1 per 5 CL beyond 1st) listed casting drawbacks on a target for 24 hours without granting bonus SP (Will negates)."
 ---
 
 **Requirements:** Mana sphere (Mark Of Instability), caster level 1st.

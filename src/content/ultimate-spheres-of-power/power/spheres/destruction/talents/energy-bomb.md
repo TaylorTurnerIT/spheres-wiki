@@ -3,6 +3,7 @@ id: "energy-bomb"
 name: "Energy Bomb"
 tier: basic
 tags: ["blast-shape", "instill"]
+summary: "Spend 1 SP as a standard action to instill a blast (no Gather Energy) in liquid (splash weapon) or food (when consumed), lasting until rest."
 ---
 
 As a standard action, you may touch a small container of liquid and spend a spell point to instill a destructive blast inside it. As a standard action, this can be primed and thrown as a splash weapon. A direct hit deals the destructive blast's damage to the target and damage equal to the minimum blast damage is dealt in a 5-foot splash radius. Any creature taking damage from either the direct hit or the splash must save against any additional effects of the blast type.

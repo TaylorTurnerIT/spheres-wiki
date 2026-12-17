@@ -3,6 +3,7 @@ id: "earth-mastery"
 name: "Earth Mastery"
 tier: basic
 tags: ["earth", "geomancing"]
+summary: "Increase Bury and Tremor radius by 5 ft./5 CL, and gain Unearth (push buried targets) and Sandstone (1 SP to turn dirt/sand to stone or encase targets)."
 ---
 
 Increase the maximum radius of your Bury and Tremor by an additional 5 feet per 5 caster levels. Additionally, you gain the following geomancing abilities:

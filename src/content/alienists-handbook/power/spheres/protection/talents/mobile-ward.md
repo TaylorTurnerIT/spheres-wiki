@@ -3,6 +3,7 @@ id: "mobile-ward"
 name: "Mobile Ward"
 tier: advanced
 tags: []
+summary: "Move any ward you cast to remain centered on you as you move, though forcing a ward against repelled creatures ends it (incompatible with Permanent Ward)."
 ---
 **Prerequisites:** Protection sphere, caster level 5th.
 

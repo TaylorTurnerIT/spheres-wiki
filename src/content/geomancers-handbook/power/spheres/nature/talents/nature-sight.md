@@ -3,6 +3,7 @@ id: "nature-sight"
 name: "Nature Sight"
 tier: basic
 tags: ["spirit"]
+summary: "Concentrate to gain a close-range package sense (cloudsight, earthsight, firesight, metalsight, plantsight, or watersense) ignoring concealment."
 ---
 
 As a concentration effect, you gain an extraordinary sense depending on geomancing packages you possess. Those with air geomancing gain cloudsight, earth geomancers gain earthsight, fire geomancers gain firesight, metal geomancers gain metalsight, plant geomancers gain plantsight, and water geomancers gain watersense, each with a range of close (25 ft. + 5 ft. per 2 caster levels). Those with the nature spirit drawback may choose any singular extraordinary sense listed here each time they use this talent.

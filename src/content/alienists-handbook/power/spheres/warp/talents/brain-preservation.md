@@ -3,6 +3,7 @@ id: "brain-preservation"
 name: "Brain Preservation"
 tier: advanced
 tags: []
+summary: "Remove a creature's brain safely with Organ Detachment so it continues thinking and survives without a body if supplied oxygen and nutrients."
 ---
 **Prerequisites:** Warp sphere (Organ Detachment (advanced, space)), caster level 15th.
 

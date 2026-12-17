@@ -4,6 +4,7 @@ name: "Continuous Barrier"
 tier: basic
 edition: "original"
 tags: []
+summary: "Seal barriers into complete spheres that cut harmlessly through objects and shunt creatures outside, blocking ethereal and burrowing bypasses."
 ---
 
 Barriers you create are completely sealed spheres. If creating the barrier would cause it to go through another object, the barrier cuts harmlessly through the material (without compromising the integrity of the object, but preventing the object from being moved). If creating the barrier would cause it to go through a creature or animated object, the barrier shunts the creature just outside the effect of the sphere.

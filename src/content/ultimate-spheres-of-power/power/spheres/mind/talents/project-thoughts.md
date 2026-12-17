@@ -3,6 +3,7 @@ id: "project-thoughts"
 name: "Project Thoughts"
 tier: basic
 tags: ["utility", "charm"]
+summary: "Send 25-word telepathy (shared language, no daily limit); greater sends unlimited cross-language real-time telepathy while concentrating, powerful allows replies."
 ---
 
 You can communicate directly into the mind of another.

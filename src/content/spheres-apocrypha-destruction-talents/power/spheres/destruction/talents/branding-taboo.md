@@ -3,6 +3,7 @@ id: "branding-taboo"
 name: "Branding Taboo"
 tier: basic
 tags: ["blast-shape", "curse"]
+summary: "Spend 1 SP to brand a target for 1 rd/CL with a forbidden action category; taking it triggers blast effects at turn end unless Will saves."
 ---
 
 You may spend a spell point to change your destructive blast into a brand of energy that marks a single target within range without need for an attack roll. When you create this brand, you designate a single class of action that is forbidden, such as weapon attacks, spellcasting, or moving in a general direction.

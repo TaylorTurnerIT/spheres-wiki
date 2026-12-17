@@ -3,6 +3,7 @@ id: "calm"
 name: "Calm"
 tier: basic
 tags: ["charm"]
+summary: "Suppress emotion effects and morale bonuses for CL rounds (Will negates, ends if attacked); greater blocks violence, powerful prevents all actions."
 ---
 
 You may suppress emotions in hostile creatures or provide ease to excitement and confidence. You may deny raging creatures their battles or joyous creatures their revelry.

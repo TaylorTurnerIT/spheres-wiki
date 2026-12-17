@@ -3,6 +3,7 @@ id: "mind-spy"
 name: "Mind Spy"
 tier: basic
 tags: ["charm"]
+summary: "Share a target's sight and hearing for 1 rd/CL over 1 hr/CL (Will negates each use); greater lasts 1 min/CL over 1 day/CL, powerful 1 hr/CL over 1 week/CL."
 ---
 
 You can send a piece of your mind into your target to see the world through their eyes (save negates). The target gets a new Will save every time you use this ability, although consecutive rounds do not give additional saves. While this link to your target remains, you can choose to use this ability at any time before the link expires, or have its activation linked to a specific event that your target may experience.

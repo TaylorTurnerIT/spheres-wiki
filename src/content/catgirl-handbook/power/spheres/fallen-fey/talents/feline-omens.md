@@ -3,6 +3,7 @@ id: "feline-omens"
 name: "Feline Omens"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to deafen and shake foes (Will negates), compel an adjacent target to hand over an item (Will negates), or summon a grimalkin shade."
 ---
 
 You may activate the following as fey-blessings:

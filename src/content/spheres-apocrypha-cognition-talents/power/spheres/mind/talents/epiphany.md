@@ -3,6 +3,7 @@ id: "epiphany"
 name: "Epiphany"
 tier: advanced
 tags: ["cognition", "utility"]
+summary: "Spend 1 SP on an information check (rolled secretly) to gain +1 detail per 5 CL on success, or basic info with a missing or false detail on failure."
 ---
 
 **Prerequisites:** Mind sphere (Intuit Knowledge (cognition)), caster level 5th.

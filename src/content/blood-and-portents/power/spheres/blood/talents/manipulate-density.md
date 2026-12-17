@@ -3,6 +3,7 @@ id: "manipulate-density"
 name: "Manipulate Density"
 tier: basic
 tags: ["quicken", "still"]
+summary: "Quicken: +2 + 1/2 CL Acrobatics (1 extra SP: compression); Still: DR/slashing equal to 1/3 CL (1 extra SP: DR/adamantine 1/2 CL up to 10x CL prevented)."
 ---
 
 You gain the following abilities which manipulate the density of the target's blood:

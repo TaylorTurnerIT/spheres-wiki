@@ -3,6 +3,7 @@ id: "temporal-trap"
 name: "Temporal Trap"
 tier: basic
 tags: []
+summary: "Spend 1 SP plus ability costs to trap an adjacent 5-foot square with an alter time effect that triggers when stepped on (1 active trap, +1 per selection)."
 ---
 
 You may spend a spell point to place an alter time effect onto an adjacent, unoccupied 5-ft. square. If the alter time effect normally requires you to spend 1 or more spell points, that cost is added to the cost to create a temporal trap. Any creature who steps onto the square activates the alter time effect; if it is normally a targeted ability, the creature is immediately affected by that ability, though they are allowed a saving throw as normal, if appropriate. If the alter time effect normally creates an area effect, the square itself is used as the center of that effect (even if it would normally be centered on the caster) and all creatures within the area are immediately affected by the ability, making saves as normal if appropriate. Any alter time effect with a duration longer than instantaneous lasts for 1 round per caster level, regardless of its normal duration, though you may dismiss it on your turn as a free action.

@@ -3,6 +3,7 @@ id: "lure"
 name: "Lure"
 tier: basic
 tags: ["cloud"]
+summary: "Invite or repel chosen creatures up to CL/2 HD at close range for CL min (Will negates; repel save gives -4 Dex); greater/powerful scale HD, range, and duration."
 ---
 
 You may cause a location or object to radiate a cloud that invites or repels either creatures of a given type (such as monstrous humanoids or outsiders with the fire subtype), a specific kind of creature (such as blue dragons or red-furred hobgoblins), or creatures of a specific alignment (such as lawful neutral creatures).

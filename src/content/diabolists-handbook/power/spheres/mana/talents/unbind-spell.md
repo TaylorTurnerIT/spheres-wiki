@@ -3,6 +3,7 @@ id: "unbind-spell"
 name: "Unbind Spell"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP (+1 if non-harmless) to Essentialize a casting sphere effect as an immediate action at -5 MSC (0 with Counterspell Mastery)."
 ---
 
 **Prerequisites:** Mana sphere (Essentialize (manipulation)), caster level 10th.

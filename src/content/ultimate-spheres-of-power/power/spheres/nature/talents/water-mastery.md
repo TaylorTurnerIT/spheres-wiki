@@ -3,6 +3,7 @@ id: "water-mastery"
 name: "Water Mastery"
 tier: basic
 tags: ["water", "geomancing"]
+summary: "Manipulate snow as water, trap breathable air bubbles underwater while concentrating, and instantaneously push submerged targets 5 ft./2 CL (Reflex negates)."
 ---
 
 Your mastery of water is delicate and intricate. You may manipulate snow as if it were liquid water.

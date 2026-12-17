@@ -3,6 +3,7 @@ id: "possessive-companion"
 name: "Possessive Companion"
 tier: advanced
 tags: []
+summary: "Spend 2 additional SP to summon your companion possessing a target creature within summon range (Will against Conjuration DC negates)."
 ---
 
 **Prerequisites:** Conjuration sphere (Channel Companion), caster level 10th.

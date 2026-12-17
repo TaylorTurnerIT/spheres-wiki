@@ -3,6 +3,7 @@ id: "manathief"
 name: "Manathief"
 tier: advanced
 tags: ["expunge"]
+summary: "Drain 1 (+1 per 5 CL) SP from a target into your own pool (Will negates; yields no SP from targets below half your magic skill bonus)."
 ---
 
 **Prerequisites:** Mana sphere, caster level 1st.

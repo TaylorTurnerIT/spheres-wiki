@@ -3,6 +3,7 @@ id: "voluble-gravetongue"
 name: "Voluble Gravetongue"
 tier: advanced
 tags: ["utility"]
+summary: "Asks a creature dying within dominion range 1 Gravetongue question as a free action, and receives all Gravetongue answers telepathically with no save."
 ---
 
 **Prerequisites:** Death Sphere (gravetongue)

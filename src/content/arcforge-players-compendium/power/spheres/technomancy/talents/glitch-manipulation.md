@@ -4,6 +4,7 @@ name: "Glitch Manipulation"
 tier: advanced
 edition: "ultimate"
 tags: ["program"]
+summary: "Suppresses timeworn status on a host for 1 round, or spends 2 SP as an immediate action when a glitch triggers to choose the Glitch table result."
 ---
 
 **Prerequisites:** Technomancy sphere (Glitch-Prone Sprites (advanced)).

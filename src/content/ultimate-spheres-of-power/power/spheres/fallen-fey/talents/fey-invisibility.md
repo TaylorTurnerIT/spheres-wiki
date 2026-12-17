@@ -3,6 +3,7 @@ id: "fey-invisibility"
 name: "Fey Invisibility"
 tier: advanced
 tags: ["fey-blessing"]
+summary: "Costs 1 extra SP to turn you and gear invisible (+40 stationary, +20 moving Stealth) and hide magic auras until you attack, speak, or cast with V/S or Magical Signs."
 ---
 
 **Prerequisites:** Fallen Fey sphere (Fade (fey-blessing)), caster level 5th.

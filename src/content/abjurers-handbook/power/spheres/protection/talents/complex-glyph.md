@@ -4,6 +4,7 @@ name: "Complex Glyph"
 tier: advanced
 edition: "original"
 tags: []
+summary: "Substitute a sphere area/attack ability (paying its SP), Counterspell, cantrip effect, or non-magical trap into a glyph instead of a ward."
 ---
 
 **Prerequisite:** Glyph, 5th CL or higher.

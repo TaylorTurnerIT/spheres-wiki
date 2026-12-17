@@ -3,6 +3,7 @@ id: "zolavois-mantle"
 name: "Zolavoi's Mantle"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to exude a concealing fire-damage cindercloud, locate an object lost within 1 day/CL, or see clearly through ash, fire, and smoke."
 ---
 
 You may activate the following abilities as fey-blessings:

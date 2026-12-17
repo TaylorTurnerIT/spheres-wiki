@@ -3,6 +3,7 @@ id: "the-emperor"
 name: "The Emperor"
 tier: basic
 tags: ["motif"]
+summary: "Grant a motif reducing roll penalties by 1 (+1/10 CL, min -1); discharge to ignore one penalty for 1 rd/CL and gain an equal insight bonus (unless self-inflicted)."
 ---
 
 You may grant a motif that allows its bearer to better project their power. Whenever the target suffers from a penalty to an attack roll, damage roll, saving throw, skill check, or ability check, they reduce the total penalty by 1, to a minimum penalty of -1. For every 10 caster levels, they reduce the penalty by an additional 1.

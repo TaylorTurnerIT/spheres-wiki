@@ -3,6 +3,7 @@ id: "speak-with-the-elements"
 name: "Speak With The Elements"
 tier: basic
 tags: ["utility", "spirit"]
+summary: "Spend 1 SP for 1 minute/CL to gain your package's elemental language and commune with clouds, stone, fire, metal, plants, or water."
 ---
 
 You may spend a spell point to commune with the elements for 1 minute per caster level.

@@ -5,6 +5,7 @@ tier: advanced
 tags:
   - blot
   - meld
+summary: "Spend +1 SP to turn a blot into a 10-feet/CL-deep extradimensional water pool (Reflex avoids; +1 SP dark/drowning) or grant a meld to swim through glooms."
 ---
 
 You gain the following options:

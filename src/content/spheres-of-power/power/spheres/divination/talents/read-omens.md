@@ -3,6 +3,7 @@ id: "read-omens"
 name: "Read Omens"
 tier: advanced
 tags: ["divine"]
+summary: "Spend 2 SP to receive cryptic advice or omens about an event within 1 week (70% + 1%/CL, max 90% chance of success)."
 ---
 
 **Prerequisites:** Divination sphere, 5th CL or higher.

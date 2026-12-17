@@ -3,6 +3,7 @@ id: "stone-shape"
 name: "Stone Shape"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants +CL to stone Craft checks, lets you spend 1 SP to shape stone into masterwork gear for the fey-link, or spend 1 SP to heal stone objects or constructs."
 ---
 
 You gain a competence bonus on Craft checks equal to your caster level for items primarily composed of stone and may craft such objects as if you had the appropriate tools.

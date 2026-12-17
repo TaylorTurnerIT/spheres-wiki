@@ -3,6 +3,7 @@ id: "geas"
 name: "Geas"
 tier: advanced
 tags: ["curse"]
+summary: "Spend 2 SP and 10 minutes to compel a touched creature under your CL in HD (Will negates) to obey a command or accumulate -2/day ability penalties (max -8)."
 ---
 
 **Prerequisites:** Fate sphere, 10th CL or higher.

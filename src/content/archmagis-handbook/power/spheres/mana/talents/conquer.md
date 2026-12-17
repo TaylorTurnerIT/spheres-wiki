@@ -3,6 +3,7 @@ id: "conquer"
 name: "Conquer"
 tier: advanced
 tags: ["manipulation"]
+summary: "Spend 2 SP as a full-round action for 1 rd/CL (1 hr/CL willing) to force a target failing Will saves to cast known sphere effects using your SP."
 ---
 **Prerequisites:** Mana sphere (Imbued Vessel), caster level 10th.
 

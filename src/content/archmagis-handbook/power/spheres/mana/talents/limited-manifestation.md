@@ -3,6 +3,7 @@ id: "limited-manifestation"
 name: "Limited Manifestation"
 tier: advanced
 tags: []
+summary: "Spend 3 SP (1/day; 2/day at CL 20+) as limited wish to imitate effects with 3+ unowned basic talents at CL-4, undo a non-harmless effect, or auto-dispel."
 ---
 **Prerequisites:** Mana sphere (Gift Of Knowledge), at least 3 other spheres known, caster level 15th.
 

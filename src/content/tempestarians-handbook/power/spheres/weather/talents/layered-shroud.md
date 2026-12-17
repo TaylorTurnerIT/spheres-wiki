@@ -3,6 +3,7 @@ id: "layered-shroud"
 name: "Layered Shroud"
 tier: advanced
 tags: []
+summary: "Spend 1 SP when casting a shroud as a standard or full-round action to cast a different shroud on one target as a swift action (no Encompassing Shroud)."
 ---
 
 **Prerequisites:** Weather sphere, one (shroud) talent, 10th CL or higher.

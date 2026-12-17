@@ -3,6 +3,7 @@ id: "soul-drain"
 name: "Soul Drain"
 tier: advanced
 tags: []
+summary: "Removes the death effect descriptor from non-instant-kill, non-negative-level Death abilities, letting them affect constructs and undead with a +4 save bonus."
 ---
 
 **Prerequisites:** Death sphere, 5th CL or higher.

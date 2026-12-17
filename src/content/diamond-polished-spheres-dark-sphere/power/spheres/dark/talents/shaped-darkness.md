@@ -3,6 +3,7 @@ id: shaped-darkness
 name: Shaped Darkness
 tier: basic
 tags: []
+summary: "Move a gloom close range as a move action (+1 SP for any distance in range), reshape 5-foot cubes as a free action, or shape a gloom into contiguous 10-foot cubes."
 ---
 
 You gain the *rolling blackout* and *shifting shadows* sphere abilities. See the [control] universal spell tag for more rules and information.

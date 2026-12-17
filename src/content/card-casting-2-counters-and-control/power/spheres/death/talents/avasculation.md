@@ -3,6 +3,7 @@ id: "avasculation"
 name: "Avasculation"
 tier: advanced
 tags: ["ghost-strike"]
+summary: "Spends 2 SP to reduce a target to half max hp (Fortitude partial: 1d6/2 CL damage), or restore a sub-half target to half max hp if you have Life sphere."
 ---
 
 **Prerequisites:** Death sphere, caster level 5th

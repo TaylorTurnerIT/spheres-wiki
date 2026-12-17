@@ -3,6 +3,7 @@ id: "internal-creation"
 name: "Internal Creation"
 tier: advanced
 tags: []
+summary: "Creates or alters objects inside another object or creature (Fortitude negates), dealing double falling damage to both if created or enlarged inside."
 ---
 
 **Prerequisites:** Creation sphere (Distant Creation [range], Potent Alteration).

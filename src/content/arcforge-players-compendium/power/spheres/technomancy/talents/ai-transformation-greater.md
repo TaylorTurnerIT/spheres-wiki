@@ -4,6 +4,7 @@ name: "AI Transformation, Greater"
 tier: advanced
 edition: "ultimate"
 tags: []
+summary: "Modifies AI Transformation to copy minds (+2 SP, 15,000 gp), encode a departing soul (Will negates), or transfer an AI into a body (+1 SP, Will negates)."
 ---
 
 **Prerequisites:** Technomancy sphere (AI Transformation (advanced)), caster level 15th.

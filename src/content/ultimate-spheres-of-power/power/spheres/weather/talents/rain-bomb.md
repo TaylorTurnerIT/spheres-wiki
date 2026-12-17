@@ -3,6 +3,7 @@ id: "rain-bomb"
 name: "Rain Bomb"
 tier: advanced
 tags: []
+summary: "Spend 1 SP as a free action during Precipitation 3+ to spike Precipitation to severity 7 for 1 round before returning to its previous level."
 ---
 
 **Prerequisites:** Weather sphere (Rain Lord (advanced)), caster level 1st.

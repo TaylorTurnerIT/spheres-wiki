@@ -3,6 +3,7 @@ id: "ooze-companion"
 name: "Ooze Companion"
 tier: basic
 tags: ["type"]
+summary: "Change type to ooze with moderate fortification and tight squeezing; taking twice grants heavy fortification and standard-action engulf."
 ---
 
 Your companion mimics the properties of oozes. The companion gains the ooze creature type. Your companion can move through an area as small as one-quarter its space without squeezing or one-eighth its space when squeezing. The companion gains moderate fortification.

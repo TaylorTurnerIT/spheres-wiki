@@ -3,6 +3,7 @@ id: "instill-spirit"
 name: "Instill Spirit"
 tier: basic
 tags: ["instill"]
+summary: "Touch a small liquid container as a standard action to instill a non-concentration spirit effect as a potion/oil lasting until you rest to regain SP."
 ---
 
 As a standard action you may touch a small container of liquid and instill a spirit effect inside it, which functions as a potion or oil. Spirit effects with an instantaneous or concentration duration cannot be instilled, and if you do not have the ability to grant spirit effects to other creatures, the instilled liquid is only usable by you.

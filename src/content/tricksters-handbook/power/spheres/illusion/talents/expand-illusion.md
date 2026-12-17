@@ -3,6 +3,7 @@ id: "expand-illusion"
 name: "Expand Illusion"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP when creating an illusion to increase its size by one step, plus one more step per extra SP per 5 caster levels."
 ---
 
 **Prerequisites:** Enlarge Illusion, 1st CL or higher.

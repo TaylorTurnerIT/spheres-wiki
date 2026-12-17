@@ -3,6 +3,7 @@ id: "the-magician"
 name: "The Magician"
 tier: basic
 tags: ["motif"]
+summary: "Grant a motif giving +2 (+1/5 CL) insight to attacks of opportunity and untrained skills; discharge even flat-footed to act normally or fully in a surprise round."
 ---
 
 You may grant a motif that helps the target make the most of their current circumstances. The target gains a +2 insight bonus to attacks of opportunity and untrained skill checks. This bonus increases by +1 for every five caster levels.

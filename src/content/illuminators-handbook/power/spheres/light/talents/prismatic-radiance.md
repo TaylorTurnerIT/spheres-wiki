@@ -3,6 +3,7 @@ id: "prismatic-radiance"
 name: "Prismatic Radiance"
 tier: advanced
 tags: ["light"]
+summary: "Spend 3 SP for bright light that rolls 1d8 each round per creature inside to inflict elemental damage, Constitution poison, daze, confusion, or lost actions."
 ---
 
 **Prerequisites:** Light sphere, Searing Light, Style, 15th CL or higher.

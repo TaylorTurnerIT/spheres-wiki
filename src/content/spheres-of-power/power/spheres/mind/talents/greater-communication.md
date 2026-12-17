@@ -3,6 +3,7 @@ id: "greater-communication"
 name: "Greater Communication"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Project Thoughts to reach familiar targets at any distance or plane (5% planar fail) with voluntary 25-word greater or unlimited replies."
 ---
 
 **Prerequisites:** Mind sphere, Read Mind, Project Thoughts, 10th CL or higher.

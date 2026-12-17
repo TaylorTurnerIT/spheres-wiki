@@ -3,6 +3,7 @@ id: "sleep"
 name: "Sleep"
 tier: basic
 tags: ["charm"]
+summary: "Stagger a target for 1d4 rounds (Will negates); greater puts it to sleep 1 min/CL (damage/aid wakes), powerful gives a +4 Will save to wake instead."
 ---
 
 You put the target to sleep.

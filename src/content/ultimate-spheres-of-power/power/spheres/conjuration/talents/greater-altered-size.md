@@ -3,6 +3,7 @@ id: "greater-altered-size"
 name: "Greater Altered Size"
 tier: advanced
 tags: ["form"]
+summary: "Enlarge a Huge companion to Gargantuan or Gargantuan to Colossal, or shrink a Diminutive companion to Fine; take twice for Huge to Colossal."
 ---
 
 **Prerequisites:** Conjuration sphere (Altered Size (form)), caster level 15th.

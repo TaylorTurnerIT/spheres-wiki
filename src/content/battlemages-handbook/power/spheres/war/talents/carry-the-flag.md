@@ -3,6 +3,7 @@ id: "carry-the-flag"
 name: "Carry the Flag"
 tier: advanced
 tags: []
+summary: "Attach a totem to a ship or large vessel of at least 2,000 pounds you command, covering the vessel and extending to close range around it."
 ---
 
 **Prerequisites:** War sphere, 10th CL or higher.

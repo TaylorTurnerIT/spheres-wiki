@@ -3,6 +3,7 @@ id: "flawless-teleport"
 name: "Flawless Teleport"
 tier: advanced
 tags: ["utility"]
+summary: "Give True Teleport unlimited non-interplanetary range and remove off-target mishaps for True Teleport and Planeshift with a reliable description."
 ---
 
 **Prerequisites:** Warp sphere (Distant Teleport, True Teleport (advanced), Unseeing Teleport), caster level 15th.

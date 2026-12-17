@@ -3,6 +3,7 @@ id: "acidic-creation"
 name: "Acidic Creation"
 tier: basic
 tags: ["material"]
+summary: "Spends 1 extra SP to create acid (1d6 damage/round on contact or +1d6 dropped) or spray targets (Reflex negates, 1d6 + 1d6/2 CL per round)."
 ---
 
 By spending an additional spell point when you create an object, you may work with material with basic acidic properties. You may create acidic liquids (3 cubic feet equals a Small object, and is enough to cover a 5-foot square).

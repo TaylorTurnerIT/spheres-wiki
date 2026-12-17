@@ -3,6 +3,7 @@ id: "cystic-growth"
 name: "Cystic Growth"
 tier: basic
 tags: ["blood-art", "still"]
+summary: "Still: crits burst cysts (blood loss, adjacent disease saves); Blood Art: blood loss, adjacent disease saves, and 1d10 + 1d10/5 CL + sicken if diseased (Fort negates)."
 ---
 
 You can cause the bodies you control to respond in gruesome and disgusting manners.

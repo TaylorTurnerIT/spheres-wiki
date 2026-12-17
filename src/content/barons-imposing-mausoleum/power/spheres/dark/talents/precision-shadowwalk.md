@@ -3,6 +3,7 @@ id: "precision-shadowwalk"
 name: "Precision Shadowwalk"
 tier: advanced
 tags: []
+summary: "Materialize directly at your desired endpoint when using Shadow Walker instead of being shunted in a random direction."
 ---
 
 **Prerequisites:** Dark sphere (Shadow Walker (meld), Step Through Darkness (meld)), caster level 10th.

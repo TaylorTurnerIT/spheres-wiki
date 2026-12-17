@@ -3,6 +3,7 @@ id: "nature-sight"
 name: "Nature Sight"
 tier: basic
 tags: ["spirit"]
+summary: "Concentrate (or spend 1 SP for 1 minute/CL) to gain a geomancing-range package sense ignoring concealment against matching targets."
 ---
 
 You may gain a supernatural sense depending on what Nature packages you possess for as long as you concentrate, or you may spend a spell point to gain the sense for 1 minute per caster level. This sense has a range equal to your geomancing range. Each sense must be gained as a separate effect.

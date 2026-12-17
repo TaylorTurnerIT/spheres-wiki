@@ -3,6 +3,7 @@ id: "restore"
 name: "Restore"
 tier: base
 tags: []
+summary: "Touch as a standard action for 1 SP (Will harmless) to clear mind or body conditions (suppressing ongoing ones for CL rds), or restore soul for 1d4 ability damage."
 ---
 
 As a standard action, you may touch a target and spend a spell point to restore their health (Will negates (harmless)). When using restore, you must choose to restore mind, body, or soul. If affecting multiple targets, this choice becomes the same for all targets.

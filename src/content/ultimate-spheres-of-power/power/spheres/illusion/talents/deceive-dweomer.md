@@ -3,6 +3,7 @@ id: "deceive-dweomer"
 name: "Deceive Dweomer"
 tier: advanced
 tags: []
+summary: "Add +1/2 CL to UMD emulation as a trick, manipulate alignment/race/type/level auras, and mask the sphere of any sphere ability you use."
 ---
 
 **Prerequisites:** Illusion sphere (Manipulate Aura (sensory, magic)), caster level 1st.

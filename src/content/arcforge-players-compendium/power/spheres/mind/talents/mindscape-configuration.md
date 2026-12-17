@@ -3,6 +3,7 @@ id: "mindscape-configuration"
 name: "Mindscape Configuration"
 tier: advanced
 tags: []
+summary: "Customize mindscapes: spend extra SP for dreamscapes, immersive mindscapes, or Illusion entities, or integrate free Warp doors and Divination probes."
 ---
 
 **Prerequisites:** Mind sphere (Mindscape (advanced, charm)), caster level 5th.

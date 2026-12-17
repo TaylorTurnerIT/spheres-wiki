@@ -3,6 +3,7 @@ id: "archmagis-methods"
 name: "Archmagi's Methods"
 tier: advanced
 tags: ["amp", "manipulation"]
+summary: "Gain 3 (amp) options: spend 2 SP to speed your cast 1 step (min move, lower CL), spend 1 SP to redirect a failed effect, or spend 1 SP to punish failed dispels."
 ---
 **Prerequisites:** Mana sphere (Initiate's Training), caster level 5th.
 

@@ -3,6 +3,7 @@ id: "cartographers-divinations"
 name: "Cartographer's Divinations"
 tier: advanced
 tags: ["divine", "utility"]
+summary: "Spend 2 SP for Divine Chart (1-mile/CL top-down map), Lay of the Land (10-mile/CL facts), or Pathfinder (same-plane route for 1 day/CL)."
 ---
 
 Great diviners often learn a number of wide-reaching but imprecise tools which can map entire regions and battlefields, grant precise directions, and learn about the terrain.

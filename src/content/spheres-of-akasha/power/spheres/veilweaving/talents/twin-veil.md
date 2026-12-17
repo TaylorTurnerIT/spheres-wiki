@@ -3,6 +3,7 @@ id: "twin-veil"
 name: "Twin Veil"
 tier: "advanced"
 tags: []
+summary: "Shape two veils in one chosen chakra slot each day, selectable multiple times for different chakra slots."
 ---
 
 **Prerequisites:** Caster level 9th

@@ -3,6 +3,7 @@ id: "inherent-enhancement"
 name: "Inherent Enhancement"
 tier: advanced
 tags: ["enhance"]
+summary: "Spend 1 extra SP on Physical/Mental Enhancement for a 1 rd/CL untyped bonus, or 5 SP, 1 hr, and 25,000 gp/bonus (max +5) for a permanent inherent bonus."
 ---
 **Prerequisites:** Enhancement sphere (Deep Enhancement, Mental Enhancement, Physical Enhancement), caster level 17th.
 

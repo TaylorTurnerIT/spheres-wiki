@@ -3,6 +3,7 @@ id: "otherworldly-viewing"
 name: "Otherworldly Viewing"
 tier: advanced
 tags: []
+summary: "Use Viewing across planes at your corresponding location, and extend Cartographer's Divination, Eyes of the Cabal, and Sense Observation across planes."
 ---
 
 **Prerequisites:** Divination sphere (Greater Divine [range], Viewing (divine)), caster level 10th.

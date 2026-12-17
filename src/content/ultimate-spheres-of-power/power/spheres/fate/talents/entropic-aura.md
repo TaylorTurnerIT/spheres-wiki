@@ -3,6 +3,7 @@ id: "entropic-aura"
 name: "Entropic Aura"
 tier: advanced
 tags: ["curse", "consecration"]
+summary: "Spend 1 SP for a concentration aura (1 extra SP: 1 rd/CL) suppressing fast healing/regeneration, halving healing, and making half of damage require Heal checks."
 ---
 
 **Prerequisites:** Fate sphere, Death sphere, caster level 10th.

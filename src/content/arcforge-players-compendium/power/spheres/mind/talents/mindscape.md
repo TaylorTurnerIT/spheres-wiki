@@ -3,6 +3,7 @@ id: "mindscape"
 name: "Mindscape"
 tier: advanced
 tags: ["charm"]
+summary: "Sense a target's mindscape; greater creates a binary mindscape for a psychic duel (Will negates), and powerful lets you act inside and outside at once."
 ---
 
 **Prerequisite:** Mind sphere.

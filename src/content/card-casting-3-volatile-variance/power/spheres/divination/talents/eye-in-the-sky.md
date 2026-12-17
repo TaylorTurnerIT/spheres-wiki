@@ -3,6 +3,7 @@ id: "eye-in-the-sky"
 name: "Eye in the Sky"
 tier: advanced
 tags: []
+summary: "Create a Viewing scrying sensor floating directly above you at any height in range that moves with you and ignores distance Perception penalties."
 ---
 
 **Prerequisites:** Divination Sphere (Viewing)

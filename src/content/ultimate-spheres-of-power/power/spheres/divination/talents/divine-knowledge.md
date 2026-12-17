@@ -3,6 +3,7 @@ id: "divine-knowledge"
 name: "Divine Knowledge"
 tier: advanced
 tags: ["utility", "divine"]
+summary: "Spend 3 SP to ask a question answered with yes, no, unclear, or unknown (50% + 1%/CL true; 90%+ lies)."
 ---
 
 **Prerequisites:** Divination sphere (Read Omens (advanced, divine)), caster level 10th.

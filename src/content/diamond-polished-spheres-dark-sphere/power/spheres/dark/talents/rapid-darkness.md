@@ -3,6 +3,7 @@ id: rapid-darkness
 name: Rapid Darkness
 tier: basic
 tags: []
+summary: "Spend +1 SP to create a 1-round gloom as a swift action, or use cloak on yourself as a swift action (+0 SP) or free action (+1 SP)."
 ---
 
 You gain the following options:

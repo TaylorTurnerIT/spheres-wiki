@@ -3,6 +3,7 @@ id: "seal-savor"
 name: "Seal Savor"
 tier: advanced
 tags: ["suppression"]
+summary: "Use Silence to block smell and taste, granting immunity to scent-based effects, preventing scent tracking, and auto-failing taste/scent checks."
 ---
 
 **Prerequisites:** Illusion sphere, Illusionary Odor, Silence.

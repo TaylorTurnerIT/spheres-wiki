@@ -3,6 +3,7 @@ id: "special-abilities"
 name: "Special Abilities"
 tier: base
 tags: []
+summary: "Reference rules detailing Construction Points (CP), special qualities, and construction flaws used to customize animated objects."
 ---
 
 ### Construction Points

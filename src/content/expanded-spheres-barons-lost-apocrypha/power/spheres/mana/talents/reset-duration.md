@@ -3,6 +3,7 @@ id: "reset-duration"
 name: "Reset Duration"
 tier: advanced
 tags: ["manipulation"]
+summary: "Spend 1 SP (+1 per extra effect, up to 1+CL/5) to reset a sphere effect's duration to full for all affected creatures, granting each a new save."
 ---
 
 **Prerequisites:** Mana Sphere, caster level 5th

@@ -3,6 +3,7 @@ id: "magic-replication"
 name: "Magic Replication"
 tier: advanced
 tags: ["amp", "manipulation"]
+summary: "Gain 2 (amp) options: spend 4 extra SP to create a fragile copy of a summoned/created creature for CL/2 rounds, or 1 extra SP to add a target at -4 CL."
 ---
 
 **Prerequisites:** Mana sphere, caster level 10th.

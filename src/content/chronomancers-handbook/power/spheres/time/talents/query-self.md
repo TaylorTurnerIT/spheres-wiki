@@ -3,6 +3,7 @@ id: "query-self"
 name: "Query Self"
 tier: advanced
 tags: []
+summary: "Spend 2 SP to ask a future self up to 1 hour per CL ahead one short question per round of concentration, with a 10% chance of no response."
 ---
 
 **Prerequisites:** Time sphere, 10th CL or higher.

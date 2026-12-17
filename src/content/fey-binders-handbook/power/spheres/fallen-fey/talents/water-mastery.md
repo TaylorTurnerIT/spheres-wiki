@@ -3,6 +3,7 @@ id: "water-mastery"
 name: "Water Mastery"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings while touching water to perform ranged water combat maneuvers, blast foes for 1d6+ bludgeoning (Reflex negates), or alter surface currents."
 ---
 
 You may activate the following abilities as fey-blessings:

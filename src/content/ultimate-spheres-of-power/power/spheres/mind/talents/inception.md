@@ -3,6 +3,7 @@ id: "inception"
 name: "Inception"
 tier: basic
 tags: ["utility", "charm"]
+summary: "Implant a false rumor (Will negates, MSC/Bluff vs. Sense Motive); greater alters personal memories, powerful crafts witnessed events (Restore Senses/wish)."
 ---
 
 You add trivia, knowledge, and memories to a person's mind, whether or not this information is grounded in fact.

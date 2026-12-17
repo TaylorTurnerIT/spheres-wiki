@@ -3,6 +3,7 @@ id: "greater-scrying"
 name: "Greater Scrying"
 tier: advanced
 tags: ["divine"]
+summary: "Spend 1 extra SP on Scrying to concentrate as a standard action and move your sensor up to 150 ft once per round as a free action."
 ---
 
 **Prerequisites:** Divination sphere, Greater Divine, Scrying, Viewing; 15th CL or higher.

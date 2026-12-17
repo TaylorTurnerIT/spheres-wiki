@@ -3,6 +3,7 @@ id: "incarnate-glow"
 name: "Incarnate Glow"
 tier: advanced
 tags: []
+summary: "Spend 2 SP with Flicker to turn the target into pure light, granting nonmagical immunity, half corporeal damage, casting-mod deflection AC, flight, and silence."
 ---
 
 **Prerequisites:** Light sphere, Flicker, 15th CL or higher.

@@ -3,6 +3,7 @@ id: "destructive-verticality"
 name: "Destructive Verticality"
 tier: advanced
 tags: []
+summary: "Extend Energy Sphere, Explosive Orb, or Sculpt Blast into pillars up/down to close range (spend 1 SP for medium range with Calamity)."
 ---
 
 **Prerequisites:** Destruction Sphere (Energy Sphere, Explosive Orb, or Sculpt Blast)

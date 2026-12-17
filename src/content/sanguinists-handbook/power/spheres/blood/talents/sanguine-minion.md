@@ -3,6 +3,7 @@ id: "sanguine-minion"
 name: "Sanguine Minion"
 tier: advanced
 tags: []
+summary: "Spend 2 SP when creating a blood construct to make it instantaneous (undispellable, no concentration), still counting toward your HD cap."
 ---
 
 **Prerequisites:** Extract Blood Construct, Lengthened Control, 5th CL

@@ -3,6 +3,7 @@ id: "interference-cloud"
 name: "Interference Cloud"
 tier: advanced
 tags: ["radiation", "shroud"]
+summary: "Shroud gives the target's charged or SP-using magic and tech items a 20% failure chance (+10% per 5 levels, starting at 5th), still consuming charges or SP."
 ---
 
 **Prerequisites:** Destruction sphere, Weather sphere (Radiation Lord (advanced)), caster level 10th.

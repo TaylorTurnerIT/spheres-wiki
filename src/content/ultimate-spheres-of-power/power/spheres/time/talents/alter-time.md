@@ -3,6 +3,7 @@ id: "alter-time"
 name: "Alter Time"
 tier: base
 tags: []
+summary: "Touch a target to haste (+10 ft +10/5 CL, +1 atk/AC/Ref +1/10 CL) or slow (half speed, -1 atk/AC/Ref -1/10 CL, Will negates), or spend 1 SP for 1 round/CL."
 ---
 
 The base Time sphere grants you two methods to alter time. All alter time effects require a standard action to activate (unless otherwise stated) and have a range of touch, and are subject to spell resistance. Effects that target an area are centered on you. Effects maintained through concentration require you to remain within close range of the target or location after placing the effect.

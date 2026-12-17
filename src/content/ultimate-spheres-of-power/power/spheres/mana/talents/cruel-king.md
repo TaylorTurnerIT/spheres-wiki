@@ -3,6 +3,7 @@ id: "cruel-king"
 name: "Cruel King"
 tier: advanced
 tags: []
+summary: "Target pool-less creatures with Vassalize; on a failed save, deal 1 ability burn to all mental scores per SP needed (24 hrs) to cast without paying SP."
 ---
 
 **Prerequisites:** Mana sphere (Flow (manabond), Vassalize (advanced)), caster level 15th.

@@ -3,6 +3,7 @@ id: "temporal-stasis"
 name: "Temporal Stasis"
 tier: advanced
 tags: []
+summary: "Spend 3 SP on a touch to place a target in permanent or conditional suspended animation (Fortitude negates), halting aging and all harm until dispelled or triggered."
 ---
 
 **Prerequisites:** Time sphere, caster level 15th.

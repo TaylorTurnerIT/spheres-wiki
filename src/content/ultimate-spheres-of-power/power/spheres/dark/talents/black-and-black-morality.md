@@ -3,6 +3,7 @@ id: "black-and-black-morality"
 name: "Black And Black Morality"
 tier: advanced
 tags: ["blot", "darkness", "shadow"]
+summary: "Spend 2 additional SP to nullify alignment effects, suspend ongoing alignment effects, and remove alignment-based DR for targets in your blot, darkness, or shadow."
 ---
 
 **Prerequisites:** Dark sphere (Gaze Into The Abyss), caster level 10th.

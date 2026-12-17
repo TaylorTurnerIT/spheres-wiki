@@ -3,6 +3,7 @@ id: "cardiovascular-ascension"
 name: "Cardiovascular Ascension"
 tier: advanced
 tags: ["quicken", "still"]
+summary: "Still (3 SP, immediate): keep dying ally alive 1 round (Fort or die); Still (2 SP): Fort or drop to 1/-1 HP/die; Quicken (1 SP): Fort or take temp HP as bludgeoning."
 ---
 
 **Prerequisites:** Blood sphere (Cardiovascular Mastery (quicken, still)), caster level 10th.

@@ -3,6 +3,7 @@ id: "timeless-cranes-hourglass"
 name: "Timeless Crane's Hourglass"
 tier: advanced
 tags: ["time"]
+summary: "Create a 10 ft + 5 ft/2 CL aura (1 SP: 1 round/CL) granting creatures a free 5-ft step (10 ft at CL 10) or, with Warp, spending 1 SP/round to teleport them (Will negates)."
 ---
 You channel the timelessness of the jian crane into a whirling prismatic globe of possibilities.
 

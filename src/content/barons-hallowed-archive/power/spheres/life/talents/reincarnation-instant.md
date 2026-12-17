@@ -3,6 +3,7 @@ id: "reincarnation-instant"
 name: "Reincarnation, Instant"
 tier: advanced
 tags: []
+summary: "Spend 2 SP as an immediate action when a creature in cure range dies to cast Resurrection and Reincarnation (paying normal costs)."
 ---
 
 **Prerequisites:** Life Sphere (Reincarnation (advanced), Resurrection (advanced), Resuscitate), caster level 15th

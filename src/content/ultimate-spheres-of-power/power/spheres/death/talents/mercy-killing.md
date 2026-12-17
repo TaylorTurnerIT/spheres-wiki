@@ -3,6 +3,7 @@ id: "mercy-killing"
 name: "Mercy Killing"
 tier: advanced
 tags: []
+summary: "Kills a willing conscious creature painlessly via ghost strike as a standard action, preserving it as 1-round dead for 1 day/CL and blocking others' reanimation."
 ---
 
 **Prerequisites:** Death sphere (Corpse Manipulation or Killing Curse).

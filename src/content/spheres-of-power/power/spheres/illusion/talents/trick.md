@@ -3,6 +3,7 @@ id: "trick"
 name: "Trick"
 tier: base
 tags: []
+summary: "Create obviously fake 1 min/CL illusions as a standard action, or make minor cosmetic alterations to targets up to your maximum size."
 ---
 
 As a standard action, you may create small, simple illusions called tricks, which persist for 1 minute per level or until dismissed.

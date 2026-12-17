@@ -3,6 +3,7 @@ id: "anti-magic-aura"
 name: "Anti-Magic Aura"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP when creating a spell ward to block all magic and summons without an MSC, rolling MSC only against summoned creatures' SR."
 ---
 
 **Prerequisites:** Protection sphere, Spell Ward, 10th CL or higher.

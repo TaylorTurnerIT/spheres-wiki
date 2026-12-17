@@ -3,6 +3,7 @@ id: "fire-tornadoes"
 name: "Fire Tornadoes"
 tier: advanced
 tags: []
+summary: "Infuse severity 7 Wind tornadoes with fire, dealing +6d6 fire damage per round to swept targets and flammable objects in path and catching them on fire."
 ---
 
 **Prerequisites:** Nature sphere (fire) package, Weather sphere (Wind Lord (advanced)), caster level 15th.

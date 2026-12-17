@@ -3,6 +3,7 @@ id: "fascinate"
 name: "Fascinate"
 tier: basic
 tags: ["charm"]
+summary: "Impose -2 (-1/5 CL) Perception for 1 rd/CL (Will negates); greater fascinates 1 rd/CL (damage breaks), powerful lasts 1 min/CL (-4 threat save, damage saves)."
 ---
 
 You distract the target from the world around them.

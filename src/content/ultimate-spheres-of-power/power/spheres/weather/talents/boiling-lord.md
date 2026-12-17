@@ -3,6 +3,7 @@ id: "boiling-lord"
 name: "Boiling Lord"
 tier: advanced
 tags: []
+summary: "Cause rain from Precipitation 4+ and Heat 4+ to boil, dealing 1d6 fire damage per Precipitation severity level per round to all creatures in the area."
 ---
 
 **Prerequisites:** Weather sphere, caster level 5th.

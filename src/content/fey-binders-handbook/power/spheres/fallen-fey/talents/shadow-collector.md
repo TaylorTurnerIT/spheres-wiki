@@ -3,6 +3,7 @@ id: "shadow-collector"
 name: "Shadow Collector"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants fey-blessings to gain 1 temp SP on qualifying kills or spend 1 SP on a Steal maneuver to take a shadow, inflicting 1 temp negative level and 1 (+1 die/5 CL) SP loss."
 ---
 
 You may activate the following abilities as fey-blessings:

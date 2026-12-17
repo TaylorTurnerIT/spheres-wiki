@@ -3,6 +3,7 @@ id: "instill-enhancement"
 name: "Instill Enhancement"
 tier: basic
 tags: ["instill"]
+summary: "Touch liquid or food as a standard action to instill an enhancement (1 SP to avoid concentration) as a potion/oil lasting until you rest."
 ---
 
 As a standard action you may touch a small container of liquid and instill an enhancement inside it, which functions as a potion or oil. You must spend a spell point to make the enhancement endure without concentration. Enhancements that create creatures (such as Animate Object) still consider you their creator, counting against your totals and following your commands.

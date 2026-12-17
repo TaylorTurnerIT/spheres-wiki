@@ -3,6 +3,7 @@ id: "diagram"
 name: "Diagram"
 tier: advanced
 tags: []
+summary: "Prepare a circle (10 min, DC 20 Spellcraft) so Call Planar Creature hostiles cannot use SR, teleport, or cross borders, and +5 Cha escape DC."
 ---
 
 **Prerequisites:** Conjuration sphere (Call Planar Creature (advanced)), caster level 1st.

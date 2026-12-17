@@ -3,6 +3,7 @@ id: "lethargy"
 name: "Lethargy"
 tier: basic
 tags: ["time"]
+summary: "Spend 1 SP and hit with a melee or ranged touch attack to exhaust a target (Fortitude negates), or put already fatigued or exhausted targets to sleep."
 ---
 
 You may spend a spell point and make a melee or ranged touch attack against a target within range, causing them to experience a massive amount of time in a single instant, rendering them exhausted unless they succeed at a Fortitude saving throw. Targets who are already fatigued or exhausted fall asleep.

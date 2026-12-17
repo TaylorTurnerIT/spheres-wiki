@@ -3,6 +3,7 @@ id: "sustenance"
 name: "Sustenance"
 tier: advanced
 tags: ["material", "utility"]
+summary: "Creates instantaneous food/drink in 10 minutes (0 SP) or a standard action (1 SP), or spends 1 SP to make an object edible (1 extra SP for permanent)."
 ---
 
 **Prerequisites:** Creation, caster level 1st.

@@ -3,6 +3,7 @@ id: "control-oxygenation"
 name: "Control Oxygenation"
 tier: basic
 tags: ["quicken", "still"]
+summary: "Still: fatigue (1 SP: exhaust) breathing targets; Quicken: ignore fatigue/staggered for Con mod rounds (1 SP: Improved Haste extra attacks, fatigues after)."
 ---
 
 You gain the following abilities:

@@ -3,6 +3,7 @@ id: "time-zone"
 name: "Time Zone"
 tier: basic
 tags: []
+summary: "Reshape an area-targeting time effect into a 10 ft + 5 ft/2 CL globe centered on you or a wall of 3 + CL 10-foot cubes."
 ---
 
 When activating a (time) effect that targets an area, you may adjust the affected area to one of the following shapes:

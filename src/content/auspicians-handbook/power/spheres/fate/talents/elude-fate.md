@@ -3,6 +3,7 @@ id: "elude-fate"
 name: "Elude Fate"
 tier: advanced
 tags: ["word"]
+summary: "Spend 3 SP to protect a target for 1 hr/CL or until discharged so a specified doom leaves them at 1 HP instead of killing them."
 ---
 
 **Prerequisites:** Fate sphere, 10th CL or higher.

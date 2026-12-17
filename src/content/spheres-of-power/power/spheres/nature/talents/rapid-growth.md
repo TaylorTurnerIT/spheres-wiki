@@ -3,6 +3,7 @@ id: "rapid-growth"
 name: "Rapid Growth"
 tier: advanced
 tags: ["geomancing", "plant"]
+summary: "Spend 3 SP to affect up to a 1-mile area, converting terrain to forest/jungle, upgrading existing forest trees/undergrowth, or doubling farmland crop yield."
 ---
 
 **Prerequisites:** Nature sphere, Grow Plants, 15th CL or higher.

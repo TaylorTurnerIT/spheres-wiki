@@ -3,6 +3,7 @@ id: "stinking-companion"
 name: "Stinking Companion"
 tier: basic
 tags: ["form"]
+summary: "Grant either an adjacent stench aura or a 15-ft cone nauseating spray (Fort vs. sickened for 1d6 rounds, poison); take twice for both."
 ---
 
 Your companion gains one of the abilities listed below.

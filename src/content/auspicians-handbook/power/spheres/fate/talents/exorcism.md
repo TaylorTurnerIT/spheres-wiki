@@ -3,6 +3,7 @@ id: "exorcism"
 name: "Exorcism"
 tier: basic
 tags: ["word"]
+summary: "Spend 1 SP as a standard action for an MSB check to end a mind-affecting, curse, or possession effect (1/day per effect); spend 1 extra SP to learn why/who."
 ---
 
 As a standard action, you may spend a spell point to place this word on a target suffering from a mind-affecting, curse, or possession effect and make a magic skill check.

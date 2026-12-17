@@ -6,6 +6,7 @@ tags:
   - darkness
   - meld
   - shadow
+summary: "Grant bleeding-doubled fast healing meld below half HP, a shadow limb for carrying/retrieving (+1 SP aid another), or fall-slowing thick gloom (+1 SP dense)."
 ---
 
 You gain the following options:

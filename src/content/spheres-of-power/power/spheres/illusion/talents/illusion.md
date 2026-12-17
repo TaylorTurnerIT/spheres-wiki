@@ -3,6 +3,7 @@ id: "illusion"
 name: "Illusion"
 tier: base
 tags: ["sensory", "sight"]
+summary: "Spend 1 SP as a standard action to create a silent visual illusion within close range for concentration up to 1 min/CL, with Will save to disbelieve on interaction."
 ---
 
 As a standard action, you may spend a spell point to create a silent visual illusion within range for as long as you concentrate, to a maximum of 1 minute per caster level. You cannot move further away from the illusion than your illusion range while maintaining it through concentration, and the illusion is limited in size according to Table: Illusion Maximum Size. The image may be anything you may clearly imagine, and behaves according to your desires.

@@ -3,6 +3,7 @@ id: "unobscured-vision"
 name: "Unobscured Vision"
 tier: advanced
 tags: ["sense"]
+summary: "Spend 3 SP to gain a sense that sees into and through solid matter within close range in normal light, blocked by dense materials like divine."
 ---
 
 **Prerequisites:** Divination sphere (Ghost Sight (sense)), caster level 10th.

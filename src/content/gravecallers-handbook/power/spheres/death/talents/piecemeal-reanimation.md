@@ -3,6 +3,7 @@ id: "piecemeal-reanimation"
 name: "Piecemeal Reanimation"
 tier: basic
 tags: ["dominion"]
+summary: "Reanimates severed corpse parts as animated objects with the undead flaw, or spends 1 SP to let intact undead split off a part of themselves."
 ---
 You gain the following abilities which allow you to reanimate incomplete corpses and individual corpse parts:
 

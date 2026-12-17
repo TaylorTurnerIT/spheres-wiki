@@ -3,6 +3,7 @@ id: "utterances"
 name: "Utterances"
 tier: basic
 tags: ["charm"]
+summary: "Impose verbal failure and alter vocal social checks for CL min (Will negates); greater silences or dictates speech, powerful swaps ranks and casts verbal magic."
 ---
 
 You tamper with a mind's language center, and the muscles controlling speech to impede or alter the flow of words.

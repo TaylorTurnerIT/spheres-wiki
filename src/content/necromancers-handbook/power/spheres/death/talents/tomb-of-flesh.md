@@ -3,6 +3,7 @@ id: "tomb-of-flesh"
 name: "Tomb of Flesh"
 tier: basic
 tags: []
+summary: "Absorbs living foes via touch for 1d6 + 1d6/3 CL negative energy/round (Reflex negates), or stores 1 + 1/3 CL corpses/undead as a move action (1 SP swift expel)."
 ---
 
 You can make a melee touch attack against a living creature up to your size to attempt to absorb it into your body, similar to the swallow whole ability (Reflex negates).

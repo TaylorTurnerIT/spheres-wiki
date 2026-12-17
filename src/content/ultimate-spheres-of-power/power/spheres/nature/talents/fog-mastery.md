@@ -3,6 +3,7 @@ id: "fog-mastery"
 name: "Fog Mastery"
 tier: basic
 tags: ["water", "geomancing"]
+summary: "Enhance Fog based on packages: wind blades, sandstorm vortex, blinding smoke, acid rain (1 extra SP), spore cloud, or solid fog."
 ---
 
 When you create Fog, you may add one of the following additional effects depending on what other packages you possess.

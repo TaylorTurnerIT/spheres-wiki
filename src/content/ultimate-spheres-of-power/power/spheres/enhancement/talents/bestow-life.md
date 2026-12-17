@@ -3,6 +3,7 @@ id: "bestow-life"
 name: "Bestow Life"
 tier: advanced
 tags: []
+summary: "Spend 3 SP and 24 hours to permanently awaken a tree, animal, construct, assembled body, or magic item (Int < 3) into a companion or intelligent item."
 ---
 
 **Prerequisites:** Enhancement sphere (Animate Object (enhance), Bestow Intelligence (enhance)), caster level 10th.

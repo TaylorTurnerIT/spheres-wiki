@@ -3,6 +3,7 @@ id: "resurrection-supreme"
 name: "Resurrection, Supreme"
 tier: advanced
 tags: ["warden"]
+summary: "Remove Resurrection's negative levels, ability damage/drain, body, and time limits, and spend 2 extra SP to count as wish or miracle."
 ---
 
 **Prerequisites:** Life sphere (Break Enchantment, Greater Resurrection (advanced), Make Whole (advanced), Restore Senses (cure), Restore Spirit (cure), Resurrection (advanced), Resuscitate), caster level 20th.

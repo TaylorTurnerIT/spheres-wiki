@@ -3,6 +3,7 @@ id: "wood-shape"
 name: "Wood Shape"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants +CL to wood Craft checks, lets you spend 1 SP to shape wood into masterwork gear for the fey-link, or spend 1 SP to heal wooden objects or plant creatures."
 ---
 
 You gain a competence bonus on Craft checks equal to your caster level for items primarily composed of wood and may craft such objects as if you had the appropriate tools.

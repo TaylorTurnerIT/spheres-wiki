@@ -3,6 +3,7 @@ id: "purify-nature"
 name: "Purify Nature"
 tier: basic
 tags: ["geomancing", "warden"]
+summary: "Gain package-based purification abilities: Improved Purify Air, Cultivate Soil, Purifying Heat, Pure Metals, Purify Food, and Purify Water (mostly 1 SP)."
 ---
 
 You may purify the nature around you, making brackish water drinkable, poisonous plants edible, and hazardous air breathable.

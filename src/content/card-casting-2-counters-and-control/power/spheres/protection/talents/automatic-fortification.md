@@ -3,6 +3,7 @@ id: "automatic-fortification"
 name: "Automatic Fortification"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP when creating an item via a magic sphere effect (or any sphere effect with Magic Sink) to apply an aegis to it immediately."
 ---
 
 **Prerequisites:** Protection sphere (Fortifier), caster level 5th

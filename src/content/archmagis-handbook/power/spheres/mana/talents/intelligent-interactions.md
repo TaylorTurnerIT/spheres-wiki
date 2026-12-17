@@ -3,6 +3,7 @@ id: "intelligent-interactions"
 name: "Intelligent Interactions"
 tier: basic
 tags: ["amp", "manipulation"]
+summary: "Gain 3 (amp) options: exclude squares from area effects, spend 1 SP to protect 1+1/5 CL creatures in an area, or make effects dismissible as an immediate action."
 ---
 You can infuse your magic with a sense of intelligence, allowing it to react in special ways.
 

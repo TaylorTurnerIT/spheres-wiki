@@ -3,6 +3,7 @@ id: "voiding-suppression"
 name: "Voiding Suppression"
 tier: advanced
 tags: []
+summary: "Use Spell Selectivity to restrict a Spell Ward to magic sphere effects that cost an exact chosen number of spell points (including 0)."
 ---
 
 **Prerequisites:** Protection sphere (Spell Selectivity, Spell Ward (aegis, ward)), caster level 10th.

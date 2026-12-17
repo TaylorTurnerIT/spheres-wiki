@@ -3,6 +3,7 @@ id: "the-high-priestess"
 name: "The High Priestess"
 tier: advanced
 tags: ["motif"]
+summary: "Grant a motif sharing a linked motif with allies within 30 feet; when the linked motif discharges, relink or discharge for +1/2 CL insight to saves for 1 round."
 ---
 
 **Prerequisites:** Fate sphere, one other (motif) talent, 5th CL or higher.

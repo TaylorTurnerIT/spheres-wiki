@@ -3,6 +3,7 @@ id: "time-clone"
 name: "Time Clone"
 tier: basic
 tags: ["time"]
+summary: "Spend 1/2 target HD (min 1) SP to summon an alternate-timeline copy for 1/2 CL rounds (Will negates) that vanishes on any damage or failed save."
 ---
 
 You draw a version of the target from an alternate timeline to assist you on the battlefield by spending a number of spell points equal to 1/2 the target's total Hit Dice (minimum 1). Activating this ability informs the caster of how many spell points it will cost for their intended target; if they do not have enough spell points, the action is wasted but no spell points are spent.

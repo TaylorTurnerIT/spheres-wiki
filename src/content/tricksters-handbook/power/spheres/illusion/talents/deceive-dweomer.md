@@ -3,6 +3,7 @@ id: "deceive-dweomer"
 name: "Deceive Dweomer"
 tier: advanced
 tags: []
+summary: "Add +1/2 CL enhancement to Use Magic Device emulation checks for 1 minute as a trick, and use Manipulate Aura on alignment, race, type, and level."
 ---
 
 **Prerequisites:** Manipulate Aura, 1st CL or higher.

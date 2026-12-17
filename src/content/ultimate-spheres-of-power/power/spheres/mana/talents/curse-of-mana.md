@@ -3,6 +3,7 @@ id: "curse-of-mana"
 name: "Curse Of Mana"
 tier: advanced
 tags: ["curse"]
+summary: "Spend 3 extra SP on a Mark expunge to make it a permanent curse with no repeat saves, removable only by Break Enchantment, remove curse, or wish."
 ---
 
 **Prerequisites:** Mana sphere, caster level 10th.

@@ -3,6 +3,7 @@ id: "age"
 name: "Age"
 tier: basic
 tags: ["time"]
+summary: "Spend 1 SP to shift a creature 1 (+1/5 CL) age category older or younger (Fortitude negates) while concentrating (1 SP for 1 min/CL), altering physical penalties."
 ---
 
 You may spend a spell point to increase or decrease a target's age by 1 category (Unwilling creatures make a Fortitude save to negate). This adds or removes penalties to physical ability scores but does not add or remove bonuses to mental ability scores. You may move the target 1 age category older or younger, plus an additional category for every 5 caster levels possessed.

@@ -3,6 +3,7 @@ id: "permanent-change"
 name: "Permanent Change"
 tier: advanced
 tags: []
+summary: "Spends 1 extra SP with Change Material to make the transformation instantaneous and permanent, excluding gems and precious/rare metals unless Costly Creation."
 ---
 
 **Prerequisites:** Creation sphere (Change Material (alter), Expanded Materials (material), Forge (alter)), caster level 10th.

@@ -3,6 +3,7 @@ id: "repelling-light"
 name: "Repelling Light"
 tier: basic
 tags: ["light"]
+summary: "Spend 1 SP for bright light that bars creatures of one chosen type or subtype from moving closer to the light source (Fortitude negates each round)."
 ---
 
 You may spend a spell point to create light that repels unwanted creatures. Choose one creature type. In the case of humanoids and outsiders, you must instead choose one subtype.

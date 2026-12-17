@@ -3,6 +3,7 @@ id: "flow"
 name: "Flow"
 tier: basic
 tags: ["manabond"]
+summary: "Maintain a manabond to Funnel (spend 1 SP to give 1) or Sap (1 SP damage for 1 temp SP, Will negates) each round, or pay the recipient's SP costs."
 ---
 
 As a manabond, you can create a magical stream between yourself and the recipient. Each round, as part of maintaining your manabond, you may choose to either funnel or sap the recipient of this manabond.

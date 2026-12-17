@@ -3,6 +3,7 @@ id: "energy-enhancement"
 name: "Energy Enhancement"
 tier: basic
 tags: ["enhance"]
+summary: "Enhance a weapon with corrosive, flaming, frost, or shock (+1 dmg/2 CL), or imbue consumables, splash weapons, or poisons to deal CL energy damage."
 ---
 
 You may enhance a weapon, granting it the corrosive, flaming, frost, or shock weapon special abilities. The weapons deal an extra point of elemental damage for every 2 caster levels possessed.

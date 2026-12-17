@@ -3,6 +3,7 @@ id: "weave-the-fates"
 name: "Weave The Fates"
 tier: advanced
 tags: []
+summary: "Attached arcana grant their passive motif bonuses (non-stacking); spend 1 extra SP when casting a motif to attach up to three arcana instead of one."
 ---
 
 **Prerequisites:** Fate sphere (any one (motif), any one (arcana)), caster level 10th.

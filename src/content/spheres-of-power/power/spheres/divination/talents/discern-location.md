@@ -3,6 +3,7 @@ id: "discern-location"
 name: "Discern Location"
 tier: advanced
 tags: ["divine"]
+summary: "Spend 3 SP to learn the exact location and plane of a seen creature or touched object, bypassing all nondetection except mind blank, Unplottable, or deities."
 ---
 
 **Prerequisites:** Divination sphere, Dowsing, Greater Divine, 15th CL or higher.

@@ -3,6 +3,7 @@ id: "combo-breaker"
 name: "Combo Breaker"
 tier: advanced
 tags: []
+summary: "Spend 2 SP as an immediate action after a willing creature takes damage from an attack or ability to affect it with Eject until its next turn."
 ---
 
 **Prerequisites:** Time Sphere (eject)

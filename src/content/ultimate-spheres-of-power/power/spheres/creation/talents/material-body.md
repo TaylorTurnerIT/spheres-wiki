@@ -3,6 +3,7 @@ id: "material-body"
 name: "Material Body"
 tier: advanced
 tags: ["alter"]
+summary: "Spends 1 SP to turn a willing touched creature's skin into a known solid (1 extra SP for no concentration), granting DR equal to hardness up to a damage cap."
 ---
 
 **Prerequisites:** Creation sphere (any (material) talent, Change Material (alter)), caster level 5th.

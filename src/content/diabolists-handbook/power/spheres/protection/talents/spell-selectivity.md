@@ -3,6 +3,7 @@ id: "spell-selectivity"
 name: "Spell Selectivity [Original]"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Spell Ward to affect only 1 + 1/5 CL chosen spheres, all except those spheres, or magic from a specific source like arcane."
 ---
 **Prerequisites:** Protection sphere (Spell Ward (aegis, ward)), caster level 10th.
 

@@ -3,6 +3,7 @@ id: "greater-earth-creature"
 name: "Greater Earth Creature"
 tier: advanced
 tags: ["companion"]
+summary: "Grant your burrowing companion earth glide through dirt and stone without leaving tunnels, though move earth flings and stuns it (DC 15 Fort)."
 ---
 
 **Prerequisites:** Earth Creature, 5th CL

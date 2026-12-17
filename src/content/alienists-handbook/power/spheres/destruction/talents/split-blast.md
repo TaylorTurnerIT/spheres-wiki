@@ -3,6 +3,7 @@ id: "split-blast"
 name: "Split Blast"
 tier: advanced
 tags: []
+summary: "Assign different Admixture blast types or Admixture feats to Blast Salvo surges; spend 2 SP for 1 + 1 per 3 CL extra single-type surges."
 ---
 **Prerequisites:** Destruction sphere (Admixture, Blast Salvo (blast shape)).
 

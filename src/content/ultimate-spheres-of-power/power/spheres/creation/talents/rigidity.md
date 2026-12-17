@@ -3,6 +3,7 @@ id: "rigidity"
 name: "Rigidity"
 tier: basic
 tags: ["alter"]
+summary: "Spends 1 SP to raise or lower an object's hardness by up to 1/2 CL (-2/+2 HP per inch per hardness point) for 1 minute/CL, even on creation."
 ---
 
 You can spend one spell point to manipulate how rigid an object is. You cannot alter an object that is larger than you can create and the normal restrictions apply. This talent has no effect on gases or liquids, or creatures without hardness as a defensive ability.

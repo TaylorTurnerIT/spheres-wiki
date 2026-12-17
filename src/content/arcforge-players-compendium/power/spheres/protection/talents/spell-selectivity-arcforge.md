@@ -3,6 +3,7 @@ id: "spell-selectivity-arcforge"
 name: "Spell Selectivity [Arcforge Addendum]"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP on Spell Ward or Technological Suppression to include or exclude 1 + 1/5 CL spheres or tech categories, or limit Spell Ward to one magic source."
 ---
 
 **Prerequisites:** Protection sphere (Spell Ward (aegis, ward) or Technological Suppression (aegis, ward)), caster level 10th.

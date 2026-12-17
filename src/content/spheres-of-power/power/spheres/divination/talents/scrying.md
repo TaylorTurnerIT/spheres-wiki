@@ -3,6 +3,7 @@ id: "scrying"
 name: "Scrying"
 tier: advanced
 tags: []
+summary: "Spend 2 SP and 1 hour to view a creature or object at any distance (Will negates, modified by familiarity/connection); sensor follows at 150 ft."
 ---
 
 **Prerequisites:** Divination sphere, Greater Divine, Viewing, 10th CL or higher.

@@ -3,6 +3,7 @@ id: "disrupt-focus"
 name: "Disrupt Focus"
 tier: basic
 tags: ["charm"]
+summary: "Force concentration checks (DC 10+mod+CL/2) up to CL/2 rounds or first failure (Will negates); greater removes concentration (CL rds), powerful persists."
 ---
 
 You can make it harder for a target to concentrate on using their magic.

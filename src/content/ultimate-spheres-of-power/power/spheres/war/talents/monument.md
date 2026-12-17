@@ -3,6 +3,7 @@ id: "monument"
 name: "Monument"
 tier: advanced
 tags: []
+summary: "Spend 8 hours to attach a totem (1 mile/CL range, 1 day/CL) to a non-animated 2,000+ lb manufactured object, sharable with allies for rallying."
 ---
 
 **Prerequisites:** War sphere, caster level 10th.

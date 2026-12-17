@@ -3,6 +3,7 @@ id: "blast-array"
 name: "Blast Array"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP with Admixture + Blast Salvo to vary blast types/Admixture feats per surge (with Greater Admixture, 2 SP for 1 + 1 per 2 CL extra single-type surges)."
 ---
 **Prerequisites:** Destruction sphere (Admixture, Blast Salvo (blast shape), Greater Admixture (advanced), Split Blast (advanced)), caster level 10th.
 

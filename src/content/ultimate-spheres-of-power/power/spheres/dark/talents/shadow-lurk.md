@@ -3,6 +3,7 @@ id: "shadow-lurk"
 name: "Shadow Lurk"
 tier: basic
 tags: ["shadow"]
+summary: "Spend 1 SP to detach a target's shadow as a loyal scout (Str 3, CL HP) for 10 min/CL; taken twice, it gains full Str, 2 HP/CL, non-magical gear, and half-damage attacks."
 ---
 
 As a standard action you may spend a spell point to have a target's shadow split off from them and form a shadow lurk that acts as an independent creature unwaveringly loyal to you for 10 minutes per caster level. A shadow lurk appears as a shaded, obviously spurious version of the target. It is weightless and its equipment is entirely illusionary. It has the same skills, feats, and attributes as the target, except that its Strength score is 3, and only has a number of hit points equal to your caster level.

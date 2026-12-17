@@ -3,6 +3,7 @@ id: "heroism"
 name: "Heroism"
 tier: advanced
 tags: ["word"]
+summary: "Spend 1 SP to grant a target a temporary hero point that disappears after 1 round or once used."
 ---
 
 **Prerequisites:** Fate sphere (Bless (word)), caster level 5th.

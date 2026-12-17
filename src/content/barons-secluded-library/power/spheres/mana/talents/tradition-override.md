@@ -3,6 +3,7 @@ id: "tradition-override"
 name: "Tradition Override"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP with Gift of Knowledge to let the recipient use granted talents with one of your casting traditions or no tradition at all."
 ---
 
 **Prerequisites:** Mana Sphere (Gift of Knowledge (manipulation))

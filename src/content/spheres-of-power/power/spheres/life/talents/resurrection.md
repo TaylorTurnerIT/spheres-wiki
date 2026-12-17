@@ -3,6 +3,7 @@ id: "resurrection"
 name: "Resurrection"
 tier: advanced
 tags: []
+summary: "Spend 3 SP and 1 hour to raise a willing, intact creature dead <= 1 hr/CL at full HP, inflicting 2 permanent negative levels."
 ---
 
 **Prerequisites:** Life Sphere, Resuscitate, 10th CL or higher.

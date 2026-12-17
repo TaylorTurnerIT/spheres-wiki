@@ -3,6 +3,7 @@ id: "portal"
 name: "Portal"
 tier: advanced
 tags: []
+summary: "Spend 1 extra SP when teleporting to open a portal up to 5 ft/CL wide between origin and destination for concentration up to 1 round/CL."
 ---
 
 **Prerequisites:** Warp sphere (Mass Teleport [mass], Wormhole (space)), caster level 5th.

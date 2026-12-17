@@ -3,6 +3,7 @@ id: "speechless"
 name: "Speechless"
 tier: basic
 tags: ["charm", "utility"]
+summary: "Block communication in one language for 1 rd/CL (Will negates); greater lasts 1 day/CL and blocks telepathy, powerful blocks any number of languages."
 ---
 
 You impose a failure to communicate

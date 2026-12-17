@@ -4,6 +4,7 @@ name: "Charge Vampirism"
 tier: advanced
 edition: "ultimate"
 tags: []
+summary: "Adds half the charges drained by Drain (min 1) to your sprite's next Power within 3 rounds and waives its material cost up to the drained amount."
 ---
 
 **Prerequisites:** Technomancy sphere (Power (advanced, program)).

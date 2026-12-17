@@ -3,6 +3,7 @@ id: "manifestation"
 name: "Manifestation"
 tier: advanced
 tags: []
+summary: "Upgrade Limited Manifestation (counts as wish) to imitate unlimited talents (+2 SP past 5th), mass undo or dispel, or spend 25,000 gp for >24 hr/custom magic."
 ---
 **Prerequisites:** Mana sphere (Gift Of Knowledge, Limited Manifestation), at least 3 other spheres known, caster level 20th.
 

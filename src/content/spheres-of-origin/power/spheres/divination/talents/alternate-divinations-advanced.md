@@ -4,6 +4,7 @@ name: "Alternate Divinations, Advanced"
 tier: advanced
 edition: "ultimate"
 tags: ["sense"]
+summary: "Gain advanced senses (Material Sense, See in Darkness, Spirit Sense, Lifesense, Thoughtsense, Touchsight, Storm Vision) for 1-2 SP by sphere."
 ---
 
 **Prerequisites:** Divination sphere, caster level 1st.

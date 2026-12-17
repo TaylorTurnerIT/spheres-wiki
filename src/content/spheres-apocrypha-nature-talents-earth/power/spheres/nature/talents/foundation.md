@@ -3,6 +3,7 @@ id: "foundation"
 name: "Foundation"
 tier: basic
 tags: ["earth", "spirit"]
+summary: "Gain +2+1/5 CL deflection AC and CMD while concentrating on earth geomancing, or spend 1 SP as a standard action for 1 minute/CL while on dirt, sand, or stone."
 ---
 
 *Requires dirt, sand, or stone.*

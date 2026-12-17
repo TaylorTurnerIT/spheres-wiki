@@ -3,6 +3,7 @@ id: "instill-divination"
 name: "Instill Divination"
 tier: basic
 tags: ["instill"]
+summary: "Touch a small liquid container as a standard action to instill a sense, or spend 1 SP to instill a divine ability, functioning as a potion or oil."
 ---
 
 As a standard action you may touch a small container of liquid and instill a sense inside it, or spend a spell point to instill a divine ability inside it. This liquid functions as a potion or oil.

@@ -3,6 +3,7 @@ id: "slow-time"
 name: "Slow Time"
 tier: basic
 tags: ["time"]
+summary: "Spend 1 SP to extend durations of effects in a 10 + 5 ft/5 CL radius burst by up to 1 round/CL (max double duration, Will negates), countering Fast Time."
 ---
 
 You may spend a spell point to decelerate time within a 10-ft.radius burst, +5 ft. per 5 caster levels.

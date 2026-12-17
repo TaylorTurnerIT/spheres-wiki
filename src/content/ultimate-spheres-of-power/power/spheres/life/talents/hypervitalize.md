@@ -3,6 +3,7 @@ id: "hypervitalize"
 name: "Hypervitalize"
 tier: advanced
 tags: []
+summary: "Spend 2 extra SP with Revitalize to upgrade fast healing to regeneration and grant broad condition, Fort-save, and nonlethal immunities."
 ---
 
 **Prerequisites:** Life sphere (Restore Health (cure), Revitalize), caster level 15th.

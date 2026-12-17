@@ -3,6 +3,7 @@ id: "manipulation"
 name: Manipulation
 tier: base
 tags: []
+summary: "Use manipulation and (amp) talents at close range, starting with Shuffle (10+5/10 CL ft radius scrambling targets or converting energy types, Will negates)."
 ---
 
 You learn to bend the rules of magic to your advantage. As a standard action, you may use any (manipulation) that you possess, up to a range of close. You must remain within this range when maintaining a (manipulation) through concentration. When you gain the Mana sphere, you gain the Shuffle manipulation.

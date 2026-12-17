@@ -3,6 +3,7 @@ id: "brutalizing-bludgeon"
 name: "Brutalizing Bludgeon"
 tier: advanced
 tags: []
+summary: "Perform a combat maneuver in place of a Bludgeon attack, or maintain a grapple to deal Bludgeon damage (CMB CL + CAM + size)."
 ---
 
 **Prerequisites:** Telekinesis sphere (Telekinetic Maneuver), caster level 5th.

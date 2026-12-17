@@ -3,6 +3,7 @@ id: "greater-undead"
 name: "Greater Undead"
 tier: advanced
 tags: []
+summary: "Spends 3 SP and 1 hour to permanently create greater undead up to CR 1/2 CL (any CR at CL 15+) if creation prerequisites are met, without automatic control."
 ---
 **Prerequisites:** Death sphere (Sustained Necromancy, Permanent Undead (advanced)), caster level 5th.
 

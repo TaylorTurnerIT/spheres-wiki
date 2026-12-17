@@ -3,6 +3,7 @@ id: "killing-gaze"
 name: "Killing Gaze"
 tier: advanced
 tags: []
+summary: "Delivers ghost strikes as a gaze attack requiring eye contact (Will negates if no save), allowing foes to avert or shut eyes and letting you target yourself via reflection."
 ---
 
 You may target creatures with your ghost strike using a gaze attack. This does not require an attack roll, but any ghost strike which does not normally allow for a saving throw now allows the target to make a Will saving throw to negate the effects.

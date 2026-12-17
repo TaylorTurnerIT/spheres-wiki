@@ -3,6 +3,7 @@ id: "universal-teleport"
 name: "Universal Teleport"
 tier: advanced
 tags: []
+summary: "Remove range limits on True Teleport for interplanetary travel, arriving at your intended spot or a non-lethal zone if no spot is known."
 ---
 
 **Prerequisites:** Warp sphere (Distant Teleport, Flawless Teleport (advanced), True Teleport (advanced), Unseeing Teleport), caster level 17th.

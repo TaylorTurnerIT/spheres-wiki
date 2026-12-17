@@ -3,6 +3,7 @@ id: "shadow-stash"
 name: "Shadow Stash"
 tier: basic
 tags: ["shadow"]
+summary: "Store up to 5 lbs./CL in your shadow (retrieve as move, or 1 SP immediate); taken twice, withdraw un-donned items free and let your shadow wear usable slotted items."
 ---
 
 You may stash items in your shadow, storing each as a move action. The items appear on your shadow as if you were wearing or using them. A small item (a ring or a key) might be unnoticeable, while a larger item (a greatsword, a tower shield) would be quite obvious. You may store up to 5 lbs. of non-living material per caster level. Items have no weight while stashed and can not be used, activated, or provide passive bonuses.

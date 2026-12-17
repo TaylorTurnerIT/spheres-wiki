@@ -3,6 +3,7 @@ id: "control-weather"
 name: "Control Weather"
 tier: base
 tags: []
+summary: "Alter wind, temperature, or precipitation within medium range up to severity 3 (4 at 7th CL, 5 at 14th) by concentrating or spending 1 SP for 1 minute per CL."
 ---
 
 As a standard action, you may control all weather within Medium range, adjusting either the wind, temperature, or precipitation levels. If you are in a confined area such as inside a building, your control only extends to the edge of that space. This change in weather lasts as long as you concentrate, but you may always spend a spell point as a free action to allow this change to continue for 1 minute per caster level without concentration. When using control weather to change the weather's severity, the change happens 1 level change per category per round until the desired severity is reached. When the effect ends, the severity of the altered weather categories returns to normal by 1 step per round.  If you are maintaining the effect through concentration, the effect moves with you. If it is being maintained through a spell point, it remains stationary.

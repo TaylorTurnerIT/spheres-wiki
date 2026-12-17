@@ -3,6 +3,7 @@ id: "arcane-arrestment"
 name: "Arcane Arrestment"
 tier: advanced
 tags: ["suppression"]
+summary: "Spend 1 extra SP on Silence to suppress auras, blocking targets from using effects reliant on descriptors, type, alignment, or allegiance."
 ---
 
 **Prerequisites:** Manipulate Aura, Silence, 5th CL or higher.

@@ -3,6 +3,7 @@ id: "phoenix-resurgence"
 name: "Phoenix Resurgence"
 tier: advanced
 tags: ["fire", "spirit"]
+summary: "Spend 3 SP as an immediate action when disabled or dying (1/hour) to explode for 1d6 fire/CL and revive next round at 0 HP plus CL temp HP for 1 hour."
 ---
 
 **Prerequisites:** Nature sphere (fire) package, Resist Elements (spirit), Wreath Of Elements (spirit), caster level 1st.

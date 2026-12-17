@@ -3,6 +3,7 @@ id: "everglow"
 name: "Everglow"
 tier: advanced
 tags: []
+summary: "Spend 1 SP to make a glow on a willing target or object permanent without bright light or light talents, transferring on/off control to the holder."
 ---
 
 **Prerequisites:** Light sphere, Lasting Light, 1st CL or higher.

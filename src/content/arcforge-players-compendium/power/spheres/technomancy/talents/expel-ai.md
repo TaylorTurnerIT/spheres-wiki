@@ -4,6 +4,7 @@ name: "Expel AI"
 tier: advanced
 edition: "ultimate"
 tags: ["program"]
+summary: "Spends 1 SP to force a routine or AI out of your sprite's host (Will negates) to another host in medium range, destroying an AI if none is available."
 ---
 
 **Prerequisites:** Technomancy sphere (Consume Sprite), caster level 10th.

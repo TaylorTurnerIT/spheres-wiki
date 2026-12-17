@@ -3,6 +3,7 @@ id: "alter-movement"
 name: "Alter Movement"
 tier: basic
 tags: ["enhance"]
+summary: "Enhance a creature to boost one speed by +10 ft. (+2 movement skills) per 5 CL, or halve all speeds and make 5-ft. steps provoke (Acrobatics vs. MSD)."
 ---
 
 You may enhance creatures, increasing or decreasing their speed.

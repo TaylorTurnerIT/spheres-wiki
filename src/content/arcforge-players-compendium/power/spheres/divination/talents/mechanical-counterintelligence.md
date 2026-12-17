@@ -3,6 +3,7 @@ id: "mechanical-counterintelligence"
 name: "Mechanical Counterintelligence"
 tier: advanced
 tags: []
+summary: "Treat technological cameras, radar, and remote sensors as magical sensors for Detect Scrying, using gizmo penetration or CR as effective MSB."
 ---
 
 **Prerequisites:** Divination sphere (Detect Scrying (sense)).

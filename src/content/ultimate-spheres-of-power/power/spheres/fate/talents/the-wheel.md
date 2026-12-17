@@ -3,6 +3,7 @@ id: "the-wheel"
 name: "The Wheel"
 tier: basic
 tags: ["motif"]
+summary: "Grant a motif rolling 1d4 (+1d4/10 CL) for +1 (+1/10 CL) insight to random roll categories; discharge before rolling to add twice the d4 sum as insight to a d20."
 ---
 
 You may grant a motif that empowers the target almost at random. Roll 1d4 when you grant the motif. The target gains a +1 insight bonus to rolls indicated on the table below. This bonus increases by +1 for every 10 caster levels. In addition, for every 10 caster levels, roll an additional 1d4, applying the bonus to that category as well. Bonuses from rolling the same result more than once stack.

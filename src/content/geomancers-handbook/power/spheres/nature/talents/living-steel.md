@@ -3,6 +3,7 @@ id: "living-steel"
 name: "Living Steel"
 tier: advanced
 tags: ["geomancing", "metal", "plant"]
+summary: "Spend 2 SP as a standard action to permanently make a Recover Ore-sized metal object living steel, self-repairing and breaking non-adamantine attackers on nat 1."
 ---
 
 **Prerequisites:** Nature Sphere, Metal Geomancing, 5th CL or higher.

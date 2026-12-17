@@ -3,6 +3,7 @@ id: "hold-on-hope"
 name: "Hold on Hope"
 tier: advanced
 tags: ["word"]
+summary: "Increase or decrease a target's Reliance Point costs by 1 (+1/10 CL, min 1) while concentrating, or spend 1 SP as a free action for 1 round/CL."
 ---
 
 **Prerequisites:** Fate sphere

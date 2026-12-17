@@ -3,6 +3,7 @@ id: "perfect"
 name: "Perfect"
 tier: basic
 tags: ["word"]
+summary: "Spend 1 SP to grant +1 to one ability's checks/skills plus an ability-specific combat or skill boon while concentrating (1 extra SP: 1 min/CL)."
 ---
 
 You may spend a spell point to place a word on a creature that enhances its existing strengths. Choose an ability score. The target gains a +1 bonus to ability checks and skill checks based on that ability score. In addition, the target gains a benefit for the chosen ability score as detailed on the table below.

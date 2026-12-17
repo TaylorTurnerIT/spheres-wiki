@@ -3,6 +3,7 @@ id: "transparency"
 name: "Transparency"
 tier: basic
 tags: ["alter"]
+summary: "Makes known objects transparent while concentrating up to 1 minute/CL (1 SP without concentration), optionally one-way (DC 15 Perception to spot)."
 ---
 
 You may convert any material into a more transparent version of itself as long as you concentrate for up to 1 minute per caster level, but you may always spend a spell point to allow the effect to remain without concentration for its maximum duration.

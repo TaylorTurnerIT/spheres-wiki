@@ -3,6 +3,7 @@ id: "antarctic-circle"
 name: "Antarctic Circle"
 tier: advanced
 tags: []
+summary: "Draw a 10-ft circle as a full-round action (1 SP, 1 hr/CL) repelling bears and granting +2 AC/saves vs them (1 extra SP: all animals) until broken."
 ---
 
 **Prerequisites:** Bear sphere, 5th caster level or higher.

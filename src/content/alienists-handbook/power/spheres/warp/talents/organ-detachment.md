@@ -3,6 +3,7 @@ id: "organ-detachment"
 name: "Organ Detachment"
 tier: advanced
 tags: ["space"]
+summary: "Spend 10 min and 3 SP to detach a functioning organ (up to 1/4 CL; 10% fortification per vital organ), risking 2d6 Con drain if dispelled out of range."
 ---
 **Prerequisites:** Warp sphere, caster level 10th.
 

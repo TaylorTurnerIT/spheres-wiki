@@ -3,6 +3,7 @@ id: "power-of-the-name"
 name: "Power Of The Name"
 tier: advanced
 tags: ["utility"]
+summary: "Extend Hear Name to unlimited and planar range, and learn the speaker's name, appearance, and location without dismissing the sense."
 ---
 
 **Prerequisites:** Divination sphere (Hear Name (advanced)), caster level 10th.

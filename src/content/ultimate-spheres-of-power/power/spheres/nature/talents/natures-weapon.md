@@ -3,6 +3,7 @@ id: "natures-weapon"
 name: "Nature's Weapon"
 tier: basic
 tags: ["spirit"]
+summary: "Gain a package weapon/attack (cacophony, stone fist, fire wielder, blade whip, 1 SP bramble strike, or icicles); if able to share spirits, grant one for 1 rd/CL (1 SP)."
 ---
 
 You may perform one of the following special attacks or gain one of the following benefits. In addition to the effects that already possess a duration, if you possess the ability to grant (spirit) talent abilities to another you may spend a spell point as a standard action to grant a target the ability to use one of these attacks for 1 round per caster level. The options available are dependent on your Nature packages, as outlined below:

@@ -3,6 +3,7 @@ id: "sinister-surprise"
 name: "Sinister Surprise"
 tier: basic
 tags: []
+summary: "Make a non-concentration darkness or blot dormant for 10 minutes/CL (save DC to spot/disable) until triggered, with extra trigger options if taken twice."
 ---
 
 When spending a spell point to create an area of darkness or blot that persists without concentration, you may opt to create a darkness or blot effect that remains dormant until triggered by a creature entering the 10-foot square area at the center of your dormant darkness or blot effect.

@@ -6,6 +6,7 @@ tags:
   - blot
   - darkness
   - meld
+summary: "Grant sneak attack meld (1d6 + 1d6/5 CL), slashing gloom (1d6/odd CL, Reflex half; +1 SP bleed or move dmg), or sickening gloom (Fort negates; +1 SP poison/disease)."
 ---
 
 You gain the following options:

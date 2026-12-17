@@ -3,6 +3,7 @@ id: "create-soul-gem"
 name: "Create Soul Gem"
 tier: advanced
 tags: []
+summary: "Kills a dying creature or captures a 1-round-dead soul into a gem lasting 1 day/CL (Will negates), blocking resurrection until an MSC vs. your MSD shatters it."
 ---
 
 **Prerequisites:** Death sphere, caster level 5th.

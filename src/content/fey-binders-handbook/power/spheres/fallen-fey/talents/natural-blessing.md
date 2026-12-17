@@ -3,6 +3,7 @@ id: "natural-blessing"
 name: "Natural Blessing"
 tier: basic
 tags: ["fey-blessing"]
+summary: "Grants a +1 luck bonus (+1 per 5 CL) on all saving throws to friendly animals, plants, or vermin within 30 feet."
 ---
 
 You may activate the following abilities as fey-blessings:

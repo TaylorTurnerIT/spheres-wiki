@@ -3,6 +3,7 @@ id: "mythical-material-maker"
 name: "Mythical Material Maker"
 tier: advanced
 tags: ["material"]
+summary: "Lets you create and alter adamantine and similarly rare materials at half CL for size and duration, stacking with Costly Creation if permanent."
 ---
 
 **Prerequisites:** Creation sphere (any (material) talent), caster level 15th.

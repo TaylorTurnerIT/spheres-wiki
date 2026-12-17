@@ -3,6 +3,7 @@ id: "focused-might"
 name: "Focused Might"
 tier: advanced
 tags: []
+summary: "Spend 1 SP to lift 1 size larger while concentrating as a full-round action, or 2 SP for 2 sizes larger (move only, no Hostile Lift/bludgeon)."
 ---
 
 **Prerequisites:** Telekinesis Sphere, Powerful Telekinesis, 5th CL or higher

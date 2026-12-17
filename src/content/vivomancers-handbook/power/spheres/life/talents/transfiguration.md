@@ -3,6 +3,7 @@ id: "transfiguration"
 name: "Transfiguration"
 tier: advanced
 tags: []
+summary: "Spend 2 SP as a full-round action to grant an adjacent creature +5 HP/CL (up to 2x max HP), age suspension, and disease/poison immunity for CL hours."
 ---
 
 **Prerequisite:** Life sphere, Restore Health, 10th CL or higher.

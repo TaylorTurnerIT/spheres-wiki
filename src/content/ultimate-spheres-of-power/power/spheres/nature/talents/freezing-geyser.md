@@ -3,6 +3,7 @@ id: "freezing-geyser"
 name: "Freezing Geyser"
 tier: advanced
 tags: ["fire", "water", "geomancing"]
+summary: "Spend 2 SP to concentrate on a boiling geyser dealing 1d6 fire/CL (Reflex half, 3d6 on evasion) followed by 10d6 cold rain that entangles and encases in ice."
 ---
 
 **Prerequisites:** Nature sphere (fire) and (water) package, Create Nature (geomancing), Temperature (fire, geomancing), caster level 15th.

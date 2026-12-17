@@ -3,6 +3,7 @@ id: "instill-weather"
 name: "Instill Weather"
 tier: basic
 tags: ["instill"]
+summary: "As a standard action, instill a mantle or shroud into a small liquid or food until you rest to regain SP, paying SP up front to remove shroud concentration."
 ---
 
 As a standard action you may touch a small container of liquid and instill a mantle or shroud inside it, which functions as a potion or oil. You must spend a spell point to allow shrouds to endure without concentration.

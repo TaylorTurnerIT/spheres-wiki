@@ -3,6 +3,7 @@ id: "vanish-in-shadow"
 name: "Vanish in Shadow"
 tier: advanced
 tags: []
+summary: "Make Hide in Darkness work in any dim light or darkness, and spend 1 additional SP to require Perception checks even from blindsight, tremorsense, or Divination."
 ---
 
 **Prerequisites:** Dark sphere, Hide in Darkness, 5th CL or higher

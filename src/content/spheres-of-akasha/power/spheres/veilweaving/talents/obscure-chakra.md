@@ -3,6 +3,7 @@ id: "obscure-chakra"
 name: "Obscure Chakra"
 tier: "advanced"
 tags: []
+summary: "Gain the unique chakra slot (such as ring or blood) for veils granted by your tradition talent, without class-specific bind benefits or penalties."
 ---
 
 **Prerequisites:** Any (tradition) Veilweaving talent

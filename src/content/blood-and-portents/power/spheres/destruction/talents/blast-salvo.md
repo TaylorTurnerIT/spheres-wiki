@@ -3,6 +3,7 @@ id: "blast-salvo"
 name: "Blast Salvo"
 tier: basic
 tags: ["blast-shape"]
+summary: "Split blast dice into 2 simultaneous touch/ray surges (min 1 die each), or spend 1 extra SP for 1 + 1/6 CL extra surges; effects trigger once."
 ---
 
 Instead of a single destructive blast, you unleash a volley of destructive power. You deliver 2 surges, each requiring a melee touch attack or a ranged touch attack within range. A ranged surge counts as a ray attack. Each surge may be delivered at the same or different targets, but all surges must be delivered simultaneously. Determine the damage dealt by each surge by distributing the damage dice dealt by your destructive blast between each surge. A surge must deal at least 1 damage die or you do not create that surge. If you spend an additional spell point, you may deliver one additional surge, plus 1 surge for every 6 caster levels you possess.

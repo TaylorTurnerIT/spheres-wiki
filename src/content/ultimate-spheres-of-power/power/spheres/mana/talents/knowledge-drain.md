@@ -3,6 +3,7 @@ id: "knowledge-drain"
 name: "Knowledge Drain"
 tier: advanced
 tags: []
+summary: "On Manathief SP drain, force a penalized Will save to steal 1 talent or base sphere for 24 hours (blocks target until rest; retain 1+1/10 CL, extendable)."
 ---
 
 **Prerequisites:** Mana sphere (Manathief (advanced, expunge), Gift Of Knowledge (manipulation)), caster level 1st.

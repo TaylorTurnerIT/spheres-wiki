@@ -3,6 +3,7 @@ id: "whats-yours-is-ours"
 name: "What's Yours Is Ours"
 tier: advanced
 tags: []
+summary: "Clone magical healing, consumable items, or food benefiting your Soulmate manabond recipient onto yourself without redirecting them further."
 ---
 
 **Prerequisites:** Mana sphere (Soulmate (manabond)), caster level 1st.

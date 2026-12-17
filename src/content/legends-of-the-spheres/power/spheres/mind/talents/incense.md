@@ -3,7 +3,7 @@ id: "incense"
 name: "Incense"
 tier: basic
 tags: ["charm"]
-
+summary: "Make a target angry or livid for 1 rd/CL (Will negates); greater makes it enraged (save: angry 1 rd), powerful makes it frenzied and redirectable."
 ---
 
 You stoke the target's anger into a raging inferno.

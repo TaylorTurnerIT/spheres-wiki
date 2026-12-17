@@ -3,6 +3,7 @@ id: "distant-deception"
 name: "Distant Deception"
 tier: advanced
 tags: []
+summary: "Extend your illusion range to 1,000 ft. + 100 ft./CL, requiring individual identification for distant glamers and matching sensation for distant figments."
 ---
 
 **Prerequisites:** Illusion sphere (Ranged Illusion [range] x2), caster level 5th.

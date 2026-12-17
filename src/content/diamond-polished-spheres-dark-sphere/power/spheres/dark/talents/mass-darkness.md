@@ -3,6 +3,7 @@ id: mass-darkness
 name: Mass Darkness
 tier: basic
 tags: []
+summary: "Split a gloom's radius into multiple 5-foot-increment glooms, or spend +1 SP to affect 1 + 1/2 CL creatures with cloak at 1 step shorter non-concentration duration."
 ---
 
 You gain the following options:

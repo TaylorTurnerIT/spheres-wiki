@@ -3,6 +3,7 @@ id: "transfer"
 name: "Transfer"
 tier: basic
 tags: ["manipulation"]
+summary: "Spend 1 SP to give another creature 2+1/5 CL temp SP (cleared after one SP-costing effect), or spend 1 SP to give 1 real SP (Will negates if unwilling)."
 ---
 
 You can spend a spell point to bestow your magical potential to a creature other than yourself, granting the target 2 temporary spell points, plus 1 for every 5 caster levels you possess. After the target uses a sphere effect that costs at least 1 spell point, all granted temporary spell points are removed, even if the effect did not use all of them.

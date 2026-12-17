@@ -3,6 +3,7 @@ id: "arrest-flow"
 name: "Arrest Flow"
 tier: advanced
 tags: ["still"]
+summary: "Spend 2 SP on a blood-controlled target to knock it unconscious (Fort: staggered 1 round), forcing a Fort save next round or die (death effect)."
 ---
 
 **Prerequisites:** 15th CL or higher.

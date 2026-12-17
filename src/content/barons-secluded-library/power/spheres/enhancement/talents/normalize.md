@@ -3,6 +3,7 @@ id: "normalize"
 name: "Normalize"
 tier: advanced
 tags: ["enhance"]
+summary: "Enhance a creature so chosen d20 roll types (+1 type per 5 CL) roll 2d10 instead, treating double 1s as a natural 1."
 ---
 
 **Prerequisites:** Enhancement Sphere

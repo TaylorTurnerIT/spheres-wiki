@@ -3,6 +3,7 @@ id: "blood-control"
 name: "Blood Control"
 tier: base
 tags: []
+summary: "Establish a concentration link (1 SP: 1 round/CL) to a target's blood in close range (Fort negates; -4 if bleeding or <1/2 HP) to apply quicken/still effects."
 ---
 
 As a standard action, you may establish a link to the blood of a target within close range. Unwilling targets are permitted a Fortitude save. Targets with less than half their maximum hit points or taking bleed damage take a -4 penalty on this save. This link lasts for as long as you concentrate, though you may spend a spell point for it to last 1 round per caster level without concentration. Targets that gain immunity to bleed damage from their creature type, subtype, or a template are immune to blood control. Creatures that gain immunity to bleed damage from other sources are susceptible to blood control, but still benefit from their immunity against bleed damage.
