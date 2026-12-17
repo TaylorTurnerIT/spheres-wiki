@@ -5,7 +5,7 @@ type: article
 tags: []
 ---
 
-*Last updated: 2026-12-15.*
+*Last updated: 2026-12-16.*
 
 Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts.
 
@@ -82,6 +82,12 @@ This site writes small values to your browser's local and session storage to rem
       <td>localStorage</td>
       <td>Stores named saved casting traditions created via the Save button in the Casting Tradition Builder or the Save to My Traditions button on a shared tradition preview. Each record includes a stable id, display name, optional notes, updated timestamp, schema version, and compact selection state</td>
       <td>Indefinite until deleted via the Builder's Delete button or browser data clear. Users can export saved traditions as a portable JSON backup via the Export Catalog button, and import them via the Import Catalog button. Reset to Defaults clears the active builder state without deleting saved traditions</td>
+    </tr>
+    <tr>
+      <td><code>spheres-wiki-recent-pages</code></td>
+      <td>localStorage</td>
+      <td>Stores up to 12 recently visited and user-pinned page links (normalized path, display title, optional system and entry kind, pin status, and visit timestamp) in browser storage to populate the local Quick-Jump strip and empty-query Quick-Search list</td>
+      <td>Indefinite until cleared via the Clear button in the Quick-Search Pinned &amp; Recent dropdown or by clearing browser site data</td>
     </tr>
   </tbody>
 </table>

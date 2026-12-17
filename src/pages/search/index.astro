@@ -2,6 +2,7 @@
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
 import TagBadge from '@/core/components/TagBadge.astro';
 import Breadcrumb from '@/core/components/Breadcrumb.astro';
+import RecentJumpStrip from '@/core/components/RecentJumpStrip.astro';
 import { url } from '@/core/lib/url';
 import { escapeHtml } from '@/core/lib/html';
 import { mdLinksToHtml } from '@/core/lib/mdLinks';
@@ -141,6 +142,8 @@ const initialResultsHtml = manifest.slice(0, PAGE_SIZE_SSR).map(renderSsrCard).j
         aria-label="Search"
       />
     </div>
+
+    <RecentJumpStrip id="search-recent-jump" variant="search" />
 
     <div class="search-page-filters" id="sp-filters">
       <div class="sp-filter-group" id="sp-system-group">

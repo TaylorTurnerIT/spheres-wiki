@@ -5,6 +5,7 @@ import RefCard from '@/spheres/components/RefCard.astro';
 import HomeIndexBox from '@/spheres/components/HomeIndexBox.astro';
 import HomeTopicDirectory from '@/spheres/components/HomeTopicDirectory.astro';
 import SectionHeading from '@/core/components/SectionHeading.astro';
+import RecentJumpStrip from '@/core/components/RecentJumpStrip.astro';
 import { isPrestigeClass } from '@/pf1e/lib/classProgression';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import type { ArticleEntry, ClassEntry, SphereEntry } from '@/spheres/types';
@@ -111,6 +112,7 @@ const wikiSubtitle = latestChange
       </div>
       <div id="hero-search-results" class="search-results-dropdown hero-results-dropdown" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
     </div>
+    <RecentJumpStrip id="hero-recent-jump" variant="hero" />
   </div>
 
   <SectionHeading label="Quick Reference — All Spheres" />
