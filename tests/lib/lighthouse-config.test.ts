@@ -22,11 +22,11 @@ const lighthouseConfig = JSON.parse(
     };
   };
 };
-const deployWorkflow = readFileSync(
-  new URL("../../.github/workflows/deploy.yml", import.meta.url),
+const verifyWorkflow = readFileSync(
+  new URL("../../.github/workflows/verify-wiki.yml", import.meta.url),
   "utf8",
 );
-const deployWorkflowParsed = parse(deployWorkflow) as {
+const verifyWorkflowParsed = parse(verifyWorkflow) as {
   jobs: Record<string, { steps?: Array<Record<string, any>> }>;
 };
 const tabbedContent = readFileSync(
@@ -76,14 +76,14 @@ describe("Lighthouse CI deployment-path configuration", () => {
   });
 
   it("uses the real Preview server without rewriting the build tree", () => {
-    expect(deployWorkflow).toContain("bun run preview -- --host 127.0.0.1");
-    expect(deployWorkflow).toContain("http://127.0.0.1:4321/");
-    expect(deployWorkflow).not.toContain("ln -sfn . dist/spheres-wiki");
+    expect(verifyWorkflow).toContain("bun run preview -- --host 127.0.0.1");
+    expect(verifyWorkflow).toContain("http://127.0.0.1:4321/");
+    expect(verifyWorkflow).not.toContain("ln -sfn . dist/spheres-wiki");
     expect(existsSync(path.join(workflowsDir, "test.yml"))).toBe(false);
   });
 
   it("makes full CI builds independent of shallow PR checkouts", () => {
-    const checkSteps = deployWorkflowParsed.jobs.checks.steps ?? [];
+    const checkSteps = verifyWorkflowParsed.jobs.checks.steps ?? [];
     const checkout = checkSteps.find(
       (step) =>
         typeof step.uses === "string" &&
@@ -94,9 +94,7 @@ describe("Lighthouse CI deployment-path configuration", () => {
       checkSteps.some(
         (step) =>
           typeof step.run === "string" &&
-          step.run.includes(
-            `FALLOW_AUDIT_BASE=origin/\${GITHUB_BASE_REF:-main}`,
-          ),
+          step.run.includes(`FALLOW_AUDIT_BASE=origin/\${CI_BASE_REF:-main}`),
       ),
     ).toBe(true);
   });

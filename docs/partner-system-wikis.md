@@ -52,8 +52,8 @@ No shared UI or build logic should be copy-pasted across partner repositories.
 
 Partner wikis need reliable links back to core Spheres pages without duplicating Spheres content (see Issue `#302` Phase 4 and [wiki-federation-plan.md](./wiki-federation-plan.md#primitive-d--build-time-cross-wiki-links--backlinks)):
 
-1. Each wiki publishes a versioned `link-index.sqlite.zst` artifact outside `dist/` (with `schema_version`, `git_sha`, and pinned SHA-256 lock manifests), retiring the earlier `link-index.json` / `ExternalWikiManifest` draft.
-2. `entryLinkIndex` opens one read-only SQLite handle per pinned upstream wiki (or merges them into `.cache/external-links.sqlite`, avoiding SQLite's `ATTACH` limit) and `remarkEntryLinks` parses hyphen-safe `@wiki:type:id` / `@wiki:system:type:id` references.
+1. Each wiki emits a build-time `/link-index.json` manifest matching `ExternalWikiManifest` (`{ slug, origin, entries: [{ type, id, name, href, system?, aliases? }] }`, built via `buildExternalLinkIndexManifest()` in `src/core/contracts/entryPlugin.ts`). Once the network outgrows JSON manifests, sites can upgrade seamlessly to versioned `link-index.sqlite.zst` artifacts (see Issue `#302` Phase 4 and [wiki-federation-plan.md](./wiki-federation-plan.md#primitive-d--build-time-cross-wiki-links--backlinks)).
+2. `createRemarkEntryLinks()` accepts `externalManifests` and resolves hyphen-safe `@<wiki>:<type>:<id>` and `@<wiki>:<system>:<type>:<id>` references (including `entry.aliases`) through `lookupExternalWikiLink()`.
 3. Local entries resolve to relative URLs. External references resolve to pinned `https://...` origins and fail CI if a referenced target does not exist.
 
 ### Shared user preferences across `*.spheres.wiki`
@@ -132,6 +132,25 @@ The repository already holds standalone archive directories outside `SYSTEMS` (c
    - Reach out to third-party Kineticist authors and publishers for official art agreements and optional repo contributor access.
    - Expand coverage across major 3PP Kineticist supplements (*Kineticists of Porphyra*, *Legendary Kineticists*, *Expanded Kineticist*, etc.).
    - Reuse the proven `@spheres-wiki/core` template to roll out subsequent partner wikis (`arcforge.spheres.wiki`, `strange-magic.spheres.wiki`, `pact-magic.spheres.wiki`, `akashic.spheres.wiki`, and others) one by one.
+
+---
+
+## Partner Wiki Template Checklist (`partner-wiki-template`)
+
+Every new partner repository (`kineticist.spheres.wiki`, `arcforge.spheres.wiki`, etc.) ships with this standardized contract:
+
+1. **Site & Theme Config (`src/config/wiki.site.config.ts`, `src/config/wiki.theme.config.ts`)**
+   - Required `WikiSiteConfig` fields: `title`, `origin`, `defaultDescription`, `searchPlaceholder`, `headerNav`, `systems`, `defaultSystem`, `footerDisclaimer`, optional `networkSites` (`>= 2` entries activates `<NetworkSwitcher />`), optional `publisherOrder` / `legalTitleAliases`.
+   - Required `WikiThemeConfig` fields: `storageKey`, `customStorageKey`, `defaultLightTheme`, `defaultDarkTheme`, `builderHref`, `tokenKeys`, `systemAccents` (`N >= 0` accents with optional `hueWindow`), `themes`, `lightThemes`, `darkThemes`, `themeById`, `legacyAliases`, and `sharedCookieDomain: "spheres.wiki"` for cross-subdomain display preferences.
+2. **Cross-Wiki Linking & Search Handoff**
+   - Emit `/link-index.json` via `buildExternalLinkIndexManifest()` (`src/core/contracts/entryPlugin.ts`).
+   - Pass upstream manifests into `createRemarkEntryLinks({ externalManifests })` to resolve `@<wiki>:[<system>:]<type>:<id>` links with CI failure on broken targets.
+   - Optionally configure `crossWikiSearchFallback: { label, urlTemplate }` on `SearchClientConfig` for zero-result search handoff.
+3. **Verification & Reusable CI**
+   - Add `wiki.verify.config.mjs` declaring the site's `themeConfig`, `contentDir`, `distDir`, `toc`, `routes`, `performance`, and `smoke` configs for `scripts/spheres-verify.mjs` (`--static`, `--content`, `--dist`, `--browser`, `--equivalence`).
+   - Call `.github/workflows/verify-wiki.yml` (`on: workflow_call`) from the partner repo's workflow so static checks, content validation, site build, browser smoke, UX fuzzing, and Lighthouse run identically across all wikis.
+4. **Core Package Rollout**
+   - Configure Renovate or Dependabot to open automated PRs whenever `@spheres-wiki/core` publishes a new release, gated by `verify-wiki.yml`.
 
 ---
 

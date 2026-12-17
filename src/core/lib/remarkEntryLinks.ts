@@ -1,6 +1,10 @@
 // Core Markdown remark plugin for explicit `@type:id` links and prerequisite auto-linking.
 // Site layers instantiate `createRemarkEntryLinks(...)` with their accepted types and resolvers.
 import { visit } from "unist-util-visit";
+import {
+  type ExternalWikiManifest,
+  lookupExternalWikiLink,
+} from "@/core/contracts/entryPlugin";
 
 export interface EntryResolvers {
   resolveSphere: (name: string, base: string) => string | null;
@@ -37,6 +41,8 @@ interface RemarkEntryLinksPluginConfig {
   ) => string | null;
   /** Derive the active edition for a source markdown file path. */
   readonly resolveEditionForFile?: (filePath?: string) => string | undefined;
+  /** Optional sibling-wiki manifests for `@<wiki>:[<system>:]<type>:<id>` links. */
+  readonly externalManifests?: Readonly<Record<string, ExternalWikiManifest>>;
 }
 
 interface RemarkEntryLinksOptions {
@@ -81,16 +87,56 @@ export function createEntryResolvers(
 export function createRemarkEntryLinks(config: RemarkEntryLinksPluginConfig) {
   const entryTypesPattern = config.entryTypes.join("|");
   const explicitLinkRe = new RegExp(
-    `^@(?:(\\w+):)?(${entryTypesPattern}):(.+)$`,
+    `^@(?:([a-z0-9-]+):)?(${entryTypesPattern}):(.+)$`,
   );
-  const explicitPrefixRe = new RegExp(`^@(?:(\\w+):)?(${entryTypesPattern}):`);
+  const explicitPrefixRe = new RegExp(
+    `^@(?:([a-z0-9-]+):)?(${entryTypesPattern}):`,
+  );
+  const externalManifests = config.externalManifests ?? {};
+  const externalWikiSlugs = Object.keys(externalManifests);
+  const externalLinkRe =
+    externalWikiSlugs.length > 0
+      ? new RegExp(
+          `^@(${externalWikiSlugs.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}):(?:([a-z0-9-]+):)?([a-z0-9-]+):(.+)$`,
+        )
+      : null;
+  const externalPrefixRe =
+    externalWikiSlugs.length > 0
+      ? new RegExp(
+          `^@(${externalWikiSlugs.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}):`,
+        )
+      : null;
   const defaultResolvers = createEntryResolvers(config.getEntryUrlByName);
+
+  function resolveExternalWikiRef(value: string): string | null {
+    if (!externalLinkRe) return null;
+    const match = value.match(externalLinkRe);
+    if (!match) return null;
+    const [, wikiSlug, system, rawType, rawId] = match;
+    const type = config.typeAliases?.[rawType] ?? rawType;
+    const [id, fragment] = rawId.split("#", 2);
+    const resolved = lookupExternalWikiLink(externalManifests, wikiSlug, {
+      type,
+      id,
+      system,
+    });
+    return resolved && fragment ? `${resolved}#${fragment}` : resolved;
+  }
+
+  function isKnownExplicitPrefix(value: string): boolean {
+    return (
+      explicitPrefixRe.test(value) || Boolean(externalPrefixRe?.test(value))
+    );
+  }
 
   function resolveExplicitEntryLink(
     value: string,
     base: string,
     edition?: string,
   ): string | null {
+    if (externalPrefixRe?.test(value)) {
+      return resolveExternalWikiRef(value);
+    }
     const match = value.match(explicitLinkRe);
     if (!match) return null;
 
@@ -145,7 +191,7 @@ export function createRemarkEntryLinks(config: RemarkEntryLinksPluginConfig) {
           const resolved = resolveExplicitEntryLink(original, base, edition);
           if (resolved) {
             node.url = resolved;
-          } else if (explicitPrefixRe.test(original)) {
+          } else if (isKnownExplicitPrefix(original)) {
             throw new Error(
               `[remarkEntryLinks] Unresolved entry link: ${original}`,
             );

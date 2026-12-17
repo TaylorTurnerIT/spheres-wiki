@@ -1,18 +1,12 @@
 #!/usr/bin/env node
 // Single-pass validation: v2 consistency (id matches filename) + tag integrity.
-import fs from "node:fs";
+// Delegates all validation logic to the portable `verifyContentEntries` engine.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse as parseYaml } from "yaml";
 import { inferFromPath } from "../src/spheres/lib/inferFromPath.ts";
 import { validateClassTable } from "./lib/class-table-validation.mjs";
-import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
-import { findContentSecurityViolations } from "./lib/content-security.mjs";
-import {
-  validateEntryTags,
-  validateTagDefinition,
-  validateUnusedTags,
-} from "./lib/tag-validation.mjs";
+import { verifyContentEntries } from "./lib/content-entries-check.mjs";
+import { SPHERES_TAG_RULE_OPTIONS } from "./lib/tag-validation.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const contentDir = path.resolve(__dirname, "../src/content");
@@ -25,9 +19,7 @@ const BUILTIN_TAGS = new Set([
   "sphere",
 ]);
 
-function isSyntheticTag(tag) {
-  return BUILTIN_TAGS.has(tag) || tag.endsWith("-sphere");
-}
+const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
 
 const BODY_MARKUP_RULES = [
   {
@@ -127,257 +119,23 @@ const BODY_MARKUP_RULES = [
   },
 ];
 
-const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
-
-function validateEditionField(edition, relPath) {
-  if (edition === undefined) return false;
-  if (typeof edition === "string" && VALID_POWER_EDITIONS.has(edition)) {
-    return false;
-  }
-  console.error(
-    `Invalid edition "${String(edition)}" in ${relPath} — expected "polished", "ultimate" or "original".`,
-  );
-  return true;
-}
-
-function validateEntryEditionSystem(edition, effectiveSystem, relPath) {
-  if (effectiveSystem === "power") return false;
-  console.error(
-    `Invalid edition "${edition}" in ${relPath} — entry-level edition is only allowed for system "power" (got "${effectiveSystem ?? "none"}").`,
-  );
-  return true;
-}
-
-function validateEntryEdition(edition, effectiveSystem, relPath) {
-  if (edition === undefined) return false;
-  return (
-    validateEditionField(edition, relPath) ||
-    validateEntryEditionSystem(edition, effectiveSystem, relPath)
-  );
-}
-
-function recordBookSystem(bookMeta, bookName, bookSystems) {
-  if (bookMeta && typeof bookMeta.system === "string") {
-    bookSystems.set(bookName, bookMeta.system);
-  }
-}
-
-function validateBookYamlFile(dir, bookName, bookSystems) {
-  const bookPath = path.join(dir, bookName, "_book.yaml");
-  if (!fs.existsSync(bookPath)) return false;
-  try {
-    const bookMeta = parseYaml(fs.readFileSync(bookPath, "utf8"));
-    recordBookSystem(bookMeta, bookName, bookSystems);
-    return validateEditionField(
-      bookMeta?.edition,
-      path.relative(dir, bookPath),
-    );
-  } catch (e) {
-    console.error(`Error parsing YAML in ${bookPath}: ${e.message}`);
-    return true;
-  }
-}
-
-function validateBookYamls(dir) {
-  const bookSystems = new Map();
-  const bookDirs = fs
-    .readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name);
-  const failed = bookDirs.reduce(
-    (acc, name) => validateBookYamlFile(dir, name, bookSystems) || acc,
-    false,
-  );
-  return { failed, bookSystems };
-}
-
-function reportErrors(errors) {
-  for (const error of errors) console.error(error);
-  return errors.length > 0;
-}
-
-function validateBodyMarkup(bodyText, relPath) {
-  let failed = false;
-  for (const rule of BODY_MARKUP_RULES) {
-    if (!rule.re.test(bodyText)) continue;
-    console.error(`${rule.name} in ${relPath} — ${rule.hint}.`);
-    failed = true;
-  }
-  return failed;
-}
-
-function validateContentSecurity(fullContent, relPath) {
-  const violations = findContentSecurityViolations(fullContent, relPath);
-  for (const violation of violations) {
-    console.error(`${violation.name} in ${relPath} — ${violation.hint}.`);
-  }
-  return violations.length > 0;
-}
-
-if (!fs.existsSync(contentDir)) {
-  console.log("Content directory does not exist.");
-  process.exit(0);
-}
-
-const allFiles = getMarkdownFilesRecursively(contentDir, {
-  skipQuarantine: true,
+const result = verifyContentEntries(contentDir, {
+  inferFromPath,
+  validEditions: VALID_POWER_EDITIONS,
+  editionSystems: new Set(["power"]),
+  builtinTags: BUILTIN_TAGS,
+  isSyntheticTag: (tag) => BUILTIN_TAGS.has(tag) || tag.endsWith("-sphere"),
+  bodyMarkupRules: BODY_MARKUP_RULES,
+  tagRuleOptions: SPHERES_TAG_RULE_OPTIONS,
+  validateClassTable,
 });
-const definedTags = new Set();
-const definedTagMeta = new Map(); // tagId -> { bookSlug, relPath }
-const referencedTags = new Map(); // tagId -> [filePaths]
-const idMap = new Map(); // id -> [filePaths]
-const { failed: bookYamlFailed, bookSystems } = validateBookYamls(contentDir);
-let hasError = bookYamlFailed;
 
-for (const filePath of allFiles) {
-  const content = fs.readFileSync(filePath, "utf8");
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-
-  if (!match) {
-    console.error(`Error: No frontmatter found in ${filePath}`);
-    hasError = true;
-    continue;
-  }
-
-  let frontmatter;
-  try {
-    frontmatter = parseYaml(match[1]);
-  } catch (e) {
-    console.error(`Error parsing YAML in ${filePath}: ${e.message}`);
-    hasError = true;
-    continue;
-  }
-
-  if (!frontmatter) continue;
-
-  // Resolve type and id: prefer frontmatter (legacy), fall back to path inference.
-  const relPath = path.relative(contentDir, filePath);
-  const bookSlug = relPath.split(path.sep)[0];
-  const relPathFromBook = relPath.split(path.sep).slice(1).join(path.sep);
-  const inferred = inferFromPath(relPathFromBook);
-  const entryType = frontmatter.type ?? inferred.type;
-  const entryId = frontmatter.id ?? inferred.id;
-  const effectiveSystem =
-    inferred.system ?? frontmatter.system ?? bookSystems.get(bookSlug);
-
-  if (validateEntryEdition(frontmatter.edition, effectiveSystem, relPath)) {
-    hasError = true;
-  }
-  if (validateContentSecurity(content, relPath)) {
-    hasError = true;
-  }
-
-  // v2 check: resolved id must match filename
-  const fileSlug = path.basename(filePath, ".md");
-  if (entryId) {
-    // V59: reject hex-prefix slugs (Wikidot color code artifacts like 993300).
-    // Require at least one digit in the first 6 chars to avoid false positives on
-    // a-f-only words like "deadcaller" or "beefsteak".
-    const prefix6 = entryId.slice(0, 6);
-    if (
-      prefix6.length === 6 &&
-      /^[0-9a-fA-F]+$/.test(prefix6) &&
-      /[0-9]/.test(prefix6)
-    ) {
-      console.error(
-        `V59 Violation: ${filePath} has hex-prefixed ID "${entryId}"`,
-      );
-      hasError = true;
-    }
-    if (entryId !== fileSlug) {
-      console.error(
-        `V2 Violation: ${filePath} has ID "${entryId}" but filename is "${fileSlug}.md"`,
-      );
-      hasError = true;
-    }
-
-    // Book+type+system-scoped ID uniqueness: same entry ID in different books or systems is valid.
-    const typeIdKey = `${entryType}:${bookSlug}:${effectiveSystem ?? ""}:${entryId}`;
-    if (!idMap.has(typeIdKey)) idMap.set(typeIdKey, []);
-    idMap.get(typeIdKey).push(filePath);
-  }
-
-  // tag checks
-  if (entryType === "tag") {
-    definedTags.add(entryId);
-    definedTagMeta.set(entryId, { bookSlug, relPath });
-    if (
-      reportErrors(
-        validateTagDefinition({
-          id: entryId,
-          label: frontmatter.label ?? frontmatter.name,
-          relPath,
-        }),
-      )
-    ) {
-      hasError = true;
-    }
-    continue;
-  }
-
-  if (entryType === "class") {
-    for (const tableError of validateClassTable(
-      frontmatter.classTable,
-      relPath,
-    )) {
-      console.error(tableError);
-      hasError = true;
-    }
-  }
-
-  const fmEnd = match.index + match[0].length;
-  const bodyText = content.substring(fmEnd);
-  if (validateBodyMarkup(bodyText, relPath)) {
-    hasError = true;
-  }
-
-  const tags = frontmatter.tags;
-  if (!Array.isArray(tags)) continue;
-
-  if (
-    reportErrors(
-      validateEntryTags({ entryType, effectiveSystem, tags, relPath }),
-    )
-  ) {
-    hasError = true;
-  }
-
-  for (const tag of tags) {
-    if (typeof tag !== "string") continue;
-    if (!referencedTags.has(tag)) referencedTags.set(tag, []);
-    referencedTags.get(tag).push(filePath);
-  }
-}
-
-for (const [key, files] of idMap.entries()) {
-  if (files.length > 1) {
-    const fileList = files.map((f) => path.relative(contentDir, f)).join(", ");
-    console.error(
-      `Error: Duplicate ID "${key}" found in ${files.length} files: [${fileList}]`,
-    );
-    hasError = true;
-  }
-}
-
-for (const [tag, files] of [...referencedTags.entries()].sort()) {
-  if (definedTags.has(tag) || isSyntheticTag(tag)) continue;
-  const fileList = files.map((f) => path.relative(contentDir, f)).join(", ");
-  console.error(
-    `Undefined tag "${tag}" referenced in ${files.length} file(s): [${fileList}]`,
-  );
-  hasError = true;
-}
-
-if (reportErrors(validateUnusedTags(definedTagMeta, referencedTags))) {
-  hasError = true;
-}
-
-if (hasError) {
+if (!result.passed) {
+  for (const err of result.errors) console.error(err);
   console.error("\nValidation FAILED.");
   process.exit(1);
-} else {
-  console.log(
-    `Validation passed. ${allFiles.length} files checked, ${definedTags.size} tags defined, ${referencedTags.size} unique tags referenced.`,
-  );
-  process.exit(0);
 }
+
+console.log(
+  `Validation passed. ${result.filesChecked} files checked, ${result.definedTagCount} tags defined, ${result.referencedTagCount} unique tags referenced.`,
+);

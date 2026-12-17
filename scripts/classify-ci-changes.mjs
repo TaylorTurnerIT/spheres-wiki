@@ -23,11 +23,16 @@ const CONTENT_PREFIXES = [
 
 const NON_CONTENT_EXACT = new Set([
   "scripts/lib/compiled-theme-check.mjs",
+  "scripts/lib/content-routes-check.mjs",
   "scripts/lib/css-conformance.mjs",
   "scripts/lib/css-equivalence.mjs",
   "scripts/lib/idiom-checks.mjs",
   "scripts/lib/layer-boundaries.mjs",
+  "scripts/lib/ogl-check.mjs",
+  "scripts/lib/theme-data-check.mjs",
+  "scripts/lib/toc-coverage-check.mjs",
   "scripts/lib/ux-fuzzer-checks.mjs",
+  "scripts/lib/view-transition-smoke.mjs",
   "scripts/check-compiled-themes.mjs",
   "scripts/css-conformance-budget.json",
   "scripts/verify-css-equivalence.mjs",

@@ -373,6 +373,7 @@ export function runPathInference(
 /**
  * Resolve an explicit cross-wiki link against build-time `link-index.json`
  * manifests emitted by sibling sites (for example, `spheres.wiki`).
+ * Matches both canonical `entry.id` and any entry in `entry.aliases`.
  */
 export function lookupExternalWikiLink(
   manifests: Readonly<Record<string, ExternalWikiManifest>>,
@@ -385,7 +386,7 @@ export function lookupExternalWikiLink(
   const match = manifest.entries.find(
     (entry) =>
       entry.type === ref.type &&
-      entry.id === ref.id &&
+      (entry.id === ref.id || Boolean(entry.aliases?.includes(ref.id))) &&
       (ref.system === undefined || entry.system === ref.system),
   );
   if (!match) return null;
@@ -393,4 +394,61 @@ export function lookupExternalWikiLink(
   const origin = manifest.origin.replace(/\/+$/, "");
   const href = match.href.startsWith("/") ? match.href : `/${match.href}`;
   return `${origin}${href}`;
+}
+
+function toExternalLinkIndexEntry(
+  entry: CoreBaseEntry,
+  store: CoreEntryStore,
+): ExternalLinkIndexEntry | null {
+  if (entry.modifies) return null;
+  const href = store.urlOf(entry);
+  if (!href) return null;
+  const aliases =
+    entry.canonicalId && entry.canonicalId !== entry.id
+      ? [entry.canonicalId]
+      : undefined;
+  return {
+    type: entry.type,
+    id: entry.id,
+    name: entry.name,
+    href,
+    ...(entry.system ? { system: entry.system } : {}),
+    ...(aliases ? { aliases } : {}),
+  };
+}
+
+/**
+ * Build a deterministic `/link-index.json` manifest from a `CoreEntryStore`.
+ *
+ * @public
+ */
+export function buildExternalLinkIndexManifest(options: {
+  readonly slug: string;
+  readonly origin: string;
+  readonly store: CoreEntryStore;
+  readonly types?: readonly string[];
+}): ExternalWikiManifest {
+  const { slug, origin, store } = options;
+  const targetTypes = options.types ?? store.types();
+  const entries: ExternalLinkIndexEntry[] = [];
+
+  for (const type of targetTypes) {
+    if (!store.hasType(type)) continue;
+    for (const entry of store.values(type)) {
+      const record = toExternalLinkIndexEntry(entry, store);
+      if (record) entries.push(record);
+    }
+  }
+
+  entries.sort((a, b) =>
+    `${a.type}:${a.system ?? ""}:${a.id}`.localeCompare(
+      `${b.type}:${b.system ?? ""}:${b.id}`,
+    ),
+  );
+
+  return {
+    slug,
+    origin: origin.replace(/\/+$/, ""),
+    entries,
+  };
 }
