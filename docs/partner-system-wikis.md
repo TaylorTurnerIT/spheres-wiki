@@ -125,6 +125,24 @@ Beyond the core PF1e Spheres wiki (`spheres.wiki`), the existing original Wikido
 
 ---
 
+## Priority Partner Plan: `mythic.spheres.wiki` (PF1e Mythic + 3PP + Tracker, `#342`)
+
+- **Content scope:** Combine **all Paizo Pathfinder 1e *Mythic Adventures* OGL content** (6 core paths, base mythic rules, feats, spells, legendary items/artifacts, monsters, traps) with **all 394 archived 3PP Wikidot files** (`src/content/mythic-rules-archive/mythic/articles/`: 4 extra paths, Psionic Path Abilities, 28+ Mythic Class Options sets, 19 feat collections, 14 spell/psionic collections, and 296 mythic monsters), plus `@spheres:...` cross-links to the 4 *Mythic Spheres* books canonical on `spheres.wiki`.
+- **Talent-grade structured schema:** Decompose monolithic Wikidot list pages into individually typed, tagged, filterable Markdown entries matching Spheres' content ergonomics:
+  - `mythic-path` (`hpPerTier`, `pathFeatures[]`, accent color, icon)
+  - `path-ability` (`path`, `minTier`: `1 | 3 | 6`, `abilityType`: `Ex | Su | Sp`, `mythicPowerCost?`, `repeatable?`, `requires?`, `tags[]`)
+  - `mythic-feat` (`category`, `baseFeat?`, `requires?`, `tags[]`)
+  - `mythic-spell` (`baseSpell`, `school`, `classes[]`, `mythicPowerCost`, `augmentedTier?`, `tags[]`)
+  - `mythic-class-option` (`className`, `optionKind`, `minTier?`, `requires?`, `tags[]`)
+  - `mythic-item` (`itemKind`: artifact/wondrous/weapon/armor/legendary-ability, `slot?`, `cl?`, `price?`)
+  - `mythic-monster` (`cr`, `mr`, `creatureType`, `alignment`, `size`)
+  - `article` (core Mythic rules: Trials, Flaws, Legendary Items, Inherent Advancement, MCA Rules, Universal Monster Rules)
+- **Standalone Mythic Character Tracker:** Because the Mythic half of a PF1e character is largely orthogonal to the base PF1e sheet, build a client-side tracker (URL-fragment shareable + `localStorage` saved characters + Markdown/JSON/print export, reusing the Casting Traditions Builder architecture):
+  - **Tier `1`–`10` auto-progression:** Mythic Power pool (`3 + 2 × Tier` + feat/ability bonuses), Surge die (`1d6` → `1d8` → `1d10` → `1d12`), Bonus HP (`Tier × path hpPerTier`), Base Mythic Abilities (Hard to Kill, Amazing Initiative, Recuperation, Mythic Saves, Force of Will, Unstoppable, Immortal, Legendary Hero), Ability Score increases (Tiers 2/4/6/8/10), and Mythic Feat slots (Tiers 1/3/5/7/9).
+  - **Build & Live Table Mode:** Primary Path + optional Dual Path, Path Feature, tier-gated Path Abilities (T1/T3/T6 + Universal), Mythic Feats, Mythic Spells, Mythic Class Options, Mythic Flaw, Legendary Item abilities, plus clickable Mythic Power pips with 8-hour rest reset.
+
+---
+
 ## Sister Site Plan: `5e.spheres.wiki` (Spheres 5e Port, `#340`)
 
 - **Why it is high-leverage:** `spheres5e.wikidot.com` runs on the exact same Wikidot markup as `spheresofpower.wikidot.com` and shares the same Spheres mental model (Power, Might, Guile, Champions, Talents, Drawbacks, Boons, Traditions, Sphere icons). Splitting `@spheres-wiki/spheres` out of `sites/spheres` in Option B (`#324`) lets both wikis share ~80% of their UI, theming, icons, and Tradition Builder code.
