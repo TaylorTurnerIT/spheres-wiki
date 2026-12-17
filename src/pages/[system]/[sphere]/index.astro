@@ -33,6 +33,7 @@ import {
 } from '@/spheres/lib/contentPreferences';
 import { contentEntryKey } from '@/spheres/lib/entryIdentity';
 import {
+  ARCHETYPE_PAIRING,
   buildEditionInfo,
   DRAWBACK_PAIRING,
   editionCacheKey,
@@ -47,16 +48,20 @@ import {
 } from '@/spheres/lib/editionCounterparts';
 import EditionSwitcher from '@/spheres/components/EditionSwitcher.astro';
 import {
+  type AssociatedArchetypeLink,
   buildRenderedSphereDrawbacks,
   buildRenderedSphereSections,
   buildSphereFilterFacets,
   buildSphereMetaDescription,
   collectDualSpheres,
+  collectSphereArchetypes,
   collectSphereDrawbacks,
   isCompatiblePowerEdition,
   type DualSphereGroup,
 } from '@/spheres/lib/spherePage';
 import type {
+  ArchetypeEntry,
+  ClassEntry,
   SphereEntry,
   TalentEntry,
   FeatEntry,
@@ -73,6 +78,7 @@ interface Props {
   feats: FeatEntry[];
   sections: SectionResult[];
   dualSpheres: DualSphereGroup[];
+  associatedArchetypes: AssociatedArchetypeLink[];
   sphereDrawbacks: DrawbackEntry[];
   mainCollEntry: any;
   talentCollEntries: Map<string, any>;
@@ -98,6 +104,8 @@ export async function getStaticPaths() {
   const talentMap = store.of<TalentEntry>('talent');
   const featMap = store.of<FeatEntry>('feat');
   const drawbackMap = store.of<DrawbackEntry>('drawback');
+  const archetypeMap = store.of<ArchetypeEntry>('archetype');
+  const classMap = store.of<ClassEntry>('class');
   const bookMetaMap = store.books;
   const tagMap = store.tags;
   const allCollEntries = store.rawEntries;
@@ -112,6 +120,10 @@ export async function getStaticPaths() {
   const cascadedTalentIds = supersededKeysByPolished(talentMap.values(), bookMetaMap, TALENT_SCOPE, supersededSphereIds);
   const cascadedFeatIds = supersededKeysByPolished(featMap.values(), bookMetaMap, undefined, supersededSphereIds);
   const cascadedDrawbackIds = supersededKeysByPolished(drawbackMap.values(), bookMetaMap, DRAWBACK_PAIRING.scopeOf, supersededSphereIds);
+  const supersededArchetypeIds = supersededKeysByPolished(archetypeMap.values(), bookMetaMap, ARCHETYPE_PAIRING.scopeOf);
+  const sphereLinkedArchetypes = [...archetypeMap.values()].filter(
+    (arc) => arc.spheres && arc.spheres.length > 0,
+  );
 
   for (const { params: { system } } of getSystemPaths()) {
     for (const [, sphere] of sphereMap) {
@@ -167,6 +179,14 @@ export async function getStaticPaths() {
         },
       );
       const sphereDrawbacks = collectSphereDrawbacks(drawbackMap, system, sphere.id, sphereEdition, bookMetaMap);
+      const associatedArchetypes = collectSphereArchetypes(
+        sphereLinkedArchetypes,
+        sphereMap,
+        sphere,
+        classMap,
+        bookMetaMap,
+        ownPageOfReplacedSphere ? noSuperseded : supersededArchetypeIds,
+      );
 
       const talentCollEntries = new Map<string, any>();
       for (const t of allTalents) {
@@ -192,6 +212,7 @@ export async function getStaticPaths() {
         ...allTalents.map(t => talentCollEntries.get(t.id)?.digest),
         ...feats.map(f => featCollEntries.get(f.id)?.digest),
         ...sphereDrawbacks.map(d => drawbackCollEntries.get(d.id)?.digest),
+        ...associatedArchetypes.map(a => allCollEntries.get(contentEntryKey('archetype', a.system, a.id))?.digest),
       ].filter(Boolean);
       const edition = getEditionInfo(editions, sphere);
       const { cacheKey } = editionCacheKey(
@@ -208,6 +229,7 @@ export async function getStaticPaths() {
           feats,
           sections,
           dualSpheres,
+          associatedArchetypes,
           sphereDrawbacks,
           mainCollEntry,
           talentCollEntries,
@@ -240,6 +262,7 @@ const {
   feats,
   sections,
   dualSpheres,
+  associatedArchetypes,
   sphereDrawbacks,
   mainCollEntry,
   talentCollEntries,
@@ -285,6 +308,7 @@ const reservedSlugs = new Set<string>([
   'sphere-catalog',
   'sphere-drawbacks',
   'dual-spheres',
+  'associated-archetypes',
   ...allTalents.map((t) => t.id),
   ...feats.map((f) => f.id),
   ...sections.flatMap((sec) => sec.categories.map((cat) => cat.id)),
@@ -476,6 +500,12 @@ if (dualSpheres.length > 0) {
     label: 'Dual-Spheres',
   });
 }
+if (associatedArchetypes.length > 0) {
+  relatedTocCategories.push({
+    id: 'associated-archetypes',
+    label: 'Associated Archetypes',
+  });
+}
 if (relatedTocCategories.length > 0) {
   groups.push({ label: 'Related', categories: relatedTocCategories });
 }
@@ -648,6 +678,7 @@ const showGroupEyebrows = groups.length > 1;
           sphereName={sphere.name}
           drawbacks={renderedDrawbacks}
           dualSpheres={dualSpheres}
+          associatedArchetypes={associatedArchetypes}
           showGroupEyebrow={showGroupEyebrows}
           tagMap={tagMap}
           bookMetaMap={bookMetaMap}

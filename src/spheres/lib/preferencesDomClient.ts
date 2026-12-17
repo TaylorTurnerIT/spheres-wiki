@@ -60,6 +60,32 @@ function syncTocLinkVisibility(
   }
 }
 
+function isTargetSectionHidden(target: HTMLElement | null): boolean {
+  if (!target) return false;
+  return target.closest('[hidden]:not([hidden="until-found"])') !== null;
+}
+
+function syncMobileTocVisibility(): void {
+  document
+    .querySelectorAll<HTMLElement>(".sphere-mobile-toc a[href^='#']")
+    .forEach((link) => {
+      const id = link.getAttribute("href")?.slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      link.hidden = isTargetSectionHidden(target);
+    });
+  document
+    .querySelectorAll<HTMLElement>(".sphere-mobile-toc-group")
+    .forEach((group) => {
+      const links = Array.from(
+        group.querySelectorAll<HTMLElement>(".sphere-mobile-toc-link"),
+      );
+      if (links.length === 0) return;
+      group.hidden = !links.some((link) => !link.hidden);
+    });
+}
+
 function syncTocCategoriesAndGroups(): void {
   document
     .querySelectorAll<HTMLElement>(".toc .toc-category")
@@ -82,6 +108,12 @@ function syncTocCategoriesAndGroups(): void {
       }
       if (catLink?.dataset.prefHidden !== undefined) {
         category.hidden = catLink.hidden;
+      } else {
+        const targetId = category.dataset.tocSection;
+        const target = targetId ? document.getElementById(targetId) : null;
+        if (target) {
+          category.hidden = isTargetSectionHidden(target);
+        }
       }
     });
 
@@ -92,6 +124,8 @@ function syncTocCategoriesAndGroups(): void {
     if (categories.length === 0) return;
     group.hidden = !categories.some((cat) => !cat.hidden);
   });
+
+  syncMobileTocVisibility();
 }
 
 function syncEmptyContainers(
@@ -149,7 +183,11 @@ function syncCollapsibleSections(): void {
   syncEmptyContainers(".dual-sphere-card", ".dual-sphere-entries > li");
   syncEmptyContainers(".section-block");
   syncEmptyContainers(".section-block", ".dual-sphere-card");
+  syncEmptyContainers(".section-block", ".associated-archetype-card");
   syncEmptyContainers(".section-group", ".section-block");
+  syncEmptyContainers("[data-sphere-related]", ".section-group");
+  syncEmptyContainers(".class-archetypes-group", "li");
+  syncEmptyContainers(".class-archetypes", "li");
   syncEmptyContainers(".arc-class-group", ".arc-entry");
   // Reads the class groups' hidden state, so it must run after the line above.
   syncEmptyContainers(".arc-system-block", ".arc-class-group");

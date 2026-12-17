@@ -1,6 +1,12 @@
 import { SYSTEMS } from "@/config/site";
 import { extractEntrySummary } from "@/core/lib/entrySummary";
+import {
+  buildSystemIdIndex,
+  systemCssKey,
+  systemIdKey,
+} from "@/core/lib/systems";
 import { url } from "@/core/lib/url";
+import { archetypeDetailPath } from "@/pf1e/lib/classAttachments";
 import { getFeatUrl } from "@/pf1e/lib/featCategories";
 import { drawbackDetailPath } from "@/spheres/castingTraditions/routes";
 import type { SectionResult } from "@/spheres/lib/categorize";
@@ -10,10 +16,15 @@ import {
   resolveEffectivePowerEdition,
 } from "@/spheres/lib/contentPreferences";
 import { supersededEntryKey } from "@/spheres/lib/editionCounterparts";
-import { canonicalSphereId } from "@/spheres/lib/entryIdentity";
+import {
+  canonicalClassId,
+  canonicalSphereId,
+} from "@/spheres/lib/entryIdentity";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
 import type {
+  ArchetypeEntry,
   BookMeta,
+  ClassEntry,
   DrawbackEntry,
   FeatEntry,
   PowerEdition,
@@ -51,6 +62,19 @@ export interface DualSphereGroup {
   icon: string;
   provenance?: string;
   entries: DualSphereEntryLink[];
+}
+
+export interface AssociatedArchetypeLink {
+  id: string;
+  name: string;
+  href: string;
+  classId: string;
+  className: string;
+  system: string;
+  systemLabel: string;
+  systemCssKey: string;
+  sourceBookTitle?: string;
+  provenance?: string;
 }
 
 export interface RenderedSphereDrawback {
@@ -161,7 +185,7 @@ export function isCompatiblePowerEdition(
 
 function entryPowerEdition(
   entry: Pick<
-    SphereEntry | TalentEntry | FeatEntry | DrawbackEntry,
+    SphereEntry | TalentEntry | FeatEntry | DrawbackEntry | ArchetypeEntry,
     "sourceBook" | "edition" | "system"
   >,
   bookMetaMap?: ReadonlyMap<string, BookMeta>,
@@ -428,6 +452,137 @@ export function collectSphereDrawbacks(
     if (targetsSphere) matches.push(drawback);
   }
   return matches.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function buildSphereCanonicalLookup(
+  sphereMap: ReadonlyMap<string, SphereEntry>,
+): Map<string, string> {
+  const lookup = new Map<string, string>();
+  for (const sphere of sphereMap.values()) {
+    lookup.set(sphere.id, canonicalSphereId(sphere.id, sphere.canonicalId));
+  }
+  return lookup;
+}
+
+function resolveArchetypeClass(
+  arc: ArchetypeEntry,
+  classIndex: ReadonlyMap<string, ClassEntry>,
+): ClassEntry | undefined {
+  const canonical = canonicalClassId(arc.className, arc.canonicalClassName);
+  return (
+    classIndex.get(systemIdKey(arc.system, arc.className)) ??
+    classIndex.get(systemIdKey(arc.system, canonical)) ??
+    classIndex.get(systemIdKey("pf1e", arc.className)) ??
+    classIndex.get(systemIdKey("pf1e", canonical))
+  );
+}
+
+function isPrimaryCanonicalArchetype(arc: ArchetypeEntry): boolean {
+  return arc.canonicalId === undefined || arc.canonicalId === arc.id;
+}
+
+function shouldReplaceArchetypeCandidate(
+  existing: ArchetypeEntry,
+  candidate: ArchetypeEntry,
+): boolean {
+  const existingPrimary = isPrimaryCanonicalArchetype(existing);
+  const candidatePrimary = isPrimaryCanonicalArchetype(candidate);
+  if (candidatePrimary !== existingPrimary) return candidatePrimary;
+  return candidate.id.localeCompare(existing.id) < 0;
+}
+
+function fallbackClassLabel(classId: string): string {
+  return classId
+    .split("-")
+    .map((word) => (word ? `${word[0].toUpperCase()}${word.slice(1)}` : ""))
+    .join(" ");
+}
+
+/**
+ * Collect archetypes associated with `currentSphere` (via `spheres` frontmatter),
+ * matching across canonical sphere IDs and compatible Power editions while
+ * deduplicating same-edition reprints and resolving provenance for preferences.
+ */
+export function collectSphereArchetypes(
+  archetypes: Iterable<ArchetypeEntry>,
+  sphereMap: ReadonlyMap<string, SphereEntry>,
+  currentSphere: SphereEntry,
+  classMap: ReadonlyMap<string, ClassEntry>,
+  bookMetaMap?: ReadonlyMap<string, BookMeta>,
+  supersededArchetypeKeys?: ReadonlySet<string>,
+): AssociatedArchetypeLink[] {
+  const targetCanonical = canonicalSphereId(
+    currentSphere.id,
+    currentSphere.canonicalId,
+  );
+  const currentEdition = entryPowerEdition(currentSphere, bookMetaMap);
+  const sphereCanonById = buildSphereCanonicalLookup(sphereMap);
+  const classIndex = buildSystemIdIndex(classMap.values());
+  const deduped = new Map<
+    string,
+    { arc: ArchetypeEntry; cls: ClassEntry | undefined }
+  >();
+
+  for (const arc of archetypes) {
+    if (!SYSTEMS[arc.system] || !arc.spheres?.length) continue;
+    const targetsSphere = arc.spheres.some((rawId) => {
+      const resolved = sphereCanonById.get(rawId) ?? canonicalSphereId(rawId);
+      return resolved === targetCanonical;
+    });
+    if (!targetsSphere) continue;
+
+    const arcEdition = entryPowerEdition(arc, bookMetaMap);
+    if (!isCompatiblePowerEdition(arcEdition, currentEdition)) continue;
+
+    const cls = resolveArchetypeClass(arc, classIndex);
+    if (classIndex.size > 0) {
+      if (!cls || (!SYSTEMS[cls.system] && cls.system !== "pf1e")) continue;
+    }
+
+    const dedupKey = [
+      arc.system,
+      canonicalClassId(arc.className, arc.canonicalClassName),
+      arc.canonicalId ?? arc.id,
+      arcEdition ?? "",
+    ].join(":");
+
+    const existing = deduped.get(dedupKey);
+    if (!existing || shouldReplaceArchetypeCandidate(existing.arc, arc)) {
+      deduped.set(dedupKey, { arc, cls });
+    }
+  }
+
+  return [...deduped.values()]
+    .map(({ arc, cls }) => {
+      const entryBook = bookMetaMap?.get(arc.sourceBook);
+      const superseded = Boolean(
+        supersededArchetypeKeys?.has(supersededEntryKey(arc)),
+      );
+      const provenance = compactProvenance(
+        classifyEntryProvenance(entryBook, arc.edition, arc.system, {
+          supersededByPolished: superseded,
+        }),
+      );
+      const sysConfig = SYSTEMS[arc.system];
+      return {
+        id: arc.id,
+        name: arc.name,
+        href: url(archetypeDetailPath(arc)),
+        classId: arc.className,
+        className: cls?.name ?? fallbackClassLabel(arc.className),
+        system: arc.system,
+        systemLabel: sysConfig?.shortLabel ?? sysConfig?.label ?? arc.system,
+        systemCssKey: systemCssKey(arc.system),
+        ...(entryBook?.title ? { sourceBookTitle: entryBook.title } : {}),
+        ...(provenance ? { provenance } : {}),
+      };
+    })
+    .sort(
+      (a, b) =>
+        a.name.localeCompare(b.name) ||
+        a.className.localeCompare(b.className) ||
+        a.id.localeCompare(b.id),
+    );
 }
 
 /** Build EntryCard view models for sphere-specific drawbacks. */
