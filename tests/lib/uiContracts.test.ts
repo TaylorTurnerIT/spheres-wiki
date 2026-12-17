@@ -36,6 +36,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(banner).not.toContain("pill");
     expect(banner).not.toContain("data-sphere-image");
     expect(banner).toContain("initSystemCollageShuffle");
+    expect(banner).toMatch(
+      /\.system-collage-copy\s+\.page-title\s*\{[^}]*font-size:\s*calc\(clamp\([^)]+\)\s*\*\s*var\(--content-scale\)\);/s,
+    );
 
     const globalCss = readLayeredCss();
     expect(globalCss).toMatch(
