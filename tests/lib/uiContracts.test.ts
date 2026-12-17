@@ -631,8 +631,6 @@ describe("three-edition Power CSS contract", () => {
     .replace(/\s+/g, " ")
     .replace(/\( /g, "(")
     .replace(/ \)/g, ")");
-  const baseHeadStyle =
-    base.match(/<style is:inline>([\s\S]*?)<\/style>/)?.[1] ?? "";
   const headStyle =
     spheresHeadStyle.match(/<style is:inline>([\s\S]*?)<\/style>/)?.[1] ?? "";
   const POLISHED =
@@ -649,7 +647,7 @@ describe("three-edition Power CSS contract", () => {
     expect(base).toContain("pref:sphere-card-view");
     expect(base).toContain("root.dataset.sphereCardView = 'compact'");
     expect(base).toContain("delete root.dataset.sphereCardView");
-    expect(baseHeadStyle).toContain(
+    expect(headStyle).toContain(
       ':root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body',
     );
   });
@@ -954,7 +952,9 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     const entryCard = readSrc("src/core/components/EntryCard.astro");
     const spherePage = readSrc("src/pages/[system]/[sphere]/index.astro");
     const css = readLayeredCss();
-    const base = readSrc("src/core/layouts/Base.astro");
+    const spheresHeadStyle = readSrc(
+      "src/spheres/components/SpheresHeadStyle.astro",
+    );
 
     expect(entryCard).not.toContain("entry-card--base");
     expect(entryCard).not.toContain('variant?: "default" | "base"');
@@ -966,7 +966,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(css).toContain(
       ".sphere-catalog .entry-card--collapsible,\n  .sphere-related .entry-card--collapsible {\n    content-visibility: auto;",
     );
-    expect(base).toContain(
+    expect(spheresHeadStyle).toContain(
       ':root[data-sphere-card-view="compact"] .sphere-page:not([data-sphere-ready="true"]) .sphere-overview .entry-card--collapsible > .entry-card-body',
     );
 

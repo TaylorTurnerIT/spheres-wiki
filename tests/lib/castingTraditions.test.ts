@@ -7,11 +7,13 @@ import {
   exportTraditionMarkdown,
 } from "../../src/spheres/castingTraditions/export";
 import {
+  bonusSpellPointFormula,
   buildTraditionState,
   calculateAvailableBoonSlots,
   calculateGeneralDrawbackValue,
   getAllowedCastingAbilities,
   selectionFromTradition,
+  type TraditionRulesConfig,
   validateTradition,
 } from "../../src/spheres/castingTraditions/rules";
 import type {
@@ -744,6 +746,47 @@ describe("casting tradition integration (real content)", () => {
     expect(allowed.find((a) => a.ability === "con")?.mode).toBe(
       "if-higher-than-base",
     );
+  });
+
+  it("supports custom TraditionRulesConfig while preserving PF1e defaults", () => {
+    expect(bonusSpellPointFormula(2)).toBe(
+      "+1, +1 per 3 levels in casting classes",
+    );
+    expect(bonusSpellPointFormula(6)).toBe("+1 per level in a casting class");
+
+    const customConfig: TraditionRulesConfig = {
+      defaultCamOptions: ["int", "cha"],
+      bonusSpellPointFormulas: {
+        1: "+1 SP",
+        2: "+2 SP",
+      },
+      maxBonusSpellPointTier: 2,
+    };
+
+    expect(bonusSpellPointFormula(1, customConfig)).toBe("+1 SP");
+    expect(bonusSpellPointFormula(5, customConfig)).toBe("+2 SP");
+
+    const bareSelection: TraditionSelection = {
+      drawbacks: [],
+      boons: [],
+    };
+    const defaultAbilities = getAllowedCastingAbilities(
+      buildTraditionState(bareSelection, data),
+    ).map((c) => c.ability);
+    expect(defaultAbilities).toEqual(["int", "wis", "cha"]);
+
+    const customAbilities = getAllowedCastingAbilities(
+      buildTraditionState(bareSelection, data),
+      customConfig,
+    ).map((c) => c.ability);
+    expect(customAbilities).toEqual(["int", "cha"]);
+
+    const wisDiagnostics = validateTradition(
+      { ...bareSelection, cam: "wis" },
+      data,
+      customConfig,
+    );
+    expect(wisDiagnostics.some((d) => d.code === "invalid-cam")).toBe(true);
   });
 });
 
