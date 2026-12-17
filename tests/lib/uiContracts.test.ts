@@ -419,6 +419,11 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const prefsPage = readSrc("src/pages/preferences/index.astro");
     expect(prefsPage).not.toContain("pref-toggle-track");
     expect(prefsPage).not.toContain("pref-toggle-thumb");
+    expect(prefsPage).not.toContain("pref-jump-pill");
+    expect(prefsPage).toContain(
+      'import TabbedContent from "@/core/components/TabbedContent.astro"',
+    );
+    expect(prefsPage).toContain('slug: "theme-builder"');
     expect(prefsPage).toContain(
       'import InfoTooltip from "@/core/components/InfoTooltip.astro"',
     );
@@ -1013,8 +1018,13 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     const spherePage = readSrc("src/pages/[system]/[sphere]/index.astro");
     const ctPage = readSrc("src/pages/power/casting-traditions/index.astro");
 
-    expect(prefs).toContain('as="h2"');
+    expect(prefs).toContain(
+      '<h2 id="pref-heading-display" class="sr-only">Display</h2>',
+    );
     expect(themeBuilder).toContain('as="h2"');
+    expect(themeBuilder).toContain(
+      '<h2 id="tb-heading" class="sr-only">Theme Builder</h2>',
+    );
     expect(spherePage).toContain('headingTag="h2"');
     expect(ctPage).toContain(
       '<h4 id="tb-summary-name" class="builder-summary-name">',
