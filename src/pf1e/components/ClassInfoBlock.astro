@@ -20,18 +20,24 @@ const hasInfo = Boolean(
 );
 ---
 {hasInfo && (
-  <div class="class-info-block">
-    {cls.alignment && <p><strong>Alignment:</strong> <span id="class-val-alignment">{cls.alignment}</span></p>}
-    {cls.hitDie !== undefined && <p><strong>Hit Die:</strong> d<span id="class-val-hitDie">{cls.hitDie}</span></p>}
-    {cls.startingWealth && <p><strong>Starting Wealth:</strong> <span id="class-val-startingWealth">{cls.startingWealth}</span></p>}
-    {cls.classSkills && cls.classSkills.length > 0 && <p><strong>Class Skills:</strong> <span id="class-val-classSkills">{cls.classSkills.join(", ")}</span></p>}
-    {cls.skillRanks !== undefined && <p><strong>Skill Ranks per Level:</strong> <span id="class-val-skillRanks">{cls.skillRanks}</span> + Int modifier</p>}
-  </div>
+  <section class="class-info-section" aria-labelledby="class-details-heading">
+    <h2 id="class-details-heading" class="class-table-heading">Class Details</h2>
+    <div class="class-info-block">
+      {cls.alignment && <p><strong>Alignment:</strong> <span id="class-val-alignment">{cls.alignment}</span></p>}
+      {cls.hitDie !== undefined && <p><strong>Hit Die:</strong> d<span id="class-val-hitDie">{cls.hitDie}</span></p>}
+      {cls.startingWealth && <p><strong>Starting Wealth:</strong> <span id="class-val-startingWealth">{cls.startingWealth}</span></p>}
+      {cls.classSkills && cls.classSkills.length > 0 && <p><strong>Class Skills:</strong> <span id="class-val-classSkills">{cls.classSkills.join(", ")}</span></p>}
+      {cls.skillRanks !== undefined && <p><strong>Skill Ranks per Level:</strong> <span id="class-val-skillRanks">{cls.skillRanks}</span> + Int modifier</p>}
+    </div>
+  </section>
 )}
 
 <style>
+  .class-info-section {
+    margin: 1.5rem 0;
+  }
+
   .class-info-block {
-    margin-bottom: 1.5rem;
     padding: 1rem;
     background: var(--clr-bg);
     border-radius: var(--radius);
