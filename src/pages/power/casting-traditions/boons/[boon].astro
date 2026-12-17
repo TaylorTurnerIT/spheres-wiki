@@ -16,6 +16,7 @@ import {
 } from "@/spheres/lib/editionCounterparts";
 import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
 import type { BookMeta, BoonEntry, DrawbackEntry, TagEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
@@ -98,9 +99,16 @@ const {
 } = Astro.props;
 
 const sysConfig = resolveSystem("power")!;
-const rendered = collEntry ? await render(collEntry) : null;
-const BoonContent = rendered?.Content ?? null;
-const headings = rendered?.headings ?? [];
+const {
+  Content: BoonContent,
+  bodyHtml: boonHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? boon.edition,
+  system: boon.system,
+  minHeadingDepth: 2,
+});
 const orderedTagIds = buildOrderedTagIds(boon, bookMetaMap, tagMap);
 const entryLists =
   incompatibleItems.length > 0
@@ -128,8 +136,9 @@ const entryLists =
   edition={edition}
   supersededByPolished={supersededByPolished}
   Content={BoonContent}
+  bodyHtml={boonHtml}
   headings={headings}
-  body={collEntry?.body}
+  body={cleanBody}
   patchBooks={patchBooks}
   metadata={{ "Boon Cost": formatBoonCost(boon.boonCost) }}
   entryLists={entryLists}

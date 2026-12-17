@@ -18,6 +18,7 @@ import type { Pf1eClassTraitEntry as ClassTraitEntry } from "@/pf1e/types";
 interface CatalogEntry {
   trait: ClassTraitEntry;
   Content: any;
+  bodyHtml?: string;
   sourceBookTitle: string | null;
 }
 
@@ -97,7 +98,7 @@ const filterLabel = `Filter ${featureName} options`;
         <span class="sr-only" aria-live="polite" data-trait-filter-status></span>
       </div>
     )}
-    {entries.map(({ trait, Content: TraitContent, sourceBookTitle }) => (
+    {entries.map(({ trait, Content: TraitContent, bodyHtml, sourceBookTitle }) => (
       <EntryCard
         id={trait.id}
         anchorOn="block"
@@ -106,6 +107,7 @@ const filterLabel = `Filter ${featureName} options`;
         sourceBookTitle={sourceBookTitle}
         tagIds={buildCoreOrderedTagIds(trait, ["class-trait"], tagMap)}
         Content={TraitContent}
+        bodyHtml={bodyHtml}
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}
         system={trait.system}

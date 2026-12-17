@@ -53,6 +53,7 @@ const {
 } = await renderEntryDetailBody(collEntry, render, {
   edition: edition?.currentEdition ?? feature.edition,
   system: feature.system,
+  minHeadingDepth: 2,
 });
 const classHref = url(`/${system}/classes/${cls.id}/`);
 const orderedTagIds = buildOrderedTagIds(feature, bookMetaMap, tagMap, {});

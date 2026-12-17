@@ -8,6 +8,9 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { EXCLUDE_SENTINEL, type RenderedHeading } from "@/core/lib/articleToc";
+import rehypeNormalizeHeadings, {
+  hasHeadingHierarchySkip,
+} from "@/core/lib/rehypeNormalizeHeadings";
 import rehypeSanitizeContent from "@/core/lib/rehypeSanitizeContent";
 import rehypeTableScroll from "@/core/lib/rehypeTableScroll";
 import remarkStripTocFlags from "@/core/lib/remarkStripTocFlags";
@@ -70,22 +73,38 @@ function nextHeadingSlug(baseSlug: string, usedSlugs: Set<string>): string {
 }
 
 function rehypeFragmentHeadings(
-  headings: FragmentHeading[],
+  headings?: FragmentHeading[],
   usedSlugs: Set<string> = new Set(),
+  headingIdPrefix?: string,
 ) {
   return () => (tree: any) => {
+    const counts = new Map<string, number>();
     visit(tree, "element", (node: any) => {
-      const tag = node.tagName?.toLowerCase();
-      if (tag !== "h2" && tag !== "h3") return;
+      const depth = headingDepth(node);
+      if (depth === null) return;
       const label = extractHastText(node).trim();
       if (!label) return;
       const existingId =
         typeof node.properties?.id === "string" ? node.properties.id : "";
-      const id =
-        existingId || nextHeadingSlug(slugifyHeading(label), usedSlugs);
-      node.properties ??= {};
-      node.properties.id = id;
-      headings.push({ id, label, depth: tag === "h2" ? 2 : 3 });
+      let id = existingId;
+      if (!id) {
+        if (headingIdPrefix) {
+          const baseSlug = slugifyHeading(label);
+          const count = counts.get(baseSlug) ?? 0;
+          counts.set(baseSlug, count + 1);
+          const localSlug = count === 0 ? baseSlug : `${baseSlug}-${count}`;
+          id = `${headingIdPrefix}--${localSlug}`;
+        } else if (headings && (depth === 2 || depth === 3)) {
+          id = nextHeadingSlug(slugifyHeading(label), usedSlugs);
+        }
+      }
+      if (id) {
+        node.properties ??= {};
+        node.properties.id = id;
+      }
+      if (headings && (depth === 2 || depth === 3) && id) {
+        headings.push({ id, label, depth });
+      }
     });
   };
 }
@@ -136,6 +155,8 @@ interface CoreMarkdownRenderOptions {
   system?: string;
   headings?: FragmentHeading[];
   usedSlugs?: Set<string>;
+  minHeadingDepth?: number;
+  headingIdPrefix?: string;
 }
 
 export function createMarkdownRenderer(
@@ -153,6 +174,8 @@ export function createMarkdownRenderer(
       fragmentHeadings?: FragmentHeading[];
       usedSlugs?: Set<string>;
       renderedHeadings?: RenderedHeading[];
+      minHeadingDepth?: number;
+      headingIdPrefix?: string;
     } = {},
   ) {
     const chain = unified().use(remarkParse);
@@ -170,9 +193,18 @@ export function createMarkdownRenderer(
       .use(rehypeRaw)
       .use(rehypeSanitizeContent);
 
-    if (options.fragmentHeadings) {
+    if (typeof options.minHeadingDepth === "number") {
+      chain.use(rehypeNormalizeHeadings, {
+        minDepth: options.minHeadingDepth,
+      });
+    }
+    if (options.fragmentHeadings || options.headingIdPrefix) {
       chain.use(
-        rehypeFragmentHeadings(options.fragmentHeadings, options.usedSlugs),
+        rehypeFragmentHeadings(
+          options.fragmentHeadings,
+          options.usedSlugs,
+          options.headingIdPrefix,
+        ),
       );
     }
     chain.use(rehypeTableScroll);
@@ -193,13 +225,15 @@ export function createMarkdownRenderer(
       system: options?.system,
       fragmentHeadings: options?.headings,
       usedSlugs: options?.usedSlugs,
+      minHeadingDepth: options?.minHeadingDepth,
+      headingIdPrefix: options?.headingIdPrefix,
     }).process(md);
     return String(file);
   }
 
   async function renderMarkdownWithHeadings(
     md: string,
-    options?: { edition?: string; system?: string },
+    options?: { edition?: string; system?: string; minHeadingDepth?: number },
   ): Promise<{ html: string; headings: RenderedHeading[] }> {
     const base = import.meta.env.BASE_URL;
     const headings: RenderedHeading[] = [];
@@ -207,6 +241,7 @@ export function createMarkdownRenderer(
       edition: options?.edition,
       system: options?.system,
       renderedHeadings: headings,
+      minHeadingDepth: options?.minHeadingDepth,
     }).process(md);
     return { html: String(file), headings };
   }
@@ -216,7 +251,7 @@ export function createMarkdownRenderer(
     renderEntry: (
       entry: any,
     ) => Promise<{ Content: any; headings: RenderedHeading[] }>,
-    options?: { edition?: string; system?: string },
+    options?: { edition?: string; system?: string; minHeadingDepth?: number },
   ): Promise<{
     Content: any;
     bodyHtml?: string;
@@ -230,11 +265,14 @@ export function createMarkdownRenderer(
     const cleanBody = stripBodySource(rawBody);
     if (cleanBody === rawBody.trimEnd()) {
       const rendered = await renderEntry(collEntry);
-      return {
-        Content: rendered.Content,
-        headings: rendered.headings,
-        cleanBody,
-      };
+      const minDepth = options?.minHeadingDepth;
+      if (!minDepth || !hasHeadingHierarchySkip(rendered.headings, minDepth)) {
+        return {
+          Content: rendered.Content,
+          headings: rendered.headings,
+          cleanBody,
+        };
+      }
     }
     if (!cleanBody) {
       return { Content: null, headings: [], cleanBody: "" };
@@ -246,6 +284,29 @@ export function createMarkdownRenderer(
       headings: formatted.headings,
       cleanBody,
     };
+  }
+
+  async function renderEmbeddedMarkdownBody(
+    collEntry: { body?: string } | null | undefined,
+    renderEntry: (
+      entry: any,
+    ) => Promise<{ Content: any; headings: RenderedHeading[] }>,
+    options: {
+      edition?: string;
+      system?: string;
+      minHeadingDepth: number;
+      headingIdPrefix?: string;
+    },
+  ): Promise<{ Content: any; bodyHtml?: string }> {
+    if (!collEntry) return { Content: null };
+    const rendered = await renderEntry(collEntry);
+    if (!hasHeadingHierarchySkip(rendered.headings, options.minHeadingDepth)) {
+      return { Content: rendered.Content };
+    }
+    const cleanBody = stripBodySource(collEntry.body ?? "");
+    if (!cleanBody) return { Content: null };
+    const bodyHtml = await renderMarkdownFragment(cleanBody, options);
+    return { Content: null, bodyHtml };
   }
 
   async function renderPrerequisitesHtml(
@@ -270,6 +331,7 @@ export function createMarkdownRenderer(
     renderMarkdownFragment,
     renderMarkdownWithHeadings,
     renderEntryDetailBody,
+    renderEmbeddedMarkdownBody,
     renderPrerequisitesHtml,
   };
 }

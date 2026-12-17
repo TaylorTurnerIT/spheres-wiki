@@ -484,7 +484,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       "const displayBook = isDisplayableSourceBook(book) ? book : undefined;",
     );
     expect(articlePage).toContain(
-      "{(displayBook || Astro.slots.has('sidebar') || hasToc) && (",
+      "{(displayBook || Astro.slots.has('sidebar') || hasToc || hasErrata) && (",
     );
     expect(articlePage).toContain(
       "{displayBook && <BookCard book={displayBook} />}",
@@ -958,6 +958,44 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     );
     expect(classTable).not.toMatch(
       /\.class-progression-table\s*\{[^}]*background:\s*var\(--clr-surface\);/,
+    );
+  });
+
+  it("wires ErrataNotice across sphere, class, archetype, and article routes (T13)", () => {
+    const sphereRail = readSrc("src/spheres/components/SphereRightRail.astro");
+    const classPage = readSrc("src/pages/[system]/classes/[class].astro");
+    const archetypePage = readSrc(
+      "src/pages/[system]/classes/[class]/[archetype].astro",
+    );
+    const articlePage = readSrc("src/core/layouts/ArticlePage.astro");
+    const spheresArticlePage = readSrc(
+      "src/spheres/layouts/SpheresArticlePage.astro",
+    );
+    const builtInArticlePage = readSrc(
+      "src/spheres/components/BuiltInArticlePage.astro",
+    );
+    const articleRoutes = readSrc("src/spheres/lib/articleRoutes.ts");
+
+    expect(sphereRail).toContain("<ErrataNotice bookTitle={bookTitle}");
+    expect(classPage).toContain("<ErrataNotice bookTitle={bookTitle}");
+    expect(archetypePage).toContain("<ErrataNotice bookTitle={bookTitle}");
+    expect(articlePage).toContain("<ErrataNotice bookTitle={bookTitle}");
+    expect(spheresArticlePage).toContain("patchBookTitles = []");
+    expect(builtInArticlePage).toContain("patchBookTitles");
+    expect(articleRoutes).toContain("patchBooksOf");
+  });
+
+  it("keeps sequential top-level heading tags on preferences, theme builder, and sphere base abilities", () => {
+    const prefs = readSrc("src/pages/preferences/index.astro");
+    const themeBuilder = readSrc("src/core/components/ThemeBuilder.astro");
+    const spherePage = readSrc("src/pages/[system]/[sphere]/index.astro");
+    const ctPage = readSrc("src/pages/power/casting-traditions/index.astro");
+
+    expect(prefs).toContain('as="h2"');
+    expect(themeBuilder).toContain('as="h2"');
+    expect(spherePage).toContain('headingTag="h2"');
+    expect(ctPage).toContain(
+      '<h4 id="tb-summary-name" class="builder-summary-name">',
     );
   });
 });
