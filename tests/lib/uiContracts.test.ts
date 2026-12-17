@@ -937,6 +937,28 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(base).toContain(
       ':root[data-sphere-card-view="compact"] .sphere-page:not([data-sphere-ready="true"]) .sphere-overview .entry-card--collapsible > .entry-card-body',
     );
+
+    // Preview lives outside .entry-card-summary so the header bar stays one fixed height open vs closed.
+    const summaryBlock = entryCard.match(
+      /<div class=\{headerClass\}>([\s\S]*?)<div class="entry-card-body"/,
+    )?.[1];
+    expect(summaryBlock).toBeTruthy();
+    const previewIdx = entryCard.indexOf('<span class="entry-card-preview"');
+    const summaryEndIdx = entryCard.indexOf(
+      "  </div>",
+      entryCard.indexOf("<div class={headerClass}>"),
+    );
+    const bodyStartIdx = entryCard.indexOf('<div class="entry-card-body"');
+    expect(previewIdx).toBeGreaterThan(summaryEndIdx);
+    expect(previewIdx).toBeLessThan(bodyStartIdx);
+
+    expect(css).toContain("border-bottom: 1px solid transparent;");
+    expect(css).toContain("border-bottom-color: var(--clr-border);");
+    expect(css).toContain("content-visibility: visible;");
+
+    const client = readSrc("src/core/lib/catalogHubClient.ts");
+    expect(client).toContain("installSpherePageRuntime");
+    expect(client).not.toContain("win[runtimeKey] = true");
   });
 
   it("uses the dark inset talent-card background token on ClassInfoBlock and ClassProgressionTable with a matching Class Details heading", () => {
