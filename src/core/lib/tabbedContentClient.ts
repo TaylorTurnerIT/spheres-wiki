@@ -275,15 +275,25 @@ function resolveTargetTabForAnchor(
   return owningPanel?.dataset.tabPanel;
 }
 
+function hasMatchingTab(
+  tabs: NodeListOf<HTMLButtonElement>,
+  slug: string | undefined,
+): slug is string {
+  return Boolean(
+    slug && Array.from(tabs).some((tab) => tab.dataset.tab === slug),
+  );
+}
+
 function resolveInitialTabSlug(
   container: HTMLElement,
   tabs: NodeListOf<HTMLButtonElement>,
   hash: string,
 ): string | undefined {
-  return (
-    resolveTargetTabForAnchor(container, tabs, hash) ??
-    container.dataset.initialTab
-  );
+  const fromHash = resolveTargetTabForAnchor(container, tabs, hash);
+  if (hasMatchingTab(tabs, fromHash)) return fromHash;
+  const fromData = container.dataset.initialTab;
+  if (hasMatchingTab(tabs, fromData)) return fromData;
+  return tabs[0]?.dataset.tab;
 }
 
 function applyTabSelection(
@@ -378,6 +388,7 @@ function initTabsContainer(
   let selectionSerial = 0;
 
   async function switchTab(slug: string, updateHash = true): Promise<boolean> {
+    if (!hasMatchingTab(tabs, slug)) return false;
     const currentSerial = ++selectionSerial;
     const targetPanel = findTabPanel(container, slug);
     if (targetPanel) {
