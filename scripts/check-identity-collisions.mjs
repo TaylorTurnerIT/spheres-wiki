@@ -2,22 +2,28 @@
 /** Validate scoped identity assignment and optionally refresh its JSON audit. */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
-import {
-  assignSystemUniqueIds,
-  buildIdentityCollisionReport,
-} from "../src/spheres/lib/entryIdentity.ts";
-import { inferFromPath } from "../src/spheres/lib/inferFromPath.ts";
 import { loadBookMeta } from "./lib/book-meta.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
+import {
+  loadVerifyConfig,
+  resolveConfigSection,
+} from "./lib/verify-config.mjs";
 
-const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const contentDir = path.resolve(scriptDir, "../src/content");
-const reportPath = path.resolve(
-  scriptDir,
-  "../docs/identity-collision-report.json",
-);
+const config = await loadVerifyConfig();
+const identity = await resolveConfigSection(config.identity, config);
+
+if (!identity) {
+  throw new Error(
+    "Missing `identity` configuration in wiki.verify.config.mjs.",
+  );
+}
+
+const contentDir = config.contentDir;
+const reportPath =
+  identity.reportPath ??
+  path.resolve(config.rootDir, "docs/identity-collision-report.json");
+const editionSystems = identity.editionSystems ?? new Set(["power"]);
 const writeReport = process.argv.includes("--write");
 const printJson = process.argv.includes("--json");
 
@@ -34,7 +40,7 @@ function parseIdentitySource(filePath) {
   const relative = path.relative(contentDir, filePath);
   const parts = relative.split(path.sep);
   const sourceBook = parts[0];
-  const inferred = inferFromPath(parts.slice(1).join("/"));
+  const inferred = identity.inferFromPath(parts.slice(1).join("/")) ?? {};
   const type = inferred.type ?? frontmatter.type;
   const id = inferred.id ?? frontmatter.id;
   return { frontmatter, sourceBook, inferred, type, id };
@@ -49,7 +55,7 @@ function publishedDate(meta) {
 }
 
 function entryEdition(system, frontmatter, meta) {
-  if (system !== "power") return undefined;
+  if (!system || !editionSystems.has(system)) return undefined;
   return frontmatter.edition ?? meta.edition;
 }
 
@@ -86,7 +92,7 @@ function identityRecords() {
 }
 
 const records = identityRecords();
-const assigned = assignSystemUniqueIds(records);
+const assigned = identity.assignSystemUniqueIds(records);
 const seen = new Set();
 for (const record of assigned) {
   if (record.entry.modifies) continue;
@@ -95,7 +101,7 @@ for (const record of assigned) {
   seen.add(key);
 }
 
-const collisions = buildIdentityCollisionReport(records);
+const collisions = identity.buildIdentityCollisionReport(records);
 const scopedCollisions = collisions.filter((collision) => {
   const scopes = new Set(
     collision.entries.map(
@@ -105,8 +111,8 @@ const scopedCollisions = collisions.filter((collision) => {
   return scopes.size < collision.entries.length;
 });
 const report = {
-  generatedAt: "2026-08-28",
-  source: "src/content",
+  generatedAt: identity.reportGeneratedAt ?? "2026-08-28",
+  source: identity.reportSource ?? "src/content",
   records: records.length,
   legacyDuplicateKeyCount: collisions.length,
   sameSystemDuplicateKeyCount: scopedCollisions.length,

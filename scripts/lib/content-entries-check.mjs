@@ -13,12 +13,33 @@ import { getMarkdownFilesRecursively } from "./content-files.mjs";
 import { findContentSecurityViolations } from "./content-security.mjs";
 import { verifyTagRules } from "./tag-validation.mjs";
 
-function validateEditionValue(edition, validEditions, relPath, errors) {
-  if (edition === undefined || !validEditions) return;
-  if (typeof edition === "string" && validEditions.has(edition)) return;
-  const expected = [...validEditions].map((v) => `"${v}"`).join(", ");
+const DEFAULT_VALID_BOOK_LICENSES = new Set(["ogl-1.0a", "cc-by-4.0"]);
+
+function validateEnumField(value, validValues, fieldName, relPath, errors) {
+  if (value === undefined || !validValues) return;
+  if (typeof value === "string" && validValues.has(value)) return;
+  const expected = [...validValues].map((v) => `"${v}"`).join(", ");
   errors.push(
-    `Invalid edition "${String(edition)}" in ${relPath} — expected one of ${expected}.`,
+    `Invalid ${fieldName} "${String(value)}" in ${relPath} — expected one of ${expected}.`,
+  );
+}
+
+function validateCcByAttribution(
+  bookName,
+  bookMeta,
+  liveSlugs,
+  relPath,
+  errors,
+) {
+  if (bookName === "__built-in__") return;
+  if (!liveSlugs.has(bookName)) return;
+  if (bookMeta?.staged === true) return;
+  if (bookMeta?.license !== "cc-by-4.0") return;
+  const attribution =
+    typeof bookMeta.attribution === "string" ? bookMeta.attribution.trim() : "";
+  if (attribution.length > 0) return;
+  errors.push(
+    `Missing attribution in ${relPath} — live non-staged books with license "cc-by-4.0" require a non-empty attribution.`,
   );
 }
 
@@ -32,7 +53,7 @@ function validateEntryEdition(
 ) {
   if (edition === undefined) return;
   const before = errors.length;
-  validateEditionValue(edition, validEditions, relPath, errors);
+  validateEnumField(edition, validEditions, "edition", relPath, errors);
   if (
     errors.length === before &&
     editionSystems &&
@@ -44,7 +65,9 @@ function validateEntryEdition(
   }
 }
 
-function validateBookYamls(contentDir, validEditions, errors) {
+function validateBookYamls(contentDir, options, liveSlugs, errors) {
+  const validBookLicenses =
+    options.validBookLicenses ?? DEFAULT_VALID_BOOK_LICENSES;
   const bookSystems = new Map();
   const bookDirs = fs
     .readdirSync(contentDir, { withFileTypes: true })
@@ -59,12 +82,22 @@ function validateBookYamls(contentDir, validEditions, errors) {
       if (bookMeta && typeof bookMeta.system === "string") {
         bookSystems.set(bookName, bookMeta.system);
       }
-      validateEditionValue(
+      const relPath = path.relative(contentDir, bookPath);
+      validateEnumField(
         bookMeta?.edition,
-        validEditions,
-        path.relative(contentDir, bookPath),
+        options.validEditions,
+        "edition",
+        relPath,
         errors,
       );
+      validateEnumField(
+        bookMeta?.license,
+        validBookLicenses,
+        "license",
+        relPath,
+        errors,
+      );
+      validateCcByAttribution(bookName, bookMeta, liveSlugs, relPath, errors);
     } catch (e) {
       errors.push(`Error parsing YAML in ${bookPath}: ${e.message}`);
     }
@@ -190,6 +223,7 @@ function validateSingleFile(
  * @param {{
  *   inferFromPath: (relPathFromBook: string) => { type?: string; id?: string; system?: string };
  *   validEditions?: ReadonlySet<string>;
+ *   validBookLicenses?: ReadonlySet<string>;
  *   editionSystems?: ReadonlySet<string>;
  *   builtinTags?: ReadonlySet<string>;
  *   isSyntheticTag?: (tag: string) => boolean;
@@ -214,11 +248,12 @@ export function verifyContentEntries(contentDir, options) {
   const allFiles = getMarkdownFilesRecursively(contentDir, {
     skipQuarantine: true,
   });
-  const bookSystems = validateBookYamls(
-    contentDir,
-    options.validEditions,
-    errors,
+  const liveSlugs = new Set(
+    allFiles.map(
+      (filePath) => path.relative(contentDir, filePath).split(path.sep)[0],
+    ),
   );
+  const bookSystems = validateBookYamls(contentDir, options, liveSlugs, errors);
   const idMap = new Map();
   const tagEntries = [];
 
