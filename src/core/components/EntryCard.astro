@@ -19,7 +19,6 @@ interface Props {
   anchorOn?: "heading" | "block";
   system?: string;
   provenance?: string;
-  variant?: "default" | "base";
   showAnchorLink?: boolean;
   collapsible?: boolean;
   defaultOpen?: boolean;
@@ -49,7 +48,6 @@ const {
   anchorOn = "heading",
   system,
   provenance,
-  variant = "default",
   showAnchorLink = false,
   collapsible = false,
   defaultOpen = true,
@@ -60,7 +58,6 @@ const {
 
 const metaEntries = metadata ? Object.entries(metadata) : [];
 const cardClasses = ["entry-card-block", "accent-card"];
-if (variant === "base") cardClasses.push("entry-card--base");
 if (collapsible) cardClasses.push("entry-card--collapsible");
 const cardClass = cardClasses.join(" ");
 const headerClass = collapsible

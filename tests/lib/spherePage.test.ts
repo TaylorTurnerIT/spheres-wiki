@@ -833,6 +833,31 @@ function mountSphereFixture(): void {
         <summary>On this page</summary>
         <a href="#aberrant-body">Aberrant Body</a>
       </details>
+      <section class="sphere-overview" aria-label="Sphere overview">
+        <div class="entry-card-block accent-card entry-card--collapsible" id="shapeshift" data-open="true">
+          <div class="talent-header entry-card-summary">
+            <div class="entry-header-main">
+              <div class="talent-header-top">
+                <h3 class="entry-card-heading">
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="shapeshift-card-body">
+                    <span class="talent-name">Shapeshift</span>
+                  </button>
+                </h3>
+              </div>
+              <div class="talent-header-bottom">
+                <a href="/tags/base-ability/" class="tag-wrapper talent-tag" data-tag="base-ability">Base Ability</a>
+              </div>
+              <span class="entry-card-preview">Change a creature into a new form.</span>
+            </div>
+            <span class="talent-source">Ultimate Spheres of Power</span>
+            <a href="/power/alteration/shapeshift/" class="entry-header-detail-link">Full page</a>
+            <span class="entry-chevron" aria-hidden="true"></span>
+          </div>
+          <div class="entry-card-body" id="shapeshift-card-body">
+            <div class="entry-description"><p>Change a creature into a new form.</p></div>
+          </div>
+        </div>
+      </section>
       <section class="sphere-workbench" id="sphere-catalog">
         <input id="sphere-filter-search" type="search" />
         <button id="sphere-filter-clear-search" type="button" hidden>×</button>
@@ -1733,5 +1758,47 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
     expect(title?.textContent).toBe("No Void entries match those filters.");
     expect(prefsLink.hidden).toBe(true);
     expect(resetBtn.hidden).toBe(false);
+  });
+
+  it("syncs inline overview base ability cards with Full text / Summaries without hiding them on catalog filter", () => {
+    mountSphereFixture();
+    initializeSpherePage();
+    const baseCard = document.getElementById("shapeshift") as HTMLElement;
+    const drawbackCard = document.getElementById(
+      "drawback-lycanthropic",
+    ) as HTMLElement;
+    const compactRadio = document.querySelector<HTMLInputElement>(
+      'input[name="sphere-view"][value="compact"]',
+    );
+    const fullRadio = document.querySelector<HTMLInputElement>(
+      'input[name="sphere-view"][value="full"]',
+    );
+
+    expect(isFixtureCardOpen(baseCard)).toBe(true);
+    expect(isFixtureCardOpen(drawbackCard)).toBe(false);
+
+    if (!compactRadio || !fullRadio) throw new Error("Missing view radios");
+    compactRadio.checked = true;
+    compactRadio.dispatchEvent(new Event("change"));
+    expect(isFixtureCardOpen(baseCard)).toBe(false);
+    expect(isFixtureCardOpen(drawbackCard)).toBe(false);
+
+    // Individual toggle opens the inline base ability card cleanly.
+    baseCard.querySelector<HTMLButtonElement>(".entry-card-toggle")?.click();
+    expect(isFixtureCardOpen(baseCard)).toBe(true);
+
+    // Catalog search filters never hide inline overview base ability cards.
+    const search = document.getElementById(
+      "sphere-filter-search",
+    ) as HTMLInputElement;
+    search.value = "starlight";
+    search.dispatchEvent(new Event("input"));
+    expect(baseCard.hidden).toBe(false);
+
+    // Switching back to Full text expands overview and catalog cards while keeping drawbacks collapsed.
+    fullRadio.checked = true;
+    fullRadio.dispatchEvent(new Event("change"));
+    expect(isFixtureCardOpen(baseCard)).toBe(true);
+    expect(isFixtureCardOpen(drawbackCard)).toBe(false);
   });
 });

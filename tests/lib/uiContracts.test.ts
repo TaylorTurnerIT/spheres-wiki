@@ -912,4 +912,25 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(builderPage).toContain("minmax(0, 1fr)");
     expect(astroConfig).toContain("/\\/casting-traditions\\/share(?:\\/|$)/");
   });
+
+  it("unifies inline base ability cards with collapsible catalog EntryCards", () => {
+    const entryCard = readSrc("src/core/components/EntryCard.astro");
+    const spherePage = readSrc("src/pages/[system]/[sphere]/index.astro");
+    const css = readLayeredCss();
+    const base = readSrc("src/core/layouts/Base.astro");
+
+    expect(entryCard).not.toContain("entry-card--base");
+    expect(entryCard).not.toContain('variant?: "default" | "base"');
+    expect(spherePage).not.toContain('variant="base"');
+    expect(css).not.toContain(".entry-card--base");
+    expect(css).not.toMatch(
+      /\.sphere-page\s+\.entry-card--collapsible\s*\{[^}]*content-visibility:\s*auto/,
+    );
+    expect(css).toContain(
+      ".sphere-catalog .entry-card--collapsible,\n  .sphere-related .entry-card--collapsible {\n    content-visibility: auto;",
+    );
+    expect(base).toContain(
+      ':root[data-sphere-card-view="compact"] .sphere-page:not([data-sphere-ready="true"]) .sphere-overview .entry-card--collapsible > .entry-card-body',
+    );
+  });
 });

@@ -296,8 +296,7 @@
       gap: 0;
       border-bottom: 1px solid var(--clr-border);
     }
-    .sphere-catalog .entry-card-block:not(.entry-card--collapsible),
-    .entry-card--base {
+    .sphere-catalog .entry-card-block:not(.entry-card--collapsible) {
       border-right: none;
       border-radius: 0;
       padding: var(--sp-4);
@@ -307,6 +306,9 @@
       border-bottom: none;
       border-radius: 0;
       background: var(--clr-surface);
+    }
+    .sphere-overview .entry-card--collapsible {
+      border-bottom: 1px solid var(--clr-border);
     }
     .entry-card--collapsible > .entry-card-summary {
       display: grid;
