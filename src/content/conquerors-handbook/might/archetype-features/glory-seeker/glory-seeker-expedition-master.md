@@ -7,6 +7,7 @@ replaces:
   - pf1e-outside-contact
 tags:
   - extraordinary
+summary: "Call in a custom specialist (Cartographer, Priest, Smithy, or Trailblazer) as a commander at 8th level, plus an extra weekly specialist at 16th level."
 ---
 
 At 8th level, the glory seeker gains the commander's call in a specialist logistic specialty ability, treating his glory seeker level as his commander level for the purposes of this ability. The glory seeker gains access to a unique network of contacts, replacing the network normally available to a commander. The following options are available to a glory seeker:

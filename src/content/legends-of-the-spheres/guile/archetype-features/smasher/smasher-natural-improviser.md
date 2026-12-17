@@ -6,6 +6,7 @@ level: 1
 alters:
   - bravo-whim
 tags: []
+summary: "Must choose the improvisation whim at 1st level."
 ---
 
 The smasher must choose the improvisation whim.

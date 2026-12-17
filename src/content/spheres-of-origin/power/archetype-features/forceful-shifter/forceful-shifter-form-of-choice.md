@@ -6,6 +6,7 @@ tags: []
 replaces:
   - shifter-quick-transformation
 mutuallyExclusive: false
+summary: "Optionally grants Eternal Transformation or Transformation (retraining duplicates) instead of quick transformation (at 2nd level with martial shifter)."
 ---
 
 When a forceful shifter would gain the quick transformation class feature, she may instead choose to gain either Eternal Transformation or Transformation as a bonus feat. If she already possesses either of these feats, she must immediately retrain them for no cost. 

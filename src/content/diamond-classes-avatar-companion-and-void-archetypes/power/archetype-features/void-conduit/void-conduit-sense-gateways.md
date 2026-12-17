@@ -4,6 +4,7 @@ name: Sense Gateways
 level: 1
 tags:
   - supernatural
+summary: "From 10th level, sense distance and direction to planar portals and rifts as constant Divination Divine Warp, reaching 1 mile/level at 20th."
 ---
 
 Whatever force accompanies the conduit calls out, and the conduit begins to notice the pathways.

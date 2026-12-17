@@ -7,6 +7,7 @@ tags:
 replaces:
   - reaper-reality-shudders
   - reaper-reaper-cult
+summary: "Designates creatures and features from a chosen literary or mythological tradition as favored prey, replacing cult and reality shudders."
 ---
 
 At 1st level, the mythos hunter selects a specific literary tradition in which creatures appear. Creatures sourced from the chosen tradition are considered to be the mythos hunter's favored prey.

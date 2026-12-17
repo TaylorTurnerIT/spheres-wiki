@@ -6,6 +6,7 @@ level: 1
 tags: []
 alters:
   - elementalist-combat-feat
+summary: "Allows selecting eight electricity and metal-focused stunts in place of elementalist bonus feats for sensing, healing, weapons, and blasts."
 ---
 
 An electrokinetic can select electrokinetic stunts for which she qualifies in place of elementalist bonus feats. All stunts are supernatural abilities. Unless otherwise specified an electrokinetic may only select any given electrokinetic stunt once.

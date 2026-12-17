@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-monster-lore
+summary: "Gain casting modifier daily kismet points, regaining points on hostile natural 1s or Fate SP gambles (d3), replacing monster lore."
 ---
 
 An ordained hunter's unflinching devotion to her god's vision of destiny manifests as a pool of kismet: a fluctuating measure of her ability to perform amazing actions in combat. At the start of each day, she gains a number of kismet points equal to her casting ability modifier (minimum 1).

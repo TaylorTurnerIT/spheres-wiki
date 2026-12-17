@@ -7,6 +7,7 @@ replaces:
   - pf1e-judgment
   - pf1e-second-judgment
   - pf1e-third-judgment
+summary: "Unlock 21 scaling deeds powered by holding or spending kismet points from 1st to 19th level, replacing all three judgments."
 ---
 
 Ordained hunters spend kismet points to accomplish deeds. Most deeds grant the ordained hunter a momentary bonus or effect, but some provide longer- lasting effects. Some deeds remain in effect while the ordained hunter has at least 1 kismet point, but do not require expending kismet to be maintained. An ordained hunter can only perform deeds of her level or lower. Unless otherwise noted, a deed can be performed multiple successive times, as long as the ordained hunter has or spends the required number of kismet points to perform the deed.

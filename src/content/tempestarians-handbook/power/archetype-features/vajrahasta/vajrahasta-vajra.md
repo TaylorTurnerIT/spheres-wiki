@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "armorist-bound-equipment-su"
 tags: ["supernatural"]
+summary: "Summon scaling 1d6 piercing + 1d6 electricity thrown vajras (swift) and recall/dismiss as an attack action to trigger impale removal, replacing bound equipment."
 ---
 
 As a swift action a vajrahasta may call to her hands a vajra, a weapon of lightning made solid. This is a thrown weapon (and counts as a weapon in the thrown weapons group) with a 20 ft. range increment that deals 1d6 piercing damage and 1d6 electricity damage. This electricity damage is considered part of the vajra's normal weapon damage dice, and so is multiplied on a critical hit. The vajrahasta is proficient with her vajras.

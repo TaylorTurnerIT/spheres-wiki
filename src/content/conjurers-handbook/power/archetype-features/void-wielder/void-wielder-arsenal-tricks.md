@@ -4,6 +4,7 @@ name: "Arsenal Tricks"
 archetypeId: "void-wielder"
 level: 1
 tags: []
+summary: "Choose three exclusive tricks: store extra essences, block resurrection and question souls (4th), or trap souls as a soul gem (14th)."
 ---
 
 The following arsenal tricks are available exclusively to the void wielder. Arsenal tricks that reference an advanced talent are only available in campaigns where the advanced talent is permitted.

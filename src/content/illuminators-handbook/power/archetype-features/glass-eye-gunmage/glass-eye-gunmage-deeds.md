@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "pf1e-deeds"
 tags: []
+summary: "Gain Lens Array (+2 Perception and 1 grit immediate reroll at 1st) and Constant Vigilance (sleep Perception and 1 grit anti-flat-footed at 3rd)."
 ---
 
 A glass-eye gunmage swaps a pair of deeds for the following. He may choose to swap out any deed he would normally gain from his class at the same level, as specified in the new deed descriptions.

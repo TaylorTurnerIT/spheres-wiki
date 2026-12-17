@@ -3,6 +3,7 @@ id: "battlefield-tinker-tech-storm"
 name: "Tech Storm"
 level: 20
 tags: ["extraordinary"]
+summary: "Waive martial focus for lightning assault and attack with every improbable weapon mode as a full-round action at 20th level, plus two prowesses."
 ---
 
 At 20th level, the battlefield tinker is no longer required to expend martial focus to activate her lightning assault ability. Additionally, as a full-round action she may make one attack action with each mode of her improbable weapon.

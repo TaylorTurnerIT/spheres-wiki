@@ -5,6 +5,7 @@ level: 7
 tags: []
 alters:
   - technician-trapmaster
+summary: "Speed Disable Device by 2 steps at 7th level and beat gizmo DCs by 10 to seize control for 24 hours or scavenge and modify them."
 ---
 
 At 7th level, all uses of the Disable Device skill have their required time decreased by 2 steps instead of 1.

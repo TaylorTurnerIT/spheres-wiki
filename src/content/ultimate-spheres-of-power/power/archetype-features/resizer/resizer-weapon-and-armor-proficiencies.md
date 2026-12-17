@@ -7,6 +7,7 @@ replaces:
   - mageknight-magic-talents
 alters:
   - mageknight-weapon-and-armor-proficiency
+summary: "Lose medium armor proficiency and gain Size Focus to change size as a move action for 2 plus level rounds, replacing the 1st-level magic talent."
 ---
 
 The resizer does not gain proficiency in medium armor.

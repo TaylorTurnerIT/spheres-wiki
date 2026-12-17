@@ -5,6 +5,7 @@ archetypeId: "halfling-dragonrider"
 edition: "original"
 level: 1
 tags: []
+summary: "Gain a Medium dragon Conjuration companion (d12 HD, wings, breath weapon, claws, Link) using cavalier level, growing to Large at 8th and Huge at 15th level."
 ---
 
 A halfling dragonrider gains a dragon companion, which serves as a faithful companion throughout their lives. If either dragon or halfling dies, the other may bond a new creature, but only after a period of mourning extending at least a week. If the dragon chooses not to bond another creature, it retains its size and regains the magic and other abilities it would gain for its size after one year, rather than reverting to the power level usual for its age.

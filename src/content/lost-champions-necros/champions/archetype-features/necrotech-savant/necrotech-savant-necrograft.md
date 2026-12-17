@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - necros-fleshcraft
+summary: "At 3rd level, spend 1 SP or gadget use to grant a controlled undead a Technician invention and improvement for 1 day (+1 per 4 levels), replacing fleshcraft."
 ---
 
 At 3rd level, a necrotech savant can spend 1 spell point or use of their gadgets class feature to grant the effects of the following inventions to an undead they control (including their corpse puppet) as well as an improvement of their choice; this ability can be used when animating an undead with the reanimate ability of the Death sphere. This alteration of a creature lasts for 1 day. The necrotech savant can select from the following inventions:

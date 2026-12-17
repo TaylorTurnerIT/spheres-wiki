@@ -3,6 +3,7 @@ id: "nomad-nomad-ventures"
 name: "Nomad Ventures"
 level: 1
 tags: []
+summary: "Grants Collaborative Understanding and lets allies spend 2 notions as a swift action (3 as free) on damaging your theory subject to apply a harrying assault."
 ---
 
 The nomad gains the following unique courser ventures.

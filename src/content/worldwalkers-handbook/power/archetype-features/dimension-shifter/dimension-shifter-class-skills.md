@@ -6,6 +6,7 @@ level: 1
 classOverrides:
   classSkills: "A dimension shifter adds Knowledge (planes) to her list of class skills and removes Handle Animal from her list of class skills."
 tags: []
+summary: "Add Knowledge (planes) as a class skill and remove Handle Animal from your class skills."
 ---
 
 A dimension shifter adds Knowledge (planes) to her list of class skills and removes Handle Animal from her list of class skills.

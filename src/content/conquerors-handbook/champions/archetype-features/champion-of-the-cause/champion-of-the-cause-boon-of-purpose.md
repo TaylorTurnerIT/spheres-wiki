@@ -10,6 +10,7 @@ replaces:
   - pf1e-aura-of-vengeance
 tags:
   - supernatural
+summary: "Manifest divine boons 1/day (+1/5 levels) as a standard action: Augury/skills (4th), immediate luck/move (9th), or 0-HP heal/aligned weapons (14th)."
 ---
 
 At 4th level, once per day as a standard action, the champion of the cause can utter short prayers of conviction to her deity for a boon of purpose to overcome an obstacle. At 9th level and every 5 levels thereafter, the champion of the cause may use this ability one additional time per day.

@@ -6,6 +6,7 @@ tags:
   - supernatural
 alters:
   - pf1e-devastating-touch
+summary: "Deliver devastating touch and strike talents on attack actions, AoOs, or charges, optionally trading sphere versatility for a bonus strike talent."
 ---
 
 A schicksalshand can use their devastating touch in place of a normal attack when making an attack action, attack of opportunity, or charge attack. A schicksalshand can use [strike] talents through their devastating touch as if it were a weapon.

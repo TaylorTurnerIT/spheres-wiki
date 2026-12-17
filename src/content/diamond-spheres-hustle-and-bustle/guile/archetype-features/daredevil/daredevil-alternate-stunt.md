@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - bravo-incredible-stunt
+summary: "Perform an incredible stunt as a swift action or when starting an adrenaline rush to immediately become psyched without needing to maintain it."
 ---
 
 The daredevil gains the following incredible stunt.

@@ -7,6 +7,7 @@ replaces:
   - pf1e-sorcerous-blood
 tags:
   - extraordinary
+summary: "Spend a move action 3 + 1/2 level times per day to gain a combat feat for 1 minute, adding magic talents at 5th level and faster multi-feat actions later."
 ---
 
 At 2nd level, an inheritor can spend a move action to gain the benefit of a combat feat she does not possess. This effect lasts for 1 minute. The inheritor must otherwise meet all the feat's prerequisites. She can use this ability a number of times per day equal to 3 + 1/2 her sorcerer level. This ability counts as the brawler's martial flexibility class feature; characters who gain martial flexibility from multiple sources add their class levels from all sources that grant martial flexibility together when determining their total class level and uses per day for this ability.

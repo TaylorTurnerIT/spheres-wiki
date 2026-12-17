@@ -5,6 +5,7 @@ level: 17
 tags: ["extraordinary"]
 replaces:
   - scholar-material-imposition
+summary: "Spend 10 minutes and 25,000 gp of chemicals at 17th level to restore a significant corpse portion to full health, hit points, and daily resources."
 ---
 
 Upon reaching 17th level, the doctor can use her advanced knowledge of anatomy, chemical compounds, and advanced healing techniques to restore a creature to life regardless of the length of time it has been dead.

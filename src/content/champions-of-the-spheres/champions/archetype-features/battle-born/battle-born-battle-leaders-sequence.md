@@ -7,6 +7,7 @@ replaces:
   - prodigy-imbue-sequence
 tags:
   - extraordinary
+summary: "Share inspired sequence within close range at 2nd level, letting allies add links and execute finishers as immediate actions."
 ---
 
 At 2nd level, all allies within close range (25 feet + 5 feet per 2 class levels) gain the benefits of the battle-born's inspired sequence ability.

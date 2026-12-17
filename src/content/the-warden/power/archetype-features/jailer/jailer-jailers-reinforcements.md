@@ -5,6 +5,7 @@ archetypeId: jailer
 edition: ultimate
 level: 1
 tags: []
+summary: "Adds 9 exclusive jailer reinforcements, including Detaining Strike, Drain Confidence, Drain Vitality, Mass Detain, and Vinculum of Aging."
 ---
 
 The jailer gains a number of reinforcements that are unique to the jailer archetype.

@@ -3,6 +3,7 @@ id: machinist-machinist-discoveries
 name: Machinist Discoveries
 level: 1
 tags: []
+summary: "Adds Greater Machinagen (12th, 50% fortification, hardness, -4 Wis) and Grand Machinagen (16th, 100%, damage reduction, -6 Wis) discoveries."
 ---
 
 The machinist can select from the following alchemist discoveries, in addition to general alchemist discoveries.

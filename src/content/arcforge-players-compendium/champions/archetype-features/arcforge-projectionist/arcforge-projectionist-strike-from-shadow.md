@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-manifestation-of-speed
+summary: "At 2nd level, gain Pouncing Teleport and spend momentum during teleports for scaling miss chance, range, attacks, or SP reduction, replacing manifestation of speed."
 ---
 
 At 2nd level, the projectionist gains Pouncing Teleport as a bonus talent. In addition, the projectionist can spend momentum as part of a teleport to accomplish various effects. The Projectionist may only apply one strike from shadow effect for any given action, plus an additional effect at 13th level.

@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-brew-potion
+summary: "Gain Alteration at full caster level and Biomechanical Upgrade at 1st level, granting 1 + 1/5 level traits per upgrade, replacing brew potion."
 ---
 
 The bioengineer has developed techniques to turn latent power, normally harnessed by technology, into energy for their magic effects.

@@ -6,6 +6,7 @@ level: 7
 replaces:
   - "elementalist-elemental-movement"
 tags: ["supernatural"]
+summary: "At 7th level, spend a move action to turn incorporeal for level + casting mod rounds/day (ghost touch only, 20% non-damage fail), replacing elemental movement."
 ---
 
 At 7th level, the soul adept becomes incorporeal for a maximum number of rounds per day equal to his class level + his casting ability modifier, gaining the incorporeal subtype with the following modifications:

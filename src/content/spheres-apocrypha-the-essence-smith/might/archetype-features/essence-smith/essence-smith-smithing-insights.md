@@ -3,6 +3,7 @@ id: "essence-smith-smithing-insights"
 name: "Smithing Insights"
 level: 1
 tags: []
+summary: "Grants access to eight exclusive smithing insights for crafting bonuses, disenchanting items into essence, extradimensional storage, and item DCs."
 ---
 
 The essence smith has exclusive access to the following smithing insights:

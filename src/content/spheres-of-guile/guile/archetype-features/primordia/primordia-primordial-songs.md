@@ -9,6 +9,7 @@ replaces:
   - pf1e-dirge-of-doom
 tags:
   - supernatural
+summary: "Replaces three raging songs at 3rd (create trinket/dredge), 6th (damage or heal objects, 1 round/target), and 10th level (free-action object polymorph)."
 ---
 
 The primordia gains the following raging songs.

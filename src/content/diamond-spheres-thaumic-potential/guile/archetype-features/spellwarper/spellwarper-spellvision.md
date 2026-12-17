@@ -6,6 +6,7 @@ tags: []
 replaces:
   - pf1e-detect-alignment
   - pf1e-track
+summary: "At 2nd level, use a move action to detect magic within 60 feet and a full-round Spellcraft check to trace teleport destinations (constant at 10th level)."
 ---
 
 At 2nd level, the spellwarper can spend a move action and concentrate on a single item or creature within 60 feet to determine if it is magical (as the base Divination sphere divine ability). Additionally, whenever the spellwarper observes the magical aura of a teleportation effect, the spellwarper can attempt a Spellcraft check as a full-round action against a DC equal to 10 + the caster level of the teleportation effect.

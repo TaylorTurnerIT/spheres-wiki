@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "mageknight-magic-talents"
 tags: ["extraordinary"]
+summary: "Gain Weapon Focus (lasso) and unlock 10-ft reach (2nd), ranged maneuvers (4th), non-grappled ranged grapple (6th), and attack-swap maneuvers (10th)."
 ---
 
 As a divine lariat grows in power, she gains the ability to use her lasso to accomplish greater feats.

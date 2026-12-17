@@ -5,6 +5,7 @@ level: 1
 tags: ["extraordinary"]
 replaces:
   - forage
+summary: "Consumes harvested flesh as a standard action (provokes) for 1 minute/level of one creature-type buff that scales at 10th and 20th level across eleven types."
 ---
 
 The ravener does not prepare food, but instead devours parts of the recently deceased for their own unique benefits. The ravener can harvest and refine the flesh of a creature as a Survivalism sphere component, allowing them to consume the flesh as a standard action that provokes attacks of opportunity.

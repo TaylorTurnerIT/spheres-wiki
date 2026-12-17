@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-mercy-or-cruelty
+summary: "At 3rd level and every 3 levels after, learn one of 14 nullshaping techniques for counterspelling, magic defenses, or anti-summons, replacing mercy or cruelty."
 ---
 
 Beginning at 3rd level, the antimage learns new methods and techniques on how to use her nullmagic pool. She may select one nullshaping technique from below. At 6th level and every 3 levels thereafter, she gains another nullshaping technique.

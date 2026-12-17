@@ -5,6 +5,7 @@ level: 5
 tags: ["extraordinary"]
 alters:
   - armiger-rapid-assault
+summary: "Replace a rapid assault attack at 5th level with grapple, drag, or reposition and unlock six capture-focused bounty hunter prowesses."
 ---
 
 At 5th level the bounty hunter may attempt to initiate a grapple or perform a drag or reposition maneuver against the target of the action that triggered the rapid assault in place of one of the attacks granted by rapid assault.

@@ -3,6 +3,7 @@ id: "ravener-iron-platter"
 name: "Iron Platter"
 level: 4
 tags: ["extraordinary"]
+summary: "Grants Rapid Consumption at 4th level to gain 1-round devour benefits from an attacked target (Reflex negates; no save at 10th; +Wis rounds at 16th)."
 ---
 
 At 4th level, the ravener gains the following harrying assault option:

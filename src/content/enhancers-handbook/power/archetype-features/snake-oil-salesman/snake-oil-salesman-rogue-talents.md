@@ -6,6 +6,7 @@ level: 1
 alters:
   - "pf1e-rogue-talents"
 tags: []
+summary: "Trade sneak-attack rogue talents for four unique talents boosting pill duration, poison damage/bleed, Master Alchemist, and poison coating."
 ---
 
 A snake oil salesman cannot select rogue talents that enhance her (nonexistent) sneak attack. Instead, she gains access to the following rogue talents:

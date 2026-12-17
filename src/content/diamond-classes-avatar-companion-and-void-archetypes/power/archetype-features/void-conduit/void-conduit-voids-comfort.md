@@ -9,6 +9,7 @@ replaces:
   - pf1e-life-link
   - pf1e-shield-ally
   - pf1e-greater-shield-ally
+summary: "Gain casting mod to AC/CMD (half if armored) plus scaling bonus from 2nd, damage transfer at 4th, and temp HP at 8th, replacing life bond, link, and shield ally."
 ---
 
 Whatever accompanies the conduit provides its strengths, and its protections.

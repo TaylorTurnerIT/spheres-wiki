@@ -6,6 +6,7 @@ level: 1
 alters:
   - "pf1e-domains"
 tags: []
+summary: "Gain domains without domain spells, receiving a bonus magic talent from domain-associated spheres at 1st, 5th, 9th, 13th, and 17th levels."
 ---
 
 A sphere cleric gains domains as normal, but does not gain domain spells. Instead, they gain a bonus magic talent at 1st level, chosen from the spheres associated with his selected domains. He gains an additional magic talent from one of those domains at 5th, 9th, 13th, and 17th levels.

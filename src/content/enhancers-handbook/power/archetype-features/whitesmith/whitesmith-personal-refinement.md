@@ -6,6 +6,7 @@ level: 3
 replaces:
   - "armorist-bound-equipment-su"
 tags: ["supernatural"]
+summary: "Maintain enhancements on held or worn gear without concentration, adding +1 enhancement bonus at 3rd level (+1 every 4 levels), replacing bound equipment."
 ---
 
 Whenever a whitesmith enhances a piece of equipment she is holding or wearing, she does not need to concentrate to maintain the enhancement so long as the item is on her person.

@@ -5,6 +5,7 @@ level: 4
 tags: []
 replaces:
   - bravo-spontaneous-technique
+summary: "Gain a secondary whim's spheres and 2nd-level ability at 4th level, unlocking its higher abilities at 8th, 14th, and 18th levels."
 ---
 
 At 4th level, the eclectic selects a whim he does not possess, referred to as his secondary whim. He gains the spheres associated with his secondary whim as well as the 2nd-level ability of that whim.

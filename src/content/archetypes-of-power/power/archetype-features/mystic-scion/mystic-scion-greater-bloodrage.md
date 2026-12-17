@@ -5,6 +5,7 @@ level: 11
 tags: []
 alters:
   - pf1e-greater-bloodrage
+summary: "Grants unchained greater rage at 11th level and lets you cast one self-only sphere ability as a free action upon entering bloodrage."
 ---
 
 At 11th level, the mystic scion gains the unchained barbarian's greater rage ability.

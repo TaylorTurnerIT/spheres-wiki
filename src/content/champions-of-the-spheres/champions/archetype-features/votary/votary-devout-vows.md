@@ -7,6 +7,7 @@ replaces:
   - sage-style-talent
 tags:
   - extraordinary
+summary: "Raises the Oath boon cap to 11 (+1 per 6 levels past 1st), or grants 4 free Oath points with Absolute Poverty, and adds three sage-specific Oath boons."
 ---
 
 A votary's intense dedication enables him to reach a greater degree of physical and spiritual purification than many others. When taking [Oaths](@champions:article:oaths), a votary may benefit from up to 11 Oath points' worth of Oath boons rather than 10. This improves to 12 Oath points at 7th level, 13 Oath points at 13th level, and 14 Oath points at 19th level. In addition, the votary can select among the following unique Oath boons in addition to normal Oath boons (note that the sage's ki pool counts as a spell pool for the purpose of gaining additional points for taking drawbacks). If the votary possesses Absolute Poverty, he gains 4 free Oath points worth of Oath boons rather than the typical benefits of this class feature.

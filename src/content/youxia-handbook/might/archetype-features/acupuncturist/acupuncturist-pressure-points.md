@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-trapfinding
+summary: "Deals 1d8 + Int nonlethal damage (scaling die every 5 levels) on qualifying needle or launcher attacks vs scouted foes; melee needles count as unarmed."
 ---
 
 At 1st level, whenever an acupuncturist successfully performs an attack action, attack of opportunity, or additional attack granted by a talent or class feature with an acupuncture needle or needle launcher against a creature they have successfully scouted, the creature suffers nonlethal damage equal to 1d8 + the acupuncturist's Intelligence modifier.

@@ -7,6 +7,7 @@ alters:
   - striker-striker-art
 tags:
   - supernatural
+summary: "Gain three exclusive striker arts that boost Nature caster level with tension, extend natural fist to all unarmed strikes, or make natural fist a free action."
 ---
 
 The elemental fist can select the following striker arts:

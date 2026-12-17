@@ -6,6 +6,7 @@ level: 4
 alters:
   - "shifter-enhanced-attacks-su"
 tags: ["supernatural"]
+summary: "At 4th level, restrict enhanced attacks to bite and curse bite-slain foes so resurrection requires a DC 15 + level MSB check, altering enhanced attacks."
 ---
 
 At 4th level, the famine spirit gains enhanced attacks, but only for his bite attack.

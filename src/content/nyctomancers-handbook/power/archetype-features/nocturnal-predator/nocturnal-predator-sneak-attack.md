@@ -7,6 +7,7 @@ replaces:
   - "shifter-endurance-ex"
   - "shifter-enhanced-physicality-ex"
 tags: []
+summary: "Deals 1d6 sneak attack damage with natural attacks at 3rd level, increasing by 1d6 every 3 levels thereafter."
 ---
 
 At 3rd level, if a nocturnal predator catches an opponent unable to defend itself effectively from his natural attacks, he can strike a vital spot for extra damage. The nocturnal predator's natural attacks deal extra damage any time his target would be denied a Dexterity bonus to AC (whether the target actually has a Dexterity bonus or not), or when the nocturnal predator flanks her target. This additional damage is 1d6 at 3rd level, and increases by 1d6 every 3 levels thereafter.

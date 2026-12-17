@@ -4,6 +4,7 @@ name: "Arsenal Tricks"
 archetypeId: "blaster"
 level: 1
 tags: []
+summary: "Choose six exclusive tricks for Destruction talents, shield use, full-level SP blasts, intelligent weapon traits, staff talents, or shapes."
 ---
 
 The blaster can choose from these exclusive arsenal tricks.

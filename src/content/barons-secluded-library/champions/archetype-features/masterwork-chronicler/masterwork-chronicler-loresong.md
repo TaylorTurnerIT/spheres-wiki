@@ -6,6 +6,7 @@ tags: []
 replaces:
   - pf1e-well-versed
   - pf1e-rage-powers
+summary: "Allow skills and casting during inspired rage, share techniques at 2nd level, and share 1 talent per 3 levels from 3rd level onward."
 ---
 
 Allies affected by the masterwork chronicler's inspired rage are still able to use Charisma-, Dexterity-, and Intelligence-based skills and any ability that requires patience or concentration (including casting spells).

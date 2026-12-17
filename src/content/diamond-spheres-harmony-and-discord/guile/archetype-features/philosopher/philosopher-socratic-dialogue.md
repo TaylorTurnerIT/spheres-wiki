@@ -5,6 +5,7 @@ level: 5
 tags: []
 replaces:
   - advisor-collaborative-leverage
+summary: "At 5th level, gain Collaborative Research for rapport allies, who can spend an immediate action to force a Knowledge check for 2 notions or 0 on failure."
 ---
 
 At 5th level, the philosopher gains the Collaborative Research Communication sphere talent as a bonus talent, and extends the benefits of the talent to all creatures that share his rapport (allowing such creatures to aid one another's Knowledge checks).

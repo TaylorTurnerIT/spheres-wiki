@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - pf1e-bardic-performance
+summary: "Perform without sight or sound to manabonded allies at level -2, adding +2 effective level per participating ally (move to join, swift to maintain, max 2x level)."
 ---
 
 The corteggiare is trained in performing with other allies. His bardic performance does not need to be audible or visible to grant its benefits to allies he has an active manabond with (though he may still use the ability normally). The corteggiare's bardic performance is less compelling when performed alone, he treats his bard levels as if they were equal to his level -2 (minimum 1) when calculating the benefits his performance grants.

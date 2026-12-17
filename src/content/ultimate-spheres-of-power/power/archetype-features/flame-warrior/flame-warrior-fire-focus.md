@@ -5,6 +5,7 @@ level: 3
 tags: ["supernatural"]
 replaces:
   - elementalist-favored-element-su
+summary: "Adds 1/2 level damage to fire blasts at 3rd level (1x and Nature Fire CL at 9th, 1.5x and +2 Fire CL at 15th)."
 ---
 
 At 3rd level, a flame warrior adds 1/2 their elementalist level to all damage dealt with fire blasts.

@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-phrenic-amplifications
+summary: "Spend 1 phrenic point for 18 mind-affecting techniques (1st to 19th; non-mindless immune foes get +4 Will), replacing phrenic amplifications."
 ---
 
 The ascendant mind learns a large number of small, useful powers powered by her phrenic pool. Using any phrenic technique requires spending one point from her phrenic pool, and any saving throw against a phrenic technique is a Will save with a DC equal to 10 + 1/2 her ascendant mind level + her casting ability modifier. All phrenic techniques are mind-affecting abilities, but have the ability to affect creatures normally immune to mind-affecting abilities. Those creatures gain a +4 to their saving throws against phrenic techniques instead. Mindless creatures are always immune to phrenic techniques.

@@ -7,6 +7,7 @@ replaces:
   - pf1e-bravery
 tags:
   - extraordinary
+summary: "From 2nd level and every 6 levels thereafter, select a conditioning option granting a class skill and a +1 (+1/4 levels) save or skill bonus, replacing bravery."
 ---
 
 Starting at 2nd level, and every six levels thereafter, the soldier may select a form of conditioning, representing years of training in a specific field. This conditioning provides the soldier an additional class skill, and a +1 bonus to a save or skill check, listed in the form of conditioning. This bonus increases by 1 for every four levels beyond 2nd (and is known as the soldier's conditioning bonus). Unless otherwise noted, a form of conditioning may only be selected once.

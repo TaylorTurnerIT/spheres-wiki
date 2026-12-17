@@ -7,6 +7,7 @@ level: 1
 alters:
   - armorist-arsenal-trick
 tags: []
+summary: "Trade armor/shield trick access for six exclusive tricks covering bleed boosts, dancing weapons, HP recovery, natural attacks, and stalwart."
 ---
 
 The bloodbinder may not gain arsenal tricks which only grant benefits to armor or shields. She gains exclusive access to the following arsenal tricks:

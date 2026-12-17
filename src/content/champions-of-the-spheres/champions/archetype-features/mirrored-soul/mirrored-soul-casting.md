@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-spells
+summary: "Gain Mid-Caster spherecasting using Charisma, 2 bonus talents, and a casting tradition, replacing spells."
 ---
 
 The mirrored soul may combine spheres and talents to create magical effects. The mirrored soul is considered a Mid-Caster and uses Charisma as his casting ability modifier.

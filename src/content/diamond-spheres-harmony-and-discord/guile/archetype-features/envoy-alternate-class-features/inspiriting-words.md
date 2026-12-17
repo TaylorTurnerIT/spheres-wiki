@@ -6,6 +6,7 @@ tags: []
 isAlternateClassFeature: true
 alters:
   - envoy-dispiriting-words
+summary: "Grant allies a 1-minute bonus instead of a penalty via dispiriting words, replacing standard and forte phrases with supportive options."
 ---
 
 Sometimes, an envoy prefers to encourage and incite their allies, instead of disparaging their enemies. This functions as dispiriting words, except that it makes a creature inspirited for 1 minute; changing the penalties usually granted to an equal bonus to checks using the chosen ability score (and to the DC to affect them with skills of the chosen ability score).

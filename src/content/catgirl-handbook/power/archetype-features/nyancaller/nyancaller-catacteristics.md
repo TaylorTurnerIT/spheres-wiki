@@ -8,6 +8,7 @@ replaces:
   - pf1e-greater-shield-ally
 tags:
   - supernatural
+summary: "Grant your meowdolon evolving catacteristics at 4th level and every 3 levels thereafter from expanding 4th-, 7th-, and 13th-level pools."
 ---
 
 As the nyancaller grows in strength, so too does their meowdolon, evolving new abilities and constantly becoming more catlike. At 4th level, and every 3 levels thereafter, the nyancaller's meowdolon gains a catacteristic, a unique trait which enhances their abilities. If a catacteristic grants an ability which requires a saving throw, the saving throw DC is equal to the nyancaller's Conjuration sphere DC (10 + 1/2 the nyancaller's Conjuration sphere caster level + the nyancaller's casting ability modifier). Unless otherwise specified, each catacteristic may only be selected once.

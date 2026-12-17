@@ -5,6 +5,7 @@ level: 6
 tags: []
 replaces:
   - sentinel-counter-critical
+summary: "Define the 1-square monument of night's HP, AC, and hardness, treating it as an attended item for saves and replacing counter-critical."
 ---
 
 The monument of night is created in a single square and does not move if the square would move (unless a sufficiently large vehicle or object, subject to GM discretion). The monument of night does not block line of sight or impede movement but may be modified by (zone) talents, granted (darkness) or (blot) options, and so on.

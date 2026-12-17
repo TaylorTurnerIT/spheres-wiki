@@ -7,6 +7,7 @@ replaces:
   - pf1e-aura-of-courage
   - pf1e-aura-of-resolve
   - pf1e-holy-champion
+summary: "Permanently select a pledge at 1st level for a skill bonus and 3rd-, 6th-, and 8th-level powers, replacing paladin/antipaladin auras."
 ---
 
 The avowed is dedicated wholly to her deity's cause, serving them wholeheartedly. At 1st level, the avowed must select a pledge, which dictates her class features and abilities.

@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-unarmed-strikes
+summary: "Gain Tinker (augmentation) and Arsenal Set at 1st level, treating Tinker as an unarmed combat sphere for Improved Unarmed Strike and damage."
 ---
 
 At 1st level the mechanized brawler gains the Tinker sphere, selecting the (augmentation) package, and Arsenal Set as a bonus talent.

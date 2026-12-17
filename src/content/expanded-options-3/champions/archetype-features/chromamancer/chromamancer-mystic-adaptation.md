@@ -12,6 +12,7 @@ alters:
   - prodigy-share-adaptation
   - prodigy-adaptation
   - prodigy-perfected-prodigy
+summary: "At 2nd level, gain magic talents from known spheres and qualifying metamagic feats via adaptation, but not combat talents."
 ---
 
 At 2nd level, the chromamancer may gain magic talents from spheres she possesses and metamagic feats for which she qualifies with her adaptation ability. She may not gain combat talents.

@@ -5,6 +5,7 @@ level: 20
 tags: ["extraordinary"]
 replaces:
   - armorist-infinite-arsenal-su
+summary: "At 20th, spend 3+ SP on death (or immediate action for an ally) to reform at half HP next turn, replacing infinite arsenal; also defines 15 arsenal tricks."
 ---
 
 At 20th level, when the nanocyte would die, she may spend 3 spell points to activate an immortality protocol even when she could not take actions. At the beginning of her next turn, the nanocyte's body and equipment disperse into a nanite mist and reform her upright in a position of her choice within close range. The nanocyte reappears upright while wielding any combination of equipment in her possession, and she is set to half her maximum hit points. The nanocyte can then act on her turn as normal.

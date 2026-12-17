@@ -9,6 +9,7 @@ replaces:
   - pf1e-woodland-stride
   - pf1e-camouflage
   - pf1e-hide-in-plain-sight
+summary: "Choose one of seven explorer territories at 1st level for two bonus spheres and scaling abilities at 2nd, 7th, 12th, and 17th level."
 ---
 
 At 1st level, the explorer chooses one explorer territory, as listed below. Once chosen, this choice cannot be changed. The explorer gains the spheres associated with his territory as bonus spheres, as well as an additional ability from the territory at 2nd level and every 5 ranger levels thereafter.

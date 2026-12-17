@@ -3,6 +3,7 @@ id: antimage-code-of-conduct
 name: Code of Conduct
 level: 1
 tags: []
+summary: "Forbid casting, caster levels, and non-disrupted magic items (barring purged emergency consumables), with violations stripping supernatural features until atoned."
 ---
 
 An antimage's code of conduct is often more personal than normal paladins. They may be considered to be part of a cult in some societies, or lone wolves with personal vendettas against the use of magic. Still, they share common strings of ethics that ties them together under one title. An antimage may be of any alignment.

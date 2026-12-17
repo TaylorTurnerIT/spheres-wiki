@@ -7,6 +7,7 @@ replaces:
   - blacksmith-maintenance
 tags:
   - extraordinary
+summary: "Spend 1 hour to brew 1 plus practitioner modifier drinks lasting 24 hours that grant scaling initiative and sleep/fatigue save bonuses, replacing maintenance."
 ---
 
 The barista is able to spend 1 hour (which may be done concurrently with other daily preparation activities, such as studying a spellbook or praying for spells) and 1 gallon of water to prepare a batch of invigorating brews equal to 1 + his practitioner modifier. Each brew may be individually prepared with different effects. Brews must be consumed within 1 hour of preparation to provide their benefits, and preparing a new batch renders any previously made brews inert, removing any special qualities of an unconsumed brew.

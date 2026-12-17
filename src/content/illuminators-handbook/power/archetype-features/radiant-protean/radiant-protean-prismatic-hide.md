@@ -6,6 +6,7 @@ level: 8
 replaces:
   - "shifter-immunity-to-poison-ex"
 tags: []
+summary: "Unlocks Camouflage (+half CL Stealth at half speed) and Threat Display (swift-action demoralize) traits for shapeshift forms at 8th level."
 ---
 
 At 8th level, the radiant protean gains access to the following unique traits which she can add to her shapeshift forms:

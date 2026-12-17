@@ -4,6 +4,7 @@ name: New Prowesses
 archetypeId: machinehead
 level: 1
 tags: []
+summary: "Adds four machinehead prowesses for free rechargeable augment grafts, charge-spending morale bursts (Yellow Line/Redline), and construct immunities."
 ---
 
 The following prowesses are available exclusively to the machinehead:

@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "pf1e-ki-pool"
 tags: []
+summary: "Gain a daily spell pool equal to level plus casting modifier (minimum 1) usable as ki points for all ki powers and features."
 ---
 
 A yamabushi at first level gains a small reservoir of energy she can call on to create truly wondrous effects, called a spell pool. This pool contains a number of spell points equal to her class level + her casting ability modifier (minimum: 1).

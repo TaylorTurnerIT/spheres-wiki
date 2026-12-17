@@ -5,6 +5,7 @@ level: 3
 tags: ["supernatural"]
 replaces:
   - armorist-armor-training-ex
+summary: "Gain Dancing Weapon at 3rd level and up to four extra telekinetic attacks of opportunity by 19th level, replacing armor training."
 ---
 
 At 3rd level you gain the Dancing Weapon talent as a bonus talent.

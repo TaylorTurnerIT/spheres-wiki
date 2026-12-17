@@ -7,6 +7,7 @@ replaces:
   - mastermind-schemer
 tags:
   - extraordinary
+summary: "Grants Communication Coach for any skill sphere, shares allies' talents at 7th level, and assumes the approach or forms a rapport as a free uncounted action at 13th."
 ---
 
 A squad operator gains Communication Coach as a bonus Communication talent. They may share talents from other skill spheres besides the Communication sphere when using the Communication Coach approach. The talent shared is chosen when the rapport is formed.

@@ -4,6 +4,7 @@ name: Reflections
 level: 12
 tags:
   - supernatural
+summary: "From 12th level, meditate 10 minutes to reassign conduit's visage (form) talents while preserving daily limits and fixed form choices."
 ---
 
 At 12th level, the void conduit may meditate and reignite their connection to their avatar. By spending 10 consecutive minutes, the void conduit may rechoose any number of (form) talents for the conduit's visage ability, as though they had just rested and regained spell points. Any (form) talents chosen replace previously chosen (form) talents from the conduit's visage ability.

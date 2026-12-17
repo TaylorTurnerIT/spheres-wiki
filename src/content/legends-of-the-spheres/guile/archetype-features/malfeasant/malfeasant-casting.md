@@ -4,6 +4,7 @@ name: Casting
 archetypeId: malfeasant
 level: 1
 tags: []
+summary: "Gain Mid-Caster spherecasting with 2 bonus talents, a casting tradition, and a spell pool equal to level plus casting modifier."
 ---
 
 The malfeasant may combine spheres and talents to create magical effects. The malfeasant is considered a Mid-Caster. (Note: All casters gain 2 bonus talents and a casting tradition the first time they gain the casting class feature.)

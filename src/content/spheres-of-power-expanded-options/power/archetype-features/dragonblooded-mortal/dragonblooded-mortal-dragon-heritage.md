@@ -4,6 +4,7 @@ name: "Dragon Heritage"
 archetypeId: "dragonblooded-mortal"
 level: 1
 tags: ["extraordinary"]
+summary: "Choose one of ten dragon types at 1st level to determine your energy damage type and 60-ft. line or 30-ft. cone breath shape."
 ---
 
 A dragonblooded mortal gains a host of different abilities depending on which dragon's power they carry. Choose one of the following dragons. As a dragonblooded mortal gains levels, they gain different abilities depending on the dragon selected.

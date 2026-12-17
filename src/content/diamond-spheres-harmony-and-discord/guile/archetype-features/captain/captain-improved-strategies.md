@@ -5,6 +5,7 @@ level: 5
 tags: []
 replaces:
   - advisor-collaborative-leverage
+summary: "At 5th level, gain 2 strategy points instead of 1 when rapport allies score crits, drop foes, avoid attacks of opportunity, or negate save damage."
 ---
 
 At 5th level, the captain's methods of gaining points of strategy are improved to those that share his rapport, causing the captain to gain 2 points of strategy from these methods instead of 1 when the ally meets an additional prerequisite.

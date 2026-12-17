@@ -8,6 +8,7 @@ replaces:
   - pf1e-inspire-courage
   - pf1e-inspire-greatness
   - pf1e-inspire-heroics
+summary: "Lets emotion effects inspire allies or discourage foes with scaling attack, damage, and charm/fear save modifiers for 1 + 1/2 level rounds (Will negates discourage)."
 ---
 
 At 1st level, whenever the shadowsinger affects a creature with an emotion effect, the shadowsinger may choose to inspire or discourage the target (or targets, if the effect would have multiple targets, and may individually choose to inspire or discourage each target). This ability lasts for 1 round, +1 round per 2 shadowsinger levels, or the duration of the emotion effect, whichever is shorter; if a creature would be affected again, the duration resets.

@@ -5,6 +5,7 @@ archetypeId: custodian
 edition: ultimate
 level: 1
 tags: []
+summary: "Unlock the Lesser Guard reinforcement at 10th level to maintain up to 2 non-stacking guards with a +1 bonus (+1 at 14th and 18th)."
 ---
 
 The custodian can choose the following reinforcement unique to the custodian archetype:

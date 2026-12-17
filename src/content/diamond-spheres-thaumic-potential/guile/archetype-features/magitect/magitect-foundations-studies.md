@@ -3,6 +3,7 @@ id: magitect-foundations-studies
 name: Foundations Studies
 level: 1
 tags: []
+summary: "Gain Mystical Aptitude, notion-generating triggers, and breakthroughs to spend notions for +1 DC, boosted Spellhacking/Study ranks at 6th, or faster hack magic at 11th."
 ---
 
 The magitect gains Mystical Aptitude as a bonus feat, even if he does not meet the prerequisites. Additionally, he can choose to gain a number of breakthroughs that he can use with any theory:

@@ -7,6 +7,7 @@ tags:
 alters:
   - armorist-magic-talents
 mutuallyExclusive: false
+summary: "Allows taking combat talents instead of class magic talents while using casting ability modifier as practitioner modifier."
 ---
 
 Whenever a vajrahasta would gain a magic talent from her class levels (not the 2 bonus talents gained when first gaining the casting class feature), she may instead choose to gain a combat talent. A vajrahasta uses her casting ability modifier as her practitioner modifier.

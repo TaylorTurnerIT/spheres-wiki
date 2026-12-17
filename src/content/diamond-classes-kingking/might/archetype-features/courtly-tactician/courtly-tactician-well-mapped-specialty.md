@@ -5,6 +5,7 @@ level: 1
 tags: ["extraordinary"]
 alters:
   - commander-battlefield-specialist
+summary: "Prepare one terrain at a time for battlefield specialist by spending 24 hours in it (8 hours with maps at 9th level, 1 hour at 15th level)."
 ---
 
 The courtly tactician does not select specific terrains. Instead, the courtly tactician may spend 24 hours (which may include traveling, resting, and other light activity) while within a terrain to prepare for that terrain, treating it as a selected terrain for the battlefield specialist ability. The courtly tactician may only have a single prepared terrain this way.

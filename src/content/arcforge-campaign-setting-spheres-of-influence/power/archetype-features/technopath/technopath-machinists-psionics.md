@@ -6,6 +6,7 @@ level: 1
 alters:
   - "symbiat-psionics-su"
 tags: []
+summary: "Transfer sprites as an immediate action at 1st level, optimize gear at 6th, share defensive evasion/uncanny dodge at 11th, and gain blindsight at 16th."
 ---
 
 A technopath gains the following psionics at the listed levels

@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-detect-evil-or-detect-good
+summary: "Gain constant 30-ft. detect magic, +10 item Spellcraft for 1 nullmagic at 2nd, and move-action caster inspection at 5th, replacing detect evil or good."
 ---
 
 The antimage gains detect magic as a constant supernatural ability, as if always having concentrated for three rounds. This grants her an automatic Spellcraft check whenever she comes within 30 feet of a new magical source. The antimage always knows whether an aura comes from a specific item, place, or active spell effect.

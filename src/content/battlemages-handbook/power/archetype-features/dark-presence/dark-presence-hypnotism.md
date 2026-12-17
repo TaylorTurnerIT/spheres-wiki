@@ -6,6 +6,7 @@ level: 1
 alters:
   - "eliciter-hypnotism-su"
 tags: []
+summary: "Replaces five eliciter hypnotisms with abilities inflicting Dex-to-AC loss, confusion, 1d8/level nonlethal damage, nausea, and hopelessness."
 ---
 
 The dark presence gains the following hypnotisms:

@@ -6,6 +6,7 @@ level: 1
 alters:
   - striker-striker-art
 tags: []
+summary: "Gain 3 striker arts: use any improvised weapon for unarmed damage (x2 crit), bonus drinking feats, or spend 2 tension for (drunk) talents (10th)."
 ---
 
 The barfighter gains exclusive access to the following striker arts:

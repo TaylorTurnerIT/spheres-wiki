@@ -5,6 +5,7 @@ archetypeId: bloodbinder
 edition: ultimate
 level: 1
 tags: []
+summary: "Gain one talent per level, taking the Blood sphere (Cruoromancy) and Gory Armaments at 1st level, and use class level as blood art CL."
 ---
 
 The bloodbinder gains a talent each time she gains a class level.

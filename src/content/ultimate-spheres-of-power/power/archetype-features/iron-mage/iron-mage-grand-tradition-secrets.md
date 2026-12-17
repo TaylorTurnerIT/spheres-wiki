@@ -3,6 +3,7 @@ id: "iron-mage-grand-tradition-secrets"
 name: "Grand Tradition Secrets"
 level: 1
 tags: []
+summary: "Access four grand tradition secrets granting take-10 concentration on War effects, authority to initiative, +4 full-attack bonus, and critical-hit authority."
 ---
 
 - **Battlefield Casting:** The iron mage may take 10 on concentration checks to use War sphere abilities.

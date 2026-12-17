@@ -4,6 +4,7 @@ name: Surgeweaving
 level: 2
 tags:
   - supernatural
+summary: "Spend SP equal to a metamagic feat's cost to apply it to an active close-range spell effect, scaling action speed and feat count by level."
 ---
 
 At 2nd level, a worldweaver gains the ability to apply metamagic effects to existing spell effects. As a standard action, they may spend a number of spell points equal to the spell point cost increase of a metamagic feat that they possess in order to apply that metamagic feat to a spell effect you can perceive within close range provided that spell effect is a legal target for that metamagic feat. For the remainder of its duration, the spell effect operates as if it was affected by that metamagic feat (for example, a worldweaver spends 3 spell points to apply the Maximize Spell feat to an ongoing pain word on a target. For as long as that word continues, it's damage is maximized every round). If a spell effect would be affected by the Extend Spell feat, its current duration is increased by an amount equal to the spell's normal duration. A single spell effect can only be affected by one instance of surgeweaving at a time, the new effect erasing the previous one.

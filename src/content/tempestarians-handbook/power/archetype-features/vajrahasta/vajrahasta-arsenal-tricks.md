@@ -4,6 +4,7 @@ name: "Arsenal Tricks"
 archetypeId: "vajrahasta"
 level: 1
 tags: []
+summary: "Adds Anchoring Vajra, a move action to control impaling vajras and a focus-expending standard action to damage all impaled foes."
 ---
 
 Vajrahastas have access to the following arsenal trick:

@@ -3,6 +3,7 @@ id: arcforge-projectionist-gleam-of-eternity-spell-echo
 name: Spell Echo
 level: 1
 tags: []
+summary: "Parallel action echoes a sphere effect spent 2+ SP on within 1 round, refunding half the SP spent on a matching second casting."
 ---
 
 The following parallel action should be used with the projectionist in place of the power echo action

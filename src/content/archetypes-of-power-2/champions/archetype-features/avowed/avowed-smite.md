@@ -6,6 +6,7 @@ tags:
   - supernatural
 alters:
   - pf1e-smite-evil-or-smite-good
+summary: "Smite opposite-aligned foes as a swift action for casting mod to attack and level to damage (2x vs outsiders), scaling daily uses."
 ---
 
 Once per day, the avowed can call out to the powers of her deity to grant her strength. As a swift action, the avowed chooses one target within sight to smite. If the target has an alignment that is opposite to her pledge alignment, the smite is successful; otherwise, the ability is wasted with no effect.

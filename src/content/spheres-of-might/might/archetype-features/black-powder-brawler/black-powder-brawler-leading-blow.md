@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - striker-tension-techniques
+summary: "Spend 3 tension and a swift action after an unarmed attack action or standard maneuver to fire a one-handed firearm at -2 without provoking."
 ---
 
 At 1st level, a black powder brawler gains the following tension technique:

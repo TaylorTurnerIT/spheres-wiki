@@ -7,6 +7,7 @@ replaces:
   - wraith-haunt-path
 tags:
   - supernatural
+summary: "Gain Blood and Mind spheres by 2nd level, Vampire's Guile, hidden 1d4 claws at 8th level with swift-action bleed follow-up, and free-action 1 SP charms at 14th level."
 ---
 
 At 1st level, the baobhan sith gains either the Blood sphere or the Mind sphere as a bonus talent and uses his class level as his caster level with these spheres. This stacks normally with caster levels gained from other sources. At 2nd level he gains the sphere he did not select at 1st level.

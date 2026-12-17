@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-bonus-feat
+summary: "Immediate action MSC using class level counters an exclusive spell or ability at 2nd level, requiring a move or standard action to disperse it next turn."
 ---
 
 At 2nd level, the impossible warrior gains the ability to parry spells, spell-like abilities, and sphere abilities used against him while they are being cast. Whenever such an ability is used against him exclusively, or a successful attack roll is made using such an effect, he may use an immediate action to attempt to counter the effect.

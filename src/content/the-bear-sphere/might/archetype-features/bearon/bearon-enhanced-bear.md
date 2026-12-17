@@ -7,6 +7,7 @@ replaces:
   - commander-enhanced-tactics
 tags:
   - supernatural
+summary: "Gain a Bear talent every even level, use Bear With Me at close range on multiple targets (1 SP each), and spend actions/SP to trigger allies' bearacteristics."
 ---
 
 The bearon gains a bonus magic talent from the bear sphere at 2nd level and every 2 levels thereafter.

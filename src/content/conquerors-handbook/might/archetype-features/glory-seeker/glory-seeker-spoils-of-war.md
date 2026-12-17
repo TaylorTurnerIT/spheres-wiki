@@ -7,6 +7,7 @@ alters:
   - pf1e-implements
 tags:
   - supernatural
+summary: "Use earned trophies as school implements that need only be visibly worn rather than wielded, switching schools when regaining mental focus."
 ---
 
 At 1st level, the glory seeker draws out power from objects he has taken in battle and conquest. He can select an object he has claimed from a defeated enemy, taken from a settlement, or otherwise won through his own efforts to serve as a spoil of war. Each spoil of war functions as the glory seeker's implement for its associated implement school. A spoil of war that fits multiple implement categories can only function for one implement school at a time but can be attuned to another appropriate implement school when the glory seeker regains mental focus. Spoils of war can be integrated into another item, such as an ornament or magic item, but otherwise do not take up an item slot unless worn and used for their normal benefits. A glory seeker can collect as many spoils of war as he desires, but still selects one appropriate item from that school's list to be his implement for the day for each implement school he knows.

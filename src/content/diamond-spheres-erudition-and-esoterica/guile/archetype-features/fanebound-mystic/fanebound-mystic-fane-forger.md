@@ -8,6 +8,7 @@ replaces:
   - pf1e-magic-circles
   - pf1e-binding-circles
   - pf1e-fast-circles
+summary: "Gain Fane of Power at 8th level using mental focus to share resonant powers; at 12th, create it free with +4 Con/Int (+6 at 16th) and 2x (3x at 16th) temp HP."
 ---
 
 At 8th level, the fanebound mystic gains Fane of Power as a bonus feat.

@@ -7,6 +7,7 @@ tags:
 alters:
   - armorist-magic-talents
 mutuallyExclusive: false
+summary: "Trade any class-level magic talent for a combat talent and use your casting ability modifier as your practitioner modifier."
 ---
 
 Whenever a spirit blade would gain a magic talent from her class levels (not the 2 bonus talents gained when first gaining the casting class feature), she may instead choose to gain a combat talent. A spirit blade uses her casting ability modifier as her practitioner modifier.

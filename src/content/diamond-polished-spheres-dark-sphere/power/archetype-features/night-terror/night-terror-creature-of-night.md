@@ -8,6 +8,7 @@ replaces:
   - shifter-steal-language-su
   - shifter-boundless-communication-ex
   - shifter-endless-communication-ex
+summary: "Gain Stealth bonus and nightvision at 1st level, close-range darkness telepathy/demoralize at 5th (unbounded at 20th), and hide in darkness at 11th."
 ---
 
 The night terror gains the following abilities at the listed levels:

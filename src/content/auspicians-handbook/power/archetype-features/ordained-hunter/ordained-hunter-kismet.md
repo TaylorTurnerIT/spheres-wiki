@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "pf1e-monster-lore"
 tags: ["extraordinary"]
+summary: "Gain Wisdom modifier daily kismet points, regaining points on hostile natural 1s or Fate SP gambles (d3), replacing monster lore."
 ---
 
 An ordained hunter's unflinching devotion to her god's vision of destiny manifests as a pool of kismet: a fluctuating measure of her ability to perform amazing actions in combat. At the start of each day, she gains a number of kismet points equal to her Wisdom modifier (minimum 1). Her kismet goes up or down throughout the day, but usually cannot go higher than her Wisdom modifier (minimum 1), though feats and magic items can affect this maximum. An ordained hunter spends kismet to accomplish deeds (see below), and regains kismet in the following ways.

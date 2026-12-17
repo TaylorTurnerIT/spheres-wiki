@@ -4,6 +4,7 @@ name: Swordpoint Conversion
 level: 1
 tags:
   - supernatural
+summary: "Force foes of HD <= level reduced below 1 HP or coup de graced to make a Will save or shift alignment to yours, plus optional divine touch swaps."
 ---
 
 Whenever a beacon of intolerance reduces an intelligent enemy with Hit Dice equal to or less than his class level to less than 1 hit point or performs a successful coup de grace on it, he may attempt to purify it as part of the attack.

@@ -8,6 +8,7 @@ replaces:
   - pf1e-wandering-hexes
 tags:
   - supernatural
+summary: "Expend a soul as a standard action to create a stationary 10-foot plus scaling aura for casting modifier rounds with level-gated buffs and debuffs."
 ---
 
 The dirgesinger is a keeper of souls, and uses music to call them forth. The dirgesinger gains a number of abilities, known as requiems, which expend a soul's energy, returning it to the nether until the dirgesinger rests to regain spell points. Requiems are activated as a standard action by expending a soul, and if a saving throw is required, the DC is equal to 10 + 1/2 the dirgesinger's shaman level + her casting ability modifier.

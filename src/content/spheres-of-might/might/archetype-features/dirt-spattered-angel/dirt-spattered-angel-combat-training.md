@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-smite-evil
+summary: "Gain Proficient practitioner combat training using Charisma (or Expert from 1st level if combined with warrior of blind faith)."
 ---
 
 A dirt spattered angel is considered a Proficient practitioner, gaining spheres and talents as appropriate. Dirt spattered angels use Charisma as their practitioner modifier.

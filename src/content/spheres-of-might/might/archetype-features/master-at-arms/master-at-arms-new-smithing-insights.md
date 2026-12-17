@@ -4,6 +4,7 @@ name: New Smithing Insights
 archetypeId: master-at-arms
 level: 1
 tags: []
+summary: "Unlocks Teamwork Tactics insight granting Warleader (or buying off tactics drawback) and sharing a known tactic with allies via teamwork training."
 ---
 
 ## Teamwork Tactics

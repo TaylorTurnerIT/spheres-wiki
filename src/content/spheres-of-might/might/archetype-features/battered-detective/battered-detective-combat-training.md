@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-alchemy
+summary: "Grants Adept practitioner combat talent progression using Intelligence as practitioner modifier."
 ---
 
 A battered detective is considered an Adept practitioner, gaining spheres and talents as appropriate. Battered detectives use Intelligence as their practitioner modifier.

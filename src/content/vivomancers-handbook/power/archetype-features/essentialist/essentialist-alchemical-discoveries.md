@@ -4,6 +4,7 @@ name: "Alchemical Discoveries"
 archetypeId: "essentialist"
 level: 1
 tags: []
+summary: "Prohibits bomb discoveries and adds sixteen exclusive discoveries for extra essences, poison crafting, toxic breath, and upgraded mutated essences."
 ---
 
 The essentialist may not choose discoveries that modify bombs, but may choose any other discovery. The following discoveries are available to the essentialist in addition to those normally available to alchemists:

@@ -4,6 +4,7 @@ name: Wanderer's Challenge
 level: 1
 tags:
   - extraordinary
+summary: "Applies samurai challenge abilities to Guardian challenges at 1st level and Guardian challenge talents to samurai challenges at 3rd, without stacking both."
 ---
 
 At 1st level, any abilities the ronin possesses that references their use of the samurai challenge class feature (such as the demanding challenge class feature, or the challenge ability for their order) apply to any use of the Guardian sphere's challenge ability.

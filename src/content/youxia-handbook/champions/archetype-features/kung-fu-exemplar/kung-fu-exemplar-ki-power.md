@@ -12,6 +12,7 @@ tags:
 replaces:
   - pf1e-lore-master
   - pf1e-jack-of-trades
+summary: "Grants unchained monk ki powers every 4 levels using practitioner modifier and allowing spell points to pay ki costs, replacing lore master and jack of all trades."
 ---
 
 At 4th level and every four levels thereafter, a kung fu exemplar gains one ki power from the unchained monk's list of ki powers, treating their kung fu exemplar level as their unchained monk level and using their practitioner ability modifier in place of their Wisdom modifier when determining the effects of ki powers the kung fu exemplar gains.

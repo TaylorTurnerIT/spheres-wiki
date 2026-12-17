@@ -7,6 +7,7 @@ alters:
   - pf1e-slayer-talents
 tags:
   - extraordinary
+summary: "Treat Fencing sphere precision damage as sneak attack for slayer talents, feats, and effects that modify or trigger on sneak attack."
 ---
 
 The mercenary may treat his Fencing sphere precision damage as though it were sneak attack for the purposes of feats, abilities, effects, and slayer talents which modify or add additional effects to sneak attack.

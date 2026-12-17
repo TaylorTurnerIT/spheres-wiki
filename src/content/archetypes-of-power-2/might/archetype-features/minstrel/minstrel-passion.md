@@ -5,6 +5,7 @@ archetypeId: minstrel
 level: 2
 tags:
   - extraordinary
+summary: "Grants a 1 + modifier passion pool at 2nd level (refreshes in 1 minute, regained via nat 20s/1s or focus) to augment boasts/shouts and gain temp talents."
 ---
 
 A minstrel has the innate ability to augment his performances with raw emotion and enthusiasm, culminating in a pool of passion. At 2nd level, the minstrel gains a passion pool equal to 1 + his practitioner modifier. A minstrel's passion pool refreshes after 1 minute of rest, typically time spent out of combat. The minstrel can regain passion by seeing great acts of failure or success, drawing all drama he can from the moment, allowing him to regain passion in the following ways:

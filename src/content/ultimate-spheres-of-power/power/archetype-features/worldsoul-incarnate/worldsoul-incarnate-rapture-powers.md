@@ -3,6 +3,7 @@ id: worldsoul-incarnate-rapture-powers
 name: Rapture Powers
 level: 1
 tags: []
+summary: "Select custom rapture powers (Channel Energy, Elation, Natural Grace, Primal Aura, or Primal Stamina) in place of barbarian rage powers."
 ---
 
 The worldsoul incarnate may choose any of the following powers in place of a rage power:

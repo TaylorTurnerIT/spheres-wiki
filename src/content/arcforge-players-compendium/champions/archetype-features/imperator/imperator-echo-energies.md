@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-echo-effect
+summary: "At 8th level, spend a standard action and original SP cost (+1 SP for +1/2 level targets) to copy a collective ally's ongoing sphere effect, replacing echo effect."
 ---
 
 At 8th level, the imperator gains the ability to copy non-permanent magic sphere effects within his collective. If a member of the collective is affected by a magic sphere effect with a duration greater than 1 round, the imperator can echo it onto another member of his collective. To do so the imperator must first identify the sphere effect and any talents affecting it.

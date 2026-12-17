@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - thaumaturge-invocations
+summary: "Limits invocations to half CAM/day (gaining extra uses via free-action backlash), grants Stygian Immersion at 3rd, and swaps five invocations for five void ones."
 ---
 
 In an act of madness or desperation, the void gazer may attempt to channel the eldritch powers of the void directly through her psyche to power her magic. The void gazer only gains a number of uses of invocations per day equal to half her casting ability modifier. She may, as a free action, purposely suffer occulted backlash in order to gain an additional use of invocations. At 3rd level, the void gazer gains Stygian Immersion as a bonus talent.

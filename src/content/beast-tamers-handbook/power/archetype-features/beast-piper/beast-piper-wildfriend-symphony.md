@@ -6,6 +6,7 @@ edition: ultimate
 level: 3
 tags:
   - supernatural
+summary: "Gain wildfriend pastorale at 3rd level, expanding targets to tameable creatures at 7th, permanent duration at 12th, and magical beasts at 17th."
 ---
 
 At 3rd level, the beast piper gains the wildfriend pastorale bardic masterpiece, even if the beast piper does not meet the prerequisites for this bardic masterpiece.

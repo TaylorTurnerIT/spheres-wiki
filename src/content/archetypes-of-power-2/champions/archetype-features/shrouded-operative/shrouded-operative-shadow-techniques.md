@@ -4,6 +4,7 @@ name: Shadow Techniques
 archetypeId: shrouded-operative
 level: 2
 tags: []
+summary: "From 2nd level, gain Shadow Leap (passive with 1+ SP), Quick Stride (1 SP, swift), and Cloak of Shadows (1 SP, swift)."
 ---
 
 At 2nd level, the shrouded operative gains the following abilities she may use as a swift action, usually by spending a spell point:

@@ -4,6 +4,7 @@ name: Kindred Confluence
 level: 4
 tags:
   - supernatural
+summary: "Spend 1 channel energy at 4th level to share any talent via Communication Coach, scaling to allies' talents (8th), swift channel swaps (16th), and 5 talents (20th)."
 ---
 
 At 4th level, when forming a rapport that uses Communication Coach, the kindred keeper may spend a use of channel energy to share any magic, combat, or skill talent she knows instead of just a talent from the Communication sphere.

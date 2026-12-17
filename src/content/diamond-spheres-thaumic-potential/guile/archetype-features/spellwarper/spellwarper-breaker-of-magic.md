@@ -7,6 +7,7 @@ replaces:
   - pf1e-judgment
   - pf1e-second-judgment
   - pf1e-third-judgment
+summary: "Gain Spellhacking (+1 talent per 4 levels) at 1st level, unravel arcana at 4th (halving spell CL at 7th), immediate multi-hack at 16th, and crit hack at 19th."
 ---
 
 At 1st level, the spellwarper gains the Spellhacking sphere as bonus sphere. For every 4 levels the spellwarper possesses, he gains a bonus skill talent from the Spellhacking sphere.

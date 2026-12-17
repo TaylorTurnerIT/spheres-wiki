@@ -5,6 +5,7 @@ archetypeId: augur
 level: 1
 tags:
   - extraordinary
+summary: "Gain a daily kismet pool equal to CAM (min 1) and regain kismet by gambling spell points on Fate/Divination casts or rolling genuine natural 1s."
 ---
 
 Touched by fate, an augur possesses an innate knack for sensing and manipulating fate in small ways, manifesting in a pool of kismet. At the start of each day, she gains a number of kismet points equal to her casting ability modifier (minimum 1).

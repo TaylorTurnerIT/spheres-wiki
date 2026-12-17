@@ -3,6 +3,7 @@ id: "kinetic-scourge-kinetic-scourge-mystic-combats"
 name: "Kinetic Scourge Mystic Combats"
 level: 1
 tags: []
+summary: "Unlock five kinetic scourge mystic combats: Hostile Anchor, Bounding Tether, Tethered Assault (level 6), Dual-Tether, and swift-action Quick Concentration."
 ---
 
 The following mystic combats are available exclusively to the kinetic scourge:

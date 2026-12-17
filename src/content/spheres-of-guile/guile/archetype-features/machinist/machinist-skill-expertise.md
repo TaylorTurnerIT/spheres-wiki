@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-alchemy
+summary: "Grants Journeyman operative skill spheres and talents in place of alchemy while retaining bomb and mutagen."
 ---
 
 The machinist is a Journeyman operative, gaining skill spheres and talents as described in Using Spheres of Guile.

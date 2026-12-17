@@ -7,6 +7,7 @@ replaces:
   - blacksmith-equipment-specialist
 tags:
   - supernatural
+summary: "Allows alter Repair on allies' attended items and spending 1 SP (2 with Altering Burst) to grant maintenance or Hearty recipe DR, replacing equipment specialist."
 ---
 
 The spellforge may use his alter Repair sphere ability on attended objects, as long as they are attended by an ally.

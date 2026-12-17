@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - dissident-strife-mastery
+summary: "Start sequences with links equal to half casting modifier, gain strife mastery when attuned, and gain fast healing 5, +2 CL/BAB, and +2 leverage when balanced."
 ---
 
 At 20th level, whenever the apastron starts a sequence, it automatically begins with a number of links equal to half her casting ability modifier.

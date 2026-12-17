@@ -3,6 +3,7 @@ id: mekanikos-gleam-of-eternity-limited-customization
 name: Limited Customization
 level: 1
 tags: []
+summary: "Reduces customization points progression to 0 at 1st level scaling up to 15 at 20th level."
 ---
 
 A mekanikos possesses fewer customizations than an aegis of their level would normally have. See Table: Mekanikos Customization Progression for their progression.

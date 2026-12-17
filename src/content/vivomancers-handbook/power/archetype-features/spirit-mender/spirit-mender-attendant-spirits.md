@@ -4,6 +4,7 @@ name: "Attendant Spirits"
 archetypeId: "spirit-mender"
 level: 1
 tags: ["supernatural"]
+summary: "Attendant spirits reject metal gear, add half level to Escape Artist against disliked restraints, and grant Cantrip (swift self)."
 ---
 
 Small, invisible, intangible spirits live in a cloud around the spirit mender. They continually attend to her, removing stains and adjusting her possessions and clothes: a spirit mender's clothing float around her, and are strangely unaffected by wind or changes in gravity. Any common stain or residue left upon the body or clothing of the spirit mender disappears in a round, though more powerful chemicals (such as the tar from a tanglefoot bag) are too strong for the spirits to remove alone.

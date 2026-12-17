@@ -4,6 +4,7 @@ name: Shadow's Embrace
 level: 8
 tags:
   - supernatural
+summary: "Apply shroud penalties to all saving throws at 8th level and wrap yourself with a shroud that does not count against your active limit."
 ---
 
 At 8th level, the penalties from the nocturnus's shroud apply to all saving throws, not just saving throws against the nocturnus's abilities.

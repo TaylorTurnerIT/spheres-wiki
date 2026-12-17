@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-blessings
+summary: "At 1st level, gain War (Totemic Aura, Personal Conflict) and a chosen second domain sphere at full class CL, replacing blessings."
 ---
 
 At 1st level, the divine heretic gains two spheres as his domain spheres. The first of these spheres is the War sphere. A divine heretic gains the War sphere and Totemic Aura as bonus talents, as well as the Personal Conflict drawback.

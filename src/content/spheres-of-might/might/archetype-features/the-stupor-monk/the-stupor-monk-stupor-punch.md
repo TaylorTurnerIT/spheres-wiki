@@ -6,6 +6,7 @@ level: 3
 replaces:
   - pf1e-stunning-fist
 tags: []
+summary: "While Soused (3rd+), make a special unarmed attack adding 2x stage damage and falling prone; optionally expend focus to add a d4 sphere effect and sober up."
 ---
 
 Starting at 3rd level, while the stupor monk is at least Soused, he may make a special attack action with an unarmed attack to make a stupor punch. A stupor punch is an extra powerful singular attack that is enhanced by the stupor monk's drunkenness stage. He deals extra damage on this attack equal to twice the number of the current stage he is at (for example, if he is Soused (stage 3), he deals 6 additional damage). This bonus damage is doubled against creatures that have the drunk status. The stupor monk falls prone after making a stupor punch, and cannot make stupor punches if he is prone.

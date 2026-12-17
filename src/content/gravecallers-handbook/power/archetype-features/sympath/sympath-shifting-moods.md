@@ -5,6 +5,7 @@ archetypeId: sympath
 level: 4
 tags:
   - supernatural
+summary: "Lets you change your phantom's emotional focus after resting and share your emotion abilities at 4th level, and retrain class emotion powers after resting at 10th."
 ---
 
 At 4th level, after resting and regaining spell points, the sympath may change his phantom's emotional focus.

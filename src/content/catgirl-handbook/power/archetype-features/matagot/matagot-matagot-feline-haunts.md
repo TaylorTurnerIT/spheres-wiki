@@ -4,6 +4,7 @@ name: Matagot Feline Haunts
 archetypeId: matagot
 level: 1
 tags: []
+summary: "Grants access to five exclusive feline haunts providing witch hexes, size increases, Improved Transformation, purring feats, and move-before-possess."
 ---
 
 The matagot has exclusive access to the following wraith haunts:

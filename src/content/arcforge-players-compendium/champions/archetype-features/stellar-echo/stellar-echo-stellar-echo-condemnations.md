@@ -3,6 +3,7 @@ id: stellar-echo-stellar-echo-condemnations
 name: Stellar Echo Condemnations
 level: 1
 tags: []
+summary: "Five condemnation paths grant unique ruin surge penalties, bonus class features or traditions, bonus feats or talents, and 1/day 20th-level capstones."
 ---
 
 ##### Conflict

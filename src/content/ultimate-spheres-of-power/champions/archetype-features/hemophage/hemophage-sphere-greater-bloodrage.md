@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - pf1e-greater-bloodrage
+summary: "Cast one self-only sphere ability as a free action when entering bloodrage, paying SP normally and delaying concentration until rage ends."
 ---
 
 In place of casting a spell of 2nd level or lower as part of entering bloodrage, the hemophage may cast a sphere ability on himself as a free action. The sphere ability affects only the hemophage or his equipment.

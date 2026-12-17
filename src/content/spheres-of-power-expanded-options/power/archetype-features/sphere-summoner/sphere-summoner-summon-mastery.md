@@ -15,6 +15,7 @@ replaces:
   - "pf1e-summon-monster-ix"
   - "pf1e-gate"
 tags: ["supernatural"]
+summary: "Gain a bonus Conjuration magic talent at 1st level and every odd level thereafter."
 ---
 
 The sphere summoner gains a bonus magic talent drawn from the Conjuration sphere at 1st level and every odd level thereafter.

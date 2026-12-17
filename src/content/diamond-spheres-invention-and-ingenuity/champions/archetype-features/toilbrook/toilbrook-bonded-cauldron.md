@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-patron-spells
+summary: "Gain the cauldron hex and a shrinkable bonded cauldron at 1st level to swap apothecary talents daily, becoming a cauldron of brewing at 4th and plenty at 11th."
 ---
 
 At 1st level, the toilbrook gains the cauldron hex and begins play with a cauldron at no cost, referred to as her "bonded cauldron". This functions as a bonded object (as a wizard of equivalent level), excluding the normal benefits of such an object. Instead, a bonded cauldron functions as an alchemy lab, and can be changed to the size of a small talisman, necklace, or similar object by touching it as a swift action (and vice versa).

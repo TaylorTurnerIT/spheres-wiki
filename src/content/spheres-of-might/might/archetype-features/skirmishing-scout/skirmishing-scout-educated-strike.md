@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - striker-tension-techniques
+summary: "Gain Targeted Punishment at 1st level to spend 2 tension and a swift action on hit for half-level plus practitioner modifier bonus damage."
 ---
 
 At 1st level, a skirmishing scout gains the following tension technique:

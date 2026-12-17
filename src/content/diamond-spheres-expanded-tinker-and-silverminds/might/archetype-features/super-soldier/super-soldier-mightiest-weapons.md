@@ -17,6 +17,7 @@ tags:
 replaces:
   - pf1e-fast-movement
   - pf1e-danger-sense
+summary: "Gain a bonus Tinker sphere talent at 1st level and every odd level thereafter."
 ---
 
 At 1st level, and every odd level thereafter, the super soldier gains a Tinker sphere talent as a bonus talent.

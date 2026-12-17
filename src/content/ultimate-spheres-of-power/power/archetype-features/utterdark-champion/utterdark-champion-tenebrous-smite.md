@@ -5,6 +5,7 @@ level: 1
 tags: ["supernatural"]
 replaces:
   - mageknight-resist-magic-ex
+summary: "Spend 1 extra SP on darkness effects for Cha to attack and 1/2 level damage vs good foes (2 SP for allies at 7th, full at 13th), replacing resist magic."
 ---
 
 At 1st level, whenever the utterdark champion places a darkness effect on an area, he may spend an additional spell point as a free action to empower themselves against any good creatures caught within that darkness. The utterdark champion gains a bonus equal to his Charisma modifier on all attack rolls made against good-aligned creatures caught within the area of darkness. In addition, the utterdark champion's weapons deal an amount of additional damage equal to 1/2 the utterdark champion's class level (minimum: 1) to all good creatures.

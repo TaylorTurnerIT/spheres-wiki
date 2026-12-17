@@ -3,6 +3,7 @@ id: arcane-void-dweomerlak-magic-arts
 name: Dweomerlak Magic Arts
 level: 1
 tags: []
+summary: "Choose from twelve class-emulating magic arts, such as disciplines, paths, spirits, implements, or theories, scaling with dweomerlak level."
 ---
 
 The following magic arts may be selected by the dweomerlak.

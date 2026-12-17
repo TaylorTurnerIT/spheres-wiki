@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-detect-alignment
+summary: "Detect chosen sinful motivations via Divine Loyalties and brand targets on a touch or attack for level days (1 round/level on Fort save, permanent at 12th)."
 ---
 
 At 1st level, a sincrafter selects any number of motivations which she deems sinful. She may change these selected motivations whenever she regains spell points The sincrafter is under a constant Divine Loyalties effect from the Divination sphere with a caster level equal to her sincrafter level, save that she can only detect motivations that she has registered as sinful.

@@ -9,6 +9,7 @@ replaces:
   - pf1e-rage-powers
 tags:
   - extraordinary
+summary: "Gain Adept practitioner combat training using Constitution, replacing uncanny dodge, improved uncanny dodge, and five rage powers."
 ---
 
 A ferocious brute is considered an Adept practitioner, gaining spheres and talents as appropriate. Ferocious brutes use Constitution as their practitioner modifier.

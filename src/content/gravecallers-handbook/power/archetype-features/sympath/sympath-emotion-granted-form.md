@@ -7,6 +7,7 @@ replaces:
   - eliciter-hypnotism-su
 tags:
   - supernatural
+summary: "Grants the spiritualist's phantom and etheric tether at 1st level (vanishing on death) and shares defensive empathy with your phantom at 3rd level."
 ---
 
 At 1st level, a sympath gains the spiritualist's phantom and etheric tether class features. The sympath treats his eliciter level as his spiritualist level when determining his phantom's statistics and abilities. If the sympath has class levels which grant a phantom, his sympath levels stack for the purpose of determining his phantom's statistics and abilities. The sympath does not gain any other spiritualist abilities related to phantoms.

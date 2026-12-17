@@ -5,6 +5,7 @@ level: 3
 tags: ["supernatural"]
 replaces:
   - elementalist-favored-element-su
+summary: "Study a visible target as a move action at 3rd level (swift at 9th) to add 1/2 level (1x at 9th, 1.5x at 15th) damage to destructive blasts for 1 minute/level."
 ---
 
 At 3rd level, the admixture savant may study a target that he can see as a move action. The admixture savant adds 1/2 his admixture savant level to all damage dealt by destructive blasts to his studied target for 1 minute per admixture savant level or until he studies another target.

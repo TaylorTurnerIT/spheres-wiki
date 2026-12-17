@@ -9,6 +9,7 @@ alters:
   - pf1e-bardic-performance
 tags:
   - extraordinary
+summary: "Trade bardic performance types for a bonus purring feat at 1st level and every odd level thereafter while keeping performance rounds for masterpieces."
 ---
 
 At 1st level, the purrsician does not gain any bardic performance types but still gains bardic performance rounds as normal which they may use with bardic masterpieces and other abilities.

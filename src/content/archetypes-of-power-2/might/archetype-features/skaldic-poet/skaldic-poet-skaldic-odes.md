@@ -6,6 +6,7 @@ level: 3
 replaces:
   - pf1e-rage-powers
 tags: []
+summary: "From 3rd level, gain striker arts every 3 levels usable with ardour to buff visible allies within 60 feet, replacing rage powers."
 ---
 
 At 3rd level and every 3 levels thereafter, the skaldic poet gains a [striker](@might:class:striker) art. The skaldic poet treats his class level as his striker level for the purposes of chosen striker arts and the Extra Striker Art feat, and uses his practitioner modifier instead of his Constitution modifier for determining their effects.

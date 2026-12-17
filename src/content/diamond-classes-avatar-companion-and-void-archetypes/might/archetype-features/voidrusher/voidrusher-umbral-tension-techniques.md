@@ -3,6 +3,7 @@ id: "voidrusher-umbral-tension-techniques"
 name: "Umbral Tension Techniques"
 level: 1
 tags: ["supernatural"]
+summary: "Use nine free-action umbral tension techniques (0 to 3 umbral tension) while enshrouded for teleports, AoE weapon attacks, and bonus damage."
 ---
 
 Umbral tension techniques are special abilities which are only available to the voidrusher while enshrouded. Unless otherwise stated, an umbral tension technique is a free action. Some umbral tension techniques require umbral tension, which the voidrusher must be able to pay before using that umbral tension technique. The DC to save against an umbral tension technique is equal to 10 + 1/2 the voidrusher's level + the voidrusher's casting ability modifier.

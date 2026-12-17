@@ -7,6 +7,7 @@ replaces:
   - wraith-wraith-haunts
 tags:
   - supernatural
+summary: "At 4th level, spend 1 SP on a Bluff lie for +1/2 level and 1-step attitude boost for 1 minute/level, and dismiss as an immediate action for Suggestion at 9th level."
 ---
 
 At 4th level, when the baobhan sith attempts a Bluff check to lie he may spend a spell point as part of making the check. If he does, he gains a bonus to the check equal to half his level. If a creature believes the lie and it would tend to make them perceive the baobhan sith more favorably, their attitude toward him improved by one step, as though by the Enthrall charm. This is a mind-affecting, language-dependant effect and lasts for 1 minute per class level. Once a creature has been affected by this ability they are immune to further uses by the same baobhan sith for 24 hours.

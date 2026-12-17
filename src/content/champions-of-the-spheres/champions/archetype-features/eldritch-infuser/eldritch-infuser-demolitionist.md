@@ -6,6 +6,7 @@ level: 1
 replaces:
   - pf1e-bombs
 tags: []
+summary: "Gain Alchemy (formulae) at 1st level and apply Destruction (blast type) talents and bomb discoveries to damaging formulae using casting modifier."
 ---
 
 The eldritch infuser gains the (formulae) package of the Alchemy sphere as a bonus talent at 1st level. When the eldritch infuser creates a formulae that deals damage, he may choose to apply any (blast type) talent he knows to it. This may change the damage type the formulae deals, but does not change any other effects the formulae may have. If he applies a (blast type) talent that would change the damage die size to a formulae that uses a die other than d6 (such as Aligned Liquid), treat a (blast type) talent that increases damage dice to d8 as increasing the damage die one size (1d4, 1d6, 1d8, 1d10, 1d12) and one that decreases damage dice to d4 as decreasing the damage die one size. This does not affect splash damage, and any creatures affected by splash damage do not suffer additional effects from the (blast type) talent, though the damage type might be changed. Any effects from a (blast type) talent that would affect a square, such as Crystal Blast, do not affect the squares affected by splash damage. He must spend any spell point cost for the (blast type) talent as normal when he creates the formulae.

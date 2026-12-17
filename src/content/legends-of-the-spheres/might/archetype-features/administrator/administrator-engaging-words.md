@@ -6,6 +6,7 @@ level: 1
 alters:
   - commander-lingering-commands
 tags: []
+summary: "Replace lingering commands with Rapid Conscription, forming a rapport as a move action (swift if knowing motivation, or multi-target up to 2x operative modifier)."
 ---
 
 In place of lingering commands, the administrator may select the following option.

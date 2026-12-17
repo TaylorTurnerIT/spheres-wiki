@@ -5,6 +5,7 @@ archetypeId: method-actor
 level: 1
 tags:
   - extraordinary
+summary: "Assign distinct Oaths and Oath boons to each non-base persona, benefiting only while active while carrying defiance penalties across all personas."
 ---
 
 Each of the method actor's personas may have a unique set of [Oaths](@champions:article:oaths) and Oath boons, and may even grant different numbers of Oath points. However, he can only benefit from a number of Oath boons which he would gain based on his current persona's Oath points (for example, a method actor has two personas, a hermit who has sworn an Oath of Poverty and a guard who has sworn an Oath of Candor and an Oath of Loyalty. The method actor selects 10 Oath points worth of Oath boons for the hermit and 2 Oath points worth of Oath boons for the guard, but can only benefit from any of those oath boons while in that respective persona).

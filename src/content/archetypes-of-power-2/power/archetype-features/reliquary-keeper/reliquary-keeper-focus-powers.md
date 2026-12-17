@@ -6,6 +6,7 @@ level: 1
 alters:
   - pf1e-psychic-fog
 tags: []
+summary: "Adapt six occultist focus powers to spheres (altering psychic fog), using your casting stat for focus and adding 11th-level Globe of Negation."
 ---
 
 The following focus powers have been altered (or changed entirely) to function within Spheres of Power.

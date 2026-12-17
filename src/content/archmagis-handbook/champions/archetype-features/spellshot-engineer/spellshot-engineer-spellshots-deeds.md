@@ -15,6 +15,7 @@ replaces:
   - pf1e-evasive
   - pf1e-cheat-death
 tags: []
+summary: "Replaces gunslinger deeds with nine spell-point firearm deeds from 1st to 19th level and reduces the next deed's SP cost by 1 on a kill or crit."
 ---
 
 The spellshot knows an array of magical tricks and techniques to enhance their use of firearms. A spellshot may select any of the following deeds to learn upon reaching the class level listed in the deed's description. This replaces the specific listed deed that would be gained at that level.

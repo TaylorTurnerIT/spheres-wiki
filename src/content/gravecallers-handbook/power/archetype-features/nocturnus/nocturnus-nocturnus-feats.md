@@ -3,6 +3,7 @@ id: nocturnus-nocturnus-feats
 name: Nocturnus Feats
 level: 1
 tags: []
+summary: "Select Long Shadows (100 feet + 10/level shroud range) or Persisting Shroud (2-round lingering penalties) in place of bold stare improvements."
 ---
 
 The nocturnus can select from the following feats to empower their shroud, and may select them in place of a bold stare improvement.

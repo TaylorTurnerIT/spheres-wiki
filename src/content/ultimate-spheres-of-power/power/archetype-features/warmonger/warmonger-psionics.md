@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - symbiat-psionics-su
+summary: "Replaces four symbiat psionics with ally weapon/haste buffs, immediate attack reflection, targeted spell resistance, and martial transformation."
 ---
 
 The warmonger gains the following psionic abilities:

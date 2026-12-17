@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - dragoon-dragon-bond
+summary: "Gain an Improved Crossbow, Firearm, or Melee Weapon invention with one improvement at 1st level, plus additional improvements at 6th and every 5 levels after."
 ---
 
 At 1st level, a mech dragoon gains one of the following inventions (as well as an improvement of her choice):

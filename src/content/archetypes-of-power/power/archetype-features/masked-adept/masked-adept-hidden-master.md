@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - pf1e-vigilante-specialization
+summary: "Gain 1 hidden sphere at full CL, and from 2nd level treat your vigilante costume as a staff of power with +1 to +10 enhancement/properties."
 ---
 
 At 1st level, the masked adept chooses one magic sphere to be his hidden sphere. He receives this sphere as a bonus talent, and uses his class level as his caster level with this sphere. This stacks with other caster level sources normally.

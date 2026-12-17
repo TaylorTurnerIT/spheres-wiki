@@ -4,6 +4,7 @@ name: Spherecaster Spirit
 archetypeId: sphere-medium
 level: 1
 tags: []
+summary: "Channeling spherecaster adds spirit bonus to CL, grants 1 temporary SP via seance boon, and penalizes concentration by twice spirit bonus."
 ---
 
 **Spirit Bonus**

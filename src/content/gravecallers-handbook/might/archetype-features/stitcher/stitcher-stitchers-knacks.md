@@ -5,6 +5,7 @@ archetypeId: stitcher
 level: 2
 tags:
   - extraordinary
+summary: "Gain a Death talent and Unliving Chemister at 2nd level, extend reanimate duration by 50% on prepared corpses, and count as amateur arcanist at 4th."
 ---
 
 At 2nd level, the stitcher gains a bonus [Death](@power:sphere:death) sphere talent and Unliving Chemister as a bonus feat, even if she does not meet the prerequisites. If the stitcher already has the Unliving Chemister feat, she instead gains a bonus Death sphere talent.

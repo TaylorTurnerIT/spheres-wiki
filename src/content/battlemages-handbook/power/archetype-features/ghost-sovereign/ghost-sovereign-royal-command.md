@@ -6,6 +6,7 @@ level: 2
 replaces:
   - "soul-weaver-blessingblight"
 tags: ["supernatural"]
+summary: "At 2nd level, spend channel energy (standard) to proclaim +2 (+5 at 14th) attack/AC and command ally attacks from 6th, replacing blessings and blights."
 ---
 
 Like any soul weaver, a ghost sovereign can influence the souls of any ensouled creature, causing powerful effects to allies and enemies. At 2nd level, a ghost sovereign may give royal commands to any ensouled creature.

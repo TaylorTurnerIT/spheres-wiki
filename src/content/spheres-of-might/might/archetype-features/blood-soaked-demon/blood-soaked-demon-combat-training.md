@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-smite-good
+summary: "Gain Proficient practitioner combat training using Charisma (or Expert from 1st level if combined with warrior of blind faith)."
 ---
 
 A blood-soaked demon is considered a Proficient practitioner, gaining spheres and talents as appropriate. Blood-soaked demons use Charisma as their practitioner modifier.

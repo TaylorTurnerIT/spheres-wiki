@@ -4,6 +4,7 @@ name: "Resizer Mystic Combats"
 archetypeId: "resizer"
 level: 1
 tags: []
+summary: "Unlock two exclusive mystic combats granting grab on unarmed strikes without small-size CMB penalties and free-action grappling to wield or throw smaller foes."
 ---
 
 The following mystic combats are available exclusively to the resizer:

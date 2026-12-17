@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-bravery
+summary: "Spend 8 hours at 2nd level to awaken one intelligent weapon starting with 10 Int/Wis/Cha (+2 every 4 levels after 2nd), replacing bravery."
 ---
 
 A spirit-wielder of at least 2nd level may spend 8 hours ritually awakening the spirit of one of her weapons. The weapon becomes an intelligent weapon (if it wasn't previously). The weapon begins with an Intelligence, Wisdom, and Charisma of 10. At 6th level and every 4 levels thereafter, increase each of its mental ability scores by +2. The weapon shares the fighter's alignment and always begins friendly toward the fighter.

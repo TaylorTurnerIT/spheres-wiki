@@ -6,6 +6,7 @@ level: 4
 replaces:
   - "thaumaturge-bonus-feats"
 tags: []
+summary: "Grants Soulfire at 4th level without prerequisites, removes backlash risk when using it with burning lore, and lets channel punishment pass 2 Constitution burn at 7th."
 ---
 
 At 4th level, the Soulfire Master gains the Soulfire [feat](/feats/) even if he does not meet the prerequisites.

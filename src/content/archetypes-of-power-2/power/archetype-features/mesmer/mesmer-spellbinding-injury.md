@@ -7,6 +7,7 @@ alters:
   - pf1e-debilitating-injury
 tags:
   - extraordinary
+summary: "Replaces debilitating injury options at 4th level with sneak attack penalties to spell save DCs, Will saves, or Perception and Sense Motive checks."
 ---
 
 At 4th level, the mesmer's attacks are infused with burdening magics, granting her different options to add to her sneak attack. The mesmer loses the normal debilitating injury options in exchange for the following:

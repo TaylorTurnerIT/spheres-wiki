@@ -7,6 +7,7 @@ replaces:
   - pf1e-deeds
   - pf1e-charmed-life
 tags: []
+summary: "Start with Manacharge and Duelist's Defense refractions and gain another every even level (deed, dispersion, or modal), replacing deeds and charmed life."
 ---
 
 Refractions tagged with (deed) are extraordinary abilities, and are considered deeds for purposes of all feats and class features. Refractions tagged with (dispersion) are supernatural effects triggered by a successful use of the spell scatter ability. Unless otherwise stated, the caster level of any effects created by a (dispersion) is equal to the prismatic duelist's level and sphere effects cast as part of the (dispersion) do not provoke attacks of opportunity. Any saving throws required by a refraction have a DC equal to 10 + 1/2 her class level + her practitioner modifier.

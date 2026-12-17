@@ -5,6 +5,7 @@ tags: []
 level: 1
 alters:
   - crimson-dancer-vitae
+summary: "Gain wind-based vitae sources (Bayed Winds, Consume Winds) and 3-vitae abilities (Horizon Wind at 3rd, Crimson Torrents at 8th), altering vitae."
 ---
 
 The crimson tempest gains the vitae feature as normal, with different vitae sources and abilities.

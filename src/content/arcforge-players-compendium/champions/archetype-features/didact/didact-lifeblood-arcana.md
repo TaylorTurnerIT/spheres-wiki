@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-lifeblood-siphon
+summary: "At 6th level, drain a collective ally 1/round on cast for 2 + 1/2 level damage, stagger, and half of 2+ SP (Fort negates both), replacing lifeblood siphon."
 ---
 
 At 6th level, a didact can siphon mental energy from the members of his collective. Whenever the didact creates a magic sphere effect, he may also designate another member of his collective to drain energy from. That member of the collective takes 2 points of damage plus an additional point of damage for every 2 levels the didact possesses and becomes staggered until the didact's next turn.

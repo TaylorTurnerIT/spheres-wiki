@@ -8,6 +8,7 @@ replaces:
   - mastermind-puppet-master
 tags:
   - extraordinary
+summary: "At 4th level, grant one surprise-round ally a full round of actions, scaling with bonus martial focus at 10th, initiative 20 at 16th, and multiple allies at 18th."
 ---
 
 At 4th level, the ambuscader learns to take better advantage of surprise rounds and improve the effectiveness of their allies in these situations. If the ambuscader can act in a surprise round, they may select a single ally who can act in this surprise round (including themself). That ally may take a full round's worth of actions (swift action plus either a move and standard action or a full-round action) rather than just a move or standard action.

@@ -12,6 +12,7 @@ alters:
   - prodigy-grandmaster-adaptation
 tags:
   - extraordinary
+summary: "Restrict adaptation at 2nd level and its upgrades to combat talents from possessed spheres and qualifying combat feats, excluding magic talents."
 ---
 
 At 2nd level, the battle born may gain combat talents from spheres she possesses and combat feats for which she qualifies with her adaptation ability. She may not gain magic talents.

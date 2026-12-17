@@ -4,6 +4,7 @@ name: "Mystic Combat"
 archetypeId: "knight-summoner"
 level: 1
 tags: []
+summary: "Adds two knight-summoner mystic combats: Extra Adaptation for additional swappable form talents and Quick Summons for immediate-action mount summoning."
 ---
 
 The following mystic combats are available exclusively to the Knight-Summoner:

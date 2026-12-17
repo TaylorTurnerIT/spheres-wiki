@@ -5,6 +5,7 @@ tags: []
 level: 1
 alters:
   - crimson-dancer-vitae
+summary: "Replace standard vitae sources with gaining vitae when inflicting rot points, dropping qualifying foes to 0 HP, or healing during your turn."
 ---
 
 The primeval gains the vitae feature as normal, but replaces some vitae sources gained.

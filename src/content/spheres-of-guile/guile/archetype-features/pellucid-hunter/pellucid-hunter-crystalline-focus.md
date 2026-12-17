@@ -6,6 +6,7 @@ level: 1
 alters:
   - pf1e-animal-focus
 tags: []
+summary: "Replaces standard animal focus options with 11 crystal foci granting scaling save bonuses, size steps, ability bonuses, or skill bonuses at 8th and 15th."
 ---
 
 Unlike with a normal hunter's animal focus, a pellucid hunter can establish a deep connection to crystals instead of animals, using the options below instead of the normal hunter options.

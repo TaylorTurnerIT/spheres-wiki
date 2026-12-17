@@ -7,6 +7,7 @@ replaces:
   - striker-drill-knuckle
 tags:
   - extraordinary
+summary: "Gain immunity to sickened and alcohol addiction at 3rd level, plus immunity to all diseases and nauseated at 9th level, replacing drill knuckle."
 ---
 
 At 3rd level, the barfighter's passionate love of drinking has granted her inhuman tolerance. The barfighter gains immunity to the sickened condition and cannot gain an addiction towards alcohol. This allows the barfighter to consume any number of alcoholic beverages each day without being sickened after drinking more than 1 plus double her Constitution modifier.

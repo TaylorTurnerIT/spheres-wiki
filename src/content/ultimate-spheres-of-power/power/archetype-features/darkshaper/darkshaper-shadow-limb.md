@@ -8,6 +8,7 @@ replaces:
   - armorist-bound-equipment-su
 alters:
   - armorist-summon-equipment-su
+summary: "Animate up to four scaling Charisma-based shadow limbs as a move action with 1d4 damage and bound-weapon bonuses, replacing bound equipment, armor, and staff."
 ---
 
 As a move action a darkshaper may animate her shadow as an extra limb. Her shadow limb possesses a primary natural attack with a reach of 5 ft. that deals 1d4 slashing and piercing damage (1d3 for small darkshapers). A darkshaper may use her Charisma modifier in place of her Strength modifier on attack and damage rolls and on combat maneuver checks using her shadow. Her shadow is dexterous enough to manipulate delicate objects and wield weapons, activate spell completion or spell trigger items. A shadow is too flimsy to function as a suit of armor or shield, though it may wield a shield.

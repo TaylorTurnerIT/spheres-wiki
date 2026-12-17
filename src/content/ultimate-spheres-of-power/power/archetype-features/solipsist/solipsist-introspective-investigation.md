@@ -5,6 +5,7 @@ level: 4
 tags: []
 replaces:
   - fey-adept-truesight-sp
+summary: "Gain an investigator talent at 4th level and every 4 levels thereafter, spending shadow pool points in place of inspiration."
 ---
 
 At 4th level and every 4 levels thereafter a solipsist gains an investigator talent, treating her solipsist level as her investigator level for the purposes of meeting prerequisites for these talents. Any talents that use inspiration pool instead use the shadow pool.

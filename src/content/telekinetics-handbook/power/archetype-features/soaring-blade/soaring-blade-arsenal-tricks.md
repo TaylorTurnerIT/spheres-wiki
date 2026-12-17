@@ -6,6 +6,7 @@ level: 1
 alters:
   - "armorist-arsenal-trick"
 tags: []
+summary: "Trade Heavy Armor, Movement, and Tower Shield arsenal tricks for eight telekinetic blade tricks, including AoE barrage and doubled Divided Mind attacks."
 ---
 
 A soaring blade cannot select the Heavy Armor, Movement, or Tower Shield arsenal tricks, but gains access to the tricks listed below.

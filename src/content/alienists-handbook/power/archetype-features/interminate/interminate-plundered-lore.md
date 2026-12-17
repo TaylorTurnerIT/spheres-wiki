@@ -7,6 +7,7 @@ replaces:
   - pf1e-arcanist-exploit
 tags:
   - extraordinary
+summary: "Gain Spellbook Mastery and Spellcrafting (or Technique Crafting) at 1st level and add spells or techniques to your repertoire without meeting prerequisites."
 ---
 
 An interminate gains the Spellbook Mastery and Spellcrafting feats as bonus feats at 1st level. She may add spells to her repertoire even if she does not meet the prerequisites for them, casting those spells as if out of a spellbook. However, for the purpose of casting spells out of a spellbook, the interminate is not considered to possess any talents she does not possess.

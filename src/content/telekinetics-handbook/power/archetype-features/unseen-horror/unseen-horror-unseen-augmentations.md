@@ -6,6 +6,7 @@ level: 1
 tags: []
 alters:
   - thaumaturge-bonus-feats
+summary: "Select one unseen augmentation at 8th, 12th, 16th, and 20th level in place of bonus feats to grant your unseen force skills, Str 10, rope form, mimicry, or a twin."
 ---
 
 When you would gain a thaumaturge bonus feat at levels 8, 12, 16, and 20, you may choose to gain one of the following unseen augmentations instead. You can only select any given unseen augmentation once.

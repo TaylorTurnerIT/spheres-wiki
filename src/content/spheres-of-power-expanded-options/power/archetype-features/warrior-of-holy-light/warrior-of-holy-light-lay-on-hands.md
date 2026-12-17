@@ -6,6 +6,7 @@ level: 2
 replaces:
   - "mageknight-mystic-combat-su"
 tags: ["supernatural"]
+summary: "At 2nd level, heal 1d6/2 levels (1/2 level + Cha/day; standard, swift self) or harm undead, and trade feats for mercies, replacing 2nd-level mystic combat."
 ---
 
 Beginning at 2nd level, a warrior of holy light can heal wounds (his own or those of others) by touch. Each day she can use this ability a number of times equal to 1/2 her mageknight level plus her Charisma modifier. With one use of this ability, a warrior of holy light can heal 1d6 hit points of damage for every two warrior of holy light levels he possesses. Using this ability is a standard action, unless the warrior of holy light targets himself, in which case it is a swift action. Despite the name of this ability, a warrior of holy light only needs one free hand to use this ability.

@@ -5,6 +5,7 @@ level: 3
 tags: []
 replaces:
   - elementalist-favored-element-su
+summary: "Grants Counterspell feats at 3rd, 9th, and 15th levels with scaling MSB bonuses and lets you mimic countered effects, replacing favored element."
 ---
 
 At 3rd level, the arcanophage gains the Counterspell feat even if he does not meet the prerequisites and may use his spell mimicry ability to gain knowledge of any effects targeted by the counterspell as part of the action required to counterspell.

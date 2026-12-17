@@ -4,6 +4,7 @@ name: Paragon Bestial Traits
 archetypeId: paragon-shifter
 level: 1
 tags: []
+summary: "Unlock three paragon bestial traits granting Extra Origin Talent, virtual Alteration talent prerequisites, and SP-costing Eternal Transformation traits."
 ---
 
 The following bestial traits are only available to paragons.

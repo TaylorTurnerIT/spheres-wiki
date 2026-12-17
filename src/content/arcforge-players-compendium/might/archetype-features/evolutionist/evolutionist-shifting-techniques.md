@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - striker-tension-techniques
+summary: "Gain Instant Alteration (free-action Transformation) and Mobile Adaptation (free-action climb or swim speed for 1 round) for 1 tension each at 1st level."
 ---
 
 At 1st level, an evolutionist gains the following tension techniques:

@@ -5,6 +5,7 @@ archetypeId: augur
 level: 3
 tags:
   - supernatural
+summary: "Spend 1 kismet (1/rd free action) to predict another's attack or save within 60 ft; right grants advantage and refunds kismet, wrong gives you disadvantage."
 ---
 
 At 3rd level, the augur can bet on the flow of the fates. Once per round as a free action that can be taken even while it is not her turn, whenever a target (not herself) within 60 feet makes an attack roll or saving throw, she may spend 1 kismet point and predict "weal" or "woe". This ability must be used before the roll in question is made. Predicting "weal" is divining for the target's success on the roll and predicting "woe" is divining for the target's failure on the roll.

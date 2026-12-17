@@ -5,6 +5,7 @@ level: 1
 tags: ["supernatural"]
 replaces:
   - armiger-customized-weapons
+summary: "Select three equal-SP casting traditions with separate customized talents, switching active tradition as a swift or move action, replacing customized weapon."
 ---
 
 At 1st level, the witchwarper selects three casting traditions, any of which may be a casting tradition she already possesses. These casting traditions must all grant the witchwarper the same number of bonus spell points, and the witchwarper gains bonus spell points from only a single casting tradition. Only one of these casting traditions is the witchwarper's active casting tradition, but the witchwarper can make one of her other casting traditions active as a swift or move action.

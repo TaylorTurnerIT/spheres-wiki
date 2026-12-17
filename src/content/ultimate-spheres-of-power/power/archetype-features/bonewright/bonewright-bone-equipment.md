@@ -6,6 +6,7 @@ tags: ["supernatural"]
 alters:
   - armorist-infinite-arsenal-su
   - armorist-summon-equipment-su
+summary: "Gain Death sphere, craft steel-hard bone gear from corpses or self-damage (0 SP at 20th), and unlock bonewright arsenal tricks for battered, healing, or debuff strikes."
 ---
 
 At 1st level, a bonewright gains Death as a bonus sphere.

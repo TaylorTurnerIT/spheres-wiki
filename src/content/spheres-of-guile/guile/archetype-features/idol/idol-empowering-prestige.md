@@ -7,6 +7,7 @@ alters:
   - envoy-confident-presence
 tags:
   - extraordinary
+summary: "Grants +1 to saves per perceived non-allied creature you influence (up to Cha, min 3) at 3rd level and limits confident presence to yourself, refilling on influence."
 ---
 
 At 3rd level, the idol (or at least his image) is driven by how he is perceived by those around him; the more that people are thinking about the idol, the more influential he becomes.

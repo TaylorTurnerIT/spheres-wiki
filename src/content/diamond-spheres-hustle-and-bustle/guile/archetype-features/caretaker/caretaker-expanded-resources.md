@@ -8,6 +8,7 @@ replaces:
 alters:
   - advisor-base-of-operations
   - advisor-tailored-advice
+summary: "Grants base of operations at 2nd level and, at 3rd level, treats you as having all skill spheres for tailored advice while allowing up to four active benefits."
 ---
 
 At 2nd level, the caretaker gains the base of operations class feature (instead of at 3rd level).

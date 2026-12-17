@@ -9,6 +9,7 @@ replaces:
   - "shifter-greater-transformation-su"
   - "shifter-bestial-trait"
 tags: ["extraordinary"]
+summary: "Grants 1 stance at 1st level (scaling to 5 stances, 15 known, 7 readied, max level 6) usable at will and switched as a swift action."
 ---
 
 A warshifter begins play with knowledge of one stance from any of her available disciplines. At the indicated levels (see class table), a warshifter selects an additional new stance. Unlike maneuvers, stances are not expended and she does not have to ready them. All the stances she knows are available to her at all times, and she can change the stance she is currently using as a swift action. A stance is an extraordinary ability unless otherwise stated in the stance description. Unlike with maneuvers, a warshifter cannot learn a new stance at higher levels in place of one she already knows.

@@ -3,6 +3,7 @@ id: "darkthrone-enthroned"
 name: "Enthroned"
 level: 6
 tags: ["supernatural"]
+summary: "From 6th level, count as inside own gloom with reserve temp HP, add cloak to blinding challenge, and project a monument of night for ecliptic patrol."
 ---
 
 At 6th level, while the darkthrone has any number of temporary hit points granted by their sentinel's reserve, the darkthrone is treated as being within a *gloom* they created (i.e. benefiting from (meld) options, etc.).

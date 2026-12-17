@@ -3,6 +3,7 @@ id: "luminary-luminarys-flairs"
 name: "Luminary's Flairs"
 level: 1
 tags: []
+summary: "Unlock seven luminary flairs tied to fortes and assuring words that recharge confident presence temporary HP and expand spurring motivation."
 ---
 
 The luminary gains a number of flairs that are unique to the luminary archetype.

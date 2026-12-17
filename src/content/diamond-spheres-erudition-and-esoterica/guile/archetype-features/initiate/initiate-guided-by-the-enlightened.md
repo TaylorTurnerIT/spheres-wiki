@@ -6,6 +6,7 @@ tags: []
 alters:
   - pf1e-spirit
   - pf1e-shared-seance
+summary: "Channel an enlightened spirit (two taboos, no seance boon) to add spirit bonus to Occultism checks and swap spirit powers for ritual talents or free ritual power."
 ---
 
 When the initiate channels a spirit, he can choose to have the spirit he calls upon be enlightened. An enlightened spirit still functions as their original type of spirit, but differs in certain ways:

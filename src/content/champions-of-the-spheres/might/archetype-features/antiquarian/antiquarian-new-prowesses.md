@@ -3,6 +3,7 @@ id: "antiquarian-new-prowesses"
 name: "New Prowesses"
 level: 1
 tags: []
+summary: "Adds Focused Assault to trade rapid assault attacks for +2 CL each and Spellbreaker to customize Counterspell feats onto weapons."
 ---
 
 The following prowesses are available exclusively to antiquarians:

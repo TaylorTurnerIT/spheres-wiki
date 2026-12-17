@@ -7,6 +7,7 @@ alters:
   - striker-tension-techniques
 tags:
   - supernatural
+summary: "Spend 1 tension and a swift action during an attack action to make a melee unarmed strike at geomancing range dealing Nature-package damage."
 ---
 
 An elemental fist gains the following tension technique:

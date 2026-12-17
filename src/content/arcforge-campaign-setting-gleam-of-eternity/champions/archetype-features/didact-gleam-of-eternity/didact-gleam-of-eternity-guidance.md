@@ -7,6 +7,7 @@ tags:
 replaces:
   - pf1e-tenet-power
   - pf1e-gift-of-power
+summary: "Spend 1 SP (free) on a collective attack or standard cast to apply 1 of 6 guidances (+1 per 3 levels for +1 SP each), replacing tenet power and gift of power."
 ---
 
 At 1st level, the overflowing convictions of the didact spread to members of their network, allowing them to channel power through them. Whenever the didact or a member of their collective makes an attack action or creates a magical effect as a standard action, the didact may spend a spell point as a free action to apply a guidance to a member of their collective. The didact may only apply a single guidance per round in this way. Guidances are as follows.

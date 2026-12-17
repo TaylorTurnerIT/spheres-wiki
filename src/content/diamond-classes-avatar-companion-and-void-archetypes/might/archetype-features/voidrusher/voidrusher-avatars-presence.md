@@ -5,6 +5,7 @@ level: 1
 tags: ["supernatural"]
 replaces:
   - striker-ac-bonus
+summary: "Add casting modifier (up to class level) as deflection AC while in light/no armor without a shield, replacing striker AC bonus."
 ---
 
 The avatar's presence within the voidrusher envelops them, warping and bending immediately nearby space. At 1st level, when wearing light armor or no armor, not carrying a shield, and unencumbered, the voidrusher adds their casting ability modifier (if positive) to their AC as a deflection bonus; this bonus cannot exceed the voidrusher's class level.

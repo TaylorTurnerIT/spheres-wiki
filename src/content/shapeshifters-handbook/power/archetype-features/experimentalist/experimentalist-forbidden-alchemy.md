@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "thaumaturge-forbidden-lore"
 tags: []
+summary: "Brew CAM alchemical boosts in 1 hour to drink as a standard action for +2 CL (+1 per 4 levels) and Alteration traits for 1 min, with 10% backlash and post-sickness."
 ---
 
 At 1st level, an experimentalist may prepare vials of an alchemical brew that temporarily enhances his mystic and physical potency. An experimentalist may spend an hour to prepare a number of alchemical boosts equal to his casting ability modifier. If additional alchemical boosts are brewed the previous ones become inert. A vial of alchemical boost may be drawn and consumed as a standard action. Once consumed, for the next minute, she increases her caster level by 2 for any sphere effect cast. This applies to variables dependent on a particular casting of an effect (damage, duration, number of targets, etc.), but it does not apply to the caster's total caster level with that sphere (i.e., it does not determine the strength of a companion from the Conjuration sphere, nor to the total number of HD of reanimated creatures that may be controlled through the Death sphere). This bonus increases by +1 at 5th level, and by an additional +1 for every 4 levels thereafter to a maximum of +6 at 17th level. Archetypes, favored class bonuses, and other abilities that alter the backlash risk and bonus from forbidden lore may be applied to forbidden alchemy instead.

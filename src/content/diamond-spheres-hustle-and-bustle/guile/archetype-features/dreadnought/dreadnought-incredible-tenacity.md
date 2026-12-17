@@ -5,6 +5,7 @@ level: 7
 tags: []
 replaces:
   - bravo-dynamic-dodge
+summary: "Spend 20% endurance pool as an immediate action on a withstood crit to downgrade it and regain focus, plus reduce forced/slowed movement by 5 feet."
 ---
 
 At 7th level, whenever the dreadnought successfully withstands a successful critical hit using tenacious determination, he can spend an additional 20% from his endurance pool as an immediate action to reduce the critical hit to a normal hit and regain his martial focus.

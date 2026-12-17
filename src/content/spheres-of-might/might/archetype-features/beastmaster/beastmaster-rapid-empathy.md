@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-second-animal-focus
+summary: "Use Animal Empathy as a full-round action and reduce taming, Bolster Beast, and Purposeful Training times via +10 Handle Animal DC."
 ---
 
 At 8th level, the beastmaster reduces the time required to use her Animal Empathy talent to a full-round action.

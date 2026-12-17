@@ -7,6 +7,7 @@ tags:
 replaces:
   - pf1e-wild-surge
   - pf1e-psychic-enervation
+summary: "Invoke ruin surge when casting to lower your CL by 1 (and scaling) and reduce hostile CL, MSB, and MSD within close range until your next turn."
 ---
 
 By unleashing the memories and pain of the countless civilizations which have fallen in ages past, the stellar echo can unleash a suppressive force known as a ruin surge. The stellar echo may choose to invoke her ruin surge whenever she casts a spell or sphere effect; if she does, treat the caster level of that effect as 1 lower (to a minimum of 1) when calculating caster level-dependent effects (including DC). When the stellar echo invokes ruin surge, all hostile creatures within close range (25 feet plus 5 feet per 2 class levels) treat their caster levels and MSBs (and thus MSDs) as 1 lower when calculating caster level-dependent effects and for the purposes of dispelling attempts (minimum 0). Creatures with a caster level of 0 or lower cannot create magic sphere effects. Targets do not suffer any penalties outside of those related to caster levels, MSB, and MSD (for example, level-dependent class abilities are not reduced in power). The penalties inflicted by ruin surge last until the beginning of the stellar echo's next turn.

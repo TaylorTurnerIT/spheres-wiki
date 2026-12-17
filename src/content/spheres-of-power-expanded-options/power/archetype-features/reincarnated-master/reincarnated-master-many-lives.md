@@ -6,6 +6,7 @@ level: 6
 replaces:
   - "incanter-bonus-feat"
 tags: ["extraordinary"]
+summary: "At 6th level, automatically reincarnates 1 day after non-death-effect death within 1 mile unless killed again within 7 days, replacing a 6th-level feat."
 ---
 
 At 6th level, if the reincarnated master is killed, he automatically reincarnates as the spell 1 day later. The reincarnated master appears in a safe location within 1 mile of his previous body. For one week, the reincarnated master always knows the direction and distance to his old body.

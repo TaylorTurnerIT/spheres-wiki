@@ -21,6 +21,7 @@ alters:
   - pf1e-legendary-trickster
 nonExclusiveTargets:
   - pf1e-spirits
+summary: "Replace standard medium spirit powers with sphere-based abilities across Archmage, Champion, Guardian, Hierophant, and Trickster spirits."
 ---
 
 Due to the champion medium's lack of spellcasting and unique access to various sphere-based abilities, several of their spirits function differently. The champion medium replaces the normal spirit abilities granted by the medium's spirits with the following.

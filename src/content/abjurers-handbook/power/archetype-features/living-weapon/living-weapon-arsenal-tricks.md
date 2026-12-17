@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - armorist-arsenal-trick
+summary: "Trade Heavy Armor and Tower Shield arsenal tricks for 11 options (unarmed flurry, evasion, SP-paid succor, weapon training), modifying arsenal tricks."
 ---
 
 The living weapon may not gain the Heavy Armor or Tower Shield arsenal tricks. They may choose from the following arsenal tricks in addition to the normal arsenal tricks available to an armorist:

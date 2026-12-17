@@ -6,6 +6,7 @@ level: 1
 replaces:
   - pf1e-conjuration-resonant-power
 tags: []
+summary: "Adapt Intense Focus to all damaging sphere effects, Necromantic Focus to reanimate, and add Reaching Foci (+5 feet range per stored focus)."
 ---
 
 The following resonant powers have been altered (or changed entirely) to function within Spheres of Power.

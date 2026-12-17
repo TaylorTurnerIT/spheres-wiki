@@ -7,6 +7,7 @@ replaces:
   - "armorist-summon-equipment-su"
   - "armorist-quick-summons"
 tags: ["spell-like"]
+summary: "Spend 1 SP to summon a weapon arena dealing 1d6 plus casting modifier damage (Reflex negates) and difficult terrain for 1 minute per level."
 ---
 
 At 1st level a lingchi warrior can spend a spell point to call down a near infinite number of weapons around herself as a standard action. All creatures and objects within a 15 ft. + 5 ft. per 2 class level radius of the lingchi warrior take 1d6 + her casting ability modifier in slashing, piercing, or bludgeoning damage (your choice) (Reflex negates). When doing so, she may select a number of targets equal to her casting ability modifier to not take damage. The lingchi warrior who creates the armory arena never takes damage from this effect. For 1 minute per level after, the affected area is treated as difficult terrain for everyone other than the lingchi warrior.

@@ -8,6 +8,7 @@ replaces:
   - pf1e-second-animal-focus
 tags:
   - supernatural
+summary: "Grants Fallen Fey talents at 1st and every 4 levels from 5th with full CL, permanent fey-link on your companion, and 1/day free Nature Connection."
 ---
 
 At 1st level, the master of the hunt gains the [Fallen Fey](@power:sphere:fallen-fey) sphere or a talent from this sphere as a bonus talent and treats her class level as her caster level for this sphere. This stacks normally with caster levels gained from other classes. At 5th, 9th, 13th, and 17th level she gains a bonus talent from the Fallen Fey sphere.

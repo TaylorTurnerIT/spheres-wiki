@@ -7,6 +7,7 @@ tags:
 alters:
   - pf1e-bardic-performance
 mutuallyExclusive: false
+summary: "Allows treating any bardic performance as an emotion effect."
 ---
 
 The shadowsinger may choose to treat any bardic performance as being an emotion effect.

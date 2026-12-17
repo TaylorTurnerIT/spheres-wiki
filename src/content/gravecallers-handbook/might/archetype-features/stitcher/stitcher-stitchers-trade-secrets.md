@@ -5,6 +5,7 @@ archetypeId: stitcher
 level: 6
 tags:
   - extraordinary
+summary: "Gain a Death talent at 6th level and apply 1 trade secret (+1 per 3 levels) to prepared corpses for undead buffs or shriek attacks."
 ---
 
 At 6th level, the stitcher gains a bonus Death sphere talent and the ability to augment corpses she prepares with trade secrets, special techniques and modifications that grant reanimated undead additional abilities. Whenever the stitcher spends at least 1 minute preparing a corpse (as described in stitcher's knacks), she may choose 1 trade secret, augmenting the corpse and the resulting undead created by the stitcher's next use of reanimate on the corpse.

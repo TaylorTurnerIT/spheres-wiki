@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-pistol-whip-deed
+summary: "Gain Weapon Modifications at 3rd level plus personal gizmo options for DR-bypassing attacks, faster reloads, and ranged melee-style maneuvers."
 ---
 
 At 3rd level, the junkshot gains the Tinker sphere Weapon Modifications talent as a bonus talent.

@@ -6,6 +6,7 @@ tags: []
 alters:
   - pf1e-trap-sense
 mutuallyExclusive: false
+summary: "Grants unchained rogue danger sense at 3rd level, counting as and stacking with trap sense."
 ---
 
 At 3rd level, the nightblazer receives danger sense as an unchained rogue of equal level.

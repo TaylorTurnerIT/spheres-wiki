@@ -5,6 +5,7 @@ archetypeId: barista
 level: 1
 tags:
   - extraordinary
+summary: "Grants access to eight exclusive brewing insights including double-shot brews, condensed vials, delayed potions, and ignoring one crash per day."
 ---
 
 In addition to the smithing insights available to all blacksmiths, the barista may select from any of the following brewing insights whenever he would gain a smithing insight:

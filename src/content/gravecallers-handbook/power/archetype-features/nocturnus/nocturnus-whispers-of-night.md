@@ -8,6 +8,7 @@ replaces:
   - pf1e-mesmerist-tricks
   - pf1e-painful-stare
   - pf1e-masterful-tricks
+summary: "End active shrouds once per round (usually free or immediate action) to trigger fifteen scaling effects from Stealth and rerolls to damage and curses."
 ---
 
 At 1st level, the nocturnus begins to harness the latent power carried in the darkness of their shroud in the form of whispers of night. By ending one or more ongoing shrouds, the nocturnus can use a whisper of night to create an effect. Whispers of night can be used as a free action that can be taken even when it is not the nocturnus's turn, unless otherwise stated. A whisper of night may only be used once per round. If a whisper of night would call for a saving throw, the nocturnus shroud's penalties apply for the affected target's saving throw. The DC for any whisper of night that requires a saving throw is 10 + 1/2 the nocturnus mesmerist's level + the nocturnus mesmerist's Charisma modifier.

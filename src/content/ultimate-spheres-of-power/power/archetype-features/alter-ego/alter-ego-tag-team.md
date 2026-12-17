@@ -11,6 +11,7 @@ alters:
   - pf1e-vigilante-talents
 nonExclusiveTargets:
   - pf1e-vigilante-talents
+summary: "Swap places as a full-round action with a Conjuration companion instead of a vigilante identity; vigilante talents apply only to it and can be (form) talents."
 ---
 
 At 1st level, the alter-ego does not gain a vigilante identity. Instead, the alter-ego trades places with an extra-planar ally until it is time to resume social activity.

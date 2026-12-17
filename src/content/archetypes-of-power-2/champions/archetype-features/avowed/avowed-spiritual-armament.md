@@ -3,6 +3,7 @@ id: avowed-spiritual-armament
 name: Spiritual Armament
 level: 1
 tags: []
+summary: "Enhance a chosen weapon, armor, or shield 1/day (scaling) as a standard action for +1 to +5 or special abilities, for 1 min/level."
 ---
 
 When she gains this divine bond, the avowed gains her choice of a spiritual weapon, armor, or shield. Once chosen, this cannot be changed. Once per day as a standard action, she may enhance the chosen equipment by calling upon the aid of a celestial spirit for 1 minute per level.

@@ -5,6 +5,7 @@ level: 1
 tags: ["supernatural"]
 replaces:
   - prodigy-integrated-techniques
+summary: "Bond to one of six chromatic forces per sequence to unlock color-specific openers, links, restricted links, imbues, and finishers, plus Fast Magics."
 ---
 
 The chromamancer can suffuse herself with the pure essence of color and light, known as a chromatic force. The chromamancer can bond herself to a chromatic force from the list below by using one of the chromatic force's associated openers. Alternatively, if she uses an opener not associated with a chromatic force, she may choose which chromatic force to bond to when her sequence begins. The chromamancer can only be bonded to a single chromatic force at one time. Once the chromamancer bonds to a chromatic force, she cannot bond to another chromatic force until her current sequence ends.

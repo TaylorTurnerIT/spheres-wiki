@@ -5,6 +5,7 @@ level: 1
 tags: ["extraordinary"]
 replaces:
   - prodigy-imbue-sequence
+summary: "Gain Performance sphere, tie sequences to a swappable Performance package rhythm, and unlock package-specific finishers, replacing imbue sequence."
 ---
 
 At 1st level, the sync gains the Performance sphere as a bonus skill talent. At 2nd level, as part of starting a sequence, the sync can enrapture herself into the rhythm of her sequence, choosing a single Performance sphere package that she possesses. Only a single rhythm ability can be applied at a time, but she can change the chosen package as a swift action; if the sequence ends or she changes her rhythm, any benefits of the rhythm are lost immediately. Each rhythm also unlocks the (finisher) ability or abilities tied to the package. If an ability has a range or save DC, it is based on your Performance sphere DC.

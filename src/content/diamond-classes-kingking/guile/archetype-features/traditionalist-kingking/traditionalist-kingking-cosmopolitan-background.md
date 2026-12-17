@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - kingking-cosmopolitan-expertise
+summary: "At 1st level and every odd level thereafter, gain a bonus combat feat, +1 non-prestige caster level, or Skill Focus/Signature Skill."
 ---
 
 At 1st level and every odd level thereafter, the traditionalist selects one of the following choices. Each choice may be selected any number of times.

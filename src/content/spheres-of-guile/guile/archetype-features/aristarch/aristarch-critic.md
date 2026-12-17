@@ -4,6 +4,7 @@ name: Critic
 archetypeId: aristarch
 level: 1
 tags: []
+summary: "Gain Powerful Words (level 5, ability penalty), Diminishing Words (level 10, halved range and DC penalty), and Divisive Words (level 15, confusion) phrases."
 ---
 
 The aristarch gains the following [phrase] abilities:

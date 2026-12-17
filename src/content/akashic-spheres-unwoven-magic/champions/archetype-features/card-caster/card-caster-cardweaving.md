@@ -6,6 +6,7 @@ tags:
   - supernatural
 alters:
   - raveler-magicweaving
+summary: "Unweave a ravel 1/turn as a free action for 1+ temporary SP and a table-based card effect, modifying raveler magicweaving."
 ---
 
 The card caster has developed a unique method of casting their spells, known as cardweaving, that involves unweaving a ravel to fuel the effects of their cards.

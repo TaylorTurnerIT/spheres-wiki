@@ -3,6 +3,7 @@ id: casting-raveler-variant-high-casting-raveler
 name: Variant High Casting Raveler
 level: 1
 tags: []
+summary: "Optional variant granting High-Caster progression in exchange for d6 Hit Dice, 1/2 BAB, low Reflex saves, and fewer class skills."
 ---
 
 A casting raveler can choose to take the following variant to their archetype, granting them high-casting in exchange for reduced capabilities in other areas.

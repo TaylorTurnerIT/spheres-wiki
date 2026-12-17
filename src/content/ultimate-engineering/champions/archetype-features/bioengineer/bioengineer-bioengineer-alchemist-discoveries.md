@@ -3,6 +3,7 @@ id: bioengineer-bioengineer-alchemist-discoveries
 name: Bioengineer Alchemist Discoveries
 level: 1
 tags: []
+summary: "Unlock three alchemist discoveries for mechanoid Alteration traits, simultaneous personal and mechanoid mutagens, and Conjuration form traits."
 ---
 
 The bioengineer alchemist gains exclusive access to the following discovery options:

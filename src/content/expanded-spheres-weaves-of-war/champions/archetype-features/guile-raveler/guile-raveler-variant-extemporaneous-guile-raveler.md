@@ -6,6 +6,7 @@ tags: []
 alters:
   - raveler-blended-training
 mutuallyExclusive: false
+summary: "Exchanges even-level bonus talents for daily prepared talents activated by unweaving ravels, scaling active slots, swap speed, and ally sharing up to 20th level."
 ---
 
 A guile raveler can choose to take the following variant to their archetype, grantng them greater versatility in exchange for a reduced pool of talents

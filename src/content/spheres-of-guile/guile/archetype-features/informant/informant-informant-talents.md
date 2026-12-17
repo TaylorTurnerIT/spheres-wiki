@@ -6,6 +6,7 @@ level: 1
 alters:
   - pf1e-vigilante-talents
 tags: []
+summary: "Adds vigilante talents: Conspirator Training (conspiracy sphere talents at 1/8/16), Ever Watchful (bonus perception feats), and Unerring Strike (halved miss chance)."
 ---
 
 The informant can select from the following vigilante talents, in addition to general vigilante talents. This alters vigilante talents.

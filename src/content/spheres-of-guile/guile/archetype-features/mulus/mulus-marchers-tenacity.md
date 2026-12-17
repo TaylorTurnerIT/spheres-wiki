@@ -7,6 +7,7 @@ replaces:
   - pf1e-bonus-feat
 tags:
   - extraordinary
+summary: "Grants a Vocation talent and one of four survival/craft skill spheres at 1st level, and lets bonus combat feats select Extra Skill Talent or skill-based feats."
 ---
 
 At 1st level, the mulus gains a single talent from the Vocation sphere as a bonus talent in addition to his choice of one base sphere from Artifice, Herbalism, Navigation, or Survivalism.

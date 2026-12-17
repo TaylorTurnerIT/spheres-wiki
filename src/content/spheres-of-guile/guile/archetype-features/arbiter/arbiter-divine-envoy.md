@@ -6,6 +6,7 @@ tags:
   - supernatural
 alters:
   - pf1e-divine-bond
+summary: "Bind a spirit to your voice as a standard action 1/day (+1/4 levels) for 1 min/level at 5th level, granting scaling social, Investigation, or leverage perks."
 ---
 
 At 5th level, instead of forming a divine bond with her weapon or a mount, an arbiter can choose to form a bond with her voice and social prowess. As a standard action, the arbiter can bind a celestial spirit to her voice for 1 minute per class level. When called, the spirit allows the arbiter's voice to project three times as loud than normal.

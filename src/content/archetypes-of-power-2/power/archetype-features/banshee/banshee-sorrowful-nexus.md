@@ -4,6 +4,7 @@ name: Sorrowful Nexus
 archetypeId: banshee
 level: 1
 tags: []
+summary: "Gain 4 soul-fueled nexus powers: wraith form, 60-foot lifesense (4th), fear/curse save disadvantage (8th), and temporary resurrection with a 5x level sonic wail."
 ---
 
 The banshee draws souls of sorrow and despair towards her, causing their nexus powers to become twisted with sadness, becoming closer to a real banshee.

@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "pf1e-alchemy"
 tags: []
+summary: "Grants Mid-Caster Intelligence spherecasting plus class level competence bonus to Craft (alchemy) and 1-round potion identification, replacing alchemy."
 ---
 
 An essentialist may combine spheres and talents to create magical effects. An essentialist is considered a Mid-Caster, and uses Intelligence as his casting ability modifier. (Note: All casters gain 2 bonus talents and may select a casting tradition the first time they gain the casting class feature.)

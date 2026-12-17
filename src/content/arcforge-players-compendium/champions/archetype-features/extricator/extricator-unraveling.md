@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-altered-defense
+summary: "As a swift action (4 + casting mod rounds/day), penalize perceived foes in medium range by 1 to 5 on attack, AC, or extra damage taken, replacing altered defense."
 ---
 
 Rather than amplifying her own fortitude, an extricator gains the ability to weaken those around her. As a swift action, the extricator can cause any creatures she can perceive within medium range to take one of the following penalties, chosen when this ability is activated. Each target receives the same penalties, and the extricator may change these penalties as a swift action. The extricator can use this ability for a number of rounds per day equal to 4 + her casting ability modifier. The extricator can maintain this ability as a free action as long as she has rounds available, or dismiss it at any time as a free action.

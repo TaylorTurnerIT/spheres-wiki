@@ -8,6 +8,7 @@ replaces:
   - pf1e-but-may-be-replaced-by-other-archetypes
 tags:
   - extraordinary
+summary: "Gain a +1 insight bonus to Reflex saves and AC during enemy- or trap-triggered surprise rounds at 3rd level, +1 per 3 levels, replacing trap sense."
 ---
 
 At 3rd level, the detective gains a +1 insight bonus to Reflex saves and to his AC during a surprise round triggered by an enemy or trap. This bonus increases by 1 for every 3 investigator levels beyond 3rd he possesses.

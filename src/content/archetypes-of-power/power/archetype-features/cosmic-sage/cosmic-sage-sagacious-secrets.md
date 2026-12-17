@@ -5,6 +5,7 @@ level: 2
 tags: []
 replaces:
   - pf1e-arcane-school
+summary: "Consult notes at 2nd level to increase casting time to a full-round action for a +1 enhancement bonus to caster level (+1 per 4 levels, max +5)."
 ---
 
 Beginning at 2nd level, the cosmic sage begins to assemble magical secrets to aid in his spherecasting. He may create a book of notes and formulae that can help him assist in his spherecasting. Despite its contents, it is just a normal book, and if lost, can be replaced in about 8 hours - the book is only for quick reference.

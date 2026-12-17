@@ -7,6 +7,7 @@ alters:
   - "pf1e-grit"
   - "pf1e-gunsmith"
 tags: ["supernatural"]
+summary: "Keep held firearms broken without exploding while you have grit, regaining grit on valid misfires instead of critical hits, altering grit and gunsmith."
 ---
 
 As a subject of a powerful curse, a cursed stranger must learn to feed off of misfortune and shift the worst effects of the affliction to her foes.

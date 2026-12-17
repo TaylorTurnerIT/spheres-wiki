@@ -3,6 +3,7 @@ id: mekanikos-limited-customization
 name: Limited Customization
 level: 1
 tags: []
+summary: "Reduce Astral Suit customization points to 0 at 1st level, gaining 1 point per class level thereafter up to 19 at 20th."
 ---
 
 A mekanikos possesses fewer customizations than an aegis of their level would normally have. See Table: Mekanikos Customization Progression for their progression.

@@ -6,6 +6,7 @@ level: 3
 replaces:
   - scholar-material-imposition
 tags: []
+summary: "Learns a zodiac sign every 2 levels from 3rd; standard action (provokes AoOs) expends martial focus to invoke one for 1 minute, replacing material impositions."
 ---
 
 At 3rd level and every 2 levels thereafter an astrologian learns how to invoke one zodiac sign from the list chosen below.

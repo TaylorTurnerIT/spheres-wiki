@@ -8,6 +8,7 @@ replaces:
   - pf1e-brew-potion
   - pf1e-poison-resistance
   - pf1e-poison-immunity
+summary: "Craft once-daily weather-powered magic devices costing 100 gp times complexity times caster level, requiring specific weather severity and 10 minutes to activate."
 ---
 
 At 1st level a weather harvester gains the unique ability to create devices that channel the awe-inspiring power of weather to create other magical effects. Harvesters are magic items that use the talent-based system and function once per day. The weather harvester need not have the prerequisite base spheres or talents to make the harvester.

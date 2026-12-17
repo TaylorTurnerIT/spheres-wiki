@@ -5,6 +5,7 @@ level: 4
 tags: []
 alters:
   - soul-weaver-bound-nexus
+summary: "At 4th level, expend a soul to summon 1 of 3 custom incorporeal undead courtiers for Cha mod rounds, modifying bound nexus and replacing summon spirit I-V."
 ---
 
 At 4th level, the ghost sovereign can expend a soul to summon a member of their court to the nearest unoccupied square. The courtier appears as a finely dressed and slightly translucent member of the sovereign's race, and counts as a summoned creature. It remains for a number of rounds equal to the sovereign's Charisma modifier.

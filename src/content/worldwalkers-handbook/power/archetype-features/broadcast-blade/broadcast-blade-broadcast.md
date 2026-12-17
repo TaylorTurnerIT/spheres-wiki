@@ -7,6 +7,7 @@ replaces:
   - "mageknight-mystic-combat-su"
   - "mageknight-combat-feat"
 tags: ["supernatural"]
+summary: "Twists space as a standard action (or full-round for two attacks at 11th) to apply one melee attack roll to all targets in a line, squares, or cone."
 ---
 
 At 2nd level, a broadcast blade can twist space as a standard action to make a single melee weapon attack against an entire area. Choose an area from the list of shapes below. She makes a single attack and rolls only once for attack, damage, and any other variables involved in her attack and applies those results to each creature in the area.

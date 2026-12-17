@@ -6,6 +6,7 @@ level: 1
 alters:
   - warden-blended-training
 tags: []
+summary: "Replaces patrol vigils with reinforcements and lets you spend 1 SP instead of martial focus 1/round for warden features, losing martial focus and combat talents."
 ---
 
 Whenever the keeper would gain a vigil ability that uses the patrol ability, he may choose to gain a bonus reinforcement instead (replacing that vigil ability). Additionally, once per round, the keeper may spend 1 spell point instead of expending his martial focus when using one of his warden class features.

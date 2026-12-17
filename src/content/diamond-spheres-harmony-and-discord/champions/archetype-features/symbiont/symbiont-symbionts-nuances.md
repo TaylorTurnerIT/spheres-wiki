@@ -3,6 +3,7 @@ id: symbiont-symbionts-nuances
 name: Symbiont's Nuances
 level: 1
 tags: []
+summary: "Unlocks Extended Link to extend symbiote range at an HP penalty and divert lethal damage, and Synergistic Anguish at 6th level to share strife dedications."
 ---
 
 The symbiont gains access to the following unique nuances:

@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-improved-share
+summary: "Grants Counterspell feats at 5th, 11th, and 17th levels with collective-wide targeting and multi-effect scaling, replacing improved share."
 ---
 
 At 5th level, the imperator receives Counterspell as a bonus feat and may target any effect which is affecting a member of his collective or is being concentrated on by a member of their collective regardless of range.

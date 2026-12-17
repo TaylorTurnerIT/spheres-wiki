@@ -3,6 +3,7 @@ id: "night-terror-bestial-traits"
 name: "Bestial Traits"
 level: 10
 tags: []
+summary: "Gain exclusive access to the Extra Nightform bestial trait at 10th level, granting one additional nightform once."
 ---
 
 The night terror shifter has unique and exclusive access to the following bestial traits:

@@ -3,6 +3,7 @@ id: "wunderkind-emotive-magic"
 name: "Emotive Magic"
 level: 1
 tags: []
+summary: "Choose one of eight dominant emotions at creation that triggers a 10% chance of aura-wide wild magic (Will save negates) whenever you spend a spell point."
 ---
 
 A wunderkind's connection to the Fey Realm comes from her emotions. This manifests in the form of a single powerful emotion that dominates all others. For example, the wunderkind's first exposure to her powers was likely when she was exceptionally angry, sad, or joyful. Notwithstanding it being the source of her power, a wunderkind's dominant emotion also stands to throw her magic into chaos if she ever loses control.

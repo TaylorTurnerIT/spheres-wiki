@@ -4,6 +4,7 @@ name: Speaker of Divinity
 level: 20
 tags:
   - supernatural
+summary: "Increase DR to 10/evil or good at 20th level and force smite targets to make a Will save or grant rerolls and take-20 checks for 1 minute."
 ---
 
 At 20th level, the arbiter can choose to become the divine mouthpiece for her deity or belief. The arbiter's damage reduction increases to 10/evil (if a paladin) or DR 10/good (if an antipaladin).

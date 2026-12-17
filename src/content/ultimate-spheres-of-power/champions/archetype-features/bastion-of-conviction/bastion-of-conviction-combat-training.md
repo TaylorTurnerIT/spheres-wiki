@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-bonus-feats
+summary: "Gain Proficient practitioner progression using casting ability modifier as practitioner modifier, and add class level to BAB for combat feat prerequisites."
 ---
 
 A bastion of conviction is considered a Proficient practitioner, gaining spheres and talents as appropriate. A bastion of conviction uses his casting ability modifier as his practitioner modifier.

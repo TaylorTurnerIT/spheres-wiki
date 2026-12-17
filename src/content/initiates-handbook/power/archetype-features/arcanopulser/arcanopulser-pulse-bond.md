@@ -8,6 +8,7 @@ replaces:
   - elementalist-dodge-bonus
 tags:
   - supernatural
+summary: "Attempt a swift-action magic skill check after a pulse shot hit at 4th level to create a manabond, granting +1 attack (+1 per 4 levels) and adjacent melee reach."
 ---
 
 Beginning at 4th level, once per turn as a swift action made after hitting a creature with a pulse shot, the arcanopulser may attempt a magic skill check against that creature (against 11 for creatures without levels in casting classes). On success, he may create a manabond from the Mana sphere between himself and his target.

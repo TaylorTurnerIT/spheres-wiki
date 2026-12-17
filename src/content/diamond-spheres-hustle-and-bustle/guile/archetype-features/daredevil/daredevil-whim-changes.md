@@ -5,6 +5,7 @@ level: 5
 tags: []
 replaces:
   - bravo-whim
+summary: "Gain one of ten whim-specific adrenaline rush enhancements at 5th level, adding new thrill triggers and saves, AC, CMB, or skill bonuses."
 ---
 
 At 5th level, the daredevil gains a benefit depending on the whim he possesses:

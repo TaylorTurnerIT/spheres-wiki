@@ -5,6 +5,7 @@ level: 4
 tags: []
 replaces:
   - pf1e-channel-energy
+summary: "Lets you deplete 2 batteries instead of fervor to cast a spell on your shining mech, with 1 active instance plus 1 per 4 levels after 4th."
 ---
 
 At 4th level, the divinitech pilot gains the mechanical fervor personal battery use ability. The divinitech pilot may only have a single instance of mechanical fervor active at a time, +1 per 4 levels after 4th.

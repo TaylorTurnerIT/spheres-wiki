@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - mountebank-social-talent
+summary: "Select a striker art in place of social talents at 2nd level and every 4 levels after, unlocking Speed Veil (6th) and Veiled Pummeling (10th)."
 ---
 
 At 2nd level and every four levels afterwards, a back alley grifter can select a striker art of her choice in place of a social talent, treating her back alley grifter level as though it was her striker level for the purpose of which striker talents she can select and their effects. She also treats her back alley grifter level as her striker level for the purpose of being able to select the Extra Striker Talent feat.

@@ -5,6 +5,7 @@ level: 20
 tags: []
 replaces:
   - pf1e-true-magus
+summary: "Forgo iterative attacks and spell advancing during spell combat to cast a second standard-action sphere ability at an extra -5 spellstrike penalty."
 ---
 
 At 20th level, whenever the arcane weaponeer uses spell combat, he may elect to not take his iterative attacks or use his spell advancing ability. This decision is made when spell combat is declared.

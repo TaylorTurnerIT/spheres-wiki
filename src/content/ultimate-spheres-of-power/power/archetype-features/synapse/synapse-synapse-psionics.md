@@ -8,6 +8,7 @@ replaces:
   - symbiat-pushed-movement-su
 alters:
   - symbiat-psionics-su
+summary: "Gain miss chance and dual-location flanking on Warp teleports, body possession at 16th level (1 psionics round, Will negates), and +10 feet teleport range per 3 levels."
 ---
 
 A synapse gains the following psionic abilities:

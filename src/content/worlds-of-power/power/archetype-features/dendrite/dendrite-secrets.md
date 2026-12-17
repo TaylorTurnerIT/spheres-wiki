@@ -7,6 +7,7 @@ level: 1
 tags: []
 alters:
   - hedgewitch-secret
+summary: "Restricts secrets to ten nature/alchemy options plus Peer into the Past, allowing an untrained Knowledge check with Con bonus during 1 hour of rest."
 ---
 
 A dendrite may only take the following secrets: Animal Companion, Animal Friend, Share Health, Share Senses, Alchemy (may only gain the Dilution, Spontaneous Healing, Healing Touch, Enhance Potion, Extend Potion, Eternal Potion, Elixir of Life, or Concentrate Poison discoveries. These discoveries apply to Herbology concoctions as if they were potions), Extra Concoctions, Potent Concoctions, Store Potion, Surgeon, or Swift Poison.

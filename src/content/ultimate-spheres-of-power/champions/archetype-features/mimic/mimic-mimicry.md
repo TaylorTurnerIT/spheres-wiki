@@ -7,6 +7,7 @@ replaces:
   - prodigy-adaptation
 tags:
   - extraordinary
+summary: "Spend an immediate action on observing abilities or spells to retain 1 + 1/3 level talents (cap 2 + 1/3) or spells (cast for 0-4 SP) for 1 min/level."
 ---
 
 At 2nd level, a mimic can intuitively understand abilities that she sees in practice. When she observes a martial ability or successfully identifies a sphere effect, as an immediate action she can gain knowledge of 1 + 1 per 3 class levels talents used in that effect. This knowledge is retained for 1 minute per class level. The mimic may retain knowledge of 2 talents, +1 talent per three class levels thereafter. If this ability would grant talents in excess of this limit, she must choose which previously gained talents to lose until their total mimicked talents is within the limit. A mimic cannot choose to lose a talent that is a prerequisite for another talent gained from this ability without losing the other talent as well.

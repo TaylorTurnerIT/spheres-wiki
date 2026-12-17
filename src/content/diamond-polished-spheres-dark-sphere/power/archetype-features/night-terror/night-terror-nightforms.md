@@ -3,6 +3,7 @@ id: "night-terror-nightforms"
 name: "Nightforms"
 level: [3, 7, 13, 19]
 tags: ["supernatural"]
+summary: "Gain a toggleable nightform at 3rd, 7th, 13th, and 19th level from six options including shadow pack summoning, fear aura, emergence, and shadow wake."
 ---
 
 At 3rd level, and again at levels 7, 13, and 19, the night terror gains a "nightform", selected from the list included below. A nightform may be suppressed or resumed as a free action, and otherwise functions similarly to a bestial trait (retaining them when subject to a *shapeshift*).

@@ -8,6 +8,7 @@ alters:
   - pf1e-witchs-familiar
   - pf1e-share-spells
   - pf1e-deliver-touch-spells
+summary: "Replace familiar share/deliver touch spells to share or redirect consumed/contact effects within natural reach; at 3rd, it stores one for standard-action delivery."
 ---
 
 The toilbrook cannot use her familiar to share spells or deliver touch spells for her. Instead, whenever the toilbrook consumes a food or drink (or is otherwise subject to similar effects reliant on the body, such as being inhaled or applied through the skin, up to GMs discretion) and the familiar is within the toilbrook's natural reach, she can choose to have her familiar also be affected by the effect or have her familiar be subject to its effects instead. This also applies to magical and alchemical consumables, such as Alchemy formulae and Herbalism concoctions.

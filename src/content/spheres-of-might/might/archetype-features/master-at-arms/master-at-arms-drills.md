@@ -7,6 +7,7 @@ replaces:
   - blacksmith-maintenance
 tags:
   - extraordinary
+summary: "Trains you and 1 + practitioner modifier allies during an 8-hour rest for 24-hour scaling combat, save, speed, AoO, condition, or BAB drills."
 ---
 
 Starting at 1st level, the master-at-arms learns to perform and instruct his allies through training drills. Whenever the party has at least 8 consecutive hours of rest time (or the equivalent of 8 hour's rest, such as 2 hour's rest with a ring of sustenance or similar ability), the master-at-arms can set aside a small period of time to perform these drills without interfering with his normal rest to give him and a number of allies equal to 1 + his practitioner modifier (minimum 1) one of the following benefits for 24 hours, or until their next 8 hour or longer rest, whichever comes first. The master-at-arms may select a different drill for each ally to be affected.

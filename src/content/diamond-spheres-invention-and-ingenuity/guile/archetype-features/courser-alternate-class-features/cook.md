@@ -7,6 +7,7 @@ isAlternateClassFeature: true
 replaces:
   - harrying-assault
   - deadly-assault
+summary: "Add an iron chef entree and flavor to forage meals, scaling at 10th and 16th levels, and take chef's insights instead of courser ventures."
 ---
 
 The courser can add a single entree and a flavor to a meal that they create using the forage class feature (this entree and flavor function as per the recipes class feature from the iron chef blacksmith archetype). The added entree and flavor lasts for the duration of the courser's prepared meal (as opposed to the normal duration of the recipes ability).

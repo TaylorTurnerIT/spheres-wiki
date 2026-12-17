@@ -3,6 +3,7 @@ id: combat-engineer-discoveries
 name: Discoveries
 level: 1
 tags: []
+summary: "Adds four combat engineer discoveries enabling ward, darkness, and light devices or reducing multi-cost device modifications by 1."
 ---
 
 The combat engineer gains exclusive access to the following discoveries:

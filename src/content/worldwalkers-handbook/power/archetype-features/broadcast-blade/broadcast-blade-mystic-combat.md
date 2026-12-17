@@ -4,6 +4,7 @@ name: "Mystic Combat"
 archetypeId: "broadcast-blade"
 level: 1
 tags: []
+summary: "Provides six exclusive mystic combats enhancing Pouncing Teleport, shield AC sharing, dodge AC, excluded squares, Spatial Reach, and dual-shape broadcasts."
 ---
 
 These unique mystic combats are only available to the broadcast blade.

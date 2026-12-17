@@ -4,6 +4,7 @@ name: Veilweaver
 archetypeId: sphere-daevic
 level: 1
 tags: []
+summary: "Gain the Veilweaving sphere and Daevic's Tradition as bonus talents at 1st level, using class level as caster level for Veilweaving sphere effects."
 ---
 
 At 1st level, the sphere daevic gains the Veilweaving sphere and the Daevic's Tradition advanced talent as bonus talents. If they already have either of these talents, they may select a Veilweaving talent of their choice to replace either duplicate.

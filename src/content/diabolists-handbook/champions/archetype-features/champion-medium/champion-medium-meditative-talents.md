@@ -3,6 +3,7 @@ id: champion-medium-meditative-talents
 name: Meditative Talents
 level: 1
 tags: []
+summary: "Gain a magic or combat talent (plus skill talents per addendum) at every odd level, swapping all meditative talents when channeling a spirit."
 ---
 
 A champion medium gains a magic or combat talent at every odd level. However, unlike most talents, a champion medium is able to change these particular talents whenever they channel a spirit. Whenever the champion medium channels a spirit, they may change any and all of the meditative talents, losing the previous ones and gaining new spheres and new talents in their place.

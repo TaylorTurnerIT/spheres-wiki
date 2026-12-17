@@ -7,6 +7,7 @@ replaces:
   - pf1e-stunning-fist
   - pf1e-ki-power
 tags: []
+summary: "Gain Body Control (1 ki for extra control talent in meditate), plus while meditating gain Fort/Will stalwart at 6th and scaling DR at 10th (1 ki swift doubles)."
 ---
 
 The adamant disciple gains the Body Control sphere as a bonus sphere at 1st level. Whenever the adamant disciple adopts its meditate approach, he may spend 1 ki point to add an additional (control) talent to the meditate approach.

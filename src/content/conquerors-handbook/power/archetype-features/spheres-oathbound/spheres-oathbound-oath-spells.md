@@ -14,6 +14,7 @@ replaces:
 alters:
   - pf1e-cruelty
 tags: []
+summary: "Add oath spells per spell level (or 1 magic talent at 3rd level and every 8 levels for spherecasters) and gain Invader, Last Bastion, or Destroyer oath features."
 ---
 
 An oathbound's oath influences what magic she can perform. An oathbound adds one spell to their spell list at each spell level she can cast (including spell levels for which she would only gain spells per day if her Charisma were high enough to grant bonus spells of that level). Her oath determines what spell is added to the spell list. If the oathbound has multiple oaths, the spells from each oath are added to her spell list.

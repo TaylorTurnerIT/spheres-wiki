@@ -6,6 +6,7 @@ tags: []
 replaces:
   - bravo-adamant-astonishment
   - bravo-confounding-strike
+summary: "Adopt a swift-action approach adding 1d4 to physical checks, escalating through 3 stages (3rd at 7th) for speed, attack/damage, and dodge recovery; fatigues after."
 ---
 
 The daredevil always lives in the moment, and what better moment to live in than the one that may be their last?

@@ -7,6 +7,7 @@ level: 1
 replaces:
   - "pf1e-judgment"
 tags: []
+summary: "As a swift action 1/day (to 7/day at 19th), cast a self-only aegis (-1 SP), consecration, or enhance at class CL for 1 minute, replacing judgment."
 ---
 
 The shield of the gods can use sphere abilities to protect and enhance herself. As a swift action, she may use any (aegis) talent of the Protection sphere, any (consecration) talent of the Fate sphere, or any (enhance) talent from the Enhancement sphere that can be cast on a creature on herself and that has a duration greater than instantaneous. She can not include other creatures in this casting. She may use a talent she does not possess in this casting, provided she has all the prerequisites and she possesses the base sphere.

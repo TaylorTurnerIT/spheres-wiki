@@ -3,6 +3,7 @@ id: "nanocyte-array-improvements"
 name: "Array Improvements"
 level: 3
 tags: ["extraordinary"]
+summary: "Select one cloud and one sheath array improvement at 3rd level and every 2 levels thereafter, swappable on level-up."
 ---
 
 At 3rd level and every 2 levels thereafter, the nanocyte selects an array improvement for both her cloud array and her sheath array. She may change which improvements she has selected for each array each time she gains a level.

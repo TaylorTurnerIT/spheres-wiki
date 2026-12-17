@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - fey-adept-shadowstuff
+summary: "Add 1d6 to checks as a free action for 1 shadow point (0 for trained Bluff/Knowledge/Stealth) or 2 points for attacks and immediate-action saves."
 ---
 
 A solipsist is keenly aware of the abstract state of reality and may connect to the strange and terrible truths underlying the nature of the cosmos or even momentarily alter them to suit her self perception. A solipsist has the ability to augment skill checks and ability checks through her understanding of the lie we call reality.

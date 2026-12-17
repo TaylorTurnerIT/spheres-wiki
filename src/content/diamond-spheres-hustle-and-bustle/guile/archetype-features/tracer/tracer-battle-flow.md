@@ -5,6 +5,7 @@ level: 4
 tags: []
 replaces:
   - bravo-spontaneous-technique
+summary: "Use dodge pool at double cost while impaired at 4th level, gain evasion at 8th, spend stunts to dodge unaware at 14th, and ignore fatigue at 18th."
 ---
 
 At 4th level, the tracer retains access to his dodge pool while fatigued, exhausted, or losing his Dexterity bonus to AC, but doing so requires him to spend twice as much from his dodge pool (for example, to get a 20% miss chance, he would have to spend 40% from his dodge pool).

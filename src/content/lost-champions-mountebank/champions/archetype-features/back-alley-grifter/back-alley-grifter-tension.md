@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - mountebank-thiefs-mark
+summary: "Gain tension and tension techniques using casting modifier instead of Constitution, adding Disorientating Fist (1 tension) and Veiled Follow-Up (3 tension)."
 ---
 
 The back alley grifter gains the tension and tension technique class features, using her casting modifier in place of her Constitution modifier (if it would be different) when determining the amount of tension she can possess and the effects of her tension techniques.

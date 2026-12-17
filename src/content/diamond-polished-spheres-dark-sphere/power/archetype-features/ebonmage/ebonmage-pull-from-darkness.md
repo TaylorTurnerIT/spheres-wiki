@@ -5,6 +5,7 @@ level: 1
 tags: ["supernatural"]
 alters:
   - thaumaturge-invocations
+summary: "At 1st level, suffer backlash as a free action to regain 1 invocation use, and replace lingering pain and empowered attack with sightless and ebon invocations."
 ---
 
 *The ebonmage's magics reach into and beyond the void, channeling its power into absolute darkness.*

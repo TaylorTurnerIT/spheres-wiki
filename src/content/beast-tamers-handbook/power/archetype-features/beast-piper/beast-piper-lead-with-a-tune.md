@@ -8,6 +8,7 @@ replaces:
   - pf1e-lore-master
 tags:
   - supernatural
+summary: "Inflict a -1 save penalty (-1 per 5 levels) on tameable creatures against bardic performances, bypassing their immunities starting at 10th level."
 ---
 
 At 5th level, any creature the beast piper could tame with his Beastmastery sphere tame ability suffers a -1 penalty on saving throws made against the beast piper's bardic performances or bardic masterpieces. This penalty increases by -1 at 10th level and every 5 levels thereafter.

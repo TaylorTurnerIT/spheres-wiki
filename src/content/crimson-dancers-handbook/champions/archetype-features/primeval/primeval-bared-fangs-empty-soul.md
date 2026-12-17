@@ -5,6 +5,7 @@ tags: []
 level: 1
 replaces:
   - crimson-dancer-autocautery
+summary: "Gain a 1d8 bite attack, spend 1 vitae to convert bite damage to negative energy, and permanently heal from negative energy instead of positive."
 ---
 
 The primeval learns to utilize her natural savagery in ways blades and bows could never achieve. At 1st level, the primeval gains a primary bite attack that deals 1d8 damage. If the primeval already has a bite attack, or gains one from another source, she instead increases the damage of their bite attack to 1d10 if it would otherwise be lower.

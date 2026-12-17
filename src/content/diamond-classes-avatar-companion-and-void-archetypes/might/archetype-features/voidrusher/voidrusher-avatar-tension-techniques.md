@@ -6,6 +6,7 @@ tags:
   - supernatural
 alters:
   - striker-tension-techniques
+summary: "Gain Minor Breach (spend 2x umbral tension as a special attack action) and Umbral Stalk (2 tension swift attack at -2), replacing rapid pummel."
 ---
 
 The voidrusher gains the following tension techniques:

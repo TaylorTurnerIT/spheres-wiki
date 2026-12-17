@@ -7,6 +7,7 @@ replaces:
   - "armorist-armor-training-ex"
   - "armorist-arsenal-trick"
 tags: ["supernatural"]
+summary: "At 3rd level, gain Weather (Localized Weather) and a shroud talent, spending 1 SP (free) to shroud impaled foes, replacing armor training and 4th-level trick."
 ---
 
 At 3rd level, the vajrahasta gains the Weather sphere and one (shroud) talent, as well as the Localized Weather drawback. This drawback does not grant an additional talent and may be bought off as normal. If she already possesses the Weather sphere, then she gains a (shroud) talent with no drawback. If she possesses a (shroud) talent she may instead choose any talent from the Weather sphere instead.

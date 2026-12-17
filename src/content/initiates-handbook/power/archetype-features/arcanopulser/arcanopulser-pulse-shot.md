@@ -8,6 +8,7 @@ replaces:
   - elementalist-combat-feat
 tags:
   - supernatural
+summary: "Create 1d6 (+1 per 4 levels) melee or 30-ft ranged light pulse shots; at 4th spend 1 SP (swift) for melee touch and ranged CAM damage (ranged touch at 10th)."
 ---
 
 At 1st level, an arcanopulser develops a weapon uniquely crafted from his own mastery over magic. He can create orbs of magical energy that can be slung at an enemy, or used to strike an enemy to deal damage. A pulse shot can be a melee or ranged weapon, requiring the target to either be in reach, or can be made as a ranged attack with a range increment of 30 feet. A pulse shot deals 1d6 points of bludgeoning damage, +1 additional damage per four arcanopulser levels, and uses the arcanopulser's casting ability modifier rather than his Strength modifier determining damage made with melee pulse shots. Pulse shots only materialize when making attacks, if the arcanopulser is not making an attack with a pulse shot, his hands are considered free unless he is otherwise holding an item.

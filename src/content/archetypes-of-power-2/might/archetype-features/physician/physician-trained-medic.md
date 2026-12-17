@@ -8,6 +8,7 @@ replaces:
   - pf1e-mutagen
 tags:
   - extraordinary
+summary: "Gain Alchemy (formulae), Salve, and Panacea at 1st level plus class level to non-formula/toxin Craft (alchemy), replacing poison use and mutagen."
 ---
 
 The physician gains the (formulae) package of the Alchemy sphere, in addition to the Panacea (formulae) talent as bonus talents at 1st level. The physician must choose the Salve (formulae) talent as part of the free (formulae) talent he gains as part of gaining the (formulae) package.

@@ -9,6 +9,7 @@ alters:
 classOverrides:
   alignment: Populist
   classSkills: Knowledge (local) is always a class skill instead of Knowledge (nobility).
+summary: "Become populist at 1st level, replace Knowledge (nobility) with Knowledge (local) as a class skill and DC base, and use revolution modifier instead of nobility."
 ---
 
 At 1st level, the kingking's alignment becomes populist (see Alignment Axis: Monarchism vs. Populism later in this book).

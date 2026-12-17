@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - pf1e-spells
+summary: "Gain a Trained operative skill sphere and talent progression, replacing the class's normal spells feature."
 ---
 
 The arbiter is a Trained operative, gaining skill spheres and talents as described in Using Spheres of Guile.

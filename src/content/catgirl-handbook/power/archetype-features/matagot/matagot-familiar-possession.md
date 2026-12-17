@@ -7,6 +7,7 @@ alters:
   - wraith-possession-su
 tags:
   - supernatural
+summary: "Standard action at 2nd level bonds an adjacent master without merging, letting you borrow their AC/Reflex via immediate action or use their abilities."
 ---
 
 At 2nd level, as a standard action, the matagot may attempt to establish a familiar's bond with an adjacent creature as a standard action, possessing that creature and designating them as their "master". This is a mind-affecting compulsion effect and functions as the wraith's possession class feature, except as otherwise noted.

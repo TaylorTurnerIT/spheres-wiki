@@ -6,6 +6,7 @@ level: 4
 replaces:
   - "pf1e-bonus-feat"
 tags: []
+summary: "Gain a second lesser heroic aura, retrain the first, and refresh all active aura durations whenever achieving greatness."
 ---
 
 At 4th level, the war hero gains a second lesser heroic aura, and chooses a totem for that aura following the same restrictions as the aura gained at 1st level. He may also retrain the totem chosen at 1st level.

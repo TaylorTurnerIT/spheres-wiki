@@ -5,6 +5,7 @@ level: 20
 tags: ["extraordinary"]
 replaces:
   - master-courser
+summary: "Prepare meals in 1 minute at 20th level and spend 1 day crafting ambrosia (max operative mod) granting 1-hour condition immunities and regeneration 10."
 ---
 
 At 20th level, the gourmand becomes a paragon of food preparation. The gourmand can prepare a meal within 1 minute, and halves the required time to prepare other additions to their meals (such as a dessert).

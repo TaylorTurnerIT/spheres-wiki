@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-vigilante-specialization
+summary: "Choose construct, undead, aligned outsider, elemental, plant, or dragon at 1st level to gain scaling type traits, DR, speeds, natural armor, or saves in vigilante form."
 ---
 
 A possessed chooses one of the following forms at 1st level—undead, aligned outsider, elemental, plant, dragon, or construct. While in his vigilante form, he gains the following benefits:

@@ -5,6 +5,7 @@ level: 1
 tags: []
 classOverrides:
   alignment: Any good
+summary: "Use Charisma as casting ability modifier and maintain good alignment or lose luminous smite, lay on hands, and channel energy."
 ---
 
 A warrior of holy light uses Charisma as his casting ability modifier.

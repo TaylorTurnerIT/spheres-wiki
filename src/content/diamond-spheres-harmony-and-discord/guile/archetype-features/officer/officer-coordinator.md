@@ -5,6 +5,7 @@ level: 1
 tags: []
 replaces:
   - envoy-dispiriting-words
+summary: "Gain advisor coordinate synergy and synchronized tactics at 1st level, harmonic interplay at 14th, and +50% temp HP plus +2 morale at 17th."
 ---
 
 At 1st level, the officer gains the coordinate synergy and synchronized tactics abilities (as per the advisor class features), using his envoy level as his advisor level for determining its effects.

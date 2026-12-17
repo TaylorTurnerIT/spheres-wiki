@@ -6,6 +6,7 @@ level: 1
 alters:
   - "thaumaturge-invocations"
 tags: []
+summary: "Gain Strength of Will (immediate Will reroll, replaces meditation) and Power of Fear (shaken via Light/Creation, replaces lingering pain)."
 ---
 
 The knight of willpower gains the following invocations, each of which replaces an existing invocation.

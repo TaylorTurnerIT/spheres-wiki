@@ -4,6 +4,7 @@ name: Aristarch's Flairs
 archetypeId: aristarch
 level: 1
 tags: []
+summary: "Gain access to Dismissing Words (level 11, Will negates) to banish or drive off controlled creatures and Resounding Words (level 5) for delayed half damage."
 ---
 
 The aristarch gains a number of flairs that are unique to the aristarch archetype.

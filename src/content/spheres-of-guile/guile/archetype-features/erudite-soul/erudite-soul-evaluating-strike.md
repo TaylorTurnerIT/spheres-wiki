@@ -9,6 +9,7 @@ alters:
   - pf1e-replaced-by-other-archetypes
 tags:
   - extraordinary
+summary: "Replace style strike options with eight evaluating strikes granting new saves, forced movement, sickening, swift analysis, or attack bonuses."
 ---
 
 The erudite soul's list of style strike options are replaced with the following evaluating strike options.

@@ -6,6 +6,7 @@ level: 2
 replaces:
   - "soul-weaver-blessingblight"
 tags: []
+summary: "Learn an iatrogen at 2nd level and every 4 levels, powered by channel energy, forcing a Fortitude save or dropping targets with 3 active iatrogens to -1 hp."
 ---
 
 At 2nd level, and every 4 additional levels thereafter (6th, 10th, 14th, etc.), the pharmakon gains an iatrogen of her choice. An iatrogen is an effect similar to a useage of the Affliction talent, but is much more potent and powerful.

@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - envoy-dispiriting-words
+summary: "Transfer confident presence temporary HP to an ally as a swift action at 4th level for 1 minute, granting one of eight scaling assurances."
 ---
 
 At 4th level, the luminary can spend a swift action and choose an allied creature within the area of his confident presence. The luminary expends any amount of temporary hit points from his confident presence ability, granting the ally an equal amount of temporary hit points that last for 1 minute.

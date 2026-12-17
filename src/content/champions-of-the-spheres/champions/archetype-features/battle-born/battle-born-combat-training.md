@@ -9,6 +9,7 @@ replaces:
 alters:
   - prodigy-casting
 tags: []
+summary: "Become an Expert combatant using Intelligence, Wisdom, or Charisma, losing casting and spell pool while keeping MSB scaling for reflect spell."
 ---
 
 A battle-born may combine combat spheres and talents to create powerful martial techniques. Battle-born are considered Expert combatants. When they gain their first level in the battle-born archetype, battle-born may choose either Charisma, Intelligence or Wisdom as their practitioner modifier.

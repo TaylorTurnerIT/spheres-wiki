@@ -6,6 +6,7 @@ level: 1
 alters:
   - pf1e-animal-companion
 tags: []
+summary: "Changes the animal companion's type to magical beast (augmented animal) while still counting as an animal for effects and prerequisites."
 ---
 
 The pellucid hunter's animal companion has a crystalline appearance and quality, usually due to being suffused with energies from the Plane of Earth or an earth spirit. The companion's type changes to magical beast (augmented animal), but also counts as an animal (not a magical beast) for the purposes of determining all effects, prerequisites, and so on.

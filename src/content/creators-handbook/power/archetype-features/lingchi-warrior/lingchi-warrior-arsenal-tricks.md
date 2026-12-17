@@ -4,6 +4,7 @@ name: "Arsenal Tricks"
 archetypeId: "lingchi-warrior"
 level: 1
 tags: ["supernatural"]
+summary: "Grants access to ten unique arsenal tricks to animate weapons, move or patrol the arena, boost enhancement bonuses, or spend SP for arena bursts."
 ---
 
 An lingchi warrior gains access to the following arsenal tricks. She cannot select any arsenal trick more than once.

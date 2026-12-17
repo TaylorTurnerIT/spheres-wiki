@@ -5,6 +5,7 @@ level: 5
 tags: []
 alters:
   - blacksmith-artisan-savant
+summary: "At 5th level, maintain a tailored technician invention improvement on an ally's worn gear daily, replacing Craft Magic Arms and Armor."
 ---
 
 At 5th level, the techsmith can perform the following maintenance:

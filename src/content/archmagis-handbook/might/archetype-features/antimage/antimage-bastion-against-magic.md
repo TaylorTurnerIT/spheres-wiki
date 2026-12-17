@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - pf1e-aura-of-courage-or-aura-of-cowardice
+summary: "At 3rd level, gain scaling SR (magic immunity at 19th) while holding nullmagic, losing 1 point per negated non-smote spell, replacing aura of courage/cowardice."
 ---
 
 At 3rd level, as long as the antimage has at least 1 point of nullmagic within her nullmagic pool, she gains spell resistance equal to 6 + her antimage level. Every time this spell resistance successfully negates a spell effect, she loses 1 point of nullmagic unless the effect originated from a creature who is affected by the antimage's smite magic.

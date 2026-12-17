@@ -3,6 +3,7 @@ id: "ringmaster-actor-training"
 name: "Actor Training"
 level: 1
 tags: []
+summary: "Gain exclusive actor trainings for a wizard familiar (half level) or cavalier greater and master tactician at 10th level."
 ---
 
 The ringmaster gains exclusive access to the following custom actor trainings:

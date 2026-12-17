@@ -3,6 +3,7 @@ id: "awakener-prowess"
 name: "Prowess"
 level: 1
 tags: []
+summary: "Unlock three exclusive awakener prowesses: bonus (form) talents for weapon spirits, a telepathic sensory link, and move-action Intelligence skill retries."
 ---
 
 The following prowesses are available exclusively to awakeners.

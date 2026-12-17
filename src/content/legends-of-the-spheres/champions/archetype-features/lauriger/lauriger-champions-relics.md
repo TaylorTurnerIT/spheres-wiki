@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - pf1e-relics
+summary: "Allows combat or skill talents in relics and offers seven alternate relic progressions (Arenarius, Cluens, Crupellarius, Hieronica, Rudiarius, Togatarius, Veles)."
 ---
 
 For any of the lauriger's relics, they may select combat or skill talents in place of magic talents. In addition, the lauriger may select one of the following alternate options in place of the normal relic progression.

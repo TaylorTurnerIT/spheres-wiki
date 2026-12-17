@@ -7,6 +7,7 @@ replaces:
   - mastermind-spur-action
 tags:
   - extraordinary
+summary: "At 4th level, reveal a plan as an immediate action (free at 16th) to counter an enemy plan or strip circumstance and positioning bonuses, exposing vulnerability at 10th."
 ---
 
 At 4th level, a saboteur learns how to account for elaborate enemy plans. Whenever another creature that the saboteur is aware of reveals a plan, the saboteur may reveal a plan as an immediate action to try to negate the effect of the revealed plan. If the plan requires a skill check, the saboteur can attempt either an opposed skill check of the same type, an opposed Sense Motive check, or an opposed Knowledge check of the appropriate type for the creature. If no such check is involved, the saboteur attempts this check against a DC of 15 + the revealing creature's Hit Dice + the revealing creature's operative ability modifier. If the saboteur succeeds, the effects of the other creature's revealed plan are negated.

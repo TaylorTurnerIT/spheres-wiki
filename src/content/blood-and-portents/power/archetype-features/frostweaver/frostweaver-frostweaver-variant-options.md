@@ -3,6 +3,7 @@ id: "frostweaver-frostweaver-variant-options"
 name: "Frostweaver Variant Options"
 level: 1
 tags: []
+summary: "Convert frostweaver features, Nature package, descriptors, damage types, and spirits to air, earth, fire, metal, or plant themes."
 ---
 
 The frostweaver archetype is thematically keyed to cold. However, presented here are rules for creating variants of the frostweaver. Players may select from variations on Table: Frostweaver Alternate Options for thematically altered options of this archetype.

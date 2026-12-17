@@ -5,6 +5,7 @@ level: 5
 tags: []
 replaces:
   - advisor-collaborative-leverage
+summary: "Grant non-utility Performance talents via Orchestrator and raise synergized allies' effective ranks by 1 (up to operative modifier) for scenes."
 ---
 
 At 5th level, whenever the dramaturge uses the Orchestrator talent, he can grant non-utility Performance sphere talents when doing so.

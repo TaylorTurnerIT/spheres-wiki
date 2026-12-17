@@ -8,6 +8,7 @@ replaces:
   - shifter-endless-communication-ex
   - shifter-steal-language-su
   - shifter-wild-empathy-ex
+summary: "Grants +half level Stealth and Nightvision at 1st level, and allows hiding while observed within 10 feet of dim light or darkness at 10th."
 ---
 
 At 1st level the nocturnal predator gains a bonus to Stealth equal to 1/2 his class level and Nightvision as a bonus Bestial trait.

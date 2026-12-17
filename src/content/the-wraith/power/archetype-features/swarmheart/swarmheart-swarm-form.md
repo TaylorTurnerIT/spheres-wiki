@@ -6,6 +6,7 @@ level: 1
 replaces:
   - "wraith-wraith-form-su"
 tags: ["supernatural"]
+summary: "Shift as a move action (level + casting mod rounds/day) into a Tiny vermin swarm dealing 1d6 (+1d6/5 levels) + Con damage with distraction and scaling fortification."
 ---
 
 At 1st level, for a number of rounds per day equal to his class level plus his casting ability modifier, the swarmheart may divide himself into a swarm of vermin.

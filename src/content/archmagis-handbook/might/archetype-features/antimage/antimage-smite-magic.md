@@ -6,6 +6,7 @@ tags:
   - supernatural
 alters:
   - pf1e-smite-evil-or-smite-good
+summary: "Smite a recently seen caster 1/day (scaling) as a swift action (immediate for 1 nullmagic) for attack, spell AC, and level-capped CL damage, altering smite."
 ---
 
 Once per day, the antimage can bring swift retribution to those that would use magic. As a swift action (or as an immediate action by spending a point of nullmagic in response to a creature using a spell effect), the antimage chooses one creature she can see to smite. As long as the antimage has witnessed the target create a spell effect (not including through the use of magic items) within the last minute, the creature is successfully smote; if she has not, the smite is wasted with no effect.

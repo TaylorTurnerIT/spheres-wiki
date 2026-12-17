@@ -8,6 +8,7 @@ alters:
   - mastermind-deadly-expertise
 tags:
   - supernatural
+summary: "Replace expose vulnerability bonus damage with a -2 (-3 at 9th, -4 at 15th) save penalty, bypassing DR/resistance with your secret weakness."
 ---
 
 When the malfeasant uses expose vulnerability on a target, the next attack against the target does not deal increased damage. Instead, the malfeasant may apply a -2 penalty to a single saving throw that the target attempts against an ability of the mastermind or one of their allies within the next round. This penalty increases by 1 at 9th, and 15th levels. If a target fails a saving throw against an effect which the malfeasant applied this penalty to, the target is considered to have taken expose vulnerability damage.

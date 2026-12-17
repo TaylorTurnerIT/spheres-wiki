@@ -4,6 +4,7 @@ name: "Bound Spirits"
 archetypeId: "spirit-mender"
 level: 1
 tags: ["supernatural"]
+summary: "Summon up to 3 plus Wisdom modifier damage-immune spirits/day (1 min each), direct them as a move action, and expend for 10 scaling powers."
 ---
 
 The spirit mender attracts more powerful nature spirits who do her bidding. She may possess a number of spirits at once equal to 3 + her Wisdom modifier (minimum 1).

@@ -3,6 +3,7 @@ id: "pactmage-unspeakable-pact"
 name: "Unspeakable Pact"
 level: 2
 tags: []
+summary: "Unlock Unspeakable Pact invocations at 2nd, 6th, and 14th levels for enemy save penalties, triple-roll meditation, and Will-negated Wisdom damage."
 ---
 
 Your pact is with an alien or aberrant creature, such as an aboleth or qlippoth.

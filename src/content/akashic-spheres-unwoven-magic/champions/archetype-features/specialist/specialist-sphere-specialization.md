@@ -3,6 +3,7 @@ id: specialist-sphere-specialization
 name: Sphere Specialization
 level: 1
 tags: []
+summary: "Specialize in one combat or magic sphere at 1st level as a conscript or incanter, gaining bonus talents from that sphere at 3rd level and every 2 levels."
 ---
 
 At 1st level, the specialist chooses a single combat or magic sphere in which to specialize in. If the specialist also has the casting raveler archetype they cannot choose a combat sphere, and if they have the martial raveler archetype they cannot choose a magic sphere.

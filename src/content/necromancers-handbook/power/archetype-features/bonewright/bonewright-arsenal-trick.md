@@ -4,6 +4,7 @@ name: "Arsenal Trick"
 archetypeId: "bonewright"
 level: 1
 tags: []
+summary: "Unlock eight bonewright arsenal tricks (DC 10 + 1/2 level + casting mod) for battered, +3/+6 favored damage, marrow healing, or 1-SP Fort-save special attacks."
 ---
 
 A bonewright can choose any of the following arsenal tricks in addition to those normally available to the armorist. The saving throw for any arsenal trick is equal to 10 + 1/2 your class level + your casting ability modifier. All arsenal tricks presented here are supernatural abilities.

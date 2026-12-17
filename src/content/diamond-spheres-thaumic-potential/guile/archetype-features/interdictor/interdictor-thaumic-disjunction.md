@@ -7,6 +7,7 @@ replaces:
   - conduit-manifold-evocation
   - conduit-metamagic-marvel
   - conduit-quick-evocation
+summary: "Augments unravel arcana vs targets with 2+ hacks: spend an immediate action on shatter to suppress magic or splash damage, or extend half of ward's reduction."
 ---
 
 At 6th level, the interdictor gains unique ways of altering their unravel arcana abilities whenever the target of such an ability is being affected by at least two (hack) talents originating from the interdictor. The interdictor can only apply one of the following disjunctions to a use of unravel arcana.

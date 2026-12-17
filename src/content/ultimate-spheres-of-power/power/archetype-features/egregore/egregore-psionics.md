@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - symbiat-psionics-su
+summary: "Alter psionics with ally-triggered damage and auto-crits (1st), immediate charms (6th), group Will bonuses (11th), and mind-inhabiting protection (16th)."
 ---
 
 The egregore's psionics work differently, on a more purely mental level.

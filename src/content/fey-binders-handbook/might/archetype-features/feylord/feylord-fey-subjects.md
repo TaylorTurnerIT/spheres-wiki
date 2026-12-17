@@ -5,6 +5,7 @@ archetypeId: feylord
 level: 7
 tags:
   - spell-like
+summary: "Call fey subjects at 7th level—fairy guide, gremlin plague, gremlin sappers, or menehune builders—for 5-day aid or kingdom bonuses."
 ---
 
 At 7th level, when selecting a logistics specialty, instead of drawing on a network of past connections, the feylord can call his former subjects. If using options for the kingdom building rules found in Ultimate Campaign, only one fey subject option may be used in each kingdom turn.

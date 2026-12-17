@@ -8,6 +8,7 @@ replaces:
   - pf1e-surge-bond
   - pf1e-improved-surge-bond
   - pf1e-perfect-surge
+summary: "Choose Conflict, Decadence, Desolation, or Schism at 1st level for custom proficiencies or tricks, ruin surge penalties, and a 20th-level capstone."
 ---
 
 At 1st level, each stellar echo comes to embody a unique facet of a civilization's self-destruction, drawing power from a specific pattern of ruin.

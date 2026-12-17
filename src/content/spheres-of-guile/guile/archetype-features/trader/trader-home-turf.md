@@ -5,6 +5,7 @@ archetypeId: trader
 level: 3
 tags:
   - extraordinary
+summary: "Gain favored terrain at 3rd, 8th, and 15th levels and apply it to professional interest locations or recalled subjects after 1 minute."
 ---
 
 A trader thoroughly knows the area where she practices her trade, buys goods, or sells what she's collected. At 3rd level, she chooses one favored terrain as the ranger class feature. If she has any abilities (such as a savvy method) that refer to a location subject of her professional interest, it applies to her favored terrain (and uses the favored terrain bonus if a bonus is called for).

@@ -3,6 +3,7 @@ id: power-princess-magical-girl-powers
 name: Magical Girl Powers
 level: 1
 tags: []
+summary: "Modifies five selectable magical girl powers: Arcane Tension (1 SP swift), Potent Arcanum, Selective Recall, Signature Spell, and Spellstrike."
 ---
 
 The following magical girl powers behave differently when taken by a power princess

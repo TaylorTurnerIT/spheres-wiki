@@ -4,6 +4,7 @@ name: "Discoveries"
 archetypeId: "combat-engineer"
 level: 1
 tags: []
+summary: "Adds four combat engineer discoveries enabling ward, darkness, and light devices or reducing multi-cost device modifications by 1."
 ---
 
 The following discoveries are available to combat engineers:

@@ -6,6 +6,7 @@ tags: []
 replaces:
   - advisor-undermine-strategy
   - advisor-capitalize
+summary: "At 3rd level, build an in-combat strategy pool (max operative mod, +1/4 levels after 3rd) from ally actions to spend on off-turn buffs, synergy, and rerolls."
 ---
 
 The captain uses his allies' tactics as inspiration for his known. At 3rd level, the captain gains a strategy pool–he begins the day with his strategy pool empty, but it can contain an amount of strategy points equal to his operative modifier (minimum 1). Once the captain spends 1 minute or longer outside of combat, his pool empties.

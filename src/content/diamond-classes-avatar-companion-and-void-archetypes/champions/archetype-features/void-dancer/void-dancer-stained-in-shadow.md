@@ -6,6 +6,7 @@ tags: ["extraordinary"]
 replaces:
   - prodigy-greater-reflect-spell
   - prodigy-reflect-spell
+summary: "At 7th level, your avatar's natural attacks deal bonus damage equal to 1/2 class level, and increase their critical multiplier by 1x at 16th level."
 ---
 
 At 7th level, the void dancer's avatar's natural attacks deal additional damage equal to half the void dancer's level.

@@ -6,6 +6,7 @@ tags:
   - supernatural
 replaces:
   - mageknight-magic-talents
+summary: "Spend 1 minute to ward up to two allies for 24h and intercept attackers as an immediate action to penalize attacks by casting modifier, replacing 1st-level talent."
 ---
 
 The wardmage may create a mystical connection between herself and up two allies called a mystic ward. It takes one minute to create or change this connection, during which the wardmage must touch the target. A mystic ward lasts 24 hours.

@@ -7,6 +7,7 @@ replaces:
   - pf1e-divine-bond
   - pf1e-fiendish-boon
 tags: []
+summary: "Choose either a 10 min/level Outsider Body shapeshift form or a Bound Creature incarnation ally with Planar Creature, gaining bonus sphere talents from 8th level."
 ---
 
 At 5th level, the champion of the cause manifests a unique divine bond with her deity, taking one of two forms. Once the form is chosen, it cannot be changed.

@@ -7,6 +7,7 @@ tags:
 replaces:
   - pf1e-pooled-knowledge
   - pf1e-master-strategist
+summary: "Swift action at 14th level spends a strategy use to share might of empire talents with collective allies (all at 20th), replacing pooled knowledge."
 ---
 
 At 14th level, the imperator can spend a use of strategy as a swift action to grant any of his talents gained from might of empire to an ally within his collective. This effect lasts for a number of rounds equal to the imperator's casting ability modifier. An ally must possess spellcasting abilities in order to utilize magic talents gained from this ability.

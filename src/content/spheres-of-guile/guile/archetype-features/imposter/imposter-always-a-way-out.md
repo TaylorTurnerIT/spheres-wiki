@@ -7,6 +7,7 @@ replaces:
   - agent-devastating-disclosure
 tags:
   - extraordinary
+summary: "Rolls twice on Escape Artist and movement-restricting saves at 10th level, and escapes in a swift/free action or half time."
 ---
 
 At 10th level, the imposter can roll twice on any Escape Artist checks to break free from a grapple, pin, binding or similar restraint, in addition to any saving throws against effects that restrict movement or actions (such as the staggered and paralyzed conditions, the slow and web spells, etc.), taking the highest result.

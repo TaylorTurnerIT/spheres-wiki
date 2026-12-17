@@ -7,6 +7,7 @@ replaces:
   - wraith-greater-possession
 tags:
   - supernatural
+summary: "Grants master languages and improved evasion (10th), immediate save deflection (16th), and 1-SP post-bond Suggestion (12th) or Will disadvantage (18th)."
 ---
 
 The matagot is able to more seamlessly assume its role as its possessed master's familiar and is able to manipulate this connection more easily. At 10th level, while the matagot is possessing another creature with its familiar possession ability, the matagot gains the ability to speak any language their master knows and improved evasion, as the ranger class feature.

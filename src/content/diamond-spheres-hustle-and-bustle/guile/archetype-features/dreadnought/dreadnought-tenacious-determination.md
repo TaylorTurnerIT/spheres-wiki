@@ -6,6 +6,7 @@ tags: []
 alters:
   - bravo-quicksilver-celerity
   - bravo-cunning-celerity
+summary: "Replace dodge pool with an endurance pool; expend an AoO to accept a hit or forgo a damaging save and roll d% (50% + spent pool) to halve or quarter damage."
 ---
 
 *Instead of moving away from attacks, the dreadnought bears the brunt of it.*

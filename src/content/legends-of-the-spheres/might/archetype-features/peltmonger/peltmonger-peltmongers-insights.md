@@ -4,6 +4,7 @@ name: Peltmonger's Insights
 archetypeId: peltmonger
 level: 1
 tags: []
+summary: "Unlocks Preferred Medium for scaling ranger favored enemy (repeatable every 6 levels) and Roguish Knack for sneak-attack-affecting rogue talents."
 ---
 
 The peltmonger gains exclusive access to the following smithing insights.

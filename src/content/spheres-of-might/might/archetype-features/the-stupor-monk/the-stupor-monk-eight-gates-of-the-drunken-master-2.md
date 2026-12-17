@@ -4,6 +4,7 @@ name: Eight Gates of the Drunken Master
 archetypeId: the-stupor-monk
 level: 1
 tags: []
+summary: "Detail drunkenness stages -1 through 8, trading Dexterity, Perception, and fumble risks for Wisdom morale bonuses, auras, and extra actions."
 ---
 
 The following are the stages related to this class feature:

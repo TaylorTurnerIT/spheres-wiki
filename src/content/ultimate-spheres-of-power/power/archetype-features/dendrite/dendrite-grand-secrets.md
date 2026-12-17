@@ -5,6 +5,7 @@ level: 1
 tags: []
 alters:
   - hedgewitch-grand-secrets
+summary: "Restricts grand secrets to five nature/poison options plus Ancient Echoes, which reduces peer into the past to 1 minute and adds level to Knowledge."
 ---
 
 The dendrite may select any of the following as grand secrets: Venum Immunity, Wild Vitality, Animal Herald, Instant Poison, Miracle Man. In addition, they may select the following new grand secret:

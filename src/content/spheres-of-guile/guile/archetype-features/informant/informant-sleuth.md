@@ -6,6 +6,7 @@ level: 1
 alters:
   - pf1e-vigilante-specialization
 tags: []
+summary: "Offers a specialization with inspiration (free on 4 skills), investigator talents in place of vigilante ones, discerning strike (level -3), and a conspiracy."
 ---
 
 The informant has a keen eye for details, especially if said details were not meant for him to know. When the informant chooses a vigilante specialization, he may choose the sleuth specialization instead:

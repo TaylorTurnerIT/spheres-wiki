@@ -6,6 +6,7 @@ level: 1
 alters:
   - "symbiat-psionics-su"
 tags: ["supernatural"]
+summary: "Replace standard symbiat psionics with ten time-and-space effects, from rapid teleportation and save boosts to temporal accord and improved haste."
 ---
 
 The chronomancer's powers are fundamentally different than those of most symbiats. The chronomancer does not gain any of the psionic effects normally available to the symbiat, and instead gains access to the following psionic effects:

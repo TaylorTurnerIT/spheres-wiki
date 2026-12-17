@@ -3,6 +3,7 @@ id: "sablesavant-darkweave"
 name: "Darkweave"
 level: 20
 tags: ["supernatural"]
+summary: "At 20th level, gain regeneration 5 (fast healing 5 in bright light), crit/precision immunity, and free Empower, Persistent, Piercing, or Widen Spell in your gloom."
 ---
 
 The sablesavant's body has become fully steeped in the powers they wield. At 20th level, the sablesavant gains regeneration 5 (which is reduced to fast healing 5 while in bright light) and immunity to critical hits and precision damage (including sneak attack).

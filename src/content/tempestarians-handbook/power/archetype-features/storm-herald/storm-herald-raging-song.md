@@ -8,6 +8,7 @@ replaces:
   - "pf1e-song-of-strength"
   - "pf1e-song-of-the-fallen"
 tags: ["supernatural"]
+summary: "Gain three storm raging songs for speed, Reflex, and energy damage or weather control, replacing inspired rage, song of strength, and song of the fallen."
 ---
 
 A storm herald gains access to the following raging songs, allowing him to channel the storm through his music.

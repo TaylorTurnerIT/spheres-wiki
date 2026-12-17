@@ -5,6 +5,7 @@ level: 1
 tags: ["supernatural"]
 replaces:
   - technician-gadgets
+summary: "Treat technician levels as wizard levels for magic items and crafting, and recreate spellbook spells in your lab by paying gold and extended casting times."
 ---
 
 A mad scientist is considered an arcane magic user, and treats his technician levels as if they were wizard levels for the purpose of activating magic items such as wands, staves, and scrolls, as well as when meeting the prerequisites for item creation feats and when making magic items. This includes both access to spell lists as well as determining his effective 'caster level'. This does not, however, allow him to cast spells in a conventional fashion, nor increase his caster level if casting spells via another class. The mad scientist must decipher spells and meet a spell's prerequisites, just as a wizard must, in order to use a spell, copy a spell into a spellbook, etc.

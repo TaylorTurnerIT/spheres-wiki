@@ -6,6 +6,7 @@ level: 1
 alters:
   - "thaumaturge-forbidden-lore"
 tags: []
+summary: "Gain +50% forbidden lore CL on Creation/Light/Telekinesis (50% on others), or push for 30% backlash and -2 penalties, modifying forbidden lore."
 ---
 
 When using the forbidden lore class feature, the knight of willpower is particularly powerful with certain spheres at the cost of others. When using forbidden lore to strengthen an effect from the Creation, Light, or Telekinesis sphere, the increase to his caster level is 50% higher than normal. This increase does not affect the bonus granted by invocations. When using forbidden lore to strengthen the effect of any of the other spheres, the increase to his caster level is only 50% of the normal value.

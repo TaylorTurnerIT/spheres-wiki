@@ -3,6 +3,7 @@ id: "sphere-summoner-eidolon"
 name: "Eidolon"
 level: 1
 tags: []
+summary: "Gain Conjuration at full class CL and designate a Conjuration companion as your eidolon, retaining language, ward, summon, and rune traits."
 ---
 
 A sphere summoner gains the Conjuration sphere as a bonus sphere at 1st level, and uses his class level as his caster level for this sphere. This stacks normally with caster levels gained from other sources.

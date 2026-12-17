@@ -9,6 +9,7 @@ classOverrides:
     Knowledge (dungeoneering) (Int) as class skills. She also gains Sylvan as a
     bonus language known.
 tags: []
+summary: "Adds Bluff, Diplomacy, Knowledge (nobility), and Sylvan language while removing Heal and Knowledge (dungeoneering)."
 ---
 
 The master of the hunt gains Bluff (Cha), Diplomacy (Cha), and Knowledge (nobility) (Int) as class skills, but loses Heal (Wis) and Knowledge (dungeoneering) (Int) as class skills. She also gains Sylvan as a bonus language known.

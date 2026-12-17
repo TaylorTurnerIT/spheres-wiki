@@ -7,6 +7,7 @@ replaces:
   - reaper-reaper-techniques
 tags:
   - extraordinary
+summary: "Display a banner granting allies within 60 feet one of four scaling bonuses to crits/saves, CMD/attacks, flanking/charm saves, or speed/charges."
 ---
 
 At 2nd level, a hunt master chooses a banner with which to bolster their allies. As long as the hunt master's banner is clearly visible, all allies within 60 feet receive a bonus depending on which banner the hunt master chooses to fly. The banner must be at least Small or larger and must be carried or displayed by the hunt master or an animal companion to function.

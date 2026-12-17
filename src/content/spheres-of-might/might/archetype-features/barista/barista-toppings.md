@@ -4,6 +4,7 @@ name: Toppings
 archetypeId: barista
 level: 1
 tags: []
+summary: "Defines five optional brew toppings unlocked at 8th level that grant AC, energy resistance, speed, or terrain benefits while suffering a crash."
 ---
 
 Toppings provide a benefit while the drinker is suffering from a crash.

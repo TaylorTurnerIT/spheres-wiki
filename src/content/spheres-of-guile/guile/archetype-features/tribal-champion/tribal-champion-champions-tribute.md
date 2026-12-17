@@ -8,6 +8,7 @@ replaces:
   - pf1e-improved-uncanny-dodge
 tags:
   - extraordinary
+summary: "Grants Faction (retainer) at 2nd level with combat-willing non-hostile retainers and negates flanking, blindness, and unseen attacker bonuses within 10 feet at 5th."
 ---
 
 A tribal champion commands influence to be invoked in times of trouble. The champion gains the Faction sphere as a bonus sphere at 2nd level, selecting the (retainer) package.

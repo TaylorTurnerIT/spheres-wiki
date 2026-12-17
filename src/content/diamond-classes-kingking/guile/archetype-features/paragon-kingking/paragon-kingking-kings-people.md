@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - kingking-kings-realm
+summary: "Apply all kingking realm abilities and kingdom hex benefits to a unified race, nationality, or people rather than a contiguous territory."
 ---
 
 Instead of a unified realm, the paragon has recognized rule and control of a unified race, nationality, or people. This may be as broad as "king of the dwarves" or "king of the elves", "lord of the desert folk", or even as specific as "god-supreme of the beggars". Whenever a kingking ability would refer to their realm, it instead applies to the paragon's people– the paragon's people includes the spaces, places, lands, and buildings controlled and operated by the paragon's people (subject to GM discretion).

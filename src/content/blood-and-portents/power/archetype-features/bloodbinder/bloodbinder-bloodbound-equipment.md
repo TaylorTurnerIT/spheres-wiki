@@ -10,6 +10,7 @@ alters:
   - armorist-summon-equipment-su
   - armorist-bound-equipment-su
 tags: []
+summary: "Summon equipment only via Gory Armaments (no armor/shields or ally summons), spending 1 SP for summoned weapons or 0 SP for bound weapons."
 ---
 
 The bloodbinder does not gain the ability to summon equipment without using the Gory Armaments talent, cannot summon equipment for other creatures, and cannot use summon equipment to create armor or shields. The bloodbinder must spend a spell point when creating a weapon with Gory Armaments to treat it as summoned equipment for the purposes of armorist class features, use her summon equipment enhancement bonus instead of the enhancement bonus granted by Gory Armaments, and trade the summon equipment enhancement bonus for special abilities as normal. The bloodbinder may only treat weapons she could create with summon equipment as summoned equipment when created with Gory Armaments (e.g. natural attacks cannot be created with summon equipment, and therefore can not be created with Gory Armaments and treated as one).

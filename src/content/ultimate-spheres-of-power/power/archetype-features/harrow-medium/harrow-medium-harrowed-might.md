@@ -7,6 +7,7 @@ alters:
   - pf1e-spirits
 tags:
   - supernatural
+summary: "Draw a harrow card when channeling a spirit to focus ability check bonuses and replace 6th-level intermediate bonuses by card alignment."
 ---
 
 When channeling a spirit, the harrow medium may draw a card from a complete harrow deck which you own. Any bonus to ability checks granted by your spirit bonus are replaced by equal bonuses to ability checks made with the ability score corresponding to the drawn card. In addition, starting at 6th level, the spirit's normal intermediate bonus is replaced with an intermediate bonus corresponding to the alignment of the drawn card.

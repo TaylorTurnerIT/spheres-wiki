@@ -7,6 +7,7 @@ level: 1
 alters:
   - elementalist-magic-talents
 tags: []
+summary: "Trade class-level magic talents for combat talents using your casting ability modifier as your practitioner modifier."
 ---
 
 Whenever an arcanopulser would gain a magic talent from his class levels (not the 2 bonus talents gained when first gaining the casting class feature), he may instead choose to gain a combat talent.

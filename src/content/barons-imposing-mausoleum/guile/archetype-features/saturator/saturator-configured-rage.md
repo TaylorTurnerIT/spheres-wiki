@@ -6,6 +6,7 @@ tags:
   - extraordinary
 alters:
   - pf1e-bloodrage
+summary: "Use operative modifier for bloodrage rounds/day and choose Controlled, Frenzied, or Unchained Bloodrage in place of standard bloodrage bonuses."
 ---
 
 At 1st level, the saturator may choose one of the following variant bloodrage options in place of the normal bonuses from bloodrage. Whatever variant is selected still counts as a bloodrage for the purposes of any spells, feats, and other effects. In addition, the saturator may use his operative ability modifier in place of his Constitution modifier for the purpose of determining his number of rounds of bloodrage per day.

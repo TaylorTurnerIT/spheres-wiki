@@ -7,6 +7,7 @@ replaces:
   - striker-improved-uncanny-dodge
   - striker-tension-boost
   - striker-uncanny-dodge
+summary: "Gain an improved firearm or integrated gun invention at 2nd level, selectable for upgrades in place of striker arts, and delay tension boost to 7th."
 ---
 
 At 2nd level, a black powder brawler gains either the improved firearm invention from the technician class and an improvement of her choice (this may only be applied to a one-handed firearm) or the integrated gun improvement from the improved melee weapon invention (which may only be applied to a light or one-handed melee weapon), although she may integrate any one-handed firearm into a light weapon instead of just a coat pistol.

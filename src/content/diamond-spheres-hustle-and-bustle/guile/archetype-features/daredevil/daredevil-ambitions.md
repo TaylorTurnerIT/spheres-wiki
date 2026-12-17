@@ -6,6 +6,7 @@ tags:
   - extraordinary
 replaces:
   - bravo-exploit-uncertainty
+summary: "Gain an ambition at 3rd, 6th, and every 4 levels thereafter to boost adrenaline rush via bypassed approach limits, crit confirms, larger dice, or temp HP."
 ---
 
 At 3rd level, the daredevil gains an ambition from the following list, plus an additional ambition at 6th level and every 4 levels thereafter. Unless otherwise specified, an ambition can only be chosen once.

@@ -6,6 +6,7 @@ tags: []
 replaces:
   - pf1e-aura-sight
   - pf1e-outside-contact
+summary: "Bind an Occultism (ritual) talent to an implement for +1/3 focus empowerment bonuses, rite-combined resonant powers at 8th, and 2-focus upgrades at 12th/16th."
 ---
 
 At 5th level, whenever the fanebound mystic invests mental focus into an implement for the first time in a day, he can designate a single Occultism (ritual) talent he possesses to the implement—a single (ritual) talent can be designated to multiple implements. This lasts until he next invests mental focus.

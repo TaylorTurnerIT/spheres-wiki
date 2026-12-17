@@ -5,6 +5,7 @@ level: 11
 tags: ["supernatural"]
 replaces:
   - envoy-complex-phrase
+summary: "Extend assurances 1 round after temporary HP end at 11th level and use assuring words to wake unconscious or briefly revive newly slain allies."
 ---
 
 At 11th level, the benefits of an assurance last for 1 round after the temporary hit points are removed. Additionally, the luminary can use his assuring words ability on unconscious creatures, and the temporary hit points granted by it can stabilize a dying creature, and make unconscious creatures conscious.

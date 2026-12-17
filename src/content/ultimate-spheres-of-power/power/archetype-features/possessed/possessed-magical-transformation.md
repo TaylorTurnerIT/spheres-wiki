@@ -3,6 +3,7 @@ id: possessed-magical-transformation
 name: Magical Transformation
 level: 1
 tags: []
+summary: "Transform between identities in 5 rounds (standard action with quick change, swift with immediate change), though the transformation is visibly conspicuous."
 ---
 
 A possessed's transformation between identities is assisted by magic. This makes it faster than usual, but also more noticeable.

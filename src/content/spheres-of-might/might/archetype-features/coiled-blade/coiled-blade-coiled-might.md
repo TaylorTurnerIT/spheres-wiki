@@ -4,6 +4,7 @@ name: Coiled Might
 level: 3
 tags:
   - extraordinary
+summary: "At 3rd level, gain striker tension (max practitioner modifier, +1 at 4th and every 3 levels), gaining 1 tension when damaging foes with weapon training weapons."
 ---
 
 Starting at 3rd level, the coiled blade gains tension, as the striker class feature, with the following modifications:

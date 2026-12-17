@@ -6,6 +6,7 @@ level: 16
 replaces:
   - prodigy-greater-reflect-spell
 tags: []
+summary: "At 16th level, gain a skill unlock for one additional skill whenever you choose your steady skill, replacing greater reflect spell."
 ---
 
 At 16th level, whenever the gutter rat chooses her steady skill, she may gain the skill unlock for an additional skill of her choice.

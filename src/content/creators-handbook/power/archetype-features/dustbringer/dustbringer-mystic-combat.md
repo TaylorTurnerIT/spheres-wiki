@@ -4,6 +4,7 @@ name: "Mystic Combat"
 archetypeId: "dustbringer"
 level: 1
 tags: []
+summary: "Unlock seven dustbringer mystic combats including extra-attack flurry, deflecting aura, and 1 SP 1d6/CL alter (destroy) touch bursts."
 ---
 
 A dustbringer gains access to the following mystic combats in addition to the ones normally available to a mageknight. She may not select any mystic combat more than once unless stated otherwise.

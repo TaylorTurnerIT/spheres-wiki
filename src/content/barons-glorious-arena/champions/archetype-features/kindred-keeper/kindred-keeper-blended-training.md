@@ -6,6 +6,7 @@ tags: []
 replaces:
   - pf1e-magic-talents
   - pf1e-necromantic-focus
+summary: "Gain magic, combat, or skill talents (some utility) on journeyman progression, replacing magic talents, necromantic focus, and shepherd 1st-level spheres."
 ---
 
 A kindred keeper gains a magic, combat, or skill talent (some of which are required to be [utility] talents) at the listed levels using the journeyman talent progression.

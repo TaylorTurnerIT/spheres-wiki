@@ -7,6 +7,7 @@ replaces:
   - fey-adept-hide-in-plain-sight-su
 alters:
   - fey-adept-permanent-illusion
+summary: "Extend illusion concentration to 10 minutes or 1 hour per caster level at 10th level and reduce Permanent Image spell point cost by 1."
 ---
 
 At 10th level, the immersed may concentrate on Illusion sphere effects for up to 10 minutes per caster level. If he possesses the Focused Imagination talent, he may concentrate up to 1 hour per caster level instead.

@@ -6,6 +6,7 @@ level: 1
 classOverrides:
   classSkills: A mistwalker gains Bluff as a class skill instead of Sense Motive.
 tags: []
+summary: "Gain Bluff as a class skill in place of Sense Motive."
 ---
 
 A mistwalker gains Bluff as a class skill instead of Sense Motive.

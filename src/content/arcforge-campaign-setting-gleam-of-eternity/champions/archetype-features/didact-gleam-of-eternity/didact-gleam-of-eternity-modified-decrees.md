@@ -3,6 +3,7 @@ id: didact-gleam-of-eternity-modified-decrees
 name: Modified Decrees
 level: 1
 tags: []
+summary: "Replaces power point gains from Devour the Weak and Die for Me decrees with temporary spell points scaling by target Hit Dice."
 ---
 
 Several of the didact's decrees should be altered to accommodate their altered power source.

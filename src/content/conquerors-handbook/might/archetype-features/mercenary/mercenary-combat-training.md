@@ -8,6 +8,7 @@ replaces:
   - pf1e-advance
 tags:
   - extraordinary
+summary: "Gain Expert combat training using Intelligence as practitioner modifier and taking Fencing sphere first, replacing sneak attack and slayer's advance."
 ---
 
 A mercenary is considered an expert practitioner, gaining spheres and talents as appropriate. Mercenaries use Intelligence as their practitioner modifier.

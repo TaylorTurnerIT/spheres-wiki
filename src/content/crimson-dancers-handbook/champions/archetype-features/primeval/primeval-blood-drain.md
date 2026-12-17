@@ -5,6 +5,7 @@ tags: []
 level: 1
 alters:
   - crimson-dancer-bloodletting
+summary: "Inflict negative energy damage and rot points instead of bleed, blocking rest healing, absorbing healing, and healing you once per round."
 ---
 
 The primeval forgoes the ability to cause horrible bleeding in creatures in favor of directly absorbing the blood she would shed. When using the bloodletting ability, rather than applying bloodletting bleed damage, she deals additional negative energy damage, and the creature gains a number of rot points equal to the bonus damage granted by this ability. While a creature has rot points, they do not regain hit points naturally from rest and cannot benefit from effects that require them to have a full night's rest without first removing their rot points.

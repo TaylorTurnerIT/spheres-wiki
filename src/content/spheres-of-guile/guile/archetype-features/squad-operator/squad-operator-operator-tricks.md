@@ -4,6 +4,7 @@ name: Operator Tricks
 archetypeId: squad-operator
 level: 1
 tags: []
+summary: "Adds mastermind tricks to share different talents per ally, share additional talents (1/6 levels), or swap Communication Coach talents by revealing a plan."
 ---
 
 The squad operator may select the following mastermind tricks in addition to normal mastermind tricks.
