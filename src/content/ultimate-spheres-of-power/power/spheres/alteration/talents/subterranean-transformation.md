@@ -3,6 +3,7 @@ id: "subterranean-transformation"
 name: "Subterranean Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a burrowing beast form (15+ feet burrow, 20-foot tremorsense, bite, +2+ NA) or burrow, Tremorsense, Armor Shredder, Burrowing Charge, and Tunneling traits."
 ---
 
 You may grant the form of a subterranean animal or magical beast with your shapeshift.

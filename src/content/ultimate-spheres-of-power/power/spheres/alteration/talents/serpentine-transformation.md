@@ -3,6 +3,7 @@ id: "serpentine-transformation"
 name: "Serpentine Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a serpent form (40-foot speed, 20-foot climb, bite, +2+ NA, Constrictor or Poisonous) or Death Roll, Serpentine Tail, Strangle, and Swallow Whole traits."
 ---
 
 You may grant the form of a serpent with your shapeshift.

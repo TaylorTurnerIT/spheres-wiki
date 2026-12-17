@@ -3,6 +3,7 @@ id: "odiferous"
 name: "Odiferous"
 tier: basic
 tags: []
+summary: "Grant odor traits with shapeshift: Nauseating Spray cone (nauseates for 1 extra SP), Inured save bonuses vs poison, or adjacent sickening Stench."
 ---
 
 You may add the following additional traits to your forms:

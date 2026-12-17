@@ -3,6 +3,7 @@ id: "manipulate-healing"
 name: "Manipulate Healing"
 tier: advanced
 tags: []
+summary: "Spend 1 additional SP to grant Regenerate Flesh (regrowing limbs with Fast Healing) or Block Healing (forcing MSB checks vs your MSD to heal)."
 ---
 
 **Prerequisites:** Alteration sphere, Vitality, 10th CL

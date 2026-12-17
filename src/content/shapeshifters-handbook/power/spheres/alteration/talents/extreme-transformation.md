@@ -3,6 +3,7 @@ id: "extreme-transformation"
 name: "Extreme Transformation"
 tier: advanced
 tags: []
+summary: "Increase the number of traits applied with shapeshift by 1; repeatable at CL 10 and every 10 CL thereafter."
 ---
 
 **Prerequisites:** Alteration sphere, Greater Transformation, 5th CL

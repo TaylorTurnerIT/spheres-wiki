@@ -4,6 +4,7 @@ name: "Elemental Transformation, Dedicated"
 tier: basic
 edition: "original"
 tags: ["transformation"]
+summary: "Grant one chosen elemental form (mutable limbs, 2 slams, +2+ NA, fortification, and Air, Earth, Fire, or Water package) and its two associated traits."
 ---
 
 You may grant the form of a specific elemental with your shapeshift (air, earth, fire, or water), chosen at the time this talent is gained.

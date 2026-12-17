@@ -3,6 +3,7 @@ id: "extreme-adaptation"
 name: "Extreme Adaptation"
 tier: basic
 tags: []
+summary: "Grant survival traits with shapeshift: Altitude Immunity, Endure Weather (-50 to 140 F), Pressure Immunity, or Breathless (costs 1 extra SP)."
 ---
 
 You may add the following additional traits to your forms:

@@ -3,6 +3,7 @@ id: "orb-transformation"
 name: "Orb Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a floating orb form (+2+ dodge AC, slam, 30+ feet float or CL 7 perfect fly) or Aura of Fascination, Beam (+1 SP charged line), and Float traits."
 ---
 
 You may grant the form of a floating sphere, helmet, or similar shape with your shapeshift.

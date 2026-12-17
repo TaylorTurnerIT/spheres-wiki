@@ -3,6 +3,7 @@ id: "undead-traits"
 name: "Undead Traits"
 tier: basic
 tags: []
+summary: "Grant undead traits with shapeshift: DR 5/bludgeoning or slashing, undead energy affinity, save bonuses, CL 10 blood drain/fear aura, or CL 15 incorporeal (+1 SP)."
 ---
 
 You may grant the following traits to your forms:

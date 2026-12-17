@@ -3,6 +3,7 @@ id: "transform-object"
 name: "Transform Object"
 tier: advanced
 tags: []
+summary: "Spend 1 SP to shapeshift objects (Tiny at CL 1 up to Gargantuan at CL 25, not Blank Form) into animated-object forms obeying simple commands."
 ---
 
 **Prerequisites:** Alteration sphere, Object Transformation, 1st CL

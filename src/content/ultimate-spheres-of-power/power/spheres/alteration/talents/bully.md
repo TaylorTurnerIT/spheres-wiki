@@ -3,6 +3,7 @@ id: "bully"
 name: "Bully"
 tier: basic
 tags: ["utility"]
+summary: "Grant natural attack traits with shapeshift: Powerful Charge (+1 size and 1-1/2 Str on charge) or free bull rush, drag, or reposition Push/Pull on hit."
 ---
 
 You may add the following traits to your forms:

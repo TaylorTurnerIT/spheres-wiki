@@ -3,6 +3,7 @@ id: "signature-trait"
 name: "Signature Trait"
 tier: advanced
 tags: []
+summary: "Reduce the spell point cost of one chosen shapeshift trait by 1 (minimum 0) when casting shapeshift; repeatable for different traits."
 ---
 **Prerequisites:** Alteration sphere, caster level 10th.
 

@@ -3,6 +3,7 @@ id: "star-spawn-body"
 name: "Star-Spawn Body"
 tier: advanced
 tags: ["body"]
+summary: "Spend 1 extra SP for Impossible Geometries (CL 10) or Starflight (CL 15), or with Mind sphere add Unspeakable Presence or Overwhelming Mind."
 ---
 
 **Prerequisites:** Alteration sphere (Aberrant Body (body) or Cosmic Body (body)), caster level 5th.

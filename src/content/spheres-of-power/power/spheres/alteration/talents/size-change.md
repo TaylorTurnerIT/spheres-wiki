@@ -3,6 +3,7 @@ id: "size-change"
 name: "Size Change"
 tier: basic
 tags: []
+summary: "Grant a trait enlarging or reducing a target and its gear by 1 size category (+1 per 5 CL, Diminutive to Huge), adjusting stats, reach, and AC."
 ---
 
 As a trait, you may change a creature's size. You may enlarge or reduce a creature's size by one category, plus an additional size category per 5 caster levels. You cannot enlarge beyond Huge size, nor reduce a creature beyond Diminutive size. Creatures gain a +1 bonus to attack rolls and to AC, as well as a +2 bonus to Fly checks and a +4 bonus to Stealth checks for every size category they are reduced, and suffer a -1 penalty to attack rolls and AC, as well as a -2 penalty to Fly checks and a -4 to Stealth checks for every size category they are enlarged. (These numbers are doubled when moving to or from Diminutive size.) Ability scores are also adjusted according to the charts below; these increases and decreases are cumulative for each category increased or decreased (thus, moving from Medium to Huge would cumulate in a +8 bonus to Strength and a -4 to Dexterity).

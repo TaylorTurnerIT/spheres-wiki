@@ -3,6 +3,7 @@ id: "orb-transformation"
 name: "Orb Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a floating orb form (+2+ dodge AC, slam, float 30+ feet or fly perfect at CL 7, count as smaller for stealth) or the Float trait."
 ---
 
 You may grant **the form of a floating sphere, helmet, or similar shape** with your shapeshift. The target gains a 5 ft. move speed and has no limbs, though may benefit from traits requiring a head as if it had one and may not be tripped or beheaded (such as by a vorpal weapon) unless gaining legs or a head, respectively, from another source. The target gains a +2 dodge bonus to AC which increases by 1 per 5 caster levels, and a slam attack (primary, 1d6 Medium, 1d4 Small).

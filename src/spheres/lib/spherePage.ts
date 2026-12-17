@@ -1,5 +1,5 @@
 import { SYSTEMS } from "@/config/site";
-import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { resolveEntrySummary } from "@/core/lib/entrySummary";
 import { url } from "@/core/lib/url";
 import { getFeatUrl } from "@/pf1e/lib/featCategories";
 import { drawbackDetailPath } from "@/spheres/castingTraditions/routes";
@@ -441,8 +441,7 @@ export function buildRenderedSphereDrawbacks(
 ): RenderedSphereDrawback[] {
   return drawbacks.map((d) => {
     const entryBook = bookMetaMap.get(d.sourceBook);
-    const summary =
-      extractEntrySummary(drawbackBodyMap?.get(d.id)) ?? undefined;
+    const summary = resolveEntrySummary(d.summary, drawbackBodyMap?.get(d.id));
     return {
       id: d.id,
       anchorId: `drawback-${d.id}`,
@@ -541,10 +540,7 @@ function resolveCardSummary(
   entry: TalentEntry | FeatEntry,
   body: string | undefined,
 ): string | undefined {
-  if (entry.type === "feat" && entry.summary?.trim()) {
-    return entry.summary.trim();
-  }
-  return extractEntrySummary(body) ?? undefined;
+  return resolveEntrySummary(entry.summary, body);
 }
 
 function buildRenderedCard(

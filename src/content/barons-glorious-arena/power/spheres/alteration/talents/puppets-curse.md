@@ -3,6 +3,7 @@ id: "puppets-curse"
 name: "Puppet's Curse"
 tier: advanced
 tags: []
+summary: "Force a Will save to remember a transformation, or grant Mindless (+1 SP, Int 0), Wearying Transformation (-2 penalty, 1d6 nonlethal), or Wind-Up traits."
 ---
 
 **Prerequisites:** Alteration Sphere (Animal Mind, Object Transformation)

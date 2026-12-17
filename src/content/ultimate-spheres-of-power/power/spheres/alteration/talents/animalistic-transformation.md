@@ -3,6 +3,7 @@ id: "animalistic-transformation"
 name: "Animalistic Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a quadruped land beast form (40+ feet speed, bite, scent, +2+ NA) or land speed, Scent, hooves, Sprint, and Sticky Tongue (+1 SP grab) traits."
 ---
 
 You grant the form of a land beast or magical beast with your shapeshift.

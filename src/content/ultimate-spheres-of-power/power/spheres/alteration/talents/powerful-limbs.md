@@ -3,6 +3,7 @@ id: "powerful-limbs"
 name: "Powerful Limbs"
 tier: basic
 tags: []
+summary: "Grant limb-strength traits with shapeshift: wield larger weapons (Powerful Arms), upsize natural attacks (Powerful Claws), or boost jumps (Powerful Legs)."
 ---
 
 You may add the following traits to your form:

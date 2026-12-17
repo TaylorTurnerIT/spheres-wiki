@@ -3,6 +3,7 @@ id: "morphic-weapon"
 name: "Morphic Weapon"
 tier: basic
 tags: []
+summary: "Grant weapon-limb traits with shapeshift: Shape Weapon into a proficient weapon (+1/4 CL enhancement) or Graft Weapon held in hand as a natural attack."
 ---
 
 You may add the following traits to your forms:

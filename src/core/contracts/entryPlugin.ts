@@ -19,6 +19,7 @@ export function createCoreBaseFields() {
     sourceBook: z.string().optional(),
     tags: z.array(z.string()).default([]),
     modifies: z.string().optional(),
+    summary: z.string().optional(),
   };
 }
 
@@ -52,6 +53,7 @@ export interface CoreBaseEntry {
   readonly edition?: string;
   readonly tags: readonly string[];
   readonly modifies?: string;
+  readonly summary?: string;
   readonly canonicalId?: string;
 }
 

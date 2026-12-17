@@ -3,6 +3,7 @@ id: "instill-shapeshift"
 name: "Instill Shapeshift"
 tier: basic
 tags: ["instill"]
+summary: "Instill a non-concentration shapeshift (spending 1 SP) into liquid or food as a standard action, creating a potion-like item potent until you rest."
 ---
 
 As a standard action you may touch a small container of liquid and instill a shapeshift inside it, which functions as a potion or oil. You must spend a spell point to make the shapeshift endure without concentration.

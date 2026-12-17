@@ -3,6 +3,7 @@ id: "adaptive-physicality"
 name: "Adaptive Physicality"
 tier: basic
 tags: ["utility"]
+summary: "Grant social and utility traits with shapeshift: Appealing Visage skill bonuses, Assimilate Tool into a body part, or Hyperexpressive Biology."
 ---
 
 You may add the following traits to your forms:

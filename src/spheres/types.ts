@@ -119,6 +119,7 @@ type BaseEntry = {
   edition?: PowerEdition;
   tags: string[];
   modifies?: string;
+  summary?: string;
 };
 
 export type DrawbackEntry = BaseEntry & {

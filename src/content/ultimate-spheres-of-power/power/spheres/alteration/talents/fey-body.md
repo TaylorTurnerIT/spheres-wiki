@@ -3,6 +3,7 @@ id: "fey-body"
 name: "Fey Body"
 tier: basic
 tags: ["body"]
+summary: "Grant fey traits with shapeshift: Fey Skin DR/cold iron, Wild Empathy (standard action for 1 extra SP), or Woodland Stride through undergrowth."
 ---
 
 You may apply the following traits to your forms:

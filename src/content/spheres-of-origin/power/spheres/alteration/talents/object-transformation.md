@@ -3,6 +3,7 @@ id: "object-transformation"
 name: "Object Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant an object form (slam, +2+ NA; +1 SP for hardness and fortification; take twice for metals/complex) or Construct Plating, Freeze, Luminescence, and SR traits."
 ---
 
 **Limbs:** None

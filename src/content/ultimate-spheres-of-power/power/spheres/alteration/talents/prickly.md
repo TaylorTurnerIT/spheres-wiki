@@ -3,6 +3,7 @@ id: "prickly"
 name: "Prickly"
 tier: basic
 tags: []
+summary: "Grant spiny traits with shapeshift: primary piercing tail slap (Piercing Tail), bleeding Razor Claws, Spines, or 20-foot thrown Spines Launch."
 ---
 
 You may add the following traits to your forms:

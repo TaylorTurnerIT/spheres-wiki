@@ -3,6 +3,7 @@ id: "cosmic-body"
 name: "Cosmic Body"
 tier: basic
 tags: ["body"]
+summary: "Grant cosmic traits with shapeshift: Cosmic Form deflection AC, Spirit's Reach, CL 5 Shadow Blend, CL 6 ghost-touch Spiritual Touch, or CL 15 Ethereal (+1 SP)."
 ---
 
 You may add the following traits to your forms:

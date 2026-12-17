@@ -3,6 +3,7 @@ id: "avian-transformation"
 name: "Avian Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a flying beast form (30-foot glide, fly 40+ at CL 5, 2 talons, +2+ NA) or talon, wing, Hover, Improved Maneuverability, and Wingover traits."
 ---
 
 You grant the form of a flying animal or magical beast with your shapeshift.

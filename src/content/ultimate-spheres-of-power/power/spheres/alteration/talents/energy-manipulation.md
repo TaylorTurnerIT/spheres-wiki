@@ -3,6 +3,7 @@ id: "energy-manipulation"
 name: "Energy Manipulation"
 tier: advanced
 tags: []
+summary: "Spend 1 additional SP to grant Energy Immunity (to a resisted energy type) or Vulnerability with your shapeshift."
 ---
 
 **Prerequisites:** Alteration sphere (any talent granting energy resistance as a trait option), caster level 10th.

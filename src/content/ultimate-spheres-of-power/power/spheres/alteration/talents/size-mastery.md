@@ -3,6 +3,7 @@ id: "size-mastery"
 name: "Size Mastery"
 tier: advanced
 tags: []
+summary: "Spend 1 additional SP with Size Change to reach Gargantuan or Fine size, or 2 additional SP at CL 20 to reach Colossal size."
 ---
 
 **Prerequisites:** Alteration sphere (Size Change), caster level 15th.

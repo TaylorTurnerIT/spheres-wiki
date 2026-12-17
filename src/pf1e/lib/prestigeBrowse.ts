@@ -14,7 +14,7 @@ import {
   browseCategoryOptions,
 } from "@/core/lib/browseRow";
 import { contentEntryKey } from "@/core/lib/entryKey";
-import { extractEntrySummary } from "@/core/lib/entrySummary";
+import { resolveEntrySummary } from "@/core/lib/entrySummary";
 import { systemCssKey } from "@/core/lib/systems";
 import { url } from "@/core/lib/url";
 import { isPrestigeClass } from "@/pf1e/lib/classProgression";
@@ -134,9 +134,10 @@ export function buildPrestigeBrowseRows(
         tags: [],
         cells: profileCells(cls, sourceBookTitle),
         summary:
+          cls.summary?.trim() ||
           cls.description ||
           cls.subtitle ||
-          extractEntrySummary(collEntry?.body) ||
+          resolveEntrySummary(undefined, collEntry?.body) ||
           "",
         href,
       };

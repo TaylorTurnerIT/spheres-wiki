@@ -1,6 +1,6 @@
 ---
 import { render } from 'astro:content';
-import { extractEntrySummary } from '@/core/lib/entrySummary';
+import { resolveEntrySummary } from '@/core/lib/entrySummary';
 import { url } from "@/core/lib/url";
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
 import SphereWorkbench from '@/spheres/components/SphereWorkbench.astro';
@@ -334,7 +334,7 @@ const drawbackContentMap = new Map(drawbackRenderedList);
 
 const buildBaseAbilityItem = (t: TalentEntry): RenderedOverviewItem => {
   const tBook = bookMetaMap.get(t.sourceBook);
-  const summary = extractEntrySummary(talentBodyMap.get(t.id)) ?? undefined;
+  const summary = resolveEntrySummary(t.summary, talentBodyMap.get(t.id));
   return {
     kind: 'base-ability',
     id: t.id,

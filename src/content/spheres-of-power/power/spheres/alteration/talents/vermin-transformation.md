@@ -3,6 +3,7 @@ id: "vermin-transformation"
 name: "Vermin Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a vermin form (6 or 8 legs, 30+ feet land and climb, bite, +2+ NA) or natural-attack Poison, Climb speed, and Web traits."
 ---
 
 You may grant **the form of a spider, insect, or other such creature** with your shapeshift. The form has a head and either 6 or 8 legs, and a bite attack (Primary, 1d6, 1d4 small). You gain Darkvision 60 ft, a +2 natural armor bonus that increases by 1 per 5 caster levels, and a 30 ft Climb speed and land speed that improve by 15 ft per 5 caster levels.

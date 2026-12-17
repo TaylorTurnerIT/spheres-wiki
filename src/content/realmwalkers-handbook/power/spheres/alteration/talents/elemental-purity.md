@@ -3,6 +3,7 @@ id: "elemental-purity"
 name: "Elemental Purity"
 tier: advanced
 tags: []
+summary: "Increase Elemental Transformation or elemental movement speeds to 100 feet (with Earth Glide or Swim bonuses), or add half that speed to an existing mode."
 ---
 
 Your magic infuses the target's new form with the speed of powerful elementals.

@@ -3,6 +3,7 @@ id: "tentacles"
 name: "Tentacles"
 tier: basic
 tags: []
+summary: "Grant tentacle traits with shapeshift: stackable secondary Tentacle Attacks, Grab on a natural attack, or Constrict damage on successful grapples."
 ---
 
 You may add the following traits to your forms:

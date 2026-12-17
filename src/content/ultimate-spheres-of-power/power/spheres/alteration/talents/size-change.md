@@ -3,6 +3,7 @@ id: "size-change"
 name: "Size Change"
 tier: basic
 tags: []
+summary: "Grant a trait enlarging or reducing size and gear by 1 category (+1 per 5 CL; Tiny-Large until CL 10, Diminutive-Huge after), adjusting Str, Dex, AC, and reach."
 ---
 
 As a trait, you may change a creature's size. You may enlarge or reduce a creature's size by one category, +1 additional size category per 5 caster levels, enlarging or reducing the size of their equipment as well. You cannot enlarge beyond Large size nor reduce beyond Tiny size until caster level 10, and can never enlarge beyond Huge nor reduce beyond Diminutive.

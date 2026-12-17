@@ -3,6 +3,7 @@ id: "additional-limbs"
 name: "Additional Limbs"
 tier: basic
 tags: []
+summary: "Grant repeatable limb traits with shapeshift: extra pair of arms, prehensile tail, tail slap, primary stinger, pair of legs, or extra head."
 ---
 
 You may apply the following traits to any form. You may grant each trait multiple times.

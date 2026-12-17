@@ -3,6 +3,7 @@ id: "agile"
 name: "Agile"
 tier: basic
 tags: []
+summary: "Grant agile traits with shapeshift: +2 dodge AC, Evasion, +4 competence bonus to initiative, or Uncanny Dodge (Improved if already possessed)."
 ---
 
 You may add the following traits to your forms:

@@ -3,6 +3,7 @@ id: "dragon-transformation"
 name: "Dragon Transformation"
 tier: basic
 tags: ["transformation"]
+summary: "Grant a dragon form (40-foot speed, front hands, bite, +2+ NA, 1d8/2 CL breath) or Breath Weapon, Draconic Resistances, Warding Scales, and treasure traits."
 ---
 
 You may grant the form of a dragon with your shapeshift.
