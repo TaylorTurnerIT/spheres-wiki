@@ -765,6 +765,7 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(privacy).toContain("pref:show-april-fools");
     expect(privacy).toContain("pref:power-edition");
     expect(privacy).toContain("pref:content-scale");
+    expect(privacy).toContain("sw_ui");
     expect(privacy).toContain("pref:sphere-card-view");
     expect(privacy).toContain("pref:show-unverified-imports");
     expect(privacy).not.toContain("pref:*-third-party");

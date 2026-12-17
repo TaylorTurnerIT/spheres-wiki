@@ -569,6 +569,7 @@
     min-width: 0;
   }
   .content-main,
+  .entry-card-block,
   .article-content .content-body,
   .pref-preview-card,
   .browse-table-wrap,
@@ -580,6 +581,8 @@
     --fs-base: calc(var(--fs-base-base) * var(--content-scale));
     --fs-sm: calc(var(--fs-sm-base) * var(--content-scale));
     --fs-xs: max(0.75rem, calc(var(--fs-xs-base) * var(--content-scale)));
+    --fs-2xs: max(0.75rem, calc(var(--fs-xs-base) * var(--content-scale)));
+    --fs-3xs: max(0.75rem, calc(var(--fs-xs-base) * var(--content-scale)));
     font-size: var(--fs-body);
   }
   .sphere-workbench,
@@ -593,6 +596,8 @@
     --fs-base: var(--fs-base-base);
     --fs-sm: var(--fs-sm-base);
     --fs-xs: var(--fs-xs-base);
+    --fs-2xs: var(--fs-xs-base);
+    --fs-3xs: var(--fs-xs-base);
     font-size: var(--fs-body);
   }
   .right-rail {

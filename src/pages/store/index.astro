@@ -8,7 +8,7 @@ import StoreCarousel from '@/core/components/StoreCarousel.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import {
   CORE_BOOK_SLUGS,
-  groupPublishersByTier,
+  groupByPublisher,
   isStoreBook,
   latestReleases,
   publisherSlug,
@@ -48,7 +48,7 @@ const latestArrivals = latestReleases(
   new Set([...CORE_BOOK_SLUGS, 'unknown-source']),
   { preferCover: true },
 );
-const publisherTiers = groupPublishersByTier(storeBooks);
+const publisherGroups = groupByPublisher(storeBooks);
 ---
 <WikiPage
   title="Store — Spheres Wiki"
@@ -70,24 +70,19 @@ const publisherTiers = groupPublishersByTier(storeBooks);
     </section>
   )}
 
-  {publisherTiers.length > 0 && (
-    <>
+  {publisherGroups.length > 0 && (
+    <section class="store-publishers" aria-label="Browse by Publisher">
       <SectionHeading level="eyebrow" label="Browse by Publisher" size="md" class="store-browse-heading" />
 
-      {publisherTiers.map(tierGroup => (
-        <section class="store-tier-group" data-publisher-tier={tierGroup.tier}>
-          <SectionHeading level="eyebrow" label={tierGroup.label} size="md" class="store-tier-heading" />
-          {tierGroup.publishers.map(group => (
-            <div class="store-publisher-group">
-              <SectionHeading id={`publisher-${publisherSlug(group.name)}`} label={group.name} />
-              <StoreCarousel>
-                {group.books.map(book => <BookCard book={book} />)}
-              </StoreCarousel>
-            </div>
-          ))}
-        </section>
+      {publisherGroups.map(group => (
+        <div class="store-publisher-group">
+          <SectionHeading id={`publisher-${publisherSlug(group.name)}`} label={group.name} />
+          <StoreCarousel>
+            {group.books.map(book => <BookCard book={book} />)}
+          </StoreCarousel>
+        </div>
       ))}
-    </>
+    </section>
   )}
 
 </WikiPage>
@@ -100,10 +95,6 @@ const publisherTiers = groupPublishersByTier(storeBooks);
 
     .store-browse-heading {
       margin-top: var(--sp-5);
-    }
-
-    .store-tier-heading {
-      margin-top: var(--sp-4);
     }
 
     .store-publisher-group {

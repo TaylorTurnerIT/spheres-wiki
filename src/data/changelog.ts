@@ -32,6 +32,24 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     ],
   },
   {
+    date: "2026-12-16",
+    title: "Neutral Publisher Browsing, 6 Core Books & Reading Scale Controls",
+    bannerText:
+      "Updated Preferences with reading scale reset and neutral publisher filters, and grouped Store books directly by publisher",
+    summary:
+      "Removed Official/Third-Party publisher tier headers from the Store in favor of direct neutral publisher sections alongside all six Core Books (including Spheres of Origin and Legends of the Spheres). Updated Preferences reading text and entry-card scaling (85%–125%) with a dedicated 100% reset control, scaled tags and section headings, and cross-subdomain cookie sync.",
+    links: [
+      {
+        label: "Preferences",
+        href: "/preferences/",
+      },
+      {
+        label: "Store",
+        href: "/store/",
+      },
+    ],
+  },
+  {
     date: "2026-12-15",
     title: "Shareable Custom Casting Tradition Links & Preview",
     bannerText:

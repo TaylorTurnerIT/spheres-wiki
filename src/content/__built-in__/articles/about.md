@@ -7,7 +7,7 @@ tags: []
 
 ## What Is Spheres Wiki?
 
-Spheres Wiki is a fast, static, ad-free reference site for the Spheres tabletop roleplaying ruleset by Drop Dead Studios and supported third-party publishers. It replaces the legacy Wikidot site with instant client-side search, clean typography, and direct source attribution.
+Spheres Wiki is a fast, static, ad-free reference site for the Spheres tabletop roleplaying ruleset from Drop Dead Studios and all indexed Spheres publishers. It replaces the legacy Wikidot site with instant client-side search, clean typography, and direct source attribution.
 
 All game rules on the site are generated from structured content files with cross-referenced talents, feats, spheres, classes, and archetypes.
 
@@ -27,7 +27,7 @@ You can tailor which books and rules editions appear across catalogs, sphere pag
 - **Original**: Rules from the original *Spheres of Power* release, hiding *Ultimate* and Diamond-Polished updates.
 - **Ultimate**: Rules from *Ultimate Spheres of Power* without Diamond-Polished reworks.
 - **Polished (Default)**: *Ultimate Spheres of Power* paired with Diamond-Polished reworks from Diamond Recreational Studios.
-- **Publishers & Supplements**: Show or hide specific third-party publishers (3PP) and April Fools supplements.
+- **Publishers & Supplements**: Show or hide specific publishers and April Fools supplements.
 
 All preference choices stay in your browser and can be reset at any time.
 

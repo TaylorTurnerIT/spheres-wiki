@@ -139,11 +139,14 @@ export function compactProvenance(
   return !trimmed || trimmed === "core" ? undefined : trimmed;
 }
 
-/** Read default card view from storage with optional shared-cookie fallback. */
-export function readStoredCardView(
+function readStoredUiPref<T>(
+  key: string,
+  normalize: (raw: unknown) => T,
+  fallbackFromCookie: (cookie: SharedUiCookiePayload) => T | undefined,
+  defaultValue: T,
   storage?: ReadableStorage | null,
   cookieString?: string,
-): CardView {
+): T {
   let store = storage;
   if (store === undefined) {
     try {
@@ -154,12 +157,42 @@ export function readStoredCardView(
   }
   if (store) {
     try {
-      const stored = store.getItem(UI_PREF_KEYS.cardView);
-      if (stored !== null) return normalizeCardView(stored);
+      const stored = store.getItem(key);
+      if (stored !== null) return normalize(stored);
     } catch {
       // Storage unavailable
     }
   }
   const fromCookie = readSharedUiCookie(cookieString);
-  return fromCookie.cardView ?? DEFAULT_CARD_VIEW;
+  return fallbackFromCookie(fromCookie) ?? defaultValue;
+}
+
+/** Read content scale from storage with optional shared-cookie fallback. */
+export function readStoredContentScale(
+  storage?: ReadableStorage | null,
+  cookieString?: string,
+): number {
+  return readStoredUiPref(
+    UI_PREF_KEYS.contentScale,
+    normalizeContentScale,
+    (cookie) => cookie.scale,
+    DEFAULT_CONTENT_SCALE,
+    storage,
+    cookieString,
+  );
+}
+
+/** Read default card view from storage with optional shared-cookie fallback. */
+export function readStoredCardView(
+  storage?: ReadableStorage | null,
+  cookieString?: string,
+): CardView {
+  return readStoredUiPref(
+    UI_PREF_KEYS.cardView,
+    normalizeCardView,
+    (cookie) => cookie.cardView,
+    DEFAULT_CARD_VIEW,
+    storage,
+    cookieString,
+  );
 }
