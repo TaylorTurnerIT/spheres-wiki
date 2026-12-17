@@ -12,7 +12,6 @@
 
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import {
   readCompiledDistCss,
@@ -23,6 +22,11 @@ import {
   verifyThemeData,
 } from "./lib/theme-data-check.mjs";
 import { verifyTocCoverage } from "./lib/toc-coverage-check.mjs";
+import {
+  DEFAULT_VERIFY_CONFIG_PATH,
+  loadVerifyConfig,
+  resolveConfigSection,
+} from "./lib/verify-config.mjs";
 
 function runShellCommand(command, cwd) {
   console.log(`\n$ ${command}`);
@@ -74,21 +78,23 @@ function runContentProfile(config) {
   }
 }
 
-function runDistProfile(config) {
+async function runDistProfile(config) {
   if (config.themeConfig && config.distDir) {
+    const themeConfig = await resolveConfigSection(config.themeConfig, config);
     const distCss = readCompiledDistCss(config.distDir);
-    const compiled = verifyCompiledThemeCss(config.themeConfig, distCss);
+    const compiled = verifyCompiledThemeCss(themeConfig, distCss);
     if (!compiled.passed) {
       throw new Error(
         `verifyCompiledThemeCss failed:\n${compiled.errors.map((e) => `  - ${e}`).join("\n")}`,
       );
     }
     console.log(
-      `verifyCompiledThemeCss passed (${compiled.verifiedThemes}/${config.themeConfig.themes.length} themes).`,
+      `verifyCompiledThemeCss passed (${compiled.verifiedThemes}/${themeConfig.themes.length} themes).`,
     );
   }
   if (config.toc && config.distDir) {
-    const toc = verifyTocCoverage(config.distDir, config.toc);
+    const tocConfig = await resolveConfigSection(config.toc, config);
+    const toc = verifyTocCoverage(config.distDir, tocConfig);
     if (!toc.passed) {
       throw new Error(
         `verifyTocCoverage failed:\n${toc.errors.map((e) => `  - ${e}`).join("\n")}`,
@@ -125,7 +131,7 @@ async function main() {
   const { values } = parseArgs({
     args: process.argv.slice(2),
     options: {
-      config: { type: "string", default: "wiki.verify.config.mjs" },
+      config: { type: "string", default: DEFAULT_VERIFY_CONFIG_PATH },
       static: { type: "boolean", default: false },
       content: { type: "boolean", default: false },
       dist: { type: "boolean", default: false },
@@ -138,8 +144,7 @@ async function main() {
   });
 
   const configPath = path.resolve(process.cwd(), values.config);
-  const loaded = await import(pathToFileURL(configPath).href);
-  const config = loaded.default ?? loaded;
+  const config = await loadVerifyConfig({ configPath });
 
   const anySelected =
     values.static ||
@@ -157,7 +162,7 @@ async function main() {
 
   if (values.static) runStaticProfile(config);
   if (values.content) runContentProfile(config);
-  if (values.dist) runDistProfile(config);
+  if (values.dist) await runDistProfile(config);
   if (values.browser) runBrowserProfile(config);
   if (values.equivalence) {
     runEquivalenceProfile(config, values.baseline, values.candidate);

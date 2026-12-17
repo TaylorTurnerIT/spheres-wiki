@@ -1,4 +1,13 @@
 import type { CoreBookMeta as BookMeta } from "@/core/contracts/entryPlugin";
+import {
+  buildCcByAttributionGroups,
+  comparePublishers,
+  findMissingCcByBooks,
+  isCcByBook,
+  publisherAnchorSlug,
+} from "@/core/lib/license";
+
+export { buildCcByAttributionGroups, findMissingCcByBooks, isCcByBook };
 
 interface AutoOglNotice {
   slug: string;
@@ -50,6 +59,7 @@ export function isCommercialOglBook(
   if (!hasEntries) return false;
   if (book.staged === true) return false;
   if (book.slug === "__built-in__") return false;
+  if ((book.license ?? "ogl-1.0a") !== "ogl-1.0a") return false;
   const communityRe =
     options?.communityPublisherPattern ?? DEFAULT_COMMUNITY_PUBLISHER_RE;
   if (communityRe.test(book.publisher.trim())) return false;
@@ -103,28 +113,6 @@ export function isBookCoveredInLegalMd(
   );
 }
 
-function publisherAnchorSlug(publisher: string): string {
-  const normalized = publisher
-    .toLowerCase()
-    .replace(/\u2014/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return `ogl-${normalized || "publisher"}`;
-}
-
-function comparePublishers(
-  a: string,
-  b: string,
-  publisherOrder: readonly string[] = [],
-): number {
-  const ia = publisherOrder.indexOf(a);
-  const ib = publisherOrder.indexOf(b);
-  if (ia !== -1 && ib !== -1) return ia - ib;
-  if (ia !== -1) return -1;
-  if (ib !== -1) return 1;
-  return a.localeCompare(b);
-}
-
 export function buildAutoOglGroups(
   bookMetaMap: ReadonlyMap<string, BookMeta>,
   legalMd: string,
@@ -153,7 +141,7 @@ export function buildAutoOglGroups(
     )
     .map(([publisher, notices]) => ({
       publisher,
-      slug: publisherAnchorSlug(publisher),
+      slug: publisherAnchorSlug("ogl", publisher),
       notices: notices.sort((a, b) => a.title.localeCompare(b.title)),
     }));
 }

@@ -5,8 +5,11 @@ import { parse as parseYaml } from "yaml";
 import { wikiSiteConfig } from "@/config/wiki.site.config";
 import {
   buildAutoOglGroups,
+  buildCcByAttributionGroups,
+  findMissingCcByBooks,
   findMissingOglBooks,
   isBookCoveredInLegalMd,
+  isCcByBook,
   isCommercialOglBook,
   normalizeOglTitle,
 } from "@/pf1e/lib/ogl";
@@ -60,6 +63,12 @@ describe("ogl Section 15 automation", () => {
         true,
       ),
     ).toBe(false);
+    expect(isCommercialOglBook({ ...base, license: "ogl-1.0a" }, true)).toBe(
+      true,
+    );
+    expect(isCommercialOglBook({ ...base, license: "cc-by-4.0" }, true)).toBe(
+      false,
+    );
   });
 
   it("excludes books already listed in legal.md and groups missing ones by publisher", () => {
@@ -220,6 +229,180 @@ describe("ogl Section 15 automation", () => {
     expect(groups.map((g) => g.publisher)).toEqual([
       "Alpha Games",
       "Zeta Press",
+    ]);
+  });
+});
+
+describe("CC-BY-4.0 licensing & attribution", () => {
+  it("identifies live non-staged CC-BY-4.0 books including community books", () => {
+    const base: BookMeta = {
+      slug: "cc-srd",
+      title: "5e SRD 5.2",
+      publisher: "Partner Press",
+      publishedDate: "2026-01-01",
+      license: "cc-by-4.0",
+    };
+    expect(isCcByBook(base, true)).toBe(true);
+    expect(
+      isCcByBook({ ...base, publisher: "Wiki Helpers (Community)" }, true),
+    ).toBe(true);
+    expect(isCcByBook(base, false)).toBe(false);
+    expect(isCcByBook({ ...base, staged: true }, true)).toBe(false);
+    expect(isCcByBook({ ...base, slug: "__built-in__" }, true)).toBe(false);
+    expect(isCcByBook({ ...base, license: "ogl-1.0a" }, true)).toBe(false);
+    expect(isCcByBook({ ...base, license: undefined }, true)).toBe(false);
+  });
+
+  it("finds live non-staged CC-BY-4.0 books missing attribution via findMissingCcByBooks", () => {
+    const map = new Map<string, BookMeta>([
+      [
+        "srd-valid",
+        {
+          slug: "srd-valid",
+          title: "SRD Valid",
+          publisher: "Wizards of the Coast",
+          publishedDate: "2025-04-22",
+          license: "cc-by-4.0",
+          attribution:
+            "This work includes material from the System Reference Document 5.2 by Wizards of the Coast LLC.",
+        },
+      ],
+      [
+        "srd-missing",
+        {
+          slug: "srd-missing",
+          title: "SRD Missing",
+          publisher: "Partner Press",
+          publishedDate: "2026-01-01",
+          license: "cc-by-4.0",
+        },
+      ],
+      [
+        "community-missing",
+        {
+          slug: "community-missing",
+          title: "Community Missing",
+          publisher: "5e Wiki (Community)",
+          publishedDate: "2026-01-01",
+          license: "cc-by-4.0",
+          attribution: "   ",
+        },
+      ],
+      [
+        "staged-cc",
+        {
+          slug: "staged-cc",
+          title: "Staged CC",
+          publisher: "Partner Press",
+          publishedDate: "2026-01-01",
+          license: "cc-by-4.0",
+          staged: true,
+        },
+      ],
+      [
+        "empty-cc",
+        {
+          slug: "empty-cc",
+          title: "Empty CC",
+          publisher: "Partner Press",
+          publishedDate: "2026-01-01",
+          license: "cc-by-4.0",
+        },
+      ],
+      [
+        "ogl-default",
+        {
+          slug: "ogl-default",
+          title: "OGL Default",
+          publisher: "Partner Press",
+          publishedDate: "2026-01-01",
+        },
+      ],
+    ]);
+
+    const liveSlugs = new Set([
+      "srd-valid",
+      "srd-missing",
+      "community-missing",
+      "staged-cc",
+      "ogl-default",
+    ]);
+
+    expect(findMissingCcByBooks(map, liveSlugs).map((b) => b.slug)).toEqual([
+      "community-missing",
+      "srd-missing",
+    ]);
+  });
+
+  it("groups CC-BY-4.0 attribution notices by publisher with default and custom licenseUrl", () => {
+    const map = new Map<string, BookMeta>([
+      [
+        "srd-52",
+        {
+          slug: "srd-52",
+          title: "System Reference Document 5.2",
+          publisher: "Wizards of the Coast",
+          publishedDate: "2025-04-22",
+          license: "cc-by-4.0",
+          attribution:
+            "SRD 5.2 by Wizards of the Coast LLC, licensed under CC BY 4.0.",
+        },
+      ],
+      [
+        "alpha-cc",
+        {
+          slug: "alpha-cc",
+          title: "Alpha CC Supplement",
+          publisher: "Alpha Press",
+          publishedDate: "2026-02-01",
+          license: "cc-by-4.0",
+          attribution: "Alpha CC Supplement by Alpha Press.",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/legalcode",
+        },
+      ],
+      [
+        "ogl-book",
+        {
+          slug: "ogl-book",
+          title: "OGL Book",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2020-01-01",
+          license: "ogl-1.0a",
+          oglNotice: "OGL notice",
+        },
+      ],
+    ]);
+
+    const groups = buildCcByAttributionGroups(map, new Set(map.keys()), {
+      publisherOrder: ["Wizards of the Coast"],
+    });
+
+    expect(groups).toEqual([
+      {
+        publisher: "Wizards of the Coast",
+        slug: "cc-by-wizards-of-the-coast",
+        notices: [
+          {
+            slug: "srd-52",
+            title: "System Reference Document 5.2",
+            attribution:
+              "SRD 5.2 by Wizards of the Coast LLC, licensed under CC BY 4.0.",
+            licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          },
+        ],
+      },
+      {
+        publisher: "Alpha Press",
+        slug: "cc-by-alpha-press",
+        notices: [
+          {
+            slug: "alpha-cc",
+            title: "Alpha CC Supplement",
+            attribution: "Alpha CC Supplement by Alpha Press.",
+            licenseUrl: "https://creativecommons.org/licenses/by/4.0/legalcode",
+          },
+        ],
+      },
     ]);
   });
 });

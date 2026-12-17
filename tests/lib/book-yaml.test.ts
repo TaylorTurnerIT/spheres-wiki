@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { wikiSiteConfig } from "@/config/wiki.site.config";
-import { findMissingOglBooks } from "@/pf1e/lib/ogl";
+import { findMissingCcByBooks, findMissingOglBooks } from "@/pf1e/lib/ogl";
 import type { BookMeta } from "@/spheres/types";
 
 const REQUIRED_FIELDS = [
@@ -18,6 +18,7 @@ const STAGED_REQUIRED_FIELDS = ["title", "publisher"] as const;
 const COMMUNITY_PUBLISHER_RE = /\(Community\)$/;
 const EPOCH_DATE = "1970-01-01";
 const VALID_EDITIONS = new Set(["polished", "ultimate", "original"]);
+const VALID_LICENSES = new Set(["ogl-1.0a", "cc-by-4.0"]);
 // Price must match $_.__ format (dollar + digits + dot + two digits). PLACEHOLDER is not acceptable.
 const PRICE_RE = /^\$\d+\.\d{2}$/;
 
@@ -66,6 +67,34 @@ function findCoverViolation(
     return `${book}: coverImage="${cover}" (file does not exist in src/assets/covers/)`;
   }
   return null;
+}
+
+function collectLiveBookMeta(): {
+  bookMetaMap: Map<string, BookMeta>;
+  liveSlugs: Set<string>;
+} {
+  const bookMetaMap = new Map<string, BookMeta>();
+  const liveSlugs = new Set<string>();
+  const hasMarkdown = (dir: string): boolean => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        if (hasMarkdown(path.join(dir, entry.name))) return true;
+      } else if (entry.name.endsWith(".md")) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  for (const book of sourceBooks) {
+    const data = loadBookYaml(book);
+    if (!data) continue;
+    bookMetaMap.set(book, { slug: book, ...data } as BookMeta);
+    if (hasMarkdown(path.join(contentDir, book))) {
+      liveSlugs.add(book);
+    }
+  }
+  return { bookMetaMap, liveSlugs };
 }
 
 describe("_book.yaml validation", () => {
@@ -173,32 +202,25 @@ describe("_book.yaml validation", () => {
     }
   });
 
+  it("optional license field is 'ogl-1.0a' or 'cc-by-4.0'", () => {
+    const violations: string[] = [];
+    for (const book of sourceBooks) {
+      const license = loadBookYaml(book)?.license;
+      if (license !== undefined && !VALID_LICENSES.has(String(license))) {
+        violations.push(`${book}: license="${String(license)}"`);
+      }
+    }
+    if (violations.length > 0) {
+      expect.fail(`Invalid license in:\n  ${violations.join("\n  ")}`);
+    }
+  });
+
   it("every live commercial book with entries has an OGL Section 15 notice in legal.md or _book.yaml oglNotice", () => {
     const legalMd = fs.readFileSync(
       path.join(contentDir, "__built-in__/articles/legal.md"),
       "utf8",
     );
-    const bookMetaMap = new Map<string, BookMeta>();
-    const liveSlugs = new Set<string>();
-    const hasMarkdown = (dir: string): boolean => {
-      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        if (entry.isDirectory()) {
-          if (hasMarkdown(path.join(dir, entry.name))) return true;
-        } else if (entry.name.endsWith(".md")) {
-          return true;
-        }
-      }
-      return false;
-    };
-
-    for (const book of sourceBooks) {
-      const data = loadBookYaml(book);
-      if (!data) continue;
-      bookMetaMap.set(book, { slug: book, ...data } as BookMeta);
-      if (hasMarkdown(path.join(contentDir, book))) {
-        liveSlugs.add(book);
-      }
-    }
+    const { bookMetaMap, liveSlugs } = collectLiveBookMeta();
 
     const missing = findMissingOglBooks(bookMetaMap, legalMd, liveSlugs, {
       publisherOrder: wikiSiteConfig.publisherOrder,
@@ -207,6 +229,16 @@ describe("_book.yaml validation", () => {
     if (missing.length > 0) {
       expect.fail(
         `Live commercial books missing from OGL Section 15 (add oglNotice in _book.yaml or notice in legal.md):\n  ${missing.map((b) => `${b.slug} (${b.title})`).join("\n  ")}`,
+      );
+    }
+  });
+
+  it("every live non-staged cc-by-4.0 book with entries has a non-empty attribution in _book.yaml", () => {
+    const { bookMetaMap, liveSlugs } = collectLiveBookMeta();
+    const missing = findMissingCcByBooks(bookMetaMap, liveSlugs);
+    if (missing.length > 0) {
+      expect.fail(
+        `Live non-staged cc-by-4.0 books missing attribution in _book.yaml:\n  ${missing.map((b) => `${b.slug} (${b.title})`).join("\n  ")}`,
       );
     }
   });

@@ -1,25 +1,20 @@
 #!/usr/bin/env node
 // Post-build audit: detect headings with valid id attr in page body that have
 // no corresponding data-toc-item entry in the sidebar TOC (V57).
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { SYSTEMS } from "../src/config/site.ts";
 import { verifyTocCoverage } from "./lib/toc-coverage-check.mjs";
+import {
+  loadVerifyConfig,
+  resolveConfigSection,
+} from "./lib/verify-config.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const distDir = path.resolve(__dirname, "../dist");
-const SPHERE_TYPES = new Set(Object.keys(SYSTEMS));
+const config = await loadVerifyConfig();
+const toc = await resolveConfigSection(config.toc, config);
 
-const result = verifyTocCoverage(distDir, {
-  hubRouteMatcher: (relPath) => {
-    const parts = relPath.split("/");
-    return (
-      parts.length === 3 &&
-      SPHERE_TYPES.has(parts[0]) &&
-      parts[2] === "index.html"
-    );
-  },
-});
+if (!toc) {
+  throw new Error("Missing `toc` configuration in wiki.verify.config.mjs.");
+}
+
+const result = verifyTocCoverage(config.distDir, toc);
 
 if (!result.passed) {
   for (const err of result.errors) console.error(err);

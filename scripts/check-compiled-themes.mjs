@@ -1,20 +1,27 @@
 #!/usr/bin/env bun
 // Post-build guard: verifies compiled Vanilla Extract themes and system tokens
-// in dist/_astro/*.css match src/config/wiki.theme.config.ts 1:1 (Gate C4).
+// in dist/_astro/*.css match the configured WikiThemeConfig 1:1 (Gate C4).
 
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { wikiThemeConfig } from "../src/config/wiki.theme.config.ts";
 import {
   readCompiledDistCss,
   verifyCompiledThemeCss,
 } from "./lib/compiled-theme-check.mjs";
+import {
+  loadVerifyConfig,
+  resolveConfigSection,
+} from "./lib/verify-config.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const distDir = path.resolve(__dirname, "../dist");
+const config = await loadVerifyConfig();
+const themeConfig = await resolveConfigSection(config.themeConfig, config);
 
-const distCss = readCompiledDistCss(distDir);
-const result = verifyCompiledThemeCss(wikiThemeConfig, distCss);
+if (!themeConfig) {
+  throw new Error(
+    "Missing `themeConfig` configuration in wiki.verify.config.mjs.",
+  );
+}
+
+const distCss = readCompiledDistCss(config.distDir);
+const result = verifyCompiledThemeCss(themeConfig, distCss);
 
 if (!result.passed) {
   console.error("Compiled theme CSS verification failed:\n");
@@ -23,5 +30,5 @@ if (!result.passed) {
 }
 
 console.log(
-  `Compiled theme CSS verified: ${result.verifiedThemes}/${wikiThemeConfig.themes.length} themes and ${wikiThemeConfig.systemAccents.length} system accents match 1:1 in dist/_astro/*.css.`,
+  `Compiled theme CSS verified: ${result.verifiedThemes}/${themeConfig.themes.length} themes and ${themeConfig.systemAccents.length} system accents match 1:1 in dist/_astro/*.css.`,
 );
