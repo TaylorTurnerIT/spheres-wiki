@@ -933,4 +933,14 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
       ':root[data-sphere-card-view="compact"] .sphere-page:not([data-sphere-ready="true"]) .sphere-overview .entry-card--collapsible > .entry-card-body',
     );
   });
+
+  it("uses the dark inset talent-card background token on ClassInfoBlock", () => {
+    const classInfo = readSrc("src/pf1e/components/ClassInfoBlock.astro");
+    expect(classInfo).toMatch(
+      /\.class-info-block\s*\{[^}]*background:\s*var\(--clr-bg\);/,
+    );
+    expect(classInfo).not.toMatch(
+      /\.class-info-block\s*\{[^}]*background:\s*var\(--clr-surface\);/,
+    );
+  });
 });
