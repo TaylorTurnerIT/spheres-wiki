@@ -1057,4 +1057,16 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     );
     expect(css).toContain(".sphere-page .sphere-related-group");
   });
+
+  it("applies the Vanilla Extract browseHeadingClass on tag detail headings", () => {
+    const tagDetail = readSrc("src/pages/tags/[tag].astro");
+
+    expect(tagDetail).toContain(
+      'import { browseHeadingClass } from "@/core/styles/browse.css";',
+    );
+    expect(tagDetail).not.toContain('class="browse-heading"');
+    expect(
+      tagDetail.match(/browse-heading \$\{browseHeadingClass\}/g),
+    ).toHaveLength(2);
+  });
 });

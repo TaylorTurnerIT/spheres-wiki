@@ -10,6 +10,7 @@ import {
   type BrowseOption,
   type BrowseRow,
 } from "@/core/lib/browseRow";
+import { browseHeadingClass } from "@/core/styles/browse.css";
 import { renderMarkdownFragment } from "@/spheres/lib/renderBody";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import {
@@ -108,7 +109,7 @@ const tailStatusText = deferTail
 
   {totalRows === 0 ? (
     <div class="content-main">
-      <h1 class="browse-heading" id="tag-detail-heading">{headingText}</h1>
+      <h1 class={`browse-heading ${browseHeadingClass}`} id="tag-detail-heading">{headingText}</h1>
       {hasIntro && (
         <div class="tag-detail-intro">
           {descriptionHtml && <div class="entry-description tag-detail-desc" set:html={descriptionHtml} />}
@@ -140,7 +141,7 @@ const tailStatusText = deferTail
         tailUrl={tailUrl}
         deferTail={deferTail}
       >
-        <h1 slot="heading" class="browse-heading" id="tag-detail-heading" data-static-heading="true">
+        <h1 slot="heading" class={`browse-heading ${browseHeadingClass}`} id="tag-detail-heading" data-static-heading="true">
           {headingText}
         </h1>
         {hasIntro && (
