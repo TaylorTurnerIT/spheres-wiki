@@ -179,12 +179,21 @@ const covers = coverResults.filter(
   }
 
   .system-collage-copy .page-title {
+    display: block;
     margin: 0;
     font-size: calc(clamp(1.75rem, 4.2vw, 2.75rem) * var(--content-scale));
     line-height: 1.1;
     letter-spacing: 0.01em;
     overflow-wrap: break-word;
     min-width: 0;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
+
+  @supports not (text-box-trim: trim-both) {
+    .system-collage-copy .page-title {
+      transform: translateY(0.08em);
+    }
   }
 
   .system-collage-intro {
