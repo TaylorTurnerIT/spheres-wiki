@@ -5,6 +5,7 @@ sphere: telekinesis
 edition: "original"
 tags: ["combat", "protokinesis"]
 tier: feat
+summary: "Raise your Force Shield AC bonus to +3 (+1 per 5 CL), count it as a light shield with hardness and 10 HP, bash with it, and reform as a swift action."
 ---
 
 **Prerequisites:** Telekinesis sphere, Force Shield, character level 5th.

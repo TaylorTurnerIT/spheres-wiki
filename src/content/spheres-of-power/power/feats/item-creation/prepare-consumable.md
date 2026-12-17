@@ -3,6 +3,7 @@ id: "prepare-consumable"
 name: "Prepare Consumable"
 tags: []
 tier: feat
+summary: "Craft consumable items for one chosen sphere as if you had Capture Spell and Distill Compound, or reduce crafting time from hours to minutes if you already do."
 ---
 
 **Prerequisites:** Caster level 1st.

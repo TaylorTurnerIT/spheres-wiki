@@ -4,6 +4,7 @@ name: Mind-Rending Fear
 tags:
   - combat
 tier: feat
+summary: "Whenever you cause a creature to become shaken, frightened, or otherwise afraid, deal 1d4 Wisdom damage (or double strain damage) unless a Will save negates it."
 ---
 
 **Prerequisite:** Intimidate 9 ranks.

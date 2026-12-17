@@ -3,6 +3,7 @@ id: "heroic-senses"
 name: "Heroic Senses"
 tags: ["aristeia"]
 tier: feat
+summary: "Gain +2 (+2 per 10 ranks) on Perception, plus all-around vision and 60-foot blindsense (upgrading to blindsight and True Seeing) during Aristeia."
 ---
 
 In your greatest moment, you are given increased clarity regarding your surroundings.

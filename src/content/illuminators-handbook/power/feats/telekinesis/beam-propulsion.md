@@ -5,6 +5,7 @@ sphere: telekinesis
 dualSphere: light
 tags: []
 tier: feat
+summary: "Increase casting or concentration action by one step to both make a target glow and lift or maintain it with Telekinesis."
 ---
 
 **Prerequisites:** Light sphere, Telekinesis sphere.

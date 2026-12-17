@@ -4,6 +4,7 @@ name: "Undead Animal Companion"
 sphere: death
 tags: []
 tier: feat
+summary: "Gain or reanimate a skeleton or zombie animal companion that keeps its Int, Wis, feats, skills, tricks, and companion abilities."
 ---
 
 Your animal companions serve you beyond the grave.

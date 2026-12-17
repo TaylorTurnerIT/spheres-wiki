@@ -5,6 +5,7 @@ sphere: weather
 dualSphere: enhancement
 tags: []
 tier: feat
+summary: "Animate a tornado in severity 4+ wind via Animate Object as a Huge whirlwind animated object that scales in Strength and DC above caster level 10."
 ---
 
 **Prerequisites:** Enhancement sphere, Weather sphere, Animate Object, Tornado Lord.

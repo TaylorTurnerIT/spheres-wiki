@@ -4,6 +4,7 @@ name: "Careful Caster"
 edition: "original"
 tags: ["wild-magic"]
 tier: feat
+summary: "Increase a sphere effect's casting time by one step to reduce its wild magic chance by 25% plus 5% per additional wild magic feat (max 50%)."
 ---
 
 **Prerequisites:** Casting class feature.

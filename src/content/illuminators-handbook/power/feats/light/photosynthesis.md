@@ -4,6 +4,7 @@ name: "Photosynthesis"
 sphere: light
 tags: []
 tier: feat
+summary: "Heal your character level in HP once per minute in bright light as a move action up to half max HP, and need no food or drink after 1 hour there."
 ---
 
 **Prerequisites:** Con 13, Survival 3 ranks, Light Sphere.

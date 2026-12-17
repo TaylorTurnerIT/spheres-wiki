@@ -4,6 +4,7 @@ name: "Deduction"
 sphere: war
 tags: []
 tier: feat
+summary: "Allies sharing your mandate gain your studied combat bonuses against the same target and can trigger studied strike, but only one ally besides you."
 ---
 
 **Prerequisites:** War sphere, studied combat class feature.

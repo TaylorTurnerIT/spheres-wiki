@@ -4,6 +4,7 @@ name: "Tether Adept"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Anchor an Energy Tether to a wall or ceiling, then as a move action move to any legal square in reach with an Acrobatics check, avoiding attacks of opportunity."
 ---
 
 **Prerequisites:** Destruction sphere, Energy Tether talent

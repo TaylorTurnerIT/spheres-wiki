@@ -4,6 +4,7 @@ name: "Magician's Trade"
 sphere: enhancement
 tags: ["counterspell"]
 tier: feat
+summary: "End an enhancement you created on yourself to let Counterspell end one additional magical effect, with no limit on how many enhancements you cancel."
 ---
 
 **Prerequisites:** Counterspell, access to the Enhancement sphere.

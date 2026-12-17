@@ -3,6 +3,7 @@ id: "create-spell-book"
 name: "Create Spell Book"
 tags: ["general"]
 tier: feat
+summary: "Record spellcrafted spells in a magic spellbook to gain access to more spells beyond your normal limit."
 ---
 
 **Prerequisites:** Casting class feature, Spellcrafting.

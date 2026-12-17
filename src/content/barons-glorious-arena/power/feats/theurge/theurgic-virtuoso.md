@@ -4,6 +4,7 @@ name: Theurgic Virtuoso
 tags:
   - theurge
 tier: feat
+summary: "Choose two magic talents or base spheres you possess and use them as part of all your casting traditions; may be taken multiple times."
 ---
 
 **Prerequisites:** Caster level 1st or higher with at least two casting traditions.

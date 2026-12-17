@@ -5,6 +5,7 @@ sphere: war
 dualSphere: dark
 tags: []
 tier: feat
+summary: "Spend a spell point when creating a totem to add a darkness ability, making the whole totem area darkness in which your melds work."
 ---
 
 **Prerequisites:** Dark sphere, War sphere.

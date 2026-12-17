@@ -3,6 +3,7 @@ id: "spell-proxy"
 name: "Spell Proxy"
 tags: ["proxy"]
 tier: feat
+summary: "Gain Create Proxy as an enhancement, letting you enhance creatures to act as aiding casters via Circle Casting without talents or a spell pool."
 ---
 
 **Prerequisites:** Circle Casting, access to the Enhancement sphere.

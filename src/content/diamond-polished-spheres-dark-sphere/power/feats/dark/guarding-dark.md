@@ -6,6 +6,7 @@ dualSphere: protection
 tags:
   - dual-sphere
 tier: feat
+summary: "Gain Darkness's Embrace, Shadow Cage, and Umbral Protection, letting wards count as glooms and adding cloaks to aegises or sacrificing them as aegises."
 ---
 
 **Prerequisites:** Dark sphere, Protection sphere.

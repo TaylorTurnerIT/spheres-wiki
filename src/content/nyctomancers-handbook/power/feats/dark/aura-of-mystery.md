@@ -4,6 +4,7 @@ name: "Aura of Mystery"
 sphere: dark
 tags: []
 tier: feat
+summary: "Gain Obfuscation as a constant effect in dim light or darkness, raising or dismissing it as a standard action at no spell point cost."
 ---
 
 **Prerequisite:** Dark sphere, Obfuscation.

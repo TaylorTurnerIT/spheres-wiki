@@ -3,6 +3,7 @@ id: "staff-technique"
 name: "Staff Technique"
 tags: ["combat"]
 tier: feat
+summary: "Increase the base damage die of any staff you wield as a weapon by two weapon size categories."
 ---
 
 **Prerequisites:** Base attack bonus +1.

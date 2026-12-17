@@ -5,6 +5,7 @@ tags:
   - wild-magic
   - drawback
 tier: feat
+summary: "A successful concentration check cuts strain damage from spell points by 1, and a check (DC 15 + half caster level) reduces wild magic chance by 25% or more."
 ---
 
 **Prerequisites:** Unsettling Casting

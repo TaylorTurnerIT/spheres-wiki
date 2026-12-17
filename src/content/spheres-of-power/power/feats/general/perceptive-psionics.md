@@ -3,6 +3,7 @@ id: "perceptive-psionics"
 name: "Perceptive Psionics"
 tags: ["general"]
 tier: feat
+summary: "Apply battlefield relay at half strength even against targets that succeed on their save or are immune to mind-affecting effects."
 ---
 
 **Prerequisites:** Psionics class feature, battlefield relay psionic effect, Perception 7 ranks, Sense Motive 7 ranks.

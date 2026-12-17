@@ -4,6 +4,7 @@ name: "Kinetic Creation"
 sphere: telekinesis
 tags: []
 tier: feat
+summary: "Create simple objects of regenerating telekinetic force (hardness 10, 3 hp per inch) with the Creation sphere that can be dispelled."
 ---
 
 **Prerequisites:** Caster level 7th, Creation Sphere, Telekinesis Sphere

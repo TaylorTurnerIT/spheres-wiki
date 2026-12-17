@@ -5,6 +5,7 @@ sphere: nature
 dualSphere: light
 tags: []
 tier: feat
+summary: "Make fires you create with create fire glow, and maintain concentration on fire geomancy and bright glow with a single action."
 ---
 
 **Prerequisites:** Light sphere, Nature sphere (fire geomancing).

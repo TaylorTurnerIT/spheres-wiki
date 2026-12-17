@@ -4,6 +4,7 @@ name: "Mutagenic Enhancements"
 sphere: enhancement
 tags: []
 tier: feat
+summary: "Enhance a creature to grant it a shapeshift trait, making the effect polymorph; only one such enhancement at a time, and the trait ignores your shapeshift limit."
 ---
 
 **Prerequisites:** Access to the Alteration sphere, at least one (enhance) talent.

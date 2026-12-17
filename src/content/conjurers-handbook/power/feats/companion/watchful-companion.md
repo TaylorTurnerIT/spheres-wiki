@@ -4,6 +4,7 @@ name: "Watchful Companion"
 sphere: conjuration
 tags: ["companion"]
 tier: feat
+summary: "A companion summoned for 1 day survives your rest, can be renewed by paying the summoning cost again, and can wake you as a free action within long range."
 ---
 
 **Prerequisites:** Conjuration sphere, Greater Summoning, Lingering Companion.

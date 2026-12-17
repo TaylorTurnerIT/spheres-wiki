@@ -4,6 +4,7 @@ name: "Plague Lord"
 sphere: death
 tags: []
 tier: feat
+summary: "Force creatures that fail a save against Inflict Disease to immediately save against all current diseases, suffering effects on failures."
 ---
 
 Diseases you inflict fester at an alarming rate.

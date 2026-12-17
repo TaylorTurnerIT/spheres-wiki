@@ -4,6 +4,7 @@ name: "Object Familiar"
 sphere: enhancement
 tags: []
 tier: feat
+summary: "Choose a Tiny animated object as your familiar; its type does not change, and feats improving your Animate Object apply to it."
 ---
 
 **Prerequisites:** Ability to acquire a new familiar, Animate Object.

@@ -4,6 +4,7 @@ name: "Cold Heart"
 sphere: death
 tags: ["necrosis"]
 tier: feat
+summary: "Spend 1 SP as an immediate action for cold and electricity resistance 5 per necrosis feat for 1 round per feat, gaining passive 10 and immunity at four feats."
 ---
 
 Your blood flow slows and heartbeat grows erratic without significant harm to you, increasing your ability to survive freezing temperatures and electric shocks.

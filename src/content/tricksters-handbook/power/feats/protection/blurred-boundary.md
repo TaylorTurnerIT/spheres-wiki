@@ -5,6 +5,7 @@ sphere: protection
 dualSphere: illusion
 tags: []
 tier: feat
+summary: "Apply a glamer to creatures inside your barrier against an attack breaking it, and attach an aegis to a glamer for its duration without extra aegis benefits."
 ---
 
 **Prerequisites:** Illusion sphere, Protection sphere and any (glamer) talent.

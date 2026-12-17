@@ -6,6 +6,7 @@ dualSphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "Gain a succor talent that lets you sacrifice an aegis to make a telekinetic catch for its bearer or, with Telekinetic Push, push an adjacent enemy."
 ---
 
 **Prerequisites:** Protection sphere, Telekinesis sphere.

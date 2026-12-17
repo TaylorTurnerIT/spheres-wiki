@@ -3,6 +3,7 @@ id: "arcane-fusion"
 name: "Arcane Fusion"
 tags: ["theurge"]
 tier: feat
+summary: "Combine boons and drawbacks from multiple eligible casting traditions on a shared magic effect and draw spell points from any of them."
 ---
 
 You integrate multiple traditions to unleash a potent form of magic.

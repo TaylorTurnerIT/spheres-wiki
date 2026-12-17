@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Spend a standard action (provoking AoOs) to focus your odor of susceptibility onto one breathing foe within 20 feet, raising its penalty to -2."
 ---
 
 By focusing your naturally disruptive odor you are able to sap another creature of its willpower.

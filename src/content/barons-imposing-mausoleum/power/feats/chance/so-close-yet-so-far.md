@@ -4,6 +4,7 @@ name: So Close, Yet So Far
 tags:
   - chance
 tier: feat
+summary: "Gain a kismet point as if you had rolled a natural 1 when you fail an eligible roll by exactly 1, and you know when this happens."
 ---
 
 **Prerequisite:** Kismet pool.

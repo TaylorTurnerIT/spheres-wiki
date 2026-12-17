@@ -4,6 +4,7 @@ name: "Water Manipulator"
 sphere: fallen-fey
 tags: []
 tier: feat
+summary: "Use Water Mastery abilities as geomancing abilities at your geomancing range, using the higher of your Nature (water) and Fallen Fey caster levels."
 ---
 
 **Prerequisites:** Fallen Fey sphere, Water Mastery, Nature Sphere (water geomancing).

@@ -4,6 +4,7 @@ name: "Totem of Undoing"
 sphere: war
 tags: []
 tier: feat
+summary: "Spend a spell point so enemies in the totem must make a Fortitude save or become faded, dealing half damage and treating others as incorporeal."
 ---
 
 **Prerequisites:** War sphere, 10th caster level or higher.

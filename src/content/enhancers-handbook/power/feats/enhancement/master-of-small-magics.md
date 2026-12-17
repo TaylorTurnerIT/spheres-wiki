@@ -4,6 +4,7 @@ name: "Master of Small Magics"
 sphere: enhancement
 tags: []
 tier: feat
+summary: "While under your own enhancement, double cantrip duration or matter or raise range to Medium, and originate them from any enhanced target within 30 feet."
 ---
 
 **Prerequisites:** Cantrips, access to the Enhancement sphere.

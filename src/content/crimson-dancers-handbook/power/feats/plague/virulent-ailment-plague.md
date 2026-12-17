@@ -4,6 +4,7 @@ name: Virulent Ailment (Plague)
 sphere: blood
 tags:
   - plague
+summary: "Spend 1 SP or martial focus to inflict blight disease via touch attack, or infuse it into a magic sphere effect or attack action."
 ---
 
 **Prerequisites:** Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5.

@@ -3,6 +3,7 @@ id: defiant-magic
 name: Defiant Magic
 tier: feat
 tags: []
+summary: "Add +2 to MSB and MSD for conflicting sphere abilities, or spend 1 spell point to double this bonus for the initial conflict check."
 ---
 
 *Your magic bows to none.*  

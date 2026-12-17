@@ -3,6 +3,7 @@ id: "craft-spell-engine"
 name: "Craft Spell Engine"
 tags: ["item-creation"]
 tier: feat
+summary: "Craft sphere wands with their own base sphere, caster level, talents, and rechargeable spell point pool starting at 1,000 gp."
 ---
 
 *Replaces Craft Wand.*

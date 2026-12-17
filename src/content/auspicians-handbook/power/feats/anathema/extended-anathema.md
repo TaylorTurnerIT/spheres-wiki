@@ -3,6 +3,7 @@ id: "extended-anathema"
 name: "Extended Anathema"
 tags: ["anathema"]
 tier: feat
+summary: "Increase your anathema's range to 60 feet; you may take this feat up to 3 times, adding 30 feet each time to a maximum of 120 feet."
 ---
 
 **Prerequisites:** Anathema

@@ -4,6 +4,7 @@ name: "Before Creation Comes Destruction"
 sphere: creation
 tags: []
 tier: feat
+summary: "Gain 1 temporary spell point (max casting ability mod, min 1) when destroy reduces an object to 0 hp, usable only to create objects of that size or smaller."
 ---
 
 **Prerequisites:** Creation sphere.

@@ -5,6 +5,7 @@ sphere: light
 dualSphere: alteration
 tags: []
 tier: feat
+summary: "When shapeshifting a target, also make it glow and maintain both with one action; a light talent on that glow counts against your shapeshift traits."
 ---
 
 **Prerequisites:** Alteration sphere, Light sphere.

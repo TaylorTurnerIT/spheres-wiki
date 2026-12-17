@@ -4,6 +4,7 @@ name: "Careful Magic"
 sphere: enhancement
 tags: ["drawback"]
 tier: feat
+summary: "Add your casting ability modifier (min +1) to MSD against counters and dispels; spend 1 extra SP when enhancing to make dispellers roll twice and take the worse result."
 ---
 
 **Prerequisites:** Extended Casting, access to the Enhancement sphere.

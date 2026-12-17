@@ -4,6 +4,7 @@ name: "Unseelie Trapper"
 sphere: fallen-fey
 tags: []
 tier: feat
+summary: "Place any Trap sphere snare you know in place of your Snare Setter snare without a trap bag, using Craft (traps) ranks as caster level."
 ---
 
 **Prerequisites:** Fallen Fey sphere, Snare Setter, Trap Sphere.

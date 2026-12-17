@@ -4,6 +4,7 @@ name: Tentacle Grappler
 edition: original
 tags:
   - combat
+summary: "Once per round after hitting with a tentacle, make a grapple combat maneuver as a free action that does not provoke an attack of opportunity."
 ---
 
 Enemies quickly learn to fear your tentacles— even being grazed by your many appendages can lead to a quick death.

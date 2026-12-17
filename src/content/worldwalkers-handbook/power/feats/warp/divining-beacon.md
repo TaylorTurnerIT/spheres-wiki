@@ -5,6 +5,7 @@ sphere: warp
 dualSphere: divination
 tags: []
 tier: feat
+summary: "Sense sizes and movement within 10 feet of your teleport beacons and scry from them with Divination (whose sensor is only dispelled by dispelling the beacon)."
 ---
 
 **Prerequisites:** Divination sphere, Warp sphere, Teleport Beacon.

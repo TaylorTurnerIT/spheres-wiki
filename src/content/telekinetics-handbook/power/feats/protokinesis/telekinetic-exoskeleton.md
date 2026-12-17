@@ -3,6 +3,7 @@ id: "telekinetic-exoskeleton"
 name: "Telekinetic Exoskeleton"
 tags: ["protokinesis"]
 tier: feat
+summary: "Use a swift action to gain one indefinite telekinetic benefit: casting modifier to Strength/Climb/Swim, temporary hit points, or +10 feet speed."
 ---
 
 **Prerequisites:** Character level 3rd, Telekinesis Sphere

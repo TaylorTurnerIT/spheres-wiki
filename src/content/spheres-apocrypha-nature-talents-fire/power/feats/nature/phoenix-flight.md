@@ -4,6 +4,7 @@ name: "Phoenix Flight"
 sphere: nature
 tags: []
 tier: feat
+summary: "Increase your Ride the Flames fly speed by 30 feet, maintain it outside your turn, and hover if you meet the requirements."
 ---
 
 **Prerequisites:** Nature Sphere, Ride the Flames, 5th caster level or higher.

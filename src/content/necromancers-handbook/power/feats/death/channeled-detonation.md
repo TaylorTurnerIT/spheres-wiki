@@ -4,6 +4,7 @@ name: "Channeled Detonation"
 sphere: death
 tags: []
 tier: feat
+summary: "Sacrifice a controlled mindless undead via channel energy to burst from it for +1 damage or healing per HD, or as an immediate action for 1 extra SP at 0 HP."
 ---
 
 You can overcharge your connection with your undead using your channel energy ability.

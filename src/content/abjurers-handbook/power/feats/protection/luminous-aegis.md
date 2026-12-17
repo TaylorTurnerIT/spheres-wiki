@@ -6,6 +6,7 @@ dualSphere: light
 edition: "original"
 tags: []
 tier: feat
+summary: "As a swift action, make an ally bearing your aegis glow, though brightening it further requires a separate action and the glow's duration is unchanged."
 ---
 
 **Prerequisites:** Light sphere, Protection sphere.

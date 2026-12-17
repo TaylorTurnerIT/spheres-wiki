@@ -4,6 +4,7 @@ name: "Smolder Resin"
 sphere: nature
 tags: []
 tier: feat
+summary: "Your pummel geomancing deals additional fire damage equal to your casting ability modifier with each hit that deals damage."
 ---
 
 **Prerequisite:** Nature Sphere, Fire Geomancing and Plantlife Geomancing.

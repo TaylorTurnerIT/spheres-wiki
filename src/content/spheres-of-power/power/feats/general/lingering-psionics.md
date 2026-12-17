@@ -3,6 +3,7 @@ id: "lingering-psionics"
 name: "Lingering Psionics"
 tags: ["general"]
 tier: feat
+summary: "Extend the bonuses and penalties of a psionic effect for 2 rounds after ending it, unless you start a new psionic effect."
 ---
 
 **Prerequisite:** Psionics class feature.

@@ -3,6 +3,7 @@ id: "capture-spell"
 name: "Capture Spell"
 tags: ["item-creation"]
 tier: feat
+summary: "Craft ritual scrolls and talent-based scrolls at a base cost of 25 gp times caster level times complexity."
 ---
 
 *Replaces Scribe Scroll.*

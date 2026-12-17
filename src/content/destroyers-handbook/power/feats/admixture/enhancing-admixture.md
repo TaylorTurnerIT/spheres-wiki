@@ -4,6 +4,7 @@ name: "Enhancing Admixture"
 sphere: destruction
 tags: ["admixture"]
 tier: feat
+summary: "Spend an extra spell point when using Admixture to target one damaged creature with an Enhancement effect, or more with Mass Enhancement."
 ---
 
 **Prerequisites:** Enhancement sphere, Destruction sphere, Admixture talent

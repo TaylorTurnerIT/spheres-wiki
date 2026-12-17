@@ -4,6 +4,7 @@ name: "Nebulous Admixture"
 sphere: destruction
 tags: ["admixture"]
 tier: feat
+summary: "Spend an extra spell point when using Admixture to apply a shroud effect you know to one damaged target instead of a second blast type."
 ---
 
 **Prerequisites:** Destruction sphere, Weather sphere, Admixture.

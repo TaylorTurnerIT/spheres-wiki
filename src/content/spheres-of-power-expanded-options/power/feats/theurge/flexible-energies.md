@@ -3,6 +3,7 @@ id: "flexible-energies"
 name: "Flexible Energies"
 tags: ["theurge"]
 tier: feat
+summary: "Use spell points from one casting tradition to power effects of another tradition by spending 1 additional spell point from either pool."
 ---
 
 Your arcane power can be converted between multiple sources.

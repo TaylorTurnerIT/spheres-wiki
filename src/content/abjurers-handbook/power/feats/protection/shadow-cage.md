@@ -6,6 +6,7 @@ dualSphere: dark
 edition: "original"
 tags: []
 tier: feat
+summary: "Spend a spell point when creating a ward to make its entire area a darkness from one of your darkness abilities, with melds treating it as your darkness."
 ---
 
 **Prerequisites:** Dark sphere, Protection sphere.

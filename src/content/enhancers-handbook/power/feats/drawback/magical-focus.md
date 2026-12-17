@@ -4,6 +4,7 @@ name: "Magical Focus"
 sphere: enhancement
 tags: ["drawback"]
 tier: feat
+summary: "Enhance your focus and the effect continues without concentration for free, though other spell point costs for relinquishing concentration still apply."
 ---
 
 **Prerequisites:** Focus Casting, access to the Enhancement sphere.

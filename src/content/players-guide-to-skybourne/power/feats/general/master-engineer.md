@@ -4,6 +4,7 @@ name: Master Engineer
 edition: original
 tags:
   - general
+summary: "Boost ship engine power by 75% when pushing or 150% when overloading and add +2 when aiding the pilot after serving 1 week as engineer."
 ---
 
 When you learn the ins and outs of an engine, you can coax more from it than another engineer could.

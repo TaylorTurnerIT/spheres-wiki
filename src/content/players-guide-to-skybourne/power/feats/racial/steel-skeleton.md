@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Gain +1 natural armor, +1 CMB/CMD, and +2 effective Str for carrying and Str checks, while doubling weight and reducing speeds by 5 feet."
 ---
 
 A solid frame can easily make the difference in a fight, and few are as firm bodied as you are—welded steel bars are hidden throughout your body, making you extraordinarily tough.

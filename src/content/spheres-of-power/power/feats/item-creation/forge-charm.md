@@ -3,6 +3,7 @@ id: "forge-charm"
 name: "Forge Charm"
 tags: ["item-creation"]
 tier: feat
+summary: "Enchant wearable items with permanent bonuses such as ability, AC, save, skill, or resistance charms using your MSB and required base spheres."
 ---
 
 *Replaces Forge Ring.*

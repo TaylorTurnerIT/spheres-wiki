@@ -5,6 +5,7 @@ sphere: warp
 dualSphere: light
 tags: []
 tier: feat
+summary: "Emit a momentary bright light glow (optionally modified by Light talents) at your origin or destination whenever you teleport yourself."
 ---
 
 **Prerequisites:** Light sphere, Warp sphere.

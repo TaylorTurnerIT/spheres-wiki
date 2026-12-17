@@ -4,6 +4,7 @@ name: "Wall Master"
 sphere: creation
 tags: []
 tier: feat
+summary: "Double the size of a wall you create when anchoring it into another object."
 ---
 
 **Prerequisites:** Creation sphere

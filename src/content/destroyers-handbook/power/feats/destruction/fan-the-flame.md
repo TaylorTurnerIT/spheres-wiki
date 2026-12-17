@@ -4,6 +4,7 @@ name: "Fan the Flame"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Fire from your Fire Blast deals damage equal to the largest fire you can affect on the next round instead of 1d6, and can be sustained by concentration or 1 spell point."
 ---
 
 **Prerequisites:** Destruction sphere, Fire Blast talent, Nature sphere (fire geomancing), 3rd caster level or higher

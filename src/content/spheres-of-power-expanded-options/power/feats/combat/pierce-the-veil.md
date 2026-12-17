@@ -3,6 +3,7 @@ id: "pierce-the-veil"
 name: "Pierce the Veil"
 tags: ["combat"]
 tier: feat
+summary: "Take an attack penalty up to half your BAB (rounded up) to reduce a magical miss chance by 10% per -1 penalty on that attack."
 ---
 
 **Prerequisites:** Wis 13, base attack bonus +2.

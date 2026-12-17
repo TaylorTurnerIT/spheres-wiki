@@ -6,6 +6,7 @@ dualSphere: life
 edition: "original"
 tags: []
 tier: feat
+summary: "Whenever an aegis-bearing ally within cure range is damaged, use an immediate action to heal them from your fount of life."
 ---
 
 **Prerequisites:** Life sphere, Fount of Life, Protection sphere.

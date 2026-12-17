@@ -4,6 +4,7 @@ name: "Soulfire"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Accept 2 or more Constitution burn as a free action for 1 temporary spell point per 2 burn, making half the blast's damage untyped and bypassing spell resistance."
 ---
 
 **Prerequisites:** Destruction sphere, 5th caster level or higher

@@ -4,6 +4,7 @@ name: "Fool's Counterspell"
 sphere: illusion
 tags: ["counterspell"]
 tier: feat
+summary: "Force the caster of a spell you counter to make a Will save or believe via a figment that the countered spell succeeded."
 ---
 
 **Prerequisites:** Illusion sphere or Mind sphere, Counterspell.

@@ -4,6 +4,7 @@ name: Shadow Feast
 sphere: dark
 tags: []
 tier: feat
+summary: "Gain up to half your casting ability score in spell points once per day as a free action, then take 2 casting ability burn per point and lose your shadow."
 ---
 
 *Certain schools of thought heavily warn against burning one's own wick at the base.*  

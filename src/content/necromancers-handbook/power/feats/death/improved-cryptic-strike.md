@@ -4,6 +4,7 @@ name: "Improved Cryptic Strike"
 sphere: death
 tags: []
 tier: feat
+summary: "Activate Cryptic Strike as a swift action so your next weapon or natural attack before your next turn delivers your ghost strike."
 ---
 
 **Prerequisites:** Cryptic Strike.

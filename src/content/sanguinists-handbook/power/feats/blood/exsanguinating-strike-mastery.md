@@ -4,6 +4,7 @@ name: "Exsanguinating Strike Mastery"
 sphere: blood
 tags: []
 tier: feat
+summary: "Avoid provoking attacks of opportunity for casting when using Exsanguinating Strike."
 ---
 
 **Prerequisites:** Exsanguinating Strike.

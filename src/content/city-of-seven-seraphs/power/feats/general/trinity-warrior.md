@@ -3,6 +3,7 @@ id: "trinity-warrior"
 name: "Trinity Warrior"
 tags: ["general"]
 tier: feat
+summary: "Substitute your base attack bonus for caster, manifester or similar level in one non-spherecasting class, or one sphere with GM approval, never above Hit Dice."
 ---
 
 Your martial skill has begun to blend with your supernatural power.

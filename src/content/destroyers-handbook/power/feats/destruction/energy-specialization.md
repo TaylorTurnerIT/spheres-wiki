@@ -4,6 +4,7 @@ name: "Energy Specialization"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Choose a blast type group to gain a +2 insight bonus to caster level with destructive blasts using its blast types."
 ---
 
 **Prerequisites:** Destruction sphere, 5th caster level or higher

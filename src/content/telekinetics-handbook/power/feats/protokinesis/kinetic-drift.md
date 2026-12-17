@@ -3,6 +3,7 @@ id: "kinetic-drift"
 name: "Kinetic Drift"
 tags: ["protokinesis"]
 tier: feat
+summary: "Hover up to 1 foot above the ground to ignore difficult terrain and control your fall at 30 feet per round to negate all falling damage."
 ---
 
 **Prerequisites:** Character level 5th, Telekinesis Sphere, Counterweight

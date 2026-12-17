@@ -4,6 +4,7 @@ name: "Addictive Power"
 sphere: enhancement
 tags: ["drawback"]
 tier: feat
+summary: "Relinquishing concentration on a self-targeted enhancement delays addiction penalties until the effect ends, and you gain a +1 bonus to saves while suffering them."
 ---
 
 **Prerequisites:** Addictive Casting, access to the Enhancement sphere.

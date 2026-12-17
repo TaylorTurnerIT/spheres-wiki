@@ -5,6 +5,7 @@ sphere: nature
 dualSphere: destruction
 tags: []
 tier: feat
+summary: "Use your casting ability modifier instead of other ability modifiers for attack and damage on destructive blasts matching your geomancy."
 ---
 
 **Prerequisites:** Nature sphere (any geomancing package), at least one (blast type) talent.

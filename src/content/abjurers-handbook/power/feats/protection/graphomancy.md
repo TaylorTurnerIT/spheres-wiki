@@ -5,6 +5,7 @@ sphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "When you create a ward, gain a caster level bonus equal to half your Craft (calligraphy) ranks rounded up, capped at your Hit Dice."
 ---
 
 **Prerequisites:** Protection sphere, Craft (calligraphy) 1 rank.

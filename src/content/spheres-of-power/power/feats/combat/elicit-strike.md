@@ -3,6 +3,7 @@ id: "elicit-strike"
 name: "Elicit Strike"
 tags: ["combat"]
 tier: feat
+summary: "Spend a swift action after hitting with an unarmed strike to deliver a touch emotion power without provoking attacks of opportunity."
 ---
 
 **Prerequisites:** Improved Unarmed Strike, Emotion class feature.

@@ -3,6 +3,7 @@ id: "unreasonable-coordination"
 name: "Unreasonable Coordination"
 tags: ["combat"]
 tier: feat
+summary: "Treat one extra arm beyond two as an off-hand to make an extra off-hand attack during two-weapon fighting (stackable per extra arm)."
 ---
 
 Those extra arms are not just for display. A little practice and dedication and you can get them all moving independently.

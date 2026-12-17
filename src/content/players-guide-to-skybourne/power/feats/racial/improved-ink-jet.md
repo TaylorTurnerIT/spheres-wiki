@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Use your cecaelia ink jet racial ability once per hour instead of once per day."
 ---
 
 Over time you've carefully tended your ink glands to produce far more than they normally would.

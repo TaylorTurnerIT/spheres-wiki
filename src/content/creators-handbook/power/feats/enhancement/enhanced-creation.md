@@ -5,6 +5,7 @@ sphere: enhancement
 dualSphere: creation
 tags: []
 tier: feat
+summary: "Enhance an object with one enhancement you possess as part of the same create action, concentrating on both with one action."
 ---
 
 **Prerequisites:** Creation sphere, Enhancement sphere.

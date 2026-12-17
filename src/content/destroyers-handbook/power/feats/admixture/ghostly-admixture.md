@@ -4,6 +4,7 @@ name: "Ghostly Admixture"
 sphere: death
 tags: ["admixture"]
 tier: feat
+summary: "Spend an extra spell point when using Admixture to apply a Ghost Strike you know to one damaged target instead of a second blast type."
 ---
 
 **Prerequisites:** Death sphere, Destruction sphere, Admixture talent

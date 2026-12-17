@@ -4,6 +4,7 @@ name: "Afterglow"
 sphere: light
 tags: []
 tier: feat
+summary: "Cause any creature you affect with a positive energy ability to glow, requiring a separate action to make it glow brightly."
 ---
 
 **Prerequisites:** Light sphere.

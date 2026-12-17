@@ -4,6 +4,7 @@ name: "Channel Destruction"
 sphere: destruction
 tags: ["channeling"]
 tier: feat
+summary: "Imbue channel energy with a blast type talent to harm all creatures in the area, using that blast's die size, damage type, and effects."
 ---
 
 **Prerequisites:** Destruction sphere, Channel Energy class feature

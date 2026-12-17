@@ -4,6 +4,7 @@ name: "Companion Teleport"
 sphere: warp
 tags: []
 tier: feat
+summary: "Bring a touched bonded companion when teleporting yourself, counting as a single target for Group Teleport even with Personal Warp."
 ---
 
 **Prerequisites:** Warp sphere.

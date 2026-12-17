@@ -5,6 +5,7 @@ sphere: enhancement
 dualSphere: death
 tags: []
 tier: feat
+summary: "Automatically possess objects you animate with Animate Object, and shift Enhancement concentration to controlled undead as a free action."
 ---
 
 You can project your soul into an object to give it a semblance of life.

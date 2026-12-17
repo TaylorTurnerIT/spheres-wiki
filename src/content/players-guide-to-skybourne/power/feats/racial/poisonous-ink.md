@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Add a 6-round Fortitude-negated contact poison dealing 1d2 Con damage (2 saves to cure) to your blinding ink jet."
 ---
 
 The ink you produce in quantity can do more than blind opponents, sometimes sickening or even killing foes.

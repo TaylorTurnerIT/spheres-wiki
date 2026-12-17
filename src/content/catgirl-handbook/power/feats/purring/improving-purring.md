@@ -4,6 +4,7 @@ name: Improving (Purring)
 sphere: enhancement
 tags:
   - purring
+summary: "When you begin the improving purr, pick an enhance effect on you or your gear; allies starting their turn in your aura gain it for 1 round."
 ---
 
 **Prerequisite:** Enhancement sphere.

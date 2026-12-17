@@ -5,6 +5,7 @@ sphere: telekinesis
 dualSphere: creation
 tags: []
 tier: feat
+summary: "Initiate and maintain sustained force or bludgeon while concentrating on a created object; with Lengthened Creation, keep sustained force for 1 hour/CL at no extra SP."
 ---
 
 **Prerequisites:** Creation sphere, Telekinesis sphere.

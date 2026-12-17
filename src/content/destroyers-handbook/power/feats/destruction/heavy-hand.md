@@ -4,6 +4,7 @@ name: "Heavy Hand"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Deal lethal bludgeoning damage with a nonlethal blast type at one die size smaller; gain +1 insight to attack rolls and save DCs with nonlethal blasts."
 ---
 
 **Prerequisites:** Destruction sphere, at least one (blast type) talent that deals nonlethal damage

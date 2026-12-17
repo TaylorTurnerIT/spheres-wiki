@@ -5,6 +5,7 @@ sphere: mind
 dualSphere: illusion
 tags: []
 tier: feat
+summary: "Give illusions an Intelligence score against thought-reading and spend 1 extra spell point on glamers to fake memories and invert insight bonuses."
 ---
 
 **Prerequisites:** Illusion sphere, Manipulate Aura, Programmed Illusion, Mind sphere.

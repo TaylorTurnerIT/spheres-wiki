@@ -4,6 +4,7 @@ name: "Precision Bombardment"
 sphere: creation
 tags: []
 tier: feat
+summary: "Drop created objects as a weapon attack roll against normal AC with a 40 ft. range increment and no maximum, as a standard action attack action."
 ---
 
 **Prerequisites:** Creation sphere, Create Momentum

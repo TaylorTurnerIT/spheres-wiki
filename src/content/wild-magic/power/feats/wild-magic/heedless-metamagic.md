@@ -4,6 +4,7 @@ name: "Heedless Metamagic"
 edition: "original"
 tags: ["wild-magic"]
 tier: feat
+summary: "Ignore a metamagic feat's casting time increase by adding 50% wild magic chance per bypassed metamagic feat."
 ---
 
 **Prerequisites:** 1 or more metamagic feats.

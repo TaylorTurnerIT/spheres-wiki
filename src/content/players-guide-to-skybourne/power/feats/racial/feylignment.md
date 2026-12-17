@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Spend an immediate action to shift your apparent alignment by one step for 1 minute until you perform an act tied to your true alignment."
 ---
 
 Using the gifts of your fey bloodline you can hide the true nature of your soul.

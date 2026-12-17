@@ -5,6 +5,7 @@ sphere: war
 dualSphere: enhancement
 tags: []
 tier: feat
+summary: "Enhance a creature or object so its bearer counts as inside a chosen totem, though the enhancement cannot be used to rally."
 ---
 
 **Prerequisites:** Enhancement sphere, War sphere.

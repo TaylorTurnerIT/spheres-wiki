@@ -8,6 +8,7 @@ tags:
   - combat
   - dual-sphere
 tier: feat
+summary: "Your Guardian challenge makes the target treat others as having 20% concealment, or 50% for 1 round if you spend 1 SP (Will negates); your patrol counts as a gloom."
 ---
 
 *Be their shadow and shield them from what they cannot see.*  

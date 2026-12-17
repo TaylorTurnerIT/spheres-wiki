@@ -5,6 +5,7 @@ sphere: enhancement
 dualSphere: creation
 tags: []
 tier: feat
+summary: "Make created objects weightless, with each 5-ft. cube of stone-hard material supporting about 1,000 pounds."
 ---
 
 **Prerequisites:** Creation sphere, Enhancement sphere, lighten

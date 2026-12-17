@@ -4,6 +4,7 @@ name: Cherufe Sweep
 edition: original
 tags:
   - combat
+summary: "After hitting with a tail attack of opportunity, make a free trip combat maneuver that does not provoke attacks of opportunity."
 ---
 
 With lightning reflexes, you sweep your tail against an opponent that has left them exposed, knocking them down.

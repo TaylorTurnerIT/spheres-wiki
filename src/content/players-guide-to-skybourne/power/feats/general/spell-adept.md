@@ -4,6 +4,7 @@ name: Spell Adept
 edition: original
 tags:
   - general
+summary: "Spend 1 hour using Spell Dabbler to prepare as many rituals as desired (up to 4 per level), paying spell points for each."
 ---
 
 Your ability to use rituals has grown to great power.

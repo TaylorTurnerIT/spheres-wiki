@@ -4,6 +4,7 @@ name: "Gritting Teeth"
 edition: "original"
 tags: ["combat"]
 tier: feat
+summary: "As a swift action, spend 3 stamina points to gain resistance to one energy type equal to your character level plus highest mental modifier for 1 minute."
 ---
 
 **Prerequisites:** Combat Stamina.

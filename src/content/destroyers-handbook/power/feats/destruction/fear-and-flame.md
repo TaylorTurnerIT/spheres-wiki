@@ -4,6 +4,7 @@ name: "Fear and Flame"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Creatures set on fire by your destructive blast must pass a Will save each round or become shaken, worsening to frightened then panicked."
 ---
 
 **Prerequisites:** Destruction sphere, Fire Blast talent

@@ -4,6 +4,7 @@ name: "Impassion"
 sphere: war
 tags: []
 tier: feat
+summary: "Spend a spell point to rally an ally with a single-target emotion from your emotion class feature without needing touch range."
 ---
 
 **Prerequisites:** War sphere, emotion class feature.

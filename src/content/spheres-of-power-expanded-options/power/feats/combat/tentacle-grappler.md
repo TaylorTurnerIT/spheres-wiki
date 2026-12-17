@@ -3,6 +3,7 @@ id: "tentacle-grappler"
 name: "Tentacle Grappler"
 tags: ["combat"]
 tier: feat
+summary: "Attempt a free grapple combat maneuver that does not provoke AoOs once per round when hitting with a tentacle attack."
 ---
 
 Enemies quickly learn to fear your tentacles — even being grazed by your many appendages can lead to a quick death.

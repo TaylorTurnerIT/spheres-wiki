@@ -3,6 +3,7 @@ id: "weaponized-anathema"
 name: "Weaponized Anathema"
 tags: ["anathema"]
 tier: feat
+summary: "Once per round when you hit with a weapon attack, deliver your anathema through it as a free action, though critical hits do not increase its damage."
 ---
 
 **Prerequisites:** Anathema

@@ -5,6 +5,7 @@ sphere: time
 dualSphere: death
 tags: []
 tier: feat
+summary: "Use your slow and haste as ghost strikes, and augment reanimated bodies with your haste as a free action."
 ---
 
 Your chronomantic power extends to blurring the moment between life and death.

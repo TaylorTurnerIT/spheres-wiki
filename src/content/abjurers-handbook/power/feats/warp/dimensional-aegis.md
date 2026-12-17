@@ -6,6 +6,7 @@ dualSphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "Gain a succor talent to sacrifice an ally's aegis and teleport-swap places with them, possibly redirecting an attack before results are determined."
 ---
 
 **Prerequisites:** Protection sphere, Warp sphere.

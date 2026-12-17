@@ -3,6 +3,7 @@ id: "theurgic-advantage"
 name: "Theurgic Advantage"
 tags: ["theurge"]
 tier: feat
+summary: "Spend additional spell points when creating a magic effect to apply one boon per point from another casting tradition you possess."
 ---
 
 You isolate the advantages of your casting and transfer them across disciplines.

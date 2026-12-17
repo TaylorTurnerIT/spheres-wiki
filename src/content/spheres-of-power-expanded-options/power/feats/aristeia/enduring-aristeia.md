@@ -3,6 +3,7 @@ id: "enduring-aristeia"
 name: "Enduring Aristeia"
 tags: ["aristeia"]
 tier: feat
+summary: "Increase your death threshold by 5x Aristeia feats, and take a permanent negative level to extend Aristeia by 1 round per use."
 ---
 
 Regardless of the toll it takes, you hold on to your power until the duty is done.

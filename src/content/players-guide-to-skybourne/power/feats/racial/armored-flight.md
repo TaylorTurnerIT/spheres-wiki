@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Retain your ability to fly while wearing medium or heavy armor or while encumbered."
 ---
 
 You have long practiced the ability to fly with greater loads.

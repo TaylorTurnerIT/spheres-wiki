@@ -4,6 +4,7 @@ name: "Frozen to the Bone"
 sphere: destruction
 tags: []
 tier: feat
+summary: "When a cold destructive blast shape allows a Reflex save, you may replace it with a Fortitude save."
 ---
 
 **Prerequisites:** Destruction sphere, at least one (blast type) Talent that deals cold damage

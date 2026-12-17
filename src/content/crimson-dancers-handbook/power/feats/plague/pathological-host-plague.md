@@ -4,6 +4,7 @@ name: Pathological Host (Plague)
 sphere: blood
 tags:
   - plague
+summary: "After a 10-minute ritual (taking damage equal to your Hit Dice or spending a spell point), harmlessly host one plague disease and inflict it with your natural attacks."
 ---
 
 **Prerequisites:** Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5; Virulent Ailment, character level 7th.

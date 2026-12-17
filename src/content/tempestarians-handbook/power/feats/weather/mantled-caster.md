@@ -4,6 +4,7 @@ name: "Mantled Caster"
 sphere: weather
 tags: []
 tier: feat
+summary: "Treat yourself as always under your Weather mantle and gain its benefits as if the weather were one step more severe."
 ---
 
 **Prerequisites:** Weather sphere, at least one (mantle) talent, magic skill bonus 5 or higher.

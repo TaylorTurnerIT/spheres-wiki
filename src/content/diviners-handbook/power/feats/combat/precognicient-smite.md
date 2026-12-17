@@ -4,6 +4,7 @@ name: "Precognicient Smite"
 sphere: divination
 tags: ["combat"]
 tier: feat
+summary: "Gain insight attack and damage equal to active divination senses (max 1 + 1/5 HD); as an immediate action, spend 1 SP and dismiss a sense to cut miss chance for 1 round."
 ---
 
 **Prerequisite:** Divination sphere, one or more (sense) talents or abilities.

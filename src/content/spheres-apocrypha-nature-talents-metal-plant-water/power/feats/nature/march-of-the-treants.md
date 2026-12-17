@@ -5,6 +5,7 @@ sphere: nature
 dualSphere: enhancement
 tags: []
 tier: feat
+summary: "Spend 1 extra spell point when casting pummel to animate a tree or branch with a land speed of 10 feet plus 10 feet per 5 caster levels."
 ---
 
 **Prerequisites:** Enhancement sphere, Nature sphere (plantlife geomancing).

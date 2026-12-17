@@ -3,6 +3,7 @@ id: "armored-casting"
 name: "Armored Casting"
 tags: ["combat"]
 tier: feat
+summary: "Add the base armor bonus of proficient worn armor to concentration checks made to cast defensively or while grappled."
 ---
 
 **Prerequisites:** Light Armor Proficiency.

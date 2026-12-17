@@ -4,6 +4,7 @@ name: "Skillful Force"
 sphere: telekinesis
 tags: []
 tier: feat
+summary: "Ignore the -5 skill check penalty when using Finesse and treat tools mimicked by Telekinetic Tools as masterwork (+2 circumstance bonus)."
 ---
 
 **Prerequisites:** Telekinesis Sphere, Finesse, Telekinetic Tools

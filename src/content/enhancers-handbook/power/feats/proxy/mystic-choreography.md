@@ -4,6 +4,7 @@ name: "Mystic Choreography"
 sphere: enhancement
 tags: ["drawback", "proxy"]
 tier: feat
+summary: "A creature under your Create Proxy may spend an immediate action to perform a required casting component for you, ignoring that drawback and ending the proxy."
 ---
 
 **Prerequisites:** Spell Proxy, at least one of Skilled Casting, Somatic Casting, or Verbal Casting.

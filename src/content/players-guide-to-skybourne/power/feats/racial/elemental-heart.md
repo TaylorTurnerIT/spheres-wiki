@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Increase the energy resistance granted by your elemental nature racial trait by your character level."
 ---
 
 Your attachment to the forces of flame deepens with your power.

@@ -3,6 +3,7 @@ id: "tenacity"
 name: "Tenacity"
 tags: ["general"]
 tier: feat
+summary: "Gain temporary hit points equal to your Hit Dice plus your casting ability modifier the first time you activate each judgment per day."
 ---
 
 **Prerequisites:** Judgment class ability.

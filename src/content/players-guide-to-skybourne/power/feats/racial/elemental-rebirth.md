@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Revive as raise dead when your corpse is immersed in your resisted element within a day of death, or in 1d4 rounds if killed by it."
 ---
 
 Like the phoenixes of legend, you are difficult to keep down.

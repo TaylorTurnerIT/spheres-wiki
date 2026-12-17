@@ -3,6 +3,7 @@ id: "mystic-assault"
 name: "Mystic Assault"
 tags: ["combat"]
 tier: feat
+summary: "Spend 1 spell point to replace the first attack of a full-round attack with a standard-action attack-roll sphere or supernatural ability."
 ---
 
 **Prerequisites:** Casting class feature, base attack bonus +6.

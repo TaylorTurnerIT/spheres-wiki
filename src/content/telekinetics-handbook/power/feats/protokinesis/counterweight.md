@@ -3,6 +3,7 @@ id: "counterweight"
 name: "Counterweight"
 tags: ["protokinesis"]
 tier: feat
+summary: "Add your casting ability modifier to Acrobatics checks and stand or walk across liquids and fragile surfaces, though not normal gases."
 ---
 
 **Prerequisites:** Acrobatics 3 ranks, Telekinesis Sphere

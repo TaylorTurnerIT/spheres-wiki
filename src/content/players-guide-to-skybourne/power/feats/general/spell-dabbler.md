@@ -4,6 +4,7 @@ name: Spell Dabbler
 edition: original
 tags:
   - general
+summary: "Prepare one ritual per day in 15 minutes by spending 1 to 4 spell points by level to cast it once as a spellcaster with your tradition."
 ---
 
 You have learned to hold rituals in your memory to a minor degree.

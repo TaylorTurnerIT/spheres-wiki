@@ -4,6 +4,7 @@ name: "Reach Blade"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Shape your Destructive Blade with the reach property, adding or removing it each time you shape the blade."
 ---
 
 **Prerequisites:** Destructive Blade class feature

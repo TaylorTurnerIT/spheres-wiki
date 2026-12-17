@@ -4,6 +4,7 @@ name: "Mystical Reinforcement"
 sphere: war
 tags: []
 tier: feat
+summary: "Use circle casting to aid spellcasters within your totems or sharing your mandate as if they had the Circle Casting feat."
 ---
 
 **Prerequisites:** War sphere, Circle Casting.

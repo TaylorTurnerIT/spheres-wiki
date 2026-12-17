@@ -4,6 +4,7 @@ name: "Numb Mind"
 sphere: death
 tags: ["necrosis"]
 tier: feat
+summary: "Spend 1 SP as an immediate action for +2 (+1/extra feat) for 1 round/feat on saves vs mind-affecting, death, poison, and similar effects, plus a new save at 4 feats."
 ---
 
 Your emotional and reflex responses fade, allowing you to shrug off distracting conditions.

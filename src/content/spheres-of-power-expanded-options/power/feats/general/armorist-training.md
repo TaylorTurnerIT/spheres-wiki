@@ -3,6 +3,7 @@ id: "armorist-training"
 name: "Armorist Training"
 tags: ["general"]
 tier: feat
+summary: "Add armorist summon/bound weapon and armor special abilities to your arcane pool, divine bond, sacred weapon, or sacred armor options."
 ---
 
 **Prerequisites:** One or more of the following class features: arcane pool, divine bond, sacred armor, sacred weapon.

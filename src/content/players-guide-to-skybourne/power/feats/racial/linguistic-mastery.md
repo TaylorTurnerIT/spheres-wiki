@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Gain +2 on Linguistics checks and learn two languages per rank in Linguistics, retroactively gaining one extra per existing rank."
 ---
 
 Some believe that to know your potential foe is to have won before the battle begins.

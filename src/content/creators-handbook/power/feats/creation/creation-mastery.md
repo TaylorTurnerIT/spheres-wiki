@@ -4,6 +4,7 @@ name: "Creation Mastery"
 sphere: creation
 tags: []
 tier: feat
+summary: "Treat your character level as your caster level for create effects when determining which materials you can create, but not size, duration, or alter."
 ---
 
 **Prerequisites:** Creation sphere, Expanded Materials (any).

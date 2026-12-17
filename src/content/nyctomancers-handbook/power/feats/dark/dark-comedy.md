@@ -4,6 +4,7 @@ name: "Dark Comedy"
 sphere: dark
 tags: []
 tier: feat
+summary: "When a Dark or Mind effect or bardic fascinate fascinates, spend a spell point as part of the action to also sicken targets that fail the save."
 ---
 
 **Prerequisites:** Dark sphere, Mind sphere.

@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Eliminate all CMB and CMD penalties suffered while using breezeflight."
 ---
 
 Like a spirit of the wind, you deftly cut through the air with unmatched grace.

@@ -3,6 +3,7 @@ id: "synchronicity"
 name: "Synchronicity"
 tags: ["general"]
 tier: feat
+summary: "Spend 3 daily uses of a single-target touch emotion power to extend its range to 30 feet and target up to your Charisma modifier creatures at a -2 save DC."
 ---
 
 **Prerequisites:** Emotion class feature.

@@ -4,6 +4,7 @@ name: "Enchanted Animation"
 sphere: enhancement
 tags: []
 tier: feat
+summary: "Spend a spell point when animating an object to grant it one use of one of your sphere abilities, paying any spell point cost, usable as if you cast it."
 ---
 
 **Prerequisites:** Animate Object, at least one additional talent from any sphere.

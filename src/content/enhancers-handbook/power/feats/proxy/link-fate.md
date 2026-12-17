@@ -3,6 +3,7 @@ id: "link-fate"
 name: "Link Fate"
 tags: ["proxy"]
 tier: feat
+summary: "Take an immediate action when targeted by a word to have a creature under your Create Proxy affected instead, ending the proxy on that creature."
 ---
 
 **Prerequisites:** Spell Proxy.

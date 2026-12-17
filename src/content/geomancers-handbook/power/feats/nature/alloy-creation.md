@@ -4,6 +4,7 @@ name: "Alloy Creation"
 sphere: nature
 tags: []
 tier: feat
+summary: "Create and alter objects from metals your recover ore can summon without Expanded Materials; magnetize and heat metal treat your recover ore size as doubled."
 ---
 
 **Prerequisites:** Creation Sphere, Metal Geomancing.

@@ -3,6 +3,7 @@ id: "touchsense"
 name: "Touchsense"
 tags: ["protokinesis"]
 tier: feat
+summary: "Gain tremorsense out to 15 feet, or increase the tremorsense range granted by your Kinetic Sense talent by 15 feet."
 ---
 
 **Prerequisites:** Perception 5 ranks, Telekinesis Sphere

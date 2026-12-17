@@ -4,6 +4,7 @@ name: Siege Engineer
 edition: original
 tags:
   - combat
+summary: "Gain proficiency with all siege engines and no longer suffer a chance of misfire when rolling a 1 with a siege engine."
 ---
 
 Your skill with large weapons is great.

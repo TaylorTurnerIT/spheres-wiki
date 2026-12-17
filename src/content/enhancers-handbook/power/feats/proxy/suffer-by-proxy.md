@@ -4,6 +4,7 @@ name: "Suffer By Proxy"
 sphere: enhancement
 tags: ["drawback", "proxy"]
 tier: feat
+summary: "When using a sphere ability, you can have one creature under Create Proxy within your Proxy feat range take all your nonlethal damage instead."
 ---
 
 **Prerequisites:** Draining Casting, Spell Proxy.

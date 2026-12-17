@@ -4,6 +4,7 @@ name: "Skillful Disappearance"
 sphere: warp
 tags: []
 tier: feat
+summary: "Enhance teleports with a minor disguise, sensory flourish, demoralize to avoid provocation, or Stealth check to vanish unseen, if you meet skill prerequisites."
 ---
 
 **Prerequisites:** Warp sphere.

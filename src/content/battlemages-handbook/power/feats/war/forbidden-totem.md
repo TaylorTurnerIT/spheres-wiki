@@ -4,6 +4,7 @@ name: "Forbidden Totem"
 sphere: war
 tags: []
 tier: feat
+summary: "After a successful forbidden lore use with a totem, allies in it gain your base lore bonus as a morale bonus to one roll type you choose."
 ---
 
 **Prerequisites:** War sphere, forbidden lore class feature.

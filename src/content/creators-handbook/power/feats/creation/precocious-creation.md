@@ -4,6 +4,7 @@ name: "Precocious Creation"
 sphere: creation
 tags: []
 tier: feat
+summary: "Spend an additional spell point to treat your caster level as 5 higher only for determining which materials you can create or alter."
 ---
 
 **Prerequisites:** Creation sphere, Expanded Materials (any).

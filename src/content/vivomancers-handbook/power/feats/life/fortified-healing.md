@@ -4,6 +4,7 @@ name: "Fortified Healing"
 sphere: life
 tags: []
 tier: feat
+summary: "Restore 1 stamina point to an ally for every 5 hit points healed or temporary hit points granted by your Life sphere abilities."
 ---
 
 **Prerequisites:** Life sphere, combat stamina.

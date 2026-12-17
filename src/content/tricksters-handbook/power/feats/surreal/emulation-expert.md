@@ -4,6 +4,7 @@ name: "Emulation Expert"
 sphere: illusion
 tags: ["surreal"]
 tier: feat
+summary: "Spend 1 shadow point when using Shadow Magic or create reality to apply class features, talents, and feats from both Illusion and the mimicked sphere."
 ---
 
 **Prerequisites:** Manipulate Aura and either Shadow Magic or create reality.

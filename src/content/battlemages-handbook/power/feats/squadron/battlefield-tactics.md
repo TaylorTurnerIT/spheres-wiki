@@ -4,6 +4,7 @@ name: "Battlefield Tactics"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Give your actions to squadron members at the same action cost (max one extra action per ally per round); granted attacks of opportunity must target your provoker."
 ---
 
 **Prerequisites:** Squadron Commander.

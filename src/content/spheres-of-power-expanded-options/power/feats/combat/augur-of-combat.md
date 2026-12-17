@@ -3,6 +3,7 @@ id: "augur-of-combat"
 name: "Augur of Combat"
 tags: ["combat"]
 tier: feat
+summary: "Substitute your Intelligence modifier for your normal ability modifier on attack rolls whenever you are last in the initiative order."
 ---
 
 **Prerequisite:** Int 13.

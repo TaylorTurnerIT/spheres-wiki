@@ -4,6 +4,7 @@ name: Spectacular Surge
 tags:
   - wild-magic
 tier: feat
+summary: "When 2+ wild magic events are guaranteed and a major event is possible, negate one non-major event to add 50% major chance (or two for 100% with 4 wild magic feats)."
 ---
 
 **Prerequisites:** Casting class feature.

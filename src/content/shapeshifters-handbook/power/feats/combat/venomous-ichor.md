@@ -4,6 +4,7 @@ name: "Venomous Ichor"
 sphere: alteration
 tags: ["combat"]
 tier: feat
+summary: "Spray contact poison on melee critical hits against you, or spend a swift action taking 1d4 damage to coat a weapon in your poison."
 ---
 
 **Prerequisites:** Poison bestial trait or Alteration sphere and Serpentine Transformation or Vermin Transformation talents, or racial poison ability.

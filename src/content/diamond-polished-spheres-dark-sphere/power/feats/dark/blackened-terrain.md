@@ -6,6 +6,7 @@ tags:
   - defiler
   - drawback
 tier: feat
+summary: "Treat an area you blight, corrupt, or drain with Terrain Casting as a gloom for other abilities, without changing light level, lasting 1 round per caster level."
 ---
 
 *The color drained from the very land, leaving behind bleakness and despair.*  

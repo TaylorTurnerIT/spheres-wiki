@@ -4,6 +4,7 @@ name: "Morphic Admixture"
 sphere: alteration
 tags: ["admixture"]
 tier: feat
+summary: "Spend an extra spell point when using Admixture to force one damaged creature to save against a hostile shapeshift, or more with Mass Alteration."
 ---
 
 **Prerequisites:** Alteration sphere, Destruction sphere, Admixture talent

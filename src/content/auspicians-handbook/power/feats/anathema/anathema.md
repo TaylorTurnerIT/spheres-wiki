@@ -3,6 +3,7 @@ id: "anathema"
 name: "Anathema"
 tags: ["anathema"]
 tier: feat
+summary: "As a standard action, spend a channel positive energy, fervor, or lay on hands use for a melee touch or 30-ft ray dealing 1d6 per class level to an evil target, no save."
 ---
 
 **Prerequisites:** Channel positive energy class feature, fervor, or lay on hands class feature.

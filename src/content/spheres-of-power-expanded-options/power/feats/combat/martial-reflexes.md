@@ -3,6 +3,7 @@ id: "martial-reflexes"
 name: "Martial Reflexes"
 tags: ["combat"]
 tier: feat
+summary: "Spend 5 stamina points per spell point cost to rally yourself with a chosen basic rally talent as an extraordinary ability using BAB as CL."
 ---
 
 **Prerequisites:** Base Attack Bonus +1, Combat Stamina.

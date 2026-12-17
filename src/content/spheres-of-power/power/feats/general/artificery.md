@@ -3,6 +3,7 @@ id: "artificery"
 name: "Artificery"
 tags: ["general"]
 tier: feat
+summary: "Gain +2 to a chosen Craft or Profession skill and use its ranks as your caster level for item creation feats and enchantment limits."
 ---
 
 **Prerequisite:** Any Craft or Profession skill (5 ranks).

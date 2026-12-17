@@ -3,6 +3,7 @@ id: "wand-charger"
 name: "Wand Charger"
 tags: ["general"]
 tier: feat
+summary: "Count your caster level as 4 higher for recharging wands and transfer up to half your caster level in spell points per day across multiple uses."
 ---
 
 **Prerequisites:** Craft Spell Engine, caster level 4th.

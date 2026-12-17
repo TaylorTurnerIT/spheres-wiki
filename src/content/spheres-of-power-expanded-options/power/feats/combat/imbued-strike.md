@@ -3,6 +3,7 @@ id: "imbued-strike"
 name: "Imbued Strike"
 tags: ["combat"]
 tier: feat
+summary: "Spend a swift action for 1 round of magic weapons dealing +1 damage (+1 per +5 MSB, max +5), counting as Arcane Strike for prerequisites."
 ---
 
 **Prerequisite:** Spherecasting caster level 1.

@@ -4,6 +4,7 @@ name: Rotten Hordes (Necrosis, Plague)
 sphere: blood
 tags:
   - plague
+summary: "Gain +1 spell point and apply a Shroud mark to creatures afflicted by your plague feats without counting them against your mark limit."
 ---
 
 **Prerequisites:** Blood sphere and 5th caster level; or Death sphere and 5th caster level; or Duelist sphere and base attack bonus +5; or Alchemy sphere and base attack bonus +5; Death sphere (Shroud), Virulent Ailment.

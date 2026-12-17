@@ -4,6 +4,7 @@ name: "Cursed Form"
 sphere: alteration
 tags: []
 tier: feat
+summary: "Give shapeshift effects the curse descriptor so only Break Enchantment, remove curse, or similar magic can end them."
 ---
 
 **Prerequisites:** Alteration sphere, 5th caster level or higher.

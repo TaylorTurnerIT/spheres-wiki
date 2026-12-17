@@ -3,6 +3,7 @@ id: "cooperative-mind"
 name: "Cooperative Mind"
 tags: ["teamwork"]
 tier: feat
+summary: "Consume the fused body's full-round action with an ally who has this feat so each mind takes a standard action, keeps move/swift actions, and shares combat feats."
 ---
 
 **Prerequisites:** Must have been subject to the Fusion advanced talent, 5th character level or higher.

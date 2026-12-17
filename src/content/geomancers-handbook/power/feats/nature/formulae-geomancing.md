@@ -4,6 +4,7 @@ name: "Formulae Geomancing"
 sphere: nature
 tags: []
 tier: feat
+summary: "Read and use an alchemist's formulae book, needing caster level of 3x the extract's level and 1 spell point per level; only you can drink the extracts."
 ---
 
 **Prerequisite:** Nature Sphere, four or more geomancing packages.

@@ -4,6 +4,7 @@ name: Risk Management
 tags:
   - wild-magic
 tier: feat
+summary: "As a free action after rolling a sphere-specific wild magic event, spend a spell point to roll twice on the universal table instead, or once with 4 wild magic feats."
 ---
 
 **Prerequisite:** Casting class feature.

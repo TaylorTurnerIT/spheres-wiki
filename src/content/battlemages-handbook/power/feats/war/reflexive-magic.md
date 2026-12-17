@@ -4,6 +4,7 @@ name: "Reflexive Magic"
 sphere: war
 tags: []
 tier: feat
+summary: "Gain 2 spell points usable only to rally yourself, each regained 1 minute after being spent."
 ---
 
 **Prerequisites:** War sphere, base attack bonus +11.

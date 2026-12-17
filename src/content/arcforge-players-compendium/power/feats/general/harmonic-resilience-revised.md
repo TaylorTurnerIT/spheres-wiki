@@ -4,6 +4,7 @@ name: Harmonic Resilience (Revised)
 tags:
   - general
 tier: feat
+summary: "Your spell and power resistance applies against magic from any source and against technological effects, whose source must pass a gizmo penetration check."
 ---
 The following version of Harmonic Resilience was adjusted to accommodate the Tinker sphere.
 

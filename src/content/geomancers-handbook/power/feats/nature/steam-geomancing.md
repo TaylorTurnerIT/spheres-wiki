@@ -4,6 +4,7 @@ name: "Steam Geomancing"
 sphere: nature
 tags: []
 tier: feat
+summary: "Spend 1 additional spell point when a Nature ability deals fire or cold damage to split it evenly between fire and cold."
 ---
 
 **Prerequisite:** Nature Sphere, Fire Geomancing and Water Geomancing.

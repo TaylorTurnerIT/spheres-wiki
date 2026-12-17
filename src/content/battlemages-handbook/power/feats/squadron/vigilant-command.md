@@ -4,6 +4,7 @@ name: "Vigilant Command"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Rally any squadron ally within long range or that you can see, even outside a totem, and you can always rally yourself."
 ---
 
 **Prerequisites:** Squadron Commander.

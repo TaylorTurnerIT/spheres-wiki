@@ -4,6 +4,7 @@ name: "Totemic Stamina"
 sphere: war
 tags: ["combat"]
 tier: feat
+summary: "Spend 1 stamina point per round to maintain a totem or mandate as a free action (still concentrating); spent stamina cannot be recovered until the effect ends."
 ---
 
 **Prerequisites:** War sphere, Combat Stamina.

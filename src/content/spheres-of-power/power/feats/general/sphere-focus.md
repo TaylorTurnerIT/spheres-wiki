@@ -3,6 +3,7 @@ id: "sphere-focus"
 name: "Sphere Focus"
 tags: ["general"]
 tier: feat
+summary: "Gain a +1 bonus to the saving throw DCs of all abilities from one chosen sphere."
 ---
 
 **Prerequisite:** Casting class feature.

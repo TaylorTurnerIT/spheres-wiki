@@ -4,6 +4,7 @@ name: "Precognicient Resistance"
 sphere: divination
 tags: ["combat"]
 tier: feat
+summary: "Gain a resistance bonus to saves equal to active divination senses (max 1 + 1/4 HD); as an immediate action, spend 1 SP and dismiss a sense to reroll a failed save."
 ---
 
 **Prerequisite:** Divination sphere, one or more (sense) talents or abilities.

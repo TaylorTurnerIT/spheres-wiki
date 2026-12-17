@@ -3,6 +3,7 @@ id: "tactical-proxies"
 name: "Tactical Proxies"
 tags: ["proxy"]
 tier: feat
+summary: "Creatures under your Create Proxy count as sharing your Teamwork feats but gain no benefit unless they have the feat; Improved Spell Proxy can grant one instead."
 ---
 
 **Prerequisites:** Spell Proxy, any one Teamwork feat.

@@ -4,6 +4,7 @@ name: "Web Mastery"
 sphere: conjuration
 tags: ["combat", "companion"]
 tier: feat
+summary: "Let your companion use web Con mod times per minute and spend a full-round action to tie up a web-entangled foe within reach as helpless."
 ---
 
 **Prerequisites:** Conjuration sphere, Web Spinner.

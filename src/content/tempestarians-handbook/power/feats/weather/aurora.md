@@ -5,6 +5,7 @@ sphere: weather
 dualSphere: light
 tags: []
 tier: feat
+summary: "Raise ambient light in your control weather area by one step up to normal light (two steps at caster level 10), without affecting magical darkness."
 ---
 
 **Prerequisites:** Light sphere, Weather sphere.

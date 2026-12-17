@@ -4,6 +4,7 @@ name: Unreasonable Coordination
 edition: original
 tags:
   - combat
+summary: "Treat an additional hand as an off-hand when two-weapon fighting, gaining another off-hand attack whenever you make a usual off-hand attack."
 ---
 
 Those extra arms are not just for display. A little practice and dedication and you can get them all moving independently.

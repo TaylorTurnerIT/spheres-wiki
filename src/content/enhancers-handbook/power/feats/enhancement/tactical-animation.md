@@ -4,6 +4,7 @@ name: "Tactical Animation"
 sphere: enhancement
 tags: []
 tier: feat
+summary: "Grant an animated object a bonus Teamwork feat it qualifies for, or spend an extra spell point to grant a second Teamwork feat."
 ---
 
 **Prerequisites:** Animate Object.

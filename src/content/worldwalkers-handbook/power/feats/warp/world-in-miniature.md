@@ -4,6 +4,7 @@ name: "World in Miniature"
 sphere: warp
 tags: []
 tier: feat
+summary: "Populate your extradimensional spaces with regenerating elemental features from your Nature packages that you can access via geomancing."
 ---
 
 **Prerequisites:** Nature sphere, Warp sphere, and either Extradimensional Room or Extradimensional Storage.

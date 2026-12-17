@@ -3,6 +3,7 @@ id: "martial-presence"
 name: "Martial Presence"
 tags: ["combat"]
 tier: feat
+summary: "Spend 5 stamina points to project a 30-foot extraordinary aura duplicating one basic War totem for 1 minute using BAB as caster level."
 ---
 
 **Prerequisites:** Base Attack Bonus +1, Combat Stamina.

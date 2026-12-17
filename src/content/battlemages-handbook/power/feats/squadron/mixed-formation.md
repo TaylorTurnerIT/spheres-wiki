@@ -4,6 +4,7 @@ name: "Mixed Formation"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Squadron members never give enemies cover and take no shooting-into-melee penalty against foes engaged only with other squadron members."
 ---
 
 **Prerequisites:** Squadron Commander.

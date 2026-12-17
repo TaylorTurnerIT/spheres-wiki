@@ -4,6 +4,7 @@ name: "Deceptive Advisor"
 sphere: mind
 tags: []
 tier: feat
+summary: "Spend a swift action to force a target within 30 feet to make a Will save or treat your lies as more reasonable and start one stage friendlier."
 ---
 
 **Prerequisites:** Mind sphere.

@@ -4,6 +4,7 @@ name: "Ranged Command"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Sphere talents and abilities that target willing creatures gain a range of close instead of touch when targeting squadron members."
 ---
 
 **Prerequisites:** Squadron Commander.

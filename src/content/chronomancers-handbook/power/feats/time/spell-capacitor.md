@@ -4,6 +4,7 @@ name: "Spell Capacitor"
 sphere: time
 tags: []
 tier: feat
+summary: "Store sphere effects worth up to half your casting ability modifier in spell points in a time rift and release them all as a 1 round action within 1 minute."
 ---
 
 **Prerequisites:** Time sphere.

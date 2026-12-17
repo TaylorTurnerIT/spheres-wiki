@@ -5,6 +5,7 @@ sphere: war
 dualSphere: protection
 tags: []
 tier: feat
+summary: "Rally allies inside the area of your wards, and sacrifice an aegis on the ally to reduce that rally's spell point cost by 1."
 ---
 
 **Prerequisites:** Protection sphere, War sphere.

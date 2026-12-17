@@ -5,6 +5,7 @@ sphere: illusion
 dualSphere: death
 tags: []
 tier: feat
+summary: "Deal Illusionary Touch damage to targets of your ghost strike, and automatically disguise reanimated undead as their living selves with Illusionary Disguise."
 ---
 
 **Prerequisites:** Death sphere, Illusion sphere, Illusionary Touch (twice).

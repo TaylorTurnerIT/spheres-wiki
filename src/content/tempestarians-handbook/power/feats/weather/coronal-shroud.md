@@ -5,6 +5,7 @@ sphere: weather
 dualSphere: light
 tags: []
 tier: feat
+summary: "When you spend a spell point to give a creature a bright light glow, also apply your Weather mantle or a chosen weather shroud."
 ---
 
 **Prerequisites:** Light sphere, at least one (mantle) or (shroud) talent.

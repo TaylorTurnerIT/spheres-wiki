@@ -3,6 +3,7 @@ id: "armorist-trick"
 name: "Armorist Trick"
 tags: ["general"]
 tier: feat
+summary: "Choose an armorist arsenal trick adding weapon or armor special abilities (using class level as armorist level) for pool, bond, or sacred gear."
 ---
 
 **Prerequisites:** One or more of the following class features: arcane pool, divine bond, sacred armor, sacred weapon.

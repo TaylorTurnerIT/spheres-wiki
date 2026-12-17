@@ -6,6 +6,7 @@ dualSphere: illusion
 tags:
   - dual-sphere
 tier: feat
+summary: "Spend 1 spell point to make a shadow lurk a glamer with a 50% chance to redirect single-target effects, disguise it as you, and treat figments as gloom."
 ---
 
 **Prerequisites:** Dark sphere, Illusion sphere.

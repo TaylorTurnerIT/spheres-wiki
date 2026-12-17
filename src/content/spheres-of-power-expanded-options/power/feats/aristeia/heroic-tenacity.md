@@ -3,6 +3,7 @@ id: "heroic-tenacity"
 name: "Heroic Tenacity"
 tags: ["aristeia"]
 tier: feat
+summary: "Gain a +1 insight bonus to one d20 roll per round when Aristeia is usable, and gain 1 bonus feat (2 at Aristeia level 3+) while in Aristeia."
 ---
 
 In your heroic moment, your abilities expand.

@@ -4,6 +4,7 @@ name: "Destructive Companion"
 sphere: conjuration
 tags: []
 tier: feat
+summary: "Apply one blast type talent you possess to an Explosive Companion so its detonation uses that blast's die size, damage type, and effects."
 ---
 
 **Prerequisites:** Conjuration sphere, Destruction sphere, Explosive Companion.

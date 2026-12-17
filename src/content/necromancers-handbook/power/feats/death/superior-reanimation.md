@@ -4,6 +4,7 @@ name: "Superior Reanimation"
 sphere: death
 tags: []
 tier: feat
+summary: "Grant all creatures you reanimate a +6 enhancement bonus to both Strength and Dexterity or +8 to one, superseding Empowered Reanimate."
 ---
 
 Undead you create are even stronger than usual.

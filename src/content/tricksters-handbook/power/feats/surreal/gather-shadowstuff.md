@@ -3,6 +3,7 @@ id: "gather-shadowstuff"
 name: "Gather Shadowstuff"
 tags: ["surreal"]
 tier: feat
+summary: "Use your shadowmark as a full-round action instead of spending a shadow point."
 ---
 
 **Prerequisites:** Shadowmark

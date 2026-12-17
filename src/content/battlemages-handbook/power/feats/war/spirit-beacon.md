@@ -4,6 +4,7 @@ name: "Spirit Beacon"
 sphere: war
 tags: []
 tier: feat
+summary: "Make a totem a glowing pillar visible at 100 ft. per caster level, affecting allies in sight and enemies who do not avert their eyes."
 ---
 
 **Prerequisites:** War sphere.

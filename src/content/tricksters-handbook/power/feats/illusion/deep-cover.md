@@ -5,6 +5,7 @@ sphere: illusion
 dualSphere: alteration
 tags: []
 tier: feat
+summary: "Spend an Alteration trait to apply Illusionary Disguise with a +20 total Disguise base bonus, no Will save to disbelieve, and dual polymorph/illusion typing."
 ---
 
 **Prerequisites:** Alteration sphere, Illusion sphere, Illusionary Disguise.

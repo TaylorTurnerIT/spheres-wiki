@@ -4,6 +4,7 @@ name: "Create Humor Familiar"
 sphere: blood
 tags: []
 tier: feat
+summary: "Gain a tiny blood construct or humoral ooze familiar that you can absorb as a standard action, granting the familiar fast healing 5 while absorbed."
 ---
 
 **Prerequisites:** Blood sphere.

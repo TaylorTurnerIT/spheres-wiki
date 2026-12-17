@@ -3,6 +3,7 @@ id: "craft-marvelous-item"
 name: "Craft Marvelous Item"
 tags: ["item-creation"]
 tier: feat
+summary: "Craft activated talent-based wondrous items usable once per day (or scaled for multiple or 50 limited uses) at 400 gp times caster level times complexity."
 ---
 
 *Replaces Craft Wondrous Item.*

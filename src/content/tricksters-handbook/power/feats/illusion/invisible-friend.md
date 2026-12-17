@@ -5,6 +5,7 @@ sphere: illusion
 dualSphere: conjuration
 tags: []
 tier: feat
+summary: "Grant your concentrated Shadow Creature companion Invisibility, and spend 1 spell point as a free action to temporarily swap it to another form talent."
 ---
 
 **Prerequisites:** Illusion sphere, Invisibility, Conjuration sphere, Shadow Creature.

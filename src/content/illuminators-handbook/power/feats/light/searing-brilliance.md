@@ -4,6 +4,7 @@ name: "Searing Brilliance"
 sphere: light
 tags: []
 tier: feat
+summary: "Deal 1 additional untyped damage per caster level per round with Searing Light, or 2 per caster level to undead, oozes, and light-harmed foes."
 ---
 
 **Prerequisites:** Caster level 5th, Light sphere, Searing Light.

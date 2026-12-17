@@ -4,6 +4,7 @@ name: "Cooperative Reanimate"
 sphere: death
 tags: ["teamwork"]
 tier: feat
+summary: "Command undead controlled by allies with this feat, and transfer your undead to them for 1 minute if knocked unconscious or below 1 HP."
 ---
 
 Undead you and your allies create resonate with each of your souls.

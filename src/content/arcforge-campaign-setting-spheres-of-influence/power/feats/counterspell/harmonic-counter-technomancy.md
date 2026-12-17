@@ -3,6 +3,7 @@ id: "harmonic-counter-technomancy"
 name: "Harmonic Counter"
 tags: ["counterspell"]
 tier: feat
+summary: "Use your Counterspell feats on technological equipment as if magical, treating its MSD as 11 plus item level or craft DC minus 5."
 ---
 
 Miracles both magical and mechanical buckle before your might

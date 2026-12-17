@@ -3,6 +3,7 @@ id: "lurker-in-darkness"
 name: "Lurker in Darkness"
 tags: ["general"]
 tier: feat
+summary: "Force creatures using special senses like blindsight, tremorsense, or Divination senses to roll Perception against your Stealth as normal."
 ---
 
 **Prerequisite:** Stealth 6 ranks.

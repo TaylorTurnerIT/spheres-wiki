@@ -4,6 +4,7 @@ name: Roll Redemption
 tags:
   - chance
 tier: feat
+summary: "Track the die that granted a kismet point; when you spend that point, your next roll with that die before the end of your next turn gains a +1 bonus."
 ---
 
 **Prerequisite:** Kismet pool.

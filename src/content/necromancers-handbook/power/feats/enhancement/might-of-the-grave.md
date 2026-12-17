@@ -5,6 +5,7 @@ sphere: enhancement
 dualSphere: death
 tags: []
 tier: feat
+summary: "Apply an enhancement (paying any spell point cost) while reanimating corpses, lasting up to base reanimate duration and immune to separate dispelling."
 ---
 
 When you reanimate a body, you can grant it magical enhancements for a short time.

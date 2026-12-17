@@ -4,6 +4,7 @@ name: "Inspired Surge"
 edition: "original"
 tags: ["wild-magic"]
 tier: feat
+summary: "Increase a sphere effect's wild magic chance by 100% to add one unowned qualifying talent (+1 per 5 wild magic feats) from one of its base spheres."
 ---
 
 **Prerequisites:** Casting class feature.

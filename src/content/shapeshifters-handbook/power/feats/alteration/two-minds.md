@@ -4,6 +4,7 @@ name: "Two Minds"
 sphere: alteration
 tags: []
 tier: feat
+summary: "Spend 1 spell point as a free action (even off-turn) while multi-headed to reroll a Will save against a mind-affecting effect before resolution."
 ---
 
 **Prerequisites:** Extra Limbs talent or multiple heads.

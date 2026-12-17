@@ -3,6 +3,7 @@ id: "strengthened-arms"
 name: "Strengthened Arms"
 tags: ["general"]
 tier: feat
+summary: "Use secondary arms to hold shields, cast somatic spells, or make attacks without extra actions, adding 1.5x Strength in two hands or 2x in four."
 ---
 
 **Prerequisites:** Secondary arms racial trait.

@@ -5,6 +5,7 @@ edition: original
 tags:
   - combat
   - racial
+summary: "Grant weapons empowered by your Arcane Strike feat the ghost touch special ability for that round."
 ---
 
 You can swing your blade with so murderous an intent that it cleaves between dimensions.

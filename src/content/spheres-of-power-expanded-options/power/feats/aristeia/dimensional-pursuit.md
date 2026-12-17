@@ -3,6 +3,7 @@ id: "dimensional-pursuit"
 name: "Dimensional Pursuit"
 tags: ["aristeia"]
 tier: feat
+summary: "Raise concentration DCs for teleporting foes you threaten or damaged by 4, and spend an AoO during Aristeia to teleport alongside them."
 ---
 
 Teleporting away from you is not a solution in your pinnacle state.

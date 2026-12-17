@@ -4,6 +4,7 @@ name: "Focused Fire Tactics"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Swift action and a spell point mark a target; each squadron hit gives all members a stacking +1 attack and damage bonus until your next turn, capped by caster level."
 ---
 
 **Prerequisites:** Squadron Commander.

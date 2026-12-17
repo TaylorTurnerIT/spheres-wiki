@@ -4,6 +4,7 @@ name: "Psychosomatic Suffering"
 sphere: illusion
 tags: ["combat"]
 tier: feat
+summary: "Convert damage prevented by DR, energy resistance, or immunity into Illusion figment nonlethal damage and take no penalty dealing nonlethal weapon damage."
 ---
 
 **Prerequisites:** Illusion sphere, Illusionary Touch (twice), Phantasmaterial Pain.

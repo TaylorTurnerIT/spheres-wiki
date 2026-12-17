@@ -4,6 +4,7 @@ name: "Atmospheric Imbuement"
 sphere: destruction
 tags: []
 tier: feat
+summary: "In rain and wind of category 4 or higher, your air, electrical, or sonic destructive blasts bypass spell resistance."
 ---
 
 **Prerequisites:** Destruction sphere, Weather sphere

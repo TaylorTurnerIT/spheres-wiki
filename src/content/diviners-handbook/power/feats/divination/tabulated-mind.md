@@ -4,6 +4,7 @@ name: "Tabulated Mind"
 sphere: divination
 tags: []
 tier: feat
+summary: "Avoid becoming flat-footed or losing swift and immediate actions while concentrating on a divine effect, and spend a spell point to reduce concentration by one step."
 ---
 
 **Prerequisite:** Divination sphere, Sphere Focus (Divination).

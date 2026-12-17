@@ -4,6 +4,7 @@ name: "Shifting Mastery"
 sphere: alteration
 tags: []
 tier: feat
+summary: "Avoid provoking attacks of opportunity when shapeshifting only yourself, and take 10 on Alteration concentration checks."
 ---
 
 **Prerequisites:** Combat Casting.

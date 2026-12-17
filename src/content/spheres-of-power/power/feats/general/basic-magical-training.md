@@ -3,6 +3,7 @@ id: "basic-magical-training"
 name: "Basic Magical Training"
 tags: ["general"]
 tier: feat
+summary: "Gain access to one base sphere, caster level 1, and a spell pool of 1 using your highest mental score as your casting ability."
 ---
 
 **Prerequisite:** No levels in any spellcasting class.

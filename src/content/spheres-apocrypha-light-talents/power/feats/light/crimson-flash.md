@@ -4,6 +4,7 @@ name: "Crimson Flash"
 sphere: light
 tags: []
 tier: feat
+summary: "Spend a swift action and 1 spell point to let one unacted ally who can see you replace their initiative with yours and act in surprise."
 ---
 
 **Prerequisites:** Light sphere.

@@ -4,6 +4,7 @@ name: "Savagery"
 sphere: war
 tags: []
 tier: feat
+summary: "Allies sharing your mandate benefit from your active animal focuses, though only one ally besides you can benefit."
 ---
 
 **Prerequisites:** War sphere, animal focus class feature.

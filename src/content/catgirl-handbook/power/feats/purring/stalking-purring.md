@@ -3,6 +3,7 @@ id: stalking-purring
 name: Stalking (Purring)
 tags:
   - purring
+summary: "While using the stalking purr, you and allies gain partial cover beside another creature, and allies starting their turn in your aura can Stealth at full speed."
 ---
 
 **Benefit:** While using stalking purr, you and your allies gain the benefits of partial cover while adjacent to another creature. In addition, while using the stalking purr, an ally who begins their turn in your purring aura may move at full speed using the Stealth skill without penalty.

@@ -4,6 +4,7 @@ name: "Improved Energy Wall"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Spend 1 extra SP so Energy Wall grants concealment, destroys arrows and bolts, and penalizes other projectiles (-2), scaling to magic weapons at CL 9."
 ---
 
 **Prerequisites:** Energy Wall talent

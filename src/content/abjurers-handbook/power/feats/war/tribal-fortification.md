@@ -6,6 +6,7 @@ dualSphere: protection
 edition: "original"
 tags: []
 tier: feat
+summary: "Spend a spell point when creating a ward to make its entire area a totem from one of your totem abilities, with rallies treating it as your totem."
 ---
 
 **Prerequisites:** Protection sphere, War sphere.

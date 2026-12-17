@@ -5,6 +5,7 @@ sphere: destruction
 tags:
   - general
 tier: feat
+summary: "Spend 1 spell point as a free action when shifting an Energy Beam to fix it; creatures starting their turn in it must pass a Fortitude save or be unable to move."
 ---
 
 **Prerequisites:** Destruction sphere (Energy Beam (blast shape)), caster level 10th.

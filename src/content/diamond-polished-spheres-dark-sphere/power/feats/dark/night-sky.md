@@ -6,6 +6,7 @@ dualSphere: light
 tags:
   - dual-sphere
 tier: feat
+summary: "Gain Dusk/Dawn, Starlight Darkness, and Sunrise/Sunset, letting lenses carry cloaks and glooms dazzle instead of darken while accepting light options."
 ---
 
 *Like rough gems strewn across the empty canvas, the night's sky holds great wonders.*  

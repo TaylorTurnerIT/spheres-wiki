@@ -4,6 +4,7 @@ name: "Pressure Point Proficiency"
 sphere: mind
 tags: ["combat"]
 tier: feat
+summary: "Inflict a non-stacking -1 penalty on Will saves until the end of your next turn whenever you hit an opponent with an unarmed strike."
 ---
 
 **Prerequisites:** Improved Unarmed Strike, Mind sphere.

@@ -4,6 +4,7 @@ name: "Squadron Commander"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Lead a squadron of 4 allies (including yourself) plus 1 per 5 caster levels; members gain +1 (+1 per 10 War caster levels) to totem bonuses on d20 rolls and their targets."
 ---
 
 **Prerequisites:** War sphere.

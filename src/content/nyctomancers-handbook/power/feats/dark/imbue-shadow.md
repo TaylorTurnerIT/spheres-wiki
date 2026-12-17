@@ -4,6 +4,7 @@ name: "Imbue Shadow"
 sphere: dark
 tags: []
 tier: feat
+summary: "Pick up to three darkness or blot talents to use as shadow talents, affecting one target within close range by concentration, or 1 spell point to persist."
 ---
 
 **Prerequisite:** Dark sphere.

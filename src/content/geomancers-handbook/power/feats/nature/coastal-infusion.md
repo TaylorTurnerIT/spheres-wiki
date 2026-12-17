@@ -4,6 +4,7 @@ name: "Coastal Infusion"
 sphere: nature
 tags: []
 tier: feat
+summary: "Gain a +2 caster level bonus to earth or water geomancing when within 30 ft of both land and a substantial body of water."
 ---
 
 **Prerequisites:** Nature Sphere, Earth Geomancing and Water Geomancing.

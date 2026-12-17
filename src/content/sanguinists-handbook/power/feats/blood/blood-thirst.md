@@ -4,6 +4,7 @@ name: "Blood Thirst"
 sphere: blood
 tags: []
 tier: feat
+summary: "Gain blood drain (1 Con when ending a turn grappling) with your bite and heal target's HD in HP each time, up to 10 HP per character level daily."
 ---
 
 **Prerequisites:** Bite attack, Blood sphere.

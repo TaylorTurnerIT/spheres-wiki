@@ -4,6 +4,7 @@ name: "Swarm Coordination"
 sphere: alteration
 tags: ["combat"]
 tier: feat
+summary: "Substitute combat maneuvers for swarm damage, carry objects, and threaten occupied squares while in Swarm Transformation form."
 ---
 
 **Prerequisites:** Alteration sphere, Swarm Transformation talent.

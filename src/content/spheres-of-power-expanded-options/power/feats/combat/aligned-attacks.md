@@ -3,6 +3,7 @@ id: "aligned-attacks"
 name: "Aligned Attacks"
 tags: ["combat"]
 tier: feat
+summary: "Make your natural attacks count as one chosen non-neutral alignment you possess for overcoming damage reduction."
 ---
 
 **Prerequisites:** Non-neutral alignment, Alteration sphere, Fate sphere, 5th caster level or higher.

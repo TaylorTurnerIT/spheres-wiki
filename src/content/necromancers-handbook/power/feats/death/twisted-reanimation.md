@@ -5,6 +5,7 @@ sphere: death
 dualSphere: alteration
 tags: []
 tier: feat
+summary: "Apply one Alteration trait to skeletons or zombies while reanimated, and change that trait by touching one as a standard action."
 ---
 
 When you reanimate a corpse, its remains shifts to suit your purposes.

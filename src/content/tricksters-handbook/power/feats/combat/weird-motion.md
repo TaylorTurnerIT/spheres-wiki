@@ -4,6 +4,7 @@ name: "Weird Motion"
 sphere: illusion
 tags: ["combat"]
 tier: feat
+summary: "Add your casting modifier to AC against AoOs from charging or ranged attacks, and spend a full-round action to combine a single ranged or charge attack with Mage Feint."
 ---
 
 **Prerequisites:** Illusion sphere, Mage Feint, base attack bonus +3.

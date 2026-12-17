@@ -3,6 +3,7 @@ id: "shoulder-to-shoulder"
 name: "Shoulder to Shoulder"
 tags: ["general"]
 tier: feat
+summary: "Spend 1 grit, luck, or panache as a swift action to form a chosen War mandate with an adjacent ally for 1 minute and regain points from their actions."
 ---
 
 **Prerequisites:** Grit, luck pool or panache class feature.

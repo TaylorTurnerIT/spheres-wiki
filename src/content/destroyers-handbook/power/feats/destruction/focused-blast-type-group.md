@@ -4,6 +4,7 @@ name: "Focused Blast Type Group"
 sphere: destruction
 tags: []
 tier: feat
+summary: "Choose a blast type group and treat your caster level as 5 higher for it, capped at your Hit Dice."
 ---
 
 **Prerequisites:** Destruction sphere

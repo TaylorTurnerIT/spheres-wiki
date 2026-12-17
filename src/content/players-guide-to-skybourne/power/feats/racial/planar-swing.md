@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Spend a swift action and 1 round of planar balancer to make an extra Acrobatics jump in any direction, even mid-jump."
 ---
 
 Using your miraculous ability to create a static point between dimensions, you can temporarily bend gravity to swing yourself upward.

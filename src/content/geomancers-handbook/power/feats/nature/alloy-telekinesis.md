@@ -4,6 +4,7 @@ name: "Alloy Telekinesis"
 sphere: nature
 tags: []
 tier: feat
+summary: "Combine recover ore and telekinesis in one action; adding a step of casting time uses caster level for the attack and adds your casting modifier to damage."
 ---
 
 **Prerequisite:** Telekinesis Sphere, Metal Geomancing.

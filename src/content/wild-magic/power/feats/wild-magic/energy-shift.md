@@ -5,6 +5,7 @@ sphere: destruction
 edition: "original"
 tags: ["wild-magic"]
 tier: feat
+summary: "Add 50% wild magic chance to a destructive blast or evocation spell to change its damage to acid, cold, electricity, fire, or physical, or 100% for force, sonic, or untyped."
 ---
 
 **Prerequisites:** Destruction sphere or at least 2 evocation spells known.

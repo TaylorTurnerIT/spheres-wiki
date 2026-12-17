@@ -3,6 +3,7 @@ id: "counterspell-improved"
 name: "Counterspell, Improved"
 tags: ["counterspell"]
 tier: feat
+summary: "Spend 1 extra spell point with Counterspell to target 1 additional effect per 5 caster levels on a target or dispel effects in a 20-foot burst."
 ---
 
 **Prerequisites:** Casting class feature, Counterspell, Magic Skill Bonus 10 or higher.

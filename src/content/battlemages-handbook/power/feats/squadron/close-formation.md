@@ -4,6 +4,7 @@ name: "Close Formation"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "Squadron members using aid another on other squadron members grant an additional +2 bonus."
 ---
 
 **Prerequisites:** Squadron Commander.

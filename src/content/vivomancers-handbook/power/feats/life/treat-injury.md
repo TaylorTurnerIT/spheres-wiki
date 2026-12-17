@@ -4,6 +4,7 @@ name: "Treat Injury"
 sphere: life
 tags: []
 tier: feat
+summary: "Spend 1 spell point when treating deadly wounds to remove one condition (excluding death, ability damage/drain, or energy drain) from the target."
 ---
 
 **Prerequisites:** Life sphere, Heal 1 rank.

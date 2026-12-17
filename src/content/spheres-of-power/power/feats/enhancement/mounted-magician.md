@@ -4,6 +4,7 @@ name: "Mounted Magician"
 sphere: enhancement
 tags: []
 tier: feat
+summary: "Share any enhancement you cast on yourself with your mount for as long as you both remain enhanced and mounted."
 ---
 
 **Prerequisites:** Casting class feature, Enhancement sphere, Handle Animal 3 ranks, Ride 3 ranks.

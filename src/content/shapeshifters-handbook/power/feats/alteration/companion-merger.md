@@ -4,6 +4,7 @@ name: "Companion Merger"
 sphere: alteration
 tags: []
 tier: feat
+summary: "Merge with your adjacent animal companion or familiar using Mass Alteration, combining hit points and traits while splitting damage on separation."
 ---
 
 **Prerequisites:** Alteration sphere, Mass Alteration, animal companion or familiar.

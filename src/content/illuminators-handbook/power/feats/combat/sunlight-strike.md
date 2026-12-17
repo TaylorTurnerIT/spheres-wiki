@@ -4,6 +4,7 @@ name: "Sunlight Strike"
 sphere: light
 tags: ["combat"]
 tier: feat
+summary: "Hitting a light-vulnerable foe with an imbued melee weapon deals an extra 1d6 damage and forces a Fortitude save or staggered for 1 round."
 ---
 
 **Prerequisites:** Arcane or Imbued Strike, Light sphere.

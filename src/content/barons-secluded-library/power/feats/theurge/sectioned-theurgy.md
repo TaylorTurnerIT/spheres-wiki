@@ -4,6 +4,7 @@ name: Sectioned Theurgy
 tags:
   - theurge
 tier: feat
+summary: "Select a casting tradition with equal bonus spell points per spirit and persona, using its drawbacks and boons while channeling that spirit or in that persona."
 ---
 
 **Prerequisites:** method acting or lesser spirit power class feature

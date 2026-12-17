@@ -4,6 +4,7 @@ name: "Scouting Tactics"
 sphere: war
 tags: ["squadron"]
 tier: feat
+summary: "As a swift action, spend a spell point to share the location of an enemy you damaged that turn with your squadron, denying it concealment and stealth until your next turn."
 ---
 
 **Prerequisites:** Squadron Commander.

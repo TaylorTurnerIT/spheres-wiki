@@ -3,6 +3,7 @@ id: "spell-dabbler"
 name: "Spell Dabbler"
 tags: ["ritual"]
 tier: feat
+summary: "Spend 15 minutes and 1 to 4 spell points based on level to prepare one ritual per day up to your maximum castable level, bypassing standard material costs."
 ---
 
 You have learned to hold rituals in your memory to a minor degree.

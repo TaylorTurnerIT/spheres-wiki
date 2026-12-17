@@ -3,6 +3,7 @@ id: "contingency-tampering"
 name: "Contingency Tampering"
 tags: ["general"]
 tier: feat
+summary: "Spend 1 spell point to add an extra valid trigger condition to a contingency you know, or to suppress its trigger condition for the duration."
 ---
 
 **Prerequisites:** Enhanced Contingency.

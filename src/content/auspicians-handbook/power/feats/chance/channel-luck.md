@@ -3,6 +3,7 @@ id: "channel-luck"
 name: "Channel Luck"
 tags: ["chance", "channeling"]
 tier: feat
+summary: "Spend a kismet point when channeling to give affected creatures a luck bonus or penalty on their next save equal to your channel energy dice."
 ---
 
 **Prerequisites:** Channel energy.

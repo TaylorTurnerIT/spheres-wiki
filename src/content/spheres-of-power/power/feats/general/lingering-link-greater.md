@@ -3,6 +3,7 @@ id: "lingering-link-greater"
 name: "Lingering Link, Greater"
 tags: ["general"]
 tier: feat
+summary: "Maintain your mind link psionic effect simultaneously with other psionic effects while paying each effect's maintenance cost separately."
 ---
 
 **Prerequisites:** Psionics class feature, mind link psionic effect, Lingering Link.

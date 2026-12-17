@@ -5,6 +5,7 @@ sphere: war
 dualSphere: light
 tags: []
 tier: feat
+summary: "You can rally allies whenever they are within 30 feet of any object you have caused to glow."
 ---
 
 **Prerequisites:** Light Sphere, War sphere.

@@ -4,6 +4,7 @@ name: "Group Spirit"
 sphere: nature
 tags: []
 tier: feat
+summary: "Spend 1 spell point when using Grant Spirit to affect 1 additional creature per 2 caster levels (minimum 1) with the same spirit talent."
 ---
 
 **Prerequisites:** Nature sphere, Grant Spirit, 1st caster level or higher.

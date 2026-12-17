@@ -4,6 +4,7 @@ name: "Wondrous Wardrobe"
 sphere: creation
 tags: []
 tier: feat
+summary: "Create or alter mundane clothing and fake jewelry without a spell point, and designate created objects to vanish on visible or audible triggers as a free action."
 ---
 
 **Prerequisites:** Creation sphere, Expanded Materials: Classic Substances

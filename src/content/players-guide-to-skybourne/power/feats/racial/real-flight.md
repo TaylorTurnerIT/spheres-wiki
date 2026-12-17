@@ -5,6 +5,7 @@ edition: original
 tags:
   - general
   - racial
+summary: "Become weightless during breezeflight with a -4 CMB/CMD penalty, gaining a 30-foot fly speed (average maneuverability) instead of Acrobatics."
 ---
 
 Flying comes as naturally to you as breathing and your airborne talents are often the source of great envy among your peers.

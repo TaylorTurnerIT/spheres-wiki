@@ -3,6 +3,7 @@ id: "delayed-magic"
 name: "Delayed Magic"
 tags: ["metamagic"]
 tier: feat
+summary: "Spend 1 extra spell point to delay a sphere effect's activation by up to 5 rounds even if you or the target subsequently leave range."
 ---
 
 **Prerequisite:** Spell pool class feature.

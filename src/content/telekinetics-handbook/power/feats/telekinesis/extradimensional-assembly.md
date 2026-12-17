@@ -4,6 +4,7 @@ name: "Extradimensional Assembly"
 sphere: telekinesis
 tags: []
 tier: feat
+summary: "Swap items directly into and out of your Extradimensional Storage while using Whirlwind Assembly without spending an extra action or spell point."
 ---
 
 **Prerequisites:** Telekinesis Sphere, Warp Sphere, Extradimensional Storage, Whirlwind Assembly

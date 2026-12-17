@@ -4,6 +4,7 @@ name: "Dispatch the Weak"
 sphere: death
 tags: []
 tier: feat
+summary: "Impose a -2 penalty on saving throws against your death effects for fatigued or exhausted creatures."
 ---
 
 Weakened bodies make for easy targets for your death effects.

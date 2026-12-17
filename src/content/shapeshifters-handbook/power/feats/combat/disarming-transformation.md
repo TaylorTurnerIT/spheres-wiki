@@ -4,6 +4,7 @@ name: "Disarming Transformation"
 sphere: alteration
 tags: ["combat"]
 tier: feat
+summary: "Spend 1 SP as an immediate action to turn an attacker's weapon into an animal (Will negates) or as a standard action to make it strike its wielder."
 ---
 
 **Prerequisites:** Transform Object advanced talent.

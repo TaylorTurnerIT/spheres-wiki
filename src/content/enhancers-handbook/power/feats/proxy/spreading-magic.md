@@ -3,6 +3,7 @@ id: "spreading-magic"
 name: "Spreading Magic"
 tags: ["proxy"]
 tier: feat
+summary: "A creature under your Create Proxy can become an additional target of your sphere ability within range, ending Create Proxy on them."
 ---
 
 **Prerequisites:** Spell Proxy.

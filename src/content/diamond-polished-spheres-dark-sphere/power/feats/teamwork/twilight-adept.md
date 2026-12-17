@@ -5,6 +5,7 @@ sphere: dark
 tags:
   - teamwork
 tier: feat
+summary: "Your Dark and Light sphere effects do not conflict with an ally who has this feat, defaulting overlapping light to ambient and raising MSD by +2."
 ---
 
 *Light and shadow interplay and create one another. Through practice and patience, your magics no longer impede one another.*  

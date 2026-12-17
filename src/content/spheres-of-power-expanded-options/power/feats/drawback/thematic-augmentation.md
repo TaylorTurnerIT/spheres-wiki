@@ -3,6 +3,7 @@ id: "thematic-augmentation"
 name: "Thematic Augmentation"
 tags: ["drawback"]
 tier: feat
+summary: "Change spell visuals to a theme for +5 Spellcraft identify DC, +1 against dispelling or counterspelling, and +1 CL on matching illusions."
 ---
 
 **Prerequisites:** Magical Signs

@@ -4,6 +4,7 @@ name: "Favored Form"
 sphere: alteration
 tags: []
 tier: feat
+summary: "Increase the number of traits granted by your shapeshift by 1 whenever you grant the form of one chosen Alteration form talent."
 ---
 
 **Prerequisites:** Alteration sphere.

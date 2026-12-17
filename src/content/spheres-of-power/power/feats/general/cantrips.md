@@ -3,6 +3,7 @@ id: "cantrips"
 name: "Cantrips"
 tags: ["general"]
 tier: feat
+summary: "Use a standard action at close range to produce minor sphere effects such as 1d3 energy damage, floating lights, cleaning, or lifting 1 pound."
 ---
 
 **Prerequisite:** Casting class feature or Basic Magic Training.

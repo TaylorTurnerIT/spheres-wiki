@@ -5,6 +5,7 @@ sphere: dark
 tags:
   - combat
 tier: feat
+summary: "Your manifested shadow limb counts as an unarmed strike and gains +5 feet reach, plus 5 feet per 5 caster levels."
 ---
 
 **Prerequisites:** Dark sphere (Manifest Darkness), Improved Unarmed Strike.

@@ -4,6 +4,7 @@ name: Tentacle Novice
 edition: original
 tags:
   - combat
+summary: "Gain +2 racial bonus to CMD against grapple, +1 racial bonus to grapple and trip CMB, and use tentacles for unarmed strikes."
 ---
 
 You've developed greater control over your tentacles, allowing you to move your center of gravity around to overturn opponents.

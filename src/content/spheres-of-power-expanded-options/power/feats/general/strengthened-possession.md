@@ -3,6 +3,7 @@ id: "strengthened-possession"
 name: "Strengthened Possession"
 tags: ["general"]
 tier: feat
+summary: "Count your wraith level as 4 higher (up to your Hit Dice) for possession CR limits, save DCs, and existing path ability effects."
 ---
 
 **Prerequisites:** Possession class feature.

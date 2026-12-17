@@ -3,6 +3,7 @@ id: "vigilant-skeptic"
 name: "Vigilant Skeptic"
 tags: ["general"]
 tier: feat
+summary: "Automatically interact with nearby figments, check within 30 feet as a full-round action, and gain stacking Perception and Sense Motive bonuses against glamers."
 ---
 
 **Prerequisites:** Perception 5 ranks, Sense Motive 5 ranks or Alertness.

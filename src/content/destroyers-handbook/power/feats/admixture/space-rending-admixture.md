@@ -4,6 +4,7 @@ name: "Space-rending Admixture"
 sphere: destruction
 tags: ["admixture"]
 tier: feat
+summary: "Spend an extra spell point when using Admixture to subject one damaged creature to Unwilling Teleport, or more with Group Teleport."
 ---
 
 **Prerequisites:** Warp sphere, Destruction sphere, Admixture talent

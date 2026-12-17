@@ -4,6 +4,7 @@ name: "Transformation"
 sphere: alteration
 tags: []
 tier: feat
+summary: "Spend a full-round action to assume one fixed creature form from a zero-SP Alteration form talent using your HD as caster level."
 ---
 
 **Benefit:** Choose one Alteration sphere talent that grants a form but does not cost a spell point. As a full-round action, you may assume the form of a single creature whose type corresponds to this form talent (see Creature Types and Form Talents on the [Alteration](@power:sphere:alteration) page) per the shapeshift ability of the Alteration sphere as a supernatural ability. The same creature (wolf, spider, treant, etc.) is mimicked and the appearance of that creature is retained each time. The chosen form may be the same as your base size or else Medium or Small. When assuming your chosen form, you gain the chosen size. This transformation lasts until you choose to revert to your original form as a full-round action. You gain all the abilities granted by this form (movement modes, natural attacks, special abilities, etc.) but but do not gain any traits from the Alteration sphere as part of this transformation. Treat your HD as your caster level for the purposes of this effect. This is a polymorph effect.

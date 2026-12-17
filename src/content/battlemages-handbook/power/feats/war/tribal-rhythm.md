@@ -4,6 +4,7 @@ name: "Tribal Rhythm"
 sphere: war
 tags: []
 tier: feat
+summary: "Attach totems to your bardic performance or raging song so they affect all allies in the song and persist without concentration."
 ---
 
 **Prerequisites:** War sphere, bardic performance or raging song class feature.

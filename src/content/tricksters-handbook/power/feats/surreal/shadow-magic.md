@@ -4,6 +4,7 @@ name: "Shadow Magic"
 sphere: illusion
 tags: ["surreal"]
 tier: feat
+summary: "Spend 1 shadow point as a free action to mimic an unowned sphere (plus extra talents per 5 surreal feats) until your next turn at Illusion caster level -2."
 ---
 
 **Prerequisites:** Illusion sphere and either Shadow Infusion or a shadow pool.

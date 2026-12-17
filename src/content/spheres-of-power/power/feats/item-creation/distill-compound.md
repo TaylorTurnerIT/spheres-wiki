@@ -3,6 +3,7 @@ id: "distill-compound"
 name: "Distill Compound"
 tags: ["item-creation"]
 tier: feat
+summary: "Craft single-use talent-based potions, oils, and powders at a base cost of 50 gp times caster level times complexity."
 ---
 
 *Replaces Brew Potion.*

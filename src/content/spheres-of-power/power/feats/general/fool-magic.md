@@ -3,6 +3,7 @@ id: "fool-magic"
 name: "Fool Magic"
 tags: ["general"]
 tier: feat
+summary: "Conceal a successful Will save against magic by making a Bluff check opposed by Sense Motive and optionally letting secondary effects appear to work."
 ---
 
 **Prerequisites:** Deceitful, Iron Will, Bluff 7 ranks, Disguise 7 ranks

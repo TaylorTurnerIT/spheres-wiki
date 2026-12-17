@@ -4,6 +4,7 @@ name: "Alloy Enhancement"
 sphere: nature
 tags: []
 tier: feat
+summary: "Enhance metal with the enhancement sphere as part of the same action as a metal geomancing ability, at a cost of 1 additional spell point."
 ---
 
 **Prerequisites:** Enhancement Sphere, Metal Geomancing.

@@ -4,6 +4,7 @@ name: "Shifting Disguise"
 sphere: alteration
 tags: []
 tier: feat
+summary: "Spend a full-round action to reshape your body until changed again, gaining a +10 circumstance bonus on Disguise checks."
 ---
 
 **Prerequisites:** Alteration sphere.

@@ -4,6 +4,7 @@ name: "Variant Necromancy"
 sphere: death
 tags: []
 tier: feat
+summary: "Count bloody or burning skeletons and fast or plague zombies as only 1.5 times their Hit Dice toward your reanimation control limit."
 ---
 
 You are experienced with maintaining control over unusual undead.

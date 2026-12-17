@@ -4,6 +4,7 @@ name: "Variable Size"
 sphere: conjuration
 tags: ["companion"]
 tier: feat
+summary: "As a standard action, suppress your companion's Altered Size and Greater Altered Size talents until you end it as a free action while within close range."
 ---
 
 **Prerequisites:** Conjuration sphere, Altered Size.

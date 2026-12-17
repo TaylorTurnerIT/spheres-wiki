@@ -4,6 +4,7 @@ name: "Fount of Mercy"
 sphere: life
 tags: []
 tier: feat
+summary: "Allow allies within close range to spend a standard action drawing healing from your fount of life while you are conscious, unless blocked by you or antimagic."
 ---
 
 **Prerequisites:** Fount of life talent.

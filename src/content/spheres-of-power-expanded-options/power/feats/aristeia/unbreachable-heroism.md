@@ -3,6 +3,7 @@ id: "unbreachable-heroism"
 name: "Unbreachable Heroism"
 tags: ["aristeia"]
 tier: feat
+summary: "Gain 2x level temporary HP on initiative or martial focus recovery, plus level times Aristeia bonus temporary HP when entering Aristeia."
 ---
 
 You are difficult to take down in your combat-enhanced state.

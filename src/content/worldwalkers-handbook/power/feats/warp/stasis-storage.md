@@ -5,6 +5,7 @@ sphere: warp
 dualSphere: time
 tags: []
 tier: feat
+summary: "Spend 1 minute concentrating to lock your extradimensional storage in temporal stasis, halting aging, decay, and ability or resurrection timers until unlocked."
 ---
 
 **Prerequisites:** Time sphere, Warp sphere, Extradimensional Storage.
