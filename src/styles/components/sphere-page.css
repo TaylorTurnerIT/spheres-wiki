@@ -427,15 +427,20 @@
   .sphere-page .entry-card--collapsible {
     padding: 0;
     overflow: hidden;
-    content-visibility: auto;
-    contain-intrinsic-size: auto 240px;
     transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .sphere-page .entry-card--collapsible[data-open="false"] {
+  .sphere-catalog .entry-card--collapsible,
+  .sphere-related .entry-card--collapsible {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px;
+  }
+  .sphere-catalog .entry-card--collapsible[data-open="false"],
+  .sphere-related .entry-card--collapsible[data-open="false"] {
     contain-intrinsic-size: auto 76px;
   }
   @media (max-width: 768px) {
-    .sphere-page .entry-card--collapsible[data-open="false"] {
+    .sphere-catalog .entry-card--collapsible[data-open="false"],
+    .sphere-related .entry-card--collapsible[data-open="false"] {
       contain-intrinsic-size: auto 152px;
     }
   }
