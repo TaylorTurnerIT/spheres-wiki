@@ -7,6 +7,7 @@ import {
   THEME_TOKEN_KEYS,
   THEMES,
 } from "@/config/themes";
+import { wikiThemeConfig } from "@/config/wiki.theme.config";
 import { parseHex, wcagContrast } from "@/core/lib/colorMath";
 import {
   DEFAULT_TIER_MIXES,
@@ -31,8 +32,9 @@ const AAA_THEMES = new Set(["light-high-contrast", "dark-high-contrast"]);
 const minContrastFor = (id: string) => (AAA_THEMES.has(id) ? 7.0 : 4.5);
 
 describe("design tokens and theme contrast", () => {
-  it("generates all built-in themes from src/config/themes.ts via Vanilla Extract themes.css.ts", () => {
+  it("generates all built-in themes from src/config/themes.ts via Vanilla Extract emitWikiThemes()", () => {
     const themesVe = readSrc("src/spheres/styles/themes.css.ts");
+    const emitThemesHelper = readSrc("src/core/styles/emitWikiThemes.ts");
     const spheresHead = readSrc(
       "src/spheres/components/SpheresHeadStyle.astro",
     );
@@ -53,8 +55,11 @@ describe("design tokens and theme contrast", () => {
     expect(DARK_THEMES).toHaveLength(11);
     expect(THEMES).toHaveLength(21);
     expect(parsed.tierMixes).toEqual(DEFAULT_TIER_MIXES);
-    expect(themesVe).toContain("for (const theme of THEMES)");
-    expect(themesVe).toContain("`:root[data-theme=");
+    expect(themesVe).toContain("emitWikiThemes(wikiThemeConfig)");
+    expect(emitThemesHelper).toContain(
+      "for (const theme of themeConfig.themes)",
+    );
+    expect(emitThemesHelper).toContain("`:root[data-theme=");
     expect(spheresHead).toContain('import "@/spheres/styles/themes.css"');
 
     for (const theme of THEMES) {
@@ -164,6 +169,10 @@ describe("design tokens and theme contrast", () => {
         false,
         parsed.tierMixes,
         minContrastFor(id),
+        {
+          systemAccents: wikiThemeConfig.systemAccents,
+          ctaToken: wikiThemeConfig.ctaToken,
+        },
       );
       expect(wcagSummary.failing).toEqual([]);
       expect(wcagSummary.passed).toBe(8);

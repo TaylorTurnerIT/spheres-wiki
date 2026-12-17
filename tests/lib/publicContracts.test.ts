@@ -1,3 +1,4 @@
+import { coverImages } from "virtual:wiki-config/covers";
 import { wikiSiteConfig } from "virtual:wiki-config/site";
 import { wikiThemeConfig } from "virtual:wiki-config/theme";
 import { describe, expect, it } from "vitest";
@@ -51,6 +52,8 @@ describe("virtual:wiki-config/* contracts", () => {
     // Theme config stays client-safe without full site navigation or descriptions.
     expect("headerNav" in wikiThemeConfig).toBe(false);
     expect("systems" in wikiThemeConfig).toBe(false);
+
+    expect(typeof coverImages["spheres-of-power.webp"]).toBe("function");
   });
 });
 

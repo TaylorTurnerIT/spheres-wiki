@@ -69,6 +69,29 @@ export interface WikiNetworkSite {
 /** @public Light or dark polarity of a theme preset or custom palette. */
 export type WikiThemePolarity = "light" | "dark";
 
+/** @public Per-role OKLCH hue override for a synthesized theme recipe. */
+export interface WikiThemeRoleHueOverride {
+  readonly min: number;
+  readonly max: number;
+  readonly target: number;
+}
+
+/** @public Declarative mood/constraint recipe for `synthesizeTheme()`. */
+export interface WikiThemeRecipe {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly polarity: WikiThemePolarity;
+  readonly surfaceHue: number;
+  readonly surfaceChroma: number;
+  readonly bgLightness: number;
+  readonly brandHue: number;
+  readonly minContrast: number;
+  readonly roleHueOverrides?: Readonly<
+    Record<string, WikiThemeRoleHueOverride>
+  >;
+}
+
 /** @public Single built-in theme preset definition. */
 export interface WikiThemeDefinition {
   readonly id: string;
@@ -93,6 +116,7 @@ export interface WikiThemeConfig {
   readonly storagePrefix?: string;
   /** CSS variable backing primary CTA buttons (defaults to "--clr-cta"). */
   readonly ctaToken?: string;
+  readonly tagRulesHueWindow?: WikiAccentHueWindow;
   readonly tokenKeys: readonly string[];
   readonly systemAccents: readonly WikiSystemAccent[];
   readonly themes: readonly WikiThemeDefinition[];
@@ -100,6 +124,7 @@ export interface WikiThemeConfig {
   readonly darkThemes: readonly WikiThemeDefinition[];
   readonly themeById: Readonly<Record<string, WikiThemeDefinition>>;
   readonly legacyAliases: Readonly<Record<string, string>>;
+  readonly themeRecipes?: readonly WikiThemeRecipe[];
 }
 
 export interface WikiSiteConfig {

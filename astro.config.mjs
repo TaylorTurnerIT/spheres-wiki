@@ -111,6 +111,7 @@ export default defineConfig({
       themeConfigPath: fileURLToPath(
         new URL("./src/config/wiki.theme.config.ts", import.meta.url),
       ),
+      coversDir: fileURLToPath(new URL("./src/assets/covers", import.meta.url)),
     }),
     sitemap({
       filter: (page) =>

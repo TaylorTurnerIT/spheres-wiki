@@ -7,6 +7,7 @@ import {
   LEGACY_THEME_ALIASES,
   LIGHT_THEMES,
   THEME_BY_ID,
+  THEME_RECIPES,
   THEME_STORAGE_KEY,
   THEME_TOKEN_KEYS,
   THEMES,
@@ -58,4 +59,5 @@ export const wikiThemeConfig = defineWikiThemeConfig({
   darkThemes: DARK_THEMES,
   themeById: THEME_BY_ID,
   legacyAliases: LEGACY_THEME_ALIASES,
+  themeRecipes: THEME_RECIPES,
 });

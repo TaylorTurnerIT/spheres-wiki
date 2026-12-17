@@ -7,8 +7,8 @@ import type {
   AssociatedArchetypeLink,
   DualSphereGroup,
   RenderedSphereDrawback,
-} from "@/spheres/lib/spherePage";
-import type { BookMeta, TagEntry } from "@/spheres/types";
+} from "@/spheres/lib/sphereCatalog";
+import type { CoreBookMeta, CoreTagEntry } from "@/spheres/lib/sphereTypes";
 
 interface Props {
   system: string;
@@ -16,8 +16,10 @@ interface Props {
   drawbacks: RenderedSphereDrawback[];
   dualSpheres: DualSphereGroup[];
   associatedArchetypes?: AssociatedArchetypeLink[];
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  tagMap: ReadonlyMap<string, CoreTagEntry>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
+  drawbacksHref?: string;
+  archetypesHref?: string;
 }
 
 const {
@@ -28,6 +30,8 @@ const {
   associatedArchetypes = [],
   tagMap,
   bookMetaMap,
+  drawbacksHref,
+  archetypesHref,
 } = Astro.props;
 const hasRelated =
   drawbacks.length > 0 ||
@@ -50,8 +54,12 @@ const hasRelated =
           <div class="section-entries" id="sphere-drawbacks-entries" aria-hidden="false">
             <p class="sphere-section-blurb">
               Sphere-specific drawbacks restrict how you use the {sphereName} sphere in exchange for a bonus talent from this sphere.
-              Browse all drawbacks and build a tradition on{" "}
-              <a href={url("/power/casting-traditions/#sphere-specific-drawbacks")}>Casting Traditions</a>.
+              {drawbacksHref && (
+                <>
+                  {" "}Browse all drawbacks and build a tradition on{" "}
+                  <a href={url(drawbacksHref)}>Casting Traditions</a>.
+                </>
+              )}
             </p>
             <div class="talent-list">
               {drawbacks.map((drawback) => (
@@ -136,8 +144,12 @@ const hasRelated =
           <div class="section-entries" id="associated-archetypes-entries" aria-hidden="false">
             <p class="sphere-section-blurb">
               Archetypes that specialize in or grant access to the {sphereName} sphere.
-              Browse every archetype on the{" "}
-              <a href={url("/archetypes/")}>Archetypes index</a>.
+              {archetypesHref && (
+                <>
+                  {" "}Browse every archetype on the{" "}
+                  <a href={url(archetypesHref)}>Archetypes index</a>.
+                </>
+              )}
             </p>
             <ul class="associated-archetypes-grid">
               {associatedArchetypes.map((arc) => (

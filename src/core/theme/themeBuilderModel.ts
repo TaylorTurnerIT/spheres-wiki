@@ -12,7 +12,6 @@ import {
 } from "@/core/theme/themeRuntime";
 import {
   auditThemePalette,
-  BUILT_IN_THEME_RECIPES,
   formatThemeCss,
   harmonizeAccents,
   synthesizeTheme,
@@ -110,10 +109,18 @@ export function draftFromPreset(
   const preset =
     wikiThemeConfig.themeById[id] ??
     wikiThemeConfig.themeById[wikiThemeConfig.defaultLightTheme];
-  const recipe = BUILT_IN_THEME_RECIPES.find((item) => item.id === preset.id);
+  const recipe = wikiThemeConfig.themeRecipes?.find(
+    (item) => item.id === preset.id,
+  );
   return {
     name,
-    spec: { ...specFromTokens(preset.polarity, preset.tokens), ...recipe },
+    spec: {
+      ...specFromTokens(preset.polarity, preset.tokens),
+      ...recipe,
+      roleHueOverrides: recipe?.roleHueOverrides
+        ? { ...recipe.roleHueOverrides }
+        : undefined,
+    },
     tokens: { ...preset.tokens },
   };
 }
@@ -147,6 +154,7 @@ export function setDraftToken(
 const SITE_ACCENT_CONFIG = {
   systemAccents: wikiThemeConfig.systemAccents,
   ctaToken: wikiThemeConfig.ctaToken,
+  tagRulesHueWindow: wikiThemeConfig.tagRulesHueWindow,
 };
 
 export function synthesizeDraft(draft: BuilderDraft): BuilderDraft {

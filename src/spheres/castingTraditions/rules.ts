@@ -15,7 +15,21 @@ import type {
   TraditionRule,
 } from "@/spheres/types";
 
-const DEFAULT_CAM_OPTIONS: AbilityScore[] = ["int", "wis", "cha"];
+export interface TraditionRulesConfig {
+  readonly defaultCamOptions?: readonly AbilityScore[];
+  readonly bonusSpellPointFormulas?: Readonly<Record<number, string>>;
+  readonly maxBonusSpellPointTier?: number;
+}
+
+const DEFAULT_CAM_OPTIONS: readonly AbilityScore[] = ["int", "wis", "cha"];
+
+const DEFAULT_BONUS_SPELL_POINT_FORMULAS: Readonly<Record<number, string>> = {
+  1: "+1, +1 per 6 levels in casting classes",
+  2: "+1, +1 per 3 levels in casting classes",
+  3: "+1 per odd level in a casting class",
+  4: "+1, +1 per 1.5 levels in casting classes",
+  5: "+1 per level in a casting class",
+};
 
 type AllowedCam = {
   ability: AbilityScore;
@@ -298,15 +312,14 @@ export function calculateUnspentDrawbackValue(
 
 export function bonusSpellPointFormula(
   unspentDrawbacks: number,
+  config?: TraditionRulesConfig,
 ): string | null {
-  const formulas: Record<number, string> = {
-    1: "+1, +1 per 6 levels in casting classes",
-    2: "+1, +1 per 3 levels in casting classes",
-    3: "+1 per odd level in a casting class",
-    4: "+1, +1 per 1.5 levels in casting classes",
-    5: "+1 per level in a casting class",
-  };
-  return formulas[Math.min(Math.max(unspentDrawbacks, 0), 5)] ?? null;
+  const formulas =
+    config?.bonusSpellPointFormulas ?? DEFAULT_BONUS_SPELL_POINT_FORMULAS;
+  const maxTier =
+    config?.maxBonusSpellPointTier ??
+    Math.max(0, ...Object.keys(formulas).map(Number).filter(Number.isFinite));
+  return formulas[Math.min(Math.max(unspentDrawbacks, 0), maxTier)] ?? null;
 }
 
 function applyCamRuleToMap(
@@ -342,9 +355,10 @@ function traditionCamMode(
 
 function initialAllowedCams(
   tradition: TraditionEntry | undefined,
+  defaultCamOptions: readonly AbilityScore[] = DEFAULT_CAM_OPTIONS,
 ): Map<AbilityScore, AllowedCam["mode"]> {
   if (!tradition) {
-    return new Map(DEFAULT_CAM_OPTIONS.map((a) => [a, "always" as const]));
+    return new Map(defaultCamOptions.map((a) => [a, "always" as const]));
   }
   const mode = traditionCamMode(tradition.cam.mode);
   return new Map(
@@ -379,8 +393,12 @@ function formatAllowedCams(
  */
 export function getAllowedCastingAbilities(
   state: ResolvedTraditionState,
+  config?: TraditionRulesConfig,
 ): AllowedCam[] {
-  let allowed = initialAllowedCams(state.tradition);
+  let allowed = initialAllowedCams(
+    state.tradition,
+    config?.defaultCamOptions ?? DEFAULT_CAM_OPTIONS,
+  );
   for (const { entry } of [...state.drawbacks, ...state.sphereDrawbacks]) {
     allowed = applyCamRules(allowed, entry.rules, state);
   }
@@ -584,6 +602,7 @@ function choiceDiagnostics(
 export function validateTradition(
   selection: TraditionSelection,
   data: TraditionData,
+  config?: TraditionRulesConfig,
 ): TraditionDiagnostic[] {
   const state = buildTraditionState(selection, data);
   const diagnostics = [
@@ -606,7 +625,9 @@ export function validateTradition(
 
   if (
     selection.cam &&
-    !getAllowedCastingAbilities(state).some((c) => c.ability === selection.cam)
+    !getAllowedCastingAbilities(state, config).some(
+      (c) => c.ability === selection.cam,
+    )
   ) {
     diagnostics.push({
       severity: "error",

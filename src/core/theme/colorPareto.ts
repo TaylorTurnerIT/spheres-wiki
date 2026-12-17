@@ -20,17 +20,20 @@ import {
   wcagContrast,
 } from "@/core/lib/colorMath";
 
-export const SYSTEM_ACCENTS = ["power", "might", "guile", "champ"] as const;
-
-export const AUDIT_ACCENTS = [
-  "brand",
-  "power",
-  "might",
-  "guile",
-  "champ",
-  "tag-rules",
-] as const;
 export type AuditAccent = string;
+
+const STRUCTURAL_TOKEN_NAMES = new Set([
+  "bg",
+  "surface",
+  "border",
+  "control-border",
+  "text",
+  "muted",
+  "brand",
+  "active",
+  "cta",
+  "tag-rules",
+]);
 
 /** Build the ordered audit-accent list (`brand`, each system key, `tag-rules`). */
 export function buildAuditAccents(
@@ -74,6 +77,8 @@ interface EvaluationOptions {
   token?: string;
   complementToken?: string | null;
   siblings?: string[];
+  systemAccents?: readonly string[];
+  prioritySibling?: string | null;
   minContrast?: number;
 }
 
@@ -85,6 +90,7 @@ interface EvaluationContext {
   tierMixes: readonly TierMixSpec[];
   minContrast: number;
   siblings: string[];
+  prioritySibling: string | null;
   cvdTargets: string[];
   bgRgb: RgbTuple;
   surfaceRgb: RgbTuple;
@@ -128,8 +134,8 @@ interface CandidateEvaluation {
   advSiblings: Record<string, number>;
   minSiblingDe: number;
   advMinSiblingDe: number;
-  advChamp: number;
-  champSep: number;
+  advSibling: number;
+  siblingSep: number;
   tierSpacing: {
     baseBasic: number;
     basicAdv: number;
@@ -406,11 +412,22 @@ export function passesWcagGate(
   return ratios.every((ratio) => ratio >= minContrast);
 }
 
-function defaultSiblingsFor(tokenName: string): string[] {
-  if ((SYSTEM_ACCENTS as readonly string[]).includes(tokenName)) {
-    return SYSTEM_ACCENTS.filter((s) => s !== tokenName);
-  }
-  return [...SYSTEM_ACCENTS];
+function inferSystemAccentsFromTokens(tokens: CssTokenRecord): string[] {
+  return Object.keys(tokens)
+    .map(normalizeTokenName)
+    .filter(
+      (name) =>
+        !STRUCTURAL_TOKEN_NAMES.has(name) && !name.startsWith("tag-tier-"),
+    );
+}
+
+function defaultSiblingsFor(
+  tokenName: string,
+  tokens: CssTokenRecord,
+  configuredAccents?: readonly string[],
+): string[] {
+  const pool = configuredAccents ?? inferSystemAccentsFromTokens(tokens);
+  return pool.filter((s) => s !== tokenName);
 }
 
 function tokenRgb(tokens: CssTokenRecord, name: string): RgbTuple {
@@ -469,20 +486,25 @@ export function buildEvaluationContext(
   cssText: string,
   options: EvaluationOptions = {},
 ): EvaluationContext {
+  const { themes, isDark, tierMixes } = parseThemePalettes(cssText);
   const {
-    theme = "dark-night",
-    token = "power",
+    theme = Object.keys(themes)[0] ?? "light",
+    token = "brand",
     complementToken = null,
     siblings = undefined,
+    systemAccents = undefined,
+    prioritySibling = null,
     minContrast = 4.5,
   } = options;
-  const { themes, isDark, tierMixes } = parseThemePalettes(cssText);
   const tokens = resolveThemeOrThrow(themes, theme);
   const tokenName = normalizeTokenName(token);
-  const siblingList = (siblings ?? defaultSiblingsFor(tokenName)).map(
-    normalizeTokenName,
-  );
+  const siblingList = (
+    siblings ?? defaultSiblingsFor(tokenName, tokens, systemAccents)
+  ).map(normalizeTokenName);
   const compName = complementToken ? normalizeTokenName(complementToken) : null;
+  const normalizedPriority = prioritySibling
+    ? normalizeTokenName(prioritySibling)
+    : null;
   const refNames = [
     ...new Set(["bg", "surface", "brand", ...siblingList, tokenName]),
   ];
@@ -505,6 +527,7 @@ export function buildEvaluationContext(
     tierMixes,
     minContrast,
     siblings: siblingList,
+    prioritySibling: normalizedPriority,
     cvdTargets,
     bgRgb: tokenRgb(tokens, "bg"),
     surfaceRgb: tokenRgb(tokens, "surface"),
@@ -563,8 +586,8 @@ function evaluateSiblingDistances(
   advSiblings: Record<string, number>;
   minSiblingDe: number;
   advMinSiblingDe: number;
-  advChamp: number;
-  champSep: number;
+  advSibling: number;
+  siblingSep: number;
 } {
   const deSiblings = Object.fromEntries(
     context.siblings.map((sib) => [sib, deltaE2000(lab, context.refLab[sib])]),
@@ -579,18 +602,20 @@ function evaluateSiblingDistances(
   const advValues = Object.values(advSiblings);
   const minSiblingDe = deValues.length > 0 ? Math.min(...deValues) : 0;
   const advMinSiblingDe = advValues.length > 0 ? Math.min(...advValues) : 0;
-  const advChamp = advSiblings.champ ?? advMinSiblingDe;
-  const champSep =
-    deSiblings.champ !== undefined
-      ? Math.min(deSiblings.champ, advSiblings.champ)
+  const p = context.prioritySibling;
+  const advSibling =
+    p && advSiblings[p] !== undefined ? advSiblings[p] : advMinSiblingDe;
+  const siblingSep =
+    p && deSiblings[p] !== undefined
+      ? Math.min(deSiblings[p], advSiblings[p])
       : Math.min(minSiblingDe, advMinSiblingDe);
   return {
     deSiblings,
     advSiblings,
     minSiblingDe,
     advMinSiblingDe,
-    advChamp,
-    champSep,
+    advSibling,
+    siblingSep,
   };
 }
 
@@ -701,11 +726,13 @@ export function defaultObjectives(
   if (context.token !== "brand") {
     list.push({ name: "brandSep", get: (m) => m.deBrand });
   }
-  const sepName = context.siblings.includes("champ")
-    ? "champSep"
-    : "siblingSep";
+  const sepName =
+    context.prioritySibling &&
+    context.siblings.includes(context.prioritySibling)
+      ? `${context.prioritySibling}Sep`
+      : "siblingSep";
   list.push(
-    { name: sepName, get: (m) => m.champSep },
+    { name: sepName, get: (m) => m.siblingSep },
     { name: "cvd", get: (m) => m.worstCvdDe },
     { name: "apca", get: (m) => m.apcaSurface },
     { name: "parity", get: (m) => -m.parity },

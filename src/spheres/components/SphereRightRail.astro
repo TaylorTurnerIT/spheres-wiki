@@ -3,12 +3,12 @@ import ErrataNotice from "@/core/components/ErrataNotice.astro";
 import TableOfContents from "@/core/components/TableOfContents.astro";
 import SourceBookCallout from "@/core/components/SourceBookCallout.astro";
 import type { TocItem, TocGroup } from "@/core/components/TableOfContents.astro";
-import type { BookMeta } from "@/spheres/types";
+import type { CoreBookMeta } from "@/spheres/lib/sphereTypes";
 
 interface Props {
   overview: TocItem;
   groups: TocGroup[];
-  sourceBook: BookMeta | undefined;
+  sourceBook: CoreBookMeta | undefined;
   patchBookTitles?: readonly string[];
 }
 
