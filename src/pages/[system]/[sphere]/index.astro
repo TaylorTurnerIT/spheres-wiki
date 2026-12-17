@@ -25,7 +25,6 @@ import Breadcrumb from '@/core/components/Breadcrumb.astro';
 import PageHeading from '@/core/components/PageHeading.astro';
 import SphereIcon from '@/spheres/components/SphereIcon.astro';
 import CollapsibleSectionHeading from '@/core/components/CollapsibleSectionHeading.astro';
-import SectionHeading from '@/core/components/SectionHeading.astro';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter } from '@/core/lib/systems';
 import {
   classifyChildCardProvenance,
@@ -524,8 +523,6 @@ const sphereProvenance = compactProvenance(
     supersededByPolished: superseded.sphere,
   }),
 );
-// Eyebrows only help when the reader has more than one group to tell apart.
-const showGroupEyebrows = groups.length > 1;
 ---
 <WikiPage
   title={`${sphere.name} — ${sysConfig.label} Wiki`}
@@ -633,10 +630,7 @@ const showGroupEyebrows = groups.length > 1;
           </div>
 
           {renderedSections.map((sec) => (
-            <div class="section-group">
-              {showGroupEyebrows && (
-                <SectionHeading level="eyebrow" label={sec.label} class="sphere-group-eyebrow" />
-              )}
+            <div class="section-group sphere-catalog-group">
               {sec.categories.map((cat) => (
                 <div class="section-block">
                   <CollapsibleSectionHeading
@@ -691,7 +685,6 @@ const showGroupEyebrows = groups.length > 1;
           sphereName={sphere.name}
           drawbacks={renderedDrawbacks}
           dualSpheres={dualSpheres}
-          showGroupEyebrow={showGroupEyebrows}
           tagMap={tagMap}
           bookMetaMap={bookMetaMap}
         />

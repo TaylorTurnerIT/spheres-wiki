@@ -1020,4 +1020,24 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
       '<h4 id="tb-summary-name" class="builder-summary-name">',
     );
   });
+
+  it("replaces redundant sphere group eyebrows with a major-category separator between visible groups", () => {
+    const spherePage = readSrc("src/pages/[system]/[sphere]/index.astro");
+    const related = readSrc(
+      "src/spheres/components/SphereRelatedSections.astro",
+    );
+    const css = readLayeredCss();
+
+    expect(spherePage).not.toContain("sphere-group-eyebrow");
+    expect(spherePage).not.toContain("showGroupEyebrows");
+    expect(related).not.toContain("sphere-group-eyebrow");
+    expect(related).not.toContain("showGroupEyebrow");
+    expect(spherePage).toContain('class="section-group sphere-catalog-group"');
+    expect(related).toContain('class="section-group sphere-related-group"');
+    expect(css).not.toContain(".sphere-group-eyebrow");
+    expect(css).toContain(
+      ".sphere-catalog-group:not([hidden]) ~ .sphere-catalog-group,",
+    );
+    expect(css).toContain(".sphere-related-group");
+  });
 });
