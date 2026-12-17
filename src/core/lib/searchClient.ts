@@ -3,6 +3,7 @@
 
 import { getClientEntryPolicy } from "@/core/contracts/entryPolicy";
 import {
+  formatCrossWikiSearchFallbackUrl,
   getSearchClientConfig,
   registerSearchClientConfig,
   type SearchClientConfig,
@@ -406,7 +407,13 @@ function renderResults(appendFrom = 0) {
     const resetBtnHtml = hasActiveSearchFilters()
       ? `<button type="button" class="btn sp-empty-reset" data-sp-reset>Reset filters</button>`
       : "";
-    resultsEl.innerHTML = `<div class="sp-empty"><p>No results for this query.</p>${resetBtnHtml}</div>`;
+    const fallbackCfg = activeConfig.crossWikiSearchFallback;
+    const trimmedQuery = (lastSearchQuery ?? "").trim();
+    const fallbackHtml =
+      fallbackCfg && trimmedQuery
+        ? `<p class="sp-empty-fallback"><a href="${escapeHtml(formatCrossWikiSearchFallbackUrl(fallbackCfg.urlTemplate, trimmedQuery))}" rel="noopener">${escapeHtml(fallbackCfg.label)}</a></p>`
+        : "";
+    resultsEl.innerHTML = `<div class="sp-empty"><p>No results for this query.</p>${fallbackHtml}${resetBtnHtml}</div>`;
     loadMoreEl.hidden = true;
     return;
   }

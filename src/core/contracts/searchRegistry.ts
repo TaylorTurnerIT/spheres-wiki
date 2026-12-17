@@ -39,6 +39,14 @@ export interface SearchClientFacetMeta {
   readonly placeholder: string;
 }
 
+/** @public Zero-result cross-wiki search fallback link configuration. */
+export interface CrossWikiSearchFallback {
+  /** Link label shown when local search returns zero results. */
+  readonly label: string;
+  /** URL template containing `{query}` placeholder (URL-encoded automatically). */
+  readonly urlTemplate: string;
+}
+
 export interface SearchClientConfig {
   readonly systems: Readonly<Record<string, SearchClientSystemMeta>>;
   readonly kinds: readonly SearchClientKindMeta[];
@@ -46,6 +54,8 @@ export interface SearchClientConfig {
   readonly kindOrder: readonly string[];
   readonly manifestOnlyTypes: readonly string[];
   readonly facets: readonly SearchClientFacetMeta[];
+  /** Optional zero-result handoff link to a sibling/network search page. */
+  readonly crossWikiSearchFallback?: CrossWikiSearchFallback;
 }
 
 interface EntryManifestFields {
@@ -83,6 +93,7 @@ export function buildSearchClientConfig(
   facets: readonly SearchClientFacetMeta[] = [],
   options?: {
     readonly cardLabelOverrides?: Readonly<Record<string, string>>;
+    readonly crossWikiSearchFallback?: CrossWikiSearchFallback;
   },
 ): SearchClientConfig {
   const sortedKinds = [...kinds].sort((a, b) => a.order - b.order);
@@ -117,7 +128,22 @@ export function buildSearchClientConfig(
     kindOrder,
     manifestOnlyTypes,
     facets,
+    ...(options?.crossWikiSearchFallback
+      ? { crossWikiSearchFallback: options.crossWikiSearchFallback }
+      : {}),
   };
+}
+
+/**
+ * Format a cross-wiki zero-result search fallback URL safely.
+ *
+ * @public
+ */
+export function formatCrossWikiSearchFallbackUrl(
+  urlTemplate: string,
+  query: string,
+): string {
+  return urlTemplate.replaceAll("{query}", encodeURIComponent(query.trim()));
 }
 
 export function resolveSystemGroupLabel(

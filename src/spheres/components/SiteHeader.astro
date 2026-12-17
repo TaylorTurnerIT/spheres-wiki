@@ -1,6 +1,9 @@
 ---
 import { HEADER_NAV, SITE_TITLE } from "@/config/site";
+import { wikiSiteConfig } from "@/config/wiki.site.config";
+import NetworkSwitcher from "@/core/components/NetworkSwitcher.astro";
 import ThemeSwitcher from "@/core/components/ThemeSwitcher.astro";
+import type { WikiSiteConfig } from "@/core/contracts/wikiConfig";
 import { url } from "@/core/lib/url";
 import {
   headerNavClass,
@@ -10,6 +13,7 @@ import {
 } from "@/core/styles/siteHeader.css";
 import { SPHERES_SEARCH_CLIENT_CONFIG } from "@/spheres/searchConfig";
 
+const siteConfig: WikiSiteConfig = wikiSiteConfig;
 const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
 const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
 ---
@@ -147,6 +151,11 @@ const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
         <span class="name">{SITE_TITLE}</span>
       </div>
     </a>
+    <NetworkSwitcher
+      sites={siteConfig.networkSites}
+      currentOrigin={siteConfig.origin}
+      label={siteConfig.networkLabel}
+    />
     <div
       class:list={['header-search-anchor', { 'header-search--fade': isHome }]}
       data-search-config={serializedSearchConfig}

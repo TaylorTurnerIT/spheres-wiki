@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export function collectFilesByExtension(dir, ext, relative = "") {
+function collectFilesByExtension(dir, ext, relative = "") {
   const files = [];
   for (const entry of fs.readdirSync(path.join(dir, relative), {
     withFileTypes: true,
@@ -131,4 +131,20 @@ export function runPerformanceCheck({
   }
 
   return { checkedHtml, checkedJson, failures };
+}
+
+/**
+ * Convenience wrapper matching the `verify*` portable verification pack API (Gate C5).
+ *
+ * @public
+ * @param {string} distDir
+ * @param {FileBudget[]} budgets
+ * @param {Omit<Parameters<typeof runPerformanceCheck>[0], "distDir" | "budgets">} [options]
+ */
+export function verifyPerformanceBudgets(distDir, budgets, options = {}) {
+  const result = runPerformanceCheck({ distDir, budgets, ...options });
+  return {
+    passed: result.failures.length === 0,
+    ...result,
+  };
 }

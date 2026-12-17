@@ -211,7 +211,7 @@ Gates are ordered so the **equivalence harness lands BEFORE any CSS refactoring*
 
 ---
 
-### Gate C5 — Portable Verification Pack (`spheres-verify`), Cross-Wiki Contracts & Partner CI
+### Gate C5 — Portable Verification Pack (`spheres-verify`), Cross-Wiki Contracts & Partner CI *(Implemented)*
 **Objective:** Package every consistency check and cross-wiki contract so Partner Wiki #1 (`kineticist.spheres.wiki`) inherits all five layers on day one.
 
 1. **Parameterize remaining repo-local validators into `scripts/lib/` (tagged `@public` for Fallow):**
