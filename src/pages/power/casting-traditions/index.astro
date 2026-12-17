@@ -260,9 +260,11 @@ const renderTabEntry = async (collection: string, articleId: string) => {
             <div class="builder-subsection-header">
               <label class="builder-label" for="tb-load-tradition">Start From Tradition</label>
             </div>
-            <select id="tb-load-tradition" class="builder-select">
-              <option value="">None</option>
-            </select>
+            <div class="builder-select-wrap">
+              <select id="tb-load-tradition" class="builder-select">
+                <option value="">None</option>
+              </select>
+            </div>
           </div>
 
           <div class="builder-section">
@@ -304,9 +306,11 @@ const renderTabEntry = async (collection: string, articleId: string) => {
               <span class="builder-label">Sphere-Specific Drawbacks</span>
             </div>
             <div class="builder-filter-row">
-              <select id="tb-sphere-filter" class="builder-select builder-filter-half" aria-label="Filter sphere drawbacks by sphere">
-                <option value="">All Spheres</option>
-              </select>
+              <div class="builder-select-wrap builder-filter-half">
+                <select id="tb-sphere-filter" class="builder-select" aria-label="Filter sphere drawbacks by sphere">
+                  <option value="">All Spheres</option>
+                </select>
+              </div>
               <input id="tb-sphere-drawback-search" type="search" class="builder-input builder-filter-half" placeholder="Filter…" aria-label="Filter sphere drawbacks" />
             </div>
             <div id="tb-sphere-drawbacks" class="builder-checklist"></div>
@@ -341,9 +345,11 @@ const renderTabEntry = async (collection: string, articleId: string) => {
             </div>
             <div id="tb-share-status" class="builder-share-status" role="status" aria-live="polite" hidden></div>
             <div class="builder-save-row builder-save-row--divider">
-              <select id="tb-saved-traditions" class="builder-select" aria-label="Load saved tradition">
-                <option value="">— Load saved tradition —</option>
-              </select>
+              <div class="builder-select-wrap">
+                <select id="tb-saved-traditions" class="builder-select" aria-label="Load saved tradition">
+                  <option value="">— Load saved tradition —</option>
+                </select>
+              </div>
               <button id="tb-delete-saved" class="builder-icon-btn builder-delete-btn" type="button" title="Delete selected saved tradition" aria-label="Delete selected saved tradition">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               </button>
@@ -1709,15 +1715,38 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     margin-bottom: var(--sp-2);
   }
 
+  .builder-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
   .builder-select {
+    appearance: none;
+    -webkit-appearance: none;
     width: 100%;
     background: var(--clr-surface);
     border: 0.5px solid var(--clr-border);
     border-radius: var(--radius);
-    padding: 6px 10px;
+    padding: 6px 28px 6px 10px;
     font-family: var(--font-body);
     font-size: var(--fs-md);
     color: var(--clr-text);
+    cursor: pointer;
+  }
+
+  .builder-select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 1.6px solid var(--clr-muted);
+    border-bottom: 1.6px solid var(--clr-muted);
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
   }
 
   .builder-filter-row {
@@ -1857,7 +1886,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
 
   :global(.bcl-anchor) {
     display: inline-block;
-    color: var(--clr-active);
+    color: var(--clr-muted);
     text-decoration: none;
     margin-left: 6px;
     vertical-align: middle;
@@ -1957,7 +1986,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
 
   :global(.builder-summary-row) {
     font-size: var(--fs-sm);
-    margin-bottom: 0.75em;
+    margin-bottom: var(--sp-2);
   }
 
   .builder-currency-group {
@@ -2143,7 +2172,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     border-top: 0.5px solid var(--clr-border);
   }
 
-  .builder-save-row--divider .builder-select {
+  .builder-save-row--divider .builder-select-wrap {
     flex: 1;
     min-width: 0;
     width: auto;

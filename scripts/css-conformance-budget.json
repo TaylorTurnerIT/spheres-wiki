@@ -1,7 +1,5 @@
 {
   "$comment": "Conflict-free CSS conformance ratchet (Gate C3). Aggregate ceilings for src/styles/ & src/core/styles/, per-file ceilings for legacy .astro debt. CI fails if current > budget; lower ceilings as debt is burned down.",
-  "stylesAggregate": {
-    "no-raw-color-literal": 2
-  },
+  "stylesAggregate": {},
   "astroFiles": {}
 }
