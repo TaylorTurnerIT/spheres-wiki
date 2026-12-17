@@ -42,7 +42,6 @@ import type {
   TalentEntry,
 } from "@/spheres/types";
 
-export type { AssociatedArchetypeLink, DualSphereGroup };
 export { buildSphereMetaDescription };
 
 /** Label for advanced-tier talents in each system's own terminology. */
