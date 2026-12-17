@@ -9,8 +9,8 @@ drawbacks:
   - id: extended-casting
   - id: focus-casting
     option: crown or coronet
-  - id: skilled-casting-knowledge
-    option: nobility
+  - id: skilled-casting
+    option: Knowledge (nobility)
   - id: verbal-casting
 sphereDrawbacks: []
 boons:

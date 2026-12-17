@@ -8,8 +8,6 @@ cam:
 drawbacks:
   - id: magical-signs
   - id: verbal-casting
-  - id: limited-nature
-    count: 2
 sphereDrawbacks:
   - id: bodily-enhancement
     option: tribe members
@@ -17,6 +15,9 @@ sphereDrawbacks:
   - id: restricted-enhancement
     option: tribe members
     sphere: enhancement
+  - id: limited-nature
+    count: 2
+    sphere: nature
 boons:
   - id: draw-magic
 summary: "Uses Cha with signs, verbal casts, spirit-only Nature, and tribe-only creature buffs, gaining +1 to +2 CL near 3 or 6 affected creatures."

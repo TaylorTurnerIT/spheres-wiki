@@ -6,8 +6,8 @@ cam:
   mode: fixed
   abilities: [int]
 drawbacks:
-  - id: skilled-casting-perform
-    option: sing
+  - id: skilled-casting
+    option: Perform (sing)
   - id: verbal-casting
 sphereDrawbacks: []
 boons:

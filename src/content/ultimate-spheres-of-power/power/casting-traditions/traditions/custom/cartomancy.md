@@ -11,6 +11,7 @@ drawbacks:
     option: deck of cards
   - id: skilled-casting
     option: Profession (fortuneteller)
+sphereDrawbacks:
   - id: limited-divination
     sphere: divination
     option: sense
@@ -18,7 +19,6 @@ drawbacks:
     sphere: fate
   - id: tongue-of-ages
     sphere: fate
-sphereDrawbacks: []
 boons:
   - id: easy-focus
 notes:

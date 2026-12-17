@@ -17,7 +17,7 @@ sphereDrawbacks:
   - id: limited-telekinesis
     option: requires water
     sphere: telekinesis
-  - id: focused-weather
+  - id: limited-weather
     option: Precipitation
     sphere: weather
 boons:

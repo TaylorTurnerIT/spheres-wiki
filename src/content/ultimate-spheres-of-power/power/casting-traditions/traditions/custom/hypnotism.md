@@ -8,8 +8,8 @@ cam:
 drawbacks:
   - id: extended-casting
   - id: focus-casting
-  - id: skilled-casting-profession
-    option: hypnotist
+  - id: skilled-casting
+    option: Profession (hypnotist)
   - id: somatic-casting
 sphereDrawbacks: []
 boons: []

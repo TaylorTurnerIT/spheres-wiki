@@ -564,7 +564,7 @@ While the negotiations in question are largely up to the GM and should be rolepl
 
 ---
 
-| Alignment | \|~ Percent Roll |
+| Alignment | Percent Roll |
 | --- | --- |
 | Lawful Good | 1-5 |
 | Lawful Neutral | 6-15 |

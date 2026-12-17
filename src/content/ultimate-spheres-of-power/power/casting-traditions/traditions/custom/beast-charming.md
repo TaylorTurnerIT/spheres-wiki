@@ -10,9 +10,9 @@ drawbacks:
     option: Perform (any)
   - id: somatic-casting
     count: 2
+sphereDrawbacks:
   - id: animal-shaman
     sphere: mind
-sphereDrawbacks: []
 boons: []
 notes:
   - "+1 spell point per odd level in casting classes."

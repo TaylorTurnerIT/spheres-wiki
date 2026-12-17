@@ -8,8 +8,6 @@ cam:
 drawbacks:
   - id: somatic-casting
     count: 2
-  - id: limited-nature
-    count: 2
 sphereDrawbacks:
   - id: lycanthropic
     sphere: alteration
@@ -31,6 +29,9 @@ sphereDrawbacks:
     sphere: light
   - id: regenerate
     sphere: life
+  - id: limited-nature
+    count: 2
+    sphere: nature
   - id: protected-soul
     sphere: protection
   - id: personal-time

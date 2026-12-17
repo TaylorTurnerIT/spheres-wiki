@@ -7,8 +7,8 @@ cam:
   abilities: [int]
 drawbacks:
   - id: extended-casting
-  - id: skilled-casting-craft
-    option: calligraphy
+  - id: skilled-casting
+    option: Craft (calligraphy)
   - id: somatic-casting
     count: 2
 sphereDrawbacks: []

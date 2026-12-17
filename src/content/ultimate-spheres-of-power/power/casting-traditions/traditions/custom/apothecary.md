@@ -9,9 +9,9 @@ drawbacks:
   - id: material-casting
   - id: skilled-casting
     option: Craft (alchemy) or Profession (apothecary)
+sphereDrawbacks:
   - id: special-delivery
     sphere: enhancement
-sphereDrawbacks: []
 boons: []
 notes:
   - "+1 spell point, +1 per six levels in casting classes."

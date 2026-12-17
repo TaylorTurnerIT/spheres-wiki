@@ -13,7 +13,7 @@ sphereDrawbacks:
   - id: limited-warp
     option: requires fire
     sphere: warp
-  - id: focused-weather
+  - id: limited-weather
     option: Heat
     sphere: weather
 boons: []

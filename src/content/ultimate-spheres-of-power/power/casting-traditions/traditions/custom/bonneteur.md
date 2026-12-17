@@ -9,9 +9,9 @@ drawbacks:
   - id: draining-casting
   - id: somatic-casting
   - id: verbal-casting
+sphereDrawbacks:
   - id: lost-in-translation
     sphere: mind
-sphereDrawbacks: []
 boons: []
 notes:
   - "+1 spell point per odd level in casting classes."

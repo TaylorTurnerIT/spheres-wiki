@@ -11,8 +11,8 @@ drawbacks:
   - id: magical-signs
   - id: material-casting
   - id: rigorous-concentration
-  - id: skilled-casting-craft
-    option: mechanical
+  - id: skilled-casting
+    option: Craft (mechanical)
 sphereDrawbacks:
   - id: unnatural-transformation
     option: gadgets and gears
