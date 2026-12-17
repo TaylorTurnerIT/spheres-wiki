@@ -10,6 +10,7 @@ type EntryCardListItem = {
   sourceBookTitle?: string | null;
   tagIds?: string[];
   Content?: any;
+  bodyHtml?: string;
   href?: string;
   metadata?: Record<string, string>;
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
@@ -67,9 +68,11 @@ const hasItems = renderedSections.some((section) => section.items.length > 0);
               <EntryCard
                 id={item.id}
                 name={item.name}
+                headingTag={section.heading ? "h4" : "h3"}
                 sourceBookTitle={item.sourceBookTitle}
                 tagIds={item.tagIds ?? []}
                 Content={item.Content}
+                bodyHtml={item.bodyHtml}
                 href={item.href}
                 metadata={item.metadata}
                 entryLists={item.entryLists ?? []}
@@ -100,9 +103,11 @@ const hasItems = renderedSections.some((section) => section.items.length > 0);
             <EntryCard
               id={item.id}
               name={item.name}
+              headingTag={section.heading ? "h4" : "h3"}
               sourceBookTitle={item.sourceBookTitle}
               tagIds={item.tagIds ?? []}
               Content={item.Content}
+              bodyHtml={item.bodyHtml}
               href={item.href}
               metadata={item.metadata}
               entryLists={item.entryLists ?? []}

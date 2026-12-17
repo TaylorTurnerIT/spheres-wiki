@@ -5,6 +5,7 @@ import TabbedContent from "@/core/components/TabbedContent.astro";
 import EntryCardList from "@/core/components/EntryCardList.astro";
 import InfoTooltip from "@/core/components/InfoTooltip.astro";
 import { resolveArticleEditionProps } from "@/spheres/lib/articleRoutes";
+import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@/core/lib/url";
 import { getCastingTraditionPageData } from "@/spheres/castingTraditions/pageData";
@@ -49,6 +50,10 @@ const { edition, supersededByPolished } = resolveArticleEditionProps(
   bookMetaMap,
   article.system,
   article.id,
+);
+const patchBookTitles = resolvePatchBookTitles(
+  store.patchBooksOf("article", article.system, article.id),
+  bookMetaMap,
 );
 
 const description =
@@ -155,6 +160,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
   description={description}
   edition={edition}
   supersededByPolished={supersededByPolished}
+  patchBookTitles={patchBookTitles}
 >
   <TabbedContent
     tabs={tabs}
@@ -320,7 +326,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
         <div class="builder-summary" id="tb-summary">
           <h3 class="builder-summary-title">Summary <span id="tb-save-status" class="builder-save-status">Unsaved changes</span></h3>
           <div class="builder-summary-separator" aria-hidden="true"></div>
-          <h2 id="tb-summary-name" class="builder-summary-name">Unnamed Tradition</h2>
+          <h4 id="tb-summary-name" class="builder-summary-name">Unnamed Tradition</h4>
           <div id="tb-diagnostics" class="builder-diagnostics" hidden></div>
           <div id="tb-summary-content" class="builder-summary-body"></div>
           <div class="builder-export">

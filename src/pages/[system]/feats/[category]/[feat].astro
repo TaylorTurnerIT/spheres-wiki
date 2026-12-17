@@ -7,6 +7,7 @@ import {
   resolveEntryStore,
 } from '@/spheres/entryStore';
 import { buildOrderedTagIds } from '@/spheres/lib/tags';
+import { renderEntryDetailBody } from '@/spheres/lib/renderBody';
 import { getCanonicalFeatCategory } from '@/pf1e/lib/featCategories';
 import { getSystemPaths, resolveSystem, getSystemSearchFilter, buildSystemIdIndex, systemIdKey } from '@/core/lib/systems';
 import {
@@ -98,9 +99,16 @@ const browseFeatsHref = url(
   category ? `/feats/?category=${encodeURIComponent(category)}` : "/feats/",
 );
 
-const rendered = collEntry ? await render(collEntry) : null;
-const FeatContent = rendered?.Content ?? null;
-const headings = rendered?.headings ?? [];
+const {
+  Content: FeatContent,
+  bodyHtml: featHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? feat.edition,
+  system: feat.system,
+  minHeadingDepth: 2,
+});
 const orderedTagIds = buildOrderedTagIds(feat, bookMetaMap, tagMap, {
   showHidden: !!(feat.dualSphere && feat.dualSphere !== "any"),
   currentSphereId: sphere?.id,
@@ -127,9 +135,10 @@ const orderedTagIds = buildOrderedTagIds(feat, bookMetaMap, tagMap, {
   edition={edition}
   supersededByPolished={supersededByPolished}
   Content={FeatContent}
+  bodyHtml={featHtml}
   headings={headings}
   summary={feat.summary}
-  body={collEntry?.body}
+  body={cleanBody}
   patchBooks={patchBooks}
   pagefindFilters={[searchFilter, "type:feat"]}
   pagefindMeta={{
