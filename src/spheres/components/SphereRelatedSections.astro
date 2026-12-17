@@ -148,6 +148,7 @@ const hasRelated =
               {associatedArchetypes.map((arc) => (
                 <li
                   class="associated-archetype-card"
+                  data-system={arc.system}
                   data-pref-system={arc.provenance ? arc.system : undefined}
                   data-pref-provenance={arc.provenance}
                 >
