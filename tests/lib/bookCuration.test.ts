@@ -373,7 +373,7 @@ describe("bookCuration", () => {
       readFileSync(
         path.resolve(
           process.cwd(),
-          "src/content/spheres-of-power-wiki/_book.yaml",
+          "sites/spheres/src/content/spheres-of-power-wiki/_book.yaml",
         ),
         "utf8",
       ),

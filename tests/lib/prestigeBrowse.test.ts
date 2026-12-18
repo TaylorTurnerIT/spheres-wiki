@@ -4,8 +4,11 @@ import {
   prestigeSystemOptions,
 } from "@spheres-wiki/pf1e/lib/prestigeBrowse";
 import { describe, expect, it } from "vitest";
-import { contentEntryKey } from "../../src/spheres/lib/entryIdentity";
-import type { BookMeta, ClassEntry } from "../../src/spheres/types";
+import { contentEntryKey } from "../../sites/spheres/src/spheres/lib/entryIdentity";
+import type {
+  BookMeta,
+  ClassEntry,
+} from "../../sites/spheres/src/spheres/types";
 
 const books = new Map<string, BookMeta>([
   [

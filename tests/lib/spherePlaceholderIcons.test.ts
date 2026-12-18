@@ -8,7 +8,7 @@ const spriteSource = readFileSync(
   "utf8",
 );
 const legalSource = readFileSync(
-  path.join(ROOT, "src/content/__built-in__/articles/legal.md"),
+  path.join(ROOT, "sites/spheres/src/content/__built-in__/articles/legal.md"),
   "utf8",
 );
 
@@ -141,7 +141,7 @@ describe("Sphere medallion assets and sprite invariants", () => {
     );
 
     for (const relPath of [
-      "src/spheres/components/RefCard.astro",
+      "sites/spheres/src/spheres/components/RefCard.astro",
       "packages/spheres/src/components/SphereBadge.astro",
       "packages/spheres/src/components/SpherePageShell.astro",
       "packages/spheres/src/components/SphereRelatedSections.astro",
@@ -219,7 +219,7 @@ describe("Sphere medallion assets and sprite invariants", () => {
 
   it("preserves SiteHeader orb animation classes and self-contained favicons", () => {
     const siteHeaderSource = readComponent(
-      "src/spheres/components/SiteHeader.astro",
+      "sites/spheres/src/spheres/components/SiteHeader.astro",
     );
     for (const cls of [
       "logo-orb-power",
@@ -230,11 +230,13 @@ describe("Sphere medallion assets and sprite invariants", () => {
       expect(siteHeaderSource).toContain(cls);
     }
 
-    const faviconSvg = readComponent("public/favicon.svg");
+    const faviconSvg = readComponent("sites/spheres/public/favicon.svg");
     expect(faviconSvg).not.toMatch(/<use\b/);
     expect(faviconSvg).not.toMatch(/<filter\b/);
 
-    const faviconIcoStat = statSync(path.join(ROOT, "public/favicon.ico"));
+    const faviconIcoStat = statSync(
+      path.join(ROOT, "sites/spheres/public/favicon.ico"),
+    );
     expect(faviconIcoStat.size).toBeGreaterThan(0);
   });
 });

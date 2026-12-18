@@ -12,8 +12,8 @@ import time
 import urllib.error
 import urllib.request
 
-CONTENT_DIR = "src/content"
-COVERS_DIR = "src/assets/covers"
+CONTENT_DIR = "sites/spheres/src/content"
+COVERS_DIR = "sites/spheres/src/assets/covers"
 API_BASE = "https://api.drivethrurpg.com/api/vBeta/products"
 CDN_BASE = "https://d1vzi28wh99zvq.cloudfront.net/images"
 UA = "Mozilla/5.0 (compatible; SpheresWikiCoverFetcher/1.0)"

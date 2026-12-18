@@ -29,7 +29,10 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../src/content");
+const DEFAULT_CONTENT_DIR = path.resolve(
+  __dirname,
+  "../sites/spheres/src/content",
+);
 const DEFAULT_ARCHIVE_DIR = "/tmp/spheresofpower-wikidot-archive/pages";
 const DEFAULT_TRADITIONS_FILE = "old-casting-traditions.txt";
 const DEFAULT_TECHNOMANCY_FILE = "old-technomancy.txt";

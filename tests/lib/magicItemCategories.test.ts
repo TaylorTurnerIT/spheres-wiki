@@ -1,15 +1,15 @@
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
 import {
   supersededEntryKey,
   supersededKeysByPolished,
-} from "../../src/spheres/lib/editionCounterparts";
+} from "../../sites/spheres/src/spheres/lib/editionCounterparts";
 import {
   groupMagicItemsForCatalog,
   MAGIC_ITEM_CATALOG_HEADING,
-} from "../../src/spheres/lib/magicItemCatalog";
+} from "../../sites/spheres/src/spheres/lib/magicItemCatalog";
 import {
   buildArticleMagicItemsIndex,
   buildMagicItemEditionCounterparts,
@@ -24,12 +24,12 @@ import {
   getMagicItemsForArticle,
   getMagicItemUrl,
   MAGIC_ITEM_CATEGORIES,
-} from "../../src/spheres/lib/magicItemCategories";
+} from "../../sites/spheres/src/spheres/lib/magicItemCategories";
 import type {
   ArticleEntry,
   BookMeta,
   MagicItemEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function item(
   partial: Partial<MagicItemEntry> & Pick<MagicItemEntry, "id">,
@@ -139,7 +139,7 @@ describe("magic item category registry", () => {
       }
       const tagPath = fileURLToPath(
         new URL(
-          `../../src/content/__built-in__/tags/${entry.tagId}.md`,
+          `../../sites/spheres/src/content/__built-in__/tags/${entry.tagId}.md`,
           import.meta.url,
         ),
       );
@@ -153,7 +153,7 @@ describe("magic item category registry", () => {
 
   it("points every category at a rules article that exists in content", () => {
     const content = fileURLToPath(
-      new URL("../../src/content", import.meta.url),
+      new URL("../../sites/spheres/src/content", import.meta.url),
     );
     const files = readdirSync(content, { recursive: true, encoding: "utf8" });
     const missing = MAGIC_ITEM_CATEGORIES.filter(

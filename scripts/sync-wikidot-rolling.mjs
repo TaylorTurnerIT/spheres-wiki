@@ -295,7 +295,11 @@ function applyConversionOutcome(report, conversion, missingErrors) {
 
 function toContentRelPath(relPath) {
   const clean = String(relPath ?? "").replaceAll("\\", "/");
-  return clean.startsWith("src/content/") ? clean : `src/content/${clean}`;
+  if (clean.startsWith("sites/spheres/src/content/")) return clean;
+  if (clean.startsWith("src/content/")) {
+    return `sites/spheres/${clean}`;
+  }
+  return `sites/spheres/src/content/${clean}`;
 }
 
 function readArchiveTitle(archiveDir, slug, fallbackName) {

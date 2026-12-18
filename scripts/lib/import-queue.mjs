@@ -103,6 +103,9 @@ export function writeImportQueue(queueFile, queue) {
 
 function stripContentPrefix(relPath) {
   const normalized = String(relPath ?? "").replaceAll("\\", "/");
+  if (normalized.startsWith("sites/spheres/src/content/")) {
+    return normalized.slice("sites/spheres/src/content/".length);
+  }
   return normalized.startsWith("src/content/")
     ? normalized.slice("src/content/".length)
     : normalized;

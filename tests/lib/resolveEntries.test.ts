@@ -5,8 +5,8 @@ import {
 import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
 import { systemIdKey } from "@spheres-wiki/core/lib/systems";
 import { describe, expect, it } from "vitest";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
-import { injectSphereTags } from "../../src/spheres/plugins/spheresPlugin";
+import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
+import { injectSphereTags } from "../../sites/spheres/src/spheres/plugins/spheresPlugin";
 import type {
   AnyEntry,
   ArchetypeEntry,
@@ -21,7 +21,7 @@ import type {
   SphereEntry,
   TalentEntry,
   TraditionEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 type BookInput = { slug: string; publishedDate: string; entries: AnyEntry[] };
 

@@ -1,13 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
   "entry": [
-    "src/index.{ts,tsx,js,jsx}",
-    "src/main.{ts,tsx,js,jsx}",
-    "src/pages/**/*.astro",
-    "src/pages/**/*.ts",
+    "sites/spheres/src/pages/**/*.astro",
+    "sites/spheres/src/pages/**/*.ts",
     "packages/core/src/components/TabbedContent.astro",
-    "src/config/wiki.site.config.ts",
-    "src/config/wiki.theme.config.ts",
+    "sites/spheres/src/config/wiki.site.config.ts",
+    "sites/spheres/src/config/wiki.theme.config.ts",
     "scripts/*.mjs"
   ],
   "ignoreDependencies": [
@@ -34,8 +32,7 @@
       { "name": "core", "patterns": ["packages/core/**"] },
       { "name": "pf1e", "patterns": ["packages/pf1e/**"] },
       { "name": "spheres-pkg", "patterns": ["packages/spheres/**"] },
-      { "name": "spheres-site", "patterns": ["src/spheres/**"] },
-      { "name": "site-config", "patterns": ["src/config/**"] }
+      { "name": "spheres-site", "patterns": ["sites/spheres/**"] }
     ],
     "rules": [
       { "from": "core", "allow": ["core"] },
@@ -43,7 +40,7 @@
       { "from": "spheres-pkg", "allow": ["core", "spheres-pkg"] },
       {
         "from": "spheres-site",
-        "allow": ["core", "pf1e", "spheres-pkg", "spheres-site", "site-config"]
+        "allow": ["core", "pf1e", "spheres-pkg", "spheres-site"]
       }
     ]
   },

@@ -149,7 +149,7 @@ describe("resolvePatchBookTitles", () => {
 
 describe("Legacy external link hygiene", () => {
   it("has no legacy.drivethrurpg.com links in _book.yaml files", () => {
-    const contentDir = path.join(ROOT, "src/content");
+    const contentDir = path.join(ROOT, "sites/spheres/src/content");
     const offenders: string[] = [];
     for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
@@ -165,7 +165,10 @@ describe("Legacy external link hygiene", () => {
 
   it("uses HTTPS for upgraded non-OGL links in legal.md", () => {
     const legal = fs.readFileSync(
-      path.join(ROOT, "src/content/__built-in__/articles/legal.md"),
+      path.join(
+        ROOT,
+        "sites/spheres/src/content/__built-in__/articles/legal.md",
+      ),
       "utf-8",
     );
     expect(legal).toContain("https://delapouite.com");

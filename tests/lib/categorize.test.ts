@@ -4,7 +4,7 @@ import type {
   FeatEntry,
   SphereEntry,
   TalentEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function makeSphere(overrides: Partial<SphereEntry> = {}): SphereEntry {
   return {

@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { STAGED_SYSTEMS } from "../src/spheres/lib/inferFromPath.ts";
+import { STAGED_SYSTEMS } from "../sites/spheres/src/spheres/lib/inferFromPath.ts";
 import {
   loadBookMetaMap,
   loadFeatCategoryTagMeta,
@@ -12,7 +12,7 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const expectedFilePath = path.resolve(
   __dirname,
-  "../src/config/expected-feat-categories.json",
+  "../sites/spheres/src/config/expected-feat-categories.json",
 );
 const expectedMembership = JSON.parse(
   fs.readFileSync(expectedFilePath, "utf8"),

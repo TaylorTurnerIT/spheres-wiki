@@ -161,22 +161,22 @@ describe("Single-source route & URL parity verifier (#277)", () => {
   it("resolves book editions deterministically from content file paths", () => {
     expect(
       resolveEditionForFile(
-        "src/content/ultimate-spheres-of-power/power/spheres/alteration/alteration.md",
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/alteration/alteration.md",
       ),
     ).toBe("ultimate");
     expect(
       resolveEditionForFile(
-        "src/content/spheres-of-power/power/spheres/alteration/alteration.md",
+        "sites/spheres/src/content/spheres-of-power/power/spheres/alteration/alteration.md",
       ),
     ).toBe("original");
     expect(
       resolveEditionForFile(
-        "src/content/diamond-polished-spheres-dark-sphere/power/spheres/dark/dark.md",
+        "sites/spheres/src/content/diamond-polished-spheres-dark-sphere/power/spheres/dark/dark.md",
       ),
     ).toBe("polished");
     expect(
       resolveEditionForFile(
-        "src/content/spheres-of-might/might/spheres/alchemy/alchemy.md",
+        "sites/spheres/src/content/spheres-of-might/might/spheres/alchemy/alchemy.md",
       ),
     ).toBeUndefined();
   });

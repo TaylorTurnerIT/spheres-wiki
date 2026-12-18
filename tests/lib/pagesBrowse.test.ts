@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { contentEntryKey } from "../../src/spheres/lib/entryIdentity";
+import { contentEntryKey } from "../../sites/spheres/src/spheres/lib/entryIdentity";
 import {
   buildPagesBrowseRows,
   pagesSystemOptions,
   pagesTopicOptions,
-} from "../../src/spheres/lib/pagesBrowse";
+} from "../../sites/spheres/src/spheres/lib/pagesBrowse";
 import type {
   ArticleEntry,
   BookMeta,
   ClassEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 const coreBook: BookMeta = {
   slug: "core-book",

@@ -20,7 +20,7 @@ import { inferFromPath } from "@/spheres/lib/inferFromPath";
 import { applyDomPreferenceFilters } from "@/spheres/lib/preferencesDomClient";
 import type { BookMeta, PowerEdition } from "@/spheres/types";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
 
 type BookKind = "core" | "pub:drs" | "pub:dds" | "pub:studio-m";
 type CardMode = "standalone" | "child-same-edition" | "child-cross-edition";

@@ -20,7 +20,7 @@ import type {
 } from "@spheres-wiki/spheres/castingTraditions/types";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import type { TraditionEntry } from "../../src/spheres/types";
+import type { TraditionEntry } from "../../sites/spheres/src/spheres/types";
 
 function allowedAbilityIds(
   selection: TraditionSelection,
@@ -637,7 +637,10 @@ describe("casting tradition builder logic", () => {
 
 // Integration test: drives logic from real content files (V67)
 describe("casting tradition integration (real content)", () => {
-  const contentRoot = path.resolve(__dirname, "../../src/content");
+  const contentRoot = path.resolve(
+    __dirname,
+    "../../sites/spheres/src/content",
+  );
 
   function readFrontmatter(filePath: string): Record<string, unknown> {
     const raw = fs.readFileSync(filePath, "utf-8");
@@ -793,7 +796,7 @@ describe("casting tradition integration (real content)", () => {
 import type {
   BuilderStore,
   SelectedIds,
-} from "../../src/spheres/castingTraditions/builderHelpers";
+} from "../../sites/spheres/src/spheres/castingTraditions/builderHelpers";
 // Phase 1-5 tests: builderHelpers, detailed export, manual adjustments, CAM override
 import {
   canSelectEntry,
@@ -802,7 +805,7 @@ import {
   groupBySphere,
   isSafeFix,
   prerequisiteExcerpt,
-} from "../../src/spheres/castingTraditions/builderHelpers";
+} from "../../sites/spheres/src/spheres/castingTraditions/builderHelpers";
 
 describe("builderHelpers", () => {
   const mockStore: BuilderStore = {

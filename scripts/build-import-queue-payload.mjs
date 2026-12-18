@@ -135,11 +135,20 @@ function htmlToSummary(html) {
   return `${cut.trimEnd()}…`;
 }
 
-function inferPathMeta(relPath) {
+const CONTENT_PREFIX = "sites/spheres/src/content/";
+
+function stripContentPrefix(relPath) {
   const clean = String(relPath ?? "").replaceAll("\\", "/");
-  const stripped = clean.startsWith("src/content/")
+  if (clean.startsWith(CONTENT_PREFIX)) {
+    return clean.slice(CONTENT_PREFIX.length);
+  }
+  return clean.startsWith("src/content/")
     ? clean.slice("src/content/".length)
     : clean;
+}
+
+function inferPathMeta(relPath) {
+  const stripped = stripContentPrefix(relPath);
   const parts = stripped.split("/");
   const system =
     parts.length >= 3 && LIVE_SYSTEMS.has(parts[1]) ? parts[1] : null;
@@ -154,13 +163,26 @@ function resolveBookTitle(bookSlug, repoDir, queueRef, bookTitleCache) {
   if (bookTitleCache.has(bookSlug)) return bookTitleCache.get(bookSlug);
 
   const raw =
+    gitShow(repoDir, queueRef, `${CONTENT_PREFIX}${bookSlug}/_book.yaml`) ??
     gitShow(repoDir, queueRef, `src/content/${bookSlug}/_book.yaml`) ??
-    (fs.existsSync(path.join(repoDir, "src/content", bookSlug, "_book.yaml"))
+    (fs.existsSync(
+      path.join(repoDir, "sites/spheres/src/content", bookSlug, "_book.yaml"),
+    )
       ? fs.readFileSync(
-          path.join(repoDir, "src/content", bookSlug, "_book.yaml"),
+          path.join(
+            repoDir,
+            "sites/spheres/src/content",
+            bookSlug,
+            "_book.yaml",
+          ),
           "utf8",
         )
-      : null);
+      : fs.existsSync(path.join(repoDir, "src/content", bookSlug, "_book.yaml"))
+        ? fs.readFileSync(
+            path.join(repoDir, "src/content", bookSlug, "_book.yaml"),
+            "utf8",
+          )
+        : null);
 
   let title = bookSlug;
   if (raw) {
@@ -210,9 +232,11 @@ function strOrFallback(value, fallback) {
 }
 
 async function renderQueueEntryFile(relPath, item, { repoDir, queueRef }) {
-  const gitPath = relPath.startsWith("src/content/")
-    ? relPath
-    : `src/content/${relPath}`;
+  const clean = String(relPath ?? "").replaceAll("\\", "/");
+  const gitPath =
+    clean.startsWith(CONTENT_PREFIX) || clean.startsWith("src/content/")
+      ? clean
+      : `${CONTENT_PREFIX}${clean}`;
   const raw = gitShow(repoDir, queueRef, gitPath);
   if (raw === null) return null;
 

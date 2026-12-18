@@ -5,7 +5,7 @@ import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const contentDir = path.resolve(__dirname, "../src/content");
+const contentDir = path.resolve(__dirname, "../sites/spheres/src/content");
 
 const mdFiles = getMarkdownFilesRecursively(contentDir);
 

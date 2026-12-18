@@ -20,7 +20,10 @@ import { runConversionPipeline } from "./pipeline.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../../..");
-export const DEFAULT_CONTENT_DIR = path.join(REPO_ROOT, "src/content");
+export const DEFAULT_CONTENT_DIR = path.join(
+  REPO_ROOT,
+  "sites/spheres/src/content",
+);
 const DEFAULT_INVENTORY_PATH = path.join(
   REPO_ROOT,
   "docs/wikidot-inventory.json",

@@ -125,6 +125,7 @@ export default defineConfig({
   // Keep experimental.incrementalBuild off: Astro disables it whenever concurrency > 1,
   // and concurrent builds are faster on clean CI runs (28.2s vs 29.3s) without experimental
   // cache-invalidation risk across cross-entry links (#54).
+  outDir: "../../dist",
   build: {
     concurrency: 6,
   },
@@ -162,7 +163,7 @@ export default defineConfig({
         ignored: ["**/.claude/**", "**/.cave/**", "**/node_modules/**"],
       },
       fs: {
-        allow: ["."],
+        allow: ["../.."],
       },
     },
   },

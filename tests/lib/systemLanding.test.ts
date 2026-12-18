@@ -2,14 +2,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import yaml from "yaml";
-import { SYSTEMS } from "../../src/config/site";
-import { inferFromPath } from "../../src/spheres/lib/inferFromPath";
+import { SYSTEMS } from "../../sites/spheres/src/config/site";
+import { inferFromPath } from "../../sites/spheres/src/spheres/lib/inferFromPath";
 import {
   buildSystemIndexLinks,
   buildSystemRulesGroups,
   buildWildMagicSphereTables,
   FLAGSHIP_ARTICLE_IDS,
-} from "../../src/spheres/lib/systemLanding";
+} from "../../sites/spheres/src/spheres/lib/systemLanding";
 import type {
   ArchetypeEntry,
   ArticleEntry,
@@ -22,7 +22,7 @@ import type {
   PowerEdition,
   SphereEntry,
   TagEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 const USOP_BOOK: BookMeta = {
   slug: "ultimate-spheres-of-power",
@@ -750,7 +750,7 @@ function makeBaseMaps() {
 
 function collectRealContentArticleIds(): Map<string, Set<string>> {
   const bySystem = new Map<string, Set<string>>();
-  const contentRoot = path.resolve(process.cwd(), "src/content");
+  const contentRoot = path.resolve(process.cwd(), "sites/spheres/src/content");
 
   const walk = (dir: string): string[] => {
     const out: string[] = [];

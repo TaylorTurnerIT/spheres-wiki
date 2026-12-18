@@ -9,7 +9,7 @@ import {
 import { normalizeEntryData } from "@/spheres/lib/entryNormalization";
 import type { AnyEntry, BookMeta, TagEntry } from "@/spheres/types";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
 
 let cachedStore: SpheresEntryStore | null = null;
 

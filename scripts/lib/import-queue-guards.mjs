@@ -23,9 +23,12 @@ function isPlainObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+const CONTENT_PREFIXES = ["sites/spheres/src/content/", "src/content/"];
+
 /**
- * Enforce that a promoted entry file lives under `src/content/`, has safe
- * non-hidden path segments, and is a Markdown `.md` file.
+ * Enforce that a promoted entry file lives under `sites/spheres/src/content/`
+ * (or legacy `src/content/`), has safe non-hidden path segments, and is a
+ * Markdown `.md` file.
  */
 export function assertSafePromotedEntryPath(rawRel) {
   const normalized = String(rawRel ?? "").replaceAll("\\", "/");
@@ -36,12 +39,15 @@ export function assertSafePromotedEntryPath(rawRel) {
   ) {
     throw new Error(`Unsafe entry file path "${rawRel}".`);
   }
-  if (!normalized.startsWith("src/content/")) {
+  const matchedPrefix = CONTENT_PREFIXES.find((prefix) =>
+    normalized.startsWith(prefix),
+  );
+  if (!matchedPrefix) {
     throw new Error(
-      `Unsafe entry file path "${rawRel}" (must be inside src/content/).`,
+      `Unsafe entry file path "${rawRel}" (must be inside sites/spheres/src/content/).`,
     );
   }
-  const contentRel = normalized.slice("src/content/".length);
+  const contentRel = normalized.slice(matchedPrefix.length);
   const segments = contentRel.split("/");
   if (
     segments.length < 2 ||

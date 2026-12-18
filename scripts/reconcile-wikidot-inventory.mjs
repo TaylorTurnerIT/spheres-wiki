@@ -17,7 +17,7 @@ import { parse as parseYaml } from "yaml";
 import {
   inferFromPath,
   STAGED_SYSTEMS,
-} from "../src/spheres/lib/inferFromPath.ts";
+} from "../sites/spheres/src/spheres/lib/inferFromPath.ts";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 import {
   applySourceEvidence,
@@ -46,7 +46,7 @@ import { slugifyArchiveId } from "./lib/wikidot-archive.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
-const CONTENT_DIR = path.join(REPO_ROOT, "src/content");
+const CONTENT_DIR = path.join(REPO_ROOT, "sites/spheres/src/content");
 const INVENTORY_JSON_PATH = path.join(REPO_ROOT, "docs/wikidot-inventory.json");
 const INVENTORY_MD_PATH = path.join(REPO_ROOT, "docs/wikidot-inventory.md");
 

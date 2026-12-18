@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildArticlePaths,
   getCanonicalArticleHref,
-} from "../../src/spheres/lib/articleRoutes";
-import type { ArticleEntry, BookMeta } from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/lib/articleRoutes";
+import type {
+  ArticleEntry,
+  BookMeta,
+} from "../../sites/spheres/src/spheres/types";
 
 const bookMeta = new Map<string, BookMeta>([
   [

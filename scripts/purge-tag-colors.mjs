@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 
-const contentDir = path.resolve("src/content");
+const contentDir = path.resolve("sites/spheres/src/content");
 const files = getMarkdownFilesRecursively(contentDir);
 
 let count = 0;

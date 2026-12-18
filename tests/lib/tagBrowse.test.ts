@@ -3,7 +3,7 @@ import {
   buildTagBrowseRows,
   tagCategoryOptions,
   tagSystemOptions,
-} from "../../src/spheres/lib/tagBrowse";
+} from "../../sites/spheres/src/spheres/lib/tagBrowse";
 import type {
   BookMeta,
   ClassEntry,
@@ -12,7 +12,7 @@ import type {
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 describe("tagBrowse", () => {
   const bookMetaMap = new Map<string, BookMeta>([

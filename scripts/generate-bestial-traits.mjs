@@ -19,7 +19,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const OUT_DIR = join(
   ROOT,
-  "src/content/ultimate-spheres-of-power/class-traits/shifter",
+  "sites/spheres/src/content/ultimate-spheres-of-power/class-traits/shifter",
 );
 
 const MODE = process.argv[2] ?? "--dry-run";

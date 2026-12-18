@@ -33,12 +33,12 @@ const minContrastFor = (id: string) => (AAA_THEMES.has(id) ? 7.0 : 4.5);
 
 describe("design tokens and theme contrast", () => {
   it("generates all built-in themes from src/config/themes.ts via Vanilla Extract emitWikiThemes()", () => {
-    const themesVe = readSrc("src/spheres/styles/themes.css.ts");
+    const themesVe = readSrc("sites/spheres/src/spheres/styles/themes.css.ts");
     const emitThemesHelper = readSrc(
       "packages/core/src/styles/emitWikiThemes.ts",
     );
     const spheresHead = readSrc(
-      "src/spheres/components/SpheresHeadStyle.astro",
+      "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
     );
     expect(LIGHT_THEMES.map((t) => t.id)).toEqual([
       "light",
@@ -184,7 +184,9 @@ describe("design tokens and theme contrast", () => {
 
   it("pairs accent fills with --clr-bg text, never literal white", () => {
     expect(css).not.toMatch(/[^-]color:\s*(#fff\b|#ffffff\b|white\b)/i);
-    expect(readSrc("src/pages/404.astro")).not.toMatch(/color:\s*#fff/i);
+    expect(readSrc("sites/spheres/src/pages/404.astro")).not.toMatch(
+      /color:\s*#fff/i,
+    );
   });
 
   it("wires tier and rules tokens to tag badges and scopes dark overrides to data-polarity", () => {
@@ -223,13 +225,13 @@ describe("design tokens and theme contrast", () => {
     expect(
       readSrc("packages/spheres/src/castingTraditions/TraditionBuilder.astro"),
     ).toMatch(/\.builder-select\s*\{[^}]*var\(--clr-control-border\)/s);
-    expect(readSrc("src/pages/import-queue/index.astro")).toMatch(
+    expect(readSrc("sites/spheres/src/pages/import-queue/index.astro")).toMatch(
       /\.iq-select\s*\{[^}]*var\(--clr-control-border\)/s,
     );
-    expect(readSrc("src/pages/search/index.astro")).toMatch(
+    expect(readSrc("sites/spheres/src/pages/search/index.astro")).toMatch(
       /\.search-page-bar\s*\{[^}]*var\(--clr-control-border\)/s,
     );
-    expect(readSrc("src/pages/index.astro")).toMatch(
+    expect(readSrc("sites/spheres/src/pages/index.astro")).toMatch(
       /\.hero-search-bar\s*\{[^}]*var\(--clr-control-border\)/s,
     );
   });
@@ -237,8 +239,8 @@ describe("design tokens and theme contrast", () => {
   it("does not reference the removed undefined colour tokens", () => {
     const sources = [
       rawGlobalCss,
-      readSrc("src/pages/tags/[tag].astro"),
-      readSrc("src/pages/recent-changes/index.astro"),
+      readSrc("sites/spheres/src/pages/tags/[tag].astro"),
+      readSrc("sites/spheres/src/pages/recent-changes/index.astro"),
       readSrc("packages/core/src/components/ArticleTOC.astro"),
       readSrc("packages/core/src/components/TableOfContents.astro"),
     ];

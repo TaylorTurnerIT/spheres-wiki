@@ -12,13 +12,13 @@ import {
 import { resolveClassAttachments } from "@spheres-wiki/pf1e/lib/classAttachments";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
-import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
+import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
   ArchetypeFeatureEntry,
   BookMeta,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function feature(
   featureId: string,
@@ -248,7 +248,7 @@ describe("pickReplacers", () => {
 
 // ── Real content ────────────────────────────────────────────────────────────
 
-const contentRoot = path.resolve("src/content");
+const contentRoot = path.resolve("sites/spheres/src/content");
 
 function loadClassArchetypes() {
   const bookMetaMap = new Map<string, BookMeta>();

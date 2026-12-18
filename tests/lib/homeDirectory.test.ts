@@ -5,13 +5,13 @@ import {
   HOME_ALL_PAGES_HREF,
   HOME_INDEX_BOX,
   HOME_WIKI_BOX,
-} from "../../src/spheres/lib/homeDirectory";
-import { TOPIC_META } from "../../src/spheres/lib/pagesIndex";
+} from "../../sites/spheres/src/spheres/lib/homeDirectory";
+import { TOPIC_META } from "../../sites/spheres/src/spheres/lib/pagesIndex";
 import type {
   ArticleEntry,
   BookMeta,
   ClassEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function article(id: string, system: string): ArticleEntry {
   return {

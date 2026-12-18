@@ -11,7 +11,10 @@ const ARCHIVE_DIR = path.resolve(
   __dirname,
   "../../../spheresofpower-wikidot-archive/pages",
 );
-export const CONTENT_DIR = path.resolve(__dirname, "../../src/content");
+export const CONTENT_DIR = path.resolve(
+  __dirname,
+  "../../sites/spheres/src/content",
+);
 
 export const FEAT_CATEGORY_SOURCE_MANIFEST = [
   {

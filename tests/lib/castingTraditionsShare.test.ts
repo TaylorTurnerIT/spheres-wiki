@@ -18,12 +18,12 @@ import {
   type BuilderStore,
   SAVED_TRADITIONS_STORAGE_KEY,
   sanitizeSavedTraditionRecord,
-} from "../../src/spheres/castingTraditions/builderHelpers";
+} from "../../sites/spheres/src/spheres/castingTraditions/builderHelpers";
 import {
   buildSharedTraditionModel,
   saveSharedTraditionToStorage,
-} from "../../src/spheres/castingTraditions/sharePreviewClient";
-import { buildDefaultPreferences } from "../../src/spheres/lib/contentPreferences";
+} from "../../sites/spheres/src/spheres/castingTraditions/sharePreviewClient";
+import { buildDefaultPreferences } from "../../sites/spheres/src/spheres/lib/contentPreferences";
 
 function makeMemoryStorage(): Pick<Storage, "getItem" | "setItem"> & {
   data: Map<string, string>;

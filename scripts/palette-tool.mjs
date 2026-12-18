@@ -19,8 +19,8 @@ import {
   renderThemePreviewHtml,
   synthesizeTheme,
 } from "@spheres-wiki/core/theme/themeSynth.ts";
-import { THEMES } from "../src/config/themes.ts";
-import { wikiThemeConfig } from "../src/config/wiki.theme.config.ts";
+import { THEMES } from "../sites/spheres/src/config/themes.ts";
+import { wikiThemeConfig } from "../sites/spheres/src/config/wiki.theme.config.ts";
 
 const SYSTEM_ACCENT_KEYS = wikiThemeConfig.systemAccents.map((a) => a.cssKey);
 const AUDIT_ACCENTS = buildAuditAccents(SYSTEM_ACCENT_KEYS);
@@ -32,7 +32,10 @@ const BUILT_IN_THEME_RECIPES = wikiThemeConfig.themeRecipes ?? [];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
-const STYLES_INDEX_PATH = path.resolve(REPO_ROOT, "src/styles/index.css");
+const STYLES_INDEX_PATH = path.resolve(
+  REPO_ROOT,
+  "sites/spheres/src/styles/index.css",
+);
 
 const HELP_TEXT = `Spheres Wiki Palette Tool
 

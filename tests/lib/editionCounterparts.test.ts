@@ -3,17 +3,17 @@ import path from "node:path";
 import { buildSystemIdIndex } from "@spheres-wiki/core/lib/systems";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { SYSTEMS } from "../../src/config/site";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
+import { SYSTEMS } from "../../sites/spheres/src/config/site";
+import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
 import {
   buildArticleEditionCounterparts,
   resolveArticleEditionProps,
-} from "../../src/spheres/lib/articleRoutes";
+} from "../../sites/spheres/src/spheres/lib/articleRoutes";
 import {
   buildDefaultPreferences,
   classifyEntryProvenance,
   isEntryVisibleForPreferences,
-} from "../../src/spheres/lib/contentPreferences";
+} from "../../sites/spheres/src/spheres/lib/contentPreferences";
 import {
   ARCHETYPE_PAIRING,
   buildEditionInfo,
@@ -37,10 +37,10 @@ import {
   TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
-} from "../../src/spheres/lib/editionCounterparts";
-import { canonicalClassId } from "../../src/spheres/lib/entryIdentity";
-import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
-import { editionLinks } from "../../src/spheres/lib/systems";
+} from "../../sites/spheres/src/spheres/lib/editionCounterparts";
+import { canonicalClassId } from "../../sites/spheres/src/spheres/lib/entryIdentity";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
+import { editionLinks } from "../../sites/spheres/src/spheres/lib/systems";
 import type {
   ArchetypeEntry,
   ArticleEntry,
@@ -52,7 +52,7 @@ import type {
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function book(slug: string, edition?: BookMeta["edition"]): BookMeta {
   return {
@@ -687,7 +687,10 @@ describe("editionLinks", () => {
 
 describe("EditionSwitcher contract", () => {
   const source = readFileSync(
-    path.resolve(process.cwd(), "src/spheres/components/EditionSwitcher.astro"),
+    path.resolve(
+      process.cwd(),
+      "sites/spheres/src/spheres/components/EditionSwitcher.astro",
+    ),
     "utf8",
   );
 
@@ -780,7 +783,7 @@ describe("talentRouteSpheres with a sphere index", () => {
 });
 
 describe("V67 — canonicalClassName from real resolved content", () => {
-  const contentRoot = path.resolve("src/content");
+  const contentRoot = path.resolve("sites/spheres/src/content");
   const readEntry = (book: string, entryPath: string) => {
     const text = readFileSync(path.join(contentRoot, book, entryPath), "utf8");
     const [, frontmatter] = text.split(/^---\r?$/m);
@@ -1126,7 +1129,7 @@ describe("Polished parent-sphere cascade", () => {
 });
 
 describe("V67 — parent-sphere supersession from real resolved content", () => {
-  const contentRoot = path.resolve("src/content");
+  const contentRoot = path.resolve("sites/spheres/src/content");
   const BOOKS = [
     "ultimate-spheres-of-power",
     "spheres-of-power",

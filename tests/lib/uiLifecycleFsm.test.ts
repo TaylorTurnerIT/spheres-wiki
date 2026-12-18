@@ -27,10 +27,10 @@ import {
   verifyFsmCompleteness,
 } from "@spheres-wiki/core/lib/uiLifecycleInvariants";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
-import { SPHERES_EARLY_BOOT_SCRIPT } from "../../src/spheres/earlyBoot";
-import { buildDefaultPreferences } from "../../src/spheres/lib/contentPreferences";
-import { applyDomPreferenceFilters } from "../../src/spheres/lib/preferencesDomClient";
+import { initSpheresClientEntryPolicy } from "../../sites/spheres/src/spheres/clientEntryPolicy";
+import { SPHERES_EARLY_BOOT_SCRIPT } from "../../sites/spheres/src/spheres/earlyBoot";
+import { buildDefaultPreferences } from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { applyDomPreferenceFilters } from "../../sites/spheres/src/spheres/lib/preferencesDomClient";
 
 const flush = async () => {
   for (let i = 0; i < 12; i++) await Promise.resolve();
@@ -452,7 +452,7 @@ describe("QuickSearch & Sidebar FSM + ARIA invariants (#280)", () => {
       "../../packages/core/src/contracts/searchRegistry"
     );
     const { SPHERES_SEARCH_CLIENT_CONFIG } = await import(
-      "../../src/spheres/searchConfig"
+      "../../sites/spheres/src/spheres/searchConfig"
     );
     initSpheresClientEntryPolicy();
     registerSearchClientConfig(SPHERES_SEARCH_CLIENT_CONFIG);

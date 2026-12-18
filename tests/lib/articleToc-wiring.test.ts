@@ -9,7 +9,9 @@ const read = (p: string) => fs.readFileSync(path.join(rootDir, p), "utf8");
 describe("ArticleTOC rename", () => {
   it("LocalToc.astro no longer exists", () => {
     expect(
-      fs.existsSync(path.join(rootDir, "src/components/LocalToc.astro")),
+      fs.existsSync(
+        path.join(rootDir, "sites/spheres/src/components/LocalToc.astro"),
+      ),
     ).toBe(false);
   });
 
@@ -59,7 +61,9 @@ describe("ArticleTOC rename", () => {
   });
 
   it("BuiltInArticlePage renders articles with headings passed through to ArticlePage", () => {
-    const content = read("src/spheres/components/BuiltInArticlePage.astro");
+    const content = read(
+      "sites/spheres/src/spheres/components/BuiltInArticlePage.astro",
+    );
     expect(content).toContain(
       "const { Content, headings } = await render(entry);",
     );
@@ -72,12 +76,12 @@ describe("ArticleTOC rename", () => {
 
   it("all 6 non-tab article pages use the shared built-in article helper", () => {
     const pages = [
-      "src/pages/about/index.astro",
-      "src/pages/legal/index.astro",
-      "src/pages/privacy/index.astro",
-      "src/pages/community-resources/index.astro",
-      "src/pages/power/using-spheres-of-power/index.astro",
-      "src/pages/power/how-to-build-spherecaster/index.astro",
+      "sites/spheres/src/pages/about/index.astro",
+      "sites/spheres/src/pages/legal/index.astro",
+      "sites/spheres/src/pages/privacy/index.astro",
+      "sites/spheres/src/pages/community-resources/index.astro",
+      "sites/spheres/src/pages/power/using-spheres-of-power/index.astro",
+      "sites/spheres/src/pages/power/how-to-build-spherecaster/index.astro",
     ];
     for (const page of pages) {
       const content = read(page);

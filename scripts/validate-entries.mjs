@@ -179,7 +179,10 @@ function analyzeFileUsage(pages) {
 }
 
 function countUnreferencedLiveFiles(referencedPaths, repoRoot = REPO_ROOT) {
-  const contentDir = path.join(repoRoot, "src/content");
+  const siteContent = path.join(repoRoot, "sites/spheres/src/content");
+  const contentDir = fs.existsSync(siteContent)
+    ? siteContent
+    : path.join(repoRoot, "src/content");
   if (!fs.existsSync(contentDir)) {
     return {
       liveTotal: 0,
@@ -223,7 +226,9 @@ function createEntryReader(rootDir) {
   return (relPath) => {
     if (!relPath) return null;
     if (!cache.has(relPath)) {
-      const fullPath = path.join(rootDir, relPath);
+      const directPath = path.join(rootDir, relPath);
+      const sitePath = path.join(rootDir, "sites/spheres", relPath);
+      const fullPath = fs.existsSync(directPath) ? directPath : sitePath;
       const raw = fs.existsSync(fullPath)
         ? fs.readFileSync(fullPath, "utf8")
         : null;
@@ -412,9 +417,15 @@ export function runValidation({
 
   results.sort(compareRecords);
   annotateSourceWikiConflicts(results, sharedFiles);
+  const defaultSiteApprovals = path.join(
+    repoRoot,
+    "sites/spheres/src/config/approved-entry-drifts.json",
+  );
   const resolvedApprovalsPath =
     approvedDriftsPath === undefined
-      ? path.join(repoRoot, "src/config/approved-entry-drifts.json")
+      ? fs.existsSync(defaultSiteApprovals)
+        ? defaultSiteApprovals
+        : path.join(repoRoot, "src/config/approved-entry-drifts.json")
       : approvedDriftsPath;
   const approvals = applyApprovedDrifts(results, resolvedApprovalsPath, {
     checkStale: !pageFilter && !systemFilter,

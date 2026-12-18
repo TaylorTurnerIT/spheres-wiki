@@ -1,11 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ANNOUNCEMENT, SYSTEMS } from "../../src/config/site";
+import { ANNOUNCEMENT, SYSTEMS } from "../../sites/spheres/src/config/site";
 import {
   CHANGELOG_ENTRIES,
   LATEST_ANNOUNCEMENT,
-} from "../../src/data/changelog";
+} from "../../sites/spheres/src/data/changelog";
 import { readLayeredCss } from "./readLayeredCss";
 
 const readSrc = (relPath: string) =>
@@ -14,10 +14,15 @@ const readSrc = (relPath: string) =>
 describe("UI and route regressions (#19, #20, #43, #48)", () => {
   it("replaces SystemArt with SystemBookCollageBanner on system index pages", () => {
     expect(
-      existsSync(path.resolve(process.cwd(), "src/components/SystemArt.astro")),
+      existsSync(
+        path.resolve(
+          process.cwd(),
+          "sites/spheres/src/components/SystemArt.astro",
+        ),
+      ),
     ).toBe(false);
 
-    const systemIndex = readSrc("src/pages/[system]/index.astro");
+    const systemIndex = readSrc("sites/spheres/src/pages/[system]/index.astro");
     expect(systemIndex).toContain("SystemBookCollageBanner");
     expect(systemIndex).not.toContain("SystemArt");
     expect(systemIndex).not.toContain("system-banner");
@@ -52,7 +57,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const heading = readSrc(
       "packages/core/src/components/SectionHeading.astro",
     );
-    const store = readSrc("src/pages/store/index.astro");
+    const store = readSrc("sites/spheres/src/pages/store/index.astro");
     expect(heading).toContain('level ?? (size === "md" ? "eyebrow" : "group")');
     const mdCalls = store.match(/<SectionHeading[^>]*size="md"[^>]*\/>/g) ?? [];
     expect(mdCalls.length).toBeGreaterThanOrEqual(3);
@@ -66,14 +71,18 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(store).not.toContain("Community Publishers");
     expect(store).toContain("Browse by Publisher");
 
-    const bookCuration = readSrc("src/spheres/lib/bookCuration.ts");
+    const bookCuration = readSrc(
+      "sites/spheres/src/spheres/lib/bookCuration.ts",
+    );
     expect(bookCuration).not.toContain("Official Publishers");
     expect(bookCuration).not.toContain("Third-Party Publishers");
     expect(bookCuration).not.toContain("groupPublishersByTier");
     expect(bookCuration).not.toContain("PUBLISHER_TIER_LABELS");
 
-    const aboutMd = readSrc("src/content/__built-in__/articles/about.md");
-    const aboutPage = readSrc("src/pages/about/index.astro");
+    const aboutMd = readSrc(
+      "sites/spheres/src/content/__built-in__/articles/about.md",
+    );
+    const aboutPage = readSrc("sites/spheres/src/pages/about/index.astro");
     expect(aboutMd).not.toMatch(/third[- ]party|\b3PP\b/i);
     expect(aboutPage).not.toMatch(/third[- ]party|\b3PP\b/i);
   });
@@ -101,7 +110,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("provides a base-path-aware 404 page linked to home, search, and systems (#48)", () => {
-    const page = readSrc("src/pages/404.astro");
+    const page = readSrc("sites/spheres/src/pages/404.astro");
     expect(page).toContain("pagefindIgnore={true}");
     expect(page).toContain('url("/search/")');
     expect(page).toContain('url("/")');
@@ -110,7 +119,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("does not enable incompatible Astro incrementalBuild alongside concurrency > 1 (#54)", () => {
-    const config = readSrc("astro.config.mjs");
+    const config = readSrc("sites/spheres/astro.config.mjs");
     expect(config).toContain("concurrency: 6");
     expect(config).not.toMatch(/incrementalBuild\s*:\s*true/);
   });
@@ -177,9 +186,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   it("emits canonical, Open Graph, Twitter, and noindex policy metadata (#47)", () => {
     const base = readSrc("packages/core/src/layouts/Base.astro");
     const tabFragment = readSrc(
-      "src/pages/power/casting-traditions/tabs/[slug].astro",
+      "sites/spheres/src/pages/power/casting-traditions/tabs/[slug].astro",
     );
-    const robots = readSrc("public/robots.txt");
+    const robots = readSrc("sites/spheres/public/robots.txt");
     expect(base).toContain('<link rel="canonical" href={canonicalUrl} />');
     expect(base).toContain('property="og:title"');
     expect(base).toContain('property="og:url"');
@@ -192,7 +201,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("publishes dated Recent Changes entries shared with the site announcement banner (#49)", () => {
-    const page = readSrc("src/pages/recent-changes/index.astro");
+    const page = readSrc("sites/spheres/src/pages/recent-changes/index.astro");
     expect(CHANGELOG_ENTRIES.length).toBeGreaterThanOrEqual(3);
     expect(LATEST_ANNOUNCEMENT).toBeTruthy();
     expect(ANNOUNCEMENT).toBe(LATEST_ANNOUNCEMENT);
@@ -239,8 +248,10 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("wires all Might, Guile, and Champions getting-started cards and sidebar links (#45)", () => {
-    const systemIndex = readSrc("src/pages/[system]/index.astro");
-    const sidebar = readSrc("src/spheres/components/Sidebar.astro");
+    const systemIndex = readSrc("sites/spheres/src/pages/[system]/index.astro");
+    const sidebar = readSrc(
+      "sites/spheres/src/spheres/components/Sidebar.astro",
+    );
     const expectedRoutesBySystem: Record<string, string[]> = {
       might: [
         "/might/articles/using-spheres-of-might/",
@@ -276,9 +287,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("excludes prestige classes from home and system normal class rosters", () => {
-    const home = readSrc("src/pages/index.astro");
-    const systemIndex = readSrc("src/pages/[system]/index.astro");
-    const searchConfig = readSrc("src/spheres/searchConfig.ts");
+    const home = readSrc("sites/spheres/src/pages/index.astro");
+    const systemIndex = readSrc("sites/spheres/src/pages/[system]/index.astro");
+    const searchConfig = readSrc("sites/spheres/src/spheres/searchConfig.ts");
     expect(home).toContain("isPrestigeClass");
     expect(home).toContain("!isPrestigeClass(c)");
     expect(systemIndex).toContain("isPrestigeClass");
@@ -313,7 +324,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       "packages/core/src/components/BrowseControls.astro",
     );
     const client = readSrc("packages/core/src/lib/browseFilterClient.ts");
-    const feats = readSrc("src/pages/feats/index.astro");
+    const feats = readSrc("sites/spheres/src/pages/feats/index.astro");
     const browseShell = readSrc(
       "packages/core/src/components/BrowseCatalogShell.astro",
     );
@@ -367,13 +378,13 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       expect(src).not.toContain("metaBadges");
     }
     for (const browsePage of [
-      "src/pages/magic-items/index.astro",
-      "src/pages/feats/index.astro",
-      "src/pages/archetypes/index.astro",
-      "src/pages/prestige-classes/index.astro",
-      "src/pages/pages/index.astro",
-      "src/pages/tags/index.astro",
-      "src/pages/tags/[tag].astro",
+      "sites/spheres/src/pages/magic-items/index.astro",
+      "sites/spheres/src/pages/feats/index.astro",
+      "sites/spheres/src/pages/archetypes/index.astro",
+      "sites/spheres/src/pages/prestige-classes/index.astro",
+      "sites/spheres/src/pages/pages/index.astro",
+      "sites/spheres/src/pages/tags/index.astro",
+      "sites/spheres/src/pages/tags/[tag].astro",
     ]) {
       const page = readSrc(browsePage);
       expect(page).not.toContain("secondColumnLabel");
@@ -399,21 +410,25 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("does not reintroduce arbitrary inventory counts on sphere or index pages", () => {
-    const sphereIndex = readSrc("src/pages/[system]/[sphere]/index.astro");
+    const sphereIndex = readSrc(
+      "sites/spheres/src/pages/[system]/[sphere]/index.astro",
+    );
     const sphereShell = readSrc(
       "packages/spheres/src/components/SpherePageShell.astro",
     );
-    const spherePage = readSrc("src/spheres/lib/spherePage.ts");
+    const spherePage = readSrc("sites/spheres/src/spheres/lib/spherePage.ts");
     const mobileToc = readSrc(
       "packages/spheres/src/components/SphereMobileToc.astro",
     );
     const workbench = readSrc(
       "packages/spheres/src/components/SphereWorkbench.astro",
     );
-    const pagesIndex = readSrc("src/pages/pages/index.astro");
-    const archetypesIndex = readSrc("src/pages/archetypes/index.astro");
-    const tagsIndex = readSrc("src/pages/tags/index.astro");
-    const entryKinds = readSrc("src/spheres/entryKinds.ts");
+    const pagesIndex = readSrc("sites/spheres/src/pages/pages/index.astro");
+    const archetypesIndex = readSrc(
+      "sites/spheres/src/pages/archetypes/index.astro",
+    );
+    const tagsIndex = readSrc("sites/spheres/src/pages/tags/index.astro");
+    const entryKinds = readSrc("sites/spheres/src/spheres/entryKinds.ts");
 
     expect(sphereIndex).not.toContain("sphere-inventory");
     expect(sphereShell).not.toContain("sphere-inventory");
@@ -430,19 +445,21 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("does not reintroduce purged hardcoded class, system, publisher, or route maps", () => {
-    const systemIndex = readSrc("src/pages/[system]/index.astro");
-    const entryKinds = readSrc("src/spheres/entryKinds.ts");
+    const systemIndex = readSrc("sites/spheres/src/pages/[system]/index.astro");
+    const entryKinds = readSrc("sites/spheres/src/spheres/entryKinds.ts");
     const browseTable = readSrc(
       "packages/core/src/components/BrowseTable.astro",
     );
     const headerSearch = readSrc("packages/core/src/lib/headerSearchClient.ts");
     const tags = readSrc("packages/core/src/lib/tags.ts");
-    const contentPrefs = readSrc("src/spheres/lib/contentPreferences.ts");
-    const searchIndex = readSrc("src/pages/search/index.astro");
+    const contentPrefs = readSrc(
+      "sites/spheres/src/spheres/lib/contentPreferences.ts",
+    );
+    const searchIndex = readSrc("sites/spheres/src/pages/search/index.astro");
     const searchClient = readSrc("packages/core/src/lib/searchClient.ts");
-    const pagesIndex = readSrc("src/spheres/lib/pagesIndex.ts");
+    const pagesIndex = readSrc("sites/spheres/src/spheres/lib/pagesIndex.ts");
     const articleDetail = readSrc(
-      "src/pages/[system]/articles/[article].astro",
+      "sites/spheres/src/pages/[system]/articles/[article].astro",
     );
 
     expect(systemIndex).not.toContain("baseClassIds");
@@ -472,7 +489,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(pagesIndex).not.toContain("CANONICAL_ARTICLE_HREFS");
     expect(articleDetail).not.toContain("CANONICAL_ARTICLE_ALIASES");
 
-    const prefsPage = readSrc("src/pages/preferences/index.astro");
+    const prefsPage = readSrc(
+      "sites/spheres/src/pages/preferences/index.astro",
+    );
     expect(prefsPage).not.toContain("pref-toggle-track");
     expect(prefsPage).not.toContain("pref-toggle-thumb");
     expect(prefsPage).not.toContain("pref-jump-pill");
@@ -581,7 +600,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       "packages/core/src/components/EntryDetailPage.astro",
     );
     const spheresEntryDetail = readSrc(
-      "src/spheres/components/SpheresEntryDetailPage.astro",
+      "sites/spheres/src/spheres/components/SpheresEntryDetailPage.astro",
     );
     expect(callout).not.toContain('style="display: flex;');
     expect(callout).toContain(".source-callout-wrapper {");
@@ -604,12 +623,12 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("renders dynamic v2 system landing Indexes, Rules & Subsystems, container-queried ClassRoster, and Wild Magic sphere table hub", () => {
-    const systemIndex = readSrc("src/pages/[system]/index.astro");
+    const systemIndex = readSrc("sites/spheres/src/pages/[system]/index.astro");
     const classRoster = readSrc(
       "packages/pf1e/src/components/ClassRoster.astro",
     );
     const articleDetail = readSrc(
-      "src/pages/[system]/articles/[article].astro",
+      "sites/spheres/src/pages/[system]/articles/[article].astro",
     );
 
     expect(systemIndex).toContain("buildSystemIndexLinks");
@@ -665,9 +684,9 @@ describe("tag pill box model", () => {
 
 describe("three-edition Power CSS contract", () => {
   const base = readSrc("packages/core/src/layouts/Base.astro");
-  const spheresEarlyBoot = readSrc("src/spheres/earlyBoot.ts");
+  const spheresEarlyBoot = readSrc("sites/spheres/src/spheres/earlyBoot.ts");
   const spheresHeadStyle = readSrc(
-    "src/spheres/components/SpheresHeadStyle.astro",
+    "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
   );
   // Biome wraps long selectors, so compare with collapsed whitespace.
   const css = readLayeredCss()
@@ -771,8 +790,13 @@ function walkSourceFiles(dir: string): string[] {
 }
 
 describe("unified tooltip contract", () => {
-  it("forbids content: attr(data-tooltip) pseudo-element tooltips across src/", () => {
-    const srcFiles = walkSourceFiles(path.resolve(process.cwd(), "src"));
+  it("forbids content: attr(data-tooltip) pseudo-element tooltips across site and workspace packages", () => {
+    const srcFiles = [
+      ...walkSourceFiles(path.resolve(process.cwd(), "sites/spheres/src")),
+      ...walkSourceFiles(path.resolve(process.cwd(), "packages/core/src")),
+      ...walkSourceFiles(path.resolve(process.cwd(), "packages/pf1e/src")),
+      ...walkSourceFiles(path.resolve(process.cwd(), "packages/spheres/src")),
+    ];
     const offenders = srcFiles.filter((file) =>
       /content:\s*attr\(data-tooltip\)/.test(readFileSync(file, "utf8")),
     );
@@ -780,7 +804,9 @@ describe("unified tooltip contract", () => {
   });
 
   it("migrates Sidebar Discord buttons away from .tooltip-content to data-tooltip with sr-only descriptions", () => {
-    const sidebar = readSrc("src/spheres/components/Sidebar.astro");
+    const sidebar = readSrc(
+      "sites/spheres/src/spheres/components/Sidebar.astro",
+    );
     expect(sidebar).not.toContain("tooltip-content");
     expect(sidebar.match(/data-tooltip=/g)).toHaveLength(2);
     expect(sidebar).toContain('aria-describedby="sidebar-discord-dds-desc"');
@@ -791,12 +817,16 @@ describe("unified tooltip contract", () => {
   });
 
   it("wires static aria-describedby and sr-only descriptions on class progression table tooltips", () => {
-    const clsPage = readSrc("src/pages/[system]/classes/[class].astro");
+    const clsPage = readSrc(
+      "sites/spheres/src/pages/[system]/classes/[class].astro",
+    );
     const clsContent = readSrc(
       "packages/pf1e/src/components/ClassDetailContent.astro",
     );
     const clsRoutes = readSrc("packages/pf1e/src/lib/classPageRoutes.ts");
-    const provider = readSrc("src/spheres/classProgressionProvider.ts");
+    const provider = readSrc(
+      "sites/spheres/src/spheres/classProgressionProvider.ts",
+    );
     expect(clsPage).toContain("spheresClassProgressionProvider");
     expect(clsRoutes).toContain("progressionProvider.getProgression");
     expect(clsContent).toContain(
@@ -889,8 +919,8 @@ describe("collapsible EntryCard accessibility contract", () => {
 describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () => {
   it("emits og:image, twitter summary_large_image, apple-touch-icon, and site fallback title", () => {
     const base = readSrc("packages/core/src/layouts/Base.astro");
-    const siteConfig = readSrc("src/config/wiki.site.config.ts");
-    const site = readSrc("src/config/site.ts");
+    const siteConfig = readSrc("sites/spheres/src/config/wiki.site.config.ts");
+    const site = readSrc("sites/spheres/src/config/site.ts");
     expect(base).toContain("title = wikiSiteConfig.title");
     expect(siteConfig).toContain("title: SITE_TITLE");
     expect(site).toContain('SITE_TITLE = "Spheres Wiki"');
@@ -903,9 +933,11 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("provides unique descriptions on class routes and Prestige Classes nav link on /pages/", () => {
-    const cls = readSrc("src/pages/[system]/classes/[class].astro");
+    const cls = readSrc(
+      "sites/spheres/src/pages/[system]/classes/[class].astro",
+    );
     const clsRoutes = readSrc("packages/pf1e/src/lib/classPageRoutes.ts");
-    const pages = readSrc("src/pages/pages/index.astro");
+    const pages = readSrc("sites/spheres/src/pages/pages/index.astro");
     expect(cls).toContain("description={renderData.pageDescription}");
     expect(clsRoutes).toContain("pageDescription:");
     expect(pages).toContain('href: "/prestige-classes/"');
@@ -922,7 +954,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("isolates view-transition canvas background and keeps unlayered @media print last in styles/index.css", () => {
-    const indexCss = readSrc("src/styles/index.css");
+    const indexCss = readSrc("sites/spheres/src/styles/index.css");
     const printCss = readSrc("packages/core/src/styles/print.css");
     const css = readLayeredCss();
     expect(css).toMatch(
@@ -940,16 +972,24 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("wires opt-in Unverified Imports SEO, privacy, preferences, and zero-flash contracts", () => {
-    const spheresEarlyBoot = readSrc("src/spheres/earlyBoot.ts");
+    const spheresEarlyBoot = readSrc("sites/spheres/src/spheres/earlyBoot.ts");
     const spheresHeadStyle = readSrc(
-      "src/spheres/components/SpheresHeadStyle.astro",
+      "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
     );
-    const prefsPage = readSrc("src/pages/preferences/index.astro");
-    const queuePage = readSrc("src/pages/import-queue/index.astro");
-    const queueClient = readSrc("src/spheres/lib/importQueueClient.ts");
-    const navClient = readSrc("src/spheres/lib/importQueueNavClient.ts");
-    const robots = readSrc("public/robots.txt");
-    const astroConfig = readSrc("astro.config.mjs");
+    const prefsPage = readSrc(
+      "sites/spheres/src/pages/preferences/index.astro",
+    );
+    const queuePage = readSrc(
+      "sites/spheres/src/pages/import-queue/index.astro",
+    );
+    const queueClient = readSrc(
+      "sites/spheres/src/spheres/lib/importQueueClient.ts",
+    );
+    const navClient = readSrc(
+      "sites/spheres/src/spheres/lib/importQueueNavClient.ts",
+    );
+    const robots = readSrc("sites/spheres/public/robots.txt");
+    const astroConfig = readSrc("sites/spheres/astro.config.mjs");
 
     expect(queuePage).toContain('name="robots" content="noindex, nofollow"');
     expect(robots).toContain("Disallow: /import-queue/");
@@ -974,12 +1014,12 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("wires shareable custom Casting Tradition links, preview SEO, and #builder anchor", () => {
     const sharePage = readSrc(
-      "src/pages/power/casting-traditions/share/index.astro",
+      "sites/spheres/src/pages/power/casting-traditions/share/index.astro",
     );
     const builderComponent = readSrc(
       "packages/spheres/src/castingTraditions/TraditionBuilder.astro",
     );
-    const astroConfig = readSrc("astro.config.mjs");
+    const astroConfig = readSrc("sites/spheres/astro.config.mjs");
 
     expect(sharePage).toContain("pagefindIgnore={true}");
     expect(sharePage).toContain("noindex={true}");
@@ -1007,7 +1047,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     );
     const css = readLayeredCss();
     const spheresHeadStyle = readSrc(
-      "src/spheres/components/SpheresHeadStyle.astro",
+      "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
     );
 
     expect(entryCard).not.toContain("entry-card--base");
@@ -1081,24 +1121,28 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     const sphereRail = readSrc(
       "packages/spheres/src/components/SphereRightRail.astro",
     );
-    const classPage = readSrc("src/pages/[system]/classes/[class].astro");
+    const classPage = readSrc(
+      "sites/spheres/src/pages/[system]/classes/[class].astro",
+    );
     const classContent = readSrc(
       "packages/pf1e/src/components/ClassDetailContent.astro",
     );
     const archetypePage = readSrc(
-      "src/pages/[system]/classes/[class]/[archetype].astro",
+      "sites/spheres/src/pages/[system]/classes/[class]/[archetype].astro",
     );
     const archetypeContent = readSrc(
       "packages/pf1e/src/components/ArchetypeDetailContent.astro",
     );
     const articlePage = readSrc("packages/core/src/layouts/ArticlePage.astro");
     const spheresArticlePage = readSrc(
-      "src/spheres/layouts/SpheresArticlePage.astro",
+      "sites/spheres/src/spheres/layouts/SpheresArticlePage.astro",
     );
     const builtInArticlePage = readSrc(
-      "src/spheres/components/BuiltInArticlePage.astro",
+      "sites/spheres/src/spheres/components/BuiltInArticlePage.astro",
     );
-    const articleRoutes = readSrc("src/spheres/lib/articleRoutes.ts");
+    const articleRoutes = readSrc(
+      "sites/spheres/src/spheres/lib/articleRoutes.ts",
+    );
 
     expect(sphereRail).toContain("<ErrataNotice bookTitle={bookTitle}");
     expect(classPage).toContain("<ClassDetailContent");
@@ -1112,7 +1156,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("keeps sequential top-level heading tags on preferences, theme builder, and sphere base abilities", () => {
-    const prefs = readSrc("src/pages/preferences/index.astro");
+    const prefs = readSrc("sites/spheres/src/pages/preferences/index.astro");
     const themeBuilder = readSrc(
       "packages/core/src/components/ThemeBuilder.astro",
     );
@@ -1159,7 +1203,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("applies the Vanilla Extract browseHeadingClass on tag detail headings", () => {
-    const tagDetailPage = readSrc("src/pages/tags/[tag].astro");
+    const tagDetailPage = readSrc("sites/spheres/src/pages/tags/[tag].astro");
     const tagDetailShell = readSrc(
       "packages/core/src/components/TagDetailShell.astro",
     );

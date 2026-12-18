@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { SYSTEMS } from "../../src/config/site";
+import { SYSTEMS } from "../../sites/spheres/src/config/site";
 
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
@@ -10,11 +10,13 @@ describe("Prestige classes browsing (#92)", () => {
   it("provides a dedicated /prestige-classes/ index using shared browse primitives without hardcoded IDs or counts", () => {
     const pagePath = path.resolve(
       process.cwd(),
-      "src/pages/prestige-classes/index.astro",
+      "sites/spheres/src/pages/prestige-classes/index.astro",
     );
     expect(existsSync(pagePath)).toBe(true);
 
-    const page = readSrc("src/pages/prestige-classes/index.astro");
+    const page = readSrc(
+      "sites/spheres/src/pages/prestige-classes/index.astro",
+    );
     const shell = readSrc(
       "packages/core/src/components/BrowseCatalogShell.astro",
     );
@@ -58,7 +60,7 @@ describe("Prestige classes browsing (#92)", () => {
   });
 
   it("separates prestigeClasses from base classes on system index pages", () => {
-    const systemIndex = readSrc("src/pages/[system]/index.astro");
+    const systemIndex = readSrc("sites/spheres/src/pages/[system]/index.astro");
     expect(systemIndex).toContain("!isPrestigeClass(c)");
     expect(systemIndex).toContain("isPrestigeClass(c)");
     expect(systemIndex).toContain("prestigeClasses");
@@ -67,7 +69,9 @@ describe("Prestige classes browsing (#92)", () => {
   });
 
   it("wires /prestige-classes/ into Sidebar navigation and excludes it and /store/ from SiteFooter", () => {
-    const sidebar = readSrc("src/spheres/components/Sidebar.astro");
+    const sidebar = readSrc(
+      "sites/spheres/src/spheres/components/Sidebar.astro",
+    );
     const footer = readSrc("packages/core/src/components/SiteFooter.astro");
     expect(sidebar).toContain('url("/prestige-classes/")');
     expect(footer).not.toContain("/prestige-classes/");

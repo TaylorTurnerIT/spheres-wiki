@@ -12,7 +12,7 @@ import {
   renderPrerequisitesHtml,
   splitBodyOnMarkers,
   stripBodySource,
-} from "../../src/spheres/lib/renderBody";
+} from "../../sites/spheres/src/spheres/lib/renderBody";
 
 describe("splitBodyOnMarkers", () => {
   it("returns empty array for undefined body", () => {

@@ -21,7 +21,7 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
   );
   const spherePath = path.join(
     rootDir,
-    "src/pages/[system]/[sphere]/index.astro",
+    "sites/spheres/src/pages/[system]/[sphere]/index.astro",
   );
   const sphereClientPath = path.join(
     rootDir,

@@ -15,11 +15,11 @@ import {
   serializeBoon,
   serializeDrawback,
   serializeTradition,
-} from "../../src/spheres/castingTraditions/builderHelpers";
-import { buildCastingTraditionBuilderStoreFromContent } from "../../src/spheres/castingTraditions/pageData";
-import * as entryStore from "../../src/spheres/entryStore";
-import { buildDefaultPreferences } from "../../src/spheres/lib/contentPreferences";
-import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
+} from "../../sites/spheres/src/spheres/castingTraditions/builderHelpers";
+import { buildCastingTraditionBuilderStoreFromContent } from "../../sites/spheres/src/spheres/castingTraditions/pageData";
+import * as entryStore from "../../sites/spheres/src/spheres/entryStore";
+import { buildDefaultPreferences } from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
   BookMeta,
@@ -28,7 +28,7 @@ import type {
   PowerEdition,
   SphereEntry,
   TraditionEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 vi.mock("astro:content", () => ({
   render: vi.fn(),
@@ -582,7 +582,7 @@ function collectMarkdownFiles(dir: string): string[] {
 }
 
 function loadRealPowerTraditionBooks() {
-  const contentRoot = path.resolve("src/content");
+  const contentRoot = path.resolve("sites/spheres/src/content");
   const books: Array<{
     slug: string;
     publishedDate: string;

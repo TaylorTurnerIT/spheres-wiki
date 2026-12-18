@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SYSTEMS } from "../../src/config/site";
-import { GET } from "../../src/pages/feats/data.json";
-import * as entryStore from "../../src/spheres/entryStore";
-import { contentEntryKey } from "../../src/spheres/lib/entryIdentity";
+import { SYSTEMS } from "../../sites/spheres/src/config/site";
+import { GET } from "../../sites/spheres/src/pages/feats/data.json";
+import * as entryStore from "../../sites/spheres/src/spheres/entryStore";
+import { contentEntryKey } from "../../sites/spheres/src/spheres/lib/entryIdentity";
 import {
   BROWSE_SSR_CAP,
   bodyToSearchText,
@@ -13,13 +13,13 @@ import {
   featSystemOptions,
   featTagOptions,
   stripMarkdownInline,
-} from "../../src/spheres/lib/featBrowse";
+} from "../../sites/spheres/src/spheres/lib/featBrowse";
 import type {
   BookMeta,
   FeatEntry,
   SphereEntry,
   TagEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function feat(
   partial: Partial<FeatEntry> & Pick<FeatEntry, "id" | "name" | "system">,
@@ -223,7 +223,10 @@ describe("option builders", () => {
     );
     expect(featSystemOptions(allRows).map((o) => o.value)).toContain("guile");
     const page = readFileSync(
-      new URL("../../src/pages/feats/index.astro", import.meta.url),
+      new URL(
+        "../../sites/spheres/src/pages/feats/index.astro",
+        import.meta.url,
+      ),
       "utf8",
     );
     const shell = readFileSync(

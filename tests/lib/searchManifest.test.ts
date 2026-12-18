@@ -8,10 +8,13 @@ import {
   slugifyManifestTitle,
 } from "@spheres-wiki/core/lib/searchManifestDecoder";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GET as getSearchDataJson } from "../../src/pages/search/data.json";
-import * as entryStore from "../../src/spheres/entryStore";
-import { buildSearchManifest } from "../../src/spheres/lib/searchManifest";
-import type { ArticleEntry, BookMeta } from "../../src/spheres/types";
+import { GET as getSearchDataJson } from "../../sites/spheres/src/pages/search/data.json";
+import * as entryStore from "../../sites/spheres/src/spheres/entryStore";
+import { buildSearchManifest } from "../../sites/spheres/src/spheres/lib/searchManifest";
+import type {
+  ArticleEntry,
+  BookMeta,
+} from "../../sites/spheres/src/spheres/types";
 
 const powerBook: BookMeta = {
   slug: "ultimate-spheres-of-power",

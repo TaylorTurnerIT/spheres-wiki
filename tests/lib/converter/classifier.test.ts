@@ -6,7 +6,7 @@ import { classifyArchivePage } from "../../../scripts/converter/core/classifier.
 import { loadBookLexicon } from "../../../scripts/converter/core/lexicon.mjs";
 import { runConversionPipeline } from "../../../scripts/converter/core/pipeline.mjs";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
 const lexicon = loadBookLexicon(CONTENT_DIR);
 
 describe("converter/core/classifier — spheres & systems", () => {

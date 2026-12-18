@@ -7,7 +7,7 @@ import {
   resolveClassEntry,
   resolveMagicItemEntry,
   resolveSphereEntry,
-} from "../../src/spheres/lib/inferFromPath";
+} from "../../sites/spheres/src/spheres/lib/inferFromPath";
 
 /** No-op system attacher for testing sub-parsers in isolation. */
 const identity = <T>(fields: T): T => fields;

@@ -10,9 +10,9 @@ import {
 } from "@spheres-wiki/pf1e/lib/classAttachments";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { spheresEntryPolicy } from "../../src/spheres/entryPolicy";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
-import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
+import { spheresEntryPolicy } from "../../sites/spheres/src/spheres/entryPolicy";
+import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
   ArchetypeEntry,
@@ -22,7 +22,7 @@ import type {
   ClassFeatureEntry,
   ClassTraitEntry,
   PowerEdition,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function requireDefined<T>(value: T | undefined, label: string): T {
   if (value === undefined) {
@@ -1634,7 +1634,10 @@ describe("resolveClassAttachments", () => {
   });
 });
 
-const REAL_CONTENT_ROOT = path.resolve(__dirname, "../../src/content");
+const REAL_CONTENT_ROOT = path.resolve(
+  __dirname,
+  "../../sites/spheres/src/content",
+);
 const POWER_CLASS_SUBDIRS = [
   "classes",
   "class-features",
@@ -2129,7 +2132,10 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
 
   it("renders ClassArchetypesSection at the bottom of class pages alongside FavoredClassBonuses and in the TOC", () => {
     const classPageSrc = fs.readFileSync(
-      path.resolve(process.cwd(), "src/pages/[system]/classes/[class].astro"),
+      path.resolve(
+        process.cwd(),
+        "sites/spheres/src/pages/[system]/classes/[class].astro",
+      ),
       "utf8",
     );
     const classDetailSrc = fs.readFileSync(
