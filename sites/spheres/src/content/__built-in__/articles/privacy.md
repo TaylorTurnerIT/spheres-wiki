@@ -6,7 +6,7 @@ tags: []
 summary: "Explains the wiki's zero-tracking policy and documents browser local and session storage keys used for preferences."
 ---
 
-*Last updated: 2026-12-16.*
+*Last updated: 2026-12-18.*
 
 Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts.
 
@@ -109,7 +109,7 @@ This site is hosted on **GitHub Pages** (GitHub, Inc. / Microsoft). GitHub autom
 
 ## Third-Party Links
 
-This site links to external services including GitHub, Discord, Google Docs, Drop Dead Studios, and DriveThruRPG. Outbound store links to DriveThruRPG append an affiliate identifier (`affiliate_id`) governed by DriveThruRPG's own privacy policy, while Spheres Wiki itself collects no analytics or tracking cookies. Those services have their own privacy policies independent of this site. Following an external link means you are subject to that service's terms, not ours.
+This site links to external services including GitHub, Discord, Google Docs, Drop Dead Studios, and DriveThruRPG. Outbound store links to DriveThruRPG append an affiliate identifier (`affiliate_id`) that goes directly to Rednal of the original [Spheres of Power Wiki](http://spheresofpower.wikidot.com/) — Spheres Wiki is provided as a public good at the maintainer's own expense and earns no revenue. Those links are governed by DriveThruRPG's own privacy policy, while Spheres Wiki itself collects no analytics or tracking cookies. External services have their own privacy policies independent of this site. Following an external link means you are subject to that service's terms, not ours.
 
 ## Contact
 

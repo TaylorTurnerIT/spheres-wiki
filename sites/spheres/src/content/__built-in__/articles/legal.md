@@ -3,7 +3,7 @@ id: legal
 name: "Legal & OGL"
 type: article
 tags: []
-summary: "Provides Open Game License, Creative Commons, Pathfinder compatibility, and copyright notices for the wiki."
+summary: "Provides Open Game License, Creative Commons, Pathfinder compatibility, copyright notices, and wiki acknowledgements."
 ---
 
 ## Licensing & Product Identity
@@ -2476,6 +2476,12 @@ Zombie, Juju from the Tome of Horrors, Revised © 2002, Necromancer Games, Inc.;
 ## Website Policies & Attribution
 
 We, the Operators of this Website, provide it as a public service to our users.
+
+### Acknowledgements & Affiliate Disclosure
+
+Spheres Wiki is only possible because of the work of **Rednal**, the original [Spheres of Power Wiki on Wikidot](http://spheresofpower.wikidot.com/), and the authors and contributors who ported and maintained the rules there. The site itself was built in close collaboration with Rednal and close friends who provided user testing and advice.
+
+Spheres Wiki is provided as a public good at the maintainer's own expense and earns no revenue. All DriveThruRPG affiliate links in the [Store](/store/) go directly to Rednal. If you want to support the wiki, please support the authors by purchasing their books in the [Store](/store/) so they can continue making new content.
 
 ### Icon Attribution
 
