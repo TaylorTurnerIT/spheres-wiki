@@ -1,0 +1,323 @@
+---
+import "../styles/layers.css";
+import { wikiSiteConfig } from "virtual:wiki-config/site";
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
+import { ClientRouter } from "astro:transitions";
+import CoreSvgSprite from "../components/CoreSvgSprite.astro";
+import ScrollToTop from "../components/ScrollToTop.astro";
+import { buildContentSecurityPolicy, serializeInlineJson } from "../lib/csp";
+import { url } from "../lib/url";
+import "../styles/fonts.css";
+
+import cinzel700 from "@fontsource/cinzel/files/cinzel-latin-700-normal.woff2?url";
+import crimson400 from "@fontsource/crimson-text/files/crimson-text-latin-400-normal.woff2?url";
+import crimson600 from "@fontsource/crimson-text/files/crimson-text-latin-600-normal.woff2?url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: string;
+  /** Additional site-specific early-boot JS fragments concatenated into the single CSP-hashed inline script. */
+  extraEarlyBootScripts?: readonly string[];
+}
+
+const {
+  title = wikiSiteConfig.title,
+  description = wikiSiteConfig.defaultDescription,
+  canonicalPath,
+  noindex = false,
+  ogType = "website",
+  extraEarlyBootScripts = [],
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL(wikiSiteConfig.origin);
+const canonicalPathname = canonicalPath ? url(canonicalPath) : Astro.url.pathname;
+const canonicalUrl = new URL(canonicalPathname, siteOrigin).toString();
+const ogImageUrl = new URL(url("/og-image.png"), siteOrigin).toString();
+const ogImageAlt = wikiSiteConfig.ogImageAlt ?? wikiSiteConfig.title;
+const darkThemeIds = wikiThemeConfig.darkThemes.map((theme) => theme.id);
+const lightThemeIds = wikiThemeConfig.lightThemes.map((theme) => theme.id);
+const highContrastThemeIds = wikiThemeConfig.themes
+  .filter((theme) => theme.contrast === "aaa")
+  .map((theme) => theme.id);
+
+const earlyBootVars = [
+  `var darkThemeIds = ${serializeInlineJson(darkThemeIds)};`,
+  `var lightThemeIds = ${serializeInlineJson(lightThemeIds)};`,
+  `var highContrastThemeIds = ${serializeInlineJson(highContrastThemeIds)};`,
+  `var legacyThemeAliases = ${serializeInlineJson(wikiThemeConfig.legacyAliases)};`,
+  `var themeStorageKey = ${serializeInlineJson(wikiThemeConfig.storageKey)};`,
+  `var customThemeStorageKey = ${serializeInlineJson(wikiThemeConfig.customStorageKey)};`,
+  `var defaultLightTheme = ${serializeInlineJson(wikiThemeConfig.defaultLightTheme)};`,
+  `var defaultDarkTheme = ${serializeInlineJson(wikiThemeConfig.defaultDarkTheme)};`,
+  `var themeTokenKeys = ${serializeInlineJson(wikiThemeConfig.tokenKeys)};`,
+].join("\n");
+
+const coreEarlyBootBody = String.raw`
+      var strictHexRe = /^#[0-9a-f]{6}$/i;
+      var darkIdSet = new Set(darkThemeIds);
+      var lightIdSet = new Set(lightThemeIds);
+      var highContrastIdSet = new Set(highContrastThemeIds);
+      function readSharedUiCookie() {
+        try {
+          var rawCookie = document.cookie || '';
+          var parts = rawCookie.split(';');
+          for (var i = 0; i < parts.length; i++) {
+            var part = parts[i].trim();
+            if (part.indexOf('sw_ui=') === 0) {
+              var parsed = JSON.parse(decodeURIComponent(part.slice(6)));
+              return parsed && typeof parsed === 'object' ? parsed : {};
+            }
+          }
+        } catch {}
+        return {};
+      }
+      function applyContrastAttr(root, isHigh) {
+        if (isHigh) {
+          root.dataset.contrast = 'high';
+        } else {
+          delete root.dataset.contrast;
+        }
+      }
+      function clearInlineTheme(root) {
+        root.style.removeProperty('color-scheme');
+        for (var i = 0; i < themeTokenKeys.length; i++) {
+          root.style.removeProperty(themeTokenKeys[i]);
+        }
+      }
+      function readValidCustomTheme() {
+        try {
+          var raw = localStorage.getItem(customThemeStorageKey);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (
+            !parsed ||
+            typeof parsed !== 'object' ||
+            parsed.version !== 1 ||
+            typeof parsed.name !== 'string' ||
+            !parsed.name.trim() ||
+            (parsed.polarity !== 'light' && parsed.polarity !== 'dark') ||
+            !parsed.tokens ||
+            typeof parsed.tokens !== 'object'
+          ) {
+            return null;
+          }
+          var cleanTokens = {};
+          for (var i = 0; i < themeTokenKeys.length; i++) {
+            var key = themeTokenKeys[i];
+            var val = parsed.tokens[key];
+            if (typeof val !== 'string' || !strictHexRe.test(val.trim())) {
+              return null;
+            }
+            cleanTokens[key] = val.trim().toLowerCase();
+          }
+          var highContrast = !!(
+            parsed.spec &&
+            typeof parsed.spec === 'object' &&
+            typeof parsed.spec.minContrast === 'number' &&
+            parsed.spec.minContrast >= 7
+          );
+          return { polarity: parsed.polarity, tokens: cleanTokens, highContrast: highContrast };
+        } catch {
+          return null;
+        }
+      }
+      function applyStoredTheme() {
+        try {
+          var root = document.documentElement;
+          var stored = localStorage.getItem(themeStorageKey);
+          var cookieUi = stored ? null : readSharedUiCookie();
+          var rawTheme = stored || (cookieUi && typeof cookieUi.theme === 'string' ? cookieUi.theme : '');
+          var trimmed = typeof rawTheme === 'string' ? rawTheme.trim() : '';
+          var prefersDark = !!(
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          );
+          if (trimmed === 'custom') {
+            var custom = readValidCustomTheme();
+            if (custom) {
+              root.dataset.theme = 'custom';
+              root.dataset.polarity = custom.polarity;
+              applyContrastAttr(root, custom.highContrast);
+              root.style.colorScheme = custom.polarity;
+              for (var i = 0; i < themeTokenKeys.length; i++) {
+                var key = themeTokenKeys[i];
+                root.style.setProperty(key, custom.tokens[key]);
+              }
+              return;
+            }
+          }
+          var normalized = Object.prototype.hasOwnProperty.call(
+            legacyThemeAliases,
+            trimmed,
+          )
+            ? legacyThemeAliases[trimmed]
+            : trimmed;
+          if (normalized && darkIdSet.has(normalized)) {
+            root.dataset.theme = normalized;
+            root.dataset.polarity = 'dark';
+            applyContrastAttr(root, highContrastIdSet.has(normalized));
+            clearInlineTheme(root);
+            return;
+          }
+          if (normalized && lightIdSet.has(normalized)) {
+            root.dataset.theme = normalized;
+            root.dataset.polarity = 'light';
+            applyContrastAttr(root, highContrastIdSet.has(normalized));
+            clearInlineTheme(root);
+            return;
+          }
+          var fallbackId = prefersDark ? defaultDarkTheme : defaultLightTheme;
+          root.dataset.theme = fallbackId;
+          root.dataset.polarity = prefersDark ? 'dark' : 'light';
+          applyContrastAttr(root, highContrastIdSet.has(fallbackId));
+          clearInlineTheme(root);
+        } catch {}
+      }
+      applyStoredTheme();
+      if (!window.__spheresThemeBootstrapRuntime) {
+        window.__spheresThemeBootstrapRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredTheme);
+      }
+      function applyStoredContentScale() {
+        try {
+          var rawScale = localStorage.getItem('pref:content-scale');
+          if (!rawScale) {
+            var cookieScale = readSharedUiCookie().scale;
+            if (typeof cookieScale === 'number') rawScale = String(cookieScale);
+          }
+          var n = rawScale && /^\d+$/.test(rawScale.trim()) ? parseInt(rawScale, 10) : 100;
+          if (n >= 85 && n <= 125 && n % 5 === 0 && n !== 100) {
+            document.documentElement.style.setProperty('--content-scale', String(n / 100));
+          } else {
+            document.documentElement.style.removeProperty('--content-scale');
+          }
+        } catch {}
+      }
+      applyStoredContentScale();
+      if (!window.__spheresContentScaleRuntime) {
+        window.__spheresContentScaleRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredContentScale);
+      }
+      function applyStoredSphereCardView() {
+        try {
+          var root = document.documentElement;
+          var storedView = localStorage.getItem('pref:sphere-card-view');
+          if (!storedView) {
+            var cookieView = readSharedUiCookie().cardView;
+            if (typeof cookieView === 'string') storedView = cookieView;
+          }
+          if (storedView && storedView.trim() === 'compact') {
+            root.dataset.sphereCardView = 'compact';
+          } else {
+            delete root.dataset.sphereCardView;
+          }
+        } catch {}
+      }
+      applyStoredSphereCardView();
+      if (!window.__spheresSphereCardViewRuntime) {
+        window.__spheresSphereCardViewRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredSphereCardView);
+      }
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      try {
+        if (Number(sessionStorage.getItem('scroll-y:' + location.pathname)) > 0) {
+          document.documentElement.classList.add('scroll-restoring');
+        }
+      } catch {}
+`;
+
+const combinedEarlyBootBody = [coreEarlyBootBody, ...extraEarlyBootScripts]
+  .filter(Boolean)
+  .join("\n");
+const earlyBootScript = `(function(){\n${earlyBootVars}\n${combinedEarlyBootBody}\n})();`;
+const cspContent = buildContentSecurityPolicy([earlyBootScript], {
+  isDev: import.meta.env.DEV,
+});
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+    <link rel="shortcut icon" href={url("/favicon.ico")} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url("/apple-touch-icon.png")} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={wikiSiteConfig.title} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta http-equiv="Content-Security-Policy" content={cspContent} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preload" href={cinzel700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={crimson400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={crimson600} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <ClientRouter />
+    <style is:inline>
+      @layer reset, tokens, base, prose, layout, components, utilities, overrides;
+      .scroll-restoring { opacity: 0; }
+    </style>
+    <slot name="head-style" />
+    <script is:inline set:html={earlyBootScript} />
+    <slot name="head" />
+  </head>
+  <body>
+    <CoreSvgSprite />
+    <slot name="sprite" />
+    <slot />
+    <ScrollToTop />
+    <div id="global-tag-tooltip" popover="manual" class="tag-tooltip" role="tooltip" aria-hidden="true">
+      <span class="tag-tooltip-name"></span>
+      <span class="tag-tooltip-desc"></span>
+      <span class="tag-tooltip-source"></span>
+    </div>
+  </body>
+  <script>
+    import { initGlobalTooltipRuntime } from "../lib/globalTooltipClient";
+
+    initGlobalTooltipRuntime();
+  </script>
+  <script>
+    const scrollKey = () => `scroll-y:${location.pathname}`;
+    const scrollRuntimeKey = '__spheresWikiScrollRuntime';
+    const windowWithScrollRuntime = window as typeof window & {
+      [scrollRuntimeKey]?: { save: () => void };
+    };
+    if (!windowWithScrollRuntime[scrollRuntimeKey]) {
+      const saveScroll = () => {
+        try {
+          sessionStorage.setItem(scrollKey(), String(window.scrollY));
+        } catch {}
+      };
+      window.addEventListener('scroll', saveScroll, { passive: true });
+      windowWithScrollRuntime[scrollRuntimeKey] = { save: saveScroll };
+    }
+
+    try {
+      const saved = sessionStorage.getItem(scrollKey());
+      if (saved !== null) {
+        const y = Number(saved);
+        if (Number.isFinite(y) && y > 0 && !location.hash) {
+          window.scrollTo(0, y);
+        }
+      }
+    } catch {} finally {
+      document.documentElement.classList.remove('scroll-restoring');
+    }
+  </script>
+</html>

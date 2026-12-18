@@ -1,13 +1,13 @@
 ---
 import { render } from "astro:content";
 import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
-import { url } from "@/core/lib/url";
+import { url } from "@spheres-wiki/core/lib/url";
 import {
   type ArchetypeFeaturePageProps,
   buildArchetypeFeatureStaticPaths,
 } from "@/spheres/lib/classFeatureRoutes";
 import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
-import { resolveSystem } from "@/core/lib/systems";
+import { resolveSystem } from "@spheres-wiki/core/lib/systems";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
 import type {
   ArchetypeEntry,

@@ -5,7 +5,7 @@
     "src/main.{ts,tsx,js,jsx}",
     "src/pages/**/*.astro",
     "src/pages/**/*.ts",
-    "src/core/components/TabbedContent.astro",
+    "packages/core/src/components/TabbedContent.astro",
     "src/config/wiki.site.config.ts",
     "src/config/wiki.theme.config.ts",
     "scripts/*.mjs"
@@ -31,7 +31,7 @@
   },
   "boundaries": {
     "zones": [
-      { "name": "core", "patterns": ["src/core/**"] },
+      { "name": "core", "patterns": ["packages/core/**"] },
       { "name": "pf1e", "patterns": ["src/pf1e/**"] },
       { "name": "spheres", "patterns": ["src/spheres/**"] },
       { "name": "site-config", "patterns": ["src/config/**"] }
@@ -44,6 +44,6 @@
   },
   "duplicates": {
     "minOccurrences": 3,
-    "ignore": ["src/styles/fonts.css"]
+    "ignore": ["packages/core/src/styles/fonts.css"]
   }
 }

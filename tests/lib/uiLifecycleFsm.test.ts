@@ -4,18 +4,17 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { runInThisContext } from "node:vm";
 import { wikiThemeConfig } from "virtual:wiki-config/theme";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   bindCollapseToggle,
   setCollapsibleState,
-} from "../../src/core/lib/collapseClient";
-import type { attachQuickSearch as AttachQuickSearchFn } from "../../src/core/lib/quickSearch";
-import { setSidebarSemantics } from "../../src/core/lib/sidebarSemantics";
+} from "@spheres-wiki/core/lib/collapseClient";
+import type { attachQuickSearch as AttachQuickSearchFn } from "@spheres-wiki/core/lib/quickSearch";
+import { setSidebarSemantics } from "@spheres-wiki/core/lib/sidebarSemantics";
 import {
   initializeTabbedContent,
   teardownTabbedContent,
-} from "../../src/core/lib/tabbedContentClient";
-import { revealActiveTab } from "../../src/core/lib/tabNavClient";
+} from "@spheres-wiki/core/lib/tabbedContentClient";
+import { revealActiveTab } from "@spheres-wiki/core/lib/tabNavClient";
 import {
   COLLAPSIBLE_FSM,
   DEFERRED_TAB_FSM,
@@ -26,7 +25,8 @@ import {
   findTabNavAriaViolations,
   VIEW_TRANSITION_FSM,
   verifyFsmCompleteness,
-} from "../../src/core/lib/uiLifecycleInvariants";
+} from "@spheres-wiki/core/lib/uiLifecycleInvariants";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
 import { SPHERES_EARLY_BOOT_SCRIPT } from "../../src/spheres/earlyBoot";
 import { buildDefaultPreferences } from "../../src/spheres/lib/contentPreferences";
@@ -446,10 +446,10 @@ describe("QuickSearch & Sidebar FSM + ARIA invariants (#280)", () => {
 
   it("maintains combobox ARIA consistency across empty ArrowDown, loading, results, stale fetch, and N attach/abort cycles", async () => {
     const { attachQuickSearch: attachFresh } = (await import(
-      "../../src/core/lib/quickSearch"
+      "../../packages/core/src/lib/quickSearch"
     )) as { attachQuickSearch: typeof AttachQuickSearchFn };
     const { registerSearchClientConfig } = await import(
-      "../../src/core/contracts/searchRegistry"
+      "../../packages/core/src/contracts/searchRegistry"
     );
     const { SPHERES_SEARCH_CLIENT_CONFIG } = await import(
       "../../src/spheres/searchConfig"
@@ -617,7 +617,7 @@ describe("Base.astro & earlyBoot.ts View Transition bootstrap idempotency (#280)
 
   it("preserves exact root data-* and --content-scale across N View Transition swap cycles without duplicate listeners", () => {
     const baseSrc = readFileSync(
-      path.resolve(process.cwd(), "src/core/layouts/Base.astro"),
+      path.resolve(process.cwd(), "packages/core/src/layouts/Base.astro"),
       "utf8",
     );
     const bodyMatch = baseSrc.match(

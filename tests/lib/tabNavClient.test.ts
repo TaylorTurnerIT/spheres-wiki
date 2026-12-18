@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
+import { revealActiveTab } from "@spheres-wiki/core/lib/tabNavClient";
 import { beforeEach, describe, expect, it } from "vitest";
-import { revealActiveTab } from "../../src/core/lib/tabNavClient";
 
 function box(left: number, right: number): () => DOMRect {
   return () => ({ left, right }) as DOMRect;

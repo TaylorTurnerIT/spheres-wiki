@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-const STYLES_INDEX_PATH = path.resolve(process.cwd(), "src/styles/index.css");
+const REPO_ROOT = process.cwd();
+const STYLES_INDEX_PATH = path.resolve(REPO_ROOT, "src/styles/index.css");
+const CORE_PKG_PREFIX = "@spheres-wiki/core/";
 
 /**
  * Read `src/styles/index.css` and inline all `@import`ed layer files in exact
@@ -12,7 +14,14 @@ export function readLayeredCss(): string {
   const indexSrc = readFileSync(STYLES_INDEX_PATH, "utf8");
   const chunks: string[] = [];
   for (const match of indexSrc.matchAll(/@import\s+["']([^"']+)["']\s*;/g)) {
-    const target = path.resolve(indexDir, match[1]);
+    const spec = match[1];
+    const target = spec.startsWith(CORE_PKG_PREFIX)
+      ? path.resolve(
+          REPO_ROOT,
+          "packages/core/src",
+          spec.slice(CORE_PKG_PREFIX.length),
+        )
+      : path.resolve(indexDir, spec);
     chunks.push(readFileSync(target, "utf8"));
   }
   return chunks.join("\n");

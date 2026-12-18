@@ -1,5 +1,5 @@
+import { systemCssKey } from "@spheres-wiki/core/lib/systems";
 import { SYSTEMS } from "@/config/site";
-import { systemCssKey } from "@/core/lib/systems";
 import { isPrestigeClass } from "@/pf1e/lib/classProgression";
 import { getCanonicalArticleHref } from "@/spheres/lib/articleRoutes";
 import { isDisplayableSourceBook } from "@/spheres/lib/bookCuration";

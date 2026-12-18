@@ -1,16 +1,16 @@
 ---
 import { HEADER_NAV, SITE_TITLE } from "@/config/site";
 import { wikiSiteConfig } from "@/config/wiki.site.config";
-import NetworkSwitcher from "@/core/components/NetworkSwitcher.astro";
-import ThemeSwitcher from "@/core/components/ThemeSwitcher.astro";
-import type { WikiSiteConfig } from "@/core/contracts/wikiConfig";
-import { url } from "@/core/lib/url";
+import NetworkSwitcher from "@spheres-wiki/core/components/NetworkSwitcher.astro";
+import ThemeSwitcher from "@spheres-wiki/core/components/ThemeSwitcher.astro";
+import type { WikiSiteConfig } from "@spheres-wiki/core/contracts/wikiConfig";
+import { url } from "@spheres-wiki/core/lib/url";
 import {
   headerNavClass,
   searchBarClass,
   siteLogoSvgClass,
   siteTitleClass,
-} from "@/core/styles/siteHeader.css";
+} from "@spheres-wiki/core/styles/siteHeader.css";
 import { SPHERES_SEARCH_CLIENT_CONFIG } from "@/spheres/searchConfig";
 
 const siteConfig: WikiSiteConfig = wikiSiteConfig;
@@ -209,8 +209,8 @@ const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
 </div>
 
 <script>
-  import { attachQuickSearch, attachGlobalSearchShortcut } from "@/core/lib/quickSearch";
-  import { recordCurrentPageVisit } from "@/core/lib/recentPages";
+  import { attachQuickSearch, attachGlobalSearchShortcut } from "@spheres-wiki/core/lib/quickSearch";
+  import { recordCurrentPageVisit } from "@spheres-wiki/core/lib/recentPages";
 
   let cleanupHeaderPage = () => {};
 

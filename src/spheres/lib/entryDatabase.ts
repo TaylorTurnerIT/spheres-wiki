@@ -6,7 +6,7 @@ import {
   createEntryLinkIndex,
   type EditionBucket,
   pickEditionFromBucket,
-} from "@/core/content/entryLinkIndex";
+} from "@spheres-wiki/core/content/entryLinkIndex";
 import { canonicalSphereId } from "@/spheres/lib/entryIdentity";
 import { SPHERES_EDITION_POLICY } from "@/spheres/plugins/spheresPlugin";
 import type { PowerEdition } from "@/spheres/types";

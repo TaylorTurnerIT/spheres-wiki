@@ -1,10 +1,10 @@
-import { describe, expect, it } from "vitest";
 import {
   buildCoreTagMap,
   fetchBookCollections,
-} from "../../src/core/content/entryStore";
-import { contentEntryKey } from "../../src/core/lib/entryKey";
-import { systemIdKey } from "../../src/core/lib/systems";
+} from "@spheres-wiki/core/content/entryStore";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
+import { systemIdKey } from "@spheres-wiki/core/lib/systems";
+import { describe, expect, it } from "vitest";
 import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 import { injectSphereTags } from "../../src/spheres/plugins/spheresPlugin";
 import type {

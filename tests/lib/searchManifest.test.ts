@@ -1,13 +1,13 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   encodeCompactSearchManifest,
   type ManifestEntry,
-} from "../../src/core/lib/searchManifest";
+} from "@spheres-wiki/core/lib/searchManifest";
 import {
   decodeCompactSearchManifest,
   isCompactSearchManifest,
   slugifyManifestTitle,
-} from "../../src/core/lib/searchManifestDecoder";
+} from "@spheres-wiki/core/lib/searchManifestDecoder";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET as getSearchDataJson } from "../../src/pages/search/data.json";
 import * as entryStore from "../../src/spheres/entryStore";
 import { buildSearchManifest } from "../../src/spheres/lib/searchManifest";

@@ -17,12 +17,12 @@ import {
   supersededByPolishedChecker,
   TRADITION_PAIRING,
 } from "@/spheres/lib/editionCounterparts";
-import { getSystemSearchFilter, resolveSystem } from "@/core/lib/systems";
+import { getSystemSearchFilter, resolveSystem } from "@spheres-wiki/core/lib/systems";
 import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
 import type { BookMeta, BoonEntry, DrawbackEntry, TagEntry, TraditionEntry } from "@/spheres/types";
 import { resolveEntryStore } from "@/spheres/entryStore";
-import { url } from "@/core/lib/url";
+import { url } from "@spheres-wiki/core/lib/url";
 
 interface Props {
   tradition: TraditionEntry;

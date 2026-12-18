@@ -1,12 +1,12 @@
-import { describe, expect, it } from "vitest";
-import { wikiThemeConfig } from "@/config/wiki.theme.config";
-import { DEFAULT_TIER_MIXES } from "@/core/theme/colorPareto";
+import { DEFAULT_TIER_MIXES } from "@spheres-wiki/core/theme/colorPareto";
 import {
   type AccentSynthesisConfig,
   auditThemePalette,
   formatThemeCss,
   synthesizeTheme,
-} from "@/core/theme/themeSynth";
+} from "@spheres-wiki/core/theme/themeSynth";
+import { describe, expect, it } from "vitest";
+import { wikiThemeConfig } from "@/config/wiki.theme.config";
 
 const KINETICIST_2_CONFIG: AccentSynthesisConfig = {
   systemAccents: [

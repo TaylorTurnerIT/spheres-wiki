@@ -25,7 +25,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       /<SystemBookCollageBanner[\s\S]*?\/>\s*<hr class="page-title-rule" \/>\s*<div class="gs-grid">/,
     );
 
-    const banner = readSrc("src/core/components/SystemBookCollageBanner.astro");
+    const banner = readSrc(
+      "packages/core/src/components/SystemBookCollageBanner.astro",
+    );
     expect(banner).toContain("--clr-ns");
     expect(banner).toContain("--clr-surface");
     expect(banner).toContain("#si-system-");
@@ -47,7 +49,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("renders store md SectionHeading instances with the eyebrow variant (#20)", () => {
-    const heading = readSrc("src/core/components/SectionHeading.astro");
+    const heading = readSrc(
+      "packages/core/src/components/SectionHeading.astro",
+    );
     const store = readSrc("src/pages/store/index.astro");
     expect(heading).toContain('level ?? (size === "md" ? "eyebrow" : "group")');
     const mdCalls = store.match(/<SectionHeading[^>]*size="md"[^>]*\/>/g) ?? [];
@@ -113,8 +117,8 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("loads Fontsource with font-display: swap, metric-adjusted fallbacks, and critical upright preloads (#24)", () => {
     const pkg = readSrc("package.json");
-    const base = readSrc("src/core/layouts/Base.astro");
-    const fonts = readSrc("src/styles/fonts.css");
+    const base = readSrc("packages/core/src/layouts/Base.astro");
+    const fonts = readSrc("packages/core/src/styles/fonts.css");
     const globalCss = readLayeredCss();
     expect(pkg).not.toContain("patch-fontsource");
     expect(
@@ -171,7 +175,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("emits canonical, Open Graph, Twitter, and noindex policy metadata (#47)", () => {
-    const base = readSrc("src/core/layouts/Base.astro");
+    const base = readSrc("packages/core/src/layouts/Base.astro");
     const tabFragment = readSrc(
       "src/pages/power/casting-traditions/tabs/[slug].astro",
     );
@@ -218,7 +222,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("coordinates theme transitions via View Transitions with reduced-motion fallback (#56)", () => {
-    const switcher = readSrc("src/core/theme/themeSwitch.ts");
+    const switcher = readSrc("packages/core/src/theme/themeSwitch.ts");
     const css = readLayeredCss();
     expect(switcher).toContain("startViewTransition");
     expect(switcher).toContain("prefers-reduced-motion: reduce");
@@ -227,7 +231,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("avoids unnecessary named heading transitions and isolates view-transition blend modes (#62)", () => {
-    const heading = readSrc("src/core/components/PageHeading.astro");
+    const heading = readSrc("packages/core/src/components/PageHeading.astro");
     const css = readLayeredCss();
     expect(heading).not.toContain("transition:name");
     expect(css).toContain("::view-transition-old(*)");
@@ -286,17 +290,17 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("renders every mobile outline through the shared MobileToc (V49)", () => {
-    const shared = readSrc("src/core/components/MobileToc.astro");
+    const shared = readSrc("packages/core/src/components/MobileToc.astro");
     expect(shared).toContain('<summary class="sphere-mobile-toc-summary">');
     for (const consumerPath of [
-      "src/core/layouts/ArticlePage.astro",
+      "packages/core/src/layouts/ArticlePage.astro",
       "src/spheres/components/SphereMobileToc.astro",
       "src/pf1e/components/ClassDetailContent.astro",
       "src/pf1e/components/ArchetypeDetailContent.astro",
     ]) {
       const consumer = readSrc(consumerPath);
       expect(consumer).toMatch(
-        /import MobileToc from ["']@\/core\/components\/MobileToc\.astro["'];/,
+        /import MobileToc from ["'](?:@spheres-wiki\/core|\.\.)\/components\/MobileToc\.astro["'];/,
       );
       expect(consumer).toContain("<MobileToc");
       expect(consumer).not.toContain("sphere-mobile-toc-summary");
@@ -304,11 +308,15 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("keeps the feat catalog a continuous table under two control rows", () => {
-    const table = readSrc("src/core/components/BrowseTable.astro");
-    const controls = readSrc("src/core/components/BrowseControls.astro");
-    const client = readSrc("src/core/lib/browseFilterClient.ts");
+    const table = readSrc("packages/core/src/components/BrowseTable.astro");
+    const controls = readSrc(
+      "packages/core/src/components/BrowseControls.astro",
+    );
+    const client = readSrc("packages/core/src/lib/browseFilterClient.ts");
     const feats = readSrc("src/pages/feats/index.astro");
-    const browseShell = readSrc("src/core/components/BrowseCatalogShell.astro");
+    const browseShell = readSrc(
+      "packages/core/src/components/BrowseCatalogShell.astro",
+    );
 
     for (const src of [table, client]) {
       expect(src).not.toContain("data-letter-header");
@@ -338,7 +346,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("keeps summary content valid and the closed archetype selector under the outline", () => {
-    const card = readSrc("src/core/components/EntryCard.astro");
+    const card = readSrc("packages/core/src/components/EntryCard.astro");
     const swapper = readSrc("src/pf1e/components/ArchetypeSwapper.astro");
 
     // <summary> allows phrasing content only.
@@ -349,9 +357,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("uses separate declarative browse columns with zero fake meta badge pills", () => {
-    const table = readSrc("src/core/components/BrowseTable.astro");
-    const rowLib = readSrc("src/core/lib/browseRow.ts");
-    const client = readSrc("src/core/lib/browseFilterClient.ts");
+    const table = readSrc("packages/core/src/components/BrowseTable.astro");
+    const rowLib = readSrc("packages/core/src/lib/browseRow.ts");
+    const client = readSrc("packages/core/src/lib/browseFilterClient.ts");
     for (const src of [table, rowLib, client]) {
       expect(src).not.toContain("browse-meta-badge");
       expect(src).not.toContain("metaBadges");
@@ -412,12 +420,14 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   it("does not reintroduce purged hardcoded class, system, publisher, or route maps", () => {
     const systemIndex = readSrc("src/pages/[system]/index.astro");
     const entryKinds = readSrc("src/spheres/entryKinds.ts");
-    const browseTable = readSrc("src/core/components/BrowseTable.astro");
-    const headerSearch = readSrc("src/core/lib/headerSearchClient.ts");
-    const tags = readSrc("src/core/lib/tags.ts");
+    const browseTable = readSrc(
+      "packages/core/src/components/BrowseTable.astro",
+    );
+    const headerSearch = readSrc("packages/core/src/lib/headerSearchClient.ts");
+    const tags = readSrc("packages/core/src/lib/tags.ts");
     const contentPrefs = readSrc("src/spheres/lib/contentPreferences.ts");
     const searchIndex = readSrc("src/pages/search/index.astro");
-    const searchClient = readSrc("src/core/lib/searchClient.ts");
+    const searchClient = readSrc("packages/core/src/lib/searchClient.ts");
     const pagesIndex = readSrc("src/spheres/lib/pagesIndex.ts");
     const articleDetail = readSrc(
       "src/pages/[system]/articles/[article].astro",
@@ -455,11 +465,11 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(prefsPage).not.toContain("pref-toggle-thumb");
     expect(prefsPage).not.toContain("pref-jump-pill");
     expect(prefsPage).toContain(
-      'import TabbedContent from "@/core/components/TabbedContent.astro"',
+      'import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro"',
     );
     expect(prefsPage).toContain('slug: "theme-builder"');
     expect(prefsPage).toContain(
-      'import InfoTooltip from "@/core/components/InfoTooltip.astro"',
+      'import InfoTooltip from "@spheres-wiki/core/components/InfoTooltip.astro"',
     );
     expect(prefsPage).toContain("Not sure? Stick with Polished.");
     const editionGroup =
@@ -514,9 +524,13 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("hides internal source-book cards across ArticlePage, SourceBookCallout, and EntryDetailPage", () => {
-    const articlePage = readSrc("src/core/layouts/ArticlePage.astro");
-    const callout = readSrc("src/core/components/SourceBookCallout.astro");
-    const entryDetail = readSrc("src/core/components/EntryDetailPage.astro");
+    const articlePage = readSrc("packages/core/src/layouts/ArticlePage.astro");
+    const callout = readSrc(
+      "packages/core/src/components/SourceBookCallout.astro",
+    );
+    const entryDetail = readSrc(
+      "packages/core/src/components/EntryDetailPage.astro",
+    );
 
     expect(articlePage).toContain("isDisplayableSourceBook");
     expect(articlePage).toContain(
@@ -548,15 +562,21 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("keeps SourceBookCallout free of inline style attributes and wires EntryDetailPage enhancements", () => {
-    const callout = readSrc("src/core/components/SourceBookCallout.astro");
-    const entryDetail = readSrc("src/core/components/EntryDetailPage.astro");
+    const callout = readSrc(
+      "packages/core/src/components/SourceBookCallout.astro",
+    );
+    const entryDetail = readSrc(
+      "packages/core/src/components/EntryDetailPage.astro",
+    );
     const spheresEntryDetail = readSrc(
       "src/spheres/components/SpheresEntryDetailPage.astro",
     );
     expect(callout).not.toContain('style="display: flex;');
     expect(callout).toContain(".source-callout-wrapper {");
 
-    const summaryCard = readSrc("src/core/components/DetailSummaryCard.astro");
+    const summaryCard = readSrc(
+      "packages/core/src/components/DetailSummaryCard.astro",
+    );
     expect(entryDetail).toContain("content-columns--single");
     expect(entryDetail).toContain("<DetailSummaryCard");
     expect(summaryCard).toContain("detail-summary");
@@ -613,24 +633,24 @@ describe("tag pill box model", () => {
   });
 
   it("centers sibling tags in the catalog tag list", () => {
-    const table = readSrc("src/core/components/BrowseTable.astro");
+    const table = readSrc("packages/core/src/components/BrowseTable.astro");
     expect(rules(table, ".browse-tag-list").join("\n")).toContain(
       "align-items: center;",
     );
   });
 
   it("keeps TagBadge free of scoped pill overrides", () => {
-    const badge = readSrc("src/core/components/TagBadge.astro");
-    const badgeVe = readSrc("src/core/styles/tagBadge.css.ts");
+    const badge = readSrc("packages/core/src/components/TagBadge.astro");
+    const badgeVe = readSrc("packages/core/src/styles/tagBadge.css.ts");
     expect(badge).not.toContain("<style");
-    expect(badge).toContain('from "@/core/styles/tagBadge.css"');
+    expect(badge).toContain('from "../styles/tagBadge.css"');
     expect(badgeVe).toContain("tagSystemClass");
     expect(badgeVe).not.toMatch(/\.talent-tag(?![\w-])/);
   });
 });
 
 describe("three-edition Power CSS contract", () => {
-  const base = readSrc("src/core/layouts/Base.astro");
+  const base = readSrc("packages/core/src/layouts/Base.astro");
   const spheresEarlyBoot = readSrc("src/spheres/earlyBoot.ts");
   const spheresHeadStyle = readSrc(
     "src/spheres/components/SpheresHeadStyle.astro",
@@ -776,19 +796,19 @@ describe("unified tooltip contract", () => {
       "src/spheres/castingTraditions/TraditionBuilder.astro",
     );
     expect(builder).toContain(
-      'import InfoTooltip from "@/core/components/InfoTooltip.astro"',
+      'import InfoTooltip from "@spheres-wiki/core/components/InfoTooltip.astro"',
     );
     expect(builder).toContain('id="builder-catalog-backup-tip"');
     expect(builder).not.toContain("builder-catalog-info");
   });
 
   it("drives both .tag-wrapper[data-tt-name] and [data-tooltip] through #global-tag-tooltip with unified styling", () => {
-    const base = readSrc("src/core/layouts/Base.astro");
-    const client = readSrc("src/core/lib/globalTooltipClient.ts");
+    const base = readSrc("packages/core/src/layouts/Base.astro");
+    const client = readSrc("packages/core/src/lib/globalTooltipClient.ts");
     const css = readLayeredCss();
 
     expect(base).toContain(
-      'import { initGlobalTooltipRuntime } from "@/core/lib/globalTooltipClient"',
+      'import { initGlobalTooltipRuntime } from "../lib/globalTooltipClient"',
     );
     expect(base).toContain("initGlobalTooltipRuntime()");
     expect(client).toContain(".tag-wrapper[data-tt-name], [data-tooltip]");
@@ -812,7 +832,7 @@ describe("unified tooltip contract", () => {
 
 describe("collapsible EntryCard accessibility contract", () => {
   it("uses a stretched disclosure button so tag links and detail links stay real clickable <a> elements without nested interactive controls", () => {
-    const entryCard = readSrc("src/core/components/EntryCard.astro");
+    const entryCard = readSrc("packages/core/src/components/EntryCard.astro");
     const css = readLayeredCss();
 
     expect(entryCard).toContain("const showTitleLink = Boolean(href);");
@@ -852,7 +872,7 @@ describe("collapsible EntryCard accessibility contract", () => {
 
 describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () => {
   it("emits og:image, twitter summary_large_image, apple-touch-icon, and site fallback title", () => {
-    const base = readSrc("src/core/layouts/Base.astro");
+    const base = readSrc("packages/core/src/layouts/Base.astro");
     const siteConfig = readSrc("src/config/wiki.site.config.ts");
     const site = readSrc("src/config/site.ts");
     expect(base).toContain("title = wikiSiteConfig.title");
@@ -877,8 +897,8 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("sets accessible tablist/button/breadcrumb semantics", () => {
-    const tabs = readSrc("src/core/components/TabbedContent.astro");
-    const crumb = readSrc("src/core/components/Breadcrumb.astro");
+    const tabs = readSrc("packages/core/src/components/TabbedContent.astro");
+    const crumb = readSrc("packages/core/src/components/Breadcrumb.astro");
     expect(tabs).toContain('role="tablist" aria-label={tabListLabel}');
     expect(tabs).toContain('type="button"');
     expect(crumb).toContain('aria-current={isLast ? "page" : undefined}');
@@ -887,20 +907,20 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("isolates view-transition canvas background and keeps unlayered @media print last in styles/index.css", () => {
     const indexCss = readSrc("src/styles/index.css");
-    const printCss = readSrc("src/styles/print.css");
+    const printCss = readSrc("packages/core/src/styles/print.css");
     const css = readLayeredCss();
     expect(css).toMatch(
       /html,\s*::view-transition\s*\{\s*background-color:\s*var\(--clr-bg\);/,
     );
     expect(printCss).not.toContain("@layer ");
     expect(indexCss.trim().endsWith('@import "./print.css";')).toBe(true);
-    const lastPrint = css.lastIndexOf("@media print {");
+    const firstPrint = css.indexOf("@media print {");
     const lastMobile = css.lastIndexOf("@media (max-width: 360px)");
-    expect(lastPrint).toBeGreaterThan(lastMobile);
-    expect(css.slice(lastPrint)).toContain(
+    expect(firstPrint).toBeGreaterThan(lastMobile);
+    expect(css.slice(firstPrint)).toContain(
       ".entry-card--collapsible > .entry-card-body",
     );
-    expect(css.slice(lastPrint)).toContain("break-inside: avoid;");
+    expect(css.slice(firstPrint)).toContain("break-inside: avoid;");
   });
 
   it("wires opt-in Unverified Imports SEO, privacy, preferences, and zero-flash contracts", () => {
@@ -965,7 +985,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("unifies inline base ability cards with collapsible catalog EntryCards", () => {
-    const entryCard = readSrc("src/core/components/EntryCard.astro");
+    const entryCard = readSrc("packages/core/src/components/EntryCard.astro");
     const spherePage = readSrc("src/spheres/components/SpherePageShell.astro");
     const css = readLayeredCss();
     const spheresHeadStyle = readSrc(
@@ -1010,7 +1030,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
       '.entry-card--collapsible[data-open="true"] .entry-card-toggle:hover::after',
     );
 
-    const client = readSrc("src/core/lib/catalogHubClient.ts");
+    const client = readSrc("packages/core/src/lib/catalogHubClient.ts");
     expect(client).toContain("installSpherePageRuntime");
     expect(client).not.toContain("win[runtimeKey] = true");
   });
@@ -1049,7 +1069,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     const archetypeContent = readSrc(
       "src/pf1e/components/ArchetypeDetailContent.astro",
     );
-    const articlePage = readSrc("src/core/layouts/ArticlePage.astro");
+    const articlePage = readSrc("packages/core/src/layouts/ArticlePage.astro");
     const spheresArticlePage = readSrc(
       "src/spheres/layouts/SpheresArticlePage.astro",
     );
@@ -1071,7 +1091,9 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("keeps sequential top-level heading tags on preferences, theme builder, and sphere base abilities", () => {
     const prefs = readSrc("src/pages/preferences/index.astro");
-    const themeBuilder = readSrc("src/core/components/ThemeBuilder.astro");
+    const themeBuilder = readSrc(
+      "packages/core/src/components/ThemeBuilder.astro",
+    );
     const spherePage = readSrc("src/spheres/components/SpherePageShell.astro");
     const ctBuilder = readSrc(
       "src/spheres/castingTraditions/TraditionBuilder.astro",
@@ -1112,11 +1134,13 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("applies the Vanilla Extract browseHeadingClass on tag detail headings", () => {
     const tagDetailPage = readSrc("src/pages/tags/[tag].astro");
-    const tagDetailShell = readSrc("src/core/components/TagDetailShell.astro");
+    const tagDetailShell = readSrc(
+      "packages/core/src/components/TagDetailShell.astro",
+    );
 
     expect(tagDetailPage).toContain("<TagDetailShell");
     expect(tagDetailShell).toContain(
-      'import { browseHeadingClass } from "@/core/styles/browse.css";',
+      'import { browseHeadingClass } from "../styles/browse.css";',
     );
     expect(tagDetailShell).not.toContain('class="browse-heading"');
     expect(

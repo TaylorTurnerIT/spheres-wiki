@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
+import { scrollToAnchor } from "@spheres-wiki/core/lib/anchorScroll";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { scrollToAnchor } from "../../src/core/lib/anchorScroll";
 
 afterEach(() => {
   vi.unstubAllGlobals();

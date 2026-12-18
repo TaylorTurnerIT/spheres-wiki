@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   bindCollapseToggle,
   setCollapsibleState,
-} from "../../src/core/lib/collapseClient";
-import { setSidebarSemantics } from "../../src/core/lib/sidebarSemantics";
-import { createTocEngine } from "../../src/core/lib/tocEngine";
+} from "@spheres-wiki/core/lib/collapseClient";
+import { setSidebarSemantics } from "@spheres-wiki/core/lib/sidebarSemantics";
+import { createTocEngine } from "@spheres-wiki/core/lib/tocEngine";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   document.body.innerHTML = "";

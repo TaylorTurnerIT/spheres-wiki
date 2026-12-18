@@ -2,12 +2,11 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { registerSearchClientConfig } from "../../src/core/contracts/searchRegistry";
+import { registerSearchClientConfig } from "@spheres-wiki/core/contracts/searchRegistry";
 import {
   attachRecentJumpStrip,
   syncRecentJumpStrip,
-} from "../../src/core/lib/recentJumpStrip";
+} from "@spheres-wiki/core/lib/recentJumpStrip";
 import {
   addVisit,
   clearRecent,
@@ -27,7 +26,8 @@ import {
   togglePin,
   togglePinInStorage,
   writeRecentPages,
-} from "../../src/core/lib/recentPages";
+} from "@spheres-wiki/core/lib/recentPages";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../src/spheres/searchConfig";
 
 describe("recentPages persistence and slicing", () => {

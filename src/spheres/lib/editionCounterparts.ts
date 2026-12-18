@@ -10,7 +10,7 @@
  * "superseded by Polished": Polished mode hides it behind that rework.
  */
 
-import { systemIdKey } from "@/core/lib/systemKey";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import {
   archetypeFeatureDetailPath,
   classFeatureDetailPath,

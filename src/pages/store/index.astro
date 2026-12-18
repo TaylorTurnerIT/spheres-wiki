@@ -1,10 +1,10 @@
 ---
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
-import Breadcrumb from '@/core/components/Breadcrumb.astro';
-import BookCard from '@/core/components/BookCard.astro';
-import SectionHeading from '@/core/components/SectionHeading.astro';
-import StoreBar from '@/core/components/StoreBar.astro';
-import StoreCarousel from '@/core/components/StoreCarousel.astro';
+import Breadcrumb from '@spheres-wiki/core/components/Breadcrumb.astro';
+import BookCard from '@spheres-wiki/core/components/BookCard.astro';
+import SectionHeading from '@spheres-wiki/core/components/SectionHeading.astro';
+import StoreBar from '@spheres-wiki/core/components/StoreBar.astro';
+import StoreCarousel from '@spheres-wiki/core/components/StoreCarousel.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import {
   CORE_BOOK_SLUGS,
@@ -13,7 +13,7 @@ import {
   latestReleases,
   publisherSlug,
 } from '@/spheres/lib/bookCuration';
-import { url } from '@/core/lib/url';
+import { url } from '@spheres-wiki/core/lib/url';
 import type { BookMeta } from '@/spheres/types';
 
 const store = await resolveEntryStore();

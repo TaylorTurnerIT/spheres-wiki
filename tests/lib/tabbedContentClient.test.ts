@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   initializeTabbedContent,
   teardownTabbedContent,
-} from "../../src/core/lib/tabbedContentClient";
+} from "@spheres-wiki/core/lib/tabbedContentClient";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const flush = async () => {
   for (let i = 0; i < 10; i++) await Promise.resolve();

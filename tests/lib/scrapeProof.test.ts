@@ -1,14 +1,14 @@
 // @vitest-environment happy-dom
 
-import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   buildDeterministicScrapeProofId,
   decodeScrapeProofPayload,
   encodeScrapeProofPayload,
   formatNoScriptHint,
   serializeScrapeProofConfig,
-} from "@/core/lib/scrapeProof";
-import { initScrapeProofLinks } from "@/core/lib/scrapeProofClient";
+} from "@spheres-wiki/core/lib/scrapeProof";
+import { initScrapeProofLinks } from "@spheres-wiki/core/lib/scrapeProofClient";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 describe("ScrapeProof intent-hydrated links and serialization (#273, #275)", () => {
   let cleanup = () => {};

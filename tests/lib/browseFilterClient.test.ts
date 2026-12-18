@@ -1,6 +1,11 @@
 // @vitest-environment happy-dom
 
 import {
+  BROWSE_SSR_CAP,
+  type BrowseRow,
+  browseTailResponse,
+} from "@spheres-wiki/core/lib/browseRow";
+import {
   afterEach,
   beforeAll,
   beforeEach,
@@ -9,14 +14,9 @@ import {
   it,
   vi,
 } from "vitest";
-import {
-  BROWSE_SSR_CAP,
-  type BrowseRow,
-  browseTailResponse,
-} from "../../src/core/lib/browseRow";
 import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
 
-vi.mock("../../src/core/lib/tomSelectInit", () => ({
+vi.mock("@spheres-wiki/core/lib/tomSelectInit", () => ({
   createTomSelect: () => ({ destroy: vi.fn(), setValue: vi.fn() }),
 }));
 
@@ -28,7 +28,7 @@ let idleCallback: IdleRequestCallback = () => {};
 
 beforeAll(async () => {
   initSpheresClientEntryPolicy();
-  await import("../../src/core/lib/browseFilterClient");
+  await import("@spheres-wiki/core/lib/browseFilterClient");
 });
 
 beforeEach(() => {

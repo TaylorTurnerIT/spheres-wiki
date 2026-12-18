@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
-import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
+import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
 import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
 import { buildArticleEditionCounterparts } from "@/spheres/lib/articleRoutes";
 import { resolveEntryStore } from "@/spheres/entryStore";
@@ -9,7 +9,7 @@ import {
   hasEditionUi,
   supersededByPolishedChecker,
 } from "@/spheres/lib/editionCounterparts";
-import type { RenderedHeading } from "@/core/lib/articleToc";
+import type { RenderedHeading } from "@spheres-wiki/core/lib/articleToc";
 import type { ArticleEntry } from "@/spheres/types";
 
 type BuiltInArticleCollection = "__built-in__" | "ultimate-spheres-of-power";

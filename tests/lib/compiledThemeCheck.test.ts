@@ -1,7 +1,10 @@
+import { entryCardRecipe } from "@spheres-wiki/core/styles/entryCard.recipes.css";
+import {
+  coreColorVars,
+  themeVars,
+} from "@spheres-wiki/core/styles/themeContract.css";
 import { describe, expect, it } from "vitest";
 import { wikiThemeConfig } from "@/config/wiki.theme.config";
-import { entryCardRecipe } from "@/core/styles/entryCard.recipes.css";
-import { coreColorVars, themeVars } from "@/core/styles/themeContract.css";
 import { verifyCompiledThemeCss } from "../../scripts/lib/compiled-theme-check.mjs";
 
 function synthesizeCompiledCss(): string {

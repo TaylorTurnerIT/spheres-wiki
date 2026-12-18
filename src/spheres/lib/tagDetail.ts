@@ -1,4 +1,4 @@
-import type { BrowseOption, BrowseRow } from "@/core/lib/browseRow";
+import type { BrowseOption, BrowseRow } from "@spheres-wiki/core/lib/browseRow";
 import {
   buildCoreTagDetails,
   buildTagDetailTypeOptions,
@@ -6,7 +6,7 @@ import {
   type TagSphereLink,
   tagDetailColumns,
   tagDetailSystemOptions,
-} from "@/core/lib/tagDetail";
+} from "@spheres-wiki/core/lib/tagDetail";
 import { SPHERES_ENTRY_KINDS } from "@/spheres/entryKinds";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import {

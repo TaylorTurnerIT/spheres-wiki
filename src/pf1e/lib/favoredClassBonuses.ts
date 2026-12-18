@@ -14,16 +14,17 @@
  * the first bonus line. Later text outside a race heading must start with
  * "Note:" or "Wiki Note:".
  */
-import remarkGfm from "remark-gfm";
-import remarkParse from "remark-parse";
-import { unified } from "unified";
-import type { CoreBookMeta as BookMeta } from "@/core/contracts/entryPlugin";
+
+import type { CoreBookMeta as BookMeta } from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
-} from "@/core/contracts/entryPolicy";
-import { systemIdKey } from "@/core/lib/systemKey";
-import type { CoreArticleEntry as ArticleEntry } from "@/core/types";
+} from "@spheres-wiki/core/contracts/entryPolicy";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
+import type { CoreArticleEntry as ArticleEntry } from "@spheres-wiki/core/types";
+import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
 import type { Pf1eClassEntry as ClassEntry } from "@/pf1e/types";
 
 export const FCB_SECTION_ID = "favored-class-bonuses";

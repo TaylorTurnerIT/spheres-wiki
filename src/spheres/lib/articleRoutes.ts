@@ -1,5 +1,5 @@
-import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
-import { systemIdKey } from "@/core/lib/systemKey";
+import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import {
   buildEditionInfo,
   type EditionInfo,

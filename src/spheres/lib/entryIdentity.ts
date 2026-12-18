@@ -9,8 +9,8 @@ import {
   buildCoreIdentityCollisionReport,
   type CoreIdentityCollision,
   sourceBookInitials,
-} from "@/core/content/identity";
-import { contentEntryKey } from "@/core/lib/entryKey";
+} from "@spheres-wiki/core/content/identity";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
 import { canonicalSphereId } from "@/spheres/lib/canonicalSphereId";
 import type { PowerEdition } from "@/spheres/types";
 import { SPHERES_PLUGIN_REGISTRY } from "@/spheres/wikiPlugins";

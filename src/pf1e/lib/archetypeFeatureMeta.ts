@@ -1,5 +1,5 @@
-import { levelLabel } from "@/core/lib/levelLabel";
-import { systemIdKey } from "@/core/lib/systemKey";
+import { levelLabel } from "@spheres-wiki/core/lib/levelLabel";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import { classOverrideLabel } from "@/pf1e/lib/archetypeSwap";
 import { classFeatureDetailPath } from "@/pf1e/lib/classAttachments";
 import type {

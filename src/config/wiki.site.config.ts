@@ -1,4 +1,4 @@
-import { defineWikiSiteConfig } from "@/core/contracts/wikiConfig";
+import { defineWikiSiteConfig } from "@spheres-wiki/core/contracts/wikiConfig";
 import {
   HEADER_NAV,
   SITE_ORIGIN,

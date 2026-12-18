@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
 // The url helper reads import.meta.env.BASE_URL, which we must mock before importing.
-vi.mock("../../src/core/lib/url", async () => {
-  const actual = await vi.importActual<typeof import("../../src/core/lib/url")>(
-    "../../src/core/lib/url",
-  );
+vi.mock("@spheres-wiki/core/lib/url", async () => {
+  const actual = await vi.importActual<
+    typeof import("@spheres-wiki/core/lib/url")
+  >("../../packages/core/src/lib/url");
   return actual;
 });
 

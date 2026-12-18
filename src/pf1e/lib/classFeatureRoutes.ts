@@ -1,15 +1,15 @@
 import type {
   CoreBookMeta as BookMeta,
   CoreTagEntry as TagEntry,
-} from "@/core/contracts/entryPlugin";
-import type { EntryPolicy } from "@/core/contracts/entryPolicy";
-import { contentEntryKey } from "@/core/lib/entryKey";
-import { levelLabel } from "@/core/lib/levelLabel";
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import type { EntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
+import { levelLabel } from "@spheres-wiki/core/lib/levelLabel";
 import {
   buildSystemIdIndex,
   getSystemPaths,
   systemIdKey,
-} from "@/core/lib/systems";
+} from "@spheres-wiki/core/lib/systems";
 import {
   buildArchetypeFeatureEntryLists,
   buildArchetypeFeatureMetadata,

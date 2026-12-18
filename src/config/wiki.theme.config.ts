@@ -1,4 +1,4 @@
-import { defineWikiThemeConfig } from "@/core/contracts/wikiConfig";
+import { defineWikiThemeConfig } from "@spheres-wiki/core/contracts/wikiConfig";
 import {
   CUSTOM_THEME_STORAGE_KEY,
   DARK_THEMES,

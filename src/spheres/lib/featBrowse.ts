@@ -10,16 +10,17 @@
  * The row contract and the helpers that every catalog shares live in
  * `browseRow.ts`.
  */
-import { SYSTEMS } from "@/config/site";
+
 import {
   type BrowseOption,
   type BrowseRow,
   bodyToSearchText,
   sortOptionsByPriority,
   stripMarkdownInline,
-} from "@/core/lib/browseRow";
-import { systemCssKey, systemIdKey } from "@/core/lib/systems";
-import { url } from "@/core/lib/url";
+} from "@spheres-wiki/core/lib/browseRow";
+import { systemCssKey, systemIdKey } from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
+import { SYSTEMS } from "@/config/site";
 import {
   getCanonicalFeatCategory,
   getFeatUrl,
@@ -45,7 +46,7 @@ export {
   browseSystemOptions as featSystemOptions,
   browseTagOptions as featTagOptions,
   stripMarkdownInline,
-} from "@/core/lib/browseRow";
+} from "@spheres-wiki/core/lib/browseRow";
 
 interface FeatBrowseRow extends Omit<BrowseRow, "detail"> {
   sphere: string;

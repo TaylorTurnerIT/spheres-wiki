@@ -2,8 +2,9 @@
  * Home page directory model: the column-4 Indexes card, the Wiki & Community
  * card, and the Rules & Articles topic entry points into `/pages/`.
  */
+
+import { systemCssKey } from "@spheres-wiki/core/lib/systems";
 import { SYSTEMS } from "@/config/site";
-import { systemCssKey } from "@/core/lib/systems";
 import { buildPagesIndex, type PageTopicId } from "@/spheres/lib/pagesIndex";
 
 export type HomeLinkIcon =

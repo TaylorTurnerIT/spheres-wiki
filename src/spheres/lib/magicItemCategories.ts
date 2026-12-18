@@ -3,7 +3,7 @@
  * their rules articles, and their Ultimate or Original counterparts.
  */
 
-import { systemIdKey } from "@/core/lib/systemKey";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import { getArticleHref } from "@/spheres/lib/articleRoutes";
 import {
   buildEditionInfo,

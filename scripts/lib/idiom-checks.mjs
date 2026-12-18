@@ -10,16 +10,20 @@ import path from "node:path";
 import { checkLayerBoundaries } from "./layer-boundaries.mjs";
 
 const DEFAULT_ENTRY_CARD_ALLOWLIST = new Set([
-  "src/core/components/EntryCard.astro",
+  "packages/core/src/components/EntryCard.astro",
   "src/pages/search/index.astro",
-  "src/core/lib/searchClient.ts",
-  "src/styles/components/entry-cards.css",
+  "packages/core/src/lib/searchClient.ts",
+  "packages/core/src/styles/components/entry-cards.css",
   "src/styles/components/sphere-page.css",
+  "packages/core/src/styles/overrides.css",
   "src/styles/overrides.css",
+  "packages/core/src/styles/print.css",
   "src/styles/print.css",
 ]);
 
-const DEFAULT_TOM_SELECT_ALLOWLIST = new Set(["src/core/lib/tomSelectInit.ts"]);
+const DEFAULT_TOM_SELECT_ALLOWLIST = new Set([
+  "packages/core/src/lib/tomSelectInit.ts",
+]);
 
 const DEFAULT_SPHERE_ARTWORK_ALLOWLIST = new Set([
   "src/spheres/lib/sphereIconAssets.ts",
@@ -108,7 +112,7 @@ function checkComponentIdioms(rootDir, scopes, opts, failures) {
 
   pushGroup(
     failures,
-    "V53: inline champions→champ cssKey ternary — use systemCssKey() from src/core/lib/systems.ts:",
+    "V53: inline champions→champ cssKey ternary — use systemCssKey() from packages/core/src/lib/systems.ts:",
     findMatches(
       rootDir,
       pageAndComponentFiles,
@@ -124,7 +128,7 @@ function checkComponentIdioms(rootDir, scopes, opts, failures) {
 
   pushGroup(
     failures,
-    "SPEC §5: bare `new TomSelect(` — construct dropdowns via createTomSelect() from src/core/lib/tomSelectInit.ts:",
+    "SPEC §5: bare `new TomSelect(` — construct dropdowns via createTomSelect() from packages/core/src/lib/tomSelectInit.ts:",
     findMatches(
       rootDir,
       srcFiles,
@@ -153,7 +157,9 @@ function checkComponentIdioms(rootDir, scopes, opts, failures) {
     ),
   );
 
-  const mobileTocHome = new Set(["src/core/components/MobileToc.astro"]);
+  const mobileTocHome = new Set([
+    "packages/core/src/components/MobileToc.astro",
+  ]);
   pushGroup(
     failures,
     "V49: inline mobile outline markup — use MobileToc.astro:",
@@ -218,13 +224,13 @@ function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
   );
 
   const coreAndPf1eFiles = srcFiles.filter((f) =>
-    /^src\/(?:core|pf1e)\//.test(
+    /^(?:packages\/core\/src|src\/(?:core|pf1e))\//.test(
       path.relative(rootDir, f).replaceAll(path.sep, "/"),
     ),
   );
   pushGroup(
     failures,
-    "Partner-wiki isolation: site-specific brand/publisher strings are forbidden inside src/core/ and src/pf1e/ — inject via WikiSiteConfig / WikiThemeConfig:",
+    "Partner-wiki isolation: site-specific brand/publisher strings are forbidden inside packages/core/ and src/pf1e/ — inject via WikiSiteConfig / WikiThemeConfig:",
     findMatches(rootDir, coreAndPf1eFiles, opts.siteBrandPattern),
   );
 
@@ -259,11 +265,14 @@ export function runCoreIdiomChecks(rootDir, options = {}) {
     siteBrandPattern: options.siteBrandPattern ?? DEFAULT_SITE_BRAND_PATTERN,
   };
 
-  const srcFiles = listSourceFiles(path.join(rootDir, "src"));
+  const srcFiles = [
+    ...listSourceFiles(path.join(rootDir, "packages/core/src")),
+    ...listSourceFiles(path.join(rootDir, "src")),
+  ];
   const scopes = {
     srcFiles,
     pageAndComponentFiles: srcFiles.filter((f) =>
-      /src\/(?:pages|(?:core|pf1e|spheres)\/(?:components|layouts))\//.test(
+      /^(?:packages\/core\/src\/(?:components|layouts)|src\/(?:pages|(?:core|pf1e|spheres)\/(?:components|layouts)))\//.test(
         path.relative(rootDir, f).replaceAll(path.sep, "/"),
       ),
     ),

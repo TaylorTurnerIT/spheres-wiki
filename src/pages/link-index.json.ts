@@ -1,6 +1,6 @@
+import { buildExternalLinkIndexManifest } from "@spheres-wiki/core/contracts/entryPlugin";
 import type { APIRoute } from "astro";
 import { SITE_ORIGIN } from "@/config/site";
-import { buildExternalLinkIndexManifest } from "@/core/contracts/entryPlugin";
 import { resolveEntryStore } from "@/spheres/entryStore";
 
 /**

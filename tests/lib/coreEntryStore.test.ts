@@ -1,19 +1,19 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
-import { z } from "zod";
-import { createEntryLinkIndex } from "@/core/content/entryLinkIndex";
-import { buildCoreEntryStore } from "@/core/content/entryStore";
+import { createEntryLinkIndex } from "@spheres-wiki/core/content/entryLinkIndex";
+import { buildCoreEntryStore } from "@spheres-wiki/core/content/entryStore";
 import {
   composeWikiPlugins,
   inferEntryFromPath,
-} from "@/core/content/pluginRegistry";
+} from "@spheres-wiki/core/content/pluginRegistry";
 import {
   createCoreBaseFields,
   type WikiPlugin,
-} from "@/core/contracts/entryPlugin";
-import { createCorePlugin } from "@/core/plugins/corePlugin";
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import { createCorePlugin } from "@spheres-wiki/core/plugins/corePlugin";
+import { afterEach, describe, expect, it } from "vitest";
+import { z } from "zod";
 import { buildSpheresEntryStore } from "@/spheres/entryStore";
 
 const tempDirs: string[] = [];

@@ -1,10 +1,10 @@
-import type { BrowseRow } from "@/core/lib/browseRow";
+import type { BrowseRow } from "@spheres-wiki/core/lib/browseRow";
 import {
   buildCoreTagBrowseRows,
   TAG_BROWSE_COLUMNS,
   tagCategoryOptions,
   tagSystemOptions,
-} from "@/core/lib/tagBrowse";
+} from "@spheres-wiki/core/lib/tagBrowse";
 import { SPHERES_ENTRY_KINDS } from "@/spheres/entryKinds";
 import type { SpheresEntryStore } from "@/spheres/entryStore";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";

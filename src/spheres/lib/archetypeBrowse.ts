@@ -2,20 +2,21 @@
  * Archetype browse manifest builder: the rows, filter options, and lazy
  * description text behind `/archetypes/`.
  */
-import { SYSTEMS } from "@/config/site";
+
 import {
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   bodyToSearchText,
-} from "@/core/lib/browseRow";
-import { resolveEntrySummary } from "@/core/lib/entrySummary";
+} from "@spheres-wiki/core/lib/browseRow";
+import { resolveEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
 import {
   buildSystemIdIndex,
   systemCssKey,
   systemIdKey,
-} from "@/core/lib/systems";
-import { url } from "@/core/lib/url";
+} from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
+import { SYSTEMS } from "@/config/site";
 import { archetypeDetailPath } from "@/pf1e/lib/classAttachments";
 import { classifyEntryProvenance } from "@/spheres/lib/contentPreferences";
 import {
@@ -30,7 +31,7 @@ import type {
   SphereEntry,
 } from "@/spheres/types";
 
-export { browseSystemOptions as archetypeSystemOptions } from "@/core/lib/browseRow";
+export { browseSystemOptions as archetypeSystemOptions } from "@spheres-wiki/core/lib/browseRow";
 
 export const ARCHETYPE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   {

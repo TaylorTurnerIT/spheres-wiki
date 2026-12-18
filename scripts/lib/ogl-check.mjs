@@ -9,11 +9,11 @@ import { findMissingOglBooks } from "../../src/pf1e/lib/ogl.ts";
  * or an explicit entry in `legal.md` Section 15.
  *
  * @public
- * @param {ReadonlyMap<string, import("../../src/core/contracts/entryPlugin.ts").CoreBookMeta>} bookMetaMap
+ * @param {ReadonlyMap<string, import("@spheres-wiki/core/contracts/entryPlugin.ts").CoreBookMeta>} bookMetaMap
  * @param {string} legalMd
  * @param {Set<string>} liveSlugs
  * @param {import("../../src/pf1e/lib/ogl.ts").OglOptions} [options]
- * @returns {{ passed: boolean; missingBooks: import("../../src/core/contracts/entryPlugin.ts").CoreBookMeta[]; errors: string[] }}
+ * @returns {{ passed: boolean; missingBooks: import("@spheres-wiki/core/contracts/entryPlugin.ts").CoreBookMeta[]; errors: string[] }}
  */
 export function verifyOglCompliance(bookMetaMap, legalMd, liveSlugs, options) {
   const missingBooks = findMissingOglBooks(

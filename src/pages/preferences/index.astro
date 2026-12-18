@@ -1,17 +1,17 @@
 ---
 import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
-import Breadcrumb from "@/core/components/Breadcrumb.astro";
-import InfoTooltip from "@/core/components/InfoTooltip.astro";
-import TabbedContent from "@/core/components/TabbedContent.astro";
-import ThemeBuilder from "@/core/components/ThemeBuilder.astro";
-import ThemePresetPicker from "@/core/components/ThemePresetPicker.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import InfoTooltip from "@spheres-wiki/core/components/InfoTooltip.astro";
+import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro";
+import ThemeBuilder from "@spheres-wiki/core/components/ThemeBuilder.astro";
+import ThemePresetPicker from "@spheres-wiki/core/components/ThemePresetPicker.astro";
 import {
   groupByPublisher,
   isVisiblePublisherBook,
   publisherSlug,
 } from "@/spheres/lib/bookCuration";
 import { resolveEntryStore } from "@/spheres/entryStore";
-import { url } from "@/core/lib/url";
+import { url } from "@spheres-wiki/core/lib/url";
 
 const store = await resolveEntryStore();
 const bookMetaMap = store.books;
@@ -252,7 +252,7 @@ const tabs = [
 
 <script>
   import "@/spheres/lib/preferencesPageClient";
-  import "@/core/theme/themeBuilderClient";
+  import "@spheres-wiki/core/theme/themeBuilderClient";
 </script>
 
 <style>

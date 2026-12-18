@@ -1,0 +1,237 @@
+---
+/**
+ * BrowseControls — generalized catalog control bar.
+ *
+ * Renders the dynamic browse heading, a prominently centered search input, and
+ * one filter row (system / category / tags). Column sorting lives on the table
+ * headers and the description-match toggle lives beside the A–Z strip in
+ * `BrowseTable.astro`. Entry-type-agnostic: the noun ("Feats"),
+ * placeholder, and the option lists are all props, so talent/archetype/tag
+ * browse pages can reuse it unchanged.
+ *
+ * The `<select>` options are server-rendered so the controls degrade to native
+ * selects without JS; the shared client module (`browseFilterClient.ts`)
+ * enhances them via `createTomSelect()` on `astro:page-load` (SPEC §5, V25).
+ */
+import { url } from "../lib/url";
+import {
+  browseControlsClass,
+  browseFilterLabelClass,
+  browseHeadingClass,
+  browseSearchbarClass,
+  browseSearchIconClass,
+  browseSearchInputClass,
+  browseSearchInputWrapClass,
+} from "../styles/browse.css";
+
+type Option = { value: string; text: string };
+
+interface Props {
+  /** Plural noun for the heading, e.g. "Feats" → "Browse All Feats". */
+  noun: string;
+  /** Use "h1" when the browse heading is the page's only title. */
+  headingTag?: "h1" | "h2";
+  searchPlaceholder: string;
+  systemOptions: Option[];
+  systemPlaceholder?: string;
+  categoryOptions: Option[];
+  categoryLabel?: string;
+  categoryPlaceholder?: string;
+  tagOptions: Option[];
+  tagLabel?: string;
+  tagPlaceholder?: string;
+  /** Optional legacy hash parsing mode on `[data-browse-root]` (e.g. `"pages"`). */
+  hashMode?: string;
+  /** Shared id prefix; ties the controls to the table + client module. */
+  idPrefix?: string;
+  /** Root-relative JSON of the rows past the server-rendered cap. */
+  tailUrl?: string;
+  /** Defer tail loading until scroll/filter/sort/letter-jump (large catalogs). */
+  deferTail?: boolean;
+  /** Root-relative JSON of the description search text. */
+  searchTextUrl?: string;
+}
+
+const {
+  noun,
+  headingTag = "h2",
+  searchPlaceholder,
+  systemOptions,
+  systemPlaceholder = "Any system…",
+  categoryOptions,
+  categoryLabel = "Category",
+  categoryPlaceholder = "All categories…",
+  tagOptions,
+  tagLabel = "Tags",
+  tagPlaceholder = "Any tags…",
+  hashMode,
+  idPrefix = "browse",
+  tailUrl,
+  deferTail = false,
+  searchTextUrl,
+} = Astro.props;
+const Heading = headingTag;
+
+const system = Astro.url.searchParams.get("system") ?? "";
+const systemText = systemOptions.find((o) => o.value === system)?.text ?? systemPlaceholder;
+
+const category = Astro.url.searchParams.get("category") ?? "";
+const categoryText = categoryOptions.find((o) => o.value === category)?.text ?? categoryPlaceholder;
+
+const tagsParam = Astro.url.searchParams.get("tags") ?? "";
+const activeTagValues = tagsParam
+  ? tagsParam
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean)
+  : [];
+const activeTagSet = new Set(activeTagValues);
+const activeTagPills = activeTagValues.map((value) => ({
+  value,
+  text: tagOptions.find((o) => o.value === value)?.text ?? value,
+}));
+const tagInputPlaceholder = activeTagPills.length > 0 ? "" : tagPlaceholder;
+
+const singleFilters = [
+  systemOptions.length > 0
+    ? {
+        key: "system",
+        label: "System",
+        groupId: undefined as string | undefined,
+        value: system,
+        displayText: systemText,
+        inputPlaceholder: system ? "" : systemPlaceholder,
+        selectPlaceholder: systemPlaceholder,
+        options: systemOptions,
+      }
+    : null,
+  categoryOptions.length > 0
+    ? {
+        key: "category",
+        label: categoryLabel,
+        groupId: `${idPrefix}-category-group`,
+        value: category,
+        displayText: categoryText,
+        inputPlaceholder: category ? "" : categoryPlaceholder,
+        selectPlaceholder: categoryPlaceholder,
+        options: categoryOptions,
+      }
+    : null,
+].filter((f): f is NonNullable<typeof f> => f !== null);
+const hasTagFilter = tagOptions.length > 0;
+const searchLabel = `Search ${noun.toLowerCase()}`;
+---
+
+<div
+  class={`browse-controls ${browseControlsClass}`}
+  data-browse-root={idPrefix}
+  data-browse-noun={noun}
+  data-hash-mode={hashMode || undefined}
+  data-tail-url={tailUrl ? url(tailUrl) : undefined}
+  data-tail-defer={deferTail ? "true" : undefined}
+  data-search-text-url={searchTextUrl ? url(searchTextUrl) : undefined}
+>
+  <slot name="heading">
+    <Heading
+      class={`browse-heading ${browseHeadingClass}`}
+      id={`${idPrefix}-heading`}
+      data-browse-noun={noun}
+      aria-live="polite"
+    >
+      Browse All {noun}
+    </Heading>
+  </slot>
+  <slot name="intro" />
+
+  <div class={`browse-searchbar ${browseSearchbarClass}`}>
+    <div class={`browse-search-input-wrap ${browseSearchInputWrapClass}`}>
+      <svg aria-hidden="true" class={`browse-search-icon ${browseSearchIconClass}`} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M13 13l3.5 3.5"></path></svg>
+      <input
+        id={`${idPrefix}-search`}
+        type="search"
+        class={`browse-search-input ${browseSearchInputClass}`}
+        placeholder={searchPlaceholder}
+        autocomplete="off"
+        aria-label={searchLabel}
+      />
+    </div>
+  </div>
+
+  {(singleFilters.length > 0 || hasTagFilter) && (
+    <div class="browse-filters" id={`${idPrefix}-filters`}>
+      {singleFilters.map((filter) => (
+        <div class="browse-filter-group" id={filter.groupId}>
+          <label for={`${idPrefix}-${filter.key}`} class={`browse-filter-label ${browseFilterLabelClass}`}>{filter.label}</label>
+          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id={`${idPrefix}-${filter.key}-placeholder`}>
+            <div class="ts-control">
+              {filter.value && <div class="item">{filter.displayText}</div>}
+              <input type="text" autocomplete="off" placeholder={filter.inputPlaceholder} readonly />
+            </div>
+          </div>
+          <select id={`${idPrefix}-${filter.key}`} class="ts-hidden-select" data-placeholder={filter.selectPlaceholder} autocomplete="off">
+            {filter.options.map((o) => <option value={o.value} selected={o.value === filter.value}>{o.text}</option>)}
+          </select>
+        </div>
+      ))}
+      {hasTagFilter && (
+        <div class="browse-filter-group browse-filter-group-tags" id={`${idPrefix}-tag-group`}>
+          <label for={`${idPrefix}-tags`} class={`browse-filter-label ${browseFilterLabelClass}`}>{tagLabel}</label>
+          <div class="ts-wrapper multi plugin-remove_button ts-placeholder-wrapper" id={`${idPrefix}-tags-placeholder`}>
+            <div class="ts-control">
+              {activeTagPills.map((pill) => (
+                <div class="item" data-value={pill.value}>
+                  {pill.text}
+                  <span class="remove" aria-hidden="true">×</span>
+                </div>
+              ))}
+              <input type="text" autocomplete="off" placeholder={tagInputPlaceholder} readonly />
+            </div>
+          </div>
+          <select id={`${idPrefix}-tags`} class="ts-hidden-select" data-placeholder={tagPlaceholder} multiple autocomplete="off">
+            {tagOptions.map((o) => <option value={o.value} selected={activeTagSet.has(o.value)}>{o.text}</option>)}
+          </select>
+        </div>
+      )}
+    </div>
+  )}
+</div>
+
+<style is:global>
+  @layer components {
+  /* Filter row — mirrors the /search/ TomSelect styling idiom. */
+  .browse-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .browse-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .browse-filter-group .ts-wrapper {
+    width: 180px;
+    position: relative;
+  }
+  .browse-filter-group-tags .ts-wrapper {
+    width: 220px;
+  }
+
+  @media (max-width: 768px) {
+    .browse-filters {
+      justify-content: flex-start;
+    }
+    .browse-filter-group .ts-wrapper,
+    .browse-filter-group-tags .ts-wrapper {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+    }
+    .browse-filter-group {
+      width: 100%;
+    }
+  }
+  }
+</style>

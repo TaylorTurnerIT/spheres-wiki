@@ -1,8 +1,9 @@
 // Build-time `EntryKindDescriptor[]` registry for Spheres Wiki.
 // Drives searchManifest, tagBrowse, and tagDetail from a single source of truth.
+
+import type { EntryKindDescriptor } from "@spheres-wiki/core/contracts/searchRegistry";
+import { url } from "@spheres-wiki/core/lib/url";
 import { SYSTEMS } from "@/config/site";
-import type { EntryKindDescriptor } from "@/core/contracts/searchRegistry";
-import { url } from "@/core/lib/url";
 import {
   archetypeDetailPath,
   classTraitDetailPath,

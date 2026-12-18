@@ -1,5 +1,16 @@
 // @vitest-environment happy-dom
 
+import { registerSearchClientConfig } from "@spheres-wiki/core/contracts/searchRegistry";
+import {
+  attachGlobalSearchShortcut,
+  attachHomeTypeToSearch,
+  attachQuickSearch,
+} from "@spheres-wiki/core/lib/quickSearch";
+import {
+  RECENT_PAGES_STORAGE_KEY,
+  readRecentPages,
+  recordVisitInStorage,
+} from "@spheres-wiki/core/lib/recentPages";
 import {
   afterEach,
   beforeAll,
@@ -9,17 +20,6 @@ import {
   it,
   vi,
 } from "vitest";
-import { registerSearchClientConfig } from "../../src/core/contracts/searchRegistry";
-import {
-  attachGlobalSearchShortcut,
-  attachHomeTypeToSearch,
-  attachQuickSearch,
-} from "../../src/core/lib/quickSearch";
-import {
-  RECENT_PAGES_STORAGE_KEY,
-  readRecentPages,
-  recordVisitInStorage,
-} from "../../src/core/lib/recentPages";
 import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
 import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../src/spheres/searchConfig";
 
@@ -504,7 +504,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
   it("shows a Searching… row while the search manifest is still fetching", async () => {
     vi.resetModules();
     const { attachQuickSearch: attachFreshQuickSearch } = await import(
-      "../../src/core/lib/quickSearch"
+      "../../packages/core/src/lib/quickSearch"
     );
     let resolveManifest: (v: unknown) => void = () => {};
     vi.stubGlobal(
@@ -554,7 +554,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
   it("syncs aria-activedescendant, clears selection on close/focusout, and reports unavailable errors", async () => {
     vi.resetModules();
     const { attachQuickSearch: attachFreshQuickSearch } = await import(
-      "../../src/core/lib/quickSearch"
+      "../../packages/core/src/lib/quickSearch"
     );
 
     vi.stubGlobal(
@@ -634,7 +634,7 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
   it("fetches quick-manifest.json and lazily renders sphere icons and class thumbnails without DOM icon templates", async () => {
     vi.resetModules();
     const { attachQuickSearch: attachFreshQuickSearch } = await import(
-      "../../src/core/lib/quickSearch"
+      "../../packages/core/src/lib/quickSearch"
     );
 
     const fetchMock = vi.fn().mockResolvedValue({

@@ -1,17 +1,17 @@
 ---
-import EntryCard from "@/core/components/EntryCard.astro";
+import EntryCard from "@spheres-wiki/core/components/EntryCard.astro";
 import type {
   CoreBookMeta as BookMeta,
   CoreTagEntry as TagEntry,
-} from "@/core/contracts/entryPlugin";
+} from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
-} from "@/core/contracts/entryPolicy";
-import { compactProvenance } from "@/core/lib/preferencesUi";
-import { systemIdKey } from "@/core/lib/systemKey";
-import { buildCoreOrderedTagIds } from "@/core/lib/tags";
-import { url } from "@/core/lib/url";
+} from "@spheres-wiki/core/contracts/entryPolicy";
+import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
+import { buildCoreOrderedTagIds } from "@spheres-wiki/core/lib/tags";
+import { url } from "@spheres-wiki/core/lib/url";
 import { classTraitDetailPath } from "@/pf1e/lib/classAttachments";
 import type { Pf1eClassTraitEntry as ClassTraitEntry } from "@/pf1e/types";
 

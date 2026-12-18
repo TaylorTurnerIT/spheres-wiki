@@ -1,4 +1,3 @@
-import { describe, expect, it } from "vitest";
 import {
   type BrowseRowData,
   type BrowseState,
@@ -20,7 +19,8 @@ import {
   rowPassesFilters,
   rowPassesQuery,
   serializeBrowseParams,
-} from "../../src/core/lib/browseFilter";
+} from "@spheres-wiki/core/lib/browseFilter";
+import { describe, expect, it } from "vitest";
 
 const row: BrowseRowData = {
   name: "counterspell ability",

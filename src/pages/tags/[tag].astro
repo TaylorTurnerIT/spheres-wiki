@@ -1,12 +1,12 @@
 ---
 import { render } from "astro:content";
-import TagDetailShell from "@/core/components/TagDetailShell.astro";
+import TagDetailShell from "@spheres-wiki/core/components/TagDetailShell.astro";
 import {
   BROWSE_SSR_CAP,
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
-} from "@/core/lib/browseRow";
+} from "@spheres-wiki/core/lib/browseRow";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import { renderMarkdownFragment } from "@/spheres/lib/renderBody";

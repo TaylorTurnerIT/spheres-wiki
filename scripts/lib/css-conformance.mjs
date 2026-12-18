@@ -37,20 +37,21 @@ const MIN_FONT_SIZE_PX = 12;
 const ROOT_FONT_PX = 16;
 
 const DEFAULT_TOKEN_FILES = new Set([
+  "packages/core/src/styles/tokens.css",
   "src/styles/tokens.css",
   "src/spheres/styles/themes.css.ts",
 ]);
 
 const DEFAULT_GLOBAL_PIERCING_ALLOWLIST = new Set([
-  "src/core/components/EntryCard.astro",
-  "src/core/components/EntryDetailPage.astro",
-  "src/core/components/InfoTooltip.astro",
-  "src/core/components/TabbedContent.astro",
-  "src/core/components/TableOfContents.astro",
-  "src/core/components/ArticleTOC.astro",
-  "src/core/components/ArticleTocNode.astro",
-  "src/core/components/BookCard.astro",
-  "src/core/components/ThemeBuilder.astro",
+  "packages/core/src/components/EntryCard.astro",
+  "packages/core/src/components/EntryDetailPage.astro",
+  "packages/core/src/components/InfoTooltip.astro",
+  "packages/core/src/components/TabbedContent.astro",
+  "packages/core/src/components/TableOfContents.astro",
+  "packages/core/src/components/ArticleTOC.astro",
+  "packages/core/src/components/ArticleTocNode.astro",
+  "packages/core/src/components/BookCard.astro",
+  "packages/core/src/components/ThemeBuilder.astro",
   "src/pf1e/components/ArchetypeSwapper.astro",
   "src/pf1e/components/ClassFeatureBlock.astro",
   "src/pf1e/components/ClassProgressionTable.astro",
@@ -627,11 +628,17 @@ function collectCssTargetFiles(rootDir) {
         walk(full);
       } else if (entry.name.endsWith(".astro") || entry.name.endsWith(".css")) {
         const rel = path.relative(rootDir, full).replaceAll(path.sep, "/");
-        if (rel === "src/styles/fonts.css") continue;
+        if (
+          rel === "packages/core/src/styles/fonts.css" ||
+          rel === "src/styles/fonts.css"
+        ) {
+          continue;
+        }
         results.push({ full, rel });
       }
     }
   };
+  walk(path.join(rootDir, "packages/core/src"));
   walk(path.join(rootDir, "src"));
   return results.sort((a, b) => a.rel.localeCompare(b.rel));
 }
@@ -675,7 +682,11 @@ export function scanCssConformance(rootDir, opts = {}) {
 }
 
 function isStylesheetAggregateFile(file) {
-  return file.startsWith("src/styles/") || file.startsWith("src/core/styles/");
+  return (
+    file.startsWith("src/styles/") ||
+    file.startsWith("src/core/styles/") ||
+    file.startsWith("packages/core/src/styles/")
+  );
 }
 
 /**

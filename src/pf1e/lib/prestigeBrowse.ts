@@ -2,25 +2,25 @@
  * Prestige class browse manifest builder for `/prestige-classes/`.
  */
 import { wikiSiteConfig } from "virtual:wiki-config/site";
-import type { CoreBookMeta as BookMeta } from "@/core/contracts/entryPlugin";
+import type { CoreBookMeta as BookMeta } from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
-} from "@/core/contracts/entryPolicy";
+} from "@spheres-wiki/core/contracts/entryPolicy";
 import {
   type BrowseColumn,
   type BrowseOption,
   type BrowseRow,
   browseCategoryOptions,
-} from "@/core/lib/browseRow";
-import { contentEntryKey } from "@/core/lib/entryKey";
-import { resolveEntrySummary } from "@/core/lib/entrySummary";
-import { systemCssKey } from "@/core/lib/systems";
-import { url } from "@/core/lib/url";
+} from "@spheres-wiki/core/lib/browseRow";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
+import { resolveEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
+import { systemCssKey } from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
 import { isPrestigeClass } from "@/pf1e/lib/classProgression";
 import type { Pf1eClassEntry as ClassEntry } from "@/pf1e/types";
 
-export { browseSystemOptions as prestigeSystemOptions } from "@/core/lib/browseRow";
+export { browseSystemOptions as prestigeSystemOptions } from "@spheres-wiki/core/lib/browseRow";
 
 export const PRESTIGE_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   {

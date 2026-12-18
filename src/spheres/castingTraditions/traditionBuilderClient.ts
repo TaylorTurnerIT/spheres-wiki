@@ -1,8 +1,8 @@
 // Ruleset-agnostic client controller for `TraditionBuilder.astro`.
 // Zero dependencies on `@/pf1e/`, `@/config/`, or site-specific preference stores.
 
-import { getClientEntryPolicy } from "@/core/contracts/entryPolicy";
-import { escapeHtml } from "@/core/lib/html";
+import { getClientEntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
+import { escapeHtml } from "@spheres-wiki/core/lib/html";
 import {
   addDrawbackIdToSelection,
   type BuilderStore,

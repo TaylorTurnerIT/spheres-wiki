@@ -1,11 +1,11 @@
-import type { CoreBookMeta as BookMeta } from "@/core/contracts/entryPlugin";
+import type { CoreBookMeta as BookMeta } from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
-} from "@/core/contracts/entryPolicy";
-import { compareByLevel } from "@/core/lib/levelLabel";
-import { compactProvenance } from "@/core/lib/preferencesUi";
-import { systemIdKey } from "@/core/lib/systemKey";
+} from "@spheres-wiki/core/contracts/entryPolicy";
+import { compareByLevel } from "@spheres-wiki/core/lib/levelLabel";
+import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import type {
   Pf1eArchetypeEntry as ArchetypeEntry,
   Pf1eArchetypeFeatureEntry as ArchetypeFeatureEntry,

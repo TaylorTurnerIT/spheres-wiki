@@ -2,6 +2,18 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import {
+  applyThemeToDocument,
+  type CustomThemeRecord,
+  clearCustomTheme,
+  parseCustomTheme,
+  readSavedCustomTheme,
+  readSavedThemePreference,
+  resolveThemeMode,
+  sanitizeHex,
+  saveCustomTheme,
+  saveThemePreference,
+} from "@spheres-wiki/core/theme/themeRuntime";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   CUSTOM_THEME_STORAGE_KEY,
@@ -14,18 +26,6 @@ import {
   THEME_STORAGE_KEY,
   THEME_TOKEN_KEYS,
 } from "@/config/themes";
-import {
-  applyThemeToDocument,
-  type CustomThemeRecord,
-  clearCustomTheme,
-  parseCustomTheme,
-  readSavedCustomTheme,
-  readSavedThemePreference,
-  resolveThemeMode,
-  sanitizeHex,
-  saveCustomTheme,
-  saveThemePreference,
-} from "@/core/theme/themeRuntime";
 
 function makeValidCustomTheme(
   overrides: Partial<CustomThemeRecord> = {},
@@ -211,7 +211,7 @@ describe("themeRuntime", () => {
 
   it("migrates legacy Dark Night variant preferences in Base.astro inline script", () => {
     const baseAstro = readFileSync(
-      path.resolve(process.cwd(), "src/core/layouts/Base.astro"),
+      path.resolve(process.cwd(), "packages/core/src/layouts/Base.astro"),
       "utf8",
     );
     expect(baseAstro).toContain("wikiThemeConfig.legacyAliases");

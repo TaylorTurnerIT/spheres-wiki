@@ -8,15 +8,15 @@ import {
   type BrowseOption,
   type BrowseRow,
   browseCategoryOptions,
-} from "@/core/lib/browseRow";
-import { resolveEntrySummary } from "@/core/lib/entrySummary";
-import { systemIdKey } from "@/core/lib/systems";
-import { url } from "@/core/lib/url";
+} from "@spheres-wiki/core/lib/browseRow";
+import { resolveEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
+import { systemIdKey } from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
 import { contentEntryKey } from "@/spheres/lib/entryIdentity";
 import { buildPagesIndex, TOPIC_META } from "@/spheres/lib/pagesIndex";
 import type { ArticleEntry, BookMeta, ClassEntry } from "@/spheres/types";
 
-export { browseSystemOptions as pagesSystemOptions } from "@/core/lib/browseRow";
+export { browseSystemOptions as pagesSystemOptions } from "@spheres-wiki/core/lib/browseRow";
 
 export const PAGES_BROWSE_COLUMNS: readonly BrowseColumn[] = [
   {

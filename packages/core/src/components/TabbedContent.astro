@@ -1,0 +1,476 @@
+---
+import ArticleTOC from './ArticleTOC.astro';
+import EntryCardList from './EntryCardList.astro';
+import MobileToc from './MobileToc.astro';
+import type { CoreBookMeta, CoreTagEntry } from '../contracts/entryPlugin';
+import { buildTocTree, type RenderedHeading } from '../lib/articleToc';
+import type { TocNode } from '../lib/articleToc';
+
+type TabCardItem = {
+  id: string;
+  name: string;
+  sourceBookTitle?: string | null;
+  tagIds?: string[];
+  Content?: any;
+  href?: string;
+  system?: string;
+  filterKey?: string;
+};
+
+interface Tab {
+  label: string;
+  slug: string;
+  articleId?: string;
+  collection?: string;
+  Content?: any;
+  headings?: RenderedHeading[];
+  showToc?: boolean;
+  builder?: boolean;
+  system?: string;
+  description?: string;
+  RulesContent?: any;
+  items?: TabCardItem[];
+  emptyMessage?: string;
+  sphereFilterOptions?: { id: string; label: string }[];
+  filterLabel?: string;
+  allFilterLabel?: string;
+}
+
+interface Props {
+  tabs: Tab[];
+  defaultTab?: string;
+  id?: string;
+  system?: string;
+  /** Optional site-layer entry renderer (keeps `astro:content` out of `@spheres-wiki/core`). */
+  renderTabEntry?: (
+    collection: string,
+    articleId: string,
+  ) => Promise<{ Content: any; headings: RenderedHeading[] } | null>;
+  /** Defer named-slot/article content for inactive tabs until selected. */
+  deferInactive?: boolean;
+  /** Base path for static fragments used by deferred tabs. */
+  deferredContentBase?: string;
+  /** Slugs with a corresponding static fragment route. */
+  deferredTabs?: string[];
+  /** Entry ids emitted into deferred templates for hash-to-tab resolution. */
+  deferredAnchorTabs?: Record<string, string[]>;
+  /** Required when any tab provides `items` (rendered via EntryCardList) */
+  tagMap?: ReadonlyMap<string, CoreTagEntry>;
+  bookMetaMap?: ReadonlyMap<string, CoreBookMeta>;
+  tabListLabel?: string;
+}
+
+const {
+  tabs,
+  defaultTab,
+  id = "tab-container",
+  system,
+  renderTabEntry,
+  deferInactive = false,
+  deferredContentBase,
+  deferredTabs,
+  deferredAnchorTabs,
+  tagMap,
+  bookMetaMap,
+  tabListLabel = "Content sections",
+} = Astro.props;
+const initialTab = defaultTab || tabs[0].slug;
+
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+function extractHeadingsFromHtml(html: string): RenderedHeading[] {
+  const headings: RenderedHeading[] = [];
+  const headingRegex = /<h([1-6])\b[^>]*\bid=["']([^"']+)["'][^>]*>([\s\S]*?)<\/h\1>/gi;
+  let match: RegExpExecArray | null;
+
+  while ((match = headingRegex.exec(html)) !== null) {
+    headings.push({
+      depth: Number(match[1]),
+      slug: match[2],
+      text: decodeHtmlEntities(match[3].replace(/<[^>]*>/g, "").trim()),
+    });
+  }
+
+  return headings;
+}
+
+function collectTocIds(items: TocNode[]): string[] {
+  return items.flatMap((item) => [item.id, ...collectTocIds(item.children)]);
+}
+
+function flattenTocChildren(nodes: TocNode[]): Array<{ id: string; label: string }> {
+  return nodes.flatMap((node) => [
+    { id: node.id, label: node.label },
+    ...flattenTocChildren(node.children),
+  ]);
+}
+
+function toMobileTocItems(items: TocNode[]) {
+  return items.map((item) => ({
+    id: item.id,
+    label: item.label,
+    children: flattenTocChildren(item.children),
+  }));
+}
+
+// Pre-render all tabs: pre-rendered/callback entries plus optional same-named slots.
+const renderedTabs = await Promise.all(
+  tabs.map(async (tab) => {
+    let Content = tab.Content ?? null;
+    let headings: RenderedHeading[] = [...(tab.headings ?? [])];
+    let slotHtml: string | null = null;
+
+    if (!Content && tab.articleId && tab.collection && renderTabEntry) {
+      const rendered = await renderTabEntry(tab.collection, tab.articleId);
+      if (rendered) {
+        Content = rendered.Content;
+        headings = [...headings, ...rendered.headings];
+      }
+    }
+
+    if (Astro.slots.has(tab.slug)) {
+      slotHtml = await Astro.slots.render(tab.slug);
+      if (tab.showToc) {
+        headings = [...headings, ...extractHeadingsFromHtml(slotHtml)];
+      }
+    }
+
+    if (tab.items) {
+      headings = [
+        ...headings,
+        ...tab.items.map((item) => ({ depth: 3, slug: item.id, text: item.name })),
+      ];
+    }
+
+    const tocItems = (tab.showToc || tab.items) ? buildTocTree(headings) : [];
+
+    return { slug: tab.slug, Content, tocItems, slotHtml };
+  })
+);
+const initialTabTocItems =
+  renderedTabs.find((rendered) => rendered.slug === initialTab)?.tocItems ?? [];
+const initialTabTocIds = new Set(collectTocIds(initialTabTocItems));
+const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
+---
+
+<!-- fallow-ignore-next-line complexity -- multi-tab panel, TOC template, and mobile drawer template -->
+<div class="tabbed-content" id={id} data-initial-tab={initialTab}>
+  <nav class="tab-nav" role="tablist" aria-label={tabListLabel}>
+    {tabs.map((tab) => (
+      <button
+        type="button"
+        class:list={['tab', { active: tab.slug === initialTab, 'tab--builder': tab.builder }]}
+        role="tab"
+        aria-selected={tab.slug === initialTab}
+        tabindex={tab.slug === initialTab ? 0 : -1}
+        aria-controls={`${id}-panel-${tab.slug}`}
+        id={`${id}-tab-${tab.slug}`}
+        data-tab={tab.slug}
+        data-tab-builder={tab.builder ? "true" : undefined}
+        data-system={tab.system}
+      >
+        {tab.label}
+      </button>
+    ))}
+  </nav>
+
+  {hasAnyToc && (
+    <MobileToc
+      items={toMobileTocItems(initialTabTocItems)}
+      class="tabbed-mobile-toc article-mobile-toc"
+      bodyClass="article-mobile-toc-body"
+      pagefindIgnore
+      sticky
+      hidden={initialTabTocItems.length === 0}
+    />
+  )}
+
+  <div class="tab-panels">
+    {tabs.map((tab) => {
+      const rendered = renderedTabs.find(r => r.slug === tab.slug);
+      const Content = rendered?.Content;
+      const tocItems = rendered?.tocItems || [];
+      const slotHtml = rendered?.slotHtml ?? '';
+      const shouldDefer = deferInactive &&
+        (deferredTabs ? deferredTabs.includes(tab.slug) : true) &&
+        tab.slug !== initialTab;
+      const deferredContentUrl = deferredContentBase
+        ? `${deferredContentBase}/${tab.slug}/`
+        : undefined;
+      const deferredAnchorIds = Array.from(new Set([
+        ...collectTocIds(tocItems),
+        ...(deferredAnchorTabs?.[tab.slug] ?? []),
+      ])).filter((anchorId) => !initialTabTocIds.has(anchorId));
+
+      return (
+        <div
+          class:list={['tab-panel', { active: tab.slug === initialTab }]}
+          role="tabpanel"
+          id={`${id}-panel-${tab.slug}`}
+          aria-labelledby={`${id}-tab-${tab.slug}`}
+          hidden={tab.slug !== initialTab}
+          data-tab-panel={tab.slug}
+          data-tab-builder={tab.builder ? "true" : undefined}
+          data-system={tab.system}
+        >
+          {/* TOC template for sidebar injection */}
+          <template data-toc-template={tab.slug}>
+             {tocItems.length > 0 && <ArticleTOC items={tocItems} system={tab.system ?? system} />}
+          </template>
+          {hasAnyToc && (
+            <template data-mobile-toc-template={tab.slug}>
+              {toMobileTocItems(tocItems).map((item) => (
+                <div>
+                  <a href={`#${item.id}`} class="sphere-mobile-toc-link">{item.label}</a>
+                  {item.children.length > 0 && (
+                    <div class="sphere-mobile-toc-sub">
+                      {item.children.map((child) => (
+                        <a href={`#${child.id}`}>{child.label}</a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </template>
+          )}
+          {tab.description && <p class="tab-description">{tab.description}</p>}
+          {tab.RulesContent && (
+            <div class="tab-rules-callout">
+              <tab.RulesContent />
+            </div>
+          )}
+          {tab.sphereFilterOptions && tab.sphereFilterOptions.length > 0 && (
+            <label class="sphere-filter">
+              <span>{tab.filterLabel ?? "Category"}</span>
+              <span class="select-wrap">
+                <select data-sphere-feat-filter>
+                  <option value="all">{tab.allFilterLabel ?? "All"}</option>
+                  {tab.sphereFilterOptions.map((sphere) => (
+                    <option value={sphere.id}>{sphere.label}</option>
+                  ))}
+                </select>
+              </span>
+            </label>
+          )}
+          {tab.items && tagMap && bookMetaMap && (
+            <EntryCardList
+              items={tab.items}
+              emptyMessage={tab.emptyMessage}
+              tagMap={tagMap}
+              bookMetaMap={bookMetaMap}
+            />
+          )}
+          {/* fallow-ignore-next-line complexity */}
+          {shouldDefer && deferredContentUrl ? (
+            <>
+              {deferredAnchorIds.map((anchorId) => (
+                <span
+                  id={anchorId}
+                  data-deferred-anchor-id={anchorId}
+                  data-deferred-anchor-tab={tab.slug}
+                  hidden
+                ></span>
+              ))}
+              <template data-tab-content-src={deferredContentUrl}></template>
+            </>
+          ) : shouldDefer && (Content || slotHtml) ? (
+            <template data-tab-content={tab.slug}>
+              {Content && <Content />}
+              {slotHtml && <Fragment set:html={slotHtml} />}
+            </template>
+          ) : (
+            <>
+              {Content && <Content />}
+              {slotHtml && <Fragment set:html={slotHtml} />}
+            </>
+          )}
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  import "../lib/tabbedContentClient";
+</script>
+
+<style>
+  .tab-nav {
+    display: flex;
+    gap: 3px;
+    border-bottom: 0.5px solid var(--clr-border);
+    margin-bottom: 1.5rem;
+
+    /* Extend line across whole area, including past the sidebar */
+    margin-left: calc(-1 * var(--sp-5));
+    margin-right: calc(-1 * var(--sp-5) - var(--rail-w, 0px) - var(--content-gap, 0rem));
+    padding-left: var(--sp-5);
+    padding-right: var(--sp-5);
+
+    flex-wrap: wrap;
+    position: relative;
+    z-index: var(--z-raised);
+  }
+
+  .tab {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    padding: 5px 12px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    border: 0.5px solid var(--clr-border);
+    border-bottom: none;
+    cursor: pointer;
+    background: var(--clr-bg);
+    color: var(--clr-ns, inherit);
+    transition: background 0.13s ease;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tab:hover:not(.active) {
+    background: color-mix(in srgb, var(--clr-text) 4%, var(--clr-bg));
+  }
+
+  .tab:active:not(.active) {
+    background: color-mix(in srgb, var(--clr-text) 9%, var(--clr-bg));
+  }
+
+  .tab:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .tab.active {
+    background: var(--clr-surface);
+    color: var(--clr-active);
+    z-index: 2;
+    margin-bottom: -0.5px;
+    box-shadow: 0 1px 0 var(--clr-surface);
+  }
+
+  .tab.active:hover {
+    text-decoration: underline;
+  }
+
+  .tab.active:active {
+    opacity: 0.85;
+  }
+
+  .tab--builder::after {
+    content: none;
+  }
+
+  .tab-panel:not(.active) {
+    display: none;
+  }
+
+  .tab-description {
+    font-size: var(--fs-sm);
+    color: var(--clr-text);
+    line-height: 1.55;
+  }
+
+  .tab-rules-callout {
+    border-left: 3px solid var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 6%, transparent);
+    padding: 0.85rem 1rem;
+    margin: 1rem 0 1.25rem;
+  }
+
+  .tab-rules-callout :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .tab-rules-callout :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .sphere-filter {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: 1rem 0 0.25rem;
+    font-size: var(--fs-sm);
+  }
+
+  .sphere-filter span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--clr-active);
+  }
+
+  .sphere-filter select {
+    max-width: min(100%, 18rem);
+    padding: 0.35rem 1.75rem 0.35rem 0.5rem;
+    border: 1px solid var(--clr-control-border);
+    border-radius: var(--radius);
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    font: inherit;
+  }
+
+  /* Sidebar clearance */
+  :global(.article-content:has(.tabbed-content) .article-sidebar) {
+    margin-top: var(--tab-nav-clearance, 50px);
+  }
+
+  .tabbed-mobile-toc {
+    margin: 0 0 var(--sp-4);
+  }
+
+  .sphere-mobile-toc.tabbed-mobile-toc[hidden] {
+    display: none;
+  }
+
+  /* The sidebar stacks below the content, so it needs no tab-rail offset. */
+  @media (max-width: 1000px) {
+    :global(.article-content:has(.tabbed-content) .article-sidebar) {
+      margin-top: var(--sp-6);
+    }
+    :global(.article-content:has(.tabbed-mobile-toc:not([hidden])) .article-sidebar .article-toc) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    :global(.content-area--mobile-flush) .tab-nav {
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: var(--sp-4);
+      padding-right: var(--sp-4);
+    }
+    /* Expand inner tab buttons to 44px minimum touch height on mobile (#313). */
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 12px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tab-nav {
+      margin-left: calc(-1 * var(--sp-4));
+      margin-right: calc(-1 * var(--sp-4));
+      padding-left: var(--sp-4);
+      padding-right: var(--sp-4);
+      gap: 2px;
+    }
+    :global(.content-area--mobile-flush) .tab-nav {
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .tab {
+      font-size: var(--fs-2xs);
+      padding: 4px 8px;
+    }
+  }
+</style>

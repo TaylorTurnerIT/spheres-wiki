@@ -1,19 +1,19 @@
 ---
-import Breadcrumb from "@/core/components/Breadcrumb.astro";
-import ErrataNotice from "@/core/components/ErrataNotice.astro";
-import MobileToc from "@/core/components/MobileToc.astro";
-import PageHeading from "@/core/components/PageHeading.astro";
-import SourceBookCallout from "@/core/components/SourceBookCallout.astro";
-import TableOfContents from "@/core/components/TableOfContents.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import ErrataNotice from "@spheres-wiki/core/components/ErrataNotice.astro";
+import MobileToc from "@spheres-wiki/core/components/MobileToc.astro";
+import PageHeading from "@spheres-wiki/core/components/PageHeading.astro";
+import SourceBookCallout from "@spheres-wiki/core/components/SourceBookCallout.astro";
+import TableOfContents from "@spheres-wiki/core/components/TableOfContents.astro";
 import type {
   CoreBookMeta as BookMeta,
   CoreTagEntry as TagEntry,
-} from "@/core/contracts/entryPlugin";
+} from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
-} from "@/core/contracts/entryPolicy";
-import type { CoreArticleEntry as ArticleEntry } from "@/core/types";
+} from "@spheres-wiki/core/contracts/entryPolicy";
+import type { CoreArticleEntry as ArticleEntry } from "@spheres-wiki/core/types";
 import ArchetypeSwapper from "@/pf1e/components/ArchetypeSwapper.astro";
 import ClassArchetypesSection from "@/pf1e/components/ClassArchetypesSection.astro";
 import ClassFeatureBlock from "@/pf1e/components/ClassFeatureBlock.astro";

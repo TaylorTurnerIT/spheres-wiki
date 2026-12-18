@@ -7,7 +7,7 @@ const readSrc = (relPath: string) =>
 
 const store = readSrc("src/pages/store/index.astro");
 const home = readSrc("src/pages/index.astro");
-const storeBar = readSrc("src/core/components/StoreBar.astro");
+const storeBar = readSrc("packages/core/src/components/StoreBar.astro");
 const css = readLayeredCss();
 
 describe("Store top showcase", () => {

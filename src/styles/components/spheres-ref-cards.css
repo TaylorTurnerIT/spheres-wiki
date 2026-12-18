@@ -1,0 +1,189 @@
+@layer components {
+  /* ── Sphere cols (full-width two-column icon list in ref cards) ── */
+  /* One flat full-width list in CSS columns so the two columns rebalance when
+   edition or publisher preferences hide entries, keep symmetric outer and
+   divider margins, and align their rule with the classes list below. */
+  .sphere-cols {
+    columns: 2;
+    column-gap: 12px;
+    column-rule: 0.5px solid var(--clr-border);
+    width: 100%;
+  }
+
+  /* ── Sphere list (plain list — classes subsection) ──────── */
+  .sphere-list {
+    columns: 2;
+    column-gap: 12px;
+    column-rule: 0.5px solid var(--clr-border);
+  }
+  .sphere-list.single {
+    columns: 1;
+  }
+  .sphere-list a,
+  .sphere-cols a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: var(--fs-base);
+    font-family: var(--font-body);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 1px;
+    padding: 2px 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    break-inside: avoid;
+    border-radius: 4px;
+    transition:
+      background 0.12s ease,
+      transform 0.1s ease;
+    text-decoration: none;
+  }
+  .sphere-col-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  /* The display rule above beats the UA [hidden] style. Publisher preferences
+   hide links with that attribute. */
+  .sphere-list a[hidden],
+  .sphere-cols a[hidden] {
+    display: none;
+  }
+  /* Drop the class heading when preferences hide every class under it. */
+  :root[data-power-edition="ultimate"]
+    .ref-card--system
+    .ref-subsection:not(
+      :has(
+        .sphere-list
+          a:not(
+            [hidden],
+            [data-pref-provenance~="edition:polished"],
+            [data-pref-provenance~="edition:original"],
+            [data-pref-provenance~="original"]
+          )
+      )
+    )
+    > :is(.ref-subsection-label, .sphere-list),
+  :root[data-power-edition="original"]
+    .ref-card--system
+    .ref-subsection:not(
+      :has(
+        .sphere-list
+          a:not(
+            [hidden],
+            [data-pref-provenance~="edition:polished"],
+            [data-pref-provenance~="edition:ultimate"]
+          )
+      )
+    )
+    > :is(.ref-subsection-label, .sphere-list),
+  :root:not([data-power-edition="ultimate"]):not(
+      [data-power-edition="original"]
+    )
+    .ref-card--system
+    .ref-subsection:not(
+      :has(
+        .sphere-list
+          a:not(
+            [hidden],
+            [data-pref-provenance~="edition:original"],
+            [data-pref-provenance~="original"]
+          )
+      )
+    )
+    > :is(.ref-subsection-label, .sphere-list),
+  :root:not([data-power-edition="ultimate"]):not(
+      [data-power-edition="original"]
+    ):not([data-drs-hidden="true"])
+    .ref-card--system
+    .ref-subsection:not(
+      :has(
+        .sphere-list
+          a:not(
+            [hidden],
+            [data-pref-provenance~="edition:original"],
+            [data-pref-provenance~="original"],
+            [data-pref-provenance~="superseded:polished"]
+          )
+      )
+    )
+    > :is(.ref-subsection-label, .sphere-list) {
+    display: none;
+  }
+  .sphere-list a,
+  .sphere-cols a {
+    color: var(--clr-ns, inherit);
+  }
+  .sphere-list a:hover,
+  .sphere-cols a:hover {
+    text-decoration: none;
+    transform: translateX(2px);
+  }
+  .sphere-list a:hover .si,
+  .sphere-cols a:hover .si {
+    transform: scale(1.12);
+    transition: transform 0.1s ease;
+  }
+  .sphere-list a:active,
+  .sphere-cols a:active {
+    transform: translateX(2px) scale(0.96);
+  }
+
+  /* ── Narrow system cards ────────────────────────────────── */
+  /* Both columns must hold the longest sphere name ("Communication") without
+   overflow, so icon, type, and padding step down with the card width. */
+  .ref-card--system {
+    container: ref-card / inline-size;
+  }
+  @container ref-card (max-width: 311px) {
+    .ref-card--system .ref-card-body {
+      padding-inline: 7px;
+    }
+    .sphere-cols {
+      column-gap: 8px;
+    }
+    .sphere-cols a {
+      gap: 4px;
+      padding: 3px 2px;
+      font-size: var(--fs-sm);
+      letter-spacing: -0.015em;
+    }
+    .sphere-list {
+      column-gap: 8px;
+    }
+  }
+  @container ref-card (max-width: 268px) {
+    .ref-card--system .ref-card-body {
+      padding-inline: 6px;
+    }
+    .sphere-cols {
+      column-gap: 8px;
+    }
+    .sphere-cols a {
+      gap: 4px;
+      padding: 3px 2px;
+      font-size: var(--fs-xs);
+      letter-spacing: -0.015em;
+    }
+    .sphere-cols .si {
+      width: 28px;
+      height: 28px;
+    }
+    .sphere-list a {
+      padding-inline: 4px;
+    }
+  }
+  .power-list a:hover {
+    background: color-mix(in srgb, var(--clr-power) 8%, transparent);
+  }
+  .might-list a:hover {
+    background: color-mix(in srgb, var(--clr-might) 8%, transparent);
+  }
+  .guile-list a:hover {
+    background: color-mix(in srgb, var(--clr-guile) 8%, transparent);
+  }
+  .champ-list a:hover {
+    background: color-mix(in srgb, var(--clr-champ) 8%, transparent);
+  }
+}

@@ -1,6 +1,4 @@
-import { SYSTEMS } from "@/config/site";
-import { wikiThemeConfig } from "@/config/wiki.theme.config";
-import type { PagefindFilterValue } from "@/core/lib/pagefindClient";
+import type { PagefindFilterValue } from "@spheres-wiki/core/lib/pagefindClient";
 import {
   type CardView,
   CONTENT_SCALE_STEPS,
@@ -12,7 +10,9 @@ import {
   readStoredCardView,
   readStoredContentScale,
   syncSharedUiCookie,
-} from "@/core/lib/preferencesUi";
+} from "@spheres-wiki/core/lib/preferencesUi";
+import { SYSTEMS } from "@/config/site";
+import { wikiThemeConfig } from "@/config/wiki.theme.config";
 import { publisherSlug } from "@/spheres/lib/bookCuration";
 import type { BookMeta, PowerEdition } from "@/spheres/types";
 

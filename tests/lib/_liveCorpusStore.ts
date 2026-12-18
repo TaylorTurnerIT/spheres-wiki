@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import type { CoreStoreBookInput } from "@spheres-wiki/core/content/entryStore";
 import { parse as parseYaml } from "yaml";
-import type { CoreStoreBookInput } from "@/core/content/entryStore";
 import {
   buildSpheresEntryStore,
   type SpheresEntryStore,

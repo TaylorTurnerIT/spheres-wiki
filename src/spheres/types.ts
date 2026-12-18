@@ -1,5 +1,5 @@
 // Spheres Wiki domain entry types composing @spheres-wiki/core + @spheres-wiki/pf1e.
-import type { CoreBookMeta } from "@/core/contracts/entryPlugin";
+import type { CoreBookMeta } from "@spheres-wiki/core/contracts/entryPlugin";
 import type {
   Pf1eArchetypeEntry,
   Pf1eArchetypeFeatureEntry,

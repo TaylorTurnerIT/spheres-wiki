@@ -1,29 +1,29 @@
 import type {
   TocGroup,
   TocItem,
-} from "@/core/components/TableOfContents.astro";
+} from "@spheres-wiki/core/components/TableOfContents.astro";
 import type {
   CoreBookMeta as BookMeta,
   CoreTagEntry as TagEntry,
-} from "@/core/contracts/entryPlugin";
+} from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
-} from "@/core/contracts/entryPolicy";
-import type { WikiSystemConfig } from "@/core/contracts/wikiConfig";
-import { resolvePatchBookTitles } from "@/core/lib/bookCuration";
-import { contentEntryKey } from "@/core/lib/entryKey";
-import { compareByLevel, ordinal } from "@/core/lib/levelLabel";
-import { compactProvenance } from "@/core/lib/preferencesUi";
+} from "@spheres-wiki/core/contracts/entryPolicy";
+import type { WikiSystemConfig } from "@spheres-wiki/core/contracts/wikiConfig";
+import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
+import { compareByLevel, ordinal } from "@spheres-wiki/core/lib/levelLabel";
+import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
 import {
   getSystemPaths,
   getSystemSearchFilter,
   isRoutableClassSystem,
   resolveSystem,
   systemIdKey,
-} from "@/core/lib/systems";
-import { url as defaultUrl } from "@/core/lib/url";
-import type { CoreArticleEntry as ArticleEntry } from "@/core/types";
+} from "@spheres-wiki/core/lib/systems";
+import { url as defaultUrl } from "@spheres-wiki/core/lib/url";
+import type { CoreArticleEntry as ArticleEntry } from "@spheres-wiki/core/types";
 import {
   type ClassProgressionProvider,
   DEFAULT_PF1E_PROGRESSION_PROVIDER,

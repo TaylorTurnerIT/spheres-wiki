@@ -1,9 +1,12 @@
+import type {
+  CoreBookMeta,
+  CoreTagEntry,
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import type { EntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
+import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
+import type { CoreArticleEntry } from "@spheres-wiki/core/types";
 import { describe, expect, it, vi } from "vitest";
-import type { CoreBookMeta, CoreTagEntry } from "@/core/contracts/entryPlugin";
-import type { EntryPolicy } from "@/core/contracts/entryPolicy";
-import { contentEntryKey } from "@/core/lib/entryKey";
-import { systemIdKey } from "@/core/lib/systemKey";
-import type { CoreArticleEntry } from "@/core/types";
 import type { ClassProgressionProvider } from "@/pf1e/contracts/classProgression";
 import {
   buildPf1eArchetypeStaticPaths,

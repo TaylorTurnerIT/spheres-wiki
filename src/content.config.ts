@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
 import { EventEmitter } from "node:events";
+import { createWikiLoader } from "@spheres-wiki/core/content/wikiLoader";
 import { glob } from "astro/loaders";
-import { createWikiLoader } from "@/core/content/wikiLoader";
 import { normalizeEntryData } from "@/spheres/lib/entryNormalization";
 import { SPHERES_PLUGIN_REGISTRY } from "@/spheres/wikiPlugins";
 

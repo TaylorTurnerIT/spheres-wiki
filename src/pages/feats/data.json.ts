@@ -1,4 +1,4 @@
-import { browseTailResponse } from "@/core/lib/browseRow";
+import { browseTailResponse } from "@spheres-wiki/core/lib/browseRow";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { buildFeatBrowseRows } from "@/spheres/lib/featBrowse";
 import type { FeatEntry, SphereEntry } from "@/spheres/types";

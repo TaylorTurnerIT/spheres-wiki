@@ -1,6 +1,6 @@
 // tests/lib/headerSearch.test.ts
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { registerSearchClientConfig } from "@/core/contracts/searchRegistry";
+
+import { registerSearchClientConfig } from "@spheres-wiki/core/contracts/searchRegistry";
 import {
   detectEntryType,
   formatSubtitle,
@@ -9,7 +9,8 @@ import {
   renderResultsPanel,
   renderSearchErrorPanel,
   scoreSearchItem,
-} from "@/core/lib/headerSearchClient";
+} from "@spheres-wiki/core/lib/headerSearchClient";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   getSphereSubtitle,
   SPHERES_SEARCH_CLIENT_CONFIG,

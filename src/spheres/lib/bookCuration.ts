@@ -1,7 +1,6 @@
 // fallow-ignore-file duplicate-export -- site-layer wrappers bind wikiSiteConfig.excludedCorePublishers onto core bookCuration helpers
 // Spheres Wiki book curation policies (core book list, DriveThruRPG affiliate ID, and neutral publisher helpers).
-import { SYSTEMS } from "@/config/site";
-import { wikiSiteConfig } from "@/config/wiki.site.config";
+
 import {
   bookPublisher,
   byNewestFirst,
@@ -14,7 +13,9 @@ import {
   isDriveThruStoreUrl,
   publisherSlug,
   storeHost,
-} from "@/core/lib/bookCuration";
+} from "@spheres-wiki/core/lib/bookCuration";
+import { SYSTEMS } from "@/config/site";
+import { wikiSiteConfig } from "@/config/wiki.site.config";
 import type { BookMeta } from "@/spheres/types";
 
 const EXCLUDED_CORE_PUBLISHERS = wikiSiteConfig.excludedCorePublishers ?? [];

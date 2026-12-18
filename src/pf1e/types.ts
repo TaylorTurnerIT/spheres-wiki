@@ -1,6 +1,6 @@
 // Shared Pathfinder 1e entry types for @spheres-wiki/pf1e.
 // Free of Spheres-specific edition enums or sphere/talent concepts.
-import type { CoreBaseEntry } from "@/core/contracts/entryPlugin";
+import type { CoreBaseEntry } from "@spheres-wiki/core/contracts/entryPlugin";
 
 type Pf1eBaseEntry = Omit<CoreBaseEntry, "tags"> & {
   tags: string[];

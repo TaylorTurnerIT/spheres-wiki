@@ -2,7 +2,7 @@
 /** Fail early when Git LFS pointer stubs reach Astro's asset pipeline. */
 import fs from "node:fs";
 import path from "node:path";
-import { findLfsPointerAssets } from "../src/core/lib/assetIntegrity.ts";
+import { findLfsPointerAssets } from "@spheres-wiki/core/lib/assetIntegrity.ts";
 import { loadVerifyConfig } from "./lib/verify-config.mjs";
 
 const config = await loadVerifyConfig();

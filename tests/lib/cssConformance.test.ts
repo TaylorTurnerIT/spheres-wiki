@@ -35,12 +35,14 @@ describe("LightningCSS AST CSS conformance engine (Gate C3)", () => {
   it("exempts token-definition files and @media print from no-raw-color-literal", () => {
     const tokenCss = `:root { --clr-bg: #e3ddd6; }`;
     expect(
-      auditCssSnippet(tokenCss, { file: "src/styles/tokens.css" }).findings,
+      auditCssSnippet(tokenCss, { file: "packages/core/src/styles/tokens.css" })
+        .findings,
     ).toEqual([]);
 
     const printCss = `@media print { body { background: #fff !important; color: #000 !important; } }`;
     expect(
-      auditCssSnippet(printCss, { file: "src/styles/print.css" }).findings,
+      auditCssSnippet(printCss, { file: "packages/core/src/styles/print.css" })
+        .findings,
     ).toEqual([]);
   });
 

@@ -10,26 +10,26 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it } from "vitest";
 import {
   buildExternalLinkIndexManifest,
   type CoreBookMeta,
   type CoreEntryStore,
   type ExternalWikiManifest,
   lookupExternalWikiLink,
-} from "@/core/contracts/entryPlugin";
+} from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   buildSearchClientConfig,
   formatCrossWikiSearchFallbackUrl,
-} from "@/core/contracts/searchRegistry";
+} from "@spheres-wiki/core/contracts/searchRegistry";
 import type {
   WikiSystemAccent,
   WikiThemeConfig,
   WikiThemeDefinition,
-} from "@/core/contracts/wikiConfig";
-import { createRemarkEntryLinks } from "@/core/lib/remarkEntryLinks";
-import { DEFAULT_TIER_MIXES } from "@/core/theme/colorPareto";
-import { synthesizeTheme } from "@/core/theme/themeSynth";
+} from "@spheres-wiki/core/contracts/wikiConfig";
+import { createRemarkEntryLinks } from "@spheres-wiki/core/lib/remarkEntryLinks";
+import { DEFAULT_TIER_MIXES } from "@spheres-wiki/core/theme/colorPareto";
+import { synthesizeTheme } from "@spheres-wiki/core/theme/themeSynth";
+import { afterEach, describe, expect, it } from "vitest";
 import { verifyContentEntries } from "../../scripts/lib/content-entries-check.mjs";
 import { verifyContentRoutes } from "../../scripts/lib/content-routes-check.mjs";
 import { runCssConformanceChecks } from "../../scripts/lib/css-conformance.mjs";

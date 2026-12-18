@@ -1,4 +1,12 @@
 import { readFileSync } from "node:fs";
+import { parseHex, wcagContrast } from "@spheres-wiki/core/lib/colorMath";
+import {
+  DEFAULT_TIER_MIXES,
+  deriveTagTiers,
+  parseThemePalettes,
+  worstPillContrast,
+} from "@spheres-wiki/core/theme/colorPareto";
+import { auditThemePalette } from "@spheres-wiki/core/theme/themeSynth";
 import { describe, expect, it } from "vitest";
 import {
   DARK_THEMES,
@@ -8,14 +16,6 @@ import {
   THEMES,
 } from "@/config/themes";
 import { wikiThemeConfig } from "@/config/wiki.theme.config";
-import { parseHex, wcagContrast } from "@/core/lib/colorMath";
-import {
-  DEFAULT_TIER_MIXES,
-  deriveTagTiers,
-  parseThemePalettes,
-  worstPillContrast,
-} from "@/core/theme/colorPareto";
-import { auditThemePalette } from "@/core/theme/themeSynth";
 import { readLayeredCss } from "./readLayeredCss";
 
 const readSrc = (relPath: string) =>
@@ -34,7 +34,9 @@ const minContrastFor = (id: string) => (AAA_THEMES.has(id) ? 7.0 : 4.5);
 describe("design tokens and theme contrast", () => {
   it("generates all built-in themes from src/config/themes.ts via Vanilla Extract emitWikiThemes()", () => {
     const themesVe = readSrc("src/spheres/styles/themes.css.ts");
-    const emitThemesHelper = readSrc("src/core/styles/emitWikiThemes.ts");
+    const emitThemesHelper = readSrc(
+      "packages/core/src/styles/emitWikiThemes.ts",
+    );
     const spheresHead = readSrc(
       "src/spheres/components/SpheresHeadStyle.astro",
     );
@@ -203,17 +205,19 @@ describe("design tokens and theme contrast", () => {
     );
     expect(flatCss).toContain("color-scheme: light !important;");
     expect(flatCss).toContain("--clr-control-border:");
-    expect(readSrc("src/styles/print.css")).toContain("--clr-control-border:");
+    expect(readSrc("packages/core/src/styles/print.css")).toContain(
+      "--clr-control-border:",
+    );
   });
 
   it("wires form control borders to --clr-control-border", () => {
-    expect(readSrc("src/core/styles/tomSelect.css")).toMatch(
+    expect(readSrc("packages/core/src/styles/tomSelect.css")).toMatch(
       /\.ts-control\s*\{[^}]*var\(--clr-control-border\)/s,
     );
     expect(readSrc("src/styles/components/sphere-page.css")).toMatch(
       /\.sphere-wb-select\s*\{[^}]*var\(--clr-control-border\)/s,
     );
-    expect(readSrc("src/core/components/ThemeBuilder.astro")).toMatch(
+    expect(readSrc("packages/core/src/components/ThemeBuilder.astro")).toMatch(
       /\.tb-input\s*\{[^}]*var\(--clr-control-border\)/s,
     );
     expect(
@@ -235,8 +239,8 @@ describe("design tokens and theme contrast", () => {
       rawGlobalCss,
       readSrc("src/pages/tags/[tag].astro"),
       readSrc("src/pages/recent-changes/index.astro"),
-      readSrc("src/core/components/ArticleTOC.astro"),
-      readSrc("src/core/components/TableOfContents.astro"),
+      readSrc("packages/core/src/components/ArticleTOC.astro"),
+      readSrc("packages/core/src/components/TableOfContents.astro"),
     ];
     for (const source of sources) {
       expect(source).not.toMatch(/--clr-(link|heading|system)\b/);
@@ -258,19 +262,21 @@ describe("navigation and layout contracts", () => {
   });
 
   it("marks Home current only on the home page", () => {
-    const tabNav = readSrc("src/core/components/TabNav.astro");
+    const tabNav = readSrc("packages/core/src/components/TabNav.astro");
     expect(tabNav).toContain("function currentTab(): string | null");
     expect(tabNav).not.toContain("return 'home';");
   });
 
   it("toggles carousel arrows by class so the mobile CSS can hide them", () => {
-    const carousel = readSrc("src/core/components/StoreCarousel.astro");
+    const carousel = readSrc(
+      "packages/core/src/components/StoreCarousel.astro",
+    );
     expect(carousel).not.toContain(".style.display");
     expect(carousel.match(/<button type="button"/g)).toHaveLength(2);
   });
 
   it("keeps .entry-description off the article layout container", () => {
-    const page = readSrc("src/core/layouts/ArticlePage.astro");
+    const page = readSrc("packages/core/src/layouts/ArticlePage.astro");
     expect(page).toContain('class="content-body entry-description"');
     expect(page).not.toContain("article-content entry-description");
     expect(page).not.toContain('separator="/"');

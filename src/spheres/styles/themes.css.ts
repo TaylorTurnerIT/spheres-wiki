@@ -1,5 +1,5 @@
-import "@/styles/layers.css";
+import "@spheres-wiki/core/styles/layers.css";
+import { emitWikiThemes } from "@spheres-wiki/core/styles/emitWikiThemes";
 import { wikiThemeConfig } from "@/config/wiki.theme.config";
-import { emitWikiThemes } from "@/core/styles/emitWikiThemes";
 
 emitWikiThemes(wikiThemeConfig);

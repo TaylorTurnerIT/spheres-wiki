@@ -1,6 +1,6 @@
+import { buildRssXml } from "@spheres-wiki/core/lib/rssFeed";
 import type { APIRoute } from "astro";
 import { SITE_ORIGIN, SITE_TITLE } from "@/config/site";
-import { buildRssXml } from "@/core/lib/rssFeed";
 import { CHANGELOG_ENTRIES } from "@/data/changelog";
 
 export const GET: APIRoute = ({ site }) => {

@@ -1,0 +1,52 @@
+---
+import { wikiSiteConfig } from "virtual:wiki-config/site";
+import { url } from "../lib/url";
+
+const pathname = Astro.url.pathname;
+const systems = wikiSiteConfig.systems;
+
+/** `null` on cross-system pages (feats, tags, search, …): no tab owns them. */
+function currentTab(): string | null {
+  const match = Object.entries(systems).find(([, sys]) => pathname.startsWith(url(sys.route)));
+  if (match) return match[0];
+  if (pathname.startsWith(url('/store'))) return 'store';
+  if (pathname.startsWith(url('/preferences'))) return 'preferences';
+  return pathname === url('/') || pathname === '/' ? 'home' : null;
+}
+
+const active = currentTab();
+
+const tabs = [
+  { slug: 'home',  label: 'Home',  href: url('/'),      cls: '' },
+  ...Object.entries(systems).map(([id, sys]) => ({
+    slug: id,
+    label: sys.label,
+    href: url(sys.route),
+    cls: sys.cssKey,
+  })),
+  { slug: 'store', label: 'Store', href: url('/store/'), cls: '' },
+  { slug: 'preferences', label: 'Preferences', href: url('/preferences/'), cls: 'preferences-tab' },
+];
+---
+<nav class="tab-nav" aria-label="System navigation">
+  {tabs.map(tab => (
+    <a
+      href={tab.href}
+      class:list={['tab', tab.cls, { active: active === tab.slug }]}
+      data-astro-prefetch="hover"
+      aria-current={active === tab.slug ? 'page' : undefined}
+    >
+      {tab.label}
+    </a>
+  ))}
+</nav>
+
+<script>
+  import "../lib/tabNavClient";
+</script>
+
+<style>
+  .preferences-tab {
+    margin-left: auto;
+  }
+</style>

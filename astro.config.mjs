@@ -4,18 +4,18 @@ import { EventEmitter } from "node:events";
 import { fileURLToPath } from "node:url";
 import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
+import { vanillaExtractIntegration } from "@spheres-wiki/core/astro/vanillaExtractIntegration.ts";
+import { wikiConfigIntegration } from "@spheres-wiki/core/astro/wikiConfigIntegration.ts";
+import rehypeNormalizeHeadings from "@spheres-wiki/core/lib/rehypeNormalizeHeadings.ts";
+import rehypeSanitizeContent from "@spheres-wiki/core/lib/rehypeSanitizeContent.ts";
+import rehypeScopeSubentryHeadingIds from "@spheres-wiki/core/lib/rehypeScopeSubentryHeadingIds.ts";
+import rehypeTableScroll from "@spheres-wiki/core/lib/rehypeTableScroll.ts";
+import remarkArticleHeadings from "@spheres-wiki/core/lib/remarkArticleHeadings.ts";
+import remarkStripBodySource from "@spheres-wiki/core/lib/remarkStripBodySource.ts";
+import remarkStripTocFlags from "@spheres-wiki/core/lib/remarkStripTocFlags.ts";
 import { defineConfig } from "astro/config";
 import rehypeRaw from "rehype-raw";
 import { parse as parseYaml } from "yaml";
-import { vanillaExtractIntegration } from "./src/core/astro/vanillaExtractIntegration.ts";
-import { wikiConfigIntegration } from "./src/core/astro/wikiConfigIntegration.ts";
-import rehypeNormalizeHeadings from "./src/core/lib/rehypeNormalizeHeadings.ts";
-import rehypeSanitizeContent from "./src/core/lib/rehypeSanitizeContent.ts";
-import rehypeScopeSubentryHeadingIds from "./src/core/lib/rehypeScopeSubentryHeadingIds.ts";
-import rehypeTableScroll from "./src/core/lib/rehypeTableScroll.ts";
-import remarkArticleHeadings from "./src/core/lib/remarkArticleHeadings.ts";
-import remarkStripBodySource from "./src/core/lib/remarkStripBodySource.ts";
-import remarkStripTocFlags from "./src/core/lib/remarkStripTocFlags.ts";
 import { CANONICAL_ARTICLE_ROUTES } from "./src/spheres/lib/articleRoutes.ts";
 import remarkEntryLinks from "./src/spheres/lib/remarkEntryLinks.ts";
 
@@ -132,6 +132,9 @@ export default defineConfig({
     ...allowedHostsOption,
   },
   vite: {
+    ssr: {
+      noExternal: ["@spheres-wiki/core"],
+    },
     build: {
       chunkSizeWarningLimit: 200,
       // Keep JS module chunks as external files so strict CSP (`script-src`

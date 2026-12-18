@@ -4,7 +4,7 @@
 import {
   type ClientEntryPolicy,
   registerClientEntryPolicy,
-} from "@/core/contracts/entryPolicy";
+} from "@spheres-wiki/core/contracts/entryPolicy";
 import {
   buildPagefindPreferenceFilters,
   hasActivePreferenceExclusions,

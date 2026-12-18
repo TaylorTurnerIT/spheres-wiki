@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
+import { buildPagefindFilters } from "@spheres-wiki/core/lib/pagefindMetadata";
 import { describe, expect, it } from "vitest";
-import { buildPagefindFilters } from "../../src/core/lib/pagefindMetadata";
 
 describe("native Pagefind facets V90", () => {
   it("indexes the exact metadata values, each tag, and explicit visibility facets", () => {
@@ -49,12 +49,12 @@ describe("native Pagefind facets V90", () => {
 
   it("uses the shared emitter on every existing Pagefind metadata owner", () => {
     for (const path of [
-      "core/components/EntryDetailPage.astro",
-      "core/components/PageHeading.astro",
-      "core/layouts/ArticlePage.astro",
+      "packages/core/src/components/EntryDetailPage.astro",
+      "packages/core/src/components/PageHeading.astro",
+      "packages/core/src/layouts/ArticlePage.astro",
     ]) {
       const source = readFileSync(
-        new URL(`../../src/${path}`, import.meta.url),
+        new URL(`../../${path}`, import.meta.url),
         "utf8",
       );
       expect(source).toContain("<PagefindMetadata");

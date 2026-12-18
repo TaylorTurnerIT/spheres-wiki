@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
 import {
   buildContentSecurityPolicy,
   serializeInlineJson,
   sha256CspHash,
-} from "@/core/lib/csp";
+} from "@spheres-wiki/core/lib/csp";
+import { describe, expect, it } from "vitest";
 
 function readRepoFile(relPath: string): string {
   return readFileSync(
@@ -64,7 +64,7 @@ describe("Content Security Policy (#273)", () => {
   });
 
   it("emits the CSP meta tag in Base.astro and standalone tab fragments and removes X-Content-Type-Options", () => {
-    const base = readRepoFile("src/core/layouts/Base.astro");
+    const base = readRepoFile("packages/core/src/layouts/Base.astro");
     const tabFragment = readRepoFile(
       "src/pages/power/casting-traditions/tabs/[slug].astro",
     );
@@ -81,8 +81,12 @@ describe("Content Security Policy (#273)", () => {
   });
 
   it("keeps TabbedContent.astro and ScrapeProof.astro free of executable inline scripts", () => {
-    const tabbed = readRepoFile("src/core/components/TabbedContent.astro");
-    const scrapeProof = readRepoFile("src/core/components/ScrapeProof.astro");
+    const tabbed = readRepoFile(
+      "packages/core/src/components/TabbedContent.astro",
+    );
+    const scrapeProof = readRepoFile(
+      "packages/core/src/components/ScrapeProof.astro",
+    );
     expect(tabbed).not.toMatch(/<script\b[^>]*\bis:inline\b/);
     // ScrapeProof may only emit a non-executable JSON data block via is:inline.
     const scrapeInlineMatches = [
