@@ -1,12 +1,12 @@
 ---
 import { render } from "astro:content";
 import { url } from "@spheres-wiki/core/lib/url";
-import ClassDetailContent from "@/pf1e/components/ClassDetailContent.astro";
+import ClassDetailContent from "@spheres-wiki/pf1e/components/ClassDetailContent.astro";
 import {
   buildPf1eClassStaticPaths,
   type Pf1eClassPageProps,
   preparePf1eClassRenderData,
-} from "@/pf1e/lib/classPageRoutes";
+} from "@spheres-wiki/pf1e/lib/classPageRoutes";
 import { spheresClassProgressionProvider } from "@/spheres/classProgressionProvider";
 import EditionSwitcher from "@/spheres/components/EditionSwitcher.astro";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";

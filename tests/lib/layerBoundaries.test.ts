@@ -70,7 +70,7 @@ import { helper } from "@/spheres/classProgressionProvider";
 ---
 <p>Example: import { x } from "@/spheres/fake";</p>`;
     const violations = findLayerBoundaryViolations(
-      "src/pf1e/components/ClassTable.astro",
+      "packages/pf1e/src/components/ClassTable.astro",
       astroSource,
     );
     expect(violations).toHaveLength(2);
@@ -80,21 +80,21 @@ import { helper } from "@/spheres/classProgressionProvider";
 
   it("catches multi-hop transitive layer leaks with shortest counterexample trace", () => {
     const violations = verifyBoundaryStateMachine({
-      "src/pf1e/entry.ts": `import { helper } from "@/pf1e/bridge"; export const x = helper;`,
-      "src/pf1e/bridge.ts": `import { spheresOnly } from "@/spheres/policy"; export const helper = spheresOnly;`,
+      "packages/pf1e/src/entry.ts": `import { helper } from "@spheres-wiki/pf1e/bridge"; export const x = helper;`,
+      "packages/pf1e/src/bridge.ts": `import { spheresOnly } from "@/spheres/policy"; export const helper = spheresOnly;`,
       "src/spheres/policy.ts": `export const spheresOnly = 1;`,
     });
     expect(
       violations.some(
         (v) =>
-          v.includes("src/pf1e/entry.ts") &&
-          v.includes("src/pf1e/bridge.ts") &&
+          v.includes("packages/pf1e/src/entry.ts") &&
+          v.includes("packages/pf1e/src/bridge.ts") &&
           v.includes("src/spheres/policy.ts"),
       ),
     ).toBe(true);
 
     const legacyViolations = verifyBoundaryStateMachine({
-      "src/pf1e/entry.ts": `import { legacyThing } from "@/lib/oldHelper"; export const y = legacyThing;`,
+      "packages/pf1e/src/entry.ts": `import { legacyThing } from "@/lib/oldHelper"; export const y = legacyThing;`,
       "src/lib/oldHelper.ts": `export const legacyThing = 1;`,
     });
     expect(
@@ -202,10 +202,25 @@ import { entryCardRecipe } from "../styles/entryCard.recipes.css";
     );
   });
 
-  it("passes with zero transitive or client-env violations across the entire live src/ and packages/core/ trees", () => {
+  it("blocks packages/spheres from importing packages/pf1e, src/spheres, or src/config", () => {
+    const violations = verifyBoundaryStateMachine({
+      "packages/spheres/src/entry.ts": `import { a } from "@spheres-wiki/pf1e/types"; import { b } from "@/spheres/entryPolicy"; import { c } from "@/config/site"; export const x = [a, b, c];`,
+      "packages/pf1e/src/types.ts": `export const a = 1;`,
+      "src/spheres/entryPolicy.ts": `export const b = 2;`,
+      "src/config/site.ts": `export const c = 3;`,
+    });
+    expect(violations).toHaveLength(3);
+    expect(
+      violations.every((v) => v.includes("spheres-pkg-layer-isolation")),
+    ).toBe(true);
+  });
+
+  it("passes with zero transitive or client-env violations across the entire live src/ and packages/* trees", () => {
     const rootDir = path.resolve(process.cwd());
     const srcFiles = [
       ...collectSrcFiles(path.join(rootDir, "packages/core/src")),
+      ...collectSrcFiles(path.join(rootDir, "packages/pf1e/src")),
+      ...collectSrcFiles(path.join(rootDir, "packages/spheres/src")),
       ...collectSrcFiles(path.join(rootDir, "src")),
     ];
     expect(checkLayerBoundaries(srcFiles, rootDir)).toEqual([]);

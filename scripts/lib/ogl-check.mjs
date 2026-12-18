@@ -1,8 +1,8 @@
 /**
- * Portable OGL Section 15 compliance verifier wrapping `src/pf1e/lib/ogl.ts` (Gate C5).
+ * Portable OGL Section 15 compliance verifier wrapping `@spheres-wiki/pf1e/lib/ogl.ts` (Gate C5).
  */
 
-import { findMissingOglBooks } from "../../src/pf1e/lib/ogl.ts";
+import { findMissingOglBooks } from "@spheres-wiki/pf1e/lib/ogl.ts";
 
 /**
  * Verify every commercial live book has either an `oglNotice` in `_book.yaml`
@@ -12,7 +12,7 @@ import { findMissingOglBooks } from "../../src/pf1e/lib/ogl.ts";
  * @param {ReadonlyMap<string, import("@spheres-wiki/core/contracts/entryPlugin.ts").CoreBookMeta>} bookMetaMap
  * @param {string} legalMd
  * @param {Set<string>} liveSlugs
- * @param {import("../../src/pf1e/lib/ogl.ts").OglOptions} [options]
+ * @param {import("@spheres-wiki/pf1e/lib/ogl.ts").OglOptions} [options]
  * @returns {{ passed: boolean; missingBooks: import("@spheres-wiki/core/contracts/entryPlugin.ts").CoreBookMeta[]; errors: string[] }}
  */
 export function verifyOglCompliance(bookMetaMap, legalMd, liveSlugs, options) {

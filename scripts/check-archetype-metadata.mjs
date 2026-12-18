@@ -6,8 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveClassAttachments } from "@spheres-wiki/pf1e/lib/classAttachments.ts";
 import { parse as parseYaml } from "yaml";
-import { resolveClassAttachments } from "../src/pf1e/lib/classAttachments.ts";
 import { buildSpheresEntryStore } from "../src/spheres/entryStore.ts";
 import { normalizeEntryData } from "../src/spheres/lib/entryNormalization.ts";
 

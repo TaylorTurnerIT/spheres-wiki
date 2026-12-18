@@ -16,8 +16,8 @@ import {
   systemIdKey,
 } from "@spheres-wiki/core/lib/systems";
 import { url } from "@spheres-wiki/core/lib/url";
+import { archetypeDetailPath } from "@spheres-wiki/pf1e/lib/classAttachments";
 import { SYSTEMS } from "@/config/site";
-import { archetypeDetailPath } from "@/pf1e/lib/classAttachments";
 import { classifyEntryProvenance } from "@/spheres/lib/contentPreferences";
 import {
   ARCHETYPE_PAIRING,

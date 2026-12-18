@@ -3,8 +3,8 @@ import type {
   ClientBoon,
   ClientDrawback,
   ClientTradition,
-} from "@/spheres/castingTraditions/builderCoreHelpers";
-import { canonicalSphereId } from "@/spheres/lib/canonicalSphereId";
+} from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
+import { canonicalSphereId } from "@spheres-wiki/spheres/lib/canonicalSphereId";
 import {
   type ContentPreferences,
   classifyEntryProvenance,
@@ -31,18 +31,15 @@ export {
   groupBySphere,
   isSafeFix,
   loadSavedTraditionsFromStorage,
-  MAX_TRADITION_NAME_LENGTH,
   parseValidCam,
   prerequisiteExcerpt,
   pruneSelectionForStore,
-  SAVED_TRADITIONS_SCHEMA_VERSION,
   SAVED_TRADITIONS_STORAGE_KEY,
   type SavedTraditionRecord,
   type SelectedIds,
   sanitizeSavedTraditionRecord,
-  sanitizeTraditionNotes,
   saveSavedTraditionsToStorage,
-} from "@/spheres/castingTraditions/builderCoreHelpers";
+} from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
 
 // ── Serialization ───────────────────────────────────────────────────────────
 

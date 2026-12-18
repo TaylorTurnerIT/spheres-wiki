@@ -20,6 +20,10 @@ export default {
   rootDir,
   contentDir: path.join(rootDir, "src/content"),
   assetsDir: path.join(rootDir, "src/assets"),
+  assetsDirs: [
+    path.join(rootDir, "src/assets"),
+    path.join(rootDir, "packages/spheres/src/assets"),
+  ],
   distDir: path.join(rootDir, "dist"),
   designMdPath: path.join(rootDir, "DESIGN.md"),
   themeConfig: wikiThemeConfig,

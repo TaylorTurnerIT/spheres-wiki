@@ -1,0 +1,25 @@
+{
+  "name": "@spheres-wiki/pf1e",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.css.ts",
+    "**/*Client.ts"
+  ],
+  "exports": {
+    "./components/*.astro": "./src/components/*.astro",
+    "./contracts/*.ts": "./src/contracts/*.ts",
+    "./contracts/*": "./src/contracts/*.ts",
+    "./lib/*.ts": "./src/lib/*.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./plugins/*.ts": "./src/plugins/*.ts",
+    "./plugins/*": "./src/plugins/*.ts",
+    "./types": "./src/types.ts",
+    "./types.ts": "./src/types.ts"
+  },
+  "dependencies": {
+    "@spheres-wiki/core": "workspace:*"
+  }
+}

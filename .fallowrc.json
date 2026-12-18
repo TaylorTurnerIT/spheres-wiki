@@ -32,14 +32,19 @@
   "boundaries": {
     "zones": [
       { "name": "core", "patterns": ["packages/core/**"] },
-      { "name": "pf1e", "patterns": ["src/pf1e/**"] },
-      { "name": "spheres", "patterns": ["src/spheres/**"] },
+      { "name": "pf1e", "patterns": ["packages/pf1e/**"] },
+      { "name": "spheres-pkg", "patterns": ["packages/spheres/**"] },
+      { "name": "spheres-site", "patterns": ["src/spheres/**"] },
       { "name": "site-config", "patterns": ["src/config/**"] }
     ],
     "rules": [
       { "from": "core", "allow": ["core"] },
       { "from": "pf1e", "allow": ["core", "pf1e"] },
-      { "from": "spheres", "allow": ["core", "pf1e", "spheres", "site-config"] }
+      { "from": "spheres-pkg", "allow": ["core", "spheres-pkg"] },
+      {
+        "from": "spheres-site",
+        "allow": ["core", "pf1e", "spheres-pkg", "spheres-site", "site-config"]
+      }
     ]
   },
   "duplicates": {

@@ -52,9 +52,9 @@ const DEFAULT_GLOBAL_PIERCING_ALLOWLIST = new Set([
   "packages/core/src/components/ArticleTocNode.astro",
   "packages/core/src/components/BookCard.astro",
   "packages/core/src/components/ThemeBuilder.astro",
-  "src/pf1e/components/ArchetypeSwapper.astro",
-  "src/pf1e/components/ClassFeatureBlock.astro",
-  "src/pf1e/components/ClassProgressionTable.astro",
+  "packages/pf1e/src/components/ArchetypeSwapper.astro",
+  "packages/pf1e/src/components/ClassFeatureBlock.astro",
+  "packages/pf1e/src/components/ClassProgressionTable.astro",
   "src/pages/power/casting-traditions/index.astro",
   "src/pages/power/casting-traditions/share/index.astro",
   "src/pages/preferences/index.astro",
@@ -639,6 +639,8 @@ function collectCssTargetFiles(rootDir) {
     }
   };
   walk(path.join(rootDir, "packages/core/src"));
+  walk(path.join(rootDir, "packages/pf1e/src"));
+  walk(path.join(rootDir, "packages/spheres/src"));
   walk(path.join(rootDir, "src"));
   return results.sort((a, b) => a.rel.localeCompare(b.rel));
 }
@@ -685,7 +687,8 @@ function isStylesheetAggregateFile(file) {
   return (
     file.startsWith("src/styles/") ||
     file.startsWith("src/core/styles/") ||
-    file.startsWith("packages/core/src/styles/")
+    file.startsWith("packages/core/src/styles/") ||
+    file.startsWith("packages/spheres/src/styles/")
   );
 }
 

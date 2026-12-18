@@ -2,9 +2,9 @@
 // Keeps `contentPreferences` and 3-edition `PowerEdition` filtering out of the
 // ruleset-agnostic Tradition Builder client module.
 
-import type { BuilderStore } from "@/spheres/castingTraditions/builderCoreHelpers";
+import type { BuilderStore } from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
+import type { BuilderStoreFilter } from "@spheres-wiki/spheres/castingTraditions/traditionBuilderClient";
 import { filterBuilderStoreForPreferences } from "@/spheres/castingTraditions/builderHelpers";
-import type { BuilderStoreFilter } from "@/spheres/castingTraditions/traditionBuilderClient";
 import {
   type ContentPreferences,
   readPreferences,

@@ -11,7 +11,7 @@ import {
   sourceBookInitials,
 } from "@spheres-wiki/core/content/identity";
 import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
-import { canonicalSphereId } from "@/spheres/lib/canonicalSphereId";
+import { canonicalSphereId } from "@spheres-wiki/spheres/lib/canonicalSphereId";
 import type { PowerEdition } from "@/spheres/types";
 import { SPHERES_PLUGIN_REGISTRY } from "@/spheres/wikiPlugins";
 

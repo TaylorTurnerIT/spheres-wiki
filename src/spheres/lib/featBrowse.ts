@@ -20,11 +20,11 @@ import {
 } from "@spheres-wiki/core/lib/browseRow";
 import { systemCssKey, systemIdKey } from "@spheres-wiki/core/lib/systems";
 import { url } from "@spheres-wiki/core/lib/url";
-import { SYSTEMS } from "@/config/site";
 import {
   getCanonicalFeatCategory,
   getFeatUrl,
-} from "@/pf1e/lib/featCategories";
+} from "@spheres-wiki/pf1e/lib/featCategories";
+import { SYSTEMS } from "@/config/site";
 import { classifyEntryProvenance } from "@/spheres/lib/contentPreferences";
 import {
   supersededByPolishedChecker,

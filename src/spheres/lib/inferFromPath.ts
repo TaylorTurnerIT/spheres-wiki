@@ -10,7 +10,7 @@ import {
   inferClassTraitPath,
   inferFeatPath,
   inferMagicItemPath,
-} from "@/pf1e/plugins/pf1ePlugin";
+} from "@spheres-wiki/pf1e/plugins/pf1ePlugin";
 import {
   inferBoonPath,
   inferDrawbackPath,

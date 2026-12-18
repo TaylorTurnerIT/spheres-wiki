@@ -14,8 +14,8 @@ import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import {
   archetypeFeatureDetailPath,
   classFeatureDetailPath,
-} from "@/pf1e/lib/classAttachments";
-import { getFeatUrl } from "@/pf1e/lib/featCategories";
+} from "@spheres-wiki/pf1e/lib/classAttachments";
+import { getFeatUrl } from "@spheres-wiki/pf1e/lib/featCategories";
 import {
   boonDetailPath,
   drawbackDetailPath,

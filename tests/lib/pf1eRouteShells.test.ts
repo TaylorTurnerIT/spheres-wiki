@@ -6,21 +6,20 @@ import type { EntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
 import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
 import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import type { CoreArticleEntry } from "@spheres-wiki/core/types";
-import { describe, expect, it, vi } from "vitest";
-import type { ClassProgressionProvider } from "@/pf1e/contracts/classProgression";
+import type { ClassProgressionProvider } from "@spheres-wiki/pf1e/contracts/classProgression";
 import {
   buildPf1eArchetypeStaticPaths,
   preparePf1eArchetypeRenderData,
-} from "@/pf1e/lib/archetypePageRoutes";
+} from "@spheres-wiki/pf1e/lib/archetypePageRoutes";
 import {
   buildPf1eClassStaticPaths,
   preparePf1eClassRenderData,
-} from "@/pf1e/lib/classPageRoutes";
+} from "@spheres-wiki/pf1e/lib/classPageRoutes";
 import {
   buildPf1eClassTraitStaticPaths,
   buildPf1eFeatStaticPaths,
   buildPf1eMagicItemStaticPaths,
-} from "@/pf1e/lib/entryDetailRoutes";
+} from "@spheres-wiki/pf1e/lib/entryDetailRoutes";
 import type {
   Pf1eArchetypeEntry,
   Pf1eArchetypeFeatureEntry,
@@ -29,7 +28,8 @@ import type {
   Pf1eClassTraitEntry,
   Pf1eFeatEntry,
   Pf1eMagicItemEntry,
-} from "@/pf1e/types";
+} from "@spheres-wiki/pf1e/types";
+import { describe, expect, it, vi } from "vitest";
 
 const books = new Map<string, CoreBookMeta>([
   [

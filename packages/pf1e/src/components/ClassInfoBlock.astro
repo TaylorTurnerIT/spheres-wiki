@@ -1,0 +1,50 @@
+---
+/**
+ * ClassInfoBlock — the boxed stat list under the class description
+ * (alignment, hit die, wealth, skills, ranks). The `class-val-*` spans are
+ * ArchetypeSwapper's live-update hooks and must keep their ids.
+ */
+import type { Pf1eClassEntry } from "../types";
+
+interface Props {
+  cls: Pf1eClassEntry;
+}
+
+const { cls } = Astro.props;
+const hasInfo = Boolean(
+  cls.alignment ||
+    cls.hitDie ||
+    cls.startingWealth ||
+    (cls.classSkills && cls.classSkills.length > 0) ||
+    cls.skillRanks !== undefined,
+);
+---
+{hasInfo && (
+  <section class="class-info-section" aria-labelledby="class-details-heading">
+    <h2 id="class-details-heading" class="class-table-heading">Class Details</h2>
+    <div class="class-info-block">
+      {cls.alignment && <p><strong>Alignment:</strong> <span id="class-val-alignment">{cls.alignment}</span></p>}
+      {cls.hitDie !== undefined && <p><strong>Hit Die:</strong> d<span id="class-val-hitDie">{cls.hitDie}</span></p>}
+      {cls.startingWealth && <p><strong>Starting Wealth:</strong> <span id="class-val-startingWealth">{cls.startingWealth}</span></p>}
+      {cls.classSkills && cls.classSkills.length > 0 && <p><strong>Class Skills:</strong> <span id="class-val-classSkills">{cls.classSkills.join(", ")}</span></p>}
+      {cls.skillRanks !== undefined && <p><strong>Skill Ranks per Level:</strong> <span id="class-val-skillRanks">{cls.skillRanks}</span> + Int modifier</p>}
+    </div>
+  </section>
+)}
+
+<style>
+  .class-info-section {
+    margin: 1.5rem 0;
+  }
+
+  .class-info-block {
+    padding: 1rem;
+    background: var(--clr-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--clr-border);
+  }
+
+  .class-info-block p {
+    margin: 0.25rem 0;
+  }
+</style>

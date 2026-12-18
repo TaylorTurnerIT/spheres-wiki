@@ -12,8 +12,8 @@ import {
 } from "@spheres-wiki/core/lib/browseRow";
 import { systemCssKey } from "@spheres-wiki/core/lib/systems";
 import { url } from "@spheres-wiki/core/lib/url";
+import { getBonusPricingTooltip } from "@spheres-wiki/pf1e/lib/magicItemBonusPricing";
 import { SYSTEMS } from "@/config/site";
-import { getBonusPricingTooltip } from "@/pf1e/lib/magicItemBonusPricing";
 import { classifyEntryProvenance } from "@/spheres/lib/contentPreferences";
 import { supersededByPolishedChecker } from "@/spheres/lib/editionCounterparts";
 import { contentEntryKey } from "@/spheres/lib/entryIdentity";

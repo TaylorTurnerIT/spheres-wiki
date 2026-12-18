@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
+
+import { encodeTraditionShareToken } from "@spheres-wiki/spheres/castingTraditions/shareLink";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   type BuilderStore,
   SAVED_TRADITIONS_STORAGE_KEY,
 } from "../../src/spheres/castingTraditions/builderHelpers";
-import { encodeTraditionShareToken } from "../../src/spheres/castingTraditions/shareLink";
 import { initSharedTraditionPage } from "../../src/spheres/castingTraditions/sharePreviewClient";
 
 function makeStore(): BuilderStore {

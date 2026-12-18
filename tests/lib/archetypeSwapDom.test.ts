@@ -1,17 +1,17 @@
 // @vitest-environment happy-dom
 
-import { beforeEach, describe, expect, it } from "vitest";
 import {
   applyArchetypeSwap,
   type RenderedSwapFeature,
   snapshotClassPage,
-} from "../../src/pf1e/lib/archetypeSwapDom";
+} from "@spheres-wiki/pf1e/lib/archetypeSwapDom";
 import {
   matchBaseFeature,
   sourceSubAbility,
   splitCellText,
-} from "../../src/pf1e/lib/archetypeSwapTable";
-import { buildSpecialCell } from "../../src/pf1e/lib/specialFeatureLink";
+} from "@spheres-wiki/pf1e/lib/archetypeSwapTable";
+import { buildSpecialCell } from "@spheres-wiki/pf1e/lib/specialFeatureLink";
+import { beforeEach, describe, expect, it } from "vitest";
 
 const BASE = [
   { id: "bond-su", name: "Bond (Su)", level: 1 },

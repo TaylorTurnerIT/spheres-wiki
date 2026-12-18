@@ -1,11 +1,11 @@
-// Spheres Wiki edition-aware wiring over `@/pf1e/lib/classFeatureRoutes`.
+// Spheres Wiki edition-aware wiring over `@spheres-wiki/pf1e/lib/classFeatureRoutes`.
 import {
   buildPf1eArchetypeFeatureStaticPaths,
   buildPf1eClassFeatureStaticPaths,
   type ClassFeatureEditionHooks,
   type Pf1eArchetypeFeaturePageProps,
   type Pf1eClassFeaturePageProps,
-} from "@/pf1e/lib/classFeatureRoutes";
+} from "@spheres-wiki/pf1e/lib/classFeatureRoutes";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import {
   ARCHETYPE_FEATURE_PAIRING,

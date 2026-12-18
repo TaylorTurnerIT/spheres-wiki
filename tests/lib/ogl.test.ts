@@ -1,8 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { parse as parseYaml } from "yaml";
-import { wikiSiteConfig } from "@/config/wiki.site.config";
 import {
   buildAutoOglGroups,
   buildCcByAttributionGroups,
@@ -12,7 +9,10 @@ import {
   isCcByBook,
   isCommercialOglBook,
   normalizeOglTitle,
-} from "@/pf1e/lib/ogl";
+} from "@spheres-wiki/pf1e/lib/ogl";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
+import { wikiSiteConfig } from "@/config/wiki.site.config";
 import type { BookMeta } from "@/spheres/types";
 
 const CONTENT_DIR = path.resolve(__dirname, "../../src/content");

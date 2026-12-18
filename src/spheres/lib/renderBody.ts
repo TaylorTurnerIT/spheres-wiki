@@ -4,11 +4,11 @@ import {
   type FragmentHeading,
   stripBodySource,
 } from "@spheres-wiki/core/lib/renderBody";
-import remarkEntryLinks from "@/spheres/lib/remarkEntryLinks";
 import {
   findBaseAbilityByMarker,
   splitBodyOnMarkers,
-} from "@/spheres/lib/sphereMarkers";
+} from "@spheres-wiki/spheres/lib/sphereMarkers";
+import remarkEntryLinks from "@/spheres/lib/remarkEntryLinks";
 
 export {
   type FragmentHeading,

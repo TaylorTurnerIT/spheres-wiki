@@ -214,14 +214,14 @@ describe("design tokens and theme contrast", () => {
     expect(readSrc("packages/core/src/styles/tomSelect.css")).toMatch(
       /\.ts-control\s*\{[^}]*var\(--clr-control-border\)/s,
     );
-    expect(readSrc("src/styles/components/sphere-page.css")).toMatch(
-      /\.sphere-wb-select\s*\{[^}]*var\(--clr-control-border\)/s,
-    );
+    expect(
+      readSrc("packages/spheres/src/styles/components/sphere-page.css"),
+    ).toMatch(/\.sphere-wb-select\s*\{[^}]*var\(--clr-control-border\)/s);
     expect(readSrc("packages/core/src/components/ThemeBuilder.astro")).toMatch(
       /\.tb-input\s*\{[^}]*var\(--clr-control-border\)/s,
     );
     expect(
-      readSrc("src/spheres/castingTraditions/TraditionBuilder.astro"),
+      readSrc("packages/spheres/src/castingTraditions/TraditionBuilder.astro"),
     ).toMatch(/\.builder-select\s*\{[^}]*var\(--clr-control-border\)/s);
     expect(readSrc("src/pages/import-queue/index.astro")).toMatch(
       /\.iq-select\s*\{[^}]*var\(--clr-control-border\)/s,
@@ -250,7 +250,9 @@ describe("design tokens and theme contrast", () => {
 
 describe("navigation and layout contracts", () => {
   it("scopes every ArchetypeSwapper TomSelect override to its selector group", () => {
-    const swapper = readSrc("src/pf1e/components/ArchetypeSwapper.astro");
+    const swapper = readSrc(
+      "packages/pf1e/src/components/ArchetypeSwapper.astro",
+    );
     const tomSelectRules = swapper.match(/:global\([^{]*\.ts-[^{]*\{/g) ?? [];
     expect(tomSelectRules.length).toBeGreaterThan(0);
     for (const rule of tomSelectRules) {

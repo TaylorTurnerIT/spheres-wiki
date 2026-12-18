@@ -3,10 +3,10 @@ import { url } from "@spheres-wiki/core/lib/url";
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
 import SystemBookCollageBanner from '@spheres-wiki/core/components/SystemBookCollageBanner.astro';
 import { resolveEntryStore } from '@/spheres/entryStore';
-import SphereBadgeGrid from '@/spheres/components/SphereBadgeGrid.astro';
+import SphereBadgeGrid from '@spheres-wiki/spheres/components/SphereBadgeGrid.astro';
 import SectionHeading from '@spheres-wiki/core/components/SectionHeading.astro';
-import ClassRoster from '@/pf1e/components/ClassRoster.astro';
-import { isPrestigeClass } from '@/pf1e/lib/classProgression';
+import ClassRoster from '@spheres-wiki/pf1e/components/ClassRoster.astro';
+import { isPrestigeClass } from '@spheres-wiki/pf1e/lib/classProgression';
 import { supersededEntryKey, supersededKeysByPolished } from '@/spheres/lib/editionCounterparts';
 import {
   classifyEntryProvenance,

@@ -1,3 +1,8 @@
+import {
+  selectionFromTradition,
+  validateTradition,
+} from "@spheres-wiki/spheres/castingTraditions/rules";
+import type { TraditionData } from "@spheres-wiki/spheres/castingTraditions/types";
 import { describe, expect, it } from "vitest";
 import {
   type BuilderStore,
@@ -6,11 +11,6 @@ import {
   serializeDrawback,
   serializeTradition,
 } from "@/spheres/castingTraditions/builderHelpers";
-import {
-  selectionFromTradition,
-  validateTradition,
-} from "@/spheres/castingTraditions/rules";
-import type { TraditionData } from "@/spheres/castingTraditions/types";
 import {
   buildDefaultPreferences,
   type ContentPreferences,

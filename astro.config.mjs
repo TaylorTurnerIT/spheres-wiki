@@ -13,6 +13,7 @@ import rehypeTableScroll from "@spheres-wiki/core/lib/rehypeTableScroll.ts";
 import remarkArticleHeadings from "@spheres-wiki/core/lib/remarkArticleHeadings.ts";
 import remarkStripBodySource from "@spheres-wiki/core/lib/remarkStripBodySource.ts";
 import remarkStripTocFlags from "@spheres-wiki/core/lib/remarkStripTocFlags.ts";
+import { spheresAssetsIntegration } from "@spheres-wiki/spheres/astro/spheresAssetsIntegration.ts";
 import { defineConfig } from "astro/config";
 import rehypeRaw from "rehype-raw";
 import { parse as parseYaml } from "yaml";
@@ -104,6 +105,7 @@ export default defineConfig({
   },
   integrations: [
     vanillaExtractIntegration(),
+    spheresAssetsIntegration(),
     wikiConfigIntegration({
       siteConfigPath: fileURLToPath(
         new URL("./src/config/wiki.site.config.ts", import.meta.url),
@@ -133,7 +135,11 @@ export default defineConfig({
   },
   vite: {
     ssr: {
-      noExternal: ["@spheres-wiki/core"],
+      noExternal: [
+        "@spheres-wiki/core",
+        "@spheres-wiki/pf1e",
+        "@spheres-wiki/spheres",
+      ],
     },
     build: {
       chunkSizeWarningLimit: 200,

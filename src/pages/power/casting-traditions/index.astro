@@ -4,14 +4,14 @@ import EntryCardList from "@spheres-wiki/core/components/EntryCardList.astro";
 import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro";
 import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
 import { url } from "@spheres-wiki/core/lib/url";
-import { exportTraditionMarkdown } from "@/spheres/castingTraditions/export";
+import { exportTraditionMarkdown } from "@spheres-wiki/spheres/castingTraditions/export";
 import { getCastingTraditionPageData } from "@/spheres/castingTraditions/pageData";
 import {
   buildTraditionState,
   selectionFromTradition,
   validateTradition,
-} from "@/spheres/castingTraditions/rules";
-import TraditionBuilder from "@/spheres/castingTraditions/TraditionBuilder.astro";
+} from "@spheres-wiki/spheres/castingTraditions/rules";
+import TraditionBuilder from "@spheres-wiki/spheres/castingTraditions/TraditionBuilder.astro";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
 import { resolveArticleEditionProps } from "@/spheres/lib/articleRoutes";
@@ -233,7 +233,7 @@ const renderTabEntry = async (collection: string, articleId: string) => {
 
 <script>
   import { spheresBuilderStoreFilter } from "@/spheres/castingTraditions/spheresBuilderFilter";
-  import { installTraditionBuilderPage } from "@/spheres/castingTraditions/traditionBuilderClient";
+  import { installTraditionBuilderPage } from "@spheres-wiki/spheres/castingTraditions/traditionBuilderClient";
 
   installTraditionBuilderPage({ storeFilter: spheresBuilderStoreFilter });
 </script>

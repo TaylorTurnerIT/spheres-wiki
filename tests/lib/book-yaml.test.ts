@@ -1,9 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
+import {
+  findMissingCcByBooks,
+  findMissingOglBooks,
+} from "@spheres-wiki/pf1e/lib/ogl";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { wikiSiteConfig } from "@/config/wiki.site.config";
-import { findMissingCcByBooks, findMissingOglBooks } from "@/pf1e/lib/ogl";
 import type { BookMeta } from "@/spheres/types";
 
 const REQUIRED_FIELDS = [

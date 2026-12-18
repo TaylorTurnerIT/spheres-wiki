@@ -911,11 +911,15 @@ describe("Casting Tradition Builder XSS sanitization & accessibility contracts",
 
   it("keeps Builder dropdowns free of innerHTML and keeps checklist anchors outside labels", () => {
     const componentSrc = fs.readFileSync(
-      path.resolve("src/spheres/castingTraditions/TraditionBuilder.astro"),
+      path.resolve(
+        "packages/spheres/src/castingTraditions/TraditionBuilder.astro",
+      ),
       "utf8",
     );
     const clientSrc = fs.readFileSync(
-      path.resolve("src/spheres/castingTraditions/traditionBuilderClient.ts"),
+      path.resolve(
+        "packages/spheres/src/castingTraditions/traditionBuilderClient.ts",
+      ),
       "utf8",
     );
     expect(clientSrc).not.toContain("sel.innerHTML =");

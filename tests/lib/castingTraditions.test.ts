@@ -1,11 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { parse as parseYaml } from "yaml";
 import {
   exportTraditionJson,
   exportTraditionMarkdown,
-} from "../../src/spheres/castingTraditions/export";
+} from "@spheres-wiki/spheres/castingTraditions/export";
 import {
   bonusSpellPointFormula,
   buildTraditionState,
@@ -15,11 +13,13 @@ import {
   selectionFromTradition,
   type TraditionRulesConfig,
   validateTradition,
-} from "../../src/spheres/castingTraditions/rules";
+} from "@spheres-wiki/spheres/castingTraditions/rules";
 import type {
   TraditionData,
   TraditionSelection,
-} from "../../src/spheres/castingTraditions/types";
+} from "@spheres-wiki/spheres/castingTraditions/types";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 import type { TraditionEntry } from "../../src/spheres/types";
 
 function allowedAbilityIds(

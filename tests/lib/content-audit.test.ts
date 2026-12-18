@@ -246,9 +246,12 @@ function collectSphereIconViolations(
 const contentDir = path.resolve(__dirname, "../../src/content");
 const spritePath = path.resolve(
   __dirname,
-  "../../src/spheres/components/SpheresSvgSprite.astro",
+  "../../packages/spheres/src/components/SpheresSvgSprite.astro",
 );
-const iconDirectory = path.resolve(__dirname, "../../src/assets/spheres-icons");
+const iconDirectory = path.resolve(
+  __dirname,
+  "../../packages/spheres/src/assets/spheres-icons",
+);
 const symbolIds = loadSymbolIds(spritePath, iconDirectory);
 const auditCache = loadContentAuditCache(contentDir);
 

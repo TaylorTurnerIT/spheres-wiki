@@ -11,10 +11,13 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
     rootDir,
     "packages/core/src/components/TableOfContents.astro",
   );
-  const classClientPath = path.join(rootDir, "src/pf1e/lib/classPageClient.ts");
+  const classClientPath = path.join(
+    rootDir,
+    "packages/pf1e/src/lib/classPageClient.ts",
+  );
   const sphereShellPath = path.join(
     rootDir,
-    "src/spheres/components/SpherePageShell.astro",
+    "packages/spheres/src/components/SpherePageShell.astro",
   );
   const spherePath = path.join(
     rootDir,
