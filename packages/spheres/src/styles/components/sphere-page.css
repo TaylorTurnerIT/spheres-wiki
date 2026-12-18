@@ -473,7 +473,7 @@
       background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .sphere-page .entry-card--collapsible {
+  .entry-card--collapsible {
     --entry-card-bg: var(--clr-bg);
     background: var(--entry-card-bg);
     padding: 0;
@@ -481,6 +481,13 @@
     transition:
       background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card--collapsible[data-open="false"] {
+    cursor: pointer;
+  }
+  .entry-card--collapsible:hover {
+    border-color: color-mix(in srgb, var(--clr-active) 44%, var(--clr-border));
+    border-left-color: var(--clr-active);
   }
   .sphere-catalog .entry-card--collapsible,
   .sphere-related .entry-card--collapsible {
@@ -491,26 +498,17 @@
   .sphere-related .entry-card--collapsible[data-open="false"] {
     contain-intrinsic-size: auto 84px;
   }
+  .entry-card--collapsible[data-open="false"]:hover:not(:has(a:hover)) {
+    background: color-mix(in srgb, var(--clr-active) 5%, var(--entry-card-bg));
+  }
+  .entry-card--collapsible[data-open="false"]:active:not(:has(a:active)) {
+    background: color-mix(in srgb, var(--clr-active) 10%, var(--entry-card-bg));
+  }
   @media (max-width: 768px) {
     .sphere-catalog .entry-card--collapsible[data-open="false"],
     .sphere-related .entry-card--collapsible[data-open="false"] {
       contain-intrinsic-size: auto 160px;
     }
-  }
-  .sphere-page .entry-card--collapsible[data-open="false"] {
-    cursor: pointer;
-  }
-  .sphere-page
-    .entry-card--collapsible[data-open="false"]:hover:not(:has(a:hover)) {
-    background: color-mix(in srgb, var(--clr-active) 5%, var(--entry-card-bg));
-  }
-  .sphere-page
-    .entry-card--collapsible[data-open="false"]:active:not(:has(a:active)) {
-    background: color-mix(in srgb, var(--clr-active) 10%, var(--entry-card-bg));
-  }
-  .sphere-page .entry-card--collapsible:hover {
-    border-color: color-mix(in srgb, var(--clr-active) 44%, var(--clr-border));
-    border-left-color: var(--clr-active);
   }
   .entry-header-main {
     display: contents;
@@ -530,6 +528,7 @@
       background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .entry-card--collapsible:has(> .entry-card-preview) > .entry-card-summary,
   .entry-card--collapsible[data-open="true"] > .entry-card-summary {
     border-bottom-color: var(--clr-border);
   }
@@ -543,12 +542,19 @@
     padding: 0;
     border: none;
     background: none;
-    color: inherit;
+    color: var(--clr-muted);
     font: inherit;
     cursor: pointer;
     transition:
       color 150ms cubic-bezier(0.22, 1, 0.36, 1),
       opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card-toggle:hover {
+    color: var(--clr-active);
+  }
+  .entry-card-toggle:active {
+    color: var(--clr-active);
+    opacity: 0.78;
   }
   .entry-card-toggle > .entry-chevron {
     position: relative;
@@ -677,7 +683,7 @@
      so opening and closing never resizes .entry-card-summary. Uses margin
      instead of bottom padding so -webkit-line-clamp cannot bleed into padding. */
   .entry-card-preview {
-    margin: 0 var(--sp-4) var(--sp-3);
+    margin: var(--sp-2) var(--sp-4) var(--sp-3);
     padding: 0;
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -692,6 +698,13 @@
     color: var(--clr-muted);
     cursor: pointer;
     user-select: none;
+  }
+  .entry-card-preview mark {
+    background: color-mix(in srgb, var(--clr-active) 20%, transparent);
+    color: var(--clr-text);
+    font-weight: 600;
+    border-radius: 2px;
+    padding: 0 2px;
   }
   .entry-card--collapsible[data-open="true"] > .entry-card-preview {
     display: none;
@@ -714,6 +727,7 @@
       content-visibility: hidden;
     }
   }
+  .entry-card--collapsible .entry-description,
   .sphere-page .entry-card-block .entry-description {
     margin-bottom: 0;
   }

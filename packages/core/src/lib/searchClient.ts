@@ -1,5 +1,6 @@
-// Search page client: browse-all rendering, Pagefind queries, TomSelect
-// filters, and URL param sync. Loaded by pages/search/index.astro.
+// Search page client: browse-all rendering, sharded summaries, Pagefind
+// queries, canonical collapsible EntryCard expansion, TomSelect filters,
+// sorting, and URL param sync. Loaded by pages/search/index.astro.
 
 import { getClientEntryPolicy } from "../contracts/entryPolicy";
 import {
@@ -16,14 +17,26 @@ import {
   type SearchResult,
 } from "./pagefindClient";
 import {
+  parseSearchTags,
+  renderExpandedCardFooter,
+  renderSearchCard,
+} from "./searchCardRenderer";
+import {
   type CompactSearchManifestEntry,
   decodeCompactSearchManifest,
   isCompactSearchManifest,
+  SEARCH_SUMMARY_SHARD_SIZE,
 } from "./searchManifestDecoder";
 import { createTomSelect } from "./tomSelectInit";
 
 const PAGE_SIZE = 40;
 let lastSearchQuery: string | null = null;
+
+type BrowseSortOrder = "default" | "asc" | "desc";
+
+interface IndexedSearchResult extends SearchResult {
+  manifestIndex?: number;
+}
 
 function requireSearchElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -68,8 +81,8 @@ function readSearchPageConfig(dataEl: HTMLElement | null): SearchClientConfig {
   return getSearchClientConfig();
 }
 
-let browseManifest: SearchResult[] = [];
-let allData: SearchResult[] = [];
+let browseManifest: IndexedSearchResult[] = [];
+let allData: IndexedSearchResult[] = [];
 let resultHandles: PagefindResultHandle[] = [];
 let resultCursor = 0;
 let pagefindFilteredAny = false;
@@ -80,14 +93,22 @@ let activeSystem: string | null = null;
 let activeType: string | null = null;
 let activeSphere: string | null = null;
 let activeTag: string | null = null;
+let activeSort: BrowseSortOrder = "default";
 let tsInstances: Record<string, any> = {};
 let browseAll = false;
 let tagTemplates: Record<string, string> = Object.create(null);
 let tagTemplatesLoaded = false;
+let tagLabelById: Record<string, string> = Object.create(null);
+let summaryShardCount = 0;
+let summaryShardBase = "";
+let preferencesHref = "";
 let scheduleSearch: (query: string | null, debounce?: boolean) => void =
   () => {};
 
 let browseManifestPromise: Promise<void> | null = null;
+const summaryShardPromises = new Map<number, Promise<string[]>>();
+const summaryShardValues = new Map<number, string[]>();
+const expandedBodyCache = new Map<string, Promise<string>>();
 
 function yieldToMain(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0));
@@ -104,9 +125,13 @@ function ensureTagTemplates(): void {
   });
 }
 
-function toManifestSearchResult(e: CompactSearchManifestEntry): SearchResult {
+function toManifestSearchResult(
+  e: CompactSearchManifestEntry,
+  manifestIndex: number,
+): IndexedSearchResult {
   return {
     url: e.url,
+    manifestIndex,
     meta: {
       title: e.title,
       system: e.system,
@@ -114,6 +139,7 @@ function toManifestSearchResult(e: CompactSearchManifestEntry): SearchResult {
       sphere: e.sphere ?? "",
       tags: e.tags ?? "",
       subtitle: e.subtitle ?? "",
+      book: e.book ?? "",
       provenance: e.provenance ?? "",
     },
     excerpt: "",
@@ -122,13 +148,16 @@ function toManifestSearchResult(e: CompactSearchManifestEntry): SearchResult {
 
 async function normalizeManifestEntries(
   entries: unknown[],
-): Promise<SearchResult[]> {
-  const out = new Array<SearchResult>(entries.length);
+): Promise<IndexedSearchResult[]> {
+  const out = new Array<IndexedSearchResult>(entries.length);
   const CHUNK_SIZE = 4000;
   for (let i = 0; i < entries.length; i += CHUNK_SIZE) {
     const end = Math.min(i + CHUNK_SIZE, entries.length);
     for (let j = i; j < end; j++) {
-      out[j] = toManifestSearchResult(entries[j] as CompactSearchManifestEntry);
+      out[j] = toManifestSearchResult(
+        entries[j] as CompactSearchManifestEntry,
+        j,
+      );
     }
     if (end < entries.length) await yieldToMain();
   }
@@ -166,6 +195,214 @@ async function loadBrowseManifest() {
   await browseManifestPromise;
 }
 
+function fetchSummaryShard(shardIdx: number): Promise<string[]> {
+  const existing = summaryShardPromises.get(shardIdx);
+  if (existing) return existing;
+  const base =
+    summaryShardBase || `${import.meta.env.BASE_URL}search/summaries/`;
+  const promise = (async () => {
+    try {
+      const r = await fetch(`${base}${shardIdx}.json`);
+      if (!r.ok) return [] as string[];
+      const data: unknown = await r.json();
+      return Array.isArray(data) ? (data as string[]) : [];
+    } catch {
+      return [] as string[];
+    }
+  })().then((summaries) => {
+    summaryShardValues.set(shardIdx, summaries);
+    return summaries;
+  });
+  summaryShardPromises.set(shardIdx, promise);
+  return promise;
+}
+
+async function ensureSummariesForBatch(
+  entries: readonly IndexedSearchResult[],
+): Promise<void> {
+  if (summaryShardCount <= 0) return;
+  const needed = new Set<number>();
+  for (const entry of entries) {
+    if (entry.manifestIndex === undefined || entry.excerpt) continue;
+    const shard = Math.floor(entry.manifestIndex / SEARCH_SUMMARY_SHARD_SIZE);
+    if (
+      shard >= 0 &&
+      shard < summaryShardCount &&
+      !summaryShardValues.has(shard)
+    ) {
+      needed.add(shard);
+    }
+  }
+  if (needed.size === 0) return;
+  await Promise.all([...needed].map(fetchSummaryShard));
+}
+
+function summaryForResult(r: IndexedSearchResult): string {
+  if (r.meta?.summary) return r.meta.summary;
+  if (r.manifestIndex === undefined) return "";
+  const shard = Math.floor(r.manifestIndex / SEARCH_SUMMARY_SHARD_SIZE);
+  const offset = r.manifestIndex % SEARCH_SUMMARY_SHARD_SIZE;
+  return summaryShardValues.get(shard)?.[offset] ?? "";
+}
+
+function sanitizeExtractedFragment(root: Element): string {
+  const clone = root.cloneNode(true) as Element;
+  for (const el of clone.querySelectorAll("script, style")) {
+    el.remove();
+  }
+  return clone.outerHTML;
+}
+
+function extractEntryBodyHtml(doc: Document): string {
+  const main = doc.querySelector(".content-main");
+  if (main) {
+    const chunks: string[] = [];
+    const prereq = main.querySelector(":scope > .entry-prerequisites-note");
+    if (prereq) chunks.push(sanitizeExtractedFragment(prereq));
+
+    const summaryCard = main.querySelector(":scope > .detail-summary-card");
+    if (summaryCard) chunks.push(sanitizeExtractedFragment(summaryCard));
+
+    const sphereDesc = main.querySelector(".sphere-description");
+    if (sphereDesc) chunks.push(sanitizeExtractedFragment(sphereDesc));
+
+    const directDesc = main.querySelector(":scope > .entry-description");
+    const overviewDesc = main.querySelector(
+      ".sphere-overview > .entry-description",
+    );
+    const desc = directDesc ?? overviewDesc;
+    if (desc) chunks.push(sanitizeExtractedFragment(desc));
+
+    if (chunks.length > 0) return chunks.join("");
+  }
+
+  const articleBody = doc.querySelector(".article-content .content-body");
+  if (articleBody) {
+    const previewBlocks = Array.from(articleBody.children)
+      .filter((el) => el.tagName !== "SCRIPT" && el.tagName !== "STYLE")
+      .slice(0, 4)
+      .map(sanitizeExtractedFragment)
+      .join("");
+    if (previewBlocks) {
+      return `<div class="entry-description">${previewBlocks}</div>`;
+    }
+  }
+
+  return "";
+}
+
+function loadExpandedCardBody(href: string): Promise<string> {
+  const cached = expandedBodyCache.get(href);
+  if (cached) return cached;
+  const promise = (async () => {
+    const res = await fetch(href);
+    if (!res.ok) throw new Error(`Entry request failed: ${res.status}`);
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    return extractEntryBodyHtml(doc);
+  })().catch((err) => {
+    expandedBodyCache.delete(href);
+    throw err;
+  });
+  expandedBodyCache.set(href, promise);
+  return promise;
+}
+
+function setCardOpenState(card: HTMLElement, open: boolean): void {
+  card.dataset.open = String(open);
+  const toggle = card.querySelector<HTMLButtonElement>(".entry-card-toggle");
+  toggle?.setAttribute("aria-expanded", String(open));
+  const body = card.querySelector<HTMLElement>(":scope > .entry-card-body");
+  if (!body) return;
+  if (open) body.removeAttribute("hidden");
+  else body.setAttribute("hidden", "until-found");
+}
+
+function getCardHrefAndName(card: HTMLElement): { href: string; name: string } {
+  const href =
+    card.dataset.entryHref ||
+    card
+      .querySelector<HTMLAnchorElement>("a.talent-name")
+      ?.getAttribute("href") ||
+    "";
+  const name =
+    card.dataset.entryName ||
+    card.querySelector(".talent-name")?.textContent?.trim() ||
+    "Entry";
+  return { href, name };
+}
+
+async function toggleSearchCard(card: HTMLElement): Promise<void> {
+  const isOpen = card.dataset.open === "true";
+  if (isOpen) {
+    setCardOpenState(card, false);
+    return;
+  }
+
+  setCardOpenState(card, true);
+  const body = card.querySelector<HTMLElement>(":scope > .entry-card-body");
+  if (!body || body.dataset.loaded === "true") return;
+
+  const { href, name } = getCardHrefAndName(card);
+  if (!href) return;
+
+  body.innerHTML = `<p class="sp-card-loading">Loading entry…</p>${renderExpandedCardFooter(href, name)}`;
+  try {
+    const contentHtml = await loadExpandedCardBody(href);
+    if (!card.isConnected) return;
+    const fallbackNote =
+      '<p class="sp-card-error">Open the full page to view this entry.</p>';
+    body.innerHTML = `${contentHtml || fallbackNote}${renderExpandedCardFooter(href, name)}`;
+    body.dataset.loaded = "true";
+  } catch {
+    if (!card.isConnected) return;
+    body.innerHTML = `<p class="sp-card-error">Could not load entry preview.</p>${renderExpandedCardFooter(href, name)}`;
+  }
+}
+
+function flashCopyButton(btn: HTMLButtonElement): void {
+  const label = btn.querySelector<HTMLElement>(".entry-copy-label");
+  const use = btn.querySelector<SVGUseElement>("use");
+  const origLabel = label?.textContent ?? "";
+  const origHref = use?.getAttribute("href") ?? "";
+  btn.dataset.copied = "true";
+  if (label) label.textContent = "Copied";
+  if (use) use.setAttribute("href", "#ui-check");
+  setTimeout(() => {
+    delete btn.dataset.copied;
+    if (label && origLabel) label.textContent = origLabel;
+    if (use && origHref) use.setAttribute("href", origHref);
+  }, 1600);
+}
+
+function handleCardCopyClick(btn: HTMLButtonElement): void {
+  const card = btn.closest<HTMLElement>(".sp-result");
+  const linkHref = btn.dataset.spCopyLink;
+  let text = "";
+  if (linkHref) {
+    text = new URL(linkHref, window.location.origin).href;
+  } else if (card) {
+    const name = btn.dataset.spCopyName ?? "";
+    const bodyText =
+      card
+        .querySelector<HTMLElement>(
+          ":scope > .entry-card-body .entry-description",
+        )
+        ?.textContent?.trim() ??
+      card
+        .querySelector<HTMLElement>(":scope > .entry-card-preview")
+        ?.textContent?.trim() ??
+      "";
+    text = name && bodyText ? `${name}\n\n${bodyText}` : name || bodyText;
+  }
+  if (!text || !navigator.clipboard?.writeText) return;
+  void navigator.clipboard.writeText(text).then(() => flashCopyButton(btn));
+}
+
+function parseSortParam(raw: string | null): BrowseSortOrder {
+  return raw === "asc" || raw === "desc" ? raw : "default";
+}
+
 function getParams() {
   const p = new URLSearchParams(window.location.search);
   return {
@@ -174,6 +411,7 @@ function getParams() {
     type: p.get("type") ?? "",
     sphere: p.get("sphere") ?? "",
     tag: p.get("tag") ?? "",
+    sort: parseSortParam(p.get("sort")),
   };
 }
 
@@ -183,6 +421,7 @@ function pushParams(
   type: string,
   sphere: string,
   tag: string,
+  sort: BrowseSortOrder = activeSort,
 ) {
   const p = new URLSearchParams();
   if (q) p.set("q", q);
@@ -190,6 +429,7 @@ function pushParams(
   if (type) p.set("type", type);
   if (sphere) p.set("sphere", sphere);
   if (tag) p.set("tag", tag);
+  if (sort !== "default") p.set("sort", sort);
   const qs = p.toString();
   history.replaceState(
     history.state,
@@ -202,15 +442,6 @@ function systemKeyToMeta(key: string): string {
   return (
     Object.entries(systemMapByLabel).find(([, v]) => v.key === key)?.[0] ?? key
   );
-}
-
-function parseTags(raw: string): string[] {
-  return raw
-    ? raw
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean)
-    : [];
 }
 
 function isAllowedByPrefs(r: SearchResult): boolean {
@@ -226,7 +457,7 @@ function hasManifestTag(rawTags: string, tag: string): boolean {
   if (!rawTags) return false;
   let set = parsedTagSetCache.get(rawTags);
   if (!set) {
-    set = new Set(parseTags(rawTags));
+    set = new Set(parseSearchTags(rawTags));
     parsedTagSetCache.set(rawTags, set);
   }
   return set.has(tag);
@@ -257,13 +488,23 @@ function matchesActiveFacets(
   return true;
 }
 
+function sortBrowseResults(
+  results: IndexedSearchResult[],
+): IndexedSearchResult[] {
+  if (activeSort === "default") return results;
+  const dir = activeSort === "desc" ? -1 : 1;
+  return [...results].sort(
+    (a, b) => dir * (a.meta?.title ?? "").localeCompare(b.meta?.title ?? ""),
+  );
+}
+
 function filterBrowseResults(): {
-  results: SearchResult[];
+  results: IndexedSearchResult[];
   allowedCount: number;
 } {
   const targetSystem = activeSystem ? systemKeyToMeta(activeSystem) : "";
   const isVisible = createPrefVisibilityCache();
-  const results: SearchResult[] = [];
+  const results: IndexedSearchResult[] = [];
   let allowedCount = 0;
 
   for (const r of allData) {
@@ -275,7 +516,7 @@ function filterBrowseResults(): {
     }
   }
 
-  return { results, allowedCount };
+  return { results: sortBrowseResults(results), allowedCount };
 }
 
 function formatResultCount(
@@ -302,10 +543,77 @@ function hasActiveSearchFilters(): boolean {
   );
 }
 
+function buildActiveFilterSummary(query: string): string {
+  const parts: string[] = [];
+  if (activeSystem) {
+    const label = systemMapByLabel[systemKeyToMeta(activeSystem)]?.label;
+    parts.push(label || activeSystem);
+  }
+  if (activeType) {
+    parts.push(
+      Object.hasOwn(activeConfig.kindLabels, activeType)
+        ? activeConfig.kindLabels[activeType]
+        : activeType,
+    );
+  }
+  if (activeSphere) parts.push(`${activeSphere} Sphere`);
+  if (activeTag) {
+    const label = Object.hasOwn(tagLabelById, activeTag)
+      ? tagLabelById[activeTag]
+      : activeTag;
+    parts.push(`Tag: ${label}`);
+  }
+  if (query && parts.length > 0) {
+    return `Matching “${query}” in ${parts.join(" · ")}.`;
+  }
+  if (query) return `Matching “${query}”.`;
+  if (parts.length > 0) return `Filtered by ${parts.join(" · ")}.`;
+  return "Filters are narrowing these results.";
+}
+
+function syncClearButton(): void {
+  const input = document.getElementById("sp-input") as HTMLInputElement | null;
+  const clearBtn = document.getElementById("sp-clear");
+  if (clearBtn) {
+    clearBtn.hidden = !(input && input.value.length > 0);
+  }
+}
+
+function syncSortControl(isQueryMode: boolean): void {
+  const select = document.getElementById(
+    "sp-sort-select",
+  ) as HTMLSelectElement | null;
+  if (!select) return;
+  let relOpt = select.querySelector<HTMLOptionElement>(
+    'option[value="relevance"]',
+  );
+  if (isQueryMode) {
+    if (!relOpt) {
+      relOpt = document.createElement("option");
+      relOpt.value = "relevance";
+      relOpt.textContent = "Relevance";
+      select.prepend(relOpt);
+    }
+    select.value = "relevance";
+    select.disabled = true;
+  } else {
+    relOpt?.remove();
+    select.disabled = false;
+    select.value = activeSort;
+  }
+}
+
 function syncActiveFilterBar(): void {
   const activeBar = document.getElementById("sp-active-bar");
-  if (activeBar) {
-    activeBar.hidden = !hasActiveSearchFilters();
+  const input = document.getElementById("sp-input") as HTMLInputElement | null;
+  const query = input?.value.trim() ?? "";
+  syncClearButton();
+  if (!activeBar) return;
+  const active = hasActiveSearchFilters();
+  activeBar.hidden = !active;
+  const textEl = document.getElementById("sp-active-text");
+  if (textEl && active) {
+    textEl.textContent = buildActiveFilterSummary(query);
   }
 }
 
@@ -325,107 +633,81 @@ function resetAllFilters(): void {
   activeType = null;
   activeSphere = null;
   activeTag = null;
+  activeSort = "default";
   tsInstances.system?.setValue("", true);
   tsInstances.type?.setValue("", true);
   tsInstances.sphere?.setValue("", true);
   tsInstances.tag?.setValue("", true);
+  syncSortControl(false);
   displayCount = PAGE_SIZE;
-  pushParams("", "", "", "", "");
+  pushParams("", "", "", "", "", "default");
   scheduleSearch(null);
   input?.focus();
 }
 
-function formatSearchSourceLabel(
-  type: string,
-  sphere: string,
-  typeLabel: string,
-  sysLabel?: string,
-): string {
-  if (type === "sphere") return sysLabel ?? "";
-  if (sphere) return typeLabel;
-  return sysLabel ? `${sysLabel} · ${typeLabel}` : typeLabel;
+function hasKnownTagTemplate(tagId: string): boolean {
+  return Object.hasOwn(tagTemplates, tagId);
 }
 
-function buildSearchResultTagHtml(
-  metaTags: string,
-  type: string,
-  tier: string,
-  sphere: string,
-): string {
-  let tags = parseTags(metaTags);
-  if (type && type !== "sphere" && !tags.includes(type)) {
-    tags = [type, ...tags];
-  }
-  if (tier && !tags.includes(tier)) tags = [tier, ...tags];
-
-  const tagHtml = tags
-    .map((t) => {
-      const templateHtml = Object.hasOwn(tagTemplates, t)
-        ? tagTemplates[t]
-        : undefined;
-      if (templateHtml) return templateHtml;
-      return `<span class="tag-wrapper talent-tag" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`;
-    })
-    .join("");
-  const sphereTagHtml =
-    sphere && type !== "sphere"
-      ? `<span class="tag-wrapper talent-tag" data-tag="sphere-name" style="--tag-clr: var(--clr-ns)">${escapeHtml(sphere)}</span>`
-      : "";
-  return `${sphereTagHtml}${tagHtml}`;
-}
-
-function resolveSearchResultMeta(r: SearchResult) {
-  const meta = r.meta ?? {};
-  const system = meta.system ?? "";
-  const type = meta.type ?? "";
-  const sphere = meta.sphere ?? "";
-  const sysEntry = Object.hasOwn(systemMapByLabel, system)
-    ? systemMapByLabel[system]
+function resolveTagBadgeHtml(tagId: string, fallbackLabel?: string): string {
+  const templateHtml = Object.hasOwn(tagTemplates, tagId)
+    ? tagTemplates[tagId]
     : undefined;
-  const typeLabel = Object.hasOwn(activeConfig.kindLabels, type)
-    ? activeConfig.kindLabels[type]
-    : type;
-  return {
-    title: meta.title ?? "Untitled",
-    sourceLabel: formatSearchSourceLabel(
-      type,
-      sphere,
-      typeLabel,
-      sysEntry?.label,
-    ),
-    headerTagHtml: buildSearchResultTagHtml(
-      meta.tags ?? "",
-      type,
-      meta.tier ?? "",
-      sphere,
-    ),
-    sysClass: sysEntry?.cssKey ? ` ${escapeHtml(sysEntry.cssKey)}` : "",
-  };
+  if (templateHtml) return templateHtml;
+  const label = fallbackLabel ?? tagId;
+  return `<span class="tag-wrapper talent-tag" data-tag="${escapeHtml(tagId)}">${escapeHtml(label)}</span>`;
 }
 
-function renderSearchResultCard(r: SearchResult): string {
-  const { title, sourceLabel, headerTagHtml, sysClass } =
-    resolveSearchResultMeta(r);
-  const sourceHtml = sourceLabel
-    ? `<span class="talent-source">${escapeHtml(sourceLabel)}</span>`
-    : "";
-  const tagsHtml = headerTagHtml
-    ? `<div class="talent-header-bottom">${headerTagHtml}</div>`
-    : "";
-  const excerptHtml = r.excerpt
-    ? `<div class="sp-result-excerpt">${r.excerpt}</div>`
-    : "";
+function renderSearchResultCard(
+  r: IndexedSearchResult,
+  cardIndex: number,
+): string {
+  const meta = r.meta ?? {};
+  return renderSearchCard(
+    {
+      url: r.url,
+      title: meta.title ?? "Untitled",
+      system: meta.system ?? "",
+      type: meta.type ?? "",
+      sphere: meta.sphere ?? "",
+      book: meta.book ?? "",
+      tier: meta.tier ?? "",
+      tags: meta.tags ?? "",
+      summary: summaryForResult(r),
+      excerptHtml: r.excerpt || undefined,
+      cardIndex,
+    },
+    {
+      systemMetaByLabel: systemMapByLabel,
+      kindLabels: activeConfig.kindLabels,
+      hasTag: hasKnownTagTemplate,
+      resolveTagHtml: resolveTagBadgeHtml,
+    },
+  );
+}
 
-  return `<a href="${escapeHtml(r.url)}" class="sp-result accent-card${sysClass}">
-      <div class="talent-header">
-        <div class="talent-header-top">
-          <span class="talent-name">${escapeHtml(title)}</span>
-          ${sourceHtml}
-        </div>
-        ${tagsHtml}
-      </div>
-      ${excerptHtml}
-    </a>`;
+function renderEmptyStateHtml(): string {
+  const hasFilters = hasActiveSearchFilters();
+  const hasPrefs =
+    getClientEntryPolicy().hasActiveContentFilters() &&
+    Boolean(preferencesHref);
+  const resetBtnHtml = hasFilters
+    ? `<button type="button" class="btn sp-empty-reset" data-sp-reset>Reset filters</button>`
+    : "";
+  const prefLinkHtml = hasPrefs
+    ? `<a class="btn" href="${escapeHtml(preferencesHref)}">Open Content Preferences</a>`
+    : "";
+  const fallbackCfg = activeConfig.crossWikiSearchFallback;
+  const trimmedQuery = (lastSearchQuery ?? "").trim();
+  const fallbackHtml =
+    fallbackCfg && trimmedQuery
+      ? `<p class="sp-empty-fallback"><a href="${escapeHtml(formatCrossWikiSearchFallbackUrl(fallbackCfg.urlTemplate, trimmedQuery))}" rel="noopener">${escapeHtml(fallbackCfg.label)}</a></p>`
+      : "";
+  const actionsHtml =
+    prefLinkHtml || resetBtnHtml
+      ? `<div class="sp-empty-actions">${prefLinkHtml}${resetBtnHtml}</div>`
+      : "";
+  return `<div class="sp-empty"><p>No results for this query.</p>${fallbackHtml}${actionsHtml}</div>`;
 }
 
 function renderResults(appendFrom = 0) {
@@ -449,7 +731,7 @@ function renderResults(appendFrom = 0) {
 
   ensureTagTemplates();
 
-  statusEl.className = "sp-status";
+  statusEl.classList.remove("loading");
   statusEl.hidden = false;
   statusEl.textContent = formatResultCount(
     filteredTotal,
@@ -460,26 +742,32 @@ function renderResults(appendFrom = 0) {
   setLoadMoreBusy(false);
 
   if (filteredTotal === 0) {
-    const resetBtnHtml = hasActiveSearchFilters()
-      ? `<button type="button" class="btn sp-empty-reset" data-sp-reset>Reset filters</button>`
-      : "";
-    const fallbackCfg = activeConfig.crossWikiSearchFallback;
-    const trimmedQuery = (lastSearchQuery ?? "").trim();
-    const fallbackHtml =
-      fallbackCfg && trimmedQuery
-        ? `<p class="sp-empty-fallback"><a href="${escapeHtml(formatCrossWikiSearchFallbackUrl(fallbackCfg.urlTemplate, trimmedQuery))}" rel="noopener">${escapeHtml(fallbackCfg.label)}</a></p>`
-        : "";
-    resultsEl.innerHTML = `<div class="sp-empty"><p>No results for this query.</p>${fallbackHtml}${resetBtnHtml}</div>`;
+    resultsEl.innerHTML = renderEmptyStateHtml();
     loadMoreEl.hidden = true;
     return;
   }
 
-  const html = showing.slice(appendFrom).map(renderSearchResultCard).join("");
+  const html = showing
+    .slice(appendFrom)
+    .map((entry, idx) => renderSearchResultCard(entry, appendFrom + idx))
+    .join("");
 
   if (appendFrom > 0) resultsEl.insertAdjacentHTML("beforeend", html);
   else resultsEl.innerHTML = html;
 
   loadMoreEl.hidden = !hasMore;
+}
+
+async function renderBrowsePage(
+  serial: number,
+  signal: AbortSignal,
+  appendFrom = 0,
+): Promise<void> {
+  const { results } = filterBrowseResults();
+  const batch = results.slice(appendFrom, displayCount);
+  await ensureSummariesForBatch(batch);
+  if (!isCurrentSearch(serial, signal)) return;
+  renderResults(appendFrom);
 }
 
 function makeOnChange(key: string) {
@@ -609,6 +897,7 @@ function matchesManifestQuery(r: SearchResult, qLower: string): boolean {
     r.meta?.sphere ?? "",
     r.meta?.tags ?? "",
     r.meta?.subtitle ?? "",
+    r.meta?.book ?? "",
     r.url,
   ];
   return fields.some((field) => field.toLowerCase().includes(qLower));
@@ -617,10 +906,10 @@ function matchesManifestQuery(r: SearchResult, qLower: string): boolean {
 function showSearchError(): void {
   const status = requireSearchElement<HTMLElement>("sp-status");
   const results = requireSearchElement<HTMLElement>("sp-results");
-  status.className = "sp-status";
+  status.classList.remove("loading");
   status.textContent =
     "Search could not be loaded. Change the query or filters to retry.";
-  results.innerHTML = `<div class="sp-empty" role="alert"><p>Search could not be loaded.</p><button type="button" class="btn sp-empty-reset" data-sp-retry>Retry</button></div>`;
+  results.innerHTML = `<div class="sp-empty" role="alert"><p>Search could not be loaded.</p><div class="sp-empty-actions"><button type="button" class="btn sp-empty-reset" data-sp-retry>Retry</button></div></div>`;
   setLoadMoreBusy(false);
   requireSearchElement<HTMLElement>("sp-load-more").hidden = true;
 }
@@ -688,7 +977,7 @@ async function loadMore(signal: AbortSignal): Promise<void> {
   if (browseAll) {
     const renderedCount = displayCount;
     displayCount += PAGE_SIZE;
-    renderResults(renderedCount);
+    await renderBrowsePage(searchSerial, signal, renderedCount);
   } else {
     await appendQueryPage(searchSerial, signal);
   }
@@ -715,7 +1004,7 @@ async function runManifestSearch(
   }
   displayCount = PAGE_SIZE;
   resultsSerial = requestSerial;
-  renderResults();
+  await renderBrowsePage(requestSerial, signal, 0);
 }
 
 async function search(query: string | null, signal: AbortSignal) {
@@ -730,9 +1019,10 @@ async function search(query: string | null, signal: AbortSignal) {
   browseAll = useManifest;
   resultsSerial = null;
   loadingPageSerial = null;
+  syncSortControl(!useManifest);
 
   statusEl.hidden = false;
-  statusEl.className = "sp-status loading";
+  statusEl.classList.add("loading");
   statusEl.textContent = query === null ? "Loading" : "Searching";
   syncActiveFilterBar();
   if (query !== null) {
@@ -769,6 +1059,94 @@ document.addEventListener("astro:before-swap", () => {
   cleanupSearchPage = () => {};
 });
 
+function bindSortControl(input: HTMLInputElement, signal: AbortSignal): void {
+  const sortSelect = document.getElementById(
+    "sp-sort-select",
+  ) as HTMLSelectElement | null;
+  if (!sortSelect) return;
+  sortSelect.value = activeSort;
+  sortSelect.addEventListener(
+    "change",
+    () => {
+      activeSort = parseSortParam(sortSelect.value);
+      displayCount = PAGE_SIZE;
+      const query = input.value.trim();
+      pushParams(
+        query,
+        activeSystem ?? "",
+        activeType ?? "",
+        activeSphere ?? "",
+        activeTag ?? "",
+        activeSort,
+      );
+      if (browseAll && resultsSerial === searchSerial) {
+        void renderBrowsePage(searchSerial, signal, 0);
+      }
+    },
+    { signal },
+  );
+}
+
+function bindClearControl(input: HTMLInputElement, signal: AbortSignal): void {
+  const clearBtn = document.getElementById("sp-clear");
+  if (!clearBtn) return;
+  clearBtn.addEventListener(
+    "click",
+    () => {
+      input.value = "";
+      displayCount = PAGE_SIZE;
+      pushParams(
+        "",
+        activeSystem ?? "",
+        activeType ?? "",
+        activeSphere ?? "",
+        activeTag ?? "",
+      );
+      scheduleSearch(null);
+      input.focus();
+    },
+    { signal },
+  );
+}
+
+const INTERACTIVE_NON_TOGGLE_SELECTOR =
+  "a, button:not(.entry-card-toggle), input, select, textarea, summary, label";
+
+function handleResultsClick(e: MouseEvent): void {
+  const target = e.target as HTMLElement | null;
+  if (!target) return;
+  if (target.closest("[data-sp-reset]")) {
+    resetAllFilters();
+    return;
+  }
+  if (target.closest("[data-sp-retry]")) {
+    scheduleSearch(lastSearchQuery);
+    return;
+  }
+  const copyBtn = target.closest<HTMLButtonElement>(
+    "[data-sp-copy-link], [data-sp-copy-text]",
+  );
+  if (copyBtn) {
+    handleCardCopyClick(copyBtn);
+    return;
+  }
+  if (target.closest(INTERACTIVE_NON_TOGGLE_SELECTOR)) return;
+  const toggleTarget = target.closest(
+    ".entry-card-toggle, .entry-card-summary, .entry-card-preview",
+  );
+  if (toggleTarget) {
+    const card = toggleTarget.closest<HTMLElement>(".entry-card--collapsible");
+    if (card) void toggleSearchCard(card);
+    return;
+  }
+  if (
+    target.classList.contains("entry-card--collapsible") &&
+    target.dataset.open !== "true"
+  ) {
+    void toggleSearchCard(target);
+  }
+}
+
 document.addEventListener("astro:page-load", () => {
   cleanupSearchPage();
   const input = document.getElementById("sp-input") as HTMLInputElement;
@@ -802,6 +1180,7 @@ document.addEventListener("astro:page-load", () => {
   activeType = null;
   activeSphere = null;
   activeTag = null;
+  activeSort = "default";
   allData = [];
   resultHandles = [];
   resultCursor = 0;
@@ -815,6 +1194,12 @@ document.addEventListener("astro:page-load", () => {
   const staticTags: { value: string; text: string }[] = JSON.parse(
     dataEl?.dataset.tags ?? "[]",
   );
+  tagLabelById = Object.create(null);
+  for (const tag of staticTags) tagLabelById[tag.value] = tag.text;
+  summaryShardCount =
+    Number.parseInt(dataEl?.dataset.summaryShards ?? "0", 10) || 0;
+  summaryShardBase = dataEl?.dataset.summaryBase ?? "";
+  preferencesHref = dataEl?.dataset.preferencesHref ?? "";
 
   tagTemplates = Object.create(null);
   tagTemplatesLoaded = false;
@@ -823,7 +1208,7 @@ document.addEventListener("astro:page-load", () => {
 
   // Restore from URL params, rejecting unknown filter keys so TomSelect and
   // query state never diverge.
-  const { q, system, type, sphere, tag } = getParams();
+  const { q, system, type, sphere, tag, sort } = getParams();
   let hadInvalidParam = false;
   const restoreFilter = (
     key: "system" | "type" | "sphere" | "tag",
@@ -842,6 +1227,10 @@ document.addEventListener("astro:page-load", () => {
   activeType = restoreFilter("type", type);
   activeSphere = restoreFilter("sphere", sphere);
   activeTag = restoreFilter("tag", tag);
+  activeSort = sort;
+  bindSortControl(input, signal);
+  bindClearControl(input, signal);
+
   if (hadInvalidParam) {
     pushParams(
       q,
@@ -893,6 +1282,7 @@ document.addEventListener("astro:page-load", () => {
     "input",
     () => {
       const val = input.value.trim();
+      syncClearButton();
       pushParams(
         val,
         activeSystem ?? "",
@@ -911,7 +1301,9 @@ document.addEventListener("astro:page-load", () => {
       if (e.key === "ArrowDown") {
         e.preventDefault();
         (
-          document.querySelector(".sp-result") as HTMLAnchorElement | null
+          document.querySelector(
+            ".sp-result .entry-card-toggle",
+          ) as HTMLButtonElement | null
         )?.focus();
       }
     },
@@ -919,20 +1311,7 @@ document.addEventListener("astro:page-load", () => {
   );
 
   const resultsEl = requireSearchElement<HTMLElement>("sp-results");
-  resultsEl.addEventListener(
-    "click",
-    (e) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("[data-sp-reset]")) {
-        resetAllFilters();
-        return;
-      }
-      if (target?.closest("[data-sp-retry]")) {
-        scheduleSearch(lastSearchQuery);
-      }
-    },
-    { signal },
-  );
+  resultsEl.addEventListener("click", handleResultsClick, { signal });
 
   document
     .getElementById("sp-active-reset")
@@ -943,10 +1322,12 @@ document.addEventListener("astro:page-load", () => {
     (e) => {
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       const items = [
-        ...document.querySelectorAll<HTMLAnchorElement>(".sp-result"),
+        ...document.querySelectorAll<HTMLButtonElement>(
+          ".sp-result .entry-card-toggle",
+        ),
       ];
       if (!items.length) return;
-      const idx = items.indexOf(document.activeElement as HTMLAnchorElement);
+      const idx = items.indexOf(document.activeElement as HTMLButtonElement);
       if (e.key === "ArrowDown") {
         e.preventDefault();
         (items[idx + 1] ?? items[0]).focus();

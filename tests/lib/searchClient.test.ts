@@ -507,6 +507,8 @@ describe("complete bounded search V90", () => {
               system: "Spheres of Power",
               type: "talent",
               sphere: "Blood <Magic>",
+              book: "Tome of <Shadows>",
+              summary: "Deal 1d6 <evil> damage.",
               tags: "evil<tag>",
             }),
         },
@@ -524,9 +526,12 @@ describe("complete bounded search V90", () => {
     expect(resultsEl.querySelector(".talent-name")?.textContent).toBe(
       "A <script>alert(1)</script> Talent",
     );
-    expect(
-      resultsEl.querySelector('[data-tag="sphere-name"]')?.textContent,
-    ).toBe("Blood <Magic>");
+    expect(resultsEl.querySelector(".talent-source")?.textContent).toBe(
+      "Tome of <Shadows>",
+    );
+    expect(resultsEl.querySelector(".entry-card-preview")?.textContent).toBe(
+      "Deal 1d6 <evil> damage.",
+    );
     expect(resultsEl.querySelector('[data-tag="evil<tag>"]')?.textContent).toBe(
       "evil<tag>",
     );

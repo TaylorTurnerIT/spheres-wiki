@@ -18,6 +18,8 @@ export type ManifestEntry = {
   provenance?: string;
   icon?: string;
   subtitle?: string;
+  book?: string;
+  summary?: string;
   image?: string;
 };
 
@@ -142,7 +144,7 @@ function buildTagDictionaries(entries: readonly ManifestEntry[]): {
   return { tagIds: tagDict.table, tagCombos, entryTagIndices };
 }
 
-type ContextTuple = readonly [number, number, number, number, number];
+type ContextTuple = readonly [number, number, number, number, number, number];
 
 function buildContextDictionaries(
   entries: readonly ManifestEntry[],
@@ -159,6 +161,7 @@ function buildContextDictionaries(
   );
   const sphDict = buildFrequencyTable(entries.map((e) => e.sphere ?? ""));
   const provDict = buildFrequencyTable(entries.map((e) => e.provenance ?? ""));
+  const bkDict = buildFrequencyTable(entries.map((e) => e.book ?? ""));
 
   const ctxKeys = entries.map((e, i) =>
     [
@@ -167,18 +170,20 @@ function buildContextDictionaries(
       tpDict.index.get(e.type) ?? 0,
       e.sphere ? (sphDict.index.get(e.sphere) ?? -1) : -1,
       e.provenance ? (provDict.index.get(e.provenance) ?? -1) : -1,
+      e.book ? (bkDict.index.get(e.book) ?? -1) : -1,
     ].join(","),
   );
   const ctxDict = buildFrequencyTable(ctxKeys);
   const ctxTuples: ContextTuple[] = ctxDict.table.map((key) => {
-    const [a, b, c, d, e] = key.split(",").map(Number);
-    return [a, b, c, d, e];
+    const [a, b, c, d, e, f] = key.split(",").map(Number);
+    return [a, b, c, d, e, f];
   });
   return {
     sysDict,
     tpDict,
     sphDict,
     provDict,
+    bkDict,
     pfxDict,
     ctxTuples,
     ctxCol: ctxKeys.map((key) => ctxDict.index.get(key) ?? 0),
@@ -224,6 +229,7 @@ export function encodeCompactSearchManifest(
     sph: ctx.sphDict.table,
     prov: ctx.provDict.table,
     sub: subDict.table,
+    bk: ctx.bkDict.table,
     pfx: ctx.pfxDict.table,
     tagIds,
     tagCombos,

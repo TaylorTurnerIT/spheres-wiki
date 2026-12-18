@@ -292,11 +292,6 @@
     cursor: pointer;
   }
 
-  .sp-filter-group .ts-control .clear-button {
-    font-size: var(--fs-xs);
-    opacity: 0.7;
-  }
-
   .plugin-clear_button .clear-button:hover {
     color: var(--clr-text);
   }
@@ -305,14 +300,20 @@
     transform: translateY(-50%) scale(0.9);
   }
 
-  .sp-filter-group .ts-control .clear-button:hover {
-    opacity: 1;
-  }
-
   .plugin-clear_button.focus.has-items .clear-button,
   .plugin-clear_button:not(.disabled):hover.has-items .clear-button {
     opacity: 1;
     pointer-events: auto;
+  }
+
+  .sp-filter-group .ts-wrapper.has-items .ts-control .clear-button {
+    font-size: var(--fs-xs);
+    opacity: 0.7;
+    pointer-events: auto;
+  }
+
+  .sp-filter-group .ts-wrapper.has-items .ts-control .clear-button:hover {
+    opacity: 1;
   }
 
   /* Dropdown menu */

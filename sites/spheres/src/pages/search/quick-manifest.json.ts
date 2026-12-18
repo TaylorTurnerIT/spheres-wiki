@@ -48,9 +48,9 @@ interface QuickSearchManifestPayload {
 export const GET = async () => {
   const fullManifest = await buildSearchManifest();
   const payload: QuickSearchManifestPayload = {
-    entries: fullManifest.filter((entry) =>
-      QUICK_MANIFEST_TYPES.has(entry.type),
-    ),
+    entries: fullManifest
+      .filter((entry) => QUICK_MANIFEST_TYPES.has(entry.type))
+      .map(({ summary: _summary, book: _book, ...rest }) => rest),
     sphereIcons: compactSphereIcons,
     vectorIcons: fallbackVectorIcons,
     classImages,

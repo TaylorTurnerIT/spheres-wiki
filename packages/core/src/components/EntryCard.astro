@@ -28,6 +28,8 @@ interface Props {
   /** One-line plain-text preview, shown only while a collapsible card is closed */
   summary?: string;
   detailLinkLabel?: string;
+  /** Optional extra CSS class(es) for the outer card block (e.g. system accent class on cross-system listings) */
+  cardClass?: string;
   catalogData?: {
     tier?: string;
     tags?: string[];
@@ -58,6 +60,7 @@ const {
   defaultOpen = true,
   summary,
   detailLinkLabel,
+  cardClass: extraCardClass,
   catalogData,
 } = Astro.props;
 
@@ -68,6 +71,7 @@ const cardClasses = [
   entryCardRecipe({ collapsible }),
 ];
 if (collapsible) cardClasses.push("entry-card--collapsible");
+if (extraCardClass) cardClasses.push(extraCardClass);
 const cardClass = cardClasses.join(" ");
 const headerClass = collapsible
   ? "talent-header entry-card-summary"
@@ -143,7 +147,13 @@ const preview = collapsible ? summary : undefined;
       {tagIds.length > 0 && (
         <div class="talent-header-bottom">
           {tagIds.map((tagId) => (
-            <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} prefetch={false} />
+            <TagBadge
+              tagId={tagId}
+              tagMap={tagMap}
+              bookMetaMap={bookMetaMap}
+              prefetch={false}
+              asSpan={!tagMap.has(tagId)}
+            />
           ))}
         </div>
       )}
@@ -188,13 +198,7 @@ const preview = collapsible ? summary : undefined;
 
 <style>
   @layer components {
-  /* frame + hover z-index come from the shared .accent-card utility;
-     .talent-list spaces cards with its own gap */
-  :global(.talent-list) > .entry-card-block {
-    margin: 0;
-  }
-
-  .entry-card-heading {
+  :global(.entry-card-heading) {
     font-size: inherit;
     line-height: inherit;
     margin: 0;

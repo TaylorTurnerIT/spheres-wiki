@@ -261,6 +261,7 @@ describe("compact search manifest codec (#322)", () => {
         system: "Spheres of Power",
         type: "talent",
         sphere: "Dark",
+        book: "Ultimate Spheres of Power",
         tags: "talent, basic, has-prerequisites",
         provenance: "pub:drop-dead-studios edition:ultimate",
       },
@@ -353,6 +354,7 @@ describe("compact search manifest codec (#322)", () => {
         title: "Wild Magic",
         system: "Spheres of Power",
         type: "article",
+        book: "Ultimate Spheres of Power",
         provenance: "pub:drop-dead-studios",
       },
     ]);
