@@ -188,8 +188,8 @@ Every archetype has a standalone detail page at `/{system}/classes/{class}/{arch
 - V9. Sidebar must contain zero dead links — any link not backed by a real route must be removed until that route exists
 - V10. `global.css` must not contain repeated per-system accent rule blocks — system theming achieved via `--clr-ns` custom property set by `data-system` attribute
 - V11. Zero external CDN requests on page load — no analytics, no remote fonts, no third-party scripts; all assets served from site domain
-- V12. No analytics or tracking of any kind — no scripts that phone home, no fingerprinting, no pixel tracking
-- V13. `/privacy/` page must exist, linked from site footer — must disclose: localStorage keys + purpose, GitHub Pages IP collection, third-party link disclaimer, contact email
+- V12. No on-site analytics or tracking of any kind — no scripts that phone home, no fingerprinting, no pixel tracking
+- V13. `/privacy/` page must exist, linked from site footer — must disclose: localStorage keys + purpose, GitHub Pages IP collection, Google Search Console aggregate search reporting, third-party link disclaimer, contact email
 - V14. Every `localStorage` write must have documented purpose and user-accessible deletion path — undocumented or infinite-retention keys are prohibited
 
 **Content / schema / errata (V15–V25)**

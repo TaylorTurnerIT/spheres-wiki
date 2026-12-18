@@ -46,7 +46,7 @@ Every talent, feat, trait, and article shows its source book so you can verify t
 
 Errata updates are tracked alongside source books and applied in publication order while keeping original book attribution intact.
 
-Spheres Wiki collects no analytics, uses no tracking cookies, and requires no accounts. Read the [Privacy Policy](/privacy/) for browser storage details and the [Legal & OGL](/legal/) page for Open Game License notices and icon attributions.
+Spheres Wiki runs no on-site analytics scripts, uses no tracking cookies, and requires no accounts. Read the [Privacy Policy](/privacy/) for browser storage, hosting, and Google Search Console details. Read the [Legal & OGL](/legal/) page for Open Game License notices and icon attributions.
 
 ## Navigating the Wiki
 
