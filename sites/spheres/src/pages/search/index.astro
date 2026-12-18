@@ -118,36 +118,36 @@ const initialEntries = manifest.slice(0, PAGE_SIZE_SSR).map((entry, idx) => {
       <div class="search-page-filters" id="sp-filters">
         <div class="sp-filter-group" id="sp-system-group">
           <label for="sp-system-select" class={`sp-filter-label ${browseFilterLabelClass}`}>System</label>
-          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-system-select-placeholder" aria-hidden="true">
+          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-system-select-placeholder" data-ts-key="system">
             <div class="ts-control">
-              <input type="text" autocomplete="off" placeholder="Any system…" readonly tabindex="-1" />
+              <input type="text" autocomplete="off" placeholder="Any system…" aria-label="Filter by system" readonly />
             </div>
           </div>
           <select id="sp-system-select" class="ts-hidden-select" autocomplete="off"></select>
         </div>
         <div class="sp-filter-group" id="sp-type-group">
           <label for="sp-type-select" class={`sp-filter-label ${browseFilterLabelClass}`}>Type</label>
-          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-type-select-placeholder" aria-hidden="true">
+          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-type-select-placeholder" data-ts-key="type">
             <div class="ts-control">
-              <input type="text" autocomplete="off" placeholder="Any type…" readonly tabindex="-1" />
+              <input type="text" autocomplete="off" placeholder="Any type…" aria-label="Filter by type" readonly />
             </div>
           </div>
           <select id="sp-type-select" class="ts-hidden-select" autocomplete="off"></select>
         </div>
         <div class="sp-filter-group" id="sp-sphere-group">
           <label for="sp-sphere-select" class={`sp-filter-label ${browseFilterLabelClass}`}>Sphere</label>
-          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-sphere-select-placeholder" aria-hidden="true">
+          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-sphere-select-placeholder" data-ts-key="sphere">
             <div class="ts-control">
-              <input type="text" autocomplete="off" placeholder="Any sphere…" readonly tabindex="-1" />
+              <input type="text" autocomplete="off" placeholder="Any sphere…" aria-label="Filter by sphere" readonly />
             </div>
           </div>
           <select id="sp-sphere-select" class="ts-hidden-select" autocomplete="off"></select>
         </div>
         <div class="sp-filter-group" id="sp-tag-group">
           <label for="sp-tag-select" class={`sp-filter-label ${browseFilterLabelClass}`}>Tag</label>
-          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-tag-select-placeholder" aria-hidden="true">
+          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-tag-select-placeholder" data-ts-key="tag">
             <div class="ts-control">
-              <input type="text" autocomplete="off" placeholder="Any tag…" readonly tabindex="-1" />
+              <input type="text" autocomplete="off" placeholder="Any tag…" aria-label="Filter by tag" readonly />
             </div>
           </div>
           <select id="sp-tag-select" class="ts-hidden-select" autocomplete="off"></select>

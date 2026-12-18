@@ -28,6 +28,7 @@ export interface CompactSearchManifest {
   readonly sub: readonly string[];
   readonly bk?: readonly string[];
   readonly pfx: readonly string[];
+  readonly sfx?: readonly string[];
   readonly tagIds: readonly string[];
   readonly tagCombos: readonly (readonly number[])[];
   readonly ctx: readonly CompactContextTuple[];
@@ -36,7 +37,7 @@ export interface CompactSearchManifest {
     readonly tag: readonly number[];
     readonly sub: readonly number[];
     readonly title: readonly string[];
-    readonly slug: readonly (string | 0)[];
+    readonly slug: readonly (string | number)[];
   };
 }
 
@@ -59,6 +60,7 @@ function hasCompactDicts(p: Record<string, unknown>): boolean {
     Array.isArray(p.sub) &&
     (p.bk === undefined || Array.isArray(p.bk)) &&
     Array.isArray(p.pfx) &&
+    (p.sfx === undefined || Array.isArray(p.sfx)) &&
     Array.isArray(p.tagIds) &&
     Array.isArray(p.tagCombos) &&
     Array.isArray(p.ctx)
@@ -147,6 +149,23 @@ function attachOptionalFields(
   if (book) entry.book = book;
 }
 
+function decodeSlugValue(
+  rawSlug: unknown,
+  title: string,
+  sfx: readonly string[] | undefined,
+): string {
+  if (rawSlug === 0) return slugifyManifestTitle(title);
+  if (typeof rawSlug === "number") {
+    const suffix = sfx?.[rawSlug - 1];
+    if (typeof suffix !== "string") {
+      throw new Error("Invalid search manifest payload");
+    }
+    return `${slugifyManifestTitle(title)}${suffix}`;
+  }
+  if (typeof rawSlug === "string") return rawSlug;
+  throw new Error("Invalid search manifest payload");
+}
+
 function decodeRow(
   index: number,
   manifest: CompactSearchManifest,
@@ -163,13 +182,12 @@ function decodeRow(
   if (
     typeof title !== "string" ||
     typeof system !== "string" ||
-    typeof type !== "string" ||
-    (rawSlug !== 0 && typeof rawSlug !== "string")
+    typeof type !== "string"
   ) {
     throw new Error("Invalid search manifest payload");
   }
   const pfx = pfxIdx >= 0 ? (manifest.pfx[pfxIdx] ?? "") : "";
-  const slug = rawSlug === 0 ? slugifyManifestTitle(title) : rawSlug;
+  const slug = decodeSlugValue(rawSlug, title, manifest.sfx);
   const url = pfx ? `${pfx}${slug}/` : slug;
   const entry: CompactSearchManifestEntry = { url, title, system, type };
   attachOptionalFields(

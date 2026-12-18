@@ -8,6 +8,7 @@ import {
 } from "../contracts/searchRegistry";
 import { escapeHtml } from "./html";
 import { formatRecentKindLabel, type RecentPageItem } from "./recentPages";
+import { slugifyManifestTitle } from "./searchManifestDecoder";
 import { url } from "./url";
 
 export interface HeaderSearchItem {
@@ -627,4 +628,78 @@ export function renderRecentResultsPanel(
   `;
 
   return { html, totalRendered: items.length };
+}
+
+export interface DecodedQuickManifestEntry {
+  url: string;
+  title: string;
+  system: string;
+  type: string;
+  sphere?: string;
+  provenance?: string;
+  subtitle?: string;
+  tags?: string;
+  icon?: string;
+}
+
+function decodeQuickManifestTuple(
+  tuple: readonly unknown[],
+  table: readonly string[],
+): DecodedQuickManifestEntry {
+  const title = typeof tuple[0] === "string" ? tuple[0] : "";
+  const slugOrUrl = tuple[1];
+  const pfxIdx = typeof tuple[2] === "number" ? tuple[2] : -1;
+  const sysIdx = typeof tuple[3] === "number" ? tuple[3] : -1;
+  const typeIdx = typeof tuple[4] === "number" ? tuple[4] : -1;
+  const strAt = (pos: number): string | undefined => {
+    const idx = tuple[pos];
+    return typeof idx === "number" && idx >= 0 ? table[idx] : undefined;
+  };
+  const pfx = pfxIdx >= 0 ? (table[pfxIdx] ?? "") : "";
+  const slug =
+    slugOrUrl === 0 ? slugifyManifestTitle(title) : String(slugOrUrl ?? "");
+  const entry: DecodedQuickManifestEntry = {
+    url: pfxIdx >= 0 ? `${pfx}${slug}/` : slug,
+    title,
+    system: sysIdx >= 0 ? (table[sysIdx] ?? "") : "",
+    type: typeIdx >= 0 ? (table[typeIdx] ?? "") : "",
+  };
+  const sphere = strAt(5);
+  const provenance = strAt(6);
+  const subtitle = strAt(7);
+  const tags = strAt(8);
+  const icon = strAt(9);
+  if (sphere) entry.sphere = sphere;
+  if (provenance) entry.provenance = provenance;
+  if (subtitle) entry.subtitle = subtitle;
+  if (tags) entry.tags = tags;
+  if (icon) entry.icon = icon;
+  return entry;
+}
+
+/**
+ * Decode quick-manifest entries from either the v2 packed tuple + string-table
+ * payload (`{ v: 2, s, entries }`) or legacy object-entry arrays.
+ *
+ * @public
+ */
+export function decodeQuickManifestEntries(
+  payload: unknown,
+): DecodedQuickManifestEntry[] {
+  if (!payload || typeof payload !== "object") return [];
+  const typed = payload as {
+    v?: unknown;
+    s?: unknown;
+    entries?: unknown;
+  };
+  if (!Array.isArray(typed.entries)) return [];
+  if (typed.v === 2 && Array.isArray(typed.s)) {
+    const table = typed.s as string[];
+    return typed.entries.map((row) =>
+      Array.isArray(row)
+        ? decodeQuickManifestTuple(row, table)
+        : (row as DecodedQuickManifestEntry),
+    );
+  }
+  return typed.entries as DecodedQuickManifestEntry[];
 }

@@ -46,8 +46,15 @@ import {
 } from "./browseFilter";
 import { bindJumpScrubber } from "./jumpScrubber";
 import type { ClientSystemSummary } from "./systems";
-import { createTomSelect } from "./tomSelectInit";
 import { url } from "./url";
+
+type TomSelectModule = typeof import("./tomSelectInit");
+let tomSelectModulePromise: Promise<TomSelectModule> | null = null;
+
+function loadTomSelectModule(): Promise<TomSelectModule> {
+  tomSelectModulePromise ??= import("./tomSelectInit");
+  return tomSelectModulePromise;
+}
 
 const DEBOUNCE_MS = 220;
 const activeSelects = new Set<Selectable>();
@@ -56,6 +63,8 @@ const activeContexts = new Set<Ctx>();
 type Selectable = {
   destroy(): void;
   setValue(v: string | string[], silent?: boolean): void;
+  focus?(): void;
+  open?(): void;
 };
 
 interface BrowseEls {
@@ -85,8 +94,13 @@ interface Ctx {
   noun: string;
   columns: readonly BrowseColumn[];
   sort: BrowseSortState;
+  systemLabels: Map<string, string>;
   categoryLabels: Map<string, string>;
+  tagLabels: Map<string, string>;
+  books: string[];
+  searchCache: WeakMap<HTMLElement, string>;
   instances: Record<string, Selectable | null>;
+  selectsReady: Promise<void> | null;
   descText: { value: Record<string, string> | null };
   debounce: ReturnType<typeof setTimeout> | null;
   destroyed: boolean;
@@ -169,15 +183,78 @@ function ds(row: HTMLElement, key: string): string {
   return row.dataset[key] ?? "";
 }
 
-function readRowData(row: HTMLElement): BrowseRowData {
+function rowHref(row: HTMLElement): string {
+  const attrHref = ds(row, "href");
+  if (attrHref) return attrHref;
+  return (
+    row
+      .querySelector<HTMLAnchorElement>(
+        ".browse-name-link, .browse-cell-name a",
+      )
+      ?.getAttribute("href") ?? ""
+  );
+}
+
+function appendMappedTokens(
+  parts: string[],
+  raw: string,
+  resolve: (token: string) => string | undefined,
+): void {
+  if (!raw) return;
+  for (const token of raw.split(" ")) {
+    if (!token) continue;
+    const label = resolve(token);
+    if (label) parts.push(label);
+  }
+}
+
+function buildRowSearchText(ctx: Ctx, row: HTMLElement): string {
+  const parts: string[] = [row.textContent ?? ""];
+  appendMappedTokens(
+    parts,
+    ds(row, "system"),
+    (sys) => ctx.systemLabels.get(sys) ?? ctx.systems[sys]?.shortLabel ?? sys,
+  );
+  const cat = ds(row, "category");
+  const catLabel = cat ? ctx.categoryLabels.get(cat) : undefined;
+  if (catLabel) parts.push(catLabel);
+  appendMappedTokens(
+    parts,
+    ds(row, "tags"),
+    (id) => ctx.tagLabels.get(id) ?? id,
+  );
+  const rawBook = ds(row, "b");
+  const book = rawBook ? ctx.books[Number(rawBook)] : undefined;
+  if (book) parts.push(book);
+  const extra = ds(row, "x");
+  if (extra) parts.push(extra);
+  return parts.join(" ").toLowerCase();
+}
+
+function rowSearchText(ctx: Ctx, row: HTMLElement): string {
+  if (row.dataset.search !== undefined) return row.dataset.search;
+  let cached = ctx.searchCache.get(row);
+  if (cached === undefined) {
+    cached = buildRowSearchText(ctx, row);
+    ctx.searchCache.set(row, cached);
+  }
+  return cached;
+}
+
+function readRowData(
+  ctx: Ctx,
+  row: HTMLElement,
+  needSearch: boolean,
+  needHref: boolean,
+): BrowseRowData {
   return {
     name: ds(row, "name"),
-    search: ds(row, "search"),
+    search: needSearch ? rowSearchText(ctx, row) : "",
     system: ds(row, "system"),
     provenance: ds(row, "provenance"),
     category: ds(row, "category"),
     tags: ds(row, "tags").split(" ").filter(Boolean),
-    href: ds(row, "href"),
+    href: needHref ? rowHref(row) : "",
   };
 }
 
@@ -195,11 +272,14 @@ function currentState(els: BrowseEls): BrowseState {
 
 /** Filter one letter group; returns visible and preference-eligible row counts. */
 function applyRowVisibility(
+  ctx: Ctx,
   row: HTMLElement,
   state: BrowseState,
   descText: Record<string, string> | null,
 ): { allowed: boolean; visible: boolean } {
-  const data = readRowData(row);
+  const needSearch = Boolean(state.q);
+  const needHref = Boolean(state.q && state.desc && descText);
+  const data = readRowData(ctx, row, needSearch, needHref);
   const allowed =
     !data.provenance ||
     getClientEntryPolicy().isEntryVisible(data.system, data.provenance);
@@ -209,6 +289,7 @@ function applyRowVisibility(
 }
 
 function applyGroup(
+  ctx: Ctx,
   group: HTMLElement,
   state: BrowseState,
   descText: Record<string, string> | null,
@@ -218,7 +299,7 @@ function applyGroup(
   let total = 0;
   group.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
     total += 1;
-    const result = applyRowVisibility(row, state, descText);
+    const result = applyRowVisibility(ctx, row, state, descText);
     if (result.allowed) eligible += 1;
     if (result.visible) visible += 1;
   });
@@ -302,6 +383,23 @@ function syncJumpStrip(ctx: Ctx): void {
     });
 }
 
+function formatBrowseCountText(
+  visible: number,
+  eligible: number,
+  knownTotal: number | null,
+  hasPendingTail: boolean,
+  nounLabel: string,
+): string {
+  if (hasPendingTail) {
+    return knownTotal !== null
+      ? `Showing ${visible} of ${knownTotal} ${nounLabel}`
+      : `Showing ${visible} of ${eligible}+ ${nounLabel}…`;
+  }
+  return visible === eligible
+    ? `Showing ${visible} ${nounLabel}`
+    : `Showing ${visible} of ${eligible} ${nounLabel}`;
+}
+
 function syncActiveBar(
   ctx: Ctx,
   state: BrowseState,
@@ -312,25 +410,28 @@ function syncActiveBar(
   const nounLabel = ctx.noun.toLowerCase();
   const hasPendingTail =
     !ctx.tailLoaded && !ctx.tailFailed && Boolean(ctx.tailUrl);
-  const totalText = hasPendingTail ? `${eligible}+` : `${eligible}`;
+  const declaredTotal = Number(ctx.els.countEl?.dataset.totalCount || 0);
+  const knownTotal =
+    hasPendingTail && declaredTotal > eligible ? declaredTotal : null;
+  const totalText = hasPendingTail
+    ? String(knownTotal ?? `${eligible}+`)
+    : `${eligible}`;
   if (ctx.els.activeBar) {
     ctx.els.activeBar.hidden = !active;
   }
   if (ctx.els.activeText) {
     ctx.els.activeText.textContent = `Showing ${visible} of ${totalText} ${nounLabel}`;
   }
-  if (ctx.els.countEl) {
-    ctx.els.countEl.hidden = active || visible === 0;
-    if (!active && visible > 0) {
-      if (hasPendingTail) {
-        ctx.els.countEl.textContent = `Showing ${visible} of ${eligible}+ ${nounLabel}…`;
-      } else {
-        ctx.els.countEl.textContent =
-          visible === eligible
-            ? `Showing ${visible} ${nounLabel}`
-            : `Showing ${visible} of ${eligible} ${nounLabel}`;
-      }
-    }
+  if (!ctx.els.countEl) return;
+  ctx.els.countEl.hidden = active || visible === 0;
+  if (!active && visible > 0) {
+    ctx.els.countEl.textContent = formatBrowseCountText(
+      visible,
+      eligible,
+      knownTotal,
+      hasPendingTail,
+      nounLabel,
+    );
   }
 }
 
@@ -418,7 +519,7 @@ function apply(ctx: Ctx): void {
   ctx.els.table
     .querySelectorAll<HTMLElement>(".browse-letter-group, .browse-flat-group")
     .forEach((g) => {
-      const counts = applyGroup(g, state, ctx.descText.value);
+      const counts = applyGroup(ctx, g, state, ctx.descText.value);
       visible += counts.visible;
       eligible += counts.eligible;
       total += counts.total;
@@ -704,7 +805,10 @@ function clearDebounce(ctx: Ctx): void {
   ctx.debounce = null;
 }
 
-function buildFilters(ctx: Ctx): void {
+function buildFilters(
+  ctx: Ctx,
+  createTomSelect: TomSelectModule["createTomSelect"],
+): void {
   const onChange = () => {
     clearDebounce(ctx);
     apply(ctx);
@@ -740,7 +844,28 @@ function buildFilters(ctx: Ctx): void {
   }
 }
 
+function clearRawSelects(els: BrowseEls): void {
+  if (els.system) els.system.value = "";
+  if (els.category) els.category.value = "";
+  if (els.tags) {
+    for (const opt of Array.from(els.tags.options)) opt.selected = false;
+  }
+}
+
+function syncRawSelects(els: BrowseEls, state: BrowseState): void {
+  clearRawSelects(els);
+  if (els.system && state.system) els.system.value = state.system;
+  if (els.category && state.category) els.category.value = state.category;
+  if (els.tags && state.tags.length > 0) {
+    const wanted = new Set(state.tags);
+    for (const opt of Array.from(els.tags.options)) {
+      opt.selected = wanted.has(opt.value);
+    }
+  }
+}
+
 function clearSelections(ctx: Ctx): void {
+  clearRawSelects(ctx.els);
   ctx.instances.system?.setValue("", true);
   ctx.instances.category?.setValue("", true);
   ctx.instances.tags?.setValue([], true);
@@ -751,11 +876,98 @@ function setIfPresent(inst: Selectable | null, value: string | string[]): void {
 }
 
 function restoreSelections(ctx: Ctx, state: BrowseState): void {
+  syncRawSelects(ctx.els, state);
   setIfPresent(ctx.instances.system ?? null, state.system);
   setIfPresent(ctx.instances.category ?? null, state.category);
   setIfPresent(ctx.instances.tags ?? null, state.tags);
   if (ctx.els.desc) ctx.els.desc.checked = state.desc;
   if (state.q) ctx.els.search.value = state.q;
+}
+
+type BrowseSelectKey = "system" | "category" | "tags";
+
+function ensureBrowseTomSelects(
+  ctx: Ctx,
+  focusKey?: BrowseSelectKey,
+): Promise<void> {
+  ctx.selectsReady ??= loadTomSelectModule().then(({ createTomSelect }) => {
+    if (ctx.destroyed) return;
+    const pendingState = currentState(ctx.els);
+    buildFilters(ctx, createTomSelect);
+    clearSelections(ctx);
+    restoreSelections(ctx, pendingState);
+    removePlaceholders(ctx.els);
+  });
+  if (!focusKey) return ctx.selectsReady;
+  return ctx.selectsReady.then(() => {
+    if (ctx.destroyed) return;
+    const inst = ctx.instances[focusKey];
+    inst?.focus?.();
+    inst?.open?.();
+  });
+}
+
+function bindLazyBrowseTomSelects(ctx: Ctx, state: BrowseState): void {
+  const selectPairs: Array<[BrowseSelectKey, HTMLSelectElement | null]> = [
+    ["system", ctx.els.system],
+    ["category", ctx.els.category],
+    ["tags", ctx.els.tags],
+  ];
+  const placeholders = selectPairs
+    .map(([key, select]) => ({
+      key,
+      select,
+      el: select ? document.getElementById(`${select.id}-placeholder`) : null,
+    }))
+    .filter(
+      (
+        item,
+      ): item is {
+        key: BrowseSelectKey;
+        select: HTMLSelectElement;
+        el: HTMLElement;
+      } => item.select !== null && item.el !== null,
+    );
+
+  const hasActiveSelect = Boolean(
+    state.system || state.category || state.tags.length > 0,
+  );
+  if (hasActiveSelect || placeholders.length === 0) {
+    if (selectPairs.some(([, el]) => el !== null)) {
+      void ensureBrowseTomSelects(ctx);
+    }
+    return;
+  }
+
+  const { signal } = ctx.controller;
+  for (const { key, select, el } of placeholders) {
+    el.addEventListener(
+      "pointerenter",
+      () => void ensureBrowseTomSelects(ctx),
+      { once: true, signal },
+    );
+    el.addEventListener(
+      "focusin",
+      () => void ensureBrowseTomSelects(ctx, key),
+      { once: true, signal },
+    );
+    el.addEventListener("click", () => void ensureBrowseTomSelects(ctx, key), {
+      once: true,
+      signal,
+    });
+    const label = document.querySelector<HTMLLabelElement>(
+      `label[for="${select.id}"]`,
+    );
+    label?.addEventListener(
+      "click",
+      (event) => {
+        if (!document.getElementById(`${select.id}-placeholder`)) return;
+        event.preventDefault();
+        void ensureBrowseTomSelects(ctx, key);
+      },
+      { signal },
+    );
+  }
 }
 
 function resetFilters(ctx: Ctx): void {
@@ -929,11 +1141,14 @@ function resolveHref(raw: string): string {
   return raw.startsWith(import.meta.env.BASE_URL) ? raw : url(raw);
 }
 
-function cellHtml(cls: string, label: string, content: string): string {
-  return (
-    `<td class="browse-cell ${attr(cls)}">` +
-    `<span class="browse-cell-label">${attr(label)}</span>${content}</td>`
-  );
+function cellHtml(
+  cls: string,
+  label: string,
+  content: string,
+  isName: boolean,
+): string {
+  const labelAttr = isName ? "" : ` data-label="${attr(label)}"`;
+  return `<td class="browse-cell ${attr(cls)}"${labelAttr}>${content}</td>`;
 }
 
 function textOrDash(text: string): string {
@@ -1070,10 +1285,67 @@ function renderColContent(
   return textCellHtml(row, col, tooltips);
 }
 
+function resolveTagIds(
+  raw: ReadonlyArray<string | number> | undefined,
+  tagDict: readonly string[],
+): string[] {
+  if (!raw || raw.length === 0) return [];
+  return raw
+    .map((entry) =>
+      typeof entry === "number" ? (tagDict[entry] ?? "") : entry,
+    )
+    .filter(Boolean);
+}
+
+function resolveProvenance(
+  raw: string | number | undefined,
+  provDict: readonly string[],
+): string | undefined {
+  if (raw === undefined) return undefined;
+  return typeof raw === "number" ? provDict[raw] : raw;
+}
+
+function normalizeTailRow(
+  raw: RawTailRow,
+  dicts: TailDecodeDicts,
+  systems: Readonly<Record<string, ClientSystemSummary>>,
+): TailRow {
+  const sysMeta = systems[raw.sys];
+  const tags = resolveTagIds(raw.t, dicts.tags);
+  const displayTags =
+    raw.dtg !== undefined ? resolveTagIds(raw.dtg, dicts.tags) : undefined;
+  const bookIndex = raw.b !== undefined ? dicts.bookOffset + raw.b : undefined;
+  return {
+    n: raw.n,
+    u: raw.u,
+    sys: raw.sys,
+    syss: raw.syss,
+    k: raw.k ?? sysMeta?.cssKey ?? raw.sys,
+    sl: raw.sl ?? sysMeta?.shortLabel ?? raw.sys,
+    cat: raw.cat,
+    t: tags,
+    dtg: displayTags,
+    c: raw.c,
+    ck: raw.ck,
+    ct: raw.ct,
+    p: raw.p ?? "",
+    m: raw.m ?? "",
+    q: raw.q,
+    b: bookIndex,
+    x: raw.x,
+    pr: resolveProvenance(raw.pr, dicts.provs),
+    pv: raw.pv,
+    dt: raw.dt,
+  };
+}
+
 function optionalAttrs(row: TailRow): string {
+  const search = row.q !== undefined ? ` data-search="${attr(row.q)}"` : "";
+  const book = row.b !== undefined ? ` data-b="${row.b}"` : "";
+  const extra = row.x ? ` data-x="${attr(row.x)}"` : "";
   const provenance = row.pr ? ` data-provenance="${attr(row.pr)}"` : "";
   const price = row.pv === undefined ? "" : ` data-price="${Number(row.pv)}"`;
-  return provenance + price;
+  return search + book + extra + provenance + price;
 }
 
 /** Build one tail row matching the BrowseTable SSR row contract. */
@@ -1091,14 +1363,15 @@ function tailRowHtml(
         browseColumnClass(col),
         col.label,
         renderColContent(row, col, labels, systems, tooltips),
+        col.kind === "name",
       ),
     )
     .join("");
   return (
     `<tr class="browse-row ${attr(row.k)}" data-name="${attr(row.n.toLowerCase())}"` +
-    ` data-search="${attr(row.q)}" data-system="${attr(dataSystem)}"` +
+    ` data-system="${attr(dataSystem)}"` +
     ` data-category="${attr(row.cat)}" data-tags="${attr(row.t.join(" "))}"` +
-    ` data-href="${attr(row.u)}"${optionalAttrs(row)}>${cells}</tr>`
+    `${optionalAttrs(row)}>${cells}</tr>`
   );
 }
 
@@ -1106,6 +1379,36 @@ type TailTooltip = {
   title: string;
   text: string;
   ariaLabel?: string;
+};
+
+interface TailDecodeDicts {
+  tags: readonly string[];
+  provs: readonly string[];
+  bookOffset: number;
+}
+
+type RawTailRow = {
+  n: string;
+  u: string;
+  sys: string;
+  syss?: string[];
+  k?: string;
+  sl?: string;
+  cat: string;
+  cl?: string;
+  t?: ReadonlyArray<string | number>;
+  dtg?: ReadonlyArray<string | number>;
+  c?: Record<string, string>;
+  ck?: Record<string, string>;
+  ct?: Record<string, string>;
+  p?: string;
+  m?: string;
+  q?: string;
+  b?: number;
+  x?: string;
+  pr?: string | number;
+  pv?: number;
+  dt?: string;
 };
 
 type TailRow = {
@@ -1116,7 +1419,6 @@ type TailRow = {
   k: string;
   sl: string;
   cat: string;
-  cl: string;
   t: string[];
   /** Optional display subset of `t` for the Tags column. */
   dtg?: string[];
@@ -1129,7 +1431,9 @@ type TailRow = {
   /** Fallback detail text: prerequisites, or price and caster level. */
   p: string;
   m: string;
-  q: string;
+  q?: string;
+  b?: number;
+  x?: string;
   pr?: string;
   /** Numeric price. */
   pv?: number;
@@ -1162,10 +1466,12 @@ function appendTailChunk(
   columns: readonly BrowseColumn[],
   labels: Record<string, string>,
   tooltips: Record<string, TailTooltip>,
-  chunk: TailRow[],
+  dicts: TailDecodeDicts,
+  chunk: RawTailRow[],
 ): void {
   const byLetter = new Map<string, string[]>();
-  for (const row of chunk) {
+  for (const rawRow of chunk) {
+    const row = normalizeTailRow(rawRow, dicts, ctx.systems);
     const letter = letterOf(row.n);
     let bucket = byLetter.get(letter);
     if (!bucket) {
@@ -1181,7 +1487,7 @@ function appendTailChunk(
     tpl.innerHTML = rows.join("");
     let hasVisible = false;
     tpl.content.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
-      if (applyRowVisibility(row, state, ctx.descText.value).visible) {
+      if (applyRowVisibility(ctx, row, state, ctx.descText.value).visible) {
         hasVisible = true;
       }
     });
@@ -1194,6 +1500,59 @@ function appendTailChunk(
       existing.hidden = false;
     }
   }
+}
+
+function ingestTailDictionaries(
+  ctx: Ctx,
+  data: {
+    labels?: Record<string, string>;
+    books?: unknown;
+    tags?: unknown;
+    provs?: unknown;
+  },
+): { labels: Record<string, string>; dicts: TailDecodeDicts } {
+  const labels: Record<string, string> = data.labels ?? {};
+  for (const [id, label] of Object.entries(labels)) {
+    ctx.tagLabels.set(id, label);
+  }
+  const bookOffset = ctx.books.length;
+  if (Array.isArray(data.books)) {
+    for (const title of data.books) {
+      ctx.books.push(typeof title === "string" ? title : "");
+    }
+  }
+  return {
+    labels,
+    dicts: {
+      tags: Array.isArray(data.tags) ? data.tags : [],
+      provs: Array.isArray(data.provs) ? data.provs : [],
+      bookOffset,
+    },
+  };
+}
+
+function setTailStatusDone(status: HTMLElement | null): void {
+  if (!status) return;
+  status.textContent = "";
+  status.hidden = true;
+  status.dataset.state = "done";
+}
+
+function setTailStatusError(ctx: Ctx, status: HTMLElement | null): void {
+  if (!status) return;
+  status.hidden = false;
+  status.dataset.state = "error";
+  status.textContent = "Some entries could not be loaded. Click to retry.";
+  status.addEventListener(
+    "click",
+    () => {
+      if (status.dataset.state !== "error") return;
+      ctx.tailFailed = false;
+      apply(ctx);
+      void loadBrowseTail(ctx);
+    },
+    { once: true, signal: ctx.controller.signal },
+  );
 }
 
 /** Fetch and append the tail rows, chunked to keep main-thread tasks short.
@@ -1220,44 +1579,24 @@ async function fetchBrowseTail(ctx: Ctx): Promise<void> {
     const table = ctx.els.table.querySelector("table");
     if (!table) return;
 
-    const { columns } = ctx;
-    const labels = data.labels ?? {};
+    const { labels, dicts } = ingestTailDictionaries(ctx, data);
     const tooltips = data.tooltips ?? {};
-    const CHUNK = 300;
+    const CHUNK = 100;
     for (let i = 0; i < data.tail.length; i += CHUNK) {
       if (ctx.destroyed) return;
       const chunk = data.tail.slice(i, i + CHUNK);
-      appendTailChunk(ctx, table, columns, labels, tooltips, chunk);
+      appendTailChunk(ctx, table, ctx.columns, labels, tooltips, dicts, chunk);
       await yieldToMain();
     }
     ctx.tailLoaded = true;
-    if (status) {
-      status.textContent = "";
-      status.hidden = true;
-      status.dataset.state = "done";
-    }
+    setTailStatusDone(status);
     if (!isDefaultSort(ctx.sort)) applySort(ctx);
     apply(ctx);
   } catch {
     if (ctx.destroyed) return;
     ctx.tailFailed = true;
     apply(ctx);
-    if (status) {
-      status.hidden = false;
-      status.dataset.state = "error";
-      status.textContent = "Some entries could not be loaded. Click to retry.";
-      status.addEventListener(
-        "click",
-        () => {
-          if (status.dataset.state === "error") {
-            ctx.tailFailed = false;
-            apply(ctx);
-            void loadBrowseTail(ctx);
-          }
-        },
-        { once: true, signal: ctx.controller.signal },
-      );
-    }
+    setTailStatusError(ctx, status);
   }
 }
 
@@ -1272,6 +1611,20 @@ function collectCategoryLabels(
   return labels;
 }
 
+function parseBooks(table: HTMLElement): string[] {
+  const raw = table.dataset.books;
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return parsed.filter((v): v is string => typeof v === "string");
+    }
+  } catch {
+    // Ignore malformed book table.
+  }
+  return [];
+}
+
 function createBrowseContext(els: BrowseEls): Ctx {
   const tailUrl = els.root.dataset.tailUrl || "";
   const noun =
@@ -1281,8 +1634,13 @@ function createBrowseContext(els: BrowseEls): Ctx {
     noun,
     columns: parseColumns(els.table),
     sort: { ...DEFAULT_SORT },
+    systemLabels: collectCategoryLabels(els.system),
     categoryLabels: collectCategoryLabels(els.category),
+    tagLabels: collectCategoryLabels(els.tags),
+    books: parseBooks(els.table),
+    searchCache: new WeakMap(),
     instances: {},
+    selectsReady: null,
     descText: { value: null },
     debounce: null,
     destroyed: false,
@@ -1355,15 +1713,12 @@ function initBrowseFilter(): void {
   const ctx = createBrowseContext(els);
   activeContexts.add(ctx);
 
-  buildFilters(ctx);
-  clearSelections(ctx);
-
   const state = parseBrowseParams(window.location.search);
   if (!window.location.search && els.root.dataset.hashMode === "pages") {
     Object.assign(state, parsePagesHash(window.location.hash));
   }
   restoreSelections(ctx, state);
-  removePlaceholders(els);
+  bindLazyBrowseTomSelects(ctx, state);
   syncSortHeaders(ctx);
   bindEvents(ctx);
 

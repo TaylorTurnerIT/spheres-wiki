@@ -1,5 +1,7 @@
+import { decodeQuickManifestEntries } from "@spheres-wiki/core/lib/headerSearchClient";
 import {
   encodeCompactSearchManifest,
+  encodeQuickManifestEntries,
   type ManifestEntry,
 } from "@spheres-wiki/core/lib/searchManifest";
 import {
@@ -358,5 +360,121 @@ describe("compact search manifest codec (#322)", () => {
         provenance: "pub:drop-dead-studios",
       },
     ]);
+  });
+
+  it("suffix-interns recurring kebab(title)-<suffix> slugs and round-trips losslessly", () => {
+    const entries: ManifestEntry[] = [
+      {
+        url: "/power/dark-sop/",
+        title: "Dark",
+        system: "Spheres of Power",
+        type: "sphere",
+      },
+      {
+        url: "/power/light-sop/",
+        title: "Light",
+        system: "Spheres of Power",
+        type: "sphere",
+      },
+      {
+        url: "/power/alteration/size-change-ttsh/",
+        title: "Size Change",
+        system: "Spheres of Power",
+        type: "talent",
+        sphere: "Alteration",
+      },
+      {
+        url: "/power/alteration/blank-form-ttsh/",
+        title: "Blank Form",
+        system: "Spheres of Power",
+        type: "talent",
+        sphere: "Alteration",
+      },
+      {
+        url: "/power/warp/unique-custom-slug/",
+        title: "Teleport",
+        system: "Spheres of Power",
+        type: "talent",
+        sphere: "Warp",
+      },
+    ];
+    const compact = encodeCompactSearchManifest(entries);
+    expect(compact.sfx).toEqual(["-sop", "-ttsh"]);
+    expect(compact.c.slug[0]).toBe(1);
+    expect(compact.c.slug[1]).toBe(1);
+    expect(compact.c.slug[2]).toBe(2);
+    expect(compact.c.slug[3]).toBe(2);
+    expect(compact.c.slug[4]).toBe("unique-custom-slug");
+    expect(decodeCompactSearchManifest(compact)).toEqual(entries);
+
+    expect(() =>
+      decodeCompactSearchManifest({
+        ...compact,
+        c: { ...compact.c, slug: [99, 1, 2, 2, "unique-custom-slug"] },
+      }),
+    ).toThrow("Invalid search manifest payload");
+  });
+
+  it("packs and decodes quick-manifest v2 tuples + string table and supports legacy objects", () => {
+    const entries: ManifestEntry[] = [
+      {
+        url: "/power/dark/",
+        title: "Dark",
+        system: "Spheres of Power",
+        type: "sphere",
+        tags: "sphere",
+        provenance: "pub:diamond-recreational-studios edition:polished",
+        icon: "dark",
+      },
+      {
+        url: "/power/dark-sop/",
+        title: "Dark",
+        system: "Spheres of Power",
+        type: "sphere",
+        tags: "sphere",
+        provenance: "pub:drop-dead-studios edition:original",
+        icon: "dark",
+      },
+      {
+        url: "/power/classes/armorist/",
+        title: "Armorist",
+        system: "Spheres of Power",
+        type: "class",
+        subtitle: "Low Caster",
+        tags: "class",
+        provenance: "pub:drop-dead-studios",
+      },
+      {
+        url: "/power/casting-traditions/drawbacks/wild-magic/",
+        title: "Wild Magic",
+        system: "Spheres of Power",
+        type: "drawback",
+        sphere: "Dark",
+        subtitle: "Sphere Drawback",
+        tags: "drawback",
+      },
+      {
+        url: "/articles/no-trailing-slash",
+        title: "Edge Link",
+        system: "General",
+        type: "article",
+      },
+    ];
+
+    const packed = encodeQuickManifestEntries(entries);
+    expect(packed.entries[0][1]).toBe(0);
+    expect(packed.entries[1][1]).toBe("dark-sop");
+    // Trailing -1 fields are omitted on entries without optional metadata.
+    expect(packed.entries[4]).toHaveLength(5);
+
+    const decoded = decodeQuickManifestEntries({
+      v: 2,
+      s: packed.s,
+      entries: packed.entries,
+    });
+    expect(decoded).toEqual(entries);
+
+    // Legacy v1 object entries still decode unchanged.
+    expect(decodeQuickManifestEntries({ entries })).toEqual(entries);
   });
 });

@@ -165,7 +165,7 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
           <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id={`${idPrefix}-${filter.key}-placeholder`}>
             <div class="ts-control">
               {filter.value && <div class="item">{filter.displayText}</div>}
-              <input type="text" autocomplete="off" placeholder={filter.inputPlaceholder} readonly />
+              <input type="text" autocomplete="off" placeholder={filter.inputPlaceholder} aria-label={filter.label} readonly />
             </div>
           </div>
           <select id={`${idPrefix}-${filter.key}`} class="ts-hidden-select" data-placeholder={filter.selectPlaceholder} autocomplete="off">
@@ -184,7 +184,7 @@ const searchLabel = `Search ${noun.toLowerCase()}`;
                   <span class="remove" aria-hidden="true">×</span>
                 </div>
               ))}
-              <input type="text" autocomplete="off" placeholder={tagInputPlaceholder} readonly />
+              <input type="text" autocomplete="off" placeholder={tagInputPlaceholder} aria-label={tagLabel} readonly />
             </div>
           </div>
           <select id={`${idPrefix}-tags`} class="ts-hidden-select" data-placeholder={tagPlaceholder} multiple autocomplete="off">

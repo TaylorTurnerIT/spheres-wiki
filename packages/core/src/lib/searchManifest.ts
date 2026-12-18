@@ -190,32 +190,70 @@ function buildContextDictionaries(
   };
 }
 
+function buildSlugSuffixTable(
+  entries: readonly ManifestEntry[],
+  splitUrls: readonly [string, string][],
+  baseSlugs: readonly string[],
+): { table: string[]; index: Map<string, number> } {
+  const counts = new Map<string, number>();
+  for (let i = 0; i < entries.length; i++) {
+    const [pfx, slug] = splitUrls[i];
+    const base = baseSlugs[i];
+    if (!pfx || !slug || !base || slug === base) continue;
+    if (!slug.startsWith(`${base}-`)) continue;
+    const suffix = slug.slice(base.length);
+    counts.set(suffix, (counts.get(suffix) ?? 0) + 1);
+  }
+  const table = [...counts.entries()]
+    .filter(([, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([value]) => value);
+  const index = new Map(table.map((value, i) => [value, i + 1]));
+  return { table, index };
+}
+
+function encodeManifestSlug(
+  pfx: string,
+  slug: string,
+  base: string,
+  sfxIndex: ReadonlyMap<string, number>,
+): string | number {
+  if (!pfx || !slug) return slug;
+  if (slug === base) return 0;
+  if (base && slug.startsWith(`${base}-`)) {
+    const sfxCode = sfxIndex.get(slug.slice(base.length));
+    if (sfxCode !== undefined) return sfxCode;
+  }
+  return slug;
+}
+
 /**
  * Encode a search manifest into the v2 compact columnar/dictionary format
  * served by `/search/data.json` (deduplicates repeated fields, URL prefixes,
- * tag combinations, and title-matching URL slugs; drops unused icon/image fields).
+ * tag combinations, title-matching URL slugs, and recurring slug suffixes;
+ * drops unused icon/image fields).
  */
 export function encodeCompactSearchManifest(
   entries: readonly ManifestEntry[],
 ): CompactSearchManifest {
   const splitUrls = entries.map((e) => splitManifestUrl(e.url));
+  const baseSlugs = entries.map((e) => slugifyManifestTitle(e.title));
   const ctx = buildContextDictionaries(
     entries,
     splitUrls.map(([pfx]) => pfx),
   );
+  const sfxDict = buildSlugSuffixTable(entries, splitUrls, baseSlugs);
   const subDict = buildFrequencyTable(entries.map((e) => e.subtitle ?? ""));
   const { tagIds, tagCombos, entryTagIndices } = buildTagDictionaries(entries);
 
-  const slugCol: (string | 0)[] = [];
+  const slugCol: (string | number)[] = [];
   const titleCol: string[] = [];
   const subSparse: number[] = [];
 
   for (let i = 0; i < entries.length; i++) {
     const entry = entries[i];
     const [pfx, slug] = splitUrls[i];
-    const isDefaultSlug =
-      pfx !== "" && slug !== "" && slug === slugifyManifestTitle(entry.title);
-    slugCol.push(isDefaultSlug ? 0 : slug);
+    slugCol.push(encodeManifestSlug(pfx, slug, baseSlugs[i], sfxDict.index));
     titleCol.push(entry.title);
     if (entry.subtitle) {
       subSparse.push(i, subDict.index.get(entry.subtitle) ?? 0);
@@ -231,6 +269,7 @@ export function encodeCompactSearchManifest(
     sub: subDict.table,
     bk: ctx.bkDict.table,
     pfx: ctx.pfxDict.table,
+    ...(sfxDict.table.length > 0 ? { sfx: sfxDict.table } : {}),
     tagIds,
     tagCombos,
     ctx: ctx.ctxTuples,
@@ -242,4 +281,73 @@ export function encodeCompactSearchManifest(
       slug: slugCol,
     },
   };
+}
+
+export type QuickManifestTuple = readonly [
+  string,
+  string | 0,
+  number,
+  number,
+  number,
+  ...number[],
+];
+
+function trimTrailingAbsent(values: number[]): number[] {
+  let end = values.length;
+  while (end > 0 && values[end - 1] === -1) end--;
+  return values.slice(0, end);
+}
+
+/**
+ * Pack quick-manifest entries into a v2 tuple array + shared string table `s`.
+ * Tuple shape: `[title, slugOrUrl, pfxIdx, sysIdx, typeIdx, sphIdx?, provIdx?, subIdx?, tagsIdx?, iconIdx?]`
+ * with trailing `-1`s omitted.
+ */
+export function encodeQuickManifestEntries(entries: readonly ManifestEntry[]): {
+  s: string[];
+  entries: QuickManifestTuple[];
+} {
+  const splitUrls = entries.map((e) => splitManifestUrl(e.url));
+  const pool: string[] = [];
+  for (let i = 0; i < entries.length; i++) {
+    const e = entries[i];
+    const [pfx] = splitUrls[i];
+    if (pfx) pool.push(pfx);
+    if (e.system) pool.push(e.system);
+    if (e.type) pool.push(e.type);
+    if (e.sphere) pool.push(e.sphere);
+    if (e.provenance) pool.push(e.provenance);
+    if (e.subtitle) pool.push(e.subtitle);
+    if (e.tags) pool.push(e.tags);
+    if (e.icon) pool.push(e.icon);
+  }
+  const dict = buildFrequencyTable(pool);
+  const idxOf = (value: string | undefined): number =>
+    value ? (dict.index.get(value) ?? -1) : -1;
+
+  const packed: QuickManifestTuple[] = entries.map((e, i) => {
+    const [pfx, slug] = splitUrls[i];
+    const pfxIdx = idxOf(pfx);
+    const slugOrUrl: string | 0 =
+      pfxIdx >= 0 && slug !== "" && slug === slugifyManifestTitle(e.title)
+        ? 0
+        : slug;
+    const optional = trimTrailingAbsent([
+      idxOf(e.sphere),
+      idxOf(e.provenance),
+      idxOf(e.subtitle),
+      idxOf(e.tags),
+      idxOf(e.icon),
+    ]);
+    return [
+      e.title,
+      slugOrUrl,
+      pfxIdx,
+      idxOf(e.system),
+      idxOf(e.type),
+      ...optional,
+    ];
+  });
+
+  return { s: dict.table, entries: packed };
 }

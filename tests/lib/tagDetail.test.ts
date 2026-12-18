@@ -405,15 +405,21 @@ describe("tagDetail browse builder", () => {
 
     const res = browseTailResponse(talentDetail.rows, maps.tagMap);
     const json = (await res.json()) as {
+      v: number;
       cap: number;
       total: number;
-      tail: Array<{ n: string; c?: Record<string, string>; dtg?: string[] }>;
+      tags?: string[];
+      tail: Array<{ n: string; c?: Record<string, string>; dtg?: number[] }>;
     };
+    expect(json.v).toBe(2);
     expect(json.cap).toBe(BROWSE_SSR_CAP);
     expect(json.total).toBe(talentDetail.rows.length);
     expect(json.tail).toHaveLength(talentDetail.rows.length - BROWSE_SSR_CAP);
     expect(json.tail[0]?.c?.type).toBe("Talent");
-    expect(json.tail[0]?.dtg).not.toContain("talent");
+    const decodedDisplayTags = (json.tail[0]?.dtg ?? []).map(
+      (idx) => json.tags?.[idx],
+    );
+    expect(decodedDisplayTags).not.toContain("talent");
   });
 
   it("resolves sphereLink for sphere-scoped tags and omits staged or missing spheres (SPEC T43)", () => {

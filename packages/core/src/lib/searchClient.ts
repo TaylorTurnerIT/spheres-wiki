@@ -27,7 +27,14 @@ import {
   isCompactSearchManifest,
   SEARCH_SUMMARY_SHARD_SIZE,
 } from "./searchManifestDecoder";
-import { createTomSelect } from "./tomSelectInit";
+
+type TomSelectModule = typeof import("./tomSelectInit");
+let tomSelectModulePromise: Promise<TomSelectModule> | null = null;
+
+function loadTomSelectModule(): Promise<TomSelectModule> {
+  tomSelectModulePromise ??= import("./tomSelectInit");
+  return tomSelectModulePromise;
+}
 
 const PAGE_SIZE = 40;
 let lastSearchQuery: string | null = null;
@@ -791,10 +798,51 @@ function makeOnChange(key: string) {
   };
 }
 
-function initTomSelects(
+type FacetOption = { value: string; text: string };
+type FacetKey = "system" | "type" | "sphere" | "tag";
+
+const SEARCH_SELECT_SPECS: ReadonlyArray<{
+  id: string;
+  key: FacetKey;
+  fallback: string;
+}> = [
+  { id: "sp-system-select", key: "system", fallback: "Any system…" },
+  { id: "sp-type-select", key: "type", fallback: "Any type…" },
+  { id: "sp-sphere-select", key: "sphere", fallback: "Any sphere…" },
+  { id: "sp-tag-select", key: "tag", fallback: "Any tag…" },
+];
+
+function buildFacetOptions(
   staticSpheres: string[],
-  staticTags: { value: string; text: string }[],
-) {
+  staticTags: FacetOption[],
+): Record<FacetKey, FacetOption[]> {
+  return {
+    system: Object.values(systemMapByLabel).map((e) => ({
+      value: e.key,
+      text: e.label,
+    })),
+    type: activeConfig.kindOrder
+      .filter((t) => Object.hasOwn(activeConfig.kindLabels, t))
+      .map((t) => ({
+        value: t,
+        text: activeConfig.kindLabels[t],
+      })),
+    sphere: staticSpheres.map((s) => ({ value: s, text: s })),
+    tag: staticTags,
+  };
+}
+
+function activeFacetValue(key: FacetKey): string | null {
+  if (key === "system") return activeSystem;
+  if (key === "type") return activeType;
+  if (key === "sphere") return activeSphere;
+  return activeTag;
+}
+
+function mountTomSelects(
+  createTomSelect: TomSelectModule["createTomSelect"],
+  facetOptions: Record<FacetKey, FacetOption[]>,
+): void {
   Object.values(tsInstances).forEach((ts) => {
     try {
       ts.destroy();
@@ -802,72 +850,95 @@ function initTomSelects(
   });
   tsInstances = {};
 
-  const makeTs = (
-    id: string,
-    key: string,
-    placeholder: string,
-    opts: { value: string; text: string }[],
-  ) => {
-    const ts = createTomSelect(id, {
-      maxItems: 1,
-      plugins: ["clear_button"],
-      placeholder,
-      create: false,
-      options: opts,
-      onChange: makeOnChange(key),
-    });
-    if (ts) tsInstances[key] = ts;
-  };
-
-  const systemOpts = Object.values(systemMapByLabel).map((e) => ({
-    value: e.key,
-    text: e.label,
-  }));
-  const typeOpts = activeConfig.kindOrder
-    .filter((t) => Object.hasOwn(activeConfig.kindLabels, t))
-    .map((t) => ({
-      value: t,
-      text: activeConfig.kindLabels[t],
-    }));
-  const sphereOpts = staticSpheres.map((s) => ({ value: s, text: s }));
-
   const facetPlaceholder = (id: string, fallback: string) =>
     activeConfig.facets.find((f) => f.id === id)?.placeholder ?? fallback;
 
-  makeTs(
-    "sp-system-select",
-    "system",
-    facetPlaceholder("system", "Any system…"),
-    systemOpts,
-  );
-  makeTs(
-    "sp-type-select",
-    "type",
-    facetPlaceholder("type", "Any type…"),
-    typeOpts,
-  );
-  makeTs(
-    "sp-sphere-select",
-    "sphere",
-    facetPlaceholder("sphere", "Any sphere…"),
-    sphereOpts,
-  );
-  makeTs(
-    "sp-tag-select",
-    "tag",
-    facetPlaceholder("tag", "Any tag…"),
-    staticTags,
-  );
+  for (const spec of SEARCH_SELECT_SPECS) {
+    const ts = createTomSelect(spec.id, {
+      maxItems: 1,
+      plugins: ["clear_button"],
+      placeholder: facetPlaceholder(spec.key, spec.fallback),
+      create: false,
+      options: facetOptions[spec.key],
+      onChange: makeOnChange(spec.key),
+    });
+    if (ts) {
+      tsInstances[spec.key] = ts;
+      const current = activeFacetValue(spec.key);
+      if (current) ts.setValue(current, true);
+    }
+  }
 
   // Swap the server-rendered stand-in wrappers for the real TomSelect
   // controls in the same tick — same geometry, no layout shift (V-CLS).
-  for (const id of [
-    "sp-system-select",
-    "sp-type-select",
-    "sp-sphere-select",
-    "sp-tag-select",
-  ]) {
-    document.getElementById(`${id}-placeholder`)?.remove();
+  for (const spec of SEARCH_SELECT_SPECS) {
+    document.getElementById(`${spec.id}-placeholder`)?.remove();
+  }
+}
+
+function bindLazyTomSelects(
+  facetOptions: Record<FacetKey, FacetOption[]>,
+  hasActiveFacet: boolean,
+  signal: AbortSignal,
+): void {
+  let mountPromise: Promise<void> | null = null;
+
+  const ensureMounted = (focusKey?: FacetKey): Promise<void> => {
+    mountPromise ??= loadTomSelectModule().then(({ createTomSelect }) => {
+      if (signal.aborted) return;
+      mountTomSelects(createTomSelect, facetOptions);
+    });
+    if (!focusKey) return mountPromise;
+    return mountPromise.then(() => {
+      if (signal.aborted) return;
+      const inst = tsInstances[focusKey];
+      inst?.focus?.();
+      inst?.open?.();
+    });
+  };
+
+  const placeholders = SEARCH_SELECT_SPECS.map((spec) => ({
+    spec,
+    el: document.getElementById(`${spec.id}-placeholder`),
+  })).filter(
+    (
+      item,
+    ): item is {
+      spec: (typeof SEARCH_SELECT_SPECS)[number];
+      el: HTMLElement;
+    } => item.el !== null,
+  );
+
+  if (hasActiveFacet || placeholders.length === 0) {
+    void ensureMounted();
+    return;
+  }
+
+  for (const { spec, el } of placeholders) {
+    el.addEventListener("pointerenter", () => void ensureMounted(), {
+      once: true,
+      signal,
+    });
+    el.addEventListener("focusin", () => void ensureMounted(spec.key), {
+      once: true,
+      signal,
+    });
+    el.addEventListener("click", () => void ensureMounted(spec.key), {
+      once: true,
+      signal,
+    });
+    const label = document.querySelector<HTMLLabelElement>(
+      `label[for="${spec.id}"]`,
+    );
+    label?.addEventListener(
+      "click",
+      (event) => {
+        if (!document.getElementById(`${spec.id}-placeholder`)) return;
+        event.preventDefault();
+        void ensureMounted(spec.key);
+      },
+      { signal },
+    );
   }
 }
 
@@ -1204,23 +1275,24 @@ document.addEventListener("astro:page-load", () => {
   tagTemplates = Object.create(null);
   tagTemplatesLoaded = false;
 
-  initTomSelects(staticSpheres, staticTags);
+  const facetOptions = buildFacetOptions(staticSpheres, staticTags);
+  const validValues = {
+    system: new Set(facetOptions.system.map((o) => o.value)),
+    type: new Set(facetOptions.type.map((o) => o.value)),
+    sphere: new Set(facetOptions.sphere.map((o) => o.value)),
+    tag: new Set(facetOptions.tag.map((o) => o.value)),
+  };
 
   // Restore from URL params, rejecting unknown filter keys so TomSelect and
   // query state never diverge.
   const { q, system, type, sphere, tag, sort } = getParams();
   let hadInvalidParam = false;
-  const restoreFilter = (
-    key: "system" | "type" | "sphere" | "tag",
-    val: string,
-  ): string | null => {
+  const restoreFilter = (key: FacetKey, val: string): string | null => {
     if (!val) return null;
-    const ts = tsInstances[key];
-    if (ts?.options && !Object.hasOwn(ts.options, val)) {
+    if (validValues[key].size > 0 && !validValues[key].has(val)) {
       hadInvalidParam = true;
       return null;
     }
-    ts?.setValue(val, true);
     return val;
   };
   activeSystem = restoreFilter("system", system);
@@ -1228,6 +1300,11 @@ document.addEventListener("astro:page-load", () => {
   activeSphere = restoreFilter("sphere", sphere);
   activeTag = restoreFilter("tag", tag);
   activeSort = sort;
+  bindLazyTomSelects(
+    facetOptions,
+    Boolean(activeSystem || activeType || activeSphere || activeTag),
+    signal,
+  );
   bindSortControl(input, signal);
   bindClearControl(input, signal);
 

@@ -83,7 +83,10 @@ const displayRows = ssrCap !== undefined ? rows.slice(0, ssrCap) : rows;
 const totalRows = totalRowsProp ?? allNames.length;
 const tailCount = totalRows - displayRows.length;
 const resolvedTailStatusText =
-  tailStatusText ?? `Loading remaining ${noun.toLowerCase()}…`;
+  tailStatusText ??
+  (deferTail
+    ? `Scroll or filter to load all remaining ${noun.toLowerCase()}…`
+    : `Loading remaining ${noun.toLowerCase()}…`);
 const showEmpty = totalRows === 0 && Astro.slots.has("empty");
 const Heading = headingTag;
 ---
@@ -140,6 +143,7 @@ const Heading = headingTag;
 
       <BrowseTable
         rows={displayRows}
+        noun={noun}
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}
         idPrefix={idPrefix}

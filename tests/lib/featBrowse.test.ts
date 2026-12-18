@@ -366,22 +366,38 @@ describe("feats/data.json GET endpoint", () => {
     const res = await GET();
     expect(res.status).toBe(200);
     const data = (await res.json()) as {
+      v: number;
       cap: number;
       total: number;
       labels: Record<string, string>;
-      tail: Array<{ sys: string; sl: string; t: string[] }>;
+      tags?: string[];
+      books?: string[];
+      provs?: string[];
+      tail: Array<Record<string, unknown>>;
     };
 
+    expect(data.v).toBe(2);
     expect(data.cap).toBe(BROWSE_SSR_CAP);
     expect(data.total).toBe(BROWSE_SSR_CAP + tailFeats.length);
     expect(data.tail).toHaveLength(tailFeats.length);
 
-    const fullLabels = new Set(Object.values(SYSTEMS).map((sys) => sys.label));
     for (const row of data.tail) {
-      expect(row.sl).toBe(SYSTEMS[row.sys].shortLabel);
-      expect(fullLabels.has(row.sl)).toBe(false);
+      expect(typeof row.sys).toBe("string");
+      expect(SYSTEMS[row.sys as string]).toBeDefined();
+      expect(row).not.toHaveProperty("sl");
+      expect(row).not.toHaveProperty("k");
+      expect(row).not.toHaveProperty("cl");
+      expect(row).not.toHaveProperty("q");
+      if (row.t !== undefined) {
+        expect(Array.isArray(row.t)).toBe(true);
+        for (const idx of row.t as number[]) {
+          expect(typeof idx).toBe("number");
+          expect(data.tags?.[idx]).toBeTruthy();
+        }
+      }
     }
 
+    expect(data.books).toContain("Ultimate Spheres of Power");
     expect(data.labels["has-prerequisites"]).toBe("Has Prerequisites");
     expect(data.labels.counterspell).toBe("Counterspell");
     expect(data.labels.feat).toBe("Feat");

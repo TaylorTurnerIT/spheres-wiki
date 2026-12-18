@@ -246,18 +246,21 @@ describe("magic-items/data.json GET endpoint", () => {
       },
       ct: { price: "bonus-weapon" },
     });
+    expect(data.v).toBe(2);
     expect(data.tail[1]).toMatchObject({
       n: "Y Priced",
       sys: "power",
-      k: "power",
       cat: "wand",
-      cl: "Wands",
       c: {
         category: "Wand",
         price: "750 gp",
       },
       pv: 750,
     });
+    expect(data.tail[1]).not.toHaveProperty("k");
+    expect(data.tail[1]).not.toHaveProperty("sl");
+    expect(data.tail[1]).not.toHaveProperty("cl");
+    expect(data.tail[1]).not.toHaveProperty("q");
     expect(data.tail[1]).not.toHaveProperty("mb");
     expect(data.tail[1]).not.toHaveProperty("ct");
     expect(data.tail[2].c).toMatchObject({ price: "Artifact" });

@@ -1603,4 +1603,163 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     expect(prefLink?.getAttribute("href")).toContain("/preferences/");
     expect(reset?.hidden).toBe(true);
   });
+
+  it("decodes compact v2 browseTailResponse with data-label cells, lazy search text, and stable total counts", async () => {
+    const tableWrap = document.getElementById("feats-table") as HTMLElement;
+    tableWrap.setAttribute(
+      "data-systems",
+      JSON.stringify({
+        power: {
+          label: "Spheres of Power",
+          shortLabel: "Power",
+          cssKey: "power",
+          route: "/power/",
+        },
+      }),
+    );
+    tableWrap.setAttribute("data-books", JSON.stringify(["Ultimate Spheres"]));
+    tableWrap.insertAdjacentHTML(
+      "beforebegin",
+      '<p id="feats-count" data-total-count="302">Showing 1 of 302 feats</p>',
+    );
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.setAttribute("data-tail-defer", "true");
+    const ssrRow = document.querySelector<HTMLElement>(".browse-row");
+    if (ssrRow) {
+      ssrRow.removeAttribute("data-search");
+      ssrRow.removeAttribute("data-href");
+      ssrRow.setAttribute("data-b", "0");
+      ssrRow.setAttribute("data-x", "alteration");
+      ssrRow.innerHTML =
+        '<td class="browse-cell browse-cell-name"><a href="/power/feats/general/alpha/" class="browse-name-link">Alpha</a></td>';
+    }
+
+    const catalogRows: BrowseRow[] = [
+      ...Array.from({ length: BROWSE_SSR_CAP }, (_, i) => ({
+        key: `/power/feats/general/head-${i}/`,
+        id: `head-${i}`,
+        name: `Head ${i}`,
+        system: "power",
+        cssKey: "power",
+        category: "general",
+        categoryLabel: "General",
+        sourceBook: "usop",
+        sourceBookTitle: "Ultimate Spheres",
+        provenance: "pub:drop-dead-studios",
+        tags: ["feat"],
+        detail: "",
+        summary: "Head summary",
+        href: `/power/feats/general/head-${i}/`,
+      })),
+      {
+        key: "/power/feats/general/zodiac-bolt/",
+        id: "zodiac-bolt",
+        name: "Zodiac Bolt",
+        system: "power",
+        cssKey: "power",
+        category: "general",
+        categoryLabel: "General",
+        sourceBook: "arcforge",
+        sourceBookTitle: "Arcforge Compendium",
+        provenance: "pub:legendary-games",
+        tags: ["feat", "magic-feat"],
+        displayTags: ["magic-feat"],
+        sphereLabel: "Destruction",
+        detail: "Caster level 5th",
+        summary: "Starlight blast",
+        href: "/power/feats/general/zodiac-bolt/",
+      },
+    ];
+    const tagMap = new Map([
+      ["feat", { label: "Feat" }],
+      ["magic-feat", { label: "Magic Feat" }],
+    ]);
+    const tailJson = await browseTailResponse(catalogRows, tagMap).json();
+    expect(tailJson.v).toBe(2);
+    expect(tailJson.books).toContain("Arcforge Compendium");
+
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => tailJson,
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    // Deferred tail preserves accurate total count without churning to "1+".
+    const countEl = document.getElementById("feats-count") as HTMLElement;
+    expect(countEl.textContent).toBe("Showing 1 of 302 feats");
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    // Lazy search matches interned book title on tail row after filter triggers tail load.
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    search.value = "arcforge";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    await flush();
+
+    const tailRowEl = document.querySelector<HTMLElement>(
+      '.browse-row[data-name="zodiac bolt"]',
+    );
+    expect(tailRowEl).not.toBeNull();
+    expect(tailRowEl?.hidden).toBe(false);
+    expect(tailRowEl?.hasAttribute("data-search")).toBe(false);
+    expect(tailRowEl?.hasAttribute("data-href")).toBe(false);
+    expect(tailRowEl?.querySelector(".browse-cell-label")).toBeNull();
+    expect(
+      tailRowEl?.querySelector(".browse-cell-name")?.hasAttribute("data-label"),
+    ).toBe(false);
+    expect(
+      tailRowEl?.querySelector(".browse-cell-tags")?.getAttribute("data-label"),
+    ).toBe("Tags");
+    expect(
+      document.querySelector<HTMLElement>('.browse-row[data-name="alpha"]')
+        ?.hidden,
+    ).toBe(true);
+  });
+
+  it("defers TomSelect hydration when placeholders are present until interaction or URL filter", async () => {
+    const tomMod = await import("@spheres-wiki/core/lib/tomSelectInit");
+    const spy = vi.spyOn(tomMod, "createTomSelect");
+    spy.mockClear();
+
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.removeAttribute("data-tail-url");
+    document
+      .getElementById("feats-system")
+      ?.insertAdjacentHTML(
+        "beforebegin",
+        '<div class="ts-wrapper single ts-placeholder-wrapper" id="feats-system-placeholder"><div class="ts-control"><input readonly /></div></div>',
+      );
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(spy).not.toHaveBeenCalled();
+    expect(document.getElementById("feats-system-placeholder")).not.toBeNull();
+
+    // Pointer hover triggers lazy TomSelect mount and removes placeholder.
+    document
+      .getElementById("feats-system-placeholder")
+      ?.dispatchEvent(new Event("pointerenter"));
+    await flush();
+    expect(spy).toHaveBeenCalled();
+    expect(document.getElementById("feats-system-placeholder")).toBeNull();
+
+    // Active URL query param hydrates immediately even with placeholder present.
+    spy.mockClear();
+    document.dispatchEvent(new Event("astro:before-swap"));
+    history.replaceState({}, "", "/feats/?system=power");
+    document
+      .getElementById("feats-system")
+      ?.insertAdjacentHTML(
+        "beforebegin",
+        '<div class="ts-wrapper single ts-placeholder-wrapper" id="feats-system-placeholder"><div class="ts-control"><input readonly /></div></div>',
+      );
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(spy).toHaveBeenCalled();
+    expect(document.getElementById("feats-system-placeholder")).toBeNull();
+    spy.mockRestore();
+  });
 });
