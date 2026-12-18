@@ -20,8 +20,8 @@ import {
   it,
   vi,
 } from "vitest";
-import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
-import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../src/spheres/searchConfig";
+import { initSpheresClientEntryPolicy } from "../../sites/spheres/src/spheres/clientEntryPolicy";
+import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../sites/spheres/src/spheres/searchConfig";
 
 beforeAll(() => {
   initSpheresClientEntryPolicy();

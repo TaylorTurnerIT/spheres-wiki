@@ -15,7 +15,7 @@ import { parse as parseYaml } from "yaml";
 import { wikiSiteConfig } from "@/config/wiki.site.config";
 import type { BookMeta } from "@/spheres/types";
 
-const CONTENT_DIR = path.resolve(__dirname, "../../src/content");
+const CONTENT_DIR = path.resolve(__dirname, "../../sites/spheres/src/content");
 
 function bookHasMarkdown(bookDir: string): boolean {
   const walk = (dir: string): boolean => {

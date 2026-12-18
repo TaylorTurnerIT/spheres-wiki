@@ -10,8 +10,8 @@ import { describe, expect, it } from "vitest";
 import {
   computeCasterLevel,
   computeMagicTalents,
-} from "../../src/spheres/classProgressionProvider";
-import type { ClassFeatureEntry } from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/classProgressionProvider";
+import type { ClassFeatureEntry } from "../../sites/spheres/src/spheres/types";
 
 describe("class progression", () => {
   it("calculates attack and save progressions", () => {

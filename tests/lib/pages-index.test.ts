@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { SYSTEMS } from "../../src/config/site";
+import { SYSTEMS } from "../../sites/spheres/src/config/site";
 import {
   buildPagesIndex,
   classifyArticleTopic,
-} from "../../src/spheres/lib/pagesIndex";
+} from "../../sites/spheres/src/spheres/lib/pagesIndex";
 import type {
   ArticleEntry,
   BookMeta,
   ClassEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function makeArticle(
   id: string,

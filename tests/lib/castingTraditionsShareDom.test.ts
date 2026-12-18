@@ -5,8 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   type BuilderStore,
   SAVED_TRADITIONS_STORAGE_KEY,
-} from "../../src/spheres/castingTraditions/builderHelpers";
-import { initSharedTraditionPage } from "../../src/spheres/castingTraditions/sharePreviewClient";
+} from "../../sites/spheres/src/spheres/castingTraditions/builderHelpers";
+import { initSharedTraditionPage } from "../../sites/spheres/src/spheres/castingTraditions/sharePreviewClient";
 
 function makeStore(): BuilderStore {
   return {

@@ -4,8 +4,12 @@ import {
   getSystemAutoTags,
   hasEntryPrerequisites,
   sortTagsByPriority,
-} from "../../src/spheres/lib/tags";
-import type { AnyEntry, BookMeta, TagEntry } from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/lib/tags";
+import type {
+  AnyEntry,
+  BookMeta,
+  TagEntry,
+} from "../../sites/spheres/src/spheres/types";
 
 function makeBookMeta(overrides: Partial<BookMeta> = {}): BookMeta {
   return {

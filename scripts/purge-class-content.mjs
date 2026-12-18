@@ -24,7 +24,7 @@ import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const CONTENT_ROOT = resolve(__dirname, "../src/content");
+const CONTENT_ROOT = resolve(__dirname, "../sites/spheres/src/content");
 const TARGETS_FILE = "/tmp/class-purge-targets.txt";
 
 const args = process.argv.slice(2);
@@ -79,7 +79,7 @@ console.log(`Non-targets (untouched): ${others.length}`);
 
 console.log(`\n--- Targets (first 20 shown) ---`);
 for (const f of targets.slice(0, 20)) {
-  console.log(`  ${f.replace(CONTENT_ROOT, "src/content")}`);
+  console.log(`  ${f.replace(CONTENT_ROOT, "sites/spheres/src/content")}`);
 }
 if (targets.length > 20) console.log(`  ... and ${targets.length - 20} more`);
 
@@ -126,7 +126,9 @@ function removeEmptyDirs(dir) {
     const remaining = readdirSync(dir);
     if (remaining.length === 0) {
       rmdirSync(dir);
-      console.log(`  RMDIR  ${dir.replace(CONTENT_ROOT, "src/content")}`);
+      console.log(
+        `  RMDIR  ${dir.replace(CONTENT_ROOT, "sites/spheres/src/content")}`,
+      );
     }
   } catch {
     /* dir not empty or already gone */

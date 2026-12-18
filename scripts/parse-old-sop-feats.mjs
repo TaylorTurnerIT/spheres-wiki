@@ -32,7 +32,10 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../src/content");
+const DEFAULT_CONTENT_DIR = path.resolve(
+  __dirname,
+  "../sites/spheres/src/content",
+);
 const DEFAULT_ARCHIVE_DIR = "/tmp/spheresofpower-wikidot-archive/pages";
 const DEFAULT_SOURCE_FILE = "old-sphere-focused-feats.txt";
 const DUAL_SPHERE_SOURCE_FILE = "old-dual-sphere-feats.txt";

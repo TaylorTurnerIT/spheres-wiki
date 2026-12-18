@@ -215,13 +215,13 @@ import { entryCardRecipe } from "../styles/entryCard.recipes.css";
     ).toBe(true);
   });
 
-  it("passes with zero transitive or client-env violations across the entire live src/ and packages/* trees", () => {
+  it("passes with zero transitive or client-env violations across the entire live sites/spheres/src/ and packages/* trees", () => {
     const rootDir = path.resolve(process.cwd());
     const srcFiles = [
       ...collectSrcFiles(path.join(rootDir, "packages/core/src")),
       ...collectSrcFiles(path.join(rootDir, "packages/pf1e/src")),
       ...collectSrcFiles(path.join(rootDir, "packages/spheres/src")),
-      ...collectSrcFiles(path.join(rootDir, "src")),
+      ...collectSrcFiles(path.join(rootDir, "sites/spheres/src")),
     ];
     expect(checkLayerBoundaries(srcFiles, rootDir)).toEqual([]);
   });

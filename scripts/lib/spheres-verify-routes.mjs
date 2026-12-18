@@ -8,17 +8,17 @@ import {
 } from "@spheres-wiki/pf1e/lib/classAttachments.ts";
 import { getCanonicalFeatCategory } from "@spheres-wiki/pf1e/lib/featCategories.ts";
 import { parse as parseYaml } from "yaml";
-import { SITE_ORIGIN, SYSTEMS } from "../../src/config/site.ts";
+import { SITE_ORIGIN, SYSTEMS } from "../../sites/spheres/src/config/site.ts";
 import {
   boonDetailPath,
   drawbackDetailPath,
   traditionDetailPath,
-} from "../../src/spheres/castingTraditions/routes.ts";
-import { CANONICAL_ARTICLE_ROUTES } from "../../src/spheres/lib/articleRoutes.ts";
-import { assignSystemUniqueIds } from "../../src/spheres/lib/entryIdentity.ts";
-import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization.ts";
-import { STAGED_SYSTEMS } from "../../src/spheres/lib/inferFromPath.ts";
-import { getMagicItemUrl } from "../../src/spheres/lib/magicItemCategories.ts";
+} from "../../sites/spheres/src/spheres/castingTraditions/routes.ts";
+import { CANONICAL_ARTICLE_ROUTES } from "../../sites/spheres/src/spheres/lib/articleRoutes.ts";
+import { assignSystemUniqueIds } from "../../sites/spheres/src/spheres/lib/entryIdentity.ts";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization.ts";
+import { STAGED_SYSTEMS } from "../../sites/spheres/src/spheres/lib/inferFromPath.ts";
+import { getMagicItemUrl } from "../../sites/spheres/src/spheres/lib/magicItemCategories.ts";
 import { loadBookMeta } from "./book-meta.mjs";
 import { getMarkdownFilesRecursively } from "./content-files.mjs";
 

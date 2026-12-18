@@ -28,7 +28,7 @@ import {
   writeRecentPages,
 } from "@spheres-wiki/core/lib/recentPages";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../src/spheres/searchConfig";
+import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../sites/spheres/src/spheres/searchConfig";
 
 describe("recentPages persistence and slicing", () => {
   beforeEach(() => {
@@ -366,7 +366,7 @@ describe("recentPages persistence and slicing", () => {
     const privacyMd = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/content/__built-in__/articles/privacy.md",
+        "sites/spheres/src/content/__built-in__/articles/privacy.md",
       ),
       "utf8",
     );

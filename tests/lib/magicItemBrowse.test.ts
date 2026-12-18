@@ -3,10 +3,10 @@ import {
   browseSearchText,
 } from "@spheres-wiki/core/lib/browseRow";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GET } from "../../src/pages/magic-items/data.json";
-import * as entryStore from "../../src/spheres/entryStore";
-import { contentEntryKey } from "../../src/spheres/lib/entryIdentity";
-import { browseSearchText as featReExport } from "../../src/spheres/lib/featBrowse";
+import { GET } from "../../sites/spheres/src/pages/magic-items/data.json";
+import * as entryStore from "../../sites/spheres/src/spheres/entryStore";
+import { contentEntryKey } from "../../sites/spheres/src/spheres/lib/entryIdentity";
+import { browseSearchText as featReExport } from "../../sites/spheres/src/spheres/lib/featBrowse";
 import {
   buildMagicItemBrowseRows,
   buildMagicItemSearchText,
@@ -14,8 +14,11 @@ import {
   magicItemCategoryOptions,
   magicItemSystemOptions,
   magicItemTagOptions,
-} from "../../src/spheres/lib/magicItemBrowse";
-import type { MagicItemEntry, TagEntry } from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/lib/magicItemBrowse";
+import type {
+  MagicItemEntry,
+  TagEntry,
+} from "../../sites/spheres/src/spheres/types";
 
 function item(
   partial: Partial<MagicItemEntry> & Pick<MagicItemEntry, "id" | "name">,

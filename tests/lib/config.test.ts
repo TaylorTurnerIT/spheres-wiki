@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { SystemConfig } from "../../src/config/site";
+import type { SystemConfig } from "../../sites/spheres/src/config/site";
 import {
   ANNOUNCEMENT,
   HEADER_NAV,
   SITE_TITLE,
   SYSTEM_DEFAULT,
   SYSTEMS,
-} from "../../src/config/site";
+} from "../../sites/spheres/src/config/site";
 
 describe("site.ts — SYSTEMS record", () => {
   const systemIds = ["power", "might", "guile", "champions"] as const;

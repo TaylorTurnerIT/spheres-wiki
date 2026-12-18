@@ -41,7 +41,10 @@ const SCRIPT_PATH = path.resolve(
   process.cwd(),
   "scripts/parse-old-sop-archetypes.mjs",
 );
-const REPO_CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const REPO_CONTENT_DIR = path.resolve(
+  process.cwd(),
+  "sites/spheres/src/content",
+);
 const ARCHIVE_DIR = "/tmp/spheresofpower-wikidot-archive/pages";
 
 function writeFile(filePath: string, content: string) {

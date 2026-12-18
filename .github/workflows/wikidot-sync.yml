@@ -115,17 +115,17 @@ jobs:
       - name: Validate and push import-queue updates
         if: inputs.dry_run != true
         run: |
-          changed=$(git status --porcelain -- src/content/ docs/wikidot-sync-state.json docs/import-queue.json)
+          changed=$(git status --porcelain -- sites/spheres/src/content/ docs/wikidot-sync-state.json docs/import-queue.json)
           if [ -z "$changed" ]; then
             echo "No content, state, or queue changes; skipping push."
             exit 0
           fi
 
-          if [ -n "$(git status --porcelain -- src/content/)" ]; then
+          if [ -n "$(git status --porcelain -- sites/spheres/src/content/)" ]; then
             bun run check:content
           fi
 
           short_sha=$(git -C .wikidot-archive rev-parse --short HEAD)
-          git add -- src/content/ docs/wikidot-sync-state.json docs/import-queue.json
+          git add -- sites/spheres/src/content/ docs/wikidot-sync-state.json docs/import-queue.json
           git commit -m "chore(content): rolling Wikidot archive sync (${short_sha})"
           git push origin import-queue

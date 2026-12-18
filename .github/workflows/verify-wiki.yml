@@ -68,7 +68,7 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
-            .astro
+            sites/spheres/.astro
             node_modules/.astro
           key: astro-sync-${{ runner.os }}-${{ inputs.astro_cache_key }}
       - name: Set Fallow base ref
@@ -129,7 +129,7 @@ jobs:
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
-            .astro
+            sites/spheres/.astro
             node_modules/.astro
           key: astro-build-${{ runner.os }}-${{ inputs.astro_cache_key }}
       - name: Fetch import-queue branch ref for unverified imports payload

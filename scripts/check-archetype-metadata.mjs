@@ -8,11 +8,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveClassAttachments } from "@spheres-wiki/pf1e/lib/classAttachments.ts";
 import { parse as parseYaml } from "yaml";
-import { buildSpheresEntryStore } from "../src/spheres/entryStore.ts";
-import { normalizeEntryData } from "../src/spheres/lib/entryNormalization.ts";
+import { buildSpheresEntryStore } from "../sites/spheres/src/spheres/entryStore.ts";
+import { normalizeEntryData } from "../sites/spheres/src/spheres/lib/entryNormalization.ts";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const contentRoot = path.resolve(scriptDir, "../src/content");
+const contentRoot = path.resolve(scriptDir, "../sites/spheres/src/content");
 
 const ACF_SUFFIX = "-alternate-class-features";
 const VALID_OVERRIDE_KEYS = new Set([

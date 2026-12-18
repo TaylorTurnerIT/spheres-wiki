@@ -75,8 +75,12 @@ function normalizePosix(filePath) {
   return filePath.replaceAll("\\", "/").replace(/^\.\//, "");
 }
 
+function stripSitePrefix(relPath) {
+  return relPath.replace(/^sites\/[^/]+\//, "");
+}
+
 function isRetiredLegacyPath(relPath) {
-  const normalized = normalizePosix(relPath);
+  const normalized = stripSitePrefix(normalizePosix(relPath));
   return RETIRED_LEGACY_PREFIXES.some((prefix) =>
     normalized.startsWith(prefix),
   );
@@ -97,16 +101,17 @@ function classifyLayer(relPath) {
     return "pf1e";
   }
   if (normalized.startsWith("packages/spheres/src/")) return "spheres-pkg";
-  if (normalized.startsWith("src/spheres/")) return "spheres";
-  if (normalized.startsWith("src/config/")) return "site-config";
-  if (normalized.startsWith("src/pages/")) return "pages";
-  if (normalized.startsWith("src/data/")) return "data";
-  if (normalized.startsWith("src/styles/")) return "styles";
-  if (normalized === "src/content.config.ts" || normalized === "src/env.d.ts") {
+  const siteLocal = stripSitePrefix(normalized);
+  if (siteLocal.startsWith("src/spheres/")) return "spheres";
+  if (siteLocal.startsWith("src/config/")) return "site-config";
+  if (siteLocal.startsWith("src/pages/")) return "pages";
+  if (siteLocal.startsWith("src/data/")) return "data";
+  if (siteLocal.startsWith("src/styles/")) return "styles";
+  if (siteLocal === "src/content.config.ts" || siteLocal === "src/env.d.ts") {
     return "root-entry";
   }
   if (isRetiredLegacyPath(normalized)) return "legacy";
-  if (normalized.startsWith("src/")) return "legacy";
+  if (siteLocal.startsWith("src/")) return "legacy";
   return "external";
 }
 
@@ -280,6 +285,33 @@ function extractAstroSections(source) {
   return { frontmatter, clientScripts };
 }
 
+function resolveCandidateFile(base, knownFiles) {
+  if (!knownFiles) return base;
+  if (base.endsWith(".css") && knownFiles.has(`${base}.ts`)) {
+    return `${base}.ts`;
+  }
+  for (const ext of RESOLVE_EXTENSIONS) {
+    const candidate = `${base}${ext}`;
+    if (knownFiles.has(candidate)) return candidate;
+  }
+  return null;
+}
+
+function resolveAliasBase(fromRelPath, specifier, knownFiles) {
+  const sub = specifier.slice(2);
+  const siteMatch = normalizePosix(fromRelPath).match(/^(sites\/[^/]+)\//);
+  if (siteMatch) {
+    return `${siteMatch[1]}/src/${sub}`;
+  }
+  if (knownFiles) {
+    const siteCandidate = `sites/spheres/src/${sub}`;
+    if (resolveCandidateFile(siteCandidate, knownFiles)) {
+      return siteCandidate;
+    }
+  }
+  return `src/${sub}`;
+}
+
 function resolveLocalPath(fromRelPath, specifier, knownFiles) {
   let base = null;
   if (specifier.startsWith("@spheres-wiki/core/")) {
@@ -289,7 +321,7 @@ function resolveLocalPath(fromRelPath, specifier, knownFiles) {
   } else if (specifier.startsWith("@spheres-wiki/spheres/")) {
     base = `packages/spheres/src/${specifier.slice("@spheres-wiki/spheres/".length)}`;
   } else if (specifier.startsWith("@/")) {
-    base = `src/${specifier.slice(2)}`;
+    base = resolveAliasBase(fromRelPath, specifier, knownFiles);
   } else if (specifier.startsWith("./") || specifier.startsWith("../")) {
     const fromDir = path.posix.dirname(normalizePosix(fromRelPath));
     base = normalizePosix(path.posix.join(fromDir, specifier));
@@ -297,15 +329,7 @@ function resolveLocalPath(fromRelPath, specifier, knownFiles) {
     return null;
   }
 
-  if (!knownFiles) return base;
-  if (base.endsWith(".css") && knownFiles.has(`${base}.ts`)) {
-    return `${base}.ts`;
-  }
-  for (const ext of RESOLVE_EXTENSIONS) {
-    const candidate = `${base}${ext}`;
-    if (knownFiles.has(candidate)) return candidate;
-  }
-  return base;
+  return resolveCandidateFile(base, knownFiles) ?? base;
 }
 
 function resolveFileEdges(relPath, source, knownFiles) {
@@ -583,7 +607,7 @@ export function verifyBoundaryStateMachine(fileSources) {
       violations.push(...runLayerReachability(relPath, layer, graph));
     }
     if (relPath.endsWith(".astro")) {
-      const env = relPath.startsWith("src/pages/preferences/")
+      const env = stripSitePrefix(relPath).startsWith("src/pages/preferences/")
         ? "preferences-client"
         : "client";
       violations.push(...runClientReachability(relPath, env, graph));

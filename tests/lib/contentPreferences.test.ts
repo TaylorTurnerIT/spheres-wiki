@@ -24,13 +24,18 @@ import {
   resetAllPreferences,
   resolveEffectivePowerEdition,
   savePreferences,
-} from "../../src/spheres/lib/contentPreferences";
-import { applyDomPreferenceFilters } from "../../src/spheres/lib/preferencesDomClient";
-import type { PowerEdition } from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { applyDomPreferenceFilters } from "../../sites/spheres/src/spheres/lib/preferencesDomClient";
+import type { PowerEdition } from "../../sites/spheres/src/spheres/types";
 import { readLayeredCss } from "./readLayeredCss";
 
 function loadBook(slug: string) {
-  const file = path.resolve(process.cwd(), "src/content", slug, "_book.yaml");
+  const file = path.resolve(
+    process.cwd(),
+    "sites/spheres/src/content",
+    slug,
+    "_book.yaml",
+  );
   const raw = parseYaml(readFileSync(file, "utf8")) as Record<string, string>;
   return {
     slug,
@@ -749,13 +754,16 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
 
   it("documents all active pref:* keys in privacy.md and removes retired keys", () => {
     const prefsPage = readFileSync(
-      path.resolve(process.cwd(), "src/pages/preferences/index.astro"),
+      path.resolve(
+        process.cwd(),
+        "sites/spheres/src/pages/preferences/index.astro",
+      ),
       "utf8",
     );
     const privacy = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/content/__built-in__/articles/privacy.md",
+        "sites/spheres/src/content/__built-in__/articles/privacy.md",
       ),
       "utf8",
     );
@@ -924,7 +932,7 @@ describe("Polished default Power edition", () => {
     const privacy = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/content/__built-in__/articles/privacy.md",
+        "sites/spheres/src/content/__built-in__/articles/privacy.md",
       ),
       "utf8",
     );

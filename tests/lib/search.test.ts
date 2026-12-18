@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 describe("Search Weight Verification", () => {
-  const pagesDir = path.resolve(__dirname, "../../src/pages");
+  const pagesDir = path.resolve(__dirname, "../../sites/spheres/src/pages");
   const pageHeadingPath = () =>
     path.resolve(
       __dirname,

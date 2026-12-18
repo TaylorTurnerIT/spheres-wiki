@@ -14,7 +14,7 @@ import {
   it,
   vi,
 } from "vitest";
-import { initSpheresClientEntryPolicy } from "../../src/spheres/clientEntryPolicy";
+import { initSpheresClientEntryPolicy } from "../../sites/spheres/src/spheres/clientEntryPolicy";
 
 vi.mock("@spheres-wiki/core/lib/tomSelectInit", () => ({
   createTomSelect: () => ({ destroy: vi.fn(), setValue: vi.fn() }),

@@ -9,7 +9,10 @@ const config = await loadVerifyConfig();
 const assetsDirs =
   Array.isArray(config.assetsDirs) && config.assetsDirs.length > 0
     ? config.assetsDirs
-    : [config.assetsDir ?? path.resolve(config.rootDir, "src/assets")];
+    : [
+        config.assetsDir ??
+          path.resolve(config.rootDir, "sites/spheres/src/assets"),
+      ];
 
 function findAssetFiles(dir) {
   const files = [];

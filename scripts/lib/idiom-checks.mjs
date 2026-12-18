@@ -11,14 +11,14 @@ import { checkLayerBoundaries } from "./layer-boundaries.mjs";
 
 const DEFAULT_ENTRY_CARD_ALLOWLIST = new Set([
   "packages/core/src/components/EntryCard.astro",
-  "src/pages/search/index.astro",
+  "sites/spheres/src/pages/search/index.astro",
   "packages/core/src/lib/searchClient.ts",
   "packages/core/src/styles/components/entry-cards.css",
   "packages/spheres/src/styles/components/sphere-page.css",
   "packages/core/src/styles/overrides.css",
-  "src/styles/overrides.css",
+  "sites/spheres/src/styles/overrides.css",
   "packages/core/src/styles/print.css",
-  "src/styles/print.css",
+  "sites/spheres/src/styles/print.css",
 ]);
 
 const DEFAULT_TOM_SELECT_ALLOWLIST = new Set([
@@ -29,7 +29,7 @@ const DEFAULT_SPHERE_ARTWORK_ALLOWLIST = new Set([
   "packages/spheres/src/astro/spheresAssetsIntegration.ts",
   "packages/spheres/src/lib/sphereIconAssets.ts",
   "packages/spheres/src/components/SphereIcon.astro",
-  "src/pages/search/quick-manifest.json.ts",
+  "sites/spheres/src/pages/search/quick-manifest.json.ts",
 ]);
 
 const DEFAULT_SITE_BRAND_PATTERN =
@@ -270,17 +270,20 @@ export function runCoreIdiomChecks(rootDir, options = {}) {
     ...listSourceFiles(path.join(rootDir, "packages/core/src")),
     ...listSourceFiles(path.join(rootDir, "packages/pf1e/src")),
     ...listSourceFiles(path.join(rootDir, "packages/spheres/src")),
+    ...listSourceFiles(path.join(rootDir, "sites/spheres/src")),
     ...listSourceFiles(path.join(rootDir, "src")),
   ];
   const scopes = {
     srcFiles,
     pageAndComponentFiles: srcFiles.filter((f) =>
-      /^(?:packages\/(?:core|pf1e|spheres)\/src\/(?:components|layouts|castingTraditions)|src\/(?:pages|(?:core|pf1e|spheres)\/(?:components|layouts)))\//.test(
+      /^(?:packages\/(?:core|pf1e|spheres)\/src\/(?:components|layouts|castingTraditions)|(?:sites\/[^/]+\/)?src\/(?:pages|(?:core|pf1e|spheres)\/(?:components|layouts)))\//.test(
         path.relative(rootDir, f).replaceAll(path.sep, "/"),
       ),
     ),
     pageFiles: srcFiles.filter((f) =>
-      /src\/pages\//.test(path.relative(rootDir, f).replaceAll(path.sep, "/")),
+      /(?:^|\/)src\/pages\//.test(
+        path.relative(rootDir, f).replaceAll(path.sep, "/"),
+      ),
     ),
     astroFiles: srcFiles.filter((f) => f.endsWith(".astro")),
   };

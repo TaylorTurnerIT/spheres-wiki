@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 
 describe("normalizeEntryData", () => {
   it("lets path-derived identity override contradictory legacy fields", () => {

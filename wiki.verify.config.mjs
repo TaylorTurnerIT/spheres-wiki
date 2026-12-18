@@ -7,21 +7,23 @@
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE_ORIGIN, SYSTEMS } from "./src/config/site.ts";
-import { wikiThemeConfig } from "./src/config/wiki.theme.config.ts";
+import { SITE_ORIGIN, SYSTEMS } from "./sites/spheres/src/config/site.ts";
+import { wikiThemeConfig } from "./sites/spheres/src/config/wiki.theme.config.ts";
 import { SPHERES_SMOKE_CONFIG } from "./tests/e2e/view-transition-smoke.mjs";
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
+const siteDir = path.join(rootDir, "sites/spheres");
 const playerSystems = new Set(Object.keys(SYSTEMS));
 
 export default {
   siteSlug: "spheres",
   origin: SITE_ORIGIN,
   rootDir,
-  contentDir: path.join(rootDir, "src/content"),
-  assetsDir: path.join(rootDir, "src/assets"),
+  siteDir,
+  contentDir: path.join(siteDir, "src/content"),
+  assetsDir: path.join(siteDir, "src/assets"),
   assetsDirs: [
-    path.join(rootDir, "src/assets"),
+    path.join(siteDir, "src/assets"),
     path.join(rootDir, "packages/spheres/src/assets"),
   ],
   distDir: path.join(rootDir, "dist"),
@@ -48,7 +50,7 @@ export default {
       { SPHERES_TAG_RULE_OPTIONS },
       { BODY_MARKUP_RULES },
     ] = await Promise.all([
-      import("./src/spheres/lib/inferFromPath.ts"),
+      import("./sites/spheres/src/spheres/lib/inferFromPath.ts"),
       import("./scripts/lib/class-table-validation.mjs"),
       import("./scripts/lib/tag-validation.mjs"),
       import("./scripts/lib/wikidot-markup-rules.mjs"),
@@ -89,12 +91,12 @@ export default {
       { inferFromPath },
       { assignSystemUniqueIds, buildIdentityCollisionReport },
     ] = await Promise.all([
-      import("./src/spheres/lib/inferFromPath.ts"),
-      import("./src/spheres/lib/entryIdentity.ts"),
+      import("./sites/spheres/src/spheres/lib/inferFromPath.ts"),
+      import("./sites/spheres/src/spheres/lib/entryIdentity.ts"),
     ]);
     return {
       reportPath: path.join(rootDir, "docs/identity-collision-report.json"),
-      reportSource: "src/content",
+      reportSource: "sites/spheres/src/content",
       reportGeneratedAt: "2026-08-28",
       editionSystems: new Set(["power"]),
       inferFromPath,

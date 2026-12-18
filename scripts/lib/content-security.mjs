@@ -108,7 +108,8 @@ function isBuiltInContentPath(relPath) {
   const normalized = String(relPath ?? "").replaceAll("\\", "/");
   return (
     normalized.startsWith("__built-in__/") ||
-    normalized.startsWith("src/content/__built-in__/")
+    normalized.startsWith("src/content/__built-in__/") ||
+    normalized.startsWith("sites/spheres/src/content/__built-in__/")
   );
 }
 

@@ -25,7 +25,11 @@ import {
 } from "@spheres-wiki/core/theme/themeRuntime";
 import { CUSTOM_THEME_EVENT } from "@spheres-wiki/core/theme/themeSwitch";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { THEME_BY_ID, THEME_TOKEN_KEYS, THEMES } from "../../src/config/themes";
+import {
+  THEME_BY_ID,
+  THEME_TOKEN_KEYS,
+  THEMES,
+} from "../../sites/spheres/src/config/themes";
 
 const NEUTRALS = [
   "--clr-bg",

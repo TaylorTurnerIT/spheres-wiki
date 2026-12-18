@@ -105,7 +105,7 @@ try {
     const buffer = Buffer.from(await imgRes.arrayBuffer());
     const imgPath = path.join(
       __dirname,
-      `../src/assets/covers/${coverImageName}`,
+      `../sites/spheres/src/assets/covers/${coverImageName}`,
     );
 
     // Ensure directory exists
@@ -118,7 +118,7 @@ try {
     console.log(`Saved cover to src/assets/covers/${coverImageName}`);
   }
 
-  const yamlDir = path.join(__dirname, `../src/content/${slug}`);
+  const yamlDir = path.join(__dirname, `../sites/spheres/src/content/${slug}`);
   if (!fs.existsSync(yamlDir)) {
     fs.mkdirSync(yamlDir, { recursive: true });
   }

@@ -28,7 +28,10 @@ import { convertBlockTables } from "./parse-old-sop-archetypes.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../src/content");
+const DEFAULT_CONTENT_DIR = path.resolve(
+  __dirname,
+  "../sites/spheres/src/content",
+);
 const DEFAULT_ARCHIVE_DIR = "/tmp/spheresofpower-wikidot-archive/pages";
 
 // Mixed/editionless books whose `_book.yaml` omits `edition` MUST emit

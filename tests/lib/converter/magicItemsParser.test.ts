@@ -11,7 +11,7 @@ import {
   VALID_MAGIC_ITEM_CATEGORIES,
 } from "../../../scripts/converter/parsers/magicItems.mjs";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
 const ARCHIVE_DIR =
   "/Users/taylor/Projects/spheresofpower-wikidot-archive/pages";
 const hasArchive = fs.existsSync(ARCHIVE_DIR);

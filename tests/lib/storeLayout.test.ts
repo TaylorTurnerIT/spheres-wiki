@@ -5,8 +5,8 @@ import { readLayeredCss } from "./readLayeredCss";
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
 
-const store = readSrc("src/pages/store/index.astro");
-const home = readSrc("src/pages/index.astro");
+const store = readSrc("sites/spheres/src/pages/store/index.astro");
+const home = readSrc("sites/spheres/src/pages/index.astro");
 const storeBar = readSrc("packages/core/src/components/StoreBar.astro");
 const css = readLayeredCss();
 

@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
-import { STAGED_SYSTEMS } from "../../src/spheres/lib/inferFromPath.ts";
+import { STAGED_SYSTEMS } from "../../sites/spheres/src/spheres/lib/inferFromPath.ts";
 import { editionKey, findEditionGaps } from "./inventory-editions.mjs";
 import {
   ALTERNATE_VERSION_TABS,
@@ -131,7 +131,15 @@ function bookTitles(slugs, repoRoot) {
   const byTitle = new Map();
   const bySlug = new Map();
   for (const slug of slugs) {
-    const file = path.join(repoRoot, "src/content", slug, "_book.yaml");
+    const siteFile = path.join(
+      repoRoot,
+      "sites/spheres/src/content",
+      slug,
+      "_book.yaml",
+    );
+    const file = fs.existsSync(siteFile)
+      ? siteFile
+      : path.join(repoRoot, "src/content", slug, "_book.yaml");
     if (!fs.existsSync(file)) continue;
     const { title } = parseYaml(fs.readFileSync(file, "utf8")) ?? {};
     if (!title) continue;

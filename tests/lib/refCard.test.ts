@@ -5,8 +5,8 @@ import { readLayeredCss } from "./readLayeredCss";
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
 
-const refCard = readSrc("src/spheres/components/RefCard.astro");
-const home = readSrc("src/pages/index.astro");
+const refCard = readSrc("sites/spheres/src/spheres/components/RefCard.astro");
+const home = readSrc("sites/spheres/src/pages/index.astro");
 const css = readLayeredCss();
 
 describe("home Quick Reference cards", () => {

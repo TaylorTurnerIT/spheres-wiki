@@ -25,7 +25,7 @@ const VALID_LICENSES = new Set(["ogl-1.0a", "cc-by-4.0"]);
 // Price must match $_.__ format (dollar + digits + dot + two digits). PLACEHOLDER is not acceptable.
 const PRICE_RE = /^\$\d+\.\d{2}$/;
 
-const contentDir = path.resolve(__dirname, "../../src/content");
+const contentDir = path.resolve(__dirname, "../../sites/spheres/src/content");
 
 const SYSTEM_BOOKS = new Set(["__built-in__"]);
 
@@ -178,8 +178,11 @@ describe("_book.yaml validation", () => {
     }
   });
 
-  it("coverImage must be a local file and must exist in src/assets/covers/", () => {
-    const coversDir = path.resolve(__dirname, "../../src/assets/covers");
+  it("coverImage must be a local file and must exist in sites/spheres/src/assets/covers/", () => {
+    const coversDir = path.resolve(
+      __dirname,
+      "../../sites/spheres/src/assets/covers",
+    );
     const violations = sourceBooks
       .map((book) => {
         const cover = String(loadBookYaml(book)?.coverImage ?? "").trim();

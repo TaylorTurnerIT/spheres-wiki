@@ -5,8 +5,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   buildDefaultPreferences,
   type ContentPreferences,
-} from "../../src/spheres/lib/contentPreferences";
-import { applyDomPreferenceFilters } from "../../src/spheres/lib/preferencesDomClient";
+} from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { applyDomPreferenceFilters } from "../../sites/spheres/src/spheres/lib/preferencesDomClient";
 
 const ARCHETYPE_GROUPS_HTML = `
   <div class="arc-class-group" id="group-ult-only">

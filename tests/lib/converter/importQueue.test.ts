@@ -607,7 +607,7 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
 
       expect(promoteRes.promotedSlugs).toEqual(["validated-page"]);
       expect(promoteRes.copiedBookYamls).toEqual([
-        "src/content/new-apoc-book/_book.yaml",
+        "sites/spheres/src/content/new-apoc-book/_book.yaml",
       ]);
       expect(
         fs.existsSync(

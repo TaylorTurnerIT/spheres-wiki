@@ -38,6 +38,8 @@ const ROOT_FONT_PX = 16;
 
 const DEFAULT_TOKEN_FILES = new Set([
   "packages/core/src/styles/tokens.css",
+  "sites/spheres/src/styles/tokens.css",
+  "sites/spheres/src/spheres/styles/themes.css.ts",
   "src/styles/tokens.css",
   "src/spheres/styles/themes.css.ts",
 ]);
@@ -55,10 +57,10 @@ const DEFAULT_GLOBAL_PIERCING_ALLOWLIST = new Set([
   "packages/pf1e/src/components/ArchetypeSwapper.astro",
   "packages/pf1e/src/components/ClassFeatureBlock.astro",
   "packages/pf1e/src/components/ClassProgressionTable.astro",
-  "src/pages/power/casting-traditions/index.astro",
-  "src/pages/power/casting-traditions/share/index.astro",
-  "src/pages/preferences/index.astro",
-  "src/pages/tags/index.astro",
+  "sites/spheres/src/pages/power/casting-traditions/index.astro",
+  "sites/spheres/src/pages/power/casting-traditions/share/index.astro",
+  "sites/spheres/src/pages/preferences/index.astro",
+  "sites/spheres/src/pages/tags/index.astro",
 ]);
 
 /**
@@ -630,6 +632,7 @@ function collectCssTargetFiles(rootDir) {
         const rel = path.relative(rootDir, full).replaceAll(path.sep, "/");
         if (
           rel === "packages/core/src/styles/fonts.css" ||
+          rel === "sites/spheres/src/styles/fonts.css" ||
           rel === "src/styles/fonts.css"
         ) {
           continue;
@@ -641,6 +644,7 @@ function collectCssTargetFiles(rootDir) {
   walk(path.join(rootDir, "packages/core/src"));
   walk(path.join(rootDir, "packages/pf1e/src"));
   walk(path.join(rootDir, "packages/spheres/src"));
+  walk(path.join(rootDir, "sites/spheres/src"));
   walk(path.join(rootDir, "src"));
   return results.sort((a, b) => a.rel.localeCompare(b.rel));
 }
@@ -685,6 +689,7 @@ export function scanCssConformance(rootDir, opts = {}) {
 
 function isStylesheetAggregateFile(file) {
   return (
+    file.startsWith("sites/spheres/src/styles/") ||
     file.startsWith("src/styles/") ||
     file.startsWith("src/core/styles/") ||
     file.startsWith("packages/core/src/styles/") ||

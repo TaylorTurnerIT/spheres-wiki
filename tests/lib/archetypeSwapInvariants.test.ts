@@ -15,11 +15,11 @@ import type {
 import { Window } from "happy-dom";
 import { describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
-import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
-import type { AnyEntry, BookMeta } from "../../src/spheres/types";
+import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
+import type { AnyEntry, BookMeta } from "../../sites/spheres/src/spheres/types";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
 const ACF_SUFFIX = "-alternate-class-features";
 
 interface LoadedCorpus {

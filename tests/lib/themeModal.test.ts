@@ -12,7 +12,7 @@ import {
   DARK_THEMES,
   LIGHT_THEMES,
   THEME_BY_ID,
-} from "../../src/config/themes";
+} from "../../sites/spheres/src/config/themes";
 
 const BUILDER_HREF = "/preferences/#theme-builder";
 

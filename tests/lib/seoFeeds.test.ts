@@ -4,7 +4,7 @@ import {
 } from "@spheres-wiki/core/lib/breadcrumbJsonLd";
 import { buildRssXml, changelogEntryId } from "@spheres-wiki/core/lib/rssFeed";
 import { describe, expect, it } from "vitest";
-import { CHANGELOG_ENTRIES } from "../../src/data/changelog";
+import { CHANGELOG_ENTRIES } from "../../sites/spheres/src/data/changelog";
 
 const SITE = new URL("https://spheres.wiki");
 

@@ -11,10 +11,10 @@ import { parse as parseYaml } from "yaml";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const contentDir = path.resolve(__dirname, "../src/content");
+const contentDir = path.resolve(__dirname, "../sites/spheres/src/content");
 const expectedFilePath = path.resolve(
   __dirname,
-  "../src/config/expected-dual-spheres.json",
+  "../sites/spheres/src/config/expected-dual-spheres.json",
 );
 
 // Load expected dual sphere entries from generated JSON file

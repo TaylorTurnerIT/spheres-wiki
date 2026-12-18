@@ -21,7 +21,7 @@ import {
   collectSphereArchetypes,
   collectSphereDrawbacks,
   isCompatiblePowerEdition,
-} from "../../src/spheres/lib/spherePage";
+} from "../../sites/spheres/src/spheres/lib/spherePage";
 import type {
   ArchetypeEntry,
   BookMeta,
@@ -31,7 +31,7 @@ import type {
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 import { readLayeredCss } from "./readLayeredCss";
 
 const books = new Map<string, BookMeta>([
@@ -1594,7 +1594,10 @@ describe("spherePageClient interactions", () => {
 
   it("omits masthead jump links from sphere mastheads while keeping TOC and related sections", () => {
     const spherePageSrc = readFileSync(
-      path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
+      path.resolve(
+        process.cwd(),
+        "sites/spheres/src/pages/[system]/[sphere]/index.astro",
+      ),
       "utf8",
     );
     const sphereShellSrc = readFileSync(
@@ -1729,7 +1732,7 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
       "../../packages/core/src/lib/catalogHubClient"
     );
     const { applyDomPreferenceFilters } = await import(
-      "../../src/spheres/lib/preferencesDomClient"
+      "../../sites/spheres/src/spheres/lib/preferencesDomClient"
     );
     document.body.innerHTML = `
       <div class="sphere-page" data-sphere-page>
@@ -2138,7 +2141,10 @@ describe("collectSphereArchetypes", () => {
 
   it("wires Associated Archetypes into SphereRelatedSections and sphere TOC", () => {
     const spherePageSrc = readFileSync(
-      path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
+      path.resolve(
+        process.cwd(),
+        "sites/spheres/src/pages/[system]/[sphere]/index.astro",
+      ),
       "utf8",
     );
     const sphereRoutesSrc = readFileSync(

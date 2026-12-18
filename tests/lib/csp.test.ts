@@ -66,7 +66,7 @@ describe("Content Security Policy (#273)", () => {
   it("emits the CSP meta tag in Base.astro and standalone tab fragments and removes X-Content-Type-Options", () => {
     const base = readRepoFile("packages/core/src/layouts/Base.astro");
     const tabFragment = readRepoFile(
-      "src/pages/power/casting-traditions/tabs/[slug].astro",
+      "sites/spheres/src/pages/power/casting-traditions/tabs/[slug].astro",
     );
     expect(base).not.toContain("X-Content-Type-Options");
     expect(base).not.toContain("nosniff");
@@ -98,7 +98,7 @@ describe("Content Security Policy (#273)", () => {
   });
 
   it("prevents Astro/Vite from inlining JS module chunks into inline <script type=module> tags", async () => {
-    const mod = await import("../../astro.config.mjs");
+    const mod = await import("../../sites/spheres/astro.config.mjs");
     const limit = mod.default.vite?.build?.assetsInlineLimit;
     expect(typeof limit).toBe("function");
     if (typeof limit === "function") {

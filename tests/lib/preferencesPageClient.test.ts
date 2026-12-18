@@ -6,9 +6,9 @@ import {
 } from "@spheres-wiki/core/theme/themeRuntime";
 import { CUSTOM_THEME_EVENT } from "@spheres-wiki/core/theme/themeSwitch";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { THEME_BY_ID, THEMES } from "../../src/config/themes";
-import { PREF_KEYS } from "../../src/spheres/lib/contentPreferences";
-import { initPreferencesPage } from "../../src/spheres/lib/preferencesPageClient";
+import { THEME_BY_ID, THEMES } from "../../sites/spheres/src/config/themes";
+import { PREF_KEYS } from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { initPreferencesPage } from "../../sites/spheres/src/spheres/lib/preferencesPageClient";
 
 function q<T extends HTMLElement>(selector: string): T {
   const node = document.querySelector<T>(selector);

@@ -18,7 +18,7 @@ import {
   tokenize,
 } from "../../scripts/parse-polished-dark.mjs";
 
-const CONTENT_DIR = path.resolve(__dirname, "../../src/content");
+const CONTENT_DIR = path.resolve(__dirname, "../../sites/spheres/src/content");
 const BOOK_DIR = path.join(CONTENT_DIR, BOOK);
 const ARCHIVE_DIR = [
   path.resolve(__dirname, "../../../spheresofpower-wikidot-archive/pages"),

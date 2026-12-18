@@ -1077,7 +1077,7 @@ describe("parseOldSopClass", () => {
 
   it("validates all 17 Wave 6A-1 and Wave 6A-2 archive sources, Woodfaring reuses, and Technomancy cleanly when present", () => {
     const archiveDir = "/tmp/spheresofpower-wikidot-archive/pages";
-    const contentDir = path.resolve(process.cwd(), "src/content");
+    const contentDir = path.resolve(process.cwd(), "sites/spheres/src/content");
     if (!fs.existsSync(path.join(archiveDir, "old-armorist.txt"))) return;
 
     const existingIds = scanExistingOriginalClassIds(contentDir);

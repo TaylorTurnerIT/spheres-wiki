@@ -45,7 +45,7 @@ const tabbedContentClient = readFileSync(
 );
 const castingTraditionsPage = readFileSync(
   new URL(
-    "../../src/pages/power/casting-traditions/index.astro",
+    "../../sites/spheres/src/pages/power/casting-traditions/index.astro",
     import.meta.url,
   ),
   "utf8",

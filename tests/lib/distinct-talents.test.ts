@@ -2,12 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
-import * as entryStore from "../../src/spheres/entryStore";
-import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
-import { buildSearchManifest } from "../../src/spheres/lib/searchManifest";
-import type { BookMeta, TalentEntry } from "../../src/spheres/types";
+import * as entryStore from "../../sites/spheres/src/spheres/entryStore";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
+import { buildSearchManifest } from "../../sites/spheres/src/spheres/lib/searchManifest";
+import type {
+  BookMeta,
+  TalentEntry,
+} from "../../sites/spheres/src/spheres/types";
 
-const contentRoot = path.resolve("src/content");
+const contentRoot = path.resolve("sites/spheres/src/content");
 const cases = [
   {
     book: "ultimate-spheres-of-power",

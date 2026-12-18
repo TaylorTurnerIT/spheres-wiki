@@ -15,16 +15,16 @@ import { describe, expect, it, vi } from "vitest";
 import {
   buildArchetypeFeatureStaticPaths,
   buildClassFeatureStaticPaths,
-} from "../../src/spheres/lib/classFeatureRoutes";
+} from "../../sites/spheres/src/spheres/lib/classFeatureRoutes";
 import {
   ARCHETYPE_FEATURE_PAIRING,
   buildEditionInfo,
   CLASS_FEATURE_PAIRING,
   getEditionInfo,
-} from "../../src/spheres/lib/editionCounterparts";
-import { getEntryUrl } from "../../src/spheres/lib/entryDatabase";
-import { assignSystemUniqueIds } from "../../src/spheres/lib/entryIdentity";
-import { renderEntryDetailBody } from "../../src/spheres/lib/renderBody";
+} from "../../sites/spheres/src/spheres/lib/editionCounterparts";
+import { getEntryUrl } from "../../sites/spheres/src/spheres/lib/entryDatabase";
+import { assignSystemUniqueIds } from "../../sites/spheres/src/spheres/lib/entryIdentity";
+import { renderEntryDetailBody } from "../../sites/spheres/src/spheres/lib/renderBody";
 import type {
   ArchetypeEntry,
   ArchetypeFeatureEntry,
@@ -33,7 +33,7 @@ import type {
   ClassFeatureEntry,
   ClassTraitEntry,
   TagEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 const books = new Map<string, BookMeta>([
   [

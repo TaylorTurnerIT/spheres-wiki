@@ -8,7 +8,7 @@ import {
   tagDetailColumns,
   tagDetailSystemOptions,
   tagDetailTypeOptions,
-} from "../../src/spheres/lib/tagDetail";
+} from "../../sites/spheres/src/spheres/lib/tagDetail";
 import type {
   BookMeta,
   ClassEntry,
@@ -18,7 +18,7 @@ import type {
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/spheres/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function makeFixtureMaps() {
   const bookMetaMap = new Map<string, BookMeta>([

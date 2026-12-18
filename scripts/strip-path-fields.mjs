@@ -14,7 +14,8 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const DRY_RUN = !process.argv.includes("--execute");
-const CONTENT_ROOT = new URL("../src/content", import.meta.url).pathname;
+const CONTENT_ROOT = new URL("../sites/spheres/src/content", import.meta.url)
+  .pathname;
 const KNOWN_SYSTEMS = new Set(["power", "might", "guile", "champions"]);
 
 if (DRY_RUN) console.log("DRY RUN — pass --execute to write changes\n");

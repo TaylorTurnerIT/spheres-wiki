@@ -82,9 +82,9 @@ const EXPECTED_USER_AGENTS = [
   "Omgili",
 ];
 
-describe("public/robots.txt (RFC 9309 crawler exclusions)", () => {
+describe("sites/spheres/public/robots.txt (RFC 9309 crawler exclusions)", () => {
   const robotsPath = fileURLToPath(
-    new URL("../../public/robots.txt", import.meta.url),
+    new URL("../../sites/spheres/public/robots.txt", import.meta.url),
   );
   const parsed = parseRobotsTxt(readFileSync(robotsPath, "utf8"));
 

@@ -40,23 +40,23 @@ describe("classifyChangedFiles", () => {
 
   it("enables content and site on content, schema, sprite, or workflow changes", () => {
     const contentTriggers = [
-      "src/content/spheres-of-power/power/spheres/warp/warp.md",
-      "src/content.config.ts",
-      "src/config/site.ts",
-      "src/spheres/lib/inferFromPath.ts",
-      "src/spheres/lib/entryIdentity.ts",
-      "src/spheres/lib/entryNormalization.ts",
+      "sites/spheres/src/content/spheres-of-power/power/spheres/warp/warp.md",
+      "sites/spheres/src/content.config.ts",
+      "sites/spheres/src/config/site.ts",
+      "sites/spheres/src/spheres/lib/inferFromPath.ts",
+      "sites/spheres/src/spheres/lib/entryIdentity.ts",
+      "sites/spheres/src/spheres/lib/entryNormalization.ts",
       "packages/core/src/content/entryStore.ts",
       "packages/core/src/content/identity.ts",
-      "src/spheres/entryStore.ts",
-      "src/spheres/wikiPlugins.ts",
+      "sites/spheres/src/spheres/entryStore.ts",
+      "sites/spheres/src/spheres/wikiPlugins.ts",
       "packages/pf1e/src/lib/featCategories.ts",
-      "src/spheres/lib/pagesIndex.ts",
-      "src/config/expected-dual-spheres.json",
+      "sites/spheres/src/spheres/lib/pagesIndex.ts",
+      "sites/spheres/src/config/expected-dual-spheres.json",
       "packages/core/src/components/CoreSvgSprite.astro",
       "packages/spheres/src/components/SpheresSvgSprite.astro",
       "packages/spheres/src/assets/spheres-icons/warp.webp",
-      "src/assets/covers/sop.webp",
+      "sites/spheres/src/assets/covers/sop.webp",
       "scripts/run-parallel.mjs",
       "scripts/validate.mjs",
       "scripts/check-feat-category-tags.mjs",
@@ -83,7 +83,10 @@ describe("classifyChangedFiles", () => {
   it("skips content validation on UI/CSS-only PRs while still building site", () => {
     expect(
       classifyChangedFiles(
-        ["src/styles/index.css", "src/pages/index.astro"],
+        [
+          "sites/spheres/src/styles/index.css",
+          "sites/spheres/src/pages/index.astro",
+        ],
         "pull_request",
       ),
     ).toEqual({
@@ -182,7 +185,7 @@ describe("classifyChangedFiles", () => {
   it("keeps site enabled if any file falls outside the non-site allowlist", () => {
     expect(
       classifyChangedFiles(
-        ["README.md", "src/styles/global.css"],
+        ["README.md", "sites/spheres/src/styles/global.css"],
         "pull_request",
       ),
     ).toEqual({
@@ -245,7 +248,7 @@ describe("computeAstroCacheKey", () => {
     expect(key1).toMatch(/^[0-9a-f]{16}$/);
     expect(key1).toBe(key2);
 
-    shas.set("HEAD:src/content", "updated-content-tree");
+    shas.set("HEAD:sites/spheres/src/content", "updated-content-tree");
     const key3 = computeAstroCacheKey(revParse);
     expect(key3).not.toBe(key1);
 

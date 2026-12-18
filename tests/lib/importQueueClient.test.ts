@@ -1,20 +1,20 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { PREF_KEYS } from "../../src/spheres/lib/contentPreferences";
+import { PREF_KEYS } from "../../sites/spheres/src/spheres/lib/contentPreferences";
 import {
   filterQueueItems,
   type ImportQueueItemPayload,
   initImportQueuePage,
   isSafeQueueSlug,
   sanitizeQueueHtml,
-} from "../../src/spheres/lib/importQueueClient";
+} from "../../sites/spheres/src/spheres/lib/importQueueClient";
 import {
   type ImportQueueManifest,
   type ImportQueueManifestItem,
   initImportQueueNav,
   resetImportQueueNavCache,
-} from "../../src/spheres/lib/importQueueNavClient";
+} from "../../sites/spheres/src/spheres/lib/importQueueNavClient";
 
 function makeManifestItem(
   overrides: Partial<ImportQueueManifestItem> = {},

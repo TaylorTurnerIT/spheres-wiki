@@ -22,7 +22,7 @@ import {
 import { inferFromPath } from "@/spheres/lib/inferFromPath";
 import type { AnyEntry, TalentEntry } from "@/spheres/types";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
 
 function talent(
   overrides: Partial<TalentEntry> & {

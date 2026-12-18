@@ -2,7 +2,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const REPO_ROOT = process.cwd();
-const STYLES_INDEX_PATH = path.resolve(REPO_ROOT, "src/styles/index.css");
+const STYLES_INDEX_PATH = path.resolve(
+  REPO_ROOT,
+  "sites/spheres/src/styles/index.css",
+);
 const CORE_PKG_PREFIX = "@spheres-wiki/core/";
 const SPHERES_PKG_PREFIX = "@spheres-wiki/spheres/";
 

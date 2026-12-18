@@ -21,10 +21,14 @@ export { addToEditionBucket };
 
 // Prefer the source tree so bundled Astro prerender chunks can resolve content.
 const _moduleDir = path.dirname(fileURLToPath(import.meta.url));
-const SOURCE_CONTENT_DIR = path.resolve(process.cwd(), "src/content");
-const DEFAULT_CONTENT_DIR = fs.existsSync(SOURCE_CONTENT_DIR)
-  ? SOURCE_CONTENT_DIR
-  : path.resolve(_moduleDir, "../../content");
+const CANDIDATE_CONTENT_DIRS = [
+  path.resolve(_moduleDir, "../../content"),
+  path.resolve(process.cwd(), "sites/spheres/src/content"),
+  path.resolve(process.cwd(), "src/content"),
+];
+const DEFAULT_CONTENT_DIR =
+  CANDIDATE_CONTENT_DIRS.find((dir) => fs.existsSync(dir)) ??
+  CANDIDATE_CONTENT_DIRS[0];
 
 const defaultIndex = createEntryLinkIndex({
   contentDir: DEFAULT_CONTENT_DIR,

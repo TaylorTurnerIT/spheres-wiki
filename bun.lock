@@ -64,6 +64,15 @@
         "@spheres-wiki/core": "workspace:*",
       },
     },
+    "sites/spheres": {
+      "name": "@spheres-wiki/site-spheres",
+      "version": "0.0.0",
+      "dependencies": {
+        "@spheres-wiki/core": "workspace:*",
+        "@spheres-wiki/pf1e": "workspace:*",
+        "@spheres-wiki/spheres": "workspace:*",
+      },
+    },
   },
   "overrides": {
     "basic-ftp": "^6.2.6",
@@ -467,6 +476,8 @@
     "@spheres-wiki/core": ["@spheres-wiki/core@workspace:packages/core"],
 
     "@spheres-wiki/pf1e": ["@spheres-wiki/pf1e@workspace:packages/pf1e"],
+
+    "@spheres-wiki/site-spheres": ["@spheres-wiki/site-spheres@workspace:sites/spheres"],
 
     "@spheres-wiki/spheres": ["@spheres-wiki/spheres@workspace:packages/spheres"],
 

@@ -8,12 +8,12 @@ import {
   getEntryUrl,
   getEntryUrlByName,
   resolveEditionForFile,
-} from "../../src/spheres/lib/entryDatabase";
+} from "../../sites/spheres/src/spheres/lib/entryDatabase";
 import remarkEntryLinks, {
   autoLinkPrerequisites,
   type EntryResolvers,
   parsePrerequisiteText,
-} from "../../src/spheres/lib/remarkEntryLinks";
+} from "../../sites/spheres/src/spheres/lib/remarkEntryLinks";
 
 // ---------------------------------------------------------------------------
 // Stub resolvers — no filesystem, instant, deterministic
@@ -698,16 +698,16 @@ describe("entryDatabase — real content lookup", () => {
 
   it("derives edition from VFile paths and auto-links Original prerequisites cleanly", async () => {
     const origPath = path.resolve(
-      "src/content/spheres-of-power/power/spheres/alteration/talents/size-change.md",
+      "sites/spheres/src/content/spheres-of-power/power/spheres/alteration/talents/size-change.md",
     );
     const mixedOrigPath = path.resolve(
-      "src/content/spheres-apocrypha-apex-shifter/power/spheres/alteration/talents/elemental-transformation-dedicated.md",
+      "sites/spheres/src/content/spheres-apocrypha-apex-shifter/power/spheres/alteration/talents/elemental-transformation-dedicated.md",
     );
     const ultPath = path.resolve(
-      "src/content/ultimate-spheres-of-power/power/spheres/alteration/talents/size-change.md",
+      "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/alteration/talents/size-change.md",
     );
     const mightPath = path.resolve(
-      "src/content/spheres-of-might/might/spheres/alchemy/alchemy.md",
+      "sites/spheres/src/content/spheres-of-might/might/spheres/alchemy/alchemy.md",
     );
 
     expect(resolveEditionForFile(origPath)).toBe("original");

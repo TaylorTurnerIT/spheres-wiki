@@ -1,4 +1,4 @@
-import { SYSTEMS } from "../../src/config/site.ts";
+import { SYSTEMS } from "../../sites/spheres/src/config/site.ts";
 import { measureSphereImages } from "./image-payload.mjs";
 
 const PLAYER_SYSTEMS = new Set(Object.keys(SYSTEMS));

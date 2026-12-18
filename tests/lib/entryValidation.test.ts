@@ -2778,7 +2778,7 @@ describe("approved minor-drift manifest", () => {
   it("keeps src/config/approved-entry-drifts.json well-formed with unique hash-pinned entries", () => {
     const manifestPath = path.resolve(
       process.cwd(),
-      "src/config/approved-entry-drifts.json",
+      "sites/spheres/src/config/approved-entry-drifts.json",
     );
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
     expect(manifest.version).toBe(1);
@@ -2802,9 +2802,12 @@ describe("approved minor-drift manifest", () => {
       expect(allowedCategories.has(entry.category)).toBe(true);
       expect(typeof entry.reason).toBe("string");
       expect(entry.reason.trim().length).toBeGreaterThan(5);
-      expect(fs.existsSync(path.resolve(process.cwd(), entry.repoPath))).toBe(
-        true,
-      );
+      expect(
+        fs.existsSync(path.resolve(process.cwd(), entry.repoPath)) ||
+          fs.existsSync(
+            path.resolve(process.cwd(), "sites/spheres", entry.repoPath),
+          ),
+      ).toBe(true);
     }
   });
 });

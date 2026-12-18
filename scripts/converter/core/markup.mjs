@@ -17,7 +17,10 @@ import {
 import { isKnownCitationToken, listSubdirectories } from "./lexicon.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../../../src/content");
+const DEFAULT_CONTENT_DIR = path.resolve(
+  __dirname,
+  "../../../sites/spheres/src/content",
+);
 const LIVE_SYSTEMS = ["power", "might", "guile", "champions"];
 
 const EDITION_TAB_MAP = new Map([
