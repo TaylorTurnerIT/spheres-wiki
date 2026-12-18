@@ -44,6 +44,7 @@ A reader always knows which system they're in by color alone.
 | Token | Hex | Role |
 |-------|-----|------|
 | `--clr-text` | #1c1c1c | Primary body text, headings on neutral |
+| `--clr-text-strong` | derived (`--clr-text` 25% + `#000` light / 20% + `#fff` dark) | High-contrast neutral ink for bold prose (`<strong>`, `<b>`) |
 | `--clr-muted` | #5c524d | Secondary text, captions, metadata, source labels, section eyebrows |
 
 ### Brand & Action
@@ -165,6 +166,7 @@ Blockquotes and `.wiki-note` use `--fs-body` at weight 400.
 - **Uppercase display eyebrows:** section/group/sidebar labels are Cinzel, 700, `text-transform: uppercase`, letter-spacing 0.05–0.1em, color `--clr-muted`.
 - **Names take the accent:** entry/talent/card names render in `--clr-ns` (or `--clr-active`); brand-context names in `--clr-brand`.
 - Body line-height 1.5; long-form prose 1.6; talent bodies 1.55.
+- **Bold prose (`<strong>`, `<b>`):** renders in Crimson Text 700 with `--clr-text-strong` and `letter-spacing: 0.008em` so inline labels stand out quickly against both light and dark surfaces; nested links, headings, tags, and buttons inherit their own color.
 - Links inherit color by default; prose links use `--clr-active` with a `--clr-border` underline that darkens to `--clr-active` on hover.
 
 ---

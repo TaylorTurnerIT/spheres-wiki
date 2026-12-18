@@ -102,6 +102,8 @@
     );
     --hero-canvas-light: color-mix(in srgb, var(--clr-surface) 78%, #ffffff);
     --hero-glow-light: color-mix(in srgb, var(--clr-surface) 38%, #ffffff);
+    /* Higher-contrast neutral ink for bold prose so strong labels scan quickly. */
+    --clr-text-strong: color-mix(in srgb, var(--clr-text) 25%, #000000);
   }
 
   /* Dark elevation shadows shared by all dark presets and dark custom themes. */
@@ -110,6 +112,16 @@
     --shadow-raised: 0 3px 12px rgba(0, 0, 0, 0.5);
     --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.6);
     --shadow-lifted: 0 12px 24px -8px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Polarity-aware bold ink shared by all presets, custom themes, and previews. */
+  :root[data-polarity="dark"],
+  :root[data-theme="custom"][data-polarity="dark"],
+  :root .theme-preview[data-polarity="dark"] {
+    --clr-text-strong: color-mix(in srgb, var(--clr-text) 20%, #ffffff);
+  }
+  :root .theme-preview[data-polarity="light"] {
+    --clr-text-strong: color-mix(in srgb, var(--clr-text) 25%, #000000);
   }
 
   /* Tag-tier derived tokens. The .theme-preview aliases keep the Theme Builder

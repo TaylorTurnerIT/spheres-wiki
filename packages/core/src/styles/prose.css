@@ -1,4 +1,33 @@
 @layer prose {
+  /* ── Strong / bold emphasis in prose ────────────────────── */
+  :is(
+      .entry-description,
+      .talent-body,
+      .article-content,
+      .entry-prerequisites-note,
+      .class-info-block,
+      .entry-card-details,
+      .trait-catalog-requires
+    )
+    :is(strong, b) {
+    font-weight: 700;
+    color: var(--clr-text-strong);
+    letter-spacing: 0.008em;
+  }
+  :is(
+      .entry-description,
+      .talent-body,
+      .article-content,
+      .entry-prerequisites-note,
+      .class-info-block,
+      .entry-card-details,
+      .trait-catalog-requires
+    )
+    :is(a, th, h1, h2, h3, h4, h6, .talent-tag, .btn)
+    :is(strong, b) {
+    color: inherit;
+  }
+
   /* ── Markdown prose base ──────────────────────────────── */
   :is(.entry-description, .talent-body, .article-content) hr {
     border: 0;

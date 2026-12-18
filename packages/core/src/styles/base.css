@@ -133,6 +133,11 @@
     text-decoration: underline;
   }
 
+  strong,
+  b {
+    font-weight: 700;
+  }
+
   /* ── Heading reset ─────────────────────────────────────────── */
   h1,
   h2,
