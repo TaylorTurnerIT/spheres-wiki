@@ -1,5 +1,3 @@
-import { LATEST_ANNOUNCEMENT } from "../data/changelog";
-
 export const SITE_TITLE = "Spheres Wiki";
 export const SITE_ORIGIN = "https://spheres.wiki";
 
@@ -197,9 +195,3 @@ export const SYSTEM_DEFAULT = {
   darkColor: "#3E3830",
   cssKey: "",
 } as const;
-
-/**
- * Shown as a banner at the top of the home page. Derived from `src/data/changelog.ts`
- * so the announcement and `/recent-changes/` stay synchronized (#49).
- */
-export const ANNOUNCEMENT: string | null = LATEST_ANNOUNCEMENT;

@@ -3,10 +3,18 @@
 // .tag-wrapper[data-tt-name] and plain-text [data-tooltip] triggers, plus global
 // Escape dismissal for standalone .info-tooltip elements outside .pref-segmented.
 
-const TRIGGER_SELECTOR = ".tag-wrapper[data-tt-name], [data-tooltip]";
+const TRIGGER_SELECTOR =
+  ".tag-wrapper[data-tt-ref], .tag-wrapper[data-tt-name], [data-tooltip]";
 const CLOSE_GRACE_MS = 100;
 const TOOLTIP_ID = "global-tag-tooltip";
+const TOOLTIP_MAP_ID = "tag-tooltip-map";
 const TOOLTIP_RUNTIME_KEY = "__spheresWikiTooltipRuntime";
+
+interface TooltipMapRecord {
+  n?: string;
+  d?: string;
+  s?: string;
+}
 
 interface TooltipRuntimeHandle {
   cleanup: () => void;
@@ -29,6 +37,7 @@ interface TooltipState {
   dismissedTriggers: Set<Element>;
   dynamicDescribedWrapper: Element | null;
   hoveredStandaloneInfo: HTMLElement | null;
+  tooltipMap: Record<string, TooltipMapRecord>;
   positionFrame: number;
   closeTimer: ReturnType<typeof setTimeout> | null;
 }
@@ -47,6 +56,7 @@ function createState(): TooltipState {
     dismissedTriggers: new Set(),
     dynamicDescribedWrapper: null,
     hoveredStandaloneInfo: null,
+    tooltipMap: {},
     positionFrame: 0,
     closeTimer: null,
   };
@@ -104,6 +114,19 @@ function resetTransientState(state: TooltipState): void {
   state.hoveredStandaloneInfo = null;
 }
 
+function readPageTooltipMap(): Record<string, TooltipMapRecord> {
+  const el = document.getElementById(TOOLTIP_MAP_ID);
+  if (!el?.textContent) return {};
+  try {
+    const parsed: unknown = JSON.parse(el.textContent);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, TooltipMapRecord>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
 function cacheRefs(state: TooltipState): void {
   cancelCloseTimer(state);
   clearDynamicDescribedBy(state);
@@ -115,6 +138,7 @@ function cacheRefs(state: TooltipState): void {
     tooltip?.querySelector<HTMLElement>(".tag-tooltip-desc") ?? null;
   state.sourceEl =
     tooltip?.querySelector<HTMLElement>(".tag-tooltip-source") ?? null;
+  state.tooltipMap = readPageTooltipMap();
   resetTransientState(state);
 }
 
@@ -165,6 +189,16 @@ function populateContent(state: TooltipState, wrapper: Element): boolean {
     state.descEl.innerHTML = d.ttDesc || "";
     state.sourceEl.textContent = d.ttSource || "";
     state.sourceEl.style.display = d.ttSource ? "" : "none";
+    return true;
+  }
+
+  if (d.ttRef) {
+    const entry = state.tooltipMap[d.ttRef];
+    if (!entry?.n) return false;
+    setTooltipTitle(state.nameEl, entry.n);
+    state.descEl.innerHTML = entry.d || "";
+    state.sourceEl.textContent = entry.s || "";
+    state.sourceEl.style.display = entry.s ? "" : "none";
     return true;
   }
 
@@ -524,6 +558,7 @@ function beforeSwap(state: TooltipState): void {
   state.nameEl = null;
   state.descEl = null;
   state.sourceEl = null;
+  state.tooltipMap = {};
   resetTransientState(state);
 }
 
@@ -544,12 +579,27 @@ export function initGlobalTooltipRuntime(): TooltipRuntimeHandle {
     }
   };
 
-  document.addEventListener("astro:page-load", () => cacheRefs(state), {
-    signal,
-  });
-  document.addEventListener("astro:before-swap", () => beforeSwap(state), {
-    signal,
-  });
+  let initializedOnCurrentDoc = false;
+  document.addEventListener(
+    "astro:page-load",
+    () => {
+      if (initializedOnCurrentDoc && state.tooltip?.isConnected) {
+        initializedOnCurrentDoc = false;
+        return;
+      }
+      initializedOnCurrentDoc = false;
+      cacheRefs(state);
+    },
+    { signal },
+  );
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      initializedOnCurrentDoc = false;
+      beforeSwap(state);
+    },
+    { signal },
+  );
 
   document.addEventListener(
     "mouseover",
@@ -628,6 +678,7 @@ export function initGlobalTooltipRuntime(): TooltipRuntimeHandle {
   window.addEventListener("scroll", onScroll, { passive: true, signal });
 
   cacheRefs(state);
+  initializedOnCurrentDoc = Boolean(state.tooltip?.isConnected);
 
   const handle: TooltipRuntimeHandle = {
     cleanup: () => {

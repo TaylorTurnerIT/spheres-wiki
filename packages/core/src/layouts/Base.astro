@@ -5,13 +5,20 @@ import { wikiThemeConfig } from "virtual:wiki-config/theme";
 import { ClientRouter } from "astro:transitions";
 import CoreSvgSprite from "../components/CoreSvgSprite.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
-import { buildContentSecurityPolicy, serializeInlineJson } from "../lib/csp";
+import TagTooltipMap from "../components/TagTooltipMap.astro";
+import {
+  buildContentSecurityPolicy,
+  compactInlineScript,
+  serializeInlineJson,
+} from "../lib/csp";
+import { initTagTooltipCollector } from "../lib/tagTooltipCollector";
 import { url } from "../lib/url";
 import "../styles/fonts.css";
 
 import cinzel700 from "@fontsource/cinzel/files/cinzel-latin-700-normal.woff2?url";
 import crimson400 from "@fontsource/crimson-text/files/crimson-text-latin-400-normal.woff2?url";
 import crimson600 from "@fontsource/crimson-text/files/crimson-text-latin-600-normal.woff2?url";
+import crimson700 from "@fontsource/crimson-text/files/crimson-text-latin-700-normal.woff2?url";
 
 interface Props {
   title?: string;
@@ -21,6 +28,10 @@ interface Props {
   ogType?: string;
   /** Additional site-specific early-boot JS fragments concatenated into the single CSP-hashed inline script. */
   extraEarlyBootScripts?: readonly string[];
+  /** Include the early-boot collage cover shuffle snippet (system landing pages only). */
+  includeCollageShuffle?: boolean;
+  /** Scope the inline CoreSvgSprite to avoid shipping unused symbols on entry detail pages. */
+  coreSprite?: "full" | "cart" | "none";
 }
 
 const {
@@ -30,7 +41,11 @@ const {
   noindex = false,
   ogType = "website",
   extraEarlyBootScripts = [],
+  includeCollageShuffle = false,
+  coreSprite = "full",
 } = Astro.props;
+
+initTagTooltipCollector(Astro.locals);
 
 const siteOrigin = Astro.site ?? new URL(wikiSiteConfig.origin);
 const canonicalPathname = canonicalPath ? url(canonicalPath) : Astro.url.pathname;
@@ -39,6 +54,9 @@ const ogImageUrl = new URL(url("/og-image.png"), siteOrigin).toString();
 const ogImageAlt = wikiSiteConfig.ogImageAlt ?? wikiSiteConfig.title;
 const darkThemeIds = wikiThemeConfig.darkThemes.map((theme) => theme.id);
 const lightThemeIds = wikiThemeConfig.lightThemes.map((theme) => theme.id);
+const parchmentThemeIds = wikiThemeConfig.darkThemes
+  .filter((theme) => theme.heroVariant === "parchment")
+  .map((theme) => theme.id);
 const highContrastThemeIds = wikiThemeConfig.themes
   .filter((theme) => theme.contrast === "aaa")
   .map((theme) => theme.id);
@@ -46,6 +64,7 @@ const highContrastThemeIds = wikiThemeConfig.themes
 const earlyBootVars = [
   `var darkThemeIds = ${serializeInlineJson(darkThemeIds)};`,
   `var lightThemeIds = ${serializeInlineJson(lightThemeIds)};`,
+  `var parchmentThemeIds = ${serializeInlineJson(parchmentThemeIds)};`,
   `var highContrastThemeIds = ${serializeInlineJson(highContrastThemeIds)};`,
   `var legacyThemeAliases = ${serializeInlineJson(wikiThemeConfig.legacyAliases)};`,
   `var themeStorageKey = ${serializeInlineJson(wikiThemeConfig.storageKey)};`,
@@ -59,6 +78,7 @@ const coreEarlyBootBody = String.raw`
       var strictHexRe = /^#[0-9a-f]{6}$/i;
       var darkIdSet = new Set(darkThemeIds);
       var lightIdSet = new Set(lightThemeIds);
+      var parchmentIdSet = new Set(typeof parchmentThemeIds !== 'undefined' ? parchmentThemeIds : []);
       var highContrastIdSet = new Set(highContrastThemeIds);
       function readSharedUiCookie() {
         try {
@@ -140,6 +160,7 @@ const coreEarlyBootBody = String.raw`
             if (custom) {
               root.dataset.theme = 'custom';
               root.dataset.polarity = custom.polarity;
+              root.dataset.themeIcon = custom.polarity === 'light' ? 'light' : 'night';
               applyContrastAttr(root, custom.highContrast);
               root.style.colorScheme = custom.polarity;
               for (var i = 0; i < themeTokenKeys.length; i++) {
@@ -158,6 +179,7 @@ const coreEarlyBootBody = String.raw`
           if (normalized && darkIdSet.has(normalized)) {
             root.dataset.theme = normalized;
             root.dataset.polarity = 'dark';
+            root.dataset.themeIcon = parchmentIdSet.has(normalized) ? 'parchment' : 'night';
             applyContrastAttr(root, highContrastIdSet.has(normalized));
             clearInlineTheme(root);
             return;
@@ -165,6 +187,7 @@ const coreEarlyBootBody = String.raw`
           if (normalized && lightIdSet.has(normalized)) {
             root.dataset.theme = normalized;
             root.dataset.polarity = 'light';
+            root.dataset.themeIcon = 'light';
             applyContrastAttr(root, highContrastIdSet.has(normalized));
             clearInlineTheme(root);
             return;
@@ -172,6 +195,7 @@ const coreEarlyBootBody = String.raw`
           var fallbackId = prefersDark ? defaultDarkTheme : defaultLightTheme;
           root.dataset.theme = fallbackId;
           root.dataset.polarity = prefersDark ? 'dark' : 'light';
+          root.dataset.themeIcon = prefersDark ? (parchmentIdSet.has(fallbackId) ? 'parchment' : 'night') : 'light';
           applyContrastAttr(root, highContrastIdSet.has(fallbackId));
           clearInlineTheme(root);
         } catch {}
@@ -227,6 +251,9 @@ const coreEarlyBootBody = String.raw`
           document.documentElement.classList.add('scroll-restoring');
         }
       } catch {}
+`;
+
+const collageEarlyBootBody = String.raw`
       if (document.querySelector('meta[name="spheres-collage-shuffle"]')) {
         (function shuffleEarlyCollage() {
           function hasAdj(list, cols) {
@@ -288,10 +315,16 @@ const coreEarlyBootBody = String.raw`
       }
 `;
 
-const combinedEarlyBootBody = [coreEarlyBootBody, ...extraEarlyBootScripts]
+const combinedEarlyBootBody = [
+  coreEarlyBootBody,
+  includeCollageShuffle ? collageEarlyBootBody : "",
+  ...extraEarlyBootScripts,
+]
   .filter(Boolean)
   .join("\n");
-const earlyBootScript = `(function(){\n${earlyBootVars}\n${combinedEarlyBootBody}\n})();`;
+const earlyBootScript = compactInlineScript(
+  `(function(){\n${earlyBootVars}\n${combinedEarlyBootBody}\n})();`,
+);
 const cspContent = buildContentSecurityPolicy([earlyBootScript], {
   isDev: import.meta.env.DEV,
 });
@@ -325,6 +358,7 @@ const cspContent = buildContentSecurityPolicy([earlyBootScript], {
     <link rel="preload" href={cinzel700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={crimson400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={crimson600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={crimson700} as="font" type="font/woff2" media="(min-width: 1025px)" crossorigin />
     <title>{title}</title>
     <ClientRouter />
     <style is:inline>
@@ -336,9 +370,10 @@ const cspContent = buildContentSecurityPolicy([earlyBootScript], {
     <script is:inline set:html={earlyBootScript} />
   </head>
   <body>
-    <CoreSvgSprite />
+    {coreSprite !== "none" && <CoreSvgSprite variant={coreSprite} />}
     <slot name="sprite" />
     <slot />
+    <TagTooltipMap />
     <ScrollToTop />
     <div id="global-tag-tooltip" popover="manual" class="tag-tooltip" role="tooltip" aria-hidden="true">
       <span class="tag-tooltip-name"></span>
@@ -347,6 +382,7 @@ const cspContent = buildContentSecurityPolicy([earlyBootScript], {
     </div>
   </body>
   <script>
+    import { prefetch } from "astro:prefetch";
     import { initGlobalTooltipRuntime } from "../lib/globalTooltipClient";
     import { initSystemCollageShuffle } from "../lib/systemCollageShuffle";
     import { initTransitionImagePreload } from "../lib/transitionImagePreload";
@@ -354,21 +390,49 @@ const cspContent = buildContentSecurityPolicy([earlyBootScript], {
     initGlobalTooltipRuntime();
     initSystemCollageShuffle();
     initTransitionImagePreload();
-  </script>
-  <script>
+
     const scrollKey = () => `scroll-y:${location.pathname}`;
-    const scrollRuntimeKey = '__spheresWikiScrollRuntime';
-    const windowWithScrollRuntime = window as typeof window & {
-      [scrollRuntimeKey]?: { save: () => void };
+    const baseRuntimeKey = "__spheresWikiBaseRuntime";
+    const win = window as typeof window & {
+      [baseRuntimeKey]?: boolean;
     };
-    if (!windowWithScrollRuntime[scrollRuntimeKey]) {
-      const saveScroll = () => {
+    if (!win[baseRuntimeKey]) {
+      win[baseRuntimeKey] = true;
+
+      let saveTimer: ReturnType<typeof setTimeout> | null = null;
+      const flushScroll = () => {
+        if (saveTimer !== null) {
+          clearTimeout(saveTimer);
+          saveTimer = null;
+        }
         try {
           sessionStorage.setItem(scrollKey(), String(window.scrollY));
         } catch {}
       };
-      window.addEventListener('scroll', saveScroll, { passive: true });
-      windowWithScrollRuntime[scrollRuntimeKey] = { save: saveScroll };
+      const scheduleSaveScroll = () => {
+        if (saveTimer !== null) return;
+        saveTimer = setTimeout(flushScroll, 150);
+      };
+
+      window.addEventListener("scroll", scheduleSaveScroll, { passive: true });
+      window.addEventListener("pagehide", flushScroll);
+      document.addEventListener("astro:before-preparation", flushScroll);
+
+      // Delegated pointerdown fallback so hover-annotated links still warm on tap start.
+      document.addEventListener(
+        "pointerdown",
+        (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+          const target = event.target instanceof Element
+            ? event.target.closest<HTMLAnchorElement>('a[data-astro-prefetch="hover"]')
+            : null;
+          if (!target?.href || target.origin !== location.origin) return;
+          prefetch(target.href);
+        },
+        { passive: true },
+      );
     }
 
     try {
@@ -380,7 +444,7 @@ const cspContent = buildContentSecurityPolicy([earlyBootScript], {
         }
       }
     } catch {} finally {
-      document.documentElement.classList.remove('scroll-restoring');
+      document.documentElement.classList.remove("scroll-restoring");
     }
   </script>
 </html>

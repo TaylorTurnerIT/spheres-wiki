@@ -26,6 +26,15 @@
     border-color: var(--clr-brand);
     transform: scale(0.93);
   }
+  .theme-cycle-btn .theme-icon {
+    display: none;
+  }
+  :root:not([data-theme-icon]) .theme-icon-light,
+  :root[data-theme-icon="light"] .theme-icon-light,
+  :root[data-theme-icon="parchment"] .theme-icon-parchment,
+  :root[data-theme-icon="night"] .theme-icon-night {
+    display: block;
+  }
   @media (max-width: 768px) {
     /* Meet 44x44 touch target for header theme switcher on mobile (#313). */
     .theme-cycle-btn {

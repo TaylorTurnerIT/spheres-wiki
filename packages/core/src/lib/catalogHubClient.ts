@@ -1073,7 +1073,10 @@ function installSpherePageRuntime(): void {
       teardownSpherePage();
     },
   };
-  if (document.readyState !== "loading") {
+  const hasClientRouter =
+    document.querySelector('meta[name="astro-view-transitions-enabled"]') !==
+    null;
+  if (!hasClientRouter && document.readyState !== "loading") {
     initializeSpherePage();
   }
 }

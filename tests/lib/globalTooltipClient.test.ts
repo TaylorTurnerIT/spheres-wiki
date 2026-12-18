@@ -435,4 +435,38 @@ describe("globalTooltipClient", () => {
     unrelated.dispatchEvent(new Event("pointerdown", { bubbles: true }));
     expect(standalone.dataset.tooltipDismissed).toBe("true");
   });
+
+  it("resolves deduplicated data-tt-ref tags from #tag-tooltip-map across View Transitions", () => {
+    const mapScript = document.createElement("script");
+    mapScript.type = "application/json";
+    mapScript.id = "tag-tooltip-map";
+    mapScript.textContent = JSON.stringify({
+      talent: {
+        n: "Talent",
+        d: "A sphere ability.",
+        s: "Ultimate Spheres of Power",
+      },
+    });
+    const badge = document.createElement("a");
+    badge.id = "ref-badge";
+    badge.className = "tag-wrapper talent-tag";
+    badge.dataset.tag = "talent";
+    badge.dataset.ttRef = "talent";
+    document.body.append(mapScript, badge);
+
+    document.dispatchEvent(new Event("astro:before-swap"));
+    document.dispatchEvent(new Event("astro:page-load"));
+
+    mouseOver(badge);
+    expect(isOpen()).toBe(true);
+    expect(
+      byId("global-tag-tooltip").querySelector(".tag-tooltip-name")
+        ?.textContent,
+    ).toBe("Talent");
+    expect(tooltipDesc()).toBe("A sphere ability.");
+    expect(
+      byId("global-tag-tooltip").querySelector(".tag-tooltip-source")
+        ?.textContent,
+    ).toBe("Ultimate Spheres of Power");
+  });
 });

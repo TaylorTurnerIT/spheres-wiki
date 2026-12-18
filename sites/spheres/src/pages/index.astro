@@ -70,6 +70,7 @@ const wikiSubtitle = latestChange
     type="image/webp"
     media="(max-width: 768px), (max-width: 1399px) and (max-resolution: 1.49dppx)"
     fetchpriority="high"
+    crossorigin="anonymous"
     slot="head"
   />
   <link
@@ -79,6 +80,7 @@ const wikiSubtitle = latestChange
     type="image/webp"
     media="(min-width: 769px) and (min-resolution: 1.5dppx), (min-width: 1400px)"
     fetchpriority="high"
+    crossorigin="anonymous"
     slot="head"
   />
 
@@ -137,8 +139,6 @@ const wikiSubtitle = latestChange
 </WikiPage>
 
 <script>
-  import { attachQuickSearch, attachHomeTypeToSearch } from '@spheres-wiki/core/lib/quickSearch';
-
   let cleanupHeroSearch = () => {};
 
   document.addEventListener('astro:before-swap', () => {
@@ -155,13 +155,65 @@ const wikiSubtitle = latestChange
     if (!heroInput || !heroResults) return;
 
     const controller = new AbortController();
-    attachQuickSearch({
-      input: heroInput,
-      resultsDiv: heroResults,
-      iconBtn: heroIconBtn,
-      signal: controller.signal,
-    });
-    attachHomeTypeToSearch(controller.signal);
+    const { signal } = controller;
+
+    let heroModAttached = false;
+    let heroModPromise: Promise<typeof import('@spheres-wiki/core/lib/quickSearch')> | null = null;
+    const ensureHeroQuickSearch = async (replay?: 'focus' | 'input' | 'icon' | 'open') => {
+      if (signal.aborted) return;
+      heroModPromise ??= import('@spheres-wiki/core/lib/quickSearch');
+      const mod = await heroModPromise;
+      if (signal.aborted) return;
+      if (!heroModAttached) {
+        heroModAttached = true;
+        mod.attachQuickSearch({
+          input: heroInput,
+          resultsDiv: heroResults,
+          iconBtn: heroIconBtn,
+          signal,
+        });
+        mod.attachHomeTypeToSearch(signal);
+      }
+      if (replay === 'icon') {
+        heroIconBtn?.click();
+      } else if (replay === 'input') {
+        heroInput.dispatchEvent(new Event('input', { bubbles: true }));
+      } else if (replay === 'open') {
+        heroInput.dispatchEvent(new CustomEvent('spheres:quick-search-open'));
+      } else if (replay === 'focus' && document.activeElement === heroInput) {
+        heroInput.dispatchEvent(new FocusEvent('focus'));
+      }
+    };
+
+    heroInput.addEventListener('pointerdown', () => { void ensureHeroQuickSearch(); }, { once: true, signal });
+    heroInput.addEventListener('focus', () => { void ensureHeroQuickSearch('focus'); }, { once: true, signal });
+    heroInput.addEventListener('input', () => { void ensureHeroQuickSearch('input'); }, { once: true, signal });
+    heroInput.addEventListener('spheres:quick-search-open', () => {
+      if (!heroModAttached) void ensureHeroQuickSearch('open');
+    }, { once: true, signal });
+    heroIconBtn?.addEventListener('click', (e) => {
+      if (heroModAttached) return;
+      e.preventDefault();
+      void ensureHeroQuickSearch('icon');
+    }, { once: true, signal });
+
+    const isEditable = (el: EventTarget | null) => {
+      if (!(el instanceof HTMLElement)) return false;
+      const tag = el.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+    };
+    window.addEventListener('keydown', (e) => {
+      if (heroModAttached || e.defaultPrevented) return;
+      if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.key === ' ' || e.key === '/') return;
+      if (document.querySelector('[aria-modal="true"]') !== null) return;
+      if (isEditable(e.target) || isEditable(document.activeElement)) return;
+      e.preventDefault();
+      heroInput.focus();
+      const nextValue = heroInput.value + e.key;
+      heroInput.value = nextValue;
+      heroInput.setSelectionRange?.(nextValue.length, nextValue.length);
+      void ensureHeroQuickSearch('input');
+    }, { signal });
 
     const headerAnchor = document.querySelector(
       '.header-search-anchor.header-search--fade'
@@ -185,7 +237,7 @@ const wikiSubtitle = latestChange
         }
       );
       observer.observe(heroSearchWrap);
-      controller.signal.addEventListener('abort', () => {
+      signal.addEventListener('abort', () => {
         observer.disconnect();
         headerAnchor.classList.remove('is-scrolled-in');
       });

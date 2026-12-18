@@ -73,7 +73,6 @@ const covers = coverResults.filter(
             alt=""
             loading="eager"
             decoding="sync"
-            fetchpriority="high"
           />
         ))}
       </div>
@@ -96,12 +95,6 @@ const covers = coverResults.filter(
     <p class="system-collage-intro">{intro}</p>
   </div>
 </header>
-
-<script>
-  import { initSystemCollageShuffle } from "../lib/systemCollageShuffle";
-
-  initSystemCollageShuffle();
-</script>
 
 <style is:global>
   .system-collage-banner {

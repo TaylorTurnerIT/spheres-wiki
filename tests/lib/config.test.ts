@@ -1,12 +1,19 @@
 import { describe, expect, it } from "vitest";
 import type { SystemConfig } from "../../sites/spheres/src/config/site";
 import {
-  ANNOUNCEMENT,
   HEADER_NAV,
   SITE_TITLE,
   SYSTEM_DEFAULT,
   SYSTEMS,
 } from "../../sites/spheres/src/config/site";
+import { wikiThemeConfig } from "../../sites/spheres/src/config/wiki.theme.config";
+import { LATEST_ANNOUNCEMENT } from "../../sites/spheres/src/data/changelog";
+import {
+  SHARED_UI_COOKIE_DOMAIN,
+  SPHERES_SYSTEM_ALIASES,
+  SPHERES_SYSTEM_IDS,
+} from "../../sites/spheres/src/spheres/lib/preferenceConstants";
+import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../sites/spheres/src/spheres/searchConfig";
 
 describe("site.ts — SYSTEMS record", () => {
   const systemIds = ["power", "might", "guile", "champions"] as const;
@@ -141,9 +148,28 @@ describe("site.ts — core constants", () => {
     expect(SITE_TITLE.length).toBeGreaterThan(0);
   });
 
-  it("ANNOUNCEMENT is either a string or null", () => {
-    expect(typeof ANNOUNCEMENT === "string" || ANNOUNCEMENT === null).toBe(
-      true,
-    );
+  it("LATEST_ANNOUNCEMENT is either a string or null", () => {
+    expect(
+      typeof LATEST_ANNOUNCEMENT === "string" || LATEST_ANNOUNCEMENT === null,
+    ).toBe(true);
+  });
+
+  it("keeps client leaf preference and search constants synchronized with site and theme config", () => {
+    expect([...SPHERES_SYSTEM_IDS]).toEqual(Object.keys(SYSTEMS));
+    expect(SHARED_UI_COOKIE_DOMAIN).toBe(wikiThemeConfig.sharedCookieDomain);
+    for (const [id, cfg] of Object.entries(SYSTEMS)) {
+      expect(SPHERES_SYSTEM_ALIASES.get(id.toLowerCase())).toBe(id);
+      expect(SPHERES_SYSTEM_ALIASES.get(cfg.label.toLowerCase())).toBe(id);
+      expect(SPHERES_SYSTEM_ALIASES.get(cfg.shortLabel.toLowerCase())).toBe(id);
+      expect(SPHERES_SYSTEM_ALIASES.get(cfg.cssKey.toLowerCase())).toBe(id);
+      expect(SPHERES_SEARCH_CLIENT_CONFIG.systems[id]).toMatchObject({
+        id,
+        label: cfg.label,
+        shortLabel: cfg.shortLabel,
+        cssKey: cfg.cssKey,
+        route: cfg.route,
+        sphereLabel: cfg.sphereLabel,
+      });
+    }
   });
 });

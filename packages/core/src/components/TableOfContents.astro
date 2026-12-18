@@ -61,41 +61,63 @@ const { overview, groups } = Astro.props;
 <script>
 import { createTocEngine, type TocEngine, TOC_REFRESH_EVENT } from '../lib/tocEngine';
 
+interface CachedCategory {
+  cat: HTMLElement;
+  subList: HTMLElement | null;
+  inner: HTMLElement | null;
+  toggleBtn: HTMLButtonElement | null;
+  lastMaxHeight: string;
+}
+
 let engine: TocEngine | null = null;
 let activeCollapseHandler: ((e: Event) => void) | null = null;
 
-// Accordion presentation: expand the active category's sub-list unless its
-// page section is collapsed (live state read from the toggle button's
-// aria-expanded via data-feature-id / data-cat-id)
-function setActive(categories: HTMLElement[], active: HTMLElement | null) {
-  categories.forEach(cat => {
-    const subList = cat.querySelector<HTMLElement>('.toc-sub-list');
-    const inner = cat.querySelector<HTMLElement>('.toc-sub-inner');
-    const isActive = cat === active;
+function buildCategoryCache(nav: HTMLElement): CachedCategory[] {
+  const buttons = new Map<string, HTMLButtonElement>();
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-feature-id], [data-cat-id]')) {
+    const id = btn.dataset.featureId ?? btn.dataset.catId;
+    if (id && !buttons.has(id)) buttons.set(id, btn);
+  }
+  return [...nav.querySelectorAll<HTMLElement>('[data-toc-section]')].map(cat => ({
+    cat,
+    subList: cat.querySelector<HTMLElement>('.toc-sub-list'),
+    inner: cat.querySelector<HTMLElement>('.toc-sub-inner'),
+    toggleBtn: cat.dataset.tocSection ? (buttons.get(cat.dataset.tocSection) ?? null) : null,
+    lastMaxHeight: '',
+  }));
+}
 
-    const btn = document.querySelector<HTMLButtonElement>(`[data-feature-id="${cat.dataset.tocSection}"], [data-cat-id="${cat.dataset.tocSection}"]`);
-    const isCollapsed = btn ? btn.getAttribute('aria-expanded') === 'false' : false;
+// Accordion presentation: batch all DOM reads (aria-expanded, scrollHeight)
+// before mutating classList / inline maxHeight to avoid interleaved layout thrash.
+function createApplyActive(cached: CachedCategory[]) {
+  return (_categories: HTMLElement[], active: HTMLElement | null) => {
+    const plans = cached.map((entry) => {
+      const isActive = entry.cat === active;
+      const isCollapsed = entry.toggleBtn?.getAttribute('aria-expanded') === 'false';
+      const nextMaxHeight = entry.subList && entry.inner
+        ? (!isCollapsed && isActive ? `${entry.inner.scrollHeight}px` : '0')
+        : '';
+      return { entry, isActive, nextMaxHeight };
+    });
 
-    cat.classList.toggle('is-active', isActive);
-    if (subList && inner) {
-      if (isCollapsed) {
-        subList.style.maxHeight = '0';
-      } else {
-        subList.style.maxHeight = isActive ? inner.scrollHeight + 'px' : '0';
+    for (const { entry, isActive, nextMaxHeight } of plans) {
+      entry.cat.classList.toggle('is-active', isActive);
+      if (entry.subList && nextMaxHeight && nextMaxHeight !== entry.lastMaxHeight) {
+        entry.subList.style.maxHeight = nextMaxHeight;
+        entry.lastMaxHeight = nextMaxHeight;
       }
     }
-  });
+  };
 }
 
 // Keep the active sub-link visible inside a scrollable sticky right rail
 // without ever scrolling the main document viewport.
 function keepActiveLinkInRailView(
-  nav: HTMLElement,
+  rail: HTMLElement | null,
   activeSub: HTMLAnchorElement | null,
 ) {
-  if (!activeSub || activeSub.hidden) return;
-  const rail = nav.closest<HTMLElement>('.right-rail');
-  if (!rail || rail.scrollHeight <= rail.clientHeight) return;
+  if (!rail || !activeSub || activeSub.hidden) return;
+  if (rail.scrollHeight <= rail.clientHeight) return;
   const railRect = rail.getBoundingClientRect();
   const linkRect = activeSub.getBoundingClientRect();
   const pad = 28;
@@ -121,14 +143,23 @@ function startToc(): void {
   const nav = document.querySelector<HTMLElement>('.toc:not(.article-toc)');
   if (!nav) return;
 
+  const cached = buildCategoryCache(nav);
+  const rail = nav.closest<HTMLElement>('.right-rail');
+  let lastScrolledSub: HTMLAnchorElement | null = null;
+
   engine = createTocEngine({
     nav,
-    applyActive: setActive,
-    onChange: (_active, activeSub) => keepActiveLinkInRailView(nav, activeSub),
+    deferInitial: true,
+    applyActive: createApplyActive(cached),
+    onChange: (_active, activeSub) => {
+      if (activeSub === lastScrolledSub) return;
+      lastScrolledSub = activeSub;
+      keepActiveLinkInRailView(rail, activeSub);
+    },
   });
   if (!engine) return;
 
-  activeCollapseHandler = () => engine?.recalc();
+  activeCollapseHandler = () => engine?.recalc(true);
   document.addEventListener('class-feature-collapse', activeCollapseHandler);
 }
 

@@ -2,7 +2,11 @@
 // src/core/components/ScrollToTop.astro
 ---
 <button id="scroll-to-top" class="scroll-to-top" type="button" aria-label="Scroll to top" hidden tabindex="-1" aria-hidden="true">
-  <svg class="si"><use href="#si-chevron-up"/></svg>
+  <svg class="si" viewBox="0 0 24 24" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </g>
+  </svg>
 </button>
 
 <style>
@@ -79,21 +83,25 @@
     const controller = new AbortController();
     const { signal } = controller;
 
+    // Read scroll position before mutating attributes to avoid forced style/layout.
+    const initialVisible = window.scrollY > 300;
+
     // Detect system from content area to apply appropriate accent color
     const contentArea = document.querySelector('.content-area');
-    if (contentArea) {
-      const system = contentArea.getAttribute('data-system');
-      if (system) {
+    const system = contentArea?.getAttribute('data-system') ?? null;
+    if (system) {
+      if (btn.getAttribute('data-system') !== system) {
         btn.setAttribute('data-system', system);
-      } else {
-        btn.removeAttribute('data-system');
       }
-    } else {
+    } else if (btn.hasAttribute('data-system')) {
       btn.removeAttribute('data-system');
     }
 
-    const toggleVisibility = () => {
-      if (window.scrollY > 300) {
+    let visible: boolean | null = null;
+    const applyVisibility = (nextVisible: boolean) => {
+      if (nextVisible === visible) return;
+      visible = nextVisible;
+      if (nextVisible) {
         btn.removeAttribute('hidden');
         btn.removeAttribute('tabindex');
         btn.removeAttribute('aria-hidden');
@@ -106,6 +114,10 @@
       }
     };
 
+    const toggleVisibility = () => {
+      applyVisibility(window.scrollY > 300);
+    };
+
     window.addEventListener('scroll', toggleVisibility, { passive: true, signal });
 
     btn.addEventListener('click', () => {
@@ -116,7 +128,7 @@
     }, { signal });
 
     // Initial check in case we're already scrolled down (e.g., after a refresh)
-    toggleVisibility();
+    applyVisibility(initialVisible);
     cleanupScrollPage = () => controller.abort();
   }
 

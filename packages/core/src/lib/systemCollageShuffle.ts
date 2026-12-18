@@ -130,7 +130,12 @@ export function shuffleAllCollageGrids(
  */
 export function initSystemCollageShuffle(): void {
   if (typeof document === "undefined" || typeof window === "undefined") return;
-  shuffleAllCollageGrids();
+  const hasClientRouter =
+    document.querySelector('meta[name="astro-view-transitions-enabled"]') !==
+    null;
+  if (!hasClientRouter) {
+    shuffleAllCollageGrids();
+  }
 
   const win = window as unknown as Record<string, unknown>;
   if (win[RUNTIME_KEY]) return;

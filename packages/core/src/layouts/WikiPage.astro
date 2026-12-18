@@ -12,6 +12,8 @@ interface Props {
   pagefindIgnore?: boolean;
   mobileFlush?: boolean;
   extraEarlyBootScripts?: readonly string[];
+  includeCollageShuffle?: boolean;
+  coreSprite?: "full" | "cart" | "none";
 }
 
 const {
@@ -23,6 +25,8 @@ const {
   pagefindIgnore = false,
   mobileFlush = false,
   extraEarlyBootScripts,
+  includeCollageShuffle = false,
+  coreSprite = "full",
 } = Astro.props;
 ---
 <Base
@@ -31,6 +35,8 @@ const {
   canonicalPath={canonicalPath}
   noindex={noindex}
   extraEarlyBootScripts={extraEarlyBootScripts}
+  includeCollageShuffle={includeCollageShuffle}
+  coreSprite={coreSprite}
 >
   <slot name="head" slot="head" />
   <slot name="head-style" slot="head-style" />
@@ -61,6 +67,7 @@ const {
 
 <script>
 import { setSidebarSemantics } from '../lib/sidebarSemantics';
+import '../lib/tabNavClient';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 

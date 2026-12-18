@@ -134,6 +134,7 @@ const pageDescription = summary || extractEntrySummary(body) || undefined;
   activeNamespace={system}
   pagefindIgnore={pagefindIgnore}
   extraEarlyBootScripts={extraEarlyBootScripts}
+  coreSprite={hasSourceBook ? "cart" : "none"}
 >
   <slot name="head" slot="head" />
   <slot name="head-style" slot="head-style" />

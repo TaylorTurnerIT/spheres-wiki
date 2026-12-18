@@ -8,6 +8,9 @@ declare module "virtual:wiki-config/site" {
 
 declare module "virtual:wiki-config/theme" {
   export const wikiThemeConfig: import("@spheres-wiki/core/contracts/wikiConfig").WikiThemeConfig;
+  export const wikiThemeRecipes:
+    | readonly import("@spheres-wiki/core/contracts/wikiConfig").WikiThemeRecipe[]
+    | undefined;
 }
 
 declare module "virtual:wiki-config/covers" {

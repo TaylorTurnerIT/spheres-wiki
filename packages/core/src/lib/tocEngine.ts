@@ -157,6 +157,8 @@ function isNavHidden(nav: HTMLElement): boolean {
 
 interface TocEngineOptions {
   nav: HTMLElement;
+  /** Defer initial `recalc()` to `requestAnimationFrame` to avoid forcing layout during `astro:page-load`. */
+  deferInitial?: boolean;
   /** Applies the active-section state. Default: toggle `is-active` on categories. */
   applyActive?: (categories: HTMLElement[], active: HTMLElement | null) => void;
   /** Called after every state application (active section + sub-link resolved). */
@@ -167,7 +169,7 @@ interface TocEngineOptions {
 }
 
 export interface TocEngine {
-  recalc: () => void;
+  recalc: (force?: boolean) => void;
   stop: () => void;
 }
 
@@ -181,7 +183,12 @@ function defaultApplyActive(
 }
 
 export function createTocEngine(opts: TocEngineOptions): TocEngine | null {
-  const { nav, applyActive = defaultApplyActive, onChange } = opts;
+  const {
+    nav,
+    deferInitial = false,
+    applyActive = defaultApplyActive,
+    onChange,
+  } = opts;
   const categories = [
     ...nav.querySelectorAll<HTMLElement>("[data-toc-section]"),
   ];
@@ -194,45 +201,73 @@ export function createTocEngine(opts: TocEngineOptions): TocEngine | null {
     ...nav.querySelectorAll<HTMLAnchorElement>("[data-toc-item]"),
   ];
   const allSubItems = headings.flatMap((h) => h.subItems);
+  let hasApplied = false;
+  let prevActive: HTMLElement | null = null;
+  let prevActiveSub: HTMLAnchorElement | null = null;
 
-  function recalc() {
+  function recalc(force = false) {
     if (isNavHidden(nav)) return;
     const vh = window.innerHeight;
     const active = findCurrentSection(headings, vh * 0.25);
     const activeSub = findCurrentSubLink(allSubItems, vh * 0.15);
+    if (
+      !force &&
+      hasApplied &&
+      active === prevActive &&
+      activeSub === prevActiveSub
+    ) {
+      return;
+    }
+    hasApplied = true;
+    prevActive = active;
+    prevActiveSub = activeSub;
     applyActive(categories, active);
     for (const link of allSubLinks)
       link.classList.toggle("is-current", link === activeSub);
     onChange?.(active, activeSub);
   }
 
-  const observer = new IntersectionObserver(recalc, {
-    rootMargin: "-5% 0px -5% 0px",
-    threshold: [0, 1],
-  });
-  for (const { heading } of headings) observer.observe(heading);
-
   let rafPending = false;
   let rafId: number | null = null;
-  const scrollHandler = () => {
+  const scheduleRecalc = (force = false) => {
     if (rafPending) return;
     rafPending = true;
     rafId = requestAnimationFrame(() => {
-      recalc();
       rafPending = false;
       rafId = null;
+      recalc(force);
     });
   };
+  const scrollHandler = () => scheduleRecalc(false);
+  const resizeHandler = () => scheduleRecalc(true);
+
+  const observer = new IntersectionObserver(
+    () => {
+      if (hasApplied) scheduleRecalc(false);
+    },
+    {
+      rootMargin: "-5% 0px -5% 0px",
+      threshold: [0, 1],
+    },
+  );
+  for (const { heading } of headings) observer.observe(heading);
+
   window.addEventListener("scroll", scrollHandler, { passive: true });
-  window.addEventListener("resize", scrollHandler, { passive: true });
-  recalc();
+  window.addEventListener("resize", resizeHandler, { passive: true });
+  if (deferInitial && typeof requestAnimationFrame === "function") {
+    scheduleRecalc(true);
+  } else {
+    recalc(true);
+  }
 
   return {
-    recalc,
+    recalc(force = true) {
+      recalc(force);
+    },
     stop() {
       observer.disconnect();
       window.removeEventListener("scroll", scrollHandler);
-      window.removeEventListener("resize", scrollHandler);
+      window.removeEventListener("resize", resizeHandler);
       if (rafId !== null) cancelAnimationFrame(rafId);
       rafPending = false;
       rafId = null;

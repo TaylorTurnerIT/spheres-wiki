@@ -20,19 +20,36 @@ import {
   type PagefindClient,
   type PagefindFilterValue,
 } from "./pagefindClient";
+import { ensureQuickSearchSprites } from "./quickSearchSprites";
 import {
   clearRecentInStorage,
   RECENT_PAGES_CHANGED_EVENT,
   readRecentPages,
   togglePinInStorage,
 } from "./recentPages";
+import { slugifyManifestTitle } from "./searchManifestDecoder";
 
 interface QuickSphereIconEntry {
   src: string;
   inset?: boolean;
 }
 
+type QuickManifestTuple = readonly [
+  string,
+  string | 0,
+  number,
+  number,
+  number,
+  number?,
+  number?,
+  number?,
+  number?,
+  number?,
+];
+
 interface QuickManifestPayload {
+  v?: number;
+  s?: readonly string[];
   entries: any[];
   sphereIcons?: Record<string, QuickSphereIconEntry>;
   vectorIcons?: string[];
@@ -71,6 +88,55 @@ function buildSphereIconTemplatesFromPayload(
   return templates;
 }
 
+function decodeQuickManifestTuple(
+  tuple: QuickManifestTuple,
+  strings: readonly string[],
+): Record<string, string | undefined> {
+  const [
+    title,
+    slugOrUrl,
+    pfxIdx,
+    sysIdx,
+    typeIdx,
+    sphIdx = -1,
+    provIdx = -1,
+    subIdx = -1,
+    tagsIdx = -1,
+    iconIdx = -1,
+  ] = tuple;
+  const pick = (idx: number) => (idx >= 0 ? strings[idx] : undefined);
+  const url =
+    pfxIdx >= 0
+      ? `${strings[pfxIdx] ?? ""}${slugOrUrl === 0 ? slugifyManifestTitle(title) : slugOrUrl}/`
+      : String(slugOrUrl);
+  return {
+    title,
+    url,
+    system: pick(sysIdx),
+    type: pick(typeIdx),
+    sphere: pick(sphIdx),
+    provenance: pick(provIdx),
+    subtitle: pick(subIdx),
+    tags: pick(tagsIdx),
+    icon: pick(iconIdx),
+  };
+}
+
+function decodeQuickManifestEntries(typed: QuickManifestPayload): any[] {
+  if (typed.v === 2 && Array.isArray(typed.s)) {
+    const strings = typed.s;
+    return typed.entries.map((row) =>
+      Array.isArray(row)
+        ? decodeQuickManifestTuple(
+            row as unknown as QuickManifestTuple,
+            strings,
+          )
+        : row,
+    );
+  }
+  return typed.entries;
+}
+
 function applyQuickManifestPayload(payload: unknown): void {
   if (Array.isArray(payload)) {
     browseManifest = payload;
@@ -82,7 +148,7 @@ function applyQuickManifestPayload(payload: unknown): void {
     Array.isArray((payload as QuickManifestPayload).entries)
   ) {
     const typed = payload as QuickManifestPayload;
-    browseManifest = typed.entries;
+    browseManifest = decodeQuickManifestEntries(typed);
     if (typed.classImages && typeof typed.classImages === "object") {
       classImageMap = typed.classImages;
     }
@@ -446,6 +512,7 @@ export function attachQuickSearch({
   }
 
   function showQuickSearchPanel(html: string, renderedCount: number): void {
+    ensureQuickSearchSprites();
     resultsDiv.innerHTML = html;
     totalItems = renderedCount;
     selectedIndex = renderedCount > 0 ? 0 : -1;
@@ -462,6 +529,7 @@ export function attachQuickSearch({
       setExpanded(false);
       return false;
     }
+    ensureQuickSearchSprites();
     const prevIdx = preserveSelection ? selectedIndex : -1;
     const { html, totalRendered } = renderRecentResultsPanel(
       recentItems,

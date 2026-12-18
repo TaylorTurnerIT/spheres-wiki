@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { buildPagefindFilters } from "@spheres-wiki/core/lib/pagefindMetadata";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
 import {
   buildDefaultPreferences,
@@ -1026,6 +1026,33 @@ describe("Polished default Power edition", () => {
           isEntryVisibleForPreferences(sample.system, sample.provenance, prefs),
         );
       }
+    }
+  });
+
+  it("memoizes repeated default readPreferences() calls within a filter pass and invalidates on savePreferences", () => {
+    localStorage.clear();
+    localStorage.setItem(PREF_KEYS.powerEdition, "ultimate");
+    const getSpy = vi.spyOn(Storage.prototype, "getItem");
+
+    try {
+      for (let i = 0; i < 100; i++) {
+        expect(
+          readPreferences(undefined, { includeUiCookie: false }).powerEdition,
+        ).toBe("ultimate");
+      }
+      const readsBeforeSave = getSpy.mock.calls.length;
+      expect(readsBeforeSave).toBeLessThan(25);
+
+      savePreferences({
+        ...buildDefaultPreferences(),
+        powerEdition: "original",
+      });
+      expect(
+        readPreferences(undefined, { includeUiCookie: false }).powerEdition,
+      ).toBe("original");
+    } finally {
+      getSpy.mockRestore();
+      localStorage.clear();
     }
   });
 });

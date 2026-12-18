@@ -1,3 +1,4 @@
+import { publisherSlug } from "@spheres-wiki/core/lib/bookCuration";
 import type { PagefindFilterValue } from "@spheres-wiki/core/lib/pagefindClient";
 import {
   type CardView,
@@ -11,9 +12,11 @@ import {
   readStoredContentScale,
   syncSharedUiCookie,
 } from "@spheres-wiki/core/lib/preferencesUi";
-import { SYSTEMS } from "@/config/site";
-import { wikiThemeConfig } from "@/config/wiki.theme.config";
-import { publisherSlug } from "@/spheres/lib/bookCuration";
+import {
+  SHARED_UI_COOKIE_DOMAIN,
+  SPHERES_SYSTEM_ALIASES,
+  SPHERES_SYSTEM_IDS,
+} from "@/spheres/lib/preferenceConstants";
 import type { BookMeta, PowerEdition } from "@/spheres/types";
 
 /**
@@ -71,7 +74,7 @@ export const normalizeSphereCardView = normalizeCardView;
 export const DEFAULT_POWER_EDITION: PowerEdition = "polished";
 
 const LEGACY_PREF_KINDS = ["polished", "third-party", "april-fools"] as const;
-const LEGACY_SYSTEM_ENTRIES = Object.keys(SYSTEMS).flatMap((system) =>
+const LEGACY_SYSTEM_ENTRIES = SPHERES_SYSTEM_IDS.flatMap((system) =>
   LEGACY_PREF_KINDS.map((kind) => ({
     key: `${PREF_STORAGE_PREFIX}${system}-${kind}`,
     kind,
@@ -102,15 +105,6 @@ interface LegacyPreferenceSummary {
   powerOriginal: boolean;
 }
 
-const SYSTEM_ID_BY_ALIAS = new Map<string, string>(
-  Object.entries(SYSTEMS).flatMap(([id, cfg]) => [
-    [id.toLowerCase(), id],
-    [cfg.label.toLowerCase(), id],
-    [cfg.shortLabel.toLowerCase(), id],
-    [cfg.cssKey.toLowerCase(), id],
-  ]),
-);
-
 const NON_POWER_SYSTEMS = new Set(["might", "guile", "champions", "pf1e"]);
 
 function normalizeSystemId(
@@ -118,7 +112,7 @@ function normalizeSystemId(
 ): string | undefined {
   const trimmed = system?.trim().toLowerCase();
   if (!trimmed) return undefined;
-  return SYSTEM_ID_BY_ALIAS.get(trimmed) ?? trimmed;
+  return SPHERES_SYSTEM_ALIASES.get(trimmed) ?? trimmed;
 }
 
 function isCoreBook(slug: string, publisher: string): boolean {
@@ -374,45 +368,142 @@ interface ReadPreferencesOptions {
   includeUiCookie?: boolean;
 }
 
+let cachedPrefs: ContentPreferences | null = null;
+let cachedWithUiCookie = false;
+let cacheFlushScheduled = false;
+let legacyMigrationChecked = false;
+let legacyCheckedLength = -1;
+let cacheInvalidationBound = false;
+
+function clonePreferences(prefs: ContentPreferences): ContentPreferences {
+  return {
+    ...prefs,
+    hiddenPublishers: [...prefs.hiddenPublishers],
+  };
+}
+
+function invalidatePreferencesCache(resetLegacyCheck = false): void {
+  cachedPrefs = null;
+  cachedWithUiCookie = false;
+  if (resetLegacyCheck) {
+    legacyMigrationChecked = false;
+    legacyCheckedLength = -1;
+  }
+}
+
+function scheduleCacheMicrotaskFlush(): void {
+  if (cacheFlushScheduled || typeof queueMicrotask !== "function") return;
+  cacheFlushScheduled = true;
+  queueMicrotask(() => {
+    cacheFlushScheduled = false;
+    cachedPrefs = null;
+    cachedWithUiCookie = false;
+  });
+}
+
+function ensureCacheInvalidationListeners(): void {
+  if (cacheInvalidationBound) return;
+  cacheInvalidationBound = true;
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", () => {
+      invalidatePreferencesCache(true);
+    });
+  }
+  if (typeof document !== "undefined") {
+    const clear = () => invalidatePreferencesCache(true);
+    document.addEventListener("spheres:preferences-applied", clear);
+    document.addEventListener("spheres:unverified-imports-changed", clear);
+    document.addEventListener("astro:before-swap", () => {
+      invalidatePreferencesCache(false);
+    });
+  }
+}
+
+function readPreferencesFromStore(
+  store: ReadableStorage,
+  includeUiPrefs: boolean,
+  includeUiCookie: boolean,
+  checkLegacy: boolean,
+): ContentPreferences {
+  const prefs = buildDefaultPreferences();
+  try {
+    const storeLength = typeof store.length === "number" ? store.length : -1;
+    if (storeLength === 0 && !includeUiCookie) {
+      return prefs;
+    }
+    if (storeLength !== 0) {
+      prefs.hiddenPublishers = parseHiddenPublishers(
+        store.getItem(PREF_KEYS.hiddenPublishers),
+      );
+      if (store.getItem(PREF_KEYS.showAprilFools) === "false") {
+        prefs.showAprilFools = false;
+      }
+      const storedEdition = store.getItem(PREF_KEYS.powerEdition);
+      if (storedEdition === "original" || storedEdition === "ultimate") {
+        prefs.powerEdition = storedEdition;
+      }
+      prefs.showUnverifiedImports =
+        store.getItem(PREF_KEYS.showUnverifiedImports) === "true";
+    }
+    if (includeUiPrefs) {
+      const needsCookieFallback =
+        includeUiCookie &&
+        (storeLength === 0 ||
+          store.getItem(PREF_KEYS.contentScale) === null ||
+          store.getItem(PREF_KEYS.sphereCardView) === null);
+      const cookieString =
+        needsCookieFallback && typeof document !== "undefined"
+          ? document.cookie
+          : "";
+      prefs.contentScale = readStoredContentScale(store, cookieString);
+      prefs.sphereCardView = readStoredCardView(store, cookieString);
+    }
+    if (checkLegacy && storeLength !== 0) {
+      migrateLegacyPreferences(store, prefs);
+    }
+  } catch {
+    // Ignore storage access failures in restricted environments.
+  }
+  return prefs;
+}
+
 /** Read the active preference state from storage, migrating legacy `pref:*` keys if present. */
 export function readPreferences(
   storage?: ReadableStorage | null,
   options: ReadPreferencesOptions = {},
 ): ContentPreferences {
-  const prefs = buildDefaultPreferences();
   const store = resolveStorage<ReadableStorage>(storage);
-  if (!store) return prefs;
+  if (!store) return buildDefaultPreferences();
 
-  try {
-    prefs.hiddenPublishers = parseHiddenPublishers(
-      store.getItem(PREF_KEYS.hiddenPublishers),
+  const useDefaultCache = storage === undefined;
+  const includeUiPrefs = options.includeUiCookie !== false;
+  const includeUiCookie = includeUiPrefs && useDefaultCache;
+
+  if (useDefaultCache) {
+    ensureCacheInvalidationListeners();
+    if (cachedPrefs && (!includeUiPrefs || cachedWithUiCookie)) {
+      return clonePreferences(cachedPrefs);
+    }
+    const storeLength = typeof store.length === "number" ? store.length : -1;
+    const shouldCheckLegacy =
+      !legacyMigrationChecked ||
+      (storeLength >= 0 && storeLength !== legacyCheckedLength);
+    const prefs = readPreferencesFromStore(
+      store,
+      includeUiPrefs,
+      includeUiCookie,
+      shouldCheckLegacy,
     );
-    if (store.getItem(PREF_KEYS.showAprilFools) === "false") {
-      prefs.showAprilFools = false;
-    }
-    const storedEdition = store.getItem(PREF_KEYS.powerEdition);
-    if (storedEdition === "original" || storedEdition === "ultimate") {
-      prefs.powerEdition = storedEdition;
-    }
-    const includeUiCookie =
-      options.includeUiCookie !== false && storage === undefined;
-    const needsCookieFallback =
-      includeUiCookie &&
-      (store.getItem(PREF_KEYS.contentScale) === null ||
-        store.getItem(PREF_KEYS.sphereCardView) === null);
-    const cookieString =
-      needsCookieFallback && typeof document !== "undefined"
-        ? document.cookie
-        : "";
-    prefs.contentScale = readStoredContentScale(store, cookieString);
-    prefs.sphereCardView = readStoredCardView(store, cookieString);
-    prefs.showUnverifiedImports =
-      store.getItem(PREF_KEYS.showUnverifiedImports) === "true";
-    migrateLegacyPreferences(store, prefs);
-  } catch {
-    // Ignore storage access failures in restricted environments.
+    legacyMigrationChecked = true;
+    legacyCheckedLength =
+      typeof store.length === "number" ? store.length : storeLength;
+    cachedPrefs = clonePreferences(prefs);
+    cachedWithUiCookie = includeUiPrefs;
+    scheduleCacheMicrotaskFlush();
+    return prefs;
   }
-  return prefs;
+
+  return readPreferencesFromStore(store, includeUiPrefs, false, true);
 }
 
 /** Persist non-default preferences and remove keys that match defaults. */
@@ -469,8 +560,9 @@ export function savePreferences(
     if (storage === undefined) {
       syncSharedUiCookie(
         { scale, cardView: sphereCardView },
-        wikiThemeConfig.sharedCookieDomain,
+        SHARED_UI_COOKIE_DOMAIN,
       );
+      invalidatePreferencesCache(false);
     }
   } catch {
     // Ignore storage access failures in restricted environments.
@@ -518,8 +610,9 @@ export function resetAllPreferences(
   if (storage === undefined) {
     syncSharedUiCookie(
       { scale: DEFAULT_CONTENT_SCALE, cardView: DEFAULT_CARD_VIEW },
-      wikiThemeConfig.sharedCookieDomain,
+      SHARED_UI_COOKIE_DOMAIN,
     );
+    invalidatePreferencesCache(true);
   }
   return buildDefaultPreferences();
 }

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   buildContentSecurityPolicy,
+  compactInlineScript,
   serializeInlineJson,
   sha256CspHash,
 } from "@spheres-wiki/core/lib/csp";
@@ -111,5 +112,15 @@ describe("Content Security Policy (#273)", () => {
       );
       expect(limit("_astro/icon.svg", Buffer.from("<svg/>"))).toBeUndefined();
     }
+  });
+
+  it("compacts inline boot scripts safely and memoizes identical CSP policies", () => {
+    const raw =
+      "  // comment line\n\n  var a = 1;\n  var re = /^#[0-9a-f]{6}$/i;\n";
+    const compacted = compactInlineScript(raw);
+    expect(compacted).toBe("var a = 1;\nvar re = /^#[0-9a-f]{6}$/i;");
+    expect(buildContentSecurityPolicy([compacted])).toBe(
+      buildContentSecurityPolicy([compacted]),
+    );
   });
 });

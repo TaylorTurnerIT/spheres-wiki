@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ANNOUNCEMENT, SYSTEMS } from "../../sites/spheres/src/config/site";
+import { SYSTEMS } from "../../sites/spheres/src/config/site";
 import {
   CHANGELOG_ENTRIES,
   LATEST_ANNOUNCEMENT,
@@ -42,7 +42,10 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(banner).not.toMatch(/var\(--clr-(power|might|guile|champ)\)/);
     expect(banner).not.toContain("pill");
     expect(banner).not.toContain("data-sphere-image");
-    expect(banner).toContain("initSystemCollageShuffle");
+    expect(banner).not.toContain("<script>");
+    expect(readSrc("packages/core/src/layouts/Base.astro")).toContain(
+      "initSystemCollageShuffle",
+    );
     expect(banner).toMatch(
       /\.system-collage-copy\s+\.page-title\s*\{[^}]*font-size:\s*calc\(clamp\([^)]+\)\s*\*\s*var\(--content-scale\)\);[^}]*text-box-trim:\s*trim-both;[^}]*text-box-edge:\s*cap alphabetic;/s,
     );
@@ -137,7 +140,10 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     ).toBe(false);
     const preloadMatches =
       base.match(/<link\s+rel="preload"[^>]*as="font"[^>]*>/g) ?? [];
-    expect(preloadMatches).toHaveLength(3);
+    expect(preloadMatches).toHaveLength(4);
+    expect(
+      preloadMatches.some((tag) => tag.includes('media="(min-width: 1025px)"')),
+    ).toBe(true);
     for (const tag of preloadMatches) {
       expect(tag).toContain('type="font/woff2"');
       expect(tag).toContain("crossorigin");
@@ -215,7 +221,6 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const page = readSrc("sites/spheres/src/pages/recent-changes/index.astro");
     expect(CHANGELOG_ENTRIES.length).toBeGreaterThanOrEqual(3);
     expect(LATEST_ANNOUNCEMENT).toBeTruthy();
-    expect(ANNOUNCEMENT).toBe(LATEST_ANNOUNCEMENT);
     expect(page).not.toContain("will appear here as they are published");
     expect(page).toContain("CHANGELOG_ENTRIES");
 
@@ -1258,7 +1263,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(sphereBadge).toContain('loading="eager"');
     expect(collageBanner).toContain('loading="eager"');
     expect(collageBanner).toContain('decoding="sync"');
-    expect(collageBanner).toContain('fetchpriority="high"');
+    expect(collageBanner).not.toContain('fetchpriority="high"');
     expect(collageBanner).toContain("data-collage-count={covers.length}");
     expect(sidebar).toContain('transition:persist="site-sidebar"');
     expect(sidebar).not.toContain('decoding="async"');

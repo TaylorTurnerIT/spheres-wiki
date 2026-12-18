@@ -11,13 +11,11 @@ import {
   siteLogoSvgClass,
   siteTitleClass,
 } from "@spheres-wiki/core/styles/siteHeader.css";
-import { SPHERES_SEARCH_CLIENT_CONFIG } from "@/spheres/searchConfig";
 
 const siteConfig: WikiSiteConfig = wikiSiteConfig;
 const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
-const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
 ---
-<div class="site-header-wrap">
+<div class="site-header-wrap" transition:persist="site-header">
   <header class="site-header">
     <button type="button" class="hamburger" id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -158,7 +156,6 @@ const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
     />
     <div
       class:list={['header-search-anchor', { 'header-search--fade': isHome }]}
-      data-search-config={serializedSearchConfig}
     >
       <div class={`search-bar ${searchBarClass}`} id="search-combobox">
         <button type="button" class="search-icon-btn" id="search-icon-btn" aria-label="Open full search" tabindex="-1">
@@ -209,34 +206,149 @@ const serializedSearchConfig = JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG);
 </div>
 
 <script>
-  import { attachQuickSearch, attachGlobalSearchShortcut } from "@spheres-wiki/core/lib/quickSearch";
+  import "@/spheres/clientBoot";
   import { recordCurrentPageVisit } from "@spheres-wiki/core/lib/recentPages";
 
-  let cleanupHeaderPage = () => {};
+  const runtimeKey = "__spheresHeaderSearchRuntime";
+  const win = window as typeof window & { [runtimeKey]?: boolean };
 
-  document.addEventListener("astro:before-swap", () => {
-    cleanupHeaderPage();
-    cleanupHeaderPage = () => {};
-  });
+  if (!win[runtimeKey]) {
+    win[runtimeKey] = true;
 
-  document.addEventListener("astro:page-load", () => {
-    cleanupHeaderPage();
-    const searchInput = document.getElementById("page-search") as HTMLInputElement | null;
-    const resultsDiv = document.getElementById("search-results") as HTMLElement | null;
-    const searchIconBtn = document.getElementById("search-icon-btn") as HTMLButtonElement | null;
+    let quickSearchPromise: Promise<typeof import("@spheres-wiki/core/lib/quickSearch")> | null = null;
+    let attachedInput: HTMLInputElement | null = null;
+    let headerSearchController: AbortController | null = null;
+    let shortcutController: AbortController | null = null;
+    let stubController: AbortController | null = null;
 
-    if (!searchInput || !resultsDiv) return;
+    const loadQuickSearch = () => {
+      if (!quickSearchPromise) {
+        quickSearchPromise = import("@spheres-wiki/core/lib/quickSearch");
+      }
+      return quickSearchPromise;
+    };
 
-    const controller = new AbortController();
-    cleanupHeaderPage = () => controller.abort();
+    const isHomePath = () => {
+      const base = import.meta.env.BASE_URL || "/";
+      const path = location.pathname;
+      return path === base || path === "/" || `${path}/` === base;
+    };
 
-    attachQuickSearch({
-      input: searchInput,
-      resultsDiv,
-      iconBtn: searchIconBtn,
-      signal: controller.signal,
+    const syncHeaderRouteState = () => {
+      const anchor = document.querySelector<HTMLElement>(".header-search-anchor");
+      if (!anchor) return;
+      const onHome = isHomePath();
+      anchor.classList.toggle("header-search--fade", onHome);
+      if (!onHome) anchor.classList.remove("is-scrolled-in");
+    };
+
+    const resetTransientHeaderUi = () => {
+      for (const details of document.querySelectorAll<HTMLDetailsElement>("[data-network-switcher][open]")) {
+        details.open = false;
+      }
+      const searchInput = document.getElementById("page-search") as HTMLInputElement | null;
+      const resultsDiv = document.getElementById("search-results") as HTMLElement | null;
+      if (resultsDiv) resultsDiv.hidden = true;
+      searchInput?.setAttribute("aria-expanded", "false");
+      document.querySelector<HTMLElement>(".header-search-anchor")?.classList.remove("is-scrolled-in");
+    };
+
+    const isEditable = (el: EventTarget | null) => {
+      if (!(el instanceof HTMLElement)) return false;
+      const tag = el.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
+    };
+
+    const ensureHeaderQuickSearch = async (
+      replay?: "focus" | "input" | "open" | "icon",
+    ) => {
+      const searchInput = document.getElementById("page-search") as HTMLInputElement | null;
+      const resultsDiv = document.getElementById("search-results") as HTMLElement | null;
+      const searchIconBtn = document.getElementById("search-icon-btn") as HTMLButtonElement | null;
+      if (!searchInput || !resultsDiv) return;
+
+      const mod = await loadQuickSearch();
+      if (!searchInput.isConnected) return;
+
+      if (attachedInput !== searchInput) {
+        headerSearchController?.abort();
+        headerSearchController = new AbortController();
+        attachedInput = searchInput;
+        mod.attachQuickSearch({
+          input: searchInput,
+          resultsDiv,
+          iconBtn: searchIconBtn,
+          signal: headerSearchController.signal,
+        });
+      }
+      if (!shortcutController) {
+        shortcutController = new AbortController();
+        mod.attachGlobalSearchShortcut(shortcutController.signal);
+      }
+      stubController?.abort();
+      stubController = null;
+
+      if (replay === "icon") {
+        searchIconBtn?.click();
+      } else if (replay === "input") {
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+      } else if (replay === "open") {
+        searchInput.dispatchEvent(new CustomEvent("spheres:quick-search-open"));
+      } else if (replay === "focus" && document.activeElement === searchInput) {
+        searchInput.dispatchEvent(new FocusEvent("focus"));
+      }
+    };
+
+    const bindHeaderStub = () => {
+      const searchInput = document.getElementById("page-search") as HTMLInputElement | null;
+      if (!searchInput || attachedInput === searchInput) return;
+
+      stubController?.abort();
+      const controller = new AbortController();
+      const { signal } = controller;
+      stubController = controller;
+
+      const searchIconBtn = document.getElementById("search-icon-btn") as HTMLButtonElement | null;
+      searchInput.addEventListener("pointerdown", () => { void ensureHeaderQuickSearch(); }, { once: true, signal });
+      searchInput.addEventListener("focus", () => { void ensureHeaderQuickSearch("focus"); }, { once: true, signal });
+      searchInput.addEventListener("input", () => { void ensureHeaderQuickSearch("input"); }, { once: true, signal });
+      searchIconBtn?.addEventListener("click", (e) => {
+        if (attachedInput === searchInput) return;
+        e.preventDefault();
+        void ensureHeaderQuickSearch("icon");
+      }, { once: true, signal });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || document.querySelector('[aria-modal="true"]') !== null) return;
+        const isSlash =
+          e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey &&
+          !isEditable(e.target) && !isEditable(document.activeElement);
+        const isPalette =
+          (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
+        if (!isSlash && !isPalette) return;
+        e.preventDefault();
+        const hero = document.getElementById("hero-search-input") as HTMLInputElement | null;
+        const anchor = document.querySelector<HTMLElement>(".header-search-anchor");
+        const target =
+          (hero && !anchor?.classList.contains("is-scrolled-in") ? hero : searchInput);
+        target.focus();
+        target.select();
+        void ensureHeaderQuickSearch("open");
+      }, { signal });
+    };
+
+    document.addEventListener("astro:before-swap", () => {
+      resetTransientHeaderUi();
     });
-    attachGlobalSearchShortcut(controller.signal);
-    recordCurrentPageVisit();
-  });
+
+    document.addEventListener("astro:after-swap", () => {
+      syncHeaderRouteState();
+    });
+
+    document.addEventListener("astro:page-load", () => {
+      syncHeaderRouteState();
+      bindHeaderStub();
+      recordCurrentPageVisit();
+    });
+  }
 </script>

@@ -876,4 +876,66 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
     expect(localStorage.getItem(RECENT_PAGES_STORAGE_KEY)).toBeNull();
     expect(resultsDiv.hidden).toBe(true);
   });
+
+  it("decodes v2 tuple quick-manifest payloads and lazy-injects fallback sprites when missing", async () => {
+    vi.resetModules();
+    const { attachQuickSearch: attachFreshQuickSearch } = await import(
+      "../../packages/core/src/lib/quickSearch"
+    );
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          v: 2,
+          s: [
+            "/power/",
+            "power",
+            "sphere",
+            "alteration",
+            "pub:drop-dead-studios",
+            "Magic sphere",
+          ],
+          entries: [
+            ["Alteration", 0, 0, 1, 2, 3, 4, 5],
+            [
+              "Using Spheres of Power",
+              "/power/using-spheres-of-power/",
+              -1,
+              1,
+              2,
+            ],
+          ],
+        }),
+      }),
+    );
+
+    document.body.innerHTML = `
+      <input id="page-search" type="search" />
+      <div id="search-results" hidden></div>
+    `;
+    const input = document.getElementById("page-search") as HTMLInputElement;
+    const resultsDiv = document.getElementById("search-results") as HTMLElement;
+    const controller = new AbortController();
+    attachFreshQuickSearch({
+      input,
+      resultsDiv,
+      signal: controller.signal,
+    });
+
+    input.value = "alt";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    await vi.waitFor(() => {
+      const link =
+        resultsDiv.querySelector<HTMLAnchorElement>(".search-panel-item");
+      expect(link?.getAttribute("href")).toBe("/power/alteration/");
+      expect(link?.textContent).toContain("Alteration");
+    });
+    expect(
+      document.getElementById("quick-search-fallback-sprite"),
+    ).not.toBeNull();
+    expect(document.getElementById("si-system-wiki")).not.toBeNull();
+    expect(document.getElementById("ui-pin")).not.toBeNull();
+    controller.abort();
+  });
 });

@@ -269,11 +269,28 @@ export function startThemeRuntime(): void {
       initThemeModal();
     });
     document.addEventListener("astro:before-swap", () => cleanupThemeModal());
-    document.addEventListener("astro:after-swap", syncCurrentTheme);
     document.addEventListener(THEME_CHANGE_EVENT, handleThemeRequest);
     window
       .matchMedia?.("(prefers-color-scheme: dark)")
       .addEventListener?.("change", handleSystemAppearanceChange);
   }
   initThemeModal();
+}
+
+/** Lazy entry point for header button clicks: boot runtime and open the dialog. */
+export function openThemeModalNow(): void {
+  startThemeRuntime();
+  const button = document.getElementById("theme-cycle-btn");
+  const dialog = document.getElementById(
+    "theme-modal",
+  ) as HTMLDialogElement | null;
+  if (button && dialog && !dialog.open) {
+    openModal(dialog, button);
+  }
+}
+
+/** Lazy entry point for programmatic `spheres:theme-change` events fired before load. */
+export function handleLazyThemeRequest(event: Event): void {
+  startThemeRuntime();
+  handleThemeRequest(event);
 }

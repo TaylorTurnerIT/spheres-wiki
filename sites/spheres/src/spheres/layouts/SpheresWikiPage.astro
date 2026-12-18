@@ -14,6 +14,7 @@ interface Props {
   activeNamespace?: string;
   pagefindIgnore?: boolean;
   mobileFlush?: boolean;
+  includeCollageShuffle?: boolean;
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   activeNamespace,
   pagefindIgnore,
   mobileFlush,
+  includeCollageShuffle = false,
 } = Astro.props;
 ---
 <CoreWikiPage
@@ -34,6 +36,7 @@ const {
   activeNamespace={activeNamespace}
   pagefindIgnore={pagefindIgnore}
   mobileFlush={mobileFlush}
+  includeCollageShuffle={includeCollageShuffle}
   extraEarlyBootScripts={[SPHERES_EARLY_BOOT_SCRIPT]}
 >
   <slot name="head" slot="head" />
@@ -43,7 +46,3 @@ const {
   <Sidebar slot="sidebar" />
   <slot />
 </CoreWikiPage>
-
-<script>
-  import "@/spheres/clientBoot";
-</script>

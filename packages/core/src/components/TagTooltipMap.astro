@@ -1,0 +1,13 @@
+---
+import { serializeInlineJson } from "../lib/csp";
+import { getTagTooltipMap } from "../lib/tagTooltipCollector";
+
+const map = getTagTooltipMap(Astro.locals);
+const serialized =
+  map && map.size > 0
+    ? serializeInlineJson(Object.fromEntries(map))
+    : null;
+---
+{serialized && (
+  <script is:inline type="application/json" id="tag-tooltip-map" set:html={serialized} />
+)}
