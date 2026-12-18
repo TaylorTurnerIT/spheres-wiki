@@ -155,13 +155,19 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(fonts).toContain(
       "@fontsource/crimson-text/files/crimson-text-latin-600-normal.woff2",
     );
+    expect(fonts).toContain(
+      "@fontsource/crimson-text/files/crimson-text-latin-700-normal.woff2",
+    );
+    expect(fonts).toContain(
+      "@fontsource/crimson-text/files/crimson-text-latin-700-italic.woff2",
+    );
 
     // Ensure every @fontsource face uses font-display: swap (never optional/block,
     // which can leave cold-cache visits stuck on fallback fonts until refresh).
     const fontsNoComments = fonts.replace(/\/\*[\s\S]*?\*\//g, "");
     const fontDisplayMatches =
       fontsNoComments.match(/font-display:\s*[^;]+;/g) ?? [];
-    expect(fontDisplayMatches).toHaveLength(10);
+    expect(fontDisplayMatches).toHaveLength(14);
     for (const decl of fontDisplayMatches) {
       expect(decl).toBe("font-display: swap;");
     }
@@ -180,6 +186,11 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     );
     expect(globalCss).toContain(
       '--font-body: "Crimson Text", "Crimson Text Fallback", Georgia, serif;',
+    );
+    expect(globalCss).toContain("--clr-text-strong:");
+    expect(globalCss).toContain("color: var(--clr-text-strong);");
+    expect(readSrc("packages/core/src/styles/print.css")).toContain(
+      "--clr-text-strong:",
     );
   });
 
