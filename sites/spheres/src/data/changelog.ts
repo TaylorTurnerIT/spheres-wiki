@@ -19,6 +19,24 @@ interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-18",
+    title: "Google Search Console Disclosure in Privacy Policy",
+    bannerText:
+      "Updated the Privacy Policy to disclose aggregated Google Search Console reporting alongside our zero on-site tracking policy",
+    summary:
+      "Added a Google Search Console section to the Privacy Policy explaining that Spheres Wiki reviews aggregated, non-personally-identifiable search metrics from Google Search while running zero on-site analytics scripts, tracking pixels, or tracking cookies. Updated the About page and site spec invariants to match.",
+    links: [
+      {
+        label: "Privacy Policy",
+        href: "/privacy/",
+      },
+      {
+        label: "About",
+        href: "/about/",
+      },
+    ],
+  },
+  {
     date: "2026-12-17",
     title: "Unified Search Page with Expandable Talent Cards",
     bannerText:
