@@ -32,19 +32,17 @@ function renderRecentJumpStripHtml(
       const pinIcon = item.pinned
         ? `<svg class="recent-jump-pin" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-pin"/></svg>`
         : "";
-      const kindSpan = kindLabel
-        ? `<span class="recent-jump-kind">${escapeHtml(kindLabel)}</span>`
-        : "";
       const ariaParts = [
         item.title,
         item.pinned ? "Pinned" : "",
         kindLabel,
       ].filter(Boolean);
-      return `<a href="${escapeHtml(item.path)}" class="recent-jump-chip${cssClass}"${dataSys} aria-label="${escapeHtml(ariaParts.join(" · "))}" data-astro-prefetch="hover">${pinIcon}<span class="recent-jump-title">${escapeHtml(item.title)}</span>${kindSpan}</a>`;
+      return `<a href="${escapeHtml(item.path)}" class="recent-jump-chip${cssClass}"${dataSys} aria-label="${escapeHtml(ariaParts.join(" · "))}" data-astro-prefetch="hover">${pinIcon}<span class="recent-jump-title">${escapeHtml(item.title)}</span></a>`;
     })
     .join("");
 
-  return `<div class="recent-jump-head"><span class="recent-jump-label eyebrow">Quick Jump</span><button type="button" class="recent-jump-clear-btn" data-recent-jump-clear aria-label="Clear quick jump history" data-tooltip="Clear quick jump history"><svg class="recent-jump-clear-icon" width="14" height="14" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-broom"/></svg></button></div><div class="recent-jump-list">${chips}</div>`;
+  const clearBtn = `<button type="button" class="recent-jump-clear-btn" data-recent-jump-clear aria-label="Clear recent pages" data-tooltip="Clear recent pages"><svg class="recent-jump-clear-icon" width="14" height="14" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-broom"/></svg></button>`;
+  return `<div class="recent-jump-list">${chips}${clearBtn}</div>`;
 }
 
 export function syncRecentJumpStrip(
