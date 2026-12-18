@@ -1,6 +1,7 @@
 // astro.config.mjs
 
 import { EventEmitter } from "node:events";
+import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
@@ -77,8 +78,8 @@ export default defineConfig({
     "/power/mana/bulwark/": `${siteBase}power/mana/bulwark-mana/`,
   },
   prefetch: {
-    prefetchAll: false,
-    defaultStrategy: "hover",
+    prefetchAll: true,
+    defaultStrategy: "tap",
   },
   markdown: {
     processor: unified({
@@ -120,14 +121,18 @@ export default defineConfig({
         !SITEMAP_EXCLUDED_PATTERNS.some((pattern) => pattern.test(page)),
     }),
   ],
-  // CONCURRENCY NOTE: parallel page rendering — raise if build machine has more cores.
+  // CONCURRENCY NOTE: parallel page rendering scales with available cores (clamped 6..12)
+  // and can be overridden via ASTRO_BUILD_CONCURRENCY.
   // getStaticPaths() runs once per page file; concurrency controls simultaneous page renders.
   // Keep experimental.incrementalBuild off: Astro disables it whenever concurrency > 1,
   // and concurrent builds are faster on clean CI runs (28.2s vs 29.3s) without experimental
   // cache-invalidation risk across cross-entry links (#54).
   outDir: "../../dist",
   build: {
-    concurrency: 6,
+    concurrency:
+      Number(process.env.ASTRO_BUILD_CONCURRENCY) ||
+      Math.max(6, Math.min(12, os.availableParallelism())),
+    inlineStylesheets: "never",
   },
   server: {
     host: devHost,

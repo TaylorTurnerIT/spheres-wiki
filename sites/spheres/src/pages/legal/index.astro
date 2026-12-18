@@ -7,6 +7,7 @@ import {
   buildCcByAttributionGroups,
 } from "@spheres-wiki/pf1e/lib/ogl";
 import { resolveEntryStore } from "@/spheres/entryStore";
+import { discoverLiveBookSlugs } from "@/spheres/liveBooks";
 import type { RenderedHeading } from "@spheres-wiki/core/lib/articleToc";
 
 const description =
@@ -23,12 +24,7 @@ const legalEntry = builtInEntries.find(
     (entry.data as { type?: string; id?: string }).type === "article" &&
     (entry.data as { type?: string; id?: string }).id === "legal",
 );
-const bookMarkdowns = import.meta.glob("/src/content/**/*.md");
-const liveSlugs = new Set(
-  Object.keys(bookMarkdowns)
-    .map((filePath) => filePath.split("/")[3])
-    .filter(Boolean),
-);
+const liveSlugs = new Set(discoverLiveBookSlugs());
 const autoOglGroups = buildAutoOglGroups(
   bookMetaMap,
   legalEntry?.body ?? "",

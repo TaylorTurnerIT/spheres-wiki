@@ -120,7 +120,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("does not enable incompatible Astro incrementalBuild alongside concurrency > 1 (#54)", () => {
     const config = readSrc("sites/spheres/astro.config.mjs");
-    expect(config).toContain("concurrency: 6");
+    expect(config).toMatch(/concurrency:\s*(?:[2-9]|\d{2,}|Number\()/);
     expect(config).not.toMatch(/incrementalBuild\s*:\s*true/);
   });
 

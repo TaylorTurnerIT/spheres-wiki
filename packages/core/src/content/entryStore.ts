@@ -43,7 +43,8 @@ interface ResolveCoreStoreInput<
   readonly bookMetaModules: Readonly<
     Record<string, { default: Omit<TBook, "slug"> }>
   >;
-  readonly markdownPaths: readonly string[];
+  readonly markdownPaths?: readonly string[];
+  readonly collectionSlugs?: readonly string[];
   readonly getCollection: (slug: string) => Promise<TRaw[]>;
   readonly knownSystems: ReadonlySet<string>;
   readonly routableSystems: ReadonlySet<string>;
@@ -519,10 +520,9 @@ export async function resolveCoreEntryStore<
   input: ResolveCoreStoreInput<TBook, TRaw>,
 ): Promise<CoreEntryStore<TBook, TTag, TRaw>> {
   const bookMetaMap = buildBookMetaMap(input.bookMetaModules);
-  const collectionSlugs = discoverCollectionSlugs(
-    bookMetaMap,
-    input.markdownPaths,
-  );
+  const collectionSlugs = input.collectionSlugs
+    ? input.collectionSlugs.filter((slug) => bookMetaMap.has(slug))
+    : discoverCollectionSlugs(bookMetaMap, input.markdownPaths ?? []);
   const fetched = await fetchBookCollections(
     collectionSlugs,
     input.getCollection,

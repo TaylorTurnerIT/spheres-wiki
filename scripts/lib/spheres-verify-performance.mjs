@@ -1,7 +1,28 @@
 import { SYSTEMS } from "../../sites/spheres/src/config/site.ts";
 import { measureSphereImages } from "./image-payload.mjs";
+import { measureJsPayload } from "./js-payload.mjs";
 
 const PLAYER_SYSTEMS = new Set(Object.keys(SYSTEMS));
+const NON_SPHERE_SUBDIRS = new Set([
+  "articles",
+  "casting-traditions",
+  "classes",
+  "feats",
+  "magic-items",
+]);
+
+function isEntryDetailRoute(file) {
+  const parts = file.split("/");
+  if (!PLAYER_SYSTEMS.has(parts[0]) || parts.at(-1) !== "index.html") {
+    return false;
+  }
+  if (parts.length === 4 && !NON_SPHERE_SUBDIRS.has(parts[1])) {
+    return true;
+  }
+  return (
+    parts.length === 5 && (parts[1] === "feats" || parts[1] === "magic-items")
+  );
+}
 
 const SPHERES_HTML_BUDGETS = [
   {
@@ -89,6 +110,13 @@ const SPHERES_HTML_BUDGETS = [
         parts[2] === "index.html"
       );
     },
+  },
+  {
+    label: "entry detail",
+    max: 115_000,
+    maxMedian: 85_000,
+    summaryOnly: true,
+    matches: isEntryDetailRoute,
   },
 ];
 
@@ -178,6 +206,23 @@ export function createSpheresPerformanceConfig() {
       maxCount: 80,
       maxTotalBytes: 320_000,
       maxPerImageBytes: 16_000,
+    },
+    resolveJsRoutes: (files) => {
+      const firstDetail = files.find(isEntryDetailRoute);
+      const firstSystem = [...PLAYER_SYSTEMS]
+        .map((system) => `${system}/index.html`)
+        .find((route) => files.includes(route));
+      return new Set([
+        "index.html",
+        ...(firstSystem ? [firstSystem] : []),
+        ...(firstDetail ? [firstDetail] : []),
+      ]);
+    },
+    jsBudget: {
+      label: "Cold-load JS",
+      measure: measureJsPayload,
+      maxTotalBytes: 150_000,
+      maxModuleCount: 32,
     },
   };
 }
