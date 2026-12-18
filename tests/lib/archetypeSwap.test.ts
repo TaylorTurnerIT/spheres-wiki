@@ -1,7 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { parse as parseYaml } from "yaml";
 import {
   boundLevels,
   describeConflict,
@@ -10,8 +8,10 @@ import {
   pickReplacers,
   planArchetypeSwap,
   type SwapFeature,
-} from "../../src/pf1e/lib/archetypeSwap";
-import { resolveClassAttachments } from "../../src/pf1e/lib/classAttachments";
+} from "@spheres-wiki/pf1e/lib/archetypeSwap";
+import { resolveClassAttachments } from "@spheres-wiki/pf1e/lib/classAttachments";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
 import type {

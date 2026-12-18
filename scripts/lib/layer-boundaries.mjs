@@ -21,6 +21,7 @@ const RETIRED_LEGACY_PREFIXES = ["src/lib/", "src/components/", "src/layouts/"];
 
 const CORE_FORBIDDEN_LAYERS = new Set([
   "pf1e",
+  "spheres-pkg",
   "spheres",
   "site-config",
   "pages",
@@ -30,10 +31,21 @@ const CORE_FORBIDDEN_LAYERS = new Set([
 ]);
 
 const PF1E_FORBIDDEN_LAYERS = new Set([
+  "spheres-pkg",
   "spheres",
   "site-config",
   "pages",
   "data",
+  "legacy",
+]);
+
+const SPHERES_PKG_FORBIDDEN_LAYERS = new Set([
+  "pf1e",
+  "spheres",
+  "site-config",
+  "pages",
+  "data",
+  "styles",
   "legacy",
 ]);
 
@@ -78,7 +90,13 @@ function classifyLayer(relPath) {
   ) {
     return "core";
   }
-  if (normalized.startsWith("src/pf1e/")) return "pf1e";
+  if (
+    normalized.startsWith("packages/pf1e/src/") ||
+    normalized.startsWith("src/pf1e/")
+  ) {
+    return "pf1e";
+  }
+  if (normalized.startsWith("packages/spheres/src/")) return "spheres-pkg";
   if (normalized.startsWith("src/spheres/")) return "spheres";
   if (normalized.startsWith("src/config/")) return "site-config";
   if (normalized.startsWith("src/pages/")) return "pages";
@@ -266,6 +284,10 @@ function resolveLocalPath(fromRelPath, specifier, knownFiles) {
   let base = null;
   if (specifier.startsWith("@spheres-wiki/core/")) {
     base = `packages/core/src/${specifier.slice("@spheres-wiki/core/".length)}`;
+  } else if (specifier.startsWith("@spheres-wiki/pf1e/")) {
+    base = `packages/pf1e/src/${specifier.slice("@spheres-wiki/pf1e/".length)}`;
+  } else if (specifier.startsWith("@spheres-wiki/spheres/")) {
+    base = `packages/spheres/src/${specifier.slice("@spheres-wiki/spheres/".length)}`;
   } else if (specifier.startsWith("@/")) {
     base = `src/${specifier.slice(2)}`;
   } else if (specifier.startsWith("./") || specifier.startsWith("../")) {
@@ -370,6 +392,17 @@ function evaluateLayerTransition(originLayer, edge) {
         ok: false,
         rule: "pf1e-layer-isolation",
         reason: `src/pf1e/ cannot reach \`${edge.target}\` (${targetLayer} is site-specific)`,
+      };
+    }
+  }
+
+  if (originLayer === "spheres-pkg" && edge.target) {
+    const targetLayer = classifyLayer(edge.target);
+    if (SPHERES_PKG_FORBIDDEN_LAYERS.has(targetLayer)) {
+      return {
+        ok: false,
+        rule: "spheres-pkg-layer-isolation",
+        reason: `packages/spheres/ cannot reach \`${edge.target}\` (${targetLayer} is outside @spheres-wiki/spheres)`,
       };
     }
   }
@@ -546,7 +579,7 @@ export function verifyBoundaryStateMachine(fileSources) {
       );
     }
     const layer = classifyLayer(relPath);
-    if (layer === "core" || layer === "pf1e") {
+    if (layer === "core" || layer === "pf1e" || layer === "spheres-pkg") {
       violations.push(...runLayerReachability(relPath, layer, graph));
     }
     if (relPath.endsWith(".astro")) {

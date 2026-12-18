@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { buildCoreTagMap } from "@spheres-wiki/core/content/entryStore.ts";
-import { parse as parseYaml } from "yaml";
-import { SITE_ORIGIN, SYSTEMS } from "../../src/config/site.ts";
 import {
   acfClassName,
   archetypeFeatureDetailPath,
   classFeatureDetailPath,
-} from "../../src/pf1e/lib/classAttachments.ts";
-import { getCanonicalFeatCategory } from "../../src/pf1e/lib/featCategories.ts";
+} from "@spheres-wiki/pf1e/lib/classAttachments.ts";
+import { getCanonicalFeatCategory } from "@spheres-wiki/pf1e/lib/featCategories.ts";
+import { parse as parseYaml } from "yaml";
+import { SITE_ORIGIN, SYSTEMS } from "../../src/config/site.ts";
 import {
   boonDetailPath,
   drawbackDetailPath,

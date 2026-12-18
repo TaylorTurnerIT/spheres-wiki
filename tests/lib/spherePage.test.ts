@@ -1600,18 +1600,21 @@ describe("spherePageClient interactions", () => {
     const sphereShellSrc = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/spheres/components/SpherePageShell.astro",
+        "packages/spheres/src/components/SpherePageShell.astro",
       ),
       "utf8",
     );
     const sphereRoutesSrc = readFileSync(
-      path.resolve(process.cwd(), "src/spheres/lib/spherePageRoutes.ts"),
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/lib/spherePageRoutes.ts",
+      ),
       "utf8",
     );
     const sphereRightRailSrc = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/spheres/components/SphereRightRail.astro",
+        "packages/spheres/src/components/SphereRightRail.astro",
       ),
       "utf8",
     );
@@ -1648,7 +1651,7 @@ describe("spherePageClient interactions", () => {
     const workbenchSrc = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/spheres/components/SphereWorkbench.astro",
+        "packages/spheres/src/components/SphereWorkbench.astro",
       ),
       "utf8",
     );
@@ -1663,12 +1666,15 @@ describe("spherePageClient interactions", () => {
     const sphereShellSrc = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/spheres/components/SpherePageShell.astro",
+        "packages/spheres/src/components/SpherePageShell.astro",
       ),
       "utf8",
     );
     const sphereRoutesSrc = readFileSync(
-      path.resolve(process.cwd(), "src/spheres/lib/spherePageRoutes.ts"),
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/lib/spherePageRoutes.ts",
+      ),
       "utf8",
     );
     expect(sphereShellSrc).toContain("Jump to Talents &amp; Feats");
@@ -2136,13 +2142,16 @@ describe("collectSphereArchetypes", () => {
       "utf8",
     );
     const sphereRoutesSrc = readFileSync(
-      path.resolve(process.cwd(), "src/spheres/lib/spherePageRoutes.ts"),
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/lib/spherePageRoutes.ts",
+      ),
       "utf8",
     );
     const relatedSrc = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/spheres/components/SphereRelatedSections.astro",
+        "packages/spheres/src/components/SphereRelatedSections.astro",
       ),
       "utf8",
     );

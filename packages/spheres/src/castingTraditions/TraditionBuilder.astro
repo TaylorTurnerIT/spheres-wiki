@@ -1,0 +1,806 @@
+---
+import InfoTooltip from "@spheres-wiki/core/components/InfoTooltip.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+import type { TraditionRulesConfig } from "./rules";
+import type { AbilityScore } from "./types";
+
+interface Props {
+  builderDataSrc?: string;
+  baseUrl?: string;
+  sharePath?: string;
+  rulesConfig?: TraditionRulesConfig;
+  camOptions?: readonly AbilityScore[];
+  heading?: string;
+  intro?: string;
+  manualInit?: boolean;
+}
+
+const {
+  builderDataSrc = url("/power/casting-traditions/builder-data.json"),
+  baseUrl = url("/"),
+  sharePath,
+  rulesConfig,
+  camOptions = ["str", "dex", "con", "int", "wis", "cha"],
+  heading = "Casting Tradition Builder",
+  intro = "Build, share, and export a custom casting tradition. Changes update in real time.",
+  manualInit = false,
+} = Astro.props;
+---
+<div
+  id="builder"
+  class="tradition-builder"
+  data-builder-data-src={builderDataSrc}
+  data-base-url={baseUrl}
+  data-share-path={sharePath}
+  data-rules-config={rulesConfig ? JSON.stringify(rulesConfig) : undefined}
+  data-builder-manual-init={manualInit ? "true" : undefined}
+>
+  <h2 class="builder-heading">{heading}</h2>
+  <p class="builder-intro">{intro}</p>
+
+  <div class="builder-layout">
+    <div class="builder-controls">
+      <div class="builder-section">
+        <label class="builder-label" for="tb-name">Tradition Name</label>
+        <input id="tb-name" type="text" class="builder-input" maxlength="200" placeholder="My Tradition" />
+      </div>
+
+      <div class="builder-section">
+        <label class="builder-label" for="tb-notes">Description / GM Notes <span class="builder-label-optional">(optional)</span></label>
+        <textarea id="tb-notes" class="builder-input builder-textarea" rows="3" maxlength="1000" placeholder="Campaign notes, flavor, or table rules included in share links and exports…"></textarea>
+      </div>
+
+      <div class="builder-section">
+        <div class="builder-subsection-header">
+          <span class="builder-label" id="tb-cam-label">Casting Ability Modifier</span>
+          <button id="tb-cam-lock" class="builder-icon-btn" type="button" title="Locked: only rules-allowed abilities are selectable. Click to unlock (GM override)." aria-label="Toggle CAM restrictions">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="6" width="8" height="6" rx="1" fill="currentColor"/><path d="M5 6V4a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </button>
+        </div>
+        <div id="tb-cam-options" class="builder-cam-row" role="group" aria-labelledby="tb-cam-label">
+          {camOptions.map((a) => (
+            <label class="cam-option">
+              <input type="radio" name="tb-cam" value={a} /> {a.toUpperCase()}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div class="builder-section">
+        <div class="builder-subsection-header">
+          <label class="builder-label" for="tb-load-tradition">Start From Tradition</label>
+        </div>
+        <div class="select-wrap builder-select-wrap">
+          <select id="tb-load-tradition" class="builder-select">
+            <option value="">None</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="builder-section">
+        <div class="builder-subsection-header">
+          <span class="builder-label">General Drawbacks</span>
+          <div class="builder-currency-group">
+            <span id="tb-gdv-display" class="builder-currency-badge">0 Drawbacks</span>
+            <div class="builder-manual-inline">
+              <span class="builder-manual-label">GM Adj.</span>
+              <button class="builder-stepper-btn" data-stepper="gdv" data-dir="down" type="button" aria-label="Decrease GM drawback adjustment">−</button>
+              <span id="tb-manual-gdv" class="builder-manual-value">0</span>
+              <button class="builder-stepper-btn" data-stepper="gdv" data-dir="up" type="button" aria-label="Increase GM drawback adjustment">+</button>
+            </div>
+          </div>
+        </div>
+        <input id="tb-drawback-search" type="search" class="builder-input builder-search" placeholder="Filter drawbacks…" aria-label="Filter general drawbacks" />
+        <div id="tb-general-drawbacks" class="builder-checklist"></div>
+      </div>
+
+      <div class="builder-section">
+        <div class="builder-subsection-header">
+          <span class="builder-label">Boons</span>
+          <div class="builder-currency-group">
+            <span id="tb-boon-currency" class="builder-currency-badge">0 / 0 slots</span>
+            <div class="builder-manual-inline">
+              <span class="builder-manual-label">GM Adj.</span>
+              <button class="builder-stepper-btn" data-stepper="bslots" data-dir="down" type="button" aria-label="Decrease GM boon slots adjustment">−</button>
+              <span id="tb-manual-bslots" class="builder-manual-value">0</span>
+              <button class="builder-stepper-btn" data-stepper="bslots" data-dir="up" type="button" aria-label="Increase GM boon slots adjustment">+</button>
+            </div>
+          </div>
+        </div>
+        <input id="tb-boon-search" type="search" class="builder-input builder-search" placeholder="Filter boons…" aria-label="Filter boons" />
+        <div id="tb-boons" class="builder-checklist"></div>
+      </div>
+
+      <div class="builder-section">
+        <div class="builder-subsection-header">
+          <span class="builder-label">Sphere-Specific Drawbacks</span>
+        </div>
+        <div class="builder-filter-row">
+          <div class="select-wrap builder-select-wrap builder-filter-half">
+            <select id="tb-sphere-filter" class="builder-select" aria-label="Filter sphere drawbacks by sphere">
+              <option value="">All Spheres</option>
+            </select>
+          </div>
+          <input id="tb-sphere-drawback-search" type="search" class="builder-input builder-filter-half" placeholder="Filter…" aria-label="Filter sphere drawbacks" />
+        </div>
+        <div id="tb-sphere-drawbacks" class="builder-checklist"></div>
+      </div>
+    </div>
+
+    <div class="builder-summary" id="tb-summary">
+      <h3 class="builder-summary-title">Summary <span id="tb-save-status" class="builder-save-status">Unsaved changes</span></h3>
+      <div class="builder-summary-separator" aria-hidden="true"></div>
+      <h4 id="tb-summary-name" class="builder-summary-name">Unnamed Tradition</h4>
+      <div id="tb-diagnostics" class="builder-diagnostics" hidden></div>
+      <div id="tb-summary-content" class="builder-summary-body"></div>
+      <div class="builder-export">
+        <div class="builder-export-tabs" role="tablist" aria-label="Export format">
+          <button type="button" role="tab" aria-selected="true" class="builder-export-tab active" data-export="md">Markdown</button>
+          <button type="button" role="tab" aria-selected="false" class="builder-export-tab" data-export="json">JSON</button>
+          <label class="builder-export-detailed">
+            <input type="checkbox" id="tb-detailed-export" /> Detailed
+          </label>
+        </div>
+        <textarea id="tb-export-output" class="builder-export-textarea" readonly rows="10" aria-label="Exported casting tradition output"></textarea>
+      </div>
+      <div class="builder-save-area">
+        <div class="builder-save-row">
+          <button id="tb-save-btn" type="button" class="btn btn--solid">Save</button>
+          <button id="tb-copy-btn" type="button" class="btn btn--solid">Copy</button>
+          <button id="tb-reset-btn" type="button" class="btn">Reset to Defaults</button>
+        </div>
+        <div class="builder-save-row builder-share-row">
+          <button id="tb-share-btn" type="button" class="btn btn--solid">Copy Share Link</button>
+          <button id="tb-preview-share-btn" type="button" class="btn">Open Share Preview</button>
+        </div>
+        <div id="tb-share-status" class="builder-share-status" role="status" aria-live="polite" hidden></div>
+        <div class="builder-save-row builder-save-row--divider">
+          <div class="select-wrap builder-select-wrap">
+            <select id="tb-saved-traditions" class="builder-select" aria-label="Load saved tradition">
+              <option value="">— Load saved tradition —</option>
+            </select>
+          </div>
+          <button id="tb-delete-saved" class="builder-icon-btn builder-delete-btn" type="button" title="Delete selected saved tradition" aria-label="Delete selected saved tradition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+        <div class="builder-catalog-row">
+          <button id="tb-export-catalog" type="button" class="btn">Export Catalog</button>
+          <button id="tb-import-catalog" class="btn" type="button">Import Catalog</button>
+          <input type="file" id="tb-import-file" accept=".json" hidden />
+          <InfoTooltip
+            id="builder-catalog-backup-tip"
+            text="Clearing browser data will remove saved traditions unless you export a backup."
+            align="end"
+            focusable
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { installTraditionBuilderPage } from "./traditionBuilderClient";
+
+  if (!document.querySelector('[data-builder-manual-init="true"]')) {
+    installTraditionBuilderPage();
+  }
+</script>
+
+<style is:global>
+  .tradition-builder {
+    padding-bottom: var(--sp-8);
+  }
+
+  .builder-heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--clr-active);
+    margin-bottom: 0.4em;
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid var(--clr-border);
+  }
+
+  .builder-intro {
+    color: var(--clr-muted);
+    font-size: var(--fs-md);
+    margin-bottom: var(--sp-5);
+  }
+
+  .builder-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: start;
+  }
+
+  .builder-controls,
+  .builder-summary {
+    min-width: 0;
+  }
+
+  @media (max-width: 800px) {
+    .builder-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .builder-section {
+    margin-bottom: var(--sp-5);
+  }
+
+  .builder-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--clr-muted);
+    margin-bottom: var(--sp-2);
+  }
+
+  .builder-input {
+    width: 100%;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-control-border);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    color: var(--clr-text);
+  }
+
+  .builder-input:focus {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: 1px;
+  }
+
+  .builder-search {
+    margin-bottom: var(--sp-2);
+  }
+
+  .builder-select-wrap {
+    display: flex;
+    width: 100%;
+  }
+
+  .builder-select {
+    width: 100%;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-control-border);
+    border-radius: var(--radius);
+    padding: 6px 28px 6px 10px;
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    color: var(--clr-text);
+  }
+
+  .builder-filter-row {
+    display: flex;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-2);
+  }
+
+  .builder-filter-half {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .builder-cam-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-3);
+    align-items: center;
+  }
+
+  .cam-option {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+
+  .cam-option.cam-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .builder-subsection-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-2);
+  }
+
+  .builder-subsection-header .builder-label {
+    margin-bottom: 0;
+  }
+
+  .builder-currency-badge {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: color-mix(in srgb, var(--clr-active) 12%, transparent);
+    color: var(--clr-active);
+    border: 1px solid color-mix(in srgb, var(--clr-active) 30%, transparent);
+    border-radius: 3px;
+    padding: 2px 7px;
+  }
+
+  .builder-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 260px;
+    overflow-y: auto;
+    border: 0.5px solid var(--clr-border);
+    border-radius: var(--radius);
+    background: var(--clr-bg);
+    padding: var(--sp-2);
+  }
+
+  .builder-check-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 4px 6px;
+    border-radius: 3px;
+    font-size: var(--fs-sm);
+    transition: background 0.1s;
+  }
+
+  .builder-check-label {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .builder-check-item:hover {
+    background: color-mix(in srgb, var(--clr-active) 5%, transparent);
+  }
+
+  .builder-check-item.bcl-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .bcl-name {
+    flex: 1;
+    font-family: var(--font-body);
+  }
+
+  .builder-load-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    margin-bottom: var(--sp-3);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--clr-brand) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--clr-brand) 35%, transparent);
+    color: var(--clr-brand);
+    font-size: var(--fs-sm);
+  }
+
+  .bcl-badge {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--clr-active) 12%, transparent);
+    color: var(--clr-active);
+    border: 1px solid color-mix(in srgb, var(--clr-active) 30%, transparent);
+    white-space: nowrap;
+  }
+
+  .bcl-boon {
+    background: color-mix(in srgb, var(--clr-cta) 12%, transparent);
+    color: var(--clr-cta);
+    border-color: color-mix(in srgb, var(--clr-cta) 30%, transparent);
+  }
+
+  .bcl-anchor {
+    display: inline-block;
+    color: var(--clr-muted);
+    text-decoration: none;
+    margin-left: 6px;
+    vertical-align: middle;
+    line-height: 0;
+  }
+
+  .bcl-anchor:hover {
+    color: var(--clr-active);
+  }
+
+  .bcl-group-header {
+    padding: 4px 6px 2px;
+    border-bottom: 0.5px solid var(--clr-border);
+    margin-bottom: 2px;
+  }
+
+  .builder-summary {
+    background: var(--clr-surface);
+    border: 0.5px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-4));
+  }
+
+  .builder-summary-title {
+    display: flex;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--clr-active);
+    margin-bottom: var(--sp-3);
+  }
+
+  .builder-summary-separator {
+    border-top: 0.5px solid var(--clr-border);
+    margin: 0 0 var(--sp-3);
+  }
+
+  .builder-summary-name {
+    margin: 0 0 var(--sp-3);
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--clr-active);
+    overflow-wrap: anywhere;
+  }
+
+  .builder-diagnostics {
+    margin-bottom: var(--sp-3);
+  }
+
+  .builder-diag {
+    font-size: var(--fs-xs);
+    padding: 4px 8px;
+    border-radius: 3px;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+  }
+
+  .builder-diag--error {
+    background: color-mix(in srgb, var(--clr-brand) 10%, transparent);
+    color: var(--clr-brand);
+    border: 1px solid color-mix(in srgb, var(--clr-brand) 30%, transparent);
+  }
+
+  .builder-diag--warning {
+    background: color-mix(in srgb, var(--clr-active) 10%, transparent);
+    color: var(--clr-active);
+    border: 1px solid color-mix(in srgb, var(--clr-active) 30%, transparent);
+  }
+
+  .builder-diag-fix {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 0.5px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .builder-diag-fix:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .builder-summary-row {
+    font-size: var(--fs-sm);
+    margin-bottom: var(--sp-2);
+  }
+
+  .builder-currency-group {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .builder-manual-inline {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .builder-manual-label {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    font-style: italic;
+    margin-right: 3px;
+    letter-spacing: 0.02em;
+  }
+
+  .builder-manual-value {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    min-width: 14px;
+    text-align: center;
+    color: var(--clr-muted);
+  }
+
+  .builder-stepper-btn {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border: 0.5px solid var(--clr-border);
+    border-radius: 3px;
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .builder-stepper-btn:hover {
+    background: var(--clr-active);
+    color: var(--clr-bg);
+    border-color: var(--clr-active);
+  }
+
+  .builder-icon-btn {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    width: 28px;
+    height: 28px;
+    border: 0.5px solid var(--clr-border);
+    border-radius: 3px;
+    background: var(--clr-bg);
+    color: var(--clr-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-shrink: 0;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  .builder-icon-btn:hover {
+    color: var(--clr-active);
+    border-color: var(--clr-active);
+  }
+
+  .builder-icon-btn:active {
+    transform: scale(0.94);
+  }
+
+  .builder-icon-btn.is-unlocked {
+    background: color-mix(in srgb, var(--clr-brand) 12%, transparent);
+    border-color: var(--clr-brand);
+    color: var(--clr-brand);
+  }
+
+  @media (pointer: coarse) {
+    .builder-stepper-btn,
+    .builder-icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+
+  .builder-export {
+    margin-top: var(--sp-4);
+  }
+
+  .builder-export-tabs {
+    display: flex;
+    gap: 3px;
+  }
+
+  .builder-export-tab {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    border: 0.5px solid var(--clr-border);
+    border-bottom: none;
+    background: var(--clr-bg);
+    color: var(--clr-muted);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+
+  .builder-export-tab.active {
+    background: var(--clr-surface);
+    color: var(--clr-active);
+  }
+
+  .builder-export-tab:active {
+    opacity: 0.82;
+  }
+
+  .builder-export-detailed {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--fs-xs);
+    font-family: var(--font-body);
+    color: var(--clr-muted);
+    cursor: pointer;
+    margin-left: var(--sp-2);
+    white-space: nowrap;
+  }
+
+  .builder-export-textarea {
+    width: 100%;
+    font-family: monospace;
+    font-size: var(--fs-xs);
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-control-border);
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
+    padding: var(--sp-3);
+    color: var(--clr-text);
+    resize: vertical;
+  }
+
+  /* ── Save / Load ───────────────────────────────────── */
+  .builder-save-area {
+    margin-top: var(--sp-3);
+  }
+
+  .builder-save-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    align-items: center;
+    margin-bottom: var(--sp-2);
+  }
+
+  .builder-label-optional {
+    font-family: var(--font-body);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--clr-muted);
+    font-style: italic;
+  }
+
+  .builder-textarea {
+    resize: vertical;
+    min-height: 4.5rem;
+    line-height: 1.45;
+  }
+
+  .builder-share-status {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    margin: 0 0 var(--sp-2);
+    overflow-wrap: anywhere;
+  }
+
+  .builder-save-row--divider {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding-top: var(--sp-3);
+    border-top: 0.5px solid var(--clr-border);
+  }
+
+  .builder-save-row--divider .builder-select-wrap {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .builder-save-row--divider .builder-delete-btn {
+    height: auto;
+    width: 36px;
+    border-radius: var(--radius);
+  }
+
+  .builder-save-status {
+    font-family: var(--font-body);
+    font-size: var(--fs-3xs);
+    font-weight: 400;
+    color: var(--clr-muted);
+    font-style: italic;
+    margin-left: var(--sp-2);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .builder-delete-btn {
+    color: var(--clr-brand);
+  }
+
+  .builder-delete-btn:hover {
+    background: color-mix(in srgb, var(--clr-brand) 12%, transparent);
+    border-color: var(--clr-brand);
+    color: var(--clr-brand);
+  }
+
+  .builder-catalog-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    align-items: center;
+    margin-top: var(--sp-2);
+  }
+
+  /* ── Entry card actions ────────────────────────────── */
+  .entry-card-actions {
+    display: flex;
+    gap: var(--sp-2);
+    align-items: center;
+    margin-top: var(--sp-2);
+    padding-top: var(--sp-2);
+    border-top: 0.5px solid var(--clr-border);
+  }
+
+  .entry-card-action-btn {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 0.5px solid var(--clr-border);
+    border-radius: 3px;
+    background: var(--clr-bg);
+    color: var(--clr-active);
+    cursor: pointer;
+  }
+
+  .entry-card-action-btn:hover:not(:disabled) {
+    background: var(--clr-active);
+    color: var(--clr-bg);
+    border-color: var(--clr-active);
+  }
+
+  .entry-card-action-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .entry-card-action-btn.ec-action-added {
+    background: var(--clr-active);
+    color: var(--clr-bg);
+    border-color: var(--clr-active);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .entry-card-action-btn.ec-action-added:hover {
+    background: var(--clr-muted);
+    color: var(--clr-bg);
+    border-color: var(--clr-muted);
+  }
+</style>

@@ -52,14 +52,14 @@ const castingTraditionsPage = readFileSync(
 );
 const traditionBuilderComponent = readFileSync(
   new URL(
-    "../../src/spheres/castingTraditions/TraditionBuilder.astro",
+    "../../packages/spheres/src/castingTraditions/TraditionBuilder.astro",
     import.meta.url,
   ),
   "utf8",
 );
 const traditionBuilderClient = readFileSync(
   new URL(
-    "../../src/spheres/castingTraditions/traditionBuilderClient.ts",
+    "../../packages/spheres/src/castingTraditions/traditionBuilderClient.ts",
     import.meta.url,
   ),
   "utf8",

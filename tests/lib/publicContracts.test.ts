@@ -14,13 +14,13 @@ import {
   buildSearchClientConfig,
   resolveSystemGroupLabel,
 } from "@spheres-wiki/core/contracts/searchRegistry";
-import { describe, expect, it } from "vitest";
-import { z } from "zod";
 import {
   type ClassProgressionProvider,
   DEFAULT_PF1E_PROGRESSION_PROVIDER,
   mergeRegistryItems,
-} from "@/pf1e/contracts/classProgression";
+} from "@spheres-wiki/pf1e/contracts/classProgression";
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import {
   SPHERES_BONUS_TALENTS_TOOLTIP_ID,
   SPHERES_CAM_TOOLTIP_ID,

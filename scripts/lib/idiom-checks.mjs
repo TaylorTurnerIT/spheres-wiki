@@ -14,7 +14,7 @@ const DEFAULT_ENTRY_CARD_ALLOWLIST = new Set([
   "src/pages/search/index.astro",
   "packages/core/src/lib/searchClient.ts",
   "packages/core/src/styles/components/entry-cards.css",
-  "src/styles/components/sphere-page.css",
+  "packages/spheres/src/styles/components/sphere-page.css",
   "packages/core/src/styles/overrides.css",
   "src/styles/overrides.css",
   "packages/core/src/styles/print.css",
@@ -26,8 +26,9 @@ const DEFAULT_TOM_SELECT_ALLOWLIST = new Set([
 ]);
 
 const DEFAULT_SPHERE_ARTWORK_ALLOWLIST = new Set([
-  "src/spheres/lib/sphereIconAssets.ts",
-  "src/spheres/components/SphereIcon.astro",
+  "packages/spheres/src/astro/spheresAssetsIntegration.ts",
+  "packages/spheres/src/lib/sphereIconAssets.ts",
+  "packages/spheres/src/components/SphereIcon.astro",
   "src/pages/search/quick-manifest.json.ts",
 ]);
 
@@ -203,7 +204,7 @@ function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
       rootDir,
       astroFiles,
       /class(?::list)?=[^>]*\bclass-(?:roster|item)(?![\w-])/,
-      new Set(["src/pf1e/components/ClassRoster.astro"]),
+      new Set(["packages/pf1e/src/components/ClassRoster.astro"]),
     ),
   );
 
@@ -224,13 +225,13 @@ function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
   );
 
   const coreAndPf1eFiles = srcFiles.filter((f) =>
-    /^(?:packages\/core\/src|src\/(?:core|pf1e))\//.test(
+    /^(?:packages\/(?:core|pf1e|spheres)\/src|src\/(?:core|pf1e))\//.test(
       path.relative(rootDir, f).replaceAll(path.sep, "/"),
     ),
   );
   pushGroup(
     failures,
-    "Partner-wiki isolation: site-specific brand/publisher strings are forbidden inside packages/core/ and src/pf1e/ — inject via WikiSiteConfig / WikiThemeConfig:",
+    "Partner-wiki isolation: site-specific brand/publisher strings are forbidden inside packages/core/, packages/pf1e/, and packages/spheres/ — inject via WikiSiteConfig / WikiThemeConfig:",
     findMatches(rootDir, coreAndPf1eFiles, opts.siteBrandPattern),
   );
 
@@ -267,12 +268,14 @@ export function runCoreIdiomChecks(rootDir, options = {}) {
 
   const srcFiles = [
     ...listSourceFiles(path.join(rootDir, "packages/core/src")),
+    ...listSourceFiles(path.join(rootDir, "packages/pf1e/src")),
+    ...listSourceFiles(path.join(rootDir, "packages/spheres/src")),
     ...listSourceFiles(path.join(rootDir, "src")),
   ];
   const scopes = {
     srcFiles,
     pageAndComponentFiles: srcFiles.filter((f) =>
-      /^(?:packages\/core\/src\/(?:components|layouts)|src\/(?:pages|(?:core|pf1e|spheres)\/(?:components|layouts)))\//.test(
+      /^(?:packages\/(?:core|pf1e|spheres)\/src\/(?:components|layouts|castingTraditions)|src\/(?:pages|(?:core|pf1e|spheres)\/(?:components|layouts)))\//.test(
         path.relative(rootDir, f).replaceAll(path.sep, "/"),
       ),
     ),

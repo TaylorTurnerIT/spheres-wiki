@@ -294,9 +294,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(shared).toContain('<summary class="sphere-mobile-toc-summary">');
     for (const consumerPath of [
       "packages/core/src/layouts/ArticlePage.astro",
-      "src/spheres/components/SphereMobileToc.astro",
-      "src/pf1e/components/ClassDetailContent.astro",
-      "src/pf1e/components/ArchetypeDetailContent.astro",
+      "packages/spheres/src/components/SphereMobileToc.astro",
+      "packages/pf1e/src/components/ClassDetailContent.astro",
+      "packages/pf1e/src/components/ArchetypeDetailContent.astro",
     ]) {
       const consumer = readSrc(consumerPath);
       expect(consumer).toMatch(
@@ -347,7 +347,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("keeps summary content valid and the closed archetype selector under the outline", () => {
     const card = readSrc("packages/core/src/components/EntryCard.astro");
-    const swapper = readSrc("src/pf1e/components/ArchetypeSwapper.astro");
+    const swapper = readSrc(
+      "packages/pf1e/src/components/ArchetypeSwapper.astro",
+    );
 
     // <summary> allows phrasing content only.
     expect(card).toContain('<span class="entry-card-preview"');
@@ -381,8 +383,12 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
   });
 
   it("keeps collapsed class traits findable and filterable", () => {
-    const catalog = readSrc("src/pf1e/components/TraitCatalogSection.astro");
-    const swapper = readSrc("src/pf1e/components/ArchetypeSwapper.astro");
+    const catalog = readSrc(
+      "packages/pf1e/src/components/TraitCatalogSection.astro",
+    );
+    const swapper = readSrc(
+      "packages/pf1e/src/components/ArchetypeSwapper.astro",
+    );
 
     expect(catalog).toContain('hidden="until-found"');
     expect(catalog).not.toMatch(/\sinert[\s>]/);
@@ -394,10 +400,16 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("does not reintroduce arbitrary inventory counts on sphere or index pages", () => {
     const sphereIndex = readSrc("src/pages/[system]/[sphere]/index.astro");
-    const sphereShell = readSrc("src/spheres/components/SpherePageShell.astro");
+    const sphereShell = readSrc(
+      "packages/spheres/src/components/SpherePageShell.astro",
+    );
     const spherePage = readSrc("src/spheres/lib/spherePage.ts");
-    const mobileToc = readSrc("src/spheres/components/SphereMobileToc.astro");
-    const workbench = readSrc("src/spheres/components/SphereWorkbench.astro");
+    const mobileToc = readSrc(
+      "packages/spheres/src/components/SphereMobileToc.astro",
+    );
+    const workbench = readSrc(
+      "packages/spheres/src/components/SphereWorkbench.astro",
+    );
     const pagesIndex = readSrc("src/pages/pages/index.astro");
     const archetypesIndex = readSrc("src/pages/archetypes/index.astro");
     const tagsIndex = readSrc("src/pages/tags/index.astro");
@@ -593,7 +605,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("renders dynamic v2 system landing Indexes, Rules & Subsystems, container-queried ClassRoster, and Wild Magic sphere table hub", () => {
     const systemIndex = readSrc("src/pages/[system]/index.astro");
-    const classRoster = readSrc("src/pf1e/components/ClassRoster.astro");
+    const classRoster = readSrc(
+      "packages/pf1e/src/components/ClassRoster.astro",
+    );
     const articleDetail = readSrc(
       "src/pages/[system]/articles/[article].astro",
     );
@@ -778,8 +792,10 @@ describe("unified tooltip contract", () => {
 
   it("wires static aria-describedby and sr-only descriptions on class progression table tooltips", () => {
     const clsPage = readSrc("src/pages/[system]/classes/[class].astro");
-    const clsContent = readSrc("src/pf1e/components/ClassDetailContent.astro");
-    const clsRoutes = readSrc("src/pf1e/lib/classPageRoutes.ts");
+    const clsContent = readSrc(
+      "packages/pf1e/src/components/ClassDetailContent.astro",
+    );
+    const clsRoutes = readSrc("packages/pf1e/src/lib/classPageRoutes.ts");
     const provider = readSrc("src/spheres/classProgressionProvider.ts");
     expect(clsPage).toContain("spheresClassProgressionProvider");
     expect(clsRoutes).toContain("progressionProvider.getProgression");
@@ -793,7 +809,7 @@ describe("unified tooltip contract", () => {
 
   it("uses InfoTooltip in casting-traditions builder instead of raw title= builder-catalog-info", () => {
     const builder = readSrc(
-      "src/spheres/castingTraditions/TraditionBuilder.astro",
+      "packages/spheres/src/castingTraditions/TraditionBuilder.astro",
     );
     expect(builder).toContain(
       'import InfoTooltip from "@spheres-wiki/core/components/InfoTooltip.astro"',
@@ -888,7 +904,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("provides unique descriptions on class routes and Prestige Classes nav link on /pages/", () => {
     const cls = readSrc("src/pages/[system]/classes/[class].astro");
-    const clsRoutes = readSrc("src/pf1e/lib/classPageRoutes.ts");
+    const clsRoutes = readSrc("packages/pf1e/src/lib/classPageRoutes.ts");
     const pages = readSrc("src/pages/pages/index.astro");
     expect(cls).toContain("description={renderData.pageDescription}");
     expect(clsRoutes).toContain("pageDescription:");
@@ -961,7 +977,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
       "src/pages/power/casting-traditions/share/index.astro",
     );
     const builderComponent = readSrc(
-      "src/spheres/castingTraditions/TraditionBuilder.astro",
+      "packages/spheres/src/castingTraditions/TraditionBuilder.astro",
     );
     const astroConfig = readSrc("astro.config.mjs");
 
@@ -986,7 +1002,9 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("unifies inline base ability cards with collapsible catalog EntryCards", () => {
     const entryCard = readSrc("packages/core/src/components/EntryCard.astro");
-    const spherePage = readSrc("src/spheres/components/SpherePageShell.astro");
+    const spherePage = readSrc(
+      "packages/spheres/src/components/SpherePageShell.astro",
+    );
     const css = readLayeredCss();
     const spheresHeadStyle = readSrc(
       "src/spheres/components/SpheresHeadStyle.astro",
@@ -1036,9 +1054,11 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("uses the dark inset talent-card background token on ClassInfoBlock and ClassProgressionTable with a matching Class Details heading", () => {
-    const classInfo = readSrc("src/pf1e/components/ClassInfoBlock.astro");
+    const classInfo = readSrc(
+      "packages/pf1e/src/components/ClassInfoBlock.astro",
+    );
     const classTable = readSrc(
-      "src/pf1e/components/ClassProgressionTable.astro",
+      "packages/pf1e/src/components/ClassProgressionTable.astro",
     );
     expect(classInfo).toContain(
       '<h2 id="class-details-heading" class="class-table-heading">Class Details</h2>',
@@ -1058,16 +1078,18 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("wires ErrataNotice across sphere, class, archetype, and article routes (T13)", () => {
-    const sphereRail = readSrc("src/spheres/components/SphereRightRail.astro");
+    const sphereRail = readSrc(
+      "packages/spheres/src/components/SphereRightRail.astro",
+    );
     const classPage = readSrc("src/pages/[system]/classes/[class].astro");
     const classContent = readSrc(
-      "src/pf1e/components/ClassDetailContent.astro",
+      "packages/pf1e/src/components/ClassDetailContent.astro",
     );
     const archetypePage = readSrc(
       "src/pages/[system]/classes/[class]/[archetype].astro",
     );
     const archetypeContent = readSrc(
-      "src/pf1e/components/ArchetypeDetailContent.astro",
+      "packages/pf1e/src/components/ArchetypeDetailContent.astro",
     );
     const articlePage = readSrc("packages/core/src/layouts/ArticlePage.astro");
     const spheresArticlePage = readSrc(
@@ -1094,9 +1116,11 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     const themeBuilder = readSrc(
       "packages/core/src/components/ThemeBuilder.astro",
     );
-    const spherePage = readSrc("src/spheres/components/SpherePageShell.astro");
+    const spherePage = readSrc(
+      "packages/spheres/src/components/SpherePageShell.astro",
+    );
     const ctBuilder = readSrc(
-      "src/spheres/castingTraditions/TraditionBuilder.astro",
+      "packages/spheres/src/castingTraditions/TraditionBuilder.astro",
     );
 
     expect(prefs).toContain(
@@ -1113,9 +1137,11 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
   });
 
   it("replaces redundant sphere group eyebrows with a major-category separator between visible groups", () => {
-    const spherePage = readSrc("src/spheres/components/SpherePageShell.astro");
+    const spherePage = readSrc(
+      "packages/spheres/src/components/SpherePageShell.astro",
+    );
     const related = readSrc(
-      "src/spheres/components/SphereRelatedSections.astro",
+      "packages/spheres/src/components/SphereRelatedSections.astro",
     );
     const css = readLayeredCss();
 

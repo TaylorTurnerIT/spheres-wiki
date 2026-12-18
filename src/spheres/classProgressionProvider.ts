@@ -3,7 +3,7 @@ import {
   EMPTY_PROGRESSION_RESULT,
   type Pf1eClassProgressionInput,
   type Pf1eClassProgressionResult,
-} from "@/pf1e/contracts/classProgression";
+} from "@spheres-wiki/pf1e/contracts/classProgression";
 
 const CASTER_LEVEL_MID = [
   0, 1, 2, 3, 3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 11, 12, 12, 13, 14, 15,

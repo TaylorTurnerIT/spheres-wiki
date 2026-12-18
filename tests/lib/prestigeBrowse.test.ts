@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
 import {
   buildPrestigeBrowseRows,
   prestigeBabOptions,
   prestigeSystemOptions,
-} from "../../src/pf1e/lib/prestigeBrowse";
+} from "@spheres-wiki/pf1e/lib/prestigeBrowse";
+import { describe, expect, it } from "vitest";
 import { contentEntryKey } from "../../src/spheres/lib/entryIdentity";
 import type { BookMeta, ClassEntry } from "../../src/spheres/types";
 

@@ -9,6 +9,8 @@
         "@fontsource/cinzel": "^5.3.1",
         "@fontsource/crimson-text": "^5.3.1",
         "@spheres-wiki/core": "workspace:*",
+        "@spheres-wiki/pf1e": "workspace:*",
+        "@spheres-wiki/spheres": "workspace:*",
         "@vanilla-extract/css": "^1.21.3",
         "@vanilla-extract/dynamic": "^2.1.5",
         "@vanilla-extract/recipes": "^0.5.7",
@@ -47,6 +49,20 @@
     "packages/core": {
       "name": "@spheres-wiki/core",
       "version": "0.0.0",
+    },
+    "packages/pf1e": {
+      "name": "@spheres-wiki/pf1e",
+      "version": "0.0.0",
+      "dependencies": {
+        "@spheres-wiki/core": "workspace:*",
+      },
+    },
+    "packages/spheres": {
+      "name": "@spheres-wiki/spheres",
+      "version": "0.0.0",
+      "dependencies": {
+        "@spheres-wiki/core": "workspace:*",
+      },
     },
   },
   "overrides": {
@@ -449,6 +465,10 @@
     "@shikijs/vscode-textmate": ["@shikijs/vscode-textmate@10.1.0", "", {}, "sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ=="],
 
     "@spheres-wiki/core": ["@spheres-wiki/core@workspace:packages/core"],
+
+    "@spheres-wiki/pf1e": ["@spheres-wiki/pf1e@workspace:packages/pf1e"],
+
+    "@spheres-wiki/spheres": ["@spheres-wiki/spheres@workspace:packages/spheres"],
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 

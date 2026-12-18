@@ -1,4 +1,3 @@
-import { describe, expect, it } from "vitest";
 import {
   buildFeaturesByLevel,
   computeBAB,
@@ -6,7 +5,8 @@ import {
   formatBAB,
   isPrestigeClass,
   parseClassTable,
-} from "../../src/pf1e/lib/classProgression";
+} from "@spheres-wiki/pf1e/lib/classProgression";
+import { describe, expect, it } from "vitest";
 import {
   computeCasterLevel,
   computeMagicTalents,

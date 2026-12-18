@@ -4,7 +4,7 @@ import {
   lowerEntryTags,
   sortTagsByPriority,
 } from "@spheres-wiki/core/lib/tags";
-import { canonicalSphereId } from "@/spheres/lib/canonicalSphereId";
+import { canonicalSphereId } from "@spheres-wiki/spheres/lib/canonicalSphereId";
 import {
   getCanonicalMagicItemCategory,
   getMagicItemCategoryTagId,

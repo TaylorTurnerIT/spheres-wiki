@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { parse as parseYaml } from "yaml";
 import {
   buildFavoredClassBonusIndex,
   type FcbArticle,
   isFcbArticle,
   parseFcbBody,
-} from "../../src/pf1e/lib/favoredClassBonuses";
+} from "@spheres-wiki/pf1e/lib/favoredClassBonuses";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
 import type {

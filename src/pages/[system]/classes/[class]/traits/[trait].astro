@@ -2,11 +2,11 @@
 import { render } from "astro:content";
 import { getSystemSearchFilter, resolveSystem } from "@spheres-wiki/core/lib/systems";
 import { url } from "@spheres-wiki/core/lib/url";
-import { classFeatureDetailPath } from "@/pf1e/lib/classAttachments";
+import { classFeatureDetailPath } from "@spheres-wiki/pf1e/lib/classAttachments";
 import {
   buildPf1eClassTraitStaticPaths,
   type Pf1eClassTraitPageProps,
-} from "@/pf1e/lib/entryDetailRoutes";
+} from "@spheres-wiki/pf1e/lib/entryDetailRoutes";
 import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
 import { resolveEntryStore } from "@/spheres/entryStore";
 import {

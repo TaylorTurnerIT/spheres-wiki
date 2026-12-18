@@ -1,13 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
-import {
-  type BuilderStore,
-  SAVED_TRADITIONS_STORAGE_KEY,
-  sanitizeSavedTraditionRecord,
-} from "../../src/spheres/castingTraditions/builderHelpers";
 import {
   exportTraditionJson,
   exportTraditionMarkdown,
-} from "../../src/spheres/castingTraditions/export";
+} from "@spheres-wiki/spheres/castingTraditions/export";
 import {
   buildBuilderShareUrl,
   buildTraditionShareUrl,
@@ -18,7 +12,13 @@ import {
   type SharedTraditionPayload,
   sharedTraditionToSavedRecord,
   sharedTraditionToSelection,
-} from "../../src/spheres/castingTraditions/shareLink";
+} from "@spheres-wiki/spheres/castingTraditions/shareLink";
+import { describe, expect, it, vi } from "vitest";
+import {
+  type BuilderStore,
+  SAVED_TRADITIONS_STORAGE_KEY,
+  sanitizeSavedTraditionRecord,
+} from "../../src/spheres/castingTraditions/builderHelpers";
 import {
   buildSharedTraditionModel,
   saveSharedTraditionToStorage,

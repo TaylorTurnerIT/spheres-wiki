@@ -1,17 +1,17 @@
-import { describe, expect, it, vi } from "vitest";
 import {
   buildArchetypeFeatureEntryLists,
   buildArchetypeFeatureMetadata,
   buildClassFeatureLookups,
   formatBaseFeatureName,
   lookupForClass,
-} from "../../src/pf1e/lib/archetypeFeatureMeta";
+} from "@spheres-wiki/pf1e/lib/archetypeFeatureMeta";
 import {
   ACF_ROUTE_SEGMENT,
   acfClassName,
   archetypeFeatureDetailPath,
   classFeatureDetailPath,
-} from "../../src/pf1e/lib/classAttachments";
+} from "@spheres-wiki/pf1e/lib/classAttachments";
+import { describe, expect, it, vi } from "vitest";
 import {
   buildArchetypeFeatureStaticPaths,
   buildClassFeatureStaticPaths,

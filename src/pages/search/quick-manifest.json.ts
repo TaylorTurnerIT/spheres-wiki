@@ -1,8 +1,11 @@
 import {
+  sphereIcons,
+  vectorSphereIcons,
+} from "@spheres-wiki/spheres/lib/sphereIconAssets";
+import {
   buildSearchManifest,
   type ManifestEntry,
 } from "@/spheres/lib/searchManifest";
-import { sphereIcons, vectorSphereIcons } from "@/spheres/lib/sphereIconAssets";
 import { SPHERES_QUICK_MANIFEST_TYPES } from "@/spheres/searchConfig";
 
 const QUICK_MANIFEST_TYPES = SPHERES_QUICK_MANIFEST_TYPES;

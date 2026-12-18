@@ -1,20 +1,20 @@
 import fs from "node:fs";
 import path from "node:path";
-import { Window } from "happy-dom";
-import { describe, expect, it, vi } from "vitest";
-import { parse as parseYaml } from "yaml";
-import type { SwapFeature } from "../../src/pf1e/lib/archetypeSwap";
+import type { SwapFeature } from "@spheres-wiki/pf1e/lib/archetypeSwap";
 import {
   verifyArchetypeSwapDomInvariants,
   verifyArchetypeSwapInvariants,
-} from "../../src/pf1e/lib/archetypeSwapInvariants";
-import { resolveClassAttachments } from "../../src/pf1e/lib/classAttachments";
+} from "@spheres-wiki/pf1e/lib/archetypeSwapInvariants";
+import { resolveClassAttachments } from "@spheres-wiki/pf1e/lib/classAttachments";
 import type {
   Pf1eArchetypeEntry,
   Pf1eArchetypeFeatureEntry,
   Pf1eClassEntry,
   Pf1eClassFeatureEntry,
-} from "../../src/pf1e/types";
+} from "@spheres-wiki/pf1e/types";
+import { Window } from "happy-dom";
+import { describe, expect, it, vi } from "vitest";
+import { parse as parseYaml } from "yaml";
 import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
 import type { AnyEntry, BookMeta } from "../../src/spheres/types";

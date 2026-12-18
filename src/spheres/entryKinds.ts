@@ -3,12 +3,12 @@
 
 import type { EntryKindDescriptor } from "@spheres-wiki/core/contracts/searchRegistry";
 import { url } from "@spheres-wiki/core/lib/url";
-import { SYSTEMS } from "@/config/site";
 import {
   archetypeDetailPath,
   classTraitDetailPath,
-} from "@/pf1e/lib/classAttachments";
-import { getFeatUrl } from "@/pf1e/lib/featCategories";
+} from "@spheres-wiki/pf1e/lib/classAttachments";
+import { getFeatUrl } from "@spheres-wiki/pf1e/lib/featCategories";
+import { SYSTEMS } from "@/config/site";
 import {
   boonDetailPath,
   drawbackDetailPath,

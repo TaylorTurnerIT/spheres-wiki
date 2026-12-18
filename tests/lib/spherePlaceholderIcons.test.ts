@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const spriteSource = readFileSync(
-  path.join(ROOT, "src/spheres/components/SpheresSvgSprite.astro"),
+  path.join(ROOT, "packages/spheres/src/components/SpheresSvgSprite.astro"),
   "utf8",
 );
 const legalSource = readFileSync(
@@ -56,7 +56,10 @@ function extractSymbolBlock(id: string): string {
 describe("Sphere medallion assets and sprite invariants", () => {
   it("provides non-empty WebP raster medallions for all 6 spheres", () => {
     for (const id of MEDALLION_SPHERE_IDS) {
-      const filePath = path.join(ROOT, `src/assets/spheres-icons/${id}.webp`);
+      const filePath = path.join(
+        ROOT,
+        `packages/spheres/src/assets/spheres-icons/${id}.webp`,
+      );
       const iconStat = statSync(filePath);
       expect(iconStat.size).toBeGreaterThan(0);
 
@@ -81,7 +84,9 @@ describe("Sphere medallion assets and sprite invariants", () => {
   });
 
   it("keeps the 6 square medallions on default inset framing in sphereIconAssets.ts", () => {
-    const assetsSource = readComponent("src/spheres/lib/sphereIconAssets.ts");
+    const assetsSource = readComponent(
+      "packages/spheres/src/lib/sphereIconAssets.ts",
+    );
     const fullBleedBlock =
       assetsSource.match(
         /const fullBleedArtwork = new Set\(\[([\s\S]*?)\]\);/,
@@ -128,7 +133,7 @@ describe("Sphere medallion assets and sprite invariants", () => {
 
   it("wires SphereIcon and its sphere-rendering callers to pass system", () => {
     const sphereIconSource = readComponent(
-      "src/spheres/components/SphereIcon.astro",
+      "packages/spheres/src/components/SphereIcon.astro",
     );
     expect(sphereIconSource).toContain("system?: string;");
     expect(sphereIconSource).toMatch(
@@ -137,9 +142,9 @@ describe("Sphere medallion assets and sprite invariants", () => {
 
     for (const relPath of [
       "src/spheres/components/RefCard.astro",
-      "src/spheres/components/SphereBadge.astro",
-      "src/spheres/components/SpherePageShell.astro",
-      "src/spheres/components/SphereRelatedSections.astro",
+      "packages/spheres/src/components/SphereBadge.astro",
+      "packages/spheres/src/components/SpherePageShell.astro",
+      "packages/spheres/src/components/SphereRelatedSections.astro",
     ]) {
       const source = readComponent(relPath);
       expect(source).toMatch(/<SphereIcon\b[^>]*\bsystem=\{system!?\}/);

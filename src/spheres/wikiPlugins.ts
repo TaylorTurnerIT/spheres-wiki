@@ -1,7 +1,7 @@
 import { composeWikiPlugins } from "@spheres-wiki/core/content/pluginRegistry";
 import { createCorePlugin } from "@spheres-wiki/core/plugins/corePlugin";
+import { createPf1ePlugin } from "@spheres-wiki/pf1e/plugins/pf1ePlugin";
 import { SYSTEMS } from "@/config/site";
-import { createPf1ePlugin } from "@/pf1e/plugins/pf1ePlugin";
 import { createSpheresPlugin } from "@/spheres/plugins/spheresPlugin";
 
 /**

@@ -1,15 +1,7 @@
 ---
-export interface TocItem {
-  id: string;
-  label: string;
-  meta?: string;
-  sub?: Array<{ id: string; label: string }>;
-}
+import type { TocGroup, TocItem } from "../types";
 
-export interface TocGroup {
-  label: string;
-  categories: TocItem[];
-}
+export type { TocGroup, TocItem };
 
 interface Props {
   overview: TocItem;

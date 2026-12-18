@@ -14,9 +14,9 @@
 @import "@spheres-wiki/core/styles/components/store.css";
 @import "@spheres-wiki/core/styles/components/toc.css";
 @import "@spheres-wiki/core/styles/components/system-index.css";
-@import "./components/spheres-system-index.css";
+@import "@spheres-wiki/spheres/styles/components/spheres-system-index.css";
 @import "./components/edition-switcher.css";
-@import "./components/sphere-page.css";
+@import "@spheres-wiki/spheres/styles/components/sphere-page.css";
 @import "@spheres-wiki/core/styles/tomSelect.css";
 @import "@spheres-wiki/core/styles/overrides.css";
 @import "./overrides.css";

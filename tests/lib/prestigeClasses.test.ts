@@ -18,7 +18,7 @@ describe("Prestige classes browsing (#92)", () => {
     const shell = readSrc(
       "packages/core/src/components/BrowseCatalogShell.astro",
     );
-    const browse = readSrc("src/pf1e/lib/prestigeBrowse.ts");
+    const browse = readSrc("packages/pf1e/src/lib/prestigeBrowse.ts");
     expect(browse).toContain("isPrestigeClass");
     expect(browse).toContain("wikiSiteConfig");
     expect(page).toContain("<BrowseCatalogShell");

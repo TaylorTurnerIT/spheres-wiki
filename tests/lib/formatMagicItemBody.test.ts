@@ -1,5 +1,5 @@
+import { formatMagicItemBody } from "@spheres-wiki/pf1e/lib/formatMagicItemBody";
 import { describe, expect, it } from "vitest";
-import { formatMagicItemBody } from "../../src/pf1e/lib/formatMagicItemBody";
 
 describe("formatMagicItemBody", () => {
   it("keeps consecutive stat lines stacked with hard breaks and promotes Description / Construction Requirements", () => {

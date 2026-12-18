@@ -10,30 +10,30 @@ import type {
 import { DEFAULT_ENTRY_POLICY } from "@spheres-wiki/core/contracts/entryPolicy";
 import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
 import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
-import { describe, expect, it } from "vitest";
-import { exportTraditionMarkdown } from "@/spheres/castingTraditions/export";
-import type { TraditionRulesConfig } from "@/spheres/castingTraditions/rules";
-import { buildTraditionShareUrl } from "@/spheres/castingTraditions/shareLink";
+import { exportTraditionMarkdown } from "@spheres-wiki/spheres/castingTraditions/export";
+import type { TraditionRulesConfig } from "@spheres-wiki/spheres/castingTraditions/rules";
+import { buildTraditionShareUrl } from "@spheres-wiki/spheres/castingTraditions/shareLink";
 import {
   buildCamDisabledTooltip,
   buildTraditionSummaryRows,
   parseTraditionRulesConfig,
-} from "@/spheres/castingTraditions/traditionBuilderClient";
+} from "@spheres-wiki/spheres/castingTraditions/traditionBuilderClient";
 import {
   assembleSphereOverview,
   buildRenderedSphereDrawbacksCore,
   buildSphereStaticPaths,
   buildSphereToc,
-} from "@/spheres/lib/spherePageRoutes";
+} from "@spheres-wiki/spheres/lib/spherePageRoutes";
 import type {
   SphereEntryLike,
   SphereFeatLike,
   TalentEntryLike,
-} from "@/spheres/lib/sphereTypes";
+} from "@spheres-wiki/spheres/lib/sphereTypes";
 import {
   buildTalentStaticPaths,
   resolveTalentRouteSpheres,
-} from "@/spheres/lib/talentPageRoutes";
+} from "@spheres-wiki/spheres/lib/talentPageRoutes";
+import { describe, expect, it } from "vitest";
 
 function makeStore(input: {
   books?: CoreBookMeta[];
@@ -648,20 +648,26 @@ describe("TraditionBuilder parameterization & ruleset isolation", () => {
     ).toBe("https://5e.spheres.wiki/casting-traditions/share/#v1.abc");
   });
 
-  it("keeps extracted Spheres route shells and TraditionBuilder free of @/pf1e/ and @/config/ imports", () => {
+  it("keeps extracted Spheres route shells and TraditionBuilder free of @/pf1e/, @spheres-wiki/pf1e, @/spheres/, and @/config/ imports", () => {
     const portableFiles = [
-      "src/spheres/lib/sphereMarkers.ts",
-      "src/spheres/lib/spherePageRoutes.ts",
-      "src/spheres/lib/talentPageRoutes.ts",
-      "src/spheres/components/SpherePageShell.astro",
-      "src/spheres/castingTraditions/builderCoreHelpers.ts",
-      "src/spheres/castingTraditions/TraditionBuilder.astro",
-      "src/spheres/castingTraditions/traditionBuilderClient.ts",
+      "packages/spheres/src/lib/sphereMarkers.ts",
+      "packages/spheres/src/lib/spherePageRoutes.ts",
+      "packages/spheres/src/lib/talentPageRoutes.ts",
+      "packages/spheres/src/components/SpherePageShell.astro",
+      "packages/spheres/src/castingTraditions/builderCoreHelpers.ts",
+      "packages/spheres/src/castingTraditions/TraditionBuilder.astro",
+      "packages/spheres/src/castingTraditions/traditionBuilderClient.ts",
     ];
     for (const rel of portableFiles) {
       const src = readFileSync(path.resolve(process.cwd(), rel), "utf8");
       expect(src, `${rel} must not import @/pf1e/`).not.toMatch(
         /from\s+["']@\/pf1e\//,
+      );
+      expect(src, `${rel} must not import @spheres-wiki/pf1e`).not.toMatch(
+        /from\s+["']@spheres-wiki\/pf1e/,
+      );
+      expect(src, `${rel} must not import @/spheres/`).not.toMatch(
+        /from\s+["']@\/spheres\//,
       );
       expect(src, `${rel} must not import @/config/`).not.toMatch(
         /from\s+["']@\/config\//,

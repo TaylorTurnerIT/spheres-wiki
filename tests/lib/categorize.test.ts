@@ -1,5 +1,5 @@
+import { buildSections } from "@spheres-wiki/spheres/lib/categorize";
 import { describe, expect, it } from "vitest";
-import { buildSections } from "../../src/spheres/lib/categorize";
 import type {
   FeatEntry,
   SphereEntry,

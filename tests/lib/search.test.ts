@@ -58,7 +58,7 @@ describe("Search Weight Verification", () => {
     const sphereShell = fs.readFileSync(
       path.resolve(
         __dirname,
-        "../../src/spheres/components/SpherePageShell.astro",
+        "../../packages/spheres/src/components/SpherePageShell.astro",
       ),
       "utf8",
     );
@@ -79,7 +79,7 @@ describe("Search Weight Verification", () => {
       fs.readFileSync(
         path.resolve(
           __dirname,
-          "../../src/pf1e/components/ClassDetailContent.astro",
+          "../../packages/pf1e/src/components/ClassDetailContent.astro",
         ),
         "utf8",
       ),

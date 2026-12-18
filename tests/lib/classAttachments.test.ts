@@ -1,15 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { parse as parseYaml } from "yaml";
-import { findArchetypeConflict } from "../../src/pf1e/lib/archetypeSwap";
+import { findArchetypeConflict } from "@spheres-wiki/pf1e/lib/archetypeSwap";
 import {
   archetypeDetailPath,
   buildClassArchetypeLists,
   type ClassAttachmentSources,
   classTraitDetailPath,
   resolveClassAttachments,
-} from "../../src/pf1e/lib/classAttachments";
+} from "@spheres-wiki/pf1e/lib/classAttachments";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
 import { spheresEntryPolicy } from "../../src/spheres/entryPolicy";
 import { buildSpheresEntryStore } from "../../src/spheres/entryStore";
 import { normalizeEntryData } from "../../src/spheres/lib/entryNormalization";
@@ -2135,12 +2135,12 @@ describe("resolveClassAttachments real-content integration (SPEC V67)", () => {
     const classDetailSrc = fs.readFileSync(
       path.resolve(
         process.cwd(),
-        "src/pf1e/components/ClassDetailContent.astro",
+        "packages/pf1e/src/components/ClassDetailContent.astro",
       ),
       "utf8",
     );
     const classRoutesSrc = fs.readFileSync(
-      path.resolve(process.cwd(), "src/pf1e/lib/classPageRoutes.ts"),
+      path.resolve(process.cwd(), "packages/pf1e/src/lib/classPageRoutes.ts"),
       "utf8",
     );
     expect(classPageSrc).toContain("<ClassDetailContent");

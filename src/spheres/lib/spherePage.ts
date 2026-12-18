@@ -5,20 +5,10 @@ import {
   systemIdKey,
 } from "@spheres-wiki/core/lib/systems";
 import { url } from "@spheres-wiki/core/lib/url";
-import { SYSTEMS } from "@/config/site";
-import { archetypeDetailPath } from "@/pf1e/lib/classAttachments";
-import { getFeatUrl } from "@/pf1e/lib/featCategories";
-import { drawbackDetailPath } from "@/spheres/castingTraditions/routes";
-import { spheresEntryPolicy } from "@/spheres/entryPolicy";
-import { canonicalSphereId } from "@/spheres/lib/canonicalSphereId";
-import type { SectionResult } from "@/spheres/lib/categorize";
-import {
-  classifyEntryProvenance,
-  compactProvenance,
-  resolveEffectivePowerEdition,
-} from "@/spheres/lib/contentPreferences";
-import { supersededEntryKey } from "@/spheres/lib/editionCounterparts";
-import { canonicalClassId } from "@/spheres/lib/entryIdentity";
+import { archetypeDetailPath } from "@spheres-wiki/pf1e/lib/classAttachments";
+import { getFeatUrl } from "@spheres-wiki/pf1e/lib/featCategories";
+import { canonicalSphereId } from "@spheres-wiki/spheres/lib/canonicalSphereId";
+import type { SectionResult } from "@spheres-wiki/spheres/lib/categorize";
 import {
   type AssociatedArchetypeLink,
   buildRenderedSphereSectionsCore,
@@ -28,7 +18,17 @@ import {
   type DualSphereGroup,
   type RenderedSphereDrawback,
   type SphereFilterFacets,
-} from "@/spheres/lib/sphereCatalog";
+} from "@spheres-wiki/spheres/lib/sphereCatalog";
+import { SYSTEMS } from "@/config/site";
+import { drawbackDetailPath } from "@/spheres/castingTraditions/routes";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
+import {
+  classifyEntryProvenance,
+  compactProvenance,
+  resolveEffectivePowerEdition,
+} from "@/spheres/lib/contentPreferences";
+import { supersededEntryKey } from "@/spheres/lib/editionCounterparts";
+import { canonicalClassId } from "@/spheres/lib/entryIdentity";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
 import type {
   ArchetypeEntry,

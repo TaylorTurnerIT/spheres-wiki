@@ -1,4 +1,4 @@
-// Spheres Wiki domain entry types composing @spheres-wiki/core + @spheres-wiki/pf1e.
+// Spheres Wiki domain entry types composing @spheres-wiki/core + @spheres-wiki/pf1e + @spheres-wiki/spheres.
 import type { CoreBookMeta } from "@spheres-wiki/core/contracts/entryPlugin";
 import type {
   Pf1eArchetypeEntry,
@@ -8,7 +8,16 @@ import type {
   Pf1eClassTraitEntry,
   Pf1eFeatEntry,
   Pf1eMagicItemEntry,
-} from "@/pf1e/types";
+} from "@spheres-wiki/pf1e/types";
+import type {
+  EntryRef,
+  BoonEntry as SpheresBoonEntry,
+  DrawbackEntry as SpheresDrawbackEntry,
+  TraditionEntry as SpheresTraditionEntry,
+  TraditionPredicate,
+} from "@spheres-wiki/spheres/castingTraditions/types";
+
+export type { EntryRef, TraditionPredicate };
 
 export type PowerEdition = "polished" | "ultimate" | "original";
 
@@ -33,84 +42,6 @@ type SectionDefinition = {
   categories?: TalentCategory[];
 };
 
-export type AbilityScore = "str" | "dex" | "con" | "int" | "wis" | "cha";
-
-export type EntryRef = {
-  id: string;
-  label?: string;
-  kind?: "drawback" | "sphere-drawback" | "boon" | "feat" | "talent";
-  count?: number;
-  option?: string;
-  sphere?: string;
-  sourceBook?: string;
-};
-
-export type TraditionPredicate =
-  | { drawback: string }
-  | { boon: string }
-  | { choice: string }
-  | { not: TraditionPredicate }
-  | { all: TraditionPredicate[] }
-  | { any: TraditionPredicate[] };
-
-export type TraditionRule =
-  | {
-      op: "allow-cam";
-      ability: AbilityScore;
-      mode: "always" | "if-higher-than-base";
-      when?: TraditionPredicate;
-    }
-  | {
-      op: "set-cam";
-      abilities: AbilityScore[];
-      mode: "fixed" | "choose-one" | "highest";
-      when?: TraditionPredicate;
-    }
-  | { op: "add-drawback-value"; value: number; when?: TraditionPredicate }
-  | {
-      op: "add-bonus-spell-points";
-      formula: string;
-      when?: TraditionPredicate;
-    }
-  | {
-      op: "grant-talent";
-      sphere?: string;
-      talent?: string;
-      selector?: string;
-      when?: TraditionPredicate;
-    }
-  | {
-      op: "grant-feat";
-      feat?: string;
-      selector?: string;
-      when?: TraditionPredicate;
-    }
-  | { op: "require-choice"; choice: string; when?: TraditionPredicate }
-  | { op: "export-note"; text: string; when?: TraditionPredicate };
-
-export type TraditionChoiceOption = {
-  id: string;
-  label: string;
-  grants?: EntryRef[];
-  addsDrawbackValue?: number;
-  requires?: TraditionPredicate;
-};
-
-export type TraditionChoice = {
-  id: string;
-  label: string;
-  selector?: "drawback" | "sphere-drawback" | "boon" | "feat" | "talent";
-  min?: number;
-  max?: number;
-  options: TraditionChoiceOption[];
-};
-
-type RepeatRule = {
-  min?: number;
-  max?: number;
-  valueMode?: "flat" | "per-selection" | "scaling";
-};
-
 type BaseEntry = {
   id: string;
   canonicalId?: string;
@@ -122,53 +53,9 @@ type BaseEntry = {
   summary?: string;
 };
 
-export type DrawbackEntry = BaseEntry & {
-  type: "drawback";
-  system: string;
-  drawbackKind: "general" | "sphere" | "dual-sphere";
-  drawbackValue: number;
-  sphere?: string;
-  canonicalSphere?: string;
-  spheres?: string[];
-  grants?: EntryRef[];
-  buyoff?: "talent" | "feat" | "none" | "custom";
-  repeat?: RepeatRule;
-  choices?: TraditionChoice[];
-  requires?: TraditionPredicate;
-  incompatible?: string[];
-  rules?: TraditionRule[];
-};
-
-export type BoonEntry = BaseEntry & {
-  type: "boon";
-  system: string;
-  boonCost: number;
-  repeat?: RepeatRule;
-  choices?: TraditionChoice[];
-  requires?: TraditionPredicate;
-  incompatible?: string[];
-  rules?: TraditionRule[];
-};
-
-export type TraditionEntry = BaseEntry & {
-  type: "tradition";
-  system: string;
-  traditionKind: "standard" | "custom" | "card" | "variant";
-  magicType?: "arcane" | "divine" | "psychic" | "other" | "none" | "custom";
-  cam: {
-    mode: "fixed" | "choose-one" | "highest";
-    abilities: AbilityScore[];
-  };
-  drawbacks: EntryRef[];
-  sphereDrawbacks?: EntryRef[];
-  boons: EntryRef[];
-  choices?: TraditionChoice[];
-  choiceSelections?: Record<string, string[]>;
-  classes?: string[];
-  parentTradition?: string;
-  notes?: string[];
-  rules?: TraditionRule[];
-};
+export type DrawbackEntry = WithPowerEdition<SpheresDrawbackEntry>;
+export type BoonEntry = WithPowerEdition<SpheresBoonEntry>;
+export type TraditionEntry = WithPowerEdition<SpheresTraditionEntry>;
 
 export type SphereEntry = BaseEntry & {
   type: "sphere";

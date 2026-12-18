@@ -1,6 +1,6 @@
 import { systemIdKey } from "@spheres-wiki/core/lib/systems";
+import { getCanonicalFeatCategory } from "@spheres-wiki/pf1e/lib/featCategories";
 import { SYSTEMS, type SystemConfig } from "@/config/site";
-import { getCanonicalFeatCategory } from "@/pf1e/lib/featCategories";
 import { getArticleHref } from "@/spheres/lib/articleRoutes";
 import {
   classifyChildCardProvenance,

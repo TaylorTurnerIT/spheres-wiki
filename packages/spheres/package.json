@@ -1,0 +1,26 @@
+{
+  "name": "@spheres-wiki/spheres",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.css.ts",
+    "**/*Client.ts"
+  ],
+  "exports": {
+    "./assets/spheres-icons/*.webp": "./src/assets/spheres-icons/*.webp",
+    "./astro/*.ts": "./src/astro/*.ts",
+    "./astro/*": "./src/astro/*.ts",
+    "./castingTraditions/*.astro": "./src/castingTraditions/*.astro",
+    "./castingTraditions/*.ts": "./src/castingTraditions/*.ts",
+    "./castingTraditions/*": "./src/castingTraditions/*.ts",
+    "./components/*.astro": "./src/components/*.astro",
+    "./lib/*.ts": "./src/lib/*.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./styles/components/*.css": "./src/styles/components/*.css"
+  },
+  "dependencies": {
+    "@spheres-wiki/core": "workspace:*"
+  }
+}
