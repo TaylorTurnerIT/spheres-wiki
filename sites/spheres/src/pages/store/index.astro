@@ -57,7 +57,7 @@ const publisherGroups = groupByPublisher(storeBooks);
   <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Store" }]} />
   <h1 class="sr-only">Store</h1>
 
-  <StoreBar coreBooks={featuredCoreBooks} showHeader={false}>
+  <StoreBar coreBooks={featuredCoreBooks} showHeader={false} eagerCoreBooks>
     <SectionHeading slot="core-heading" level="eyebrow" label="Core Books" size="md" />
   </StoreBar>
 
@@ -99,6 +99,8 @@ const publisherGroups = groupByPublisher(storeBooks);
 
     .store-publisher-group {
       margin-top: 15px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 340px;
     }
 
     .store-publisher-group [id^="publisher-"] {

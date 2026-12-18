@@ -1,3 +1,4 @@
+import { stripHtml } from "./builderCoreHelpers";
 import {
   bonusSpellPointFormula,
   buildTraditionState,
@@ -11,6 +12,15 @@ type EntryWithBody = {
   ref: { count?: number; option?: string };
 };
 
+function resolveEntryPlainText(entry: {
+  bodyPlain?: string;
+  bodyHtml?: string;
+}): string {
+  if (entry.bodyPlain) return entry.bodyPlain;
+  if (entry.bodyHtml) return stripHtml(entry.bodyHtml);
+  return "";
+}
+
 function appendDetailSection(
   lines: string[],
   heading: string,
@@ -19,7 +29,7 @@ function appendDetailSection(
   if (items.length === 0) return;
   lines.push(`\n## ${heading}`);
   for (const { entry } of items) {
-    const body = (entry as any).bodyPlain ?? "";
+    const body = resolveEntryPlainText(entry as any);
     if (!body) continue;
     lines.push(`\n> ### ${entry.name}`);
     lines.push(
@@ -112,7 +122,7 @@ export function exportTraditionJson(
         count: ref.count ?? 1,
         option: ref.option,
         bodyHtml: (entry as any).bodyHtml ?? "",
-        bodyPlain: (entry as any).bodyPlain ?? "",
+        bodyPlain: resolveEntryPlainText(entry as any),
       })),
       sphereDrawbacks: state.sphereDrawbacks.map(({ ref, entry }) => ({
         id: entry.id,
@@ -121,7 +131,7 @@ export function exportTraditionJson(
         count: ref.count ?? 1,
         option: ref.option,
         bodyHtml: (entry as any).bodyHtml ?? "",
-        bodyPlain: (entry as any).bodyPlain ?? "",
+        bodyPlain: resolveEntryPlainText(entry as any),
       })),
       boons: state.boons.map(({ ref, entry }) => ({
         id: entry.id,
@@ -129,7 +139,7 @@ export function exportTraditionJson(
         count: ref.count ?? 1,
         option: ref.option,
         bodyHtml: (entry as any).bodyHtml ?? "",
-        bodyPlain: (entry as any).bodyPlain ?? "",
+        bodyPlain: resolveEntryPlainText(entry as any),
       })),
       choices: selection.choices,
     },

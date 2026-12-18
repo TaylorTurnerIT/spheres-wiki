@@ -149,6 +149,9 @@ describe("serializeDrawback / serializeBoon / serializeTradition", () => {
     expect(clientSingle.provenance).toBe(
       "pub:drop-dead-studios edition:original",
     );
+    expect(clientSingle.snippet).toBe("Original body");
+    expect(clientSingle.bodyHtml).toBeUndefined();
+    expect(clientSingle.bodyPlain).toBeUndefined();
     expect(clientDual.spheres).toEqual(["alteration", "technomancy"]);
 
     const grouped = groupBySphere([clientSingle, clientDual]);

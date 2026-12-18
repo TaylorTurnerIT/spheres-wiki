@@ -5,17 +5,20 @@ import { getClientEntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
 import { escapeHtml } from "@spheres-wiki/core/lib/html";
 import {
   addDrawbackIdToSelection,
+  type BuilderBodiesPayload,
   type BuilderStore,
   type ClientDrawback,
   collectRequiredIds,
   filterByText,
   formatIncompatibleName,
   groupBySphere,
+  hydrateBuilderStoreBodies,
   isSafeFix,
   loadSavedTraditionsFromStorage,
   parseValidCam,
   prerequisiteExcerpt,
   pruneSelectionForStore,
+  resolveEntrySnippet,
   SAVED_TRADITIONS_SCHEMA_VERSION,
   type SavedTraditionRecord,
   type SelectedIds,
@@ -85,6 +88,9 @@ interface BuilderCtx {
   rulesConfig?: TraditionRulesConfig;
   storeFilter: BuilderStoreFilter;
   sharePath: string;
+  bodiesUrl: string | undefined;
+  bodiesLoaded: boolean;
+  bodiesRequest: Promise<void> | null;
   rawStore: BuilderStore;
   store: BuilderStore;
   prefsSig: string;
@@ -571,6 +577,23 @@ function renderDiagnosticsPanel(
     });
 }
 
+function ensureBuilderBodies(ctx: BuilderCtx): Promise<void> {
+  if (ctx.bodiesLoaded || !ctx.bodiesUrl) return Promise.resolve();
+  if (ctx.bodiesRequest) return ctx.bodiesRequest;
+  ctx.bodiesRequest = fetchBuilderBodies(ctx.bodiesUrl)
+    .then((bodies) => {
+      if (ctx.signal.aborted) return;
+      hydrateBuilderStoreBodies(ctx.rawStore, bodies);
+      hydrateBuilderStoreBodies(ctx.store, bodies);
+      ctx.bodiesLoaded = true;
+      updateExportOutput(ctx, getSelection(ctx.state));
+    })
+    .catch(() => {
+      ctx.bodiesRequest = null;
+    });
+  return ctx.bodiesRequest;
+}
+
 function updateExportOutput(
   ctx: BuilderCtx,
   selection: TraditionSelection,
@@ -579,6 +602,11 @@ function updateExportOutput(
     "tb-export-output",
   ) as HTMLTextAreaElement | null;
   if (!output) return;
+  const needsBodies =
+    ctx.state.exportMode === "json" || ctx.state.detailedExport;
+  if (needsBodies && !ctx.bodiesLoaded && ctx.bodiesUrl) {
+    void ensureBuilderBodies(ctx);
+  }
   const data = toTraditionData(ctx.store);
   output.value =
     ctx.state.exportMode === "md"
@@ -655,7 +683,7 @@ function renderGeneralDrawbacks(ctx: BuilderCtx): void {
         const checked = ctx.state.drawbacks.includes(d.id) ? "checked" : "";
         const safeId = escapeHtml(d.id);
         const safeName = escapeHtml(d.name);
-        return `<div class="builder-check-item" title="${escapeHtml(d.bodyPlain.slice(0, 200))}">
+        return `<div class="builder-check-item" title="${escapeHtml(resolveEntrySnippet(d))}">
             <label class="builder-check-label">
               <input type="checkbox" data-drawback="${safeId}" ${checked} />
               <span class="bcl-name">${safeName}</span>
@@ -704,7 +732,7 @@ function renderSphereDrawbacks(ctx: BuilderCtx): void {
           : "";
         const safeId = escapeHtml(d.id);
         const safeName = escapeHtml(d.name);
-        html += `<div class="builder-check-item" title="${escapeHtml(d.bodyPlain.slice(0, 200))}">
+        html += `<div class="builder-check-item" title="${escapeHtml(resolveEntrySnippet(d))}">
             <label class="builder-check-label">
               <input type="checkbox" data-sphere-drawback="${safeId}" ${checked} />
               <span class="bcl-name">${safeName}</span>
@@ -743,7 +771,7 @@ function renderBoons(ctx: BuilderCtx): void {
         const safeId = escapeHtml(b.id);
         const safeName = escapeHtml(b.name);
         const slotLabel = `${escapeHtml(b.boonCost)} slot${b.boonCost !== 1 ? "s" : ""}`;
-        return `<div class="builder-check-item" title="${escapeHtml(b.bodyPlain.slice(0, 200))}">
+        return `<div class="builder-check-item" title="${escapeHtml(resolveEntrySnippet(b))}">
             <label class="builder-check-label">
               <input type="checkbox" data-boon="${safeId}" ${checked} />
               <span class="bcl-name">${safeName}</span>
@@ -1153,6 +1181,16 @@ function exportBackupCatalog(): void {
   URL.revokeObjectURL(blobUrl);
 }
 
+async function fetchBuilderBodies(
+  bodiesUrl: string,
+): Promise<BuilderBodiesPayload> {
+  const response = await fetch(bodiesUrl);
+  if (!response.ok) {
+    throw new Error(`Builder bodies request failed: ${response.status}`);
+  }
+  return (await response.json()) as BuilderBodiesPayload;
+}
+
 async function fetchBuilderStore(
   dataUrl: string | undefined,
 ): Promise<BuilderStore> {
@@ -1496,12 +1534,18 @@ async function initTraditionBuilder(
   const rawStore = await fetchBuilderStore(builder.dataset.builderDataSrc);
   if (signal.aborted) return null;
 
+  const hasInlineBodies =
+    rawStore.drawbacks.some((d) => Boolean(d.bodyHtml || d.bodyPlain)) ||
+    rawStore.boons.some((b) => Boolean(b.bodyHtml || b.bodyPlain));
   const ctx: BuilderCtx = {
     root: builder,
     signal,
     rulesConfig,
     storeFilter,
     sharePath: builder.dataset.sharePath ?? DEFAULT_SHARE_PATH,
+    bodiesUrl: builder.dataset.builderBodiesSrc,
+    bodiesLoaded: hasInlineBodies || !builder.dataset.builderBodiesSrc,
+    bodiesRequest: null,
     rawStore,
     store: storeFilter.filterStore(rawStore),
     prefsSig: storeFilter.getSignature(),

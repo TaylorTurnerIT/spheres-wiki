@@ -1,6 +1,5 @@
 ---
 import { getEntry, render } from "astro:content";
-import EntryCardList from "@spheres-wiki/core/components/EntryCardList.astro";
 import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro";
 import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
 import { url } from "@spheres-wiki/core/lib/url";
@@ -31,7 +30,6 @@ const article = entry.data as ArticleEntry;
 const {
   book,
   bookMetaMap,
-  tagMap,
   allPowerDrawbacks,
   allPowerBoons,
   allPowerTraditions,
@@ -174,57 +172,11 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     ]}
     deferredAnchorTabs={deferredAnchorTabs}
   >
-    <!-- Standard Traditions -->
-    <div slot="standard">
-      <EntryCardList
-        items={standardTraditionCards}
-        emptyMessage="No standard traditions defined yet."
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
-    <!-- Custom Traditions -->
-    <div slot="custom">
-      <EntryCardList
-        items={customTraditionCards}
-        emptyMessage="No custom traditions defined yet."
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
-    <!-- General Drawbacks -->
-    <div slot="general-drawbacks">
-      <EntryCardList
-        items={generalDrawbackCards}
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
-    <!-- Sphere Drawbacks -->
-    <div slot="sphere-drawbacks">
-      <EntryCardList
-        sections={sphereDrawbackSections}
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
-    <!-- Boons -->
-    <div slot="boons">
-      <EntryCardList
-        items={boonCards}
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
     <!-- Builder -->
     <TraditionBuilder
       slot="builder"
       builderDataSrc={url("/power/casting-traditions/builder-data.json")}
+      builderBodiesSrc={url("/power/casting-traditions/builder-bodies.json")}
       baseUrl={url("/")}
       manualInit
     />

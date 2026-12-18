@@ -93,6 +93,18 @@
     display: block;
     padding: 1px 0 1px calc((var(--toc-depth, 1) - 1) * 10px);
   }
+  .toc-sub-list a.toc-d0 {
+    --toc-depth: 0;
+  }
+  .toc-sub-list a.toc-d1 {
+    --toc-depth: 1;
+  }
+  .toc-sub-list a.toc-d2 {
+    --toc-depth: 2;
+  }
+  .toc-sub-list a.toc-d3 {
+    --toc-depth: 3;
+  }
   .toc-sub-list a:hover {
     color: var(--clr-active);
   }

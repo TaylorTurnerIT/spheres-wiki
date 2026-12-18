@@ -3,8 +3,7 @@ import ArticleTOC from './ArticleTOC.astro';
 import EntryCardList from './EntryCardList.astro';
 import MobileToc from './MobileToc.astro';
 import type { CoreBookMeta, CoreTagEntry } from '../contracts/entryPlugin';
-import { buildTocTree, type RenderedHeading } from '../lib/articleToc';
-import type { TocNode } from '../lib/articleToc';
+import { buildTocTree, type RenderedHeading, type TocNode, toMobileTocItems } from '../lib/articleToc';
 
 type TabCardItem = {
   id: string;
@@ -105,37 +104,46 @@ function collectTocIds(items: TocNode[]): string[] {
   return items.flatMap((item) => [item.id, ...collectTocIds(item.children)]);
 }
 
-function flattenTocChildren(nodes: TocNode[]): Array<{ id: string; label: string }> {
-  return nodes.flatMap((node) => [
-    { id: node.id, label: node.label },
-    ...flattenTocChildren(node.children),
-  ]);
+function isExternallyDeferred(
+  slug: string,
+  initial: string,
+  defer: boolean,
+  base: string | undefined,
+  allowed: string[] | undefined,
+): boolean {
+  return Boolean(
+    defer &&
+      base &&
+      slug !== initial &&
+      (allowed ? allowed.includes(slug) : true),
+  );
 }
 
-function toMobileTocItems(items: TocNode[]) {
-  return items.map((item) => ({
-    id: item.id,
-    label: item.label,
-    children: flattenTocChildren(item.children),
-  }));
-}
-
-// Pre-render all tabs: pre-rendered/callback entries plus optional same-named slots.
+// Pre-render tabs; skip slot rendering for tabs whose HTML + TOC ship in lazy fragments.
 const renderedTabs = await Promise.all(
   tabs.map(async (tab) => {
+    const externalDefer = isExternallyDeferred(
+      tab.slug,
+      initialTab,
+      deferInactive,
+      deferredContentBase,
+      deferredTabs,
+    );
     let Content = tab.Content ?? null;
     let headings: RenderedHeading[] = [...(tab.headings ?? [])];
+    let articleHeadings: RenderedHeading[] = [];
     let slotHtml: string | null = null;
 
     if (!Content && tab.articleId && tab.collection && renderTabEntry) {
       const rendered = await renderTabEntry(tab.collection, tab.articleId);
       if (rendered) {
         Content = rendered.Content;
+        articleHeadings = rendered.headings;
         headings = [...headings, ...rendered.headings];
       }
     }
 
-    if (Astro.slots.has(tab.slug)) {
+    if (!externalDefer && Astro.slots.has(tab.slug)) {
       slotHtml = await Astro.slots.render(tab.slug);
       if (tab.showToc) {
         headings = [...headings, ...extractHeadingsFromHtml(slotHtml)];
@@ -151,13 +159,37 @@ const renderedTabs = await Promise.all(
 
     const tocItems = (tab.showToc || tab.items) ? buildTocTree(headings) : [];
 
-    return { slug: tab.slug, Content, tocItems, slotHtml };
+    return {
+      slug: tab.slug,
+      externalDefer,
+      Content,
+      tocItems,
+      articleHeadingIds: articleHeadings.map((h) => h.slug),
+      slotHtml,
+    };
   })
 );
 const initialTabTocItems =
   renderedTabs.find((rendered) => rendered.slug === initialTab)?.tocItems ?? [];
 const initialTabTocIds = new Set(collectTocIds(initialTabTocItems));
 const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
+const deferredAnchorsMap: Record<string, string[]> = {};
+for (const rendered of renderedTabs) {
+  if (!rendered.externalDefer) continue;
+  const ids = Array.from(
+    new Set([
+      ...collectTocIds(rendered.tocItems),
+      ...(deferredAnchorTabs?.[rendered.slug] ?? []),
+    ]),
+  ).filter((anchorId) => !initialTabTocIds.has(anchorId));
+  if (ids.length > 0) {
+    deferredAnchorsMap[rendered.slug] = ids;
+  }
+}
+const deferredAnchorsJson =
+  Object.keys(deferredAnchorsMap).length > 0
+    ? JSON.stringify(deferredAnchorsMap).replace(/</g, "\\u003c")
+    : null;
 ---
 
 <!-- fallow-ignore-next-line complexity -- multi-tab panel, TOC template, and mobile drawer template -->
@@ -192,6 +224,15 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
     />
   )}
 
+  {deferredAnchorsJson && (
+    <script
+      is:inline
+      type="application/json"
+      data-deferred-anchors
+      set:html={deferredAnchorsJson}
+    />
+  )}
+
   <div class="tab-panels">
     {tabs.map((tab) => {
       const rendered = renderedTabs.find(r => r.slug === tab.slug);
@@ -204,10 +245,12 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
       const deferredContentUrl = deferredContentBase
         ? `${deferredContentBase}/${tab.slug}/`
         : undefined;
-      const deferredAnchorIds = Array.from(new Set([
-        ...collectTocIds(tocItems),
-        ...(deferredAnchorTabs?.[tab.slug] ?? []),
-      ])).filter((anchorId) => !initialTabTocIds.has(anchorId));
+      const isExternalDefer = Boolean(shouldDefer && deferredContentUrl);
+      const staticHeadingAnchors = isExternalDefer
+        ? (rendered?.articleHeadingIds ?? []).filter(
+            (anchorId) => !initialTabTocIds.has(anchorId),
+          )
+        : [];
 
       return (
         <div
@@ -220,11 +263,13 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
           data-tab-builder={tab.builder ? "true" : undefined}
           data-system={tab.system}
         >
-          {/* TOC template for sidebar injection */}
-          <template data-toc-template={tab.slug}>
-             {tocItems.length > 0 && <ArticleTOC items={tocItems} system={tab.system ?? system} />}
-          </template>
-          {hasAnyToc && (
+          {/* TOC templates stay inline for immediate tabs; external deferred tabs ship their TOC inside the lazy fragment. */}
+          {!isExternalDefer && (
+            <template data-toc-template={tab.slug}>
+               {tocItems.length > 0 && <ArticleTOC items={tocItems} system={tab.system ?? system} />}
+            </template>
+          )}
+          {!isExternalDefer && hasAnyToc && (
             <template data-mobile-toc-template={tab.slug}>
               {toMobileTocItems(tocItems).map((item) => (
                 <div>
@@ -268,13 +313,12 @@ const hasAnyToc = renderedTabs.some((rendered) => rendered.tocItems.length > 0);
             />
           )}
           {/* fallow-ignore-next-line complexity */}
-          {shouldDefer && deferredContentUrl ? (
+          {isExternalDefer && deferredContentUrl ? (
             <>
-              {deferredAnchorIds.map((anchorId) => (
+              {staticHeadingAnchors.map((anchorId) => (
                 <span
                   id={anchorId}
-                  data-deferred-anchor-id={anchorId}
-                  data-deferred-anchor-tab={tab.slug}
+                  data-deferred-anchor-placeholder
                   hidden
                 ></span>
               ))}

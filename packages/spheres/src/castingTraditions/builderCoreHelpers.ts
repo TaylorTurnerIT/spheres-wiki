@@ -25,8 +25,9 @@ export type ClientDrawback = {
   sourceBookTitle: string;
   provenance?: string;
   tags: string[];
-  bodyHtml: string;
-  bodyPlain: string;
+  snippet?: string;
+  bodyHtml?: string;
+  bodyPlain?: string;
   choices?: unknown;
   requires?: unknown;
   incompatible?: string[] | null;
@@ -41,8 +42,9 @@ export type ClientBoon = {
   sourceBookTitle: string;
   provenance?: string;
   tags: string[];
-  bodyHtml: string;
-  bodyPlain: string;
+  snippet?: string;
+  bodyHtml?: string;
+  bodyPlain?: string;
   choices?: unknown;
   requires?: unknown;
   incompatible?: string[] | null;
@@ -67,6 +69,53 @@ export type BuilderStore = {
   boons: ClientBoon[];
   traditions: ClientTradition[];
 };
+
+export type BuilderBodiesPayload = {
+  drawbacks: Record<string, string>;
+  boons: Record<string, string>;
+};
+
+export function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .trim();
+}
+
+export function resolveEntrySnippet(
+  entry: Pick<
+    ClientDrawback | ClientBoon,
+    "snippet" | "bodyPlain" | "bodyHtml"
+  >,
+  maxLen = 200,
+): string {
+  if (entry.snippet) return entry.snippet.slice(0, maxLen);
+  if (entry.bodyPlain) return entry.bodyPlain.slice(0, maxLen);
+  if (entry.bodyHtml) return stripHtml(entry.bodyHtml).slice(0, maxLen);
+  return "";
+}
+
+export function hydrateBuilderStoreBodies(
+  store: BuilderStore,
+  bodies: BuilderBodiesPayload,
+): void {
+  for (const drawback of store.drawbacks) {
+    const html = bodies.drawbacks[drawback.id];
+    if (typeof html === "string") {
+      drawback.bodyHtml = html;
+    }
+  }
+  for (const boon of store.boons) {
+    const html = bodies.boons[boon.id];
+    if (typeof html === "string") {
+      boon.bodyHtml = html;
+    }
+  }
+}
 
 export type SelectedIds = {
   drawbacks: string[];

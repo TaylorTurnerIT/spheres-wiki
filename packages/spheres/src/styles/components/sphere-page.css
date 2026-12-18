@@ -467,6 +467,12 @@
   .sphere-catalog[data-density="compact"] .talent-list {
     gap: var(--sp-2);
   }
+  .class-feature,
+  .class-feature .entry-card-block,
+  .trait-catalog .entry-card-block {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px;
+  }
   .sphere-catalog .entry-card-block:not(.entry-card--collapsible) {
     padding: var(--sp-4) var(--sp-5);
     transition:

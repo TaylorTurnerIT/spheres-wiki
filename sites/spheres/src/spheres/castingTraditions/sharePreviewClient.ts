@@ -1,4 +1,8 @@
 import {
+  type BuilderBodiesPayload,
+  hydrateBuilderStoreBodies,
+} from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
+import {
   exportTraditionJson,
   exportTraditionMarkdown,
 } from "@spheres-wiki/spheres/castingTraditions/export";
@@ -449,7 +453,7 @@ function createEntryCard(
   entry: {
     name: string;
     sourceBookTitle: string;
-    bodyHtml: string;
+    bodyHtml?: string;
   },
   detailHref: string,
   metaBadge: string,
@@ -484,8 +488,8 @@ function createEntryCard(
 
   const body = document.createElement("div");
   body.className = "st-entry-body prose";
-  // `bodyHtml` comes strictly from the build-time sanitized `builder-data.json` artifact.
-  body.innerHTML = entry.bodyHtml;
+  // `bodyHtml` comes strictly from the build-time sanitized `builder-bodies.json` artifact.
+  body.innerHTML = entry.bodyHtml ?? "";
 
   card.append(head, body);
   return card;
@@ -635,6 +639,7 @@ export function initSharedTraditionPage(
   };
 
   const dataUrl = root.dataset.builderDataSrc ?? "";
+  const bodiesUrl = root.dataset.builderBodiesSrc ?? "";
   const basePath = root.dataset.baseUrl ?? "/";
   const builderUrl =
     root.dataset.builderUrl ?? "/power/casting-traditions/#builder";
@@ -713,12 +718,27 @@ export function initSharedTraditionPage(
       });
       return rawStorePromise;
     }
-    rawStorePromise = fetch(dataUrl)
-      .then(async (response) => {
+    rawStorePromise = Promise.all([
+      fetch(dataUrl).then(async (response) => {
         if (!response.ok) {
           throw new Error(`Builder data request failed: ${response.status}`);
         }
         return (await response.json()) as BuilderStore;
+      }),
+      bodiesUrl
+        ? fetch(bodiesUrl).then(async (response) => {
+            if (!response.ok) {
+              throw new Error(
+                `Builder bodies request failed: ${response.status}`,
+              );
+            }
+            return (await response.json()) as BuilderBodiesPayload;
+          })
+        : Promise.resolve(null),
+    ])
+      .then(([store, bodies]) => {
+        if (bodies) hydrateBuilderStoreBodies(store, bodies);
+        return store;
       })
       .catch((error) => {
         rawStorePromise = null;

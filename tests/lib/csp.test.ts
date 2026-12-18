@@ -87,13 +87,14 @@ describe("Content Security Policy (#273)", () => {
     const scrapeProof = readRepoFile(
       "packages/core/src/components/ScrapeProof.astro",
     );
-    expect(tabbed).not.toMatch(/<script\b[^>]*\bis:inline\b/);
-    // ScrapeProof may only emit a non-executable JSON data block via is:inline.
-    const scrapeInlineMatches = [
-      ...scrapeProof.matchAll(/<script\b([^>]*\bis:inline\b[^>]*)>/g),
-    ];
-    for (const m of scrapeInlineMatches) {
-      expect(m[1]).toContain('type="application/json"');
+    // TabbedContent and ScrapeProof may only emit non-executable JSON data blocks via is:inline.
+    for (const src of [tabbed, scrapeProof]) {
+      const inlineMatches = [
+        ...src.matchAll(/<script\b([^>]*\bis:inline\b[^>]*)>/g),
+      ];
+      for (const m of inlineMatches) {
+        expect(m[1]).toContain('type="application/json"');
+      }
     }
   });
 

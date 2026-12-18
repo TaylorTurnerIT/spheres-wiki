@@ -411,13 +411,17 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const swapper = readSrc(
       "packages/pf1e/src/components/ArchetypeSwapper.astro",
     );
+    const swapperClient = readSrc(
+      "packages/pf1e/src/lib/archetypeSwapperClient.ts",
+    );
 
     expect(catalog).toContain('hidden="until-found"');
     expect(catalog).not.toMatch(/\sinert[\s>]/);
     expect(catalog).toContain("data-trait-filter");
     // classPageClient is the only toggle binding for trait catalogs.
     expect(swapper).not.toContain(".inert");
-    expect(swapper).toContain("CLASS_FEATURES_RESET_EVENT");
+    expect(swapperClient).not.toContain(".inert");
+    expect(swapperClient).toContain("CLASS_FEATURES_RESET_EVENT");
   });
 
   it("does not reintroduce arbitrary inventory counts on sphere or index pages", () => {

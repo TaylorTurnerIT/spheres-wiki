@@ -739,7 +739,7 @@ function buildClassTocData(input: {
   };
 }
 
-function buildArchetypeFeatureHrefs(
+export function buildArchetypeFeatureHrefs(
   cls: ClassEntry,
   archetypes: readonly ArchetypeEntry[],
   archetypeFeatures: readonly ArchetypeFeatureEntry[],

@@ -6,6 +6,7 @@ import type { AbilityScore } from "./types";
 
 interface Props {
   builderDataSrc?: string;
+  builderBodiesSrc?: string;
   baseUrl?: string;
   sharePath?: string;
   rulesConfig?: TraditionRulesConfig;
@@ -17,6 +18,7 @@ interface Props {
 
 const {
   builderDataSrc = url("/power/casting-traditions/builder-data.json"),
+  builderBodiesSrc = url("/power/casting-traditions/builder-bodies.json"),
   baseUrl = url("/"),
   sharePath,
   rulesConfig,
@@ -30,6 +32,7 @@ const {
   id="builder"
   class="tradition-builder"
   data-builder-data-src={builderDataSrc}
+  data-builder-bodies-src={builderBodiesSrc}
   data-base-url={baseUrl}
   data-share-path={sharePath}
   data-rules-config={rulesConfig ? JSON.stringify(rulesConfig) : undefined}
