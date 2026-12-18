@@ -20,6 +20,23 @@ interface ChangelogEntry {
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
     date: "2026-12-17",
+    title:
+      "Custom Medallions for Bear, Technomancy, Veilweaving, Pilot, Tinker & Occultism",
+    bannerText:
+      "Added custom sphere medallions for Bear, Technomancy, Veilweaving, Pilot, Tinker, and Occultism",
+    summary:
+      "Replaced the remaining six placeholder vector sphere icons with bespoke circular medallion artwork for Bear, Technomancy, Veilweaving, Pilot, Tinker, and Occultism across system index pages, search results, and sphere headers.",
+    links: [
+      { label: "Bear", href: "/power/bear/" },
+      { label: "Technomancy", href: "/power/technomancy/" },
+      { label: "Veilweaving", href: "/power/veilweaving/" },
+      { label: "Pilot", href: "/might/pilot/" },
+      { label: "Tinker", href: "/might/tinker/" },
+      { label: "Occultism", href: "/guile/occultism/" },
+    ],
+  },
+  {
+    date: "2026-12-17",
     title: "Complete Audited Summaries Across All Wiki Entries",
     bannerText:
       "Every talent, feat, archetype, casting tradition, article, and class feature now has a concise, mechanics-audited summary",

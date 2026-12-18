@@ -168,7 +168,10 @@ describe("Legacy external link hygiene", () => {
       path.join(ROOT, "src/content/__built-in__/articles/legal.md"),
       "utf-8",
     );
-    expect(legal).toContain("https://lorcblog.blogspot.com");
+    expect(legal).toContain("https://delapouite.com");
+    expect(legal).toContain("https://thenounproject.com");
     expect(legal).not.toContain("http://lorcblog.blogspot.com");
+    expect(legal).not.toContain("http://delapouite.com");
+    expect(legal).not.toContain("http://thenounproject.com");
   });
 });
