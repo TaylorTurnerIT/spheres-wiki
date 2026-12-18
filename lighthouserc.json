@@ -10,6 +10,7 @@
         "http://127.0.0.1:4321/power/casting-traditions/",
         "http://127.0.0.1:4321/might/",
         "http://127.0.0.1:4321/guile/",
+        "http://127.0.0.1:4321/champions/",
         "http://127.0.0.1:4321/archetypes/",
         "http://127.0.0.1:4321/magic-items/",
         "http://127.0.0.1:4321/store/",
@@ -30,15 +31,15 @@
     },
     "assert": {
       "assertions": {
-        "categories:performance": ["error", { "minScore": 0.85 }],
+        "categories:performance": ["error", { "minScore": 0.9 }],
         "categories:accessibility": ["error", { "minScore": 0.85 }],
         "categories:best-practices": ["error", { "minScore": 0.85 }],
         "categories:seo": ["error", { "minScore": 0.85 }],
         "first-contentful-paint": ["error", { "maxNumericValue": 2000 }],
-        "largest-contentful-paint": ["error", { "maxNumericValue": 3000 }],
-        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
-        "total-blocking-time": ["error", { "maxNumericValue": 300 }],
-        "speed-index": ["error", { "maxNumericValue": 3500 }],
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05 }],
+        "total-blocking-time": ["error", { "maxNumericValue": 200 }],
+        "speed-index": ["error", { "maxNumericValue": 3000 }],
         "errors-in-console": ["error", { "minScore": 1 }]
       }
     }

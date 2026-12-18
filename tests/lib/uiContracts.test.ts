@@ -1228,4 +1228,39 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
       tagDetailShell.match(/browse-heading \$\{browseHeadingClass\}/g),
     ).toHaveLength(2);
   });
+
+  it("enforces eager sync above-the-fold images, compact home icons, and View Transition image preloading", () => {
+    const sphereIcon = readSrc(
+      "packages/spheres/src/components/SphereIcon.astro",
+    );
+    const refCard = readSrc(
+      "sites/spheres/src/spheres/components/RefCard.astro",
+    );
+    const sphereBadge = readSrc(
+      "packages/spheres/src/components/SphereBadge.astro",
+    );
+    const collageBanner = readSrc(
+      "packages/core/src/components/SystemBookCollageBanner.astro",
+    );
+    const sidebar = readSrc(
+      "sites/spheres/src/spheres/components/Sidebar.astro",
+    );
+    const base = readSrc("packages/core/src/layouts/Base.astro");
+    const systemIndex = readSrc("sites/spheres/src/pages/[system]/index.astro");
+
+    expect(sphereIcon).toContain("size?: 'default' | 'sm';");
+    expect(sphereIcon).toContain("loading === 'eager' ? 'sync' : 'async'");
+    expect(refCard).toContain('size="sm" loading="eager"');
+    expect(sphereBadge).toContain('loading="eager"');
+    expect(collageBanner).toContain('loading="eager"');
+    expect(collageBanner).toContain('decoding="sync"');
+    expect(collageBanner).toContain('fetchpriority="high"');
+    expect(collageBanner).toContain("data-collage-count={covers.length}");
+    expect(sidebar).toContain('transition:persist="site-sidebar"');
+    expect(sidebar).not.toContain('decoding="async"');
+    expect(base).toContain("initTransitionImagePreload");
+    expect(base).toContain("initSystemCollageShuffle");
+    expect(base).toContain("spheres-collage-shuffle");
+    expect(systemIndex).toContain('name="spheres-collage-shuffle"');
+  });
 });

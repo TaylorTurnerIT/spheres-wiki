@@ -89,9 +89,21 @@ describe("Lighthouse CI deployment-path configuration", () => {
     const { assertions } = lighthouseConfig.ci.assert;
 
     expect(assertions["errors-in-console"]).toEqual(["error", { minScore: 1 }]);
+    expect(assertions["categories:performance"]).toEqual([
+      "error",
+      { minScore: 0.9 },
+    ]);
+    expect(assertions["largest-contentful-paint"]).toEqual([
+      "error",
+      { maxNumericValue: 2500 },
+    ]);
+    expect(assertions["total-blocking-time"]).toEqual([
+      "error",
+      { maxNumericValue: 200 },
+    ]);
     expect(assertions["cumulative-layout-shift"]).toEqual([
       "error",
-      { maxNumericValue: 0.1 },
+      { maxNumericValue: 0.05 },
     ]);
   });
 

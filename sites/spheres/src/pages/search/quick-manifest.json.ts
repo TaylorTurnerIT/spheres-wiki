@@ -27,11 +27,17 @@ const classImages: Record<string, string> = Object.fromEntries(
 const compactSphereIcons: Record<string, { src: string; inset?: boolean }> =
   Object.fromEntries(
     Object.entries(
-      sphereIcons as Record<string, { src: string; inset?: boolean }>,
-    ).map(([name, icon]) => [
-      name,
-      icon.inset ? { src: icon.src, inset: true } : { src: icon.src },
-    ]),
+      sphereIcons as Record<
+        string,
+        { src: string; sm?: { src: string }; inset?: boolean }
+      >,
+    ).map(([name, icon]) => {
+      const iconSrc = icon.sm?.src ?? icon.src;
+      return [
+        name,
+        icon.inset ? { src: iconSrc, inset: true } : { src: iconSrc },
+      ];
+    }),
   );
 
 const fallbackVectorIcons = vectorSphereIcons.filter(

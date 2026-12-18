@@ -119,6 +119,20 @@ function validateTargetStyle(trace, run, expectedSystem) {
     swap?.style?.stylesheetsReady,
     `run ${run}: target stylesheet was not ready at after-swap`,
   );
+  assert(
+    swap?.style?.eagerAsyncDecoding === 0,
+    `run ${run}: ${swap?.style?.eagerAsyncDecoding} eager viewport image(s) still use decoding="async" at after-swap`,
+  );
+  assert(
+    swap?.style?.eagerImagesIncomplete === 0,
+    `run ${run}: ${swap?.style?.eagerImagesIncomplete} eager viewport image(s) were incomplete at after-swap`,
+  );
+  if (swap?.style?.hasCollageGrid) {
+    assert(
+      swap.style.collageShuffled === true,
+      `run ${run}: system collage grid was not shuffled before after-swap`,
+    );
+  }
 }
 
 function isBadFrame(frame) {
@@ -205,9 +219,30 @@ function installTransitionProbe() {
     };
   };
 
+  const eagerImageSnapshot = () => {
+    const imgs = [...document.querySelectorAll('img[loading="eager"]')];
+    let eagerImagesIncomplete = 0;
+    let eagerAsyncDecoding = 0;
+    for (const img of imgs) {
+      const rect = img.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) continue;
+      if (rect.bottom <= 0 || rect.top >= innerHeight) continue;
+      if (img.getAttribute("decoding") === "async") eagerAsyncDecoding += 1;
+      if (!img.complete || img.naturalWidth === 0) eagerImagesIncomplete += 1;
+    }
+    const collageGrid = document.querySelector(".system-collage-grid");
+    return {
+      eagerImagesIncomplete,
+      eagerAsyncDecoding,
+      hasCollageGrid: Boolean(collageGrid),
+      collageShuffled: collageGrid?.dataset.collageShuffled === "true",
+    };
+  };
+
   const styleSnapshot = () => ({
     ...mainSnapshot(),
     ...contentSnapshot(),
+    ...eagerImageSnapshot(),
     stylesheetsReady: [
       ...document.querySelectorAll('link[rel="stylesheet"]'),
     ].every((link) => Boolean(link.sheet)),

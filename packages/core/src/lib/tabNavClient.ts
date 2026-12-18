@@ -43,7 +43,6 @@ export function revealActiveTab(): void {
 
 function initTabNav(): void {
   cleanupTabNav();
-  revealActiveTab();
   const nav = document.querySelector<HTMLElement>(".main > .tab-nav");
   if (!nav) {
     cleanupTabNav = () => {};
@@ -59,7 +58,27 @@ function initTabNav(): void {
     passive: true,
     signal: controller.signal,
   });
-  cleanupTabNav = () => controller.abort();
+
+  // Defer geometry reads out of the synchronous astro:page-load dispatch so
+  // they batch with the browser's next layout pass instead of forcing a
+  // second layout right after DOM preference filters run.
+  let rafId = 0;
+  if (typeof requestAnimationFrame === "function") {
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      if (!controller.signal.aborted) revealActiveTab();
+    });
+  } else {
+    revealActiveTab();
+  }
+
+  cleanupTabNav = () => {
+    if (rafId && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    controller.abort();
+  };
 }
 
 if (typeof document !== "undefined") {

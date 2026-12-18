@@ -34,6 +34,7 @@
     "check-identity": "bun scripts/check-identity-collisions.mjs",
     "check-identity-report": "bun scripts/check-identity-collisions.mjs --write",
     "check-performance": "bun scripts/check-performance.mjs",
+    "check:visual-diff": "node scripts/check-visual-diff.mjs",
     "test:browser": "node tests/e2e/view-transition-smoke.mjs",
     "test:ux-fuzz": "node scripts/fuzz-ux.mjs",
     "verify": "bun scripts/spheres-verify.mjs",

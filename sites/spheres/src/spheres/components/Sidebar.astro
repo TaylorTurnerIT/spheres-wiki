@@ -14,6 +14,7 @@ const DRS_DISCORD_DESC =
 <aside
   class="sidebar"
   id="site-sidebar"
+  transition:persist="site-sidebar"
   aria-label="Site navigation"
 >
   <div class="sidebar-inner">
@@ -29,7 +30,7 @@ const DRS_DISCORD_DESC =
           data-tooltip={DDS_DISCORD_DESC}
           aria-describedby="sidebar-discord-dds-desc"
         >
-          <Image src={ddsLogo} alt="" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
+          <Image src={ddsLogo} alt="" class="pub-logo" width={64} height={64} loading="eager" decoding="sync" />
           <div class="pub-info">
             <span class="pub-name">Drop Dead Studios</span>
           </div>
@@ -41,7 +42,7 @@ const DRS_DISCORD_DESC =
           data-tooltip={DRS_DISCORD_DESC}
           aria-describedby="sidebar-discord-drs-desc"
         >
-          <Image src={drsLogo} alt="" class="pub-logo" width={64} height={64} loading="eager" decoding="async" />
+          <Image src={drsLogo} alt="" class="pub-logo" width={64} height={64} loading="eager" decoding="sync" />
           <div class="pub-info">
             <span class="pub-name">Diamond Recreational Studios</span>
           </div>

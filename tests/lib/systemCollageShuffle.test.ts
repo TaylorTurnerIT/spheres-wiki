@@ -145,6 +145,23 @@ describe("collageGrid & systemCollageShuffle", () => {
     initSystemCollageShuffle();
     expect(grid1.dataset.collageShuffled).toBe("true");
 
+    // Simulate View Transition astro:before-swap shuffling incoming newDocument
+    const incomingDoc = document.implementation.createHTMLDocument("incoming");
+    const incomingGrid = incomingDoc.createElement("div");
+    incomingGrid.className = "system-collage-grid";
+    for (const src of srcs) {
+      const img = incomingDoc.createElement("img");
+      img.setAttribute("src", src);
+      incomingGrid.append(img);
+    }
+    incomingDoc.body.append(incomingGrid);
+    const beforeSwapEvent = new Event("astro:before-swap") as Event & {
+      newDocument?: Document;
+    };
+    beforeSwapEvent.newDocument = incomingDoc;
+    document.dispatchEvent(beforeSwapEvent);
+    expect(incomingGrid.dataset.collageShuffled).toBe("true");
+
     // Simulate View Transition swap inserting a new unshuffled grid
     document.body.innerHTML = "";
     const grid2 = mountGrid(srcs);

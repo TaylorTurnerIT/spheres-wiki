@@ -26,7 +26,7 @@ const prefSystem = provenance ? system : undefined;
 >
   {badge && <div class="sphere-badge-tag">{badge}</div>}
   <div class="sphere-badge-icon">
-    <SphereIcon icon={icon} system={system} />
+    <SphereIcon icon={icon} system={system} loading="eager" />
   </div>
   <span class="sphere-badge-name">{name}</span>
 </a>

@@ -64,7 +64,7 @@ const covers = coverResults.filter(
 <header class="system-collage-banner">
   {covers.length > 0 && (
     <div class="system-collage-mosaic" aria-hidden="true">
-      <div class="system-collage-grid">
+      <div class="system-collage-grid" data-collage-count={covers.length}>
         {covers.map((cover) => (
           <img
             src={cover.src}
@@ -72,7 +72,8 @@ const covers = coverResults.filter(
             height={cover.height}
             alt=""
             loading="eager"
-            decoding="async"
+            decoding="sync"
+            fetchpriority="high"
           />
         ))}
       </div>

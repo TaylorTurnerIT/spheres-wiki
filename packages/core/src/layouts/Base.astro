@@ -227,6 +227,65 @@ const coreEarlyBootBody = String.raw`
           document.documentElement.classList.add('scroll-restoring');
         }
       } catch {}
+      if (document.querySelector('meta[name="spheres-collage-shuffle"]')) {
+        (function shuffleEarlyCollage() {
+          function hasAdj(list, cols) {
+            for (var i = 0; i < list.length; i++) {
+              var s = list[i].getAttribute('src');
+              var r = Math.floor(i / cols);
+              var c = i % cols;
+              if (c > 0 && list[i - 1].getAttribute('src') === s) return true;
+              if (r > 0) {
+                var up = (r - 1) * cols + c;
+                if (list[up].getAttribute('src') === s) return true;
+                if (c > 0 && list[up - 1].getAttribute('src') === s) return true;
+                if (c + 1 < cols && list[up + 1].getAttribute('src') === s) return true;
+              }
+            }
+            return false;
+          }
+          function tryShuffle() {
+            var grid = document.querySelector('.system-collage-grid');
+            if (!grid || grid.dataset.collageShuffled === 'true') return Boolean(grid);
+            var expected = Number(grid.getAttribute('data-collage-count')) || 0;
+            var imgs = Array.prototype.filter.call(grid.children, function (el) {
+              return el.tagName === 'IMG';
+            });
+            if (imgs.length < 2 || (expected > 0 && imgs.length < expected)) return false;
+            var cols = window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? 3 : 5;
+            var seen = {};
+            var unique = 0;
+            for (var k = 0; k < imgs.length; k++) {
+              var src = imgs[k].getAttribute('src') || '';
+              if (src && !seen[src]) { seen[src] = true; unique++; }
+            }
+            if (unique < 2) { grid.dataset.collageShuffled = 'true'; return true; }
+            for (var attempt = 0; attempt < 20; attempt++) {
+              var order = imgs.slice();
+              for (var i = order.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+              }
+              if (unique === imgs.length || !hasAdj(order, cols)) {
+                for (var n = 0; n < order.length; n++) grid.appendChild(order[n]);
+                grid.dataset.collageShuffled = 'true';
+                return true;
+              }
+            }
+            return true;
+          }
+          if (!tryShuffle() && typeof MutationObserver !== 'undefined') {
+            var obs = new MutationObserver(function () {
+              if (tryShuffle()) obs.disconnect();
+            });
+            obs.observe(document.documentElement, { childList: true, subtree: true });
+            document.addEventListener('DOMContentLoaded', function () {
+              tryShuffle();
+              obs.disconnect();
+            }, { once: true });
+          }
+        })();
+      }
 `;
 
 const combinedEarlyBootBody = [coreEarlyBootBody, ...extraEarlyBootScripts]
@@ -273,8 +332,8 @@ const cspContent = buildContentSecurityPolicy([earlyBootScript], {
       .scroll-restoring { opacity: 0; }
     </style>
     <slot name="head-style" />
-    <script is:inline set:html={earlyBootScript} />
     <slot name="head" />
+    <script is:inline set:html={earlyBootScript} />
   </head>
   <body>
     <CoreSvgSprite />
@@ -289,8 +348,12 @@ const cspContent = buildContentSecurityPolicy([earlyBootScript], {
   </body>
   <script>
     import { initGlobalTooltipRuntime } from "../lib/globalTooltipClient";
+    import { initSystemCollageShuffle } from "../lib/systemCollageShuffle";
+    import { initTransitionImagePreload } from "../lib/transitionImagePreload";
 
     initGlobalTooltipRuntime();
+    initSystemCollageShuffle();
+    initTransitionImagePreload();
   </script>
   <script>
     const scrollKey = () => `scroll-y:${location.pathname}`;

@@ -5,6 +5,23 @@ const PLAYER_SYSTEMS = new Set(Object.keys(SYSTEMS));
 
 const SPHERES_HTML_BUDGETS = [
   {
+    label: "home",
+    max: 210_000,
+    matches: (file) => file === "index.html",
+  },
+  {
+    label: "system landing",
+    max: 190_000,
+    matches: (file) => {
+      const parts = file.split("/");
+      return (
+        parts.length === 2 &&
+        PLAYER_SYSTEMS.has(parts[0]) &&
+        parts[1] === "index.html"
+      );
+    },
+  },
+  {
     label: "search",
     max: 400_000,
     matches: (file) => file === "search/index.html",
@@ -159,8 +176,8 @@ export function createSpheresPerformanceConfig() {
       label: "Sphere artwork",
       measure: measureSphereImages,
       maxCount: 80,
-      maxTotalBytes: 700_000,
-      maxPerImageBytes: 20_000,
+      maxTotalBytes: 320_000,
+      maxPerImageBytes: 16_000,
     },
   };
 }

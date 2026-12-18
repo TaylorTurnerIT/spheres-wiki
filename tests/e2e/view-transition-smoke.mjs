@@ -83,6 +83,74 @@ export const SPHERES_SMOKE_CONFIG = {
       },
     },
     {
+      label: "/power/ -> / (eager home icons ready at swap)",
+      async run(page, baseUrl, { assert }) {
+        await page.setViewport({
+          width: 1280,
+          height: 900,
+          deviceScaleFactor: 1,
+        });
+        await page.goto(`${baseUrl}/power/`, { waitUntil: "load" });
+        const stats = await page.evaluate(
+          () =>
+            new Promise((resolve, reject) => {
+              const timer = setTimeout(
+                () => reject(new Error("Timed out waiting for / after-swap")),
+                15_000,
+              );
+              document.addEventListener(
+                "astro:after-swap",
+                () => {
+                  clearTimeout(timer);
+                  const imgs = [
+                    ...document.querySelectorAll('img[loading="eager"]'),
+                  ].filter((img) => {
+                    const r = img.getBoundingClientRect();
+                    return (
+                      r.width > 0 &&
+                      r.height > 0 &&
+                      r.bottom > 0 &&
+                      r.top < innerHeight
+                    );
+                  });
+                  resolve({
+                    count: imgs.length,
+                    incomplete: imgs.filter(
+                      (img) => !img.complete || img.naturalWidth === 0,
+                    ).length,
+                    asyncDec: imgs.filter(
+                      (img) => img.getAttribute("decoding") === "async",
+                    ).length,
+                  });
+                },
+                { once: true },
+              );
+              const homeLink = [...document.querySelectorAll("a")].find(
+                (a) => a.getAttribute("href") === "/",
+              );
+              if (!homeLink) {
+                clearTimeout(timer);
+                reject(new Error("Missing Home link on /power/"));
+                return;
+              }
+              homeLink.click();
+            }),
+        );
+        assert(
+          stats.count >= 20,
+          `Expected >=20 eager viewport images on /, got ${stats.count}`,
+        );
+        assert(
+          stats.incomplete === 0,
+          `${stats.incomplete} eager viewport image(s) were incomplete at / after-swap`,
+        );
+        assert(
+          stats.asyncDec === 0,
+          `${stats.asyncDec} eager viewport image(s) use decoding="async" on /`,
+        );
+      },
+    },
+    {
       label: "/404.html",
       async run(page, baseUrl, { assert }) {
         await page.setViewport({

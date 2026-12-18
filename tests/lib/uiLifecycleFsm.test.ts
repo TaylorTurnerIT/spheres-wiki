@@ -321,6 +321,9 @@ describe("TabbedContent & TabNav FSM + ARIA invariants (#280)", () => {
       // Calling page-load twice in one cycle must remain idempotent.
       document.dispatchEvent(new Event("astro:page-load"));
       document.dispatchEvent(new Event("astro:page-load"));
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => resolve()),
+      );
       await flush();
 
       expect(activeResizeListeners).toBe(1);
