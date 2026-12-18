@@ -1,6 +1,8 @@
 // Client-safe decoder for the compact /search/data.json payload.
 // Kept separate from `searchManifest.ts` so client scripts never pull build-time code.
 
+export const SEARCH_SUMMARY_SHARD_SIZE = 1000;
+
 export interface CompactSearchManifestEntry {
   url: string;
   title: string;
@@ -10,7 +12,12 @@ export interface CompactSearchManifestEntry {
   tags?: string;
   provenance?: string;
   subtitle?: string;
+  book?: string;
 }
+
+type CompactContextTuple =
+  | readonly [number, number, number, number, number]
+  | readonly [number, number, number, number, number, number];
 
 export interface CompactSearchManifest {
   readonly v: 2;
@@ -19,10 +26,11 @@ export interface CompactSearchManifest {
   readonly sph: readonly string[];
   readonly prov: readonly string[];
   readonly sub: readonly string[];
+  readonly bk?: readonly string[];
   readonly pfx: readonly string[];
   readonly tagIds: readonly string[];
   readonly tagCombos: readonly (readonly number[])[];
-  readonly ctx: readonly (readonly [number, number, number, number, number])[];
+  readonly ctx: readonly CompactContextTuple[];
   readonly c: {
     readonly ctx: readonly number[];
     readonly tag: readonly number[];
@@ -49,6 +57,7 @@ function hasCompactDicts(p: Record<string, unknown>): boolean {
     Array.isArray(p.sph) &&
     Array.isArray(p.prov) &&
     Array.isArray(p.sub) &&
+    (p.bk === undefined || Array.isArray(p.bk)) &&
     Array.isArray(p.pfx) &&
     Array.isArray(p.tagIds) &&
     Array.isArray(p.tagCombos) &&
@@ -111,34 +120,16 @@ function resolveSparseSubtitles(
   return out;
 }
 
-function decodeRow(
+function attachOptionalFields(
+  entry: CompactSearchManifestEntry,
   index: number,
   manifest: CompactSearchManifest,
   tagComboStrings: readonly string[],
   subtitles: ReadonlyMap<number, string>,
-): CompactSearchManifestEntry {
-  const tuple = manifest.ctx[manifest.c.ctx[index]];
-  if (!tuple) throw new Error("Invalid search manifest payload");
-  const [pfxIdx, sysIdx, tpIdx, sphIdx, provIdx] = tuple;
-  const title = manifest.c.title[index];
-  const system = manifest.sys[sysIdx];
-  const type = manifest.tp[tpIdx];
-  if (
-    typeof title !== "string" ||
-    typeof system !== "string" ||
-    typeof type !== "string"
-  ) {
-    throw new Error("Invalid search manifest payload");
-  }
-  const rawSlug = manifest.c.slug[index];
-  if (rawSlug !== 0 && typeof rawSlug !== "string") {
-    throw new Error("Invalid search manifest payload");
-  }
-  const pfx = pfxIdx >= 0 ? (manifest.pfx[pfxIdx] ?? "") : "";
-  const slug = rawSlug === 0 ? slugifyManifestTitle(title) : rawSlug;
-  const url = pfx ? `${pfx}${slug}/` : slug;
-  const entry: CompactSearchManifestEntry = { url, title, system, type };
-
+  sphIdx: number,
+  provIdx: number,
+  bkIdx: number,
+): void {
   const sphere = sphIdx >= 0 ? manifest.sph[sphIdx] : undefined;
   if (sphere) entry.sphere = sphere;
 
@@ -152,6 +143,45 @@ function decodeRow(
   const subtitle = subtitles.get(index);
   if (subtitle) entry.subtitle = subtitle;
 
+  const book = bkIdx >= 0 ? manifest.bk?.[bkIdx] : undefined;
+  if (book) entry.book = book;
+}
+
+function decodeRow(
+  index: number,
+  manifest: CompactSearchManifest,
+  tagComboStrings: readonly string[],
+  subtitles: ReadonlyMap<number, string>,
+): CompactSearchManifestEntry {
+  const tuple = manifest.ctx[manifest.c.ctx[index]];
+  if (!tuple) throw new Error("Invalid search manifest payload");
+  const [pfxIdx, sysIdx, tpIdx, sphIdx, provIdx, bkIdx = -1] = tuple;
+  const title = manifest.c.title[index];
+  const system = manifest.sys[sysIdx];
+  const type = manifest.tp[tpIdx];
+  const rawSlug = manifest.c.slug[index];
+  if (
+    typeof title !== "string" ||
+    typeof system !== "string" ||
+    typeof type !== "string" ||
+    (rawSlug !== 0 && typeof rawSlug !== "string")
+  ) {
+    throw new Error("Invalid search manifest payload");
+  }
+  const pfx = pfxIdx >= 0 ? (manifest.pfx[pfxIdx] ?? "") : "";
+  const slug = rawSlug === 0 ? slugifyManifestTitle(title) : rawSlug;
+  const url = pfx ? `${pfx}${slug}/` : slug;
+  const entry: CompactSearchManifestEntry = { url, title, system, type };
+  attachOptionalFields(
+    entry,
+    index,
+    manifest,
+    tagComboStrings,
+    subtitles,
+    sphIdx,
+    provIdx,
+    bkIdx,
+  );
   return entry;
 }
 

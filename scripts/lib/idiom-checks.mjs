@@ -11,8 +11,7 @@ import { checkLayerBoundaries } from "./layer-boundaries.mjs";
 
 const DEFAULT_ENTRY_CARD_ALLOWLIST = new Set([
   "packages/core/src/components/EntryCard.astro",
-  "sites/spheres/src/pages/search/index.astro",
-  "packages/core/src/lib/searchClient.ts",
+  "packages/core/src/lib/searchCardRenderer.ts",
   "packages/core/src/styles/components/entry-cards.css",
   "packages/spheres/src/styles/components/sphere-page.css",
   "packages/core/src/styles/overrides.css",

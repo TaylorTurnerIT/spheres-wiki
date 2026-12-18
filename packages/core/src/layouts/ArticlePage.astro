@@ -109,6 +109,7 @@ const pageDescription =
       type: "article",
       ...(sysLabel ? { system: sysLabel } : {}),
       ...(provenance ? { provenance } : {}),
+      ...(displayBook ? { book: displayBook.title } : {}),
     }}
   />
   <hr class="page-title-rule" />

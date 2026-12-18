@@ -106,10 +106,12 @@ const provenance = entryPolicy.classifyProvenance({
   system,
   superseded,
 });
-const resolvedPagefindMeta = provenance
-  ? { ...pagefindMeta, provenance }
-  : pagefindMeta;
 const hasSourceBook = isDisplayableSourceBook(sourceBook);
+const resolvedPagefindMeta = {
+  ...pagefindMeta,
+  ...(provenance ? { provenance } : {}),
+  ...(hasSourceBook ? { book: sourceBook.title } : {}),
+};
 const visibleHeadings = headings.filter((h) => !h.text.includes(EXCLUDE_SENTINEL));
 const hasDetailToc = visibleHeadings.length >= 2;
 const minHeadingDepth = hasDetailToc
@@ -156,7 +158,7 @@ const pageDescription = summary || extractEntrySummary(body) || undefined;
         {name}
       </h1>
       {tagIds.length > 0 && (
-        <div class="talent-page-meta">
+        <div class="talent-page-meta" data-pagefind-ignore>
           {tagIds.map(tagId => <TagBadge tagId={tagId} tagMap={tagMap} bookMetaMap={bookMetaMap} />)}
         </div>
       )}

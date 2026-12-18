@@ -66,6 +66,8 @@ interface EntryManifestFields {
   readonly tags?: string;
   readonly icon?: string;
   readonly subtitle?: string;
+  readonly book?: string;
+  readonly summary?: string;
   readonly image?: string;
 }
 

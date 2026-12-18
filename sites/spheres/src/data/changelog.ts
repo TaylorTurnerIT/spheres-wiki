@@ -20,6 +20,24 @@ interface ChangelogEntry {
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
     date: "2026-12-17",
+    title: "Unified Search Page with Expandable Talent Cards",
+    bannerText:
+      "Search now matches the index page controls and uses canonical expandable EntryCards with summaries, source books, and in-place previews",
+    summary:
+      "Unified the Search page header, search bar, filter row, sort controls, and active filter bar with the wiki index pages while replacing custom result rows with canonical collapsible EntryCards. Every search result now shows its source book, clickable tag badges, summary or highlighted excerpt preview, and expands in place to display the full entry rules without leaving search.",
+    links: [
+      {
+        label: "Search",
+        href: "/search/",
+      },
+      {
+        label: "Feats Index",
+        href: "/feats/",
+      },
+    ],
+  },
+  {
+    date: "2026-12-17",
     title:
       "Custom Medallions for Bear, Technomancy, Veilweaving, Pilot, Tinker & Occultism",
     bannerText:

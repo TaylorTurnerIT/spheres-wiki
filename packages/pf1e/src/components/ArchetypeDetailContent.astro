@@ -51,6 +51,8 @@ const ArchetypeContent = renderData.ArchetypeContent;
       system={system}
       type="type:archetype"
       searchFilter={renderData.searchFilter}
+      subtitle={cls.name}
+      book={sourceBook?.title}
       provenance={renderData.archetypeProvenance}
     />
     <slot name="header-extra" />

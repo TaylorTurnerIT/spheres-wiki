@@ -132,11 +132,15 @@
     font-weight: 700;
     color: var(--clr-active);
   }
-  /* ── Talent list (sphere detail pages) ──────────────────── */
+  /* ── Talent list (sphere detail & search pages) ─────────── */
   .talent-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+  .talent-list > .accent-card,
+  .talent-list > .entry-card-block {
+    margin: 0;
   }
   .talent-header {
     display: flex;
