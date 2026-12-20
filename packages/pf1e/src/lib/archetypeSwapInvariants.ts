@@ -18,6 +18,7 @@ import {
   type RenderedSwapFeature,
   snapshotClassPage,
 } from "./archetypeSwapDom";
+import { tableLevels } from "./archetypeSwapTable";
 
 /** @public Kind of algebraic or DOM invariant violation detected by the swap verifier. */
 export type SwapInvariantViolationKind =
@@ -39,7 +40,8 @@ export type SwapInvariantViolationKind =
   | "dom-invertibility-violation"
   | "dom-idempotence-violation"
   | "dom-permutation-non-invariance"
-  | "dom-associativity-violation";
+  | "dom-associativity-violation"
+  | "dom-slot-placement-violation";
 
 /** @public Single formal invariant violation counterexample. */
 export interface SwapInvariantViolation {
@@ -61,6 +63,21 @@ export interface SwapInvariantInput {
   readonly maxSubsetSize?: number;
   readonly maxSubsets?: number;
   readonly maxMaximalSets?: number;
+  readonly maxUpwardClosurePairs?: number;
+  readonly maxUpwardClosureThirds?: number;
+}
+
+/** @public Truncation and sampling accounting for bounded verification passes. */
+export interface SwapInvariantTruncation {
+  readonly upwardClosurePairsTotal: number;
+  readonly upwardClosurePairsChecked: number;
+  readonly upwardClosureThirdsTotal: number;
+  readonly upwardClosureThirdsChecked: number;
+  readonly upwardClosureTruncated: boolean;
+  readonly subsetsTruncated: boolean;
+  readonly maximalSetsTruncated: boolean;
+  readonly downwardClosureSampledCliques: number;
+  readonly anyTruncated: boolean;
 }
 
 /** @public Verification report returned by `verifyArchetypeSwapInvariants`. */
@@ -69,6 +86,7 @@ export interface SwapInvariantReport {
   readonly checkedPairs: number;
   readonly checkedSubsets: number;
   readonly checkedMaximalSets: number;
+  readonly truncation: SwapInvariantTruncation;
   readonly violations: readonly SwapInvariantViolation[];
 }
 
@@ -273,14 +291,23 @@ function checkReflexivity(
   }
 }
 
+interface UpwardClosureStats {
+  readonly pairsTotal: number;
+  readonly pairsChecked: number;
+  readonly thirdsTotal: number;
+  readonly thirdsChecked: number;
+}
+
 function checkUpwardConflictClosure(
   input: SwapInvariantInput,
   conflictPairs: readonly (readonly [string, string])[],
   byArchetype: ReadonlyMap<string, readonly FullSwapFeature[]>,
   violations: SwapInvariantViolation[],
-): void {
-  const samplePairs = conflictPairs.slice(0, 25);
-  const sampleThirds = input.archetypeIds.slice(0, 12);
+): UpwardClosureStats {
+  const maxPairs = input.maxUpwardClosurePairs ?? 25;
+  const maxThirds = input.maxUpwardClosureThirds ?? 12;
+  const samplePairs = conflictPairs.slice(0, maxPairs);
+  const sampleThirds = input.archetypeIds.slice(0, maxThirds);
   for (const [a, b] of samplePairs) {
     for (const c of sampleThirds) {
       if (c === a || c === b) continue;
@@ -308,6 +335,12 @@ function checkUpwardConflictClosure(
       }
     }
   }
+  return {
+    pairsTotal: conflictPairs.length,
+    pairsChecked: samplePairs.length,
+    thirdsTotal: input.archetypeIds.length,
+    thirdsChecked: sampleThirds.length,
+  };
 }
 
 function checkPairwiseSymmetry(
@@ -316,6 +349,7 @@ function checkPairwiseSymmetry(
 ): {
   compatEdges: Map<string, Set<string>>;
   checkedPairs: number;
+  upwardClosure: UpwardClosureStats;
   violations: SwapInvariantViolation[];
 } {
   const compatEdges = new Map<string, Set<string>>();
@@ -370,22 +404,38 @@ function checkPairwiseSymmetry(
     }
   }
 
-  checkUpwardConflictClosure(input, conflictPairs, byArchetype, violations);
-  return { compatEdges, checkedPairs, violations };
+  const upwardClosure = checkUpwardConflictClosure(
+    input,
+    conflictPairs,
+    byArchetype,
+    violations,
+  );
+  return { compatEdges, checkedPairs, upwardClosure, violations };
+}
+
+interface BoundedEnumerationResult<T> {
+  readonly items: T[];
+  readonly truncated: boolean;
 }
 
 function findMaximalIndependentSets(
   archetypeIds: readonly string[],
   compatEdges: ReadonlyMap<string, ReadonlySet<string>>,
   maxMaximalSets: number,
-): string[][] {
+): BoundedEnumerationResult<string[]> {
   const cliques: string[][] = [];
-  if (archetypeIds.length === 0) return cliques;
+  let truncated = false;
+  if (archetypeIds.length === 0) return { items: cliques, truncated };
 
   function bronKerbosch(r: string[], p: Set<string>, x: Set<string>): void {
-    if (cliques.length >= maxMaximalSets) return;
+    if (truncated) return;
     if (p.size === 0 && x.size === 0) {
-      if (r.length > 0) cliques.push([...r]);
+      if (r.length === 0) return;
+      if (cliques.length >= maxMaximalSets) {
+        truncated = true;
+        return;
+      }
+      cliques.push([...r]);
       return;
     }
     const pivot = p.values().next().value ?? x.values().next().value;
@@ -393,7 +443,7 @@ function findMaximalIndependentSets(
       ? (compatEdges.get(pivot) ?? new Set<string>())
       : new Set<string>();
     for (const v of [...p]) {
-      if (cliques.length >= maxMaximalSets) return;
+      if (truncated) return;
       if (pivotNeighbors.has(v)) continue;
       const neighbors = compatEdges.get(v) ?? new Set<string>();
       const nextP = new Set([...p].filter((u) => neighbors.has(u)));
@@ -407,7 +457,7 @@ function findMaximalIndependentSets(
   }
 
   bronKerbosch([], new Set(archetypeIds), new Set());
-  return cliques;
+  return { items: cliques, truncated };
 }
 
 function enumerateCompatibleSubsets(
@@ -415,15 +465,22 @@ function enumerateCompatibleSubsets(
   compatEdges: ReadonlyMap<string, ReadonlySet<string>>,
   maxSubsetSize: number,
   maxSubsets: number,
-): string[][] {
+): BoundedEnumerationResult<string[]> {
   const subsets: string[][] = [];
+  let truncated = false;
   const n = archetypeIds.length;
 
   function dfs(start: number, current: string[]): void {
-    if (subsets.length >= maxSubsets) return;
-    if (current.length > 0) subsets.push([...current]);
+    if (truncated) return;
+    if (current.length > 0) {
+      if (subsets.length >= maxSubsets) {
+        truncated = true;
+        return;
+      }
+      subsets.push([...current]);
+    }
     if (current.length >= maxSubsetSize) return;
-    for (let i = start; i < n && subsets.length < maxSubsets; i++) {
+    for (let i = start; i < n; i++) {
       const candidate = archetypeIds[i];
       const ok = current.every((existing) =>
         compatEdges.get(existing)?.has(candidate),
@@ -432,12 +489,13 @@ function enumerateCompatibleSubsets(
         current.push(candidate);
         dfs(i + 1, current);
         current.pop();
+        if (truncated) return;
       }
     }
   }
 
   dfs(0, []);
-  return subsets;
+  return { items: subsets, truncated };
 }
 
 function subsetsForDownwardClosure(mis: readonly string[]): string[][] {
@@ -477,10 +535,76 @@ function archetypeOrderPermutations(subset: readonly string[]): string[][] {
   return [[...subset].reverse(), [...subset.slice(1), subset[0]]];
 }
 
+function featuresOfPlan<F extends SwapFeature>(plan: SwapPlan<F>): F[] {
+  const seen = new Set<string>();
+  const features: F[] = [];
+  const add = (feature: F) => {
+    if (seen.has(feature.featureId)) return;
+    seen.add(feature.featureId);
+    features.push(feature);
+  };
+  for (const card of plan.cards) add(card.feature);
+  for (const alt of plan.alterations) add(alt.feature);
+  return features;
+}
+
+function checkPlanProjection<F extends SwapFeature>(
+  subPlan: SwapPlan<F>,
+  fullPlan: SwapPlan<F>,
+  label: string,
+): string | null {
+  for (const id of subPlan.replaced.keys()) {
+    if (!fullPlan.replaced.has(id)) {
+      return `${label} replaced "${id}", which disappeared in the full plan.`;
+    }
+    if (!subPlan.kept.has(id) && fullPlan.kept.has(id)) {
+      return `${label} fully replaced "${id}", but full plan reverted it to kept.`;
+    }
+  }
+  for (const id of subPlan.altered.keys()) {
+    if (!fullPlan.altered.has(id)) {
+      return `${label} altered "${id}", which disappeared in the full plan.`;
+    }
+  }
+  return null;
+}
+
+function checkConflictAssociativity(
+  input: SwapInvariantInput,
+  subset: readonly string[],
+  partA: readonly FullSwapFeature[],
+  partB: readonly FullSwapFeature[],
+  partC: readonly FullSwapFeature[],
+): string | null {
+  if (findArchetypeConflict([...partA, ...partB], input.baseNames)) {
+    return "Sub-group (A + B) conflicted despite conflict-free full subset.";
+  }
+  if (findArchetypeConflict([...partB, ...partC], input.baseNames)) {
+    return "Sub-group (B + C) conflicted despite conflict-free full subset.";
+  }
+  const compatAWithBC = isArchetypeCompatible(
+    subset[0],
+    subset.slice(1),
+    input.features,
+    input.baseNames,
+  );
+  const compatCWithAB = isArchetypeCompatible(
+    subset[2],
+    [subset[0], subset[1], ...subset.slice(3)],
+    input.features,
+    input.baseNames,
+  );
+  if (!compatAWithBC || !compatCWithAB) {
+    return "Grouped compatibility check disagreed between A+(B+C) and (A+B)+C.";
+  }
+  return null;
+}
+
 function checkAssociativity(
   input: SwapInvariantInput,
   subset: readonly string[],
   byArchetype: ReadonlyMap<string, readonly FullSwapFeature[]>,
+  fullPlan: SwapPlan<FullSwapFeature>,
   expectedKept: ReadonlySet<string>,
   expectedSignature: string,
   violations: SwapInvariantViolation[],
@@ -489,9 +613,46 @@ function checkAssociativity(
   const partA = collectFeatures([subset[0]], byArchetype);
   const partB = collectFeatures([subset[1]], byArchetype);
   const partC = collectFeatures(subset.slice(2), byArchetype);
-  const leftAssoc = [...[...partA, ...partB], ...partC];
-  const rightAssoc = [...partA, ...[...partB, ...partC]];
 
+  const conflictError = checkConflictAssociativity(
+    input,
+    subset,
+    partA,
+    partB,
+    partC,
+  );
+  if (conflictError) {
+    violations.push({
+      classId: input.classId,
+      kind: "associativity-violation",
+      subset,
+      detail: conflictError,
+    });
+    return;
+  }
+
+  const ab = [...partA, ...partB];
+  const bc = [...partB, ...partC];
+  const keptAB = partlyReplaced(ab, input.baseNames, input.grantLevels);
+  const keptBC = partlyReplaced(bc, input.baseNames, input.grantLevels);
+  const planAB = planArchetypeSwap(input.baseIds, ab, keptAB, input.baseLevels);
+  const planBC = planArchetypeSwap(input.baseIds, bc, keptBC, input.baseLevels);
+
+  const projError =
+    checkPlanProjection(planAB, fullPlan, "(A + B)") ??
+    checkPlanProjection(planBC, fullPlan, "(B + C)");
+  if (projError) {
+    violations.push({
+      classId: input.classId,
+      kind: "associativity-violation",
+      subset,
+      detail: projError,
+    });
+    return;
+  }
+
+  const leftAssoc = [...featuresOfPlan(planAB), ...partC];
+  const rightAssoc = [...partA, ...featuresOfPlan(planBC)];
   const keptLeft = partlyReplaced(
     leftAssoc,
     input.baseNames,
@@ -519,7 +680,8 @@ function checkAssociativity(
       classId: input.classId,
       kind: "associativity-violation",
       subset,
-      detail: "(A + B) + C and A + (B + C) produced different swap plans.",
+      detail:
+        "Staged composition plan(A+B)+C and A+plan(B+C) diverged from plan(A+B+C).",
     });
   }
 }
@@ -601,16 +763,24 @@ function checkAlgebraOnSubset(
     }
   }
 
-  checkAssociativity(input, subset, byArchetype, kept, sig, violations);
+  checkAssociativity(
+    input,
+    subset,
+    byArchetype,
+    forward,
+    kept,
+    sig,
+    violations,
+  );
   return violations;
 }
 
-function checkMaximalSetInvariants(
+function checkMisMembershipAndClosure(
   input: SwapInvariantInput,
   mis: readonly string[],
   byArchetype: ReadonlyMap<string, readonly FullSwapFeature[]>,
-): SwapInvariantViolation[] {
-  const violations: SwapInvariantViolation[] = [];
+  violations: SwapInvariantViolation[],
+): boolean {
   const misSet = new Set(mis);
   const misFeatures = collectFeatures(mis, byArchetype);
 
@@ -621,7 +791,7 @@ function checkMaximalSetInvariants(
       subset: mis,
       detail: "Maximal pairwise-compatible clique has a joint conflict.",
     });
-    return violations;
+    return false;
   }
 
   for (const member of mis) {
@@ -658,6 +828,7 @@ function checkMaximalSetInvariants(
     }
   }
 
+  const downwardClosureSampled = mis.length > 6;
   for (const sub of subsetsForDownwardClosure(mis)) {
     if (
       findArchetypeConflict(
@@ -675,8 +846,7 @@ function checkMaximalSetInvariants(
     }
   }
 
-  violations.push(...checkAlgebraOnSubset(input, mis, byArchetype));
-  return violations;
+  return downwardClosureSampled;
 }
 
 /**
@@ -692,65 +862,63 @@ export function verifyArchetypeSwapInvariants(
   const maxSubsets = input.maxSubsets ?? 250;
   const maxMaximalSets = input.maxMaximalSets ?? 500;
   const byArchetype = groupFeaturesByArchetype(input.features);
-  const { compatEdges, checkedPairs, violations } = checkPairwiseSymmetry(
-    input,
-    byArchetype,
-  );
-  const subsets = enumerateCompatibleSubsets(
+  const { compatEdges, checkedPairs, upwardClosure, violations } =
+    checkPairwiseSymmetry(input, byArchetype);
+  const subsetResult = enumerateCompatibleSubsets(
     input.archetypeIds,
     compatEdges,
     maxSubsetSize,
     maxSubsets,
   );
+  const subsets = subsetResult.items;
   const subsetKeys = new Set(subsets.map((s) => [...s].sort().join("\0")));
 
   for (const subset of subsets) {
     violations.push(...checkAlgebraOnSubset(input, subset, byArchetype));
   }
 
-  const maximalSets = findMaximalIndependentSets(
+  const maximalResult = findMaximalIndependentSets(
     input.archetypeIds,
     compatEdges,
     maxMaximalSets,
   );
+  const maximalSets = maximalResult.items;
+  let downwardClosureSampledCliques = 0;
   for (const mis of maximalSets) {
     const misKey = [...mis].sort().join("\0");
-    if (subsetKeys.has(misKey)) {
-      // Check MIS soundness, maximality, and downward closure without duplicating plan checks.
-      const misSet = new Set(mis);
-      const misFeatures = collectFeatures(mis, byArchetype);
-      for (const outsider of input.archetypeIds) {
-        if (misSet.has(outsider)) continue;
-        if (
-          isArchetypeCompatible(
-            outsider,
-            mis,
-            input.features,
-            input.baseNames,
-          ) ||
-          !findArchetypeConflict(
-            [...misFeatures, ...(byArchetype.get(outsider) ?? [])],
-            input.baseNames,
-          )
-        ) {
-          violations.push({
-            classId: input.classId,
-            kind: "maximal-set-incomplete",
-            subset: [...mis, outsider],
-            detail: `Outsider "${outsider}" can still extend maximal independent set.`,
-          });
-        }
-      }
-      continue;
+    if (checkMisMembershipAndClosure(input, mis, byArchetype, violations)) {
+      downwardClosureSampledCliques += 1;
     }
-    violations.push(...checkMaximalSetInvariants(input, mis, byArchetype));
+    if (!subsetKeys.has(misKey)) {
+      violations.push(...checkAlgebraOnSubset(input, mis, byArchetype));
+    }
   }
+
+  const upwardClosureTruncated =
+    upwardClosure.pairsChecked < upwardClosure.pairsTotal ||
+    upwardClosure.thirdsChecked < upwardClosure.thirdsTotal;
+  const truncation: SwapInvariantTruncation = {
+    upwardClosurePairsTotal: upwardClosure.pairsTotal,
+    upwardClosurePairsChecked: upwardClosure.pairsChecked,
+    upwardClosureThirdsTotal: upwardClosure.thirdsTotal,
+    upwardClosureThirdsChecked: upwardClosure.thirdsChecked,
+    upwardClosureTruncated,
+    subsetsTruncated: subsetResult.truncated,
+    maximalSetsTruncated: maximalResult.truncated,
+    downwardClosureSampledCliques,
+    anyTruncated:
+      upwardClosureTruncated ||
+      subsetResult.truncated ||
+      maximalResult.truncated ||
+      downwardClosureSampledCliques > 0,
+  };
 
   return {
     classId: input.classId,
     checkedPairs,
     checkedSubsets: subsets.length,
     checkedMaximalSets: maximalSets.length,
+    truncation,
     violations,
   };
 }
@@ -806,16 +974,200 @@ function collectRendered(
   return out;
 }
 
+function parseDataLevel(raw: string | undefined): number[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed === "number" && Number.isFinite(parsed)) {
+      return [parsed];
+    }
+    if (Array.isArray(parsed)) {
+      return parsed.filter(
+        (value): value is number =>
+          typeof value === "number" && Number.isFinite(value),
+      );
+    }
+  } catch {
+    return [];
+  }
+  return [];
+}
+
+interface DomBaseSnapshot {
+  readonly baseIds: ReadonlySet<string>;
+  readonly baseNames: ReadonlyMap<string, string>;
+  readonly baseLevels: ReadonlyMap<string, number>;
+  readonly baseNodeById: ReadonlyMap<string, HTMLElement>;
+  readonly grantLevels: (id: string) => readonly number[];
+}
+
+function captureDomBaseSnapshot(root: ParentNode): DomBaseSnapshot {
+  const baseCards = Array.from(
+    root.querySelectorAll<HTMLElement>(
+      ".class-feature:not(.dynamic-archetype-feature)",
+    ),
+  );
+  const baseNames = new Map(
+    baseCards.map((card) => [card.id, card.dataset.name ?? card.id]),
+  );
+  const parsedById = new Map<string, number[]>();
+  const baseLevels = new Map<string, number>();
+  const baseNodeById = new Map<string, HTMLElement>();
+  for (const card of baseCards) {
+    const levels = parseDataLevel(card.dataset.level);
+    parsedById.set(card.id, levels);
+    baseLevels.set(card.id, levels.length > 0 ? Math.min(...levels) : 99);
+    baseNodeById.set(card.id, card);
+  }
+  const listed = tableLevels(root, baseNames);
+  return {
+    baseIds: new Set(baseNames.keys()),
+    baseNames,
+    baseLevels,
+    baseNodeById,
+    grantLevels: (id: string) => listed.get(id) ?? parsedById.get(id) ?? [],
+  };
+}
+
+function checkDomSlotPlacement(
+  classId: string,
+  subset: readonly string[],
+  selected: readonly RenderedSwapFeature[],
+  base: DomBaseSnapshot,
+  violations: SwapInvariantViolation[],
+): void {
+  const kept = partlyReplaced(selected, base.baseNames, base.grantLevels);
+  const plan = planArchetypeSwap(base.baseIds, selected, kept, base.baseLevels);
+  for (const { feature, slot } of plan.cards) {
+    if (!slot) continue;
+    const node = base.baseNodeById.get(slot);
+    if (
+      !node ||
+      node.id !== feature.featureId ||
+      node.style.display === "none"
+    ) {
+      violations.push({
+        classId,
+        kind: "dom-slot-placement-violation",
+        subset,
+        detail: `Expected "${feature.featureId}" to occupy base slot "${slot}", but found "${node?.id ?? "missing"}".`,
+      });
+    }
+  }
+  for (const id of plan.hidden) {
+    const node = base.baseNodeById.get(id);
+    if (node && node.style.display !== "none") {
+      violations.push({
+        classId,
+        kind: "dom-slot-placement-violation",
+        subset,
+        detail: `Expected replaced base feature "${id}" to be hidden.`,
+      });
+    }
+  }
+  for (const id of plan.kept) {
+    const node = base.baseNodeById.get(id);
+    if (!node || node.id !== id || node.style.display === "none") {
+      violations.push({
+        classId,
+        kind: "dom-slot-placement-violation",
+        subset,
+        detail: `Expected partially replaced base feature "${id}" to remain visible in place.`,
+      });
+    }
+  }
+}
+
+function checkDomAssociativity(
+  input: SwapDomInvariantInput,
+  subset: readonly string[],
+  selected: readonly RenderedSwapFeature[],
+  firstSig: string,
+  restore: () => void,
+  byArchetype: ReadonlyMap<string, readonly RenderedSwapFeature[]>,
+  base: DomBaseSnapshot,
+  violations: SwapInvariantViolation[],
+): void {
+  if (subset.length < 3) return;
+  const partA = collectRendered([subset[0]], byArchetype);
+  const partB = collectRendered([subset[1]], byArchetype);
+  const partC = collectRendered(subset.slice(2), byArchetype);
+
+  // Staged apply/restore cycles catch order-dependent restore leaks.
+  applyArchetypeSwap(input.root, partA, input.archetypeName);
+  restore();
+  applyArchetypeSwap(input.root, [...partA, ...partB], input.archetypeName);
+  restore();
+  applyArchetypeSwap(input.root, selected, input.archetypeName);
+  const leftSeqSig = captureDomSignature(input.root);
+  restore();
+
+  applyArchetypeSwap(input.root, partC, input.archetypeName);
+  restore();
+  applyArchetypeSwap(input.root, [...partB, ...partC], input.archetypeName);
+  restore();
+  applyArchetypeSwap(input.root, selected, input.archetypeName);
+  const rightSeqSig = captureDomSignature(input.root);
+  restore();
+
+  // Plan-grouped composition executes intermediate plans for (A+B) and (B+C).
+  const ab = [...partA, ...partB];
+  const bc = [...partB, ...partC];
+  const planAB = planArchetypeSwap(
+    base.baseIds,
+    ab,
+    partlyReplaced(ab, base.baseNames, base.grantLevels),
+    base.baseLevels,
+  );
+  const planBC = planArchetypeSwap(
+    base.baseIds,
+    bc,
+    partlyReplaced(bc, base.baseNames, base.grantLevels),
+    base.baseLevels,
+  );
+  applyArchetypeSwap(
+    input.root,
+    [...featuresOfPlan(planAB), ...partC],
+    input.archetypeName,
+  );
+  const leftPlanSig = captureDomSignature(input.root);
+  restore();
+  applyArchetypeSwap(
+    input.root,
+    [...partA, ...featuresOfPlan(planBC)],
+    input.archetypeName,
+  );
+  const rightPlanSig = captureDomSignature(input.root);
+  restore();
+
+  if (
+    leftSeqSig !== firstSig ||
+    rightSeqSig !== firstSig ||
+    leftPlanSig !== firstSig ||
+    rightPlanSig !== firstSig
+  ) {
+    violations.push({
+      classId: input.classId,
+      kind: "dom-associativity-violation",
+      subset,
+      detail:
+        "DOM swap diverged under staged apply/restore or plan-grouped (A+B)+C vs A+(B+C).",
+    });
+  }
+}
+
 function checkDomSubset(
   input: SwapDomInvariantInput,
   subset: readonly string[],
   beforeHtml: string,
   restore: () => void,
   byArchetype: ReadonlyMap<string, readonly RenderedSwapFeature[]>,
+  base: DomBaseSnapshot,
   violations: SwapInvariantViolation[],
 ): void {
   const selected = collectRendered(subset, byArchetype);
   applyArchetypeSwap(input.root, selected, input.archetypeName);
+  checkDomSlotPlacement(input.classId, subset, selected, base, violations);
   const firstSig = captureDomSignature(input.root);
   restore();
 
@@ -871,38 +1223,22 @@ function checkDomSubset(
     }
   }
 
-  if (subset.length >= 3) {
-    const a = collectRendered([subset[0]], byArchetype);
-    const b = collectRendered([subset[1]], byArchetype);
-    const c = collectRendered(subset.slice(2), byArchetype);
-    applyArchetypeSwap(
-      input.root,
-      [...[...a, ...b], ...c],
-      input.archetypeName,
-    );
-    const leftSig = captureDomSignature(input.root);
-    restore();
-    applyArchetypeSwap(
-      input.root,
-      [...a, ...[...b, ...c]],
-      input.archetypeName,
-    );
-    const rightSig = captureDomSignature(input.root);
-    restore();
-    if (leftSig !== firstSig || rightSig !== firstSig) {
-      violations.push({
-        classId: input.classId,
-        kind: "dom-associativity-violation",
-        subset,
-        detail: "DOM swap diverged under (A + B) + C vs A + (B + C).",
-      });
-    }
-  }
+  checkDomAssociativity(
+    input,
+    subset,
+    selected,
+    firstSig,
+    restore,
+    byArchetype,
+    base,
+    violations,
+  );
 }
 
 /**
- * Verify DOM-level exact invertibility, idempotence, commutativity, and
- * associativity of `applyArchetypeSwap` + `snapshotClassPage` over legal subsets.
+ * Verify DOM-level exact invertibility, slot placement, idempotence,
+ * commutativity, and associativity of `applyArchetypeSwap` + `snapshotClassPage`
+ * over legal subsets.
  *
  * @public
  */
@@ -910,13 +1246,22 @@ export function verifyArchetypeSwapDomInvariants(
   input: SwapDomInvariantInput,
 ): readonly SwapInvariantViolation[] {
   const beforeHtml = input.root.innerHTML;
+  const base = captureDomBaseSnapshot(input.root);
   const restore = snapshotClassPage(input.root);
   const byArchetype = groupRenderedByArchetype(input.features);
   const violations: SwapInvariantViolation[] = [];
 
   for (const subset of input.subsets) {
     if (subset.length === 0) continue;
-    checkDomSubset(input, subset, beforeHtml, restore, byArchetype, violations);
+    checkDomSubset(
+      input,
+      subset,
+      beforeHtml,
+      restore,
+      byArchetype,
+      base,
+      violations,
+    );
   }
 
   return violations;
