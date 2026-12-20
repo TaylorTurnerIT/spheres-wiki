@@ -22,7 +22,12 @@ Run focused sister and partner wikis for sibling rulesets (starting with **Spher
    - Official artwork, logos, and trade dress are Product Identity (and Paizo Community Use Policy artwork prohibits commercial/affiliate monetization—**never mix Paizo CUP artwork with `StoreBar` `affiliate_id` links**; rely on OGL + Pathfinder Compatibility License + clean default hero art). Every partner wiki ships with a clean non-Product-Identity default hero (similar to the sculpted mask on `spheres.wiki`) and swaps in official art only after written author or publisher approval.
 
 4. **Clear network attribution.**
-   Partner wikis for non-Drop Dead Studios systems display parameterized per-site footer and header attribution via `WikiSiteConfig` (removing the hardcoded Drop Dead Studios string in `src/core/components/SiteFooter.astro:22`), for example: *"Hosted on the Spheres Wiki Network — independent fan-maintained PF1e reference, not affiliated with Drop Dead Studios, Diamond Recreational Studios, or Paizo."*
+   Partner wikis for non-Drop Dead Studios systems display parameterized per-site footer and header attribution via `WikiSiteConfig` (removing the hardcoded Drop Dead Studios string in `packages/core/src/components/SiteFooter.astro`), for example: *"Hosted on the Spheres Wiki Network — independent fan-maintained PF1e reference, not affiliated with Drop Dead Studios, Diamond Recreational Studios, or Paizo."*
+
+5. **3-Click Accessibility Rule (all partner and sister wikis).**
+   - **100% of site content must be reachable in 3 clicks or fewer from Home** through a pleasant navigation UX that matches the game system's natural table workflow (without relying solely on search).
+   - **Aggregate-page clarification:** Clicking through to an individual item's standalone detail page does **not** count as an extra click when that item's complete rules content is already rendered on the aggregate page (for example, how a Sphere page on `spheres.wiki` renders every talent in full while also linking to standalone talent detail routes).
+   - **Design guidance:** Favor flat, filterable `BrowseTable` views or full-content aggregate pages, real clickable links inside Home directory cards, and persistent left-sidebar direct links rather than nested intermediate menu hubs.
 
 ---
 
@@ -222,6 +227,8 @@ Every new partner repository (`kineticist.spheres.wiki`, `arcforge.spheres.wiki`
    - Call `.github/workflows/verify-wiki.yml` (`on: workflow_call`) from the partner repo's workflow so static checks, content validation, site build, browser smoke, UX fuzzing, and Lighthouse run identically across all wikis.
 4. **Core Package Rollout**
    - Configure Renovate or Dependabot to open automated PRs whenever `@spheres-wiki/core` publishes a new release, gated by `verify-wiki.yml`.
+5. **3-Click Navigation Compliance**
+   - Verify that every public rules entry on the partner wiki is reachable in `<= 3` clicks from Home via Home directory cards, top-level nav, persistent left sidebar, and flat filterable `BrowseTable` or full-content aggregate views (standalone detail pages whose complete rules text already renders on an aggregate page do not count as an extra click). Avoid multi-level intermediate menu hubs.
 
 ---
 
