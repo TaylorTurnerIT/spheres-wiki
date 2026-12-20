@@ -796,16 +796,28 @@ describe("casting tradition integration (real content)", () => {
 import type {
   BuilderStore,
   SelectedIds,
-} from "../../sites/spheres/src/spheres/castingTraditions/builderHelpers";
+} from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
 // Phase 1-5 tests: builderHelpers, detailed export, manual adjustments, CAM override
 import {
-  canSelectEntry,
   filterByText,
+  findSafePrerequisiteFix,
   formatIncompatibleName,
+  generateLocalId,
+  getEntryPlainText,
   groupBySphere,
   isSafeFix,
+  loadSavedTraditionsFromStorage,
+  MAX_SAVED_RECORDS,
   prerequisiteExcerpt,
-} from "../../sites/spheres/src/spheres/castingTraditions/builderHelpers";
+  sanitizeChoices,
+  sanitizeSavedTraditionRecord,
+  stripBodyHtml,
+} from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
+import {
+  pruneChoicesForSelection,
+  summarizeTradition,
+} from "@spheres-wiki/spheres/castingTraditions/rules";
+import type { TraditionRuleStore } from "@spheres-wiki/spheres/castingTraditions/types";
 
 describe("builderHelpers", () => {
   const mockStore: BuilderStore = {
@@ -966,7 +978,7 @@ describe("builderHelpers", () => {
   it("prerequisiteExcerpt returns human-readable text", () => {
     const drawback = mockStore.drawbacks.find((d) => d.id === "prereq-target");
     if (!drawback) throw new Error("drawback is undefined");
-    expect(prerequisiteExcerpt(drawback as any, mockStore)).toContain(
+    expect(prerequisiteExcerpt(drawback, mockStore)).toContain(
       "Zebra Drawback",
     );
     expect(
@@ -981,52 +993,6 @@ describe("builderHelpers", () => {
         mockStore,
       ),
     ).toBe("Zebra Drawback and Boon One");
-  });
-
-  it("canSelectEntry allows valid additions", () => {
-    const ids: SelectedIds = { drawbacks: [], sphereDrawbacks: [], boons: [] };
-    expect(canSelectEntry("d1", "drawback", ids, mockStore, 0, 0).allowed).toBe(
-      true,
-    );
-  });
-
-  it("canSelectEntry blocks incompatible additions", () => {
-    const ids: SelectedIds = {
-      drawbacks: ["incompat-b"],
-      sphereDrawbacks: [],
-      boons: [],
-    };
-    const result = canSelectEntry(
-      "incompat-a",
-      "drawback",
-      ids,
-      mockStore,
-      0,
-      0,
-    );
-    expect(result.allowed).toBe(false);
-    expect(result.reason).toContain("incompatible");
-  });
-
-  it("canSelectEntry blocks unmet prerequisites", () => {
-    const ids: SelectedIds = { drawbacks: [], sphereDrawbacks: [], boons: [] };
-    const result = canSelectEntry(
-      "prereq-target",
-      "drawback",
-      ids,
-      mockStore,
-      0,
-      0,
-    );
-    expect(result.allowed).toBe(false);
-  });
-
-  it("canSelectEntry checks boon currency", () => {
-    // No drawbacks = 0 boon slots; boon b2 costs 2, can't select
-    const ids: SelectedIds = { drawbacks: [], sphereDrawbacks: [], boons: [] };
-    const result = canSelectEntry("b2", "boon", ids, mockStore, 0, 0);
-    expect(result.allowed).toBe(false);
-    expect(result.reason).toContain("only 0 boon slots");
   });
 
   it("isSafeFix identifies safe prerequisite fixes", () => {
@@ -1044,18 +1010,79 @@ describe("builderHelpers", () => {
     };
     expect(isSafeFix(diag, mockStore, ids)).toBe(true);
   });
+
+  it("findSafePrerequisiteFix handles any predicates, hidden ids, unrelated errors, and GM overrides", () => {
+    const anyStore: BuilderStore = {
+      drawbacks: [
+        ...mockStore.drawbacks,
+        {
+          id: "needs-any",
+          name: "Needs Any",
+          drawbackKind: "general",
+          drawbackValue: 1,
+          sourceBookTitle: "Test",
+          requires: {
+            any: [{ drawback: "missing-hidden" }, { drawback: "d1" }],
+          },
+        },
+        {
+          id: "needs-d1-or-b2",
+          name: "Needs D1 or B2",
+          drawbackKind: "general",
+          drawbackValue: 1,
+          sourceBookTitle: "Test",
+          requires: { any: [{ boon: "b2" }, { drawback: "d2" }] },
+        },
+      ],
+      boons: mockStore.boons,
+      traditions: [],
+    };
+
+    // Unrelated invalid-cam error must not block a safe fix for needs-any.
+    const fix = findSafePrerequisiteFix(
+      {
+        severity: "error",
+        code: "missing-prerequisite",
+        message: "",
+        sourceIds: ["needs-any"],
+      },
+      {
+        cam: "str",
+        drawbacks: [{ id: "needs-any" }],
+        boons: [],
+      },
+      anyStore,
+    );
+    expect(fix.safe).toBe(true);
+    if (fix.safe) {
+      expect(fix.addedIds).toEqual(["d1"]);
+    }
+
+    // With manualBoonSlots: 2, adding b2 is safe even without general drawbacks.
+    const boonFix = findSafePrerequisiteFix(
+      {
+        severity: "error",
+        code: "missing-prerequisite",
+        message: "",
+        sourceIds: ["needs-d1-or-b2"],
+      },
+      {
+        drawbacks: [{ id: "needs-d1-or-b2" }],
+        boons: [],
+        manualBoonSlots: 2,
+      },
+      anyStore,
+    );
+    expect(boonFix.safe).toBe(true);
+  });
 });
 
 describe("detailed export and JSON", () => {
-  const testData: any = {
+  const testData: TraditionRuleStore = {
     drawbacks: [
       {
-        type: "drawback",
         id: "d1",
         name: "Test Drawback",
-        system: "power",
-        sourceBook: "test",
-        tags: [],
         drawbackKind: "general",
         drawbackValue: 1,
         bodyPlain: "This is the drawback text.",
@@ -1063,12 +1090,8 @@ describe("detailed export and JSON", () => {
     ],
     boons: [
       {
-        type: "boon",
         id: "b1",
         name: "Test Boon",
-        system: "power",
-        sourceBook: "test",
-        tags: [],
         boonCost: 1,
         bodyHtml: "<p>Boon body</p>",
         bodyPlain: "Boon body",
@@ -1114,7 +1137,7 @@ describe("detailed export and JSON", () => {
     expect(json.boons[0].bodyPlain).toBe("Boon body");
   });
 
-  it("JSON includes manual adjustment fields", () => {
+  it("JSON includes manual adjustment fields and markdown exports them", () => {
     const json = JSON.parse(
       exportTraditionJson(
         {
@@ -1123,16 +1146,222 @@ describe("detailed export and JSON", () => {
           drawbacks: [],
           boons: [],
           camOverride: true,
+          manualGeneralDrawbackValue: 2,
+          manualBoonSlots: 1,
         },
         { drawbacks: [], boons: [] },
       ),
     );
     expect(json.camOverride).toBe(true);
+    expect(json.manualDrawbackOverride).toBe(2);
+    expect(json.manualBoonSlots).toBe(1);
+
+    const md = exportTraditionMarkdown(
+      {
+        name: "GM Test",
+        cam: "str",
+        drawbacks: [],
+        boons: [],
+        camOverride: true,
+        manualGeneralDrawbackValue: 2,
+        manualBoonSlots: 1,
+      },
+      { drawbacks: [], boons: [] },
+    );
+    expect(md).toContain("**GM Drawback Adjustment:** +2");
+    expect(md).toContain("**GM Boon Slots Adjustment:** +1");
+    expect(md).toContain("**CAM Override:** Yes (GM)");
+  });
+
+  it("derives bodyPlain from bodyHtml when omitted from slimmed store entries", () => {
+    const slimStore: TraditionRuleStore = {
+      drawbacks: [
+        {
+          id: "d-slim",
+          name: "Slim Drawback",
+          drawbackKind: "general",
+          drawbackValue: 1,
+          bodyHtml:
+            "<p>First line.</p><p>A &amp; B &lt;tag&gt; &amp;lt;literal&amp;gt;</p>",
+        },
+      ],
+      boons: [],
+    };
+    const md = exportTraditionMarkdown(
+      { name: "Slim", cam: "int", drawbacks: [{ id: "d-slim" }], boons: [] },
+      slimStore,
+      true,
+    );
+    expect(md).toContain("> First line.\n> A & B <tag> &lt;literal&gt;");
+    expect(stripBodyHtml("<p>One</p><br><li>Two</li>")).toBe("One\n\nTwo");
+    expect(getEntryPlainText({ bodyHtml: "<p>Cached</p>" })).toBe("Cached");
+  });
+});
+
+describe("summarizeTradition GM overrides, choice pruning, and core security helpers", () => {
+  it("applies GM overrides and choice-granted boons consistently without dropping invalid CAM", () => {
+    const summary = summarizeTradition(
+      {
+        traditionId: "spellscourged",
+        cam: "str",
+        camOverride: true,
+        manualGeneralDrawbackValue: 2,
+        manualBoonSlots: 1,
+        drawbacks: [{ id: "draining-casting" }],
+        boons: [],
+        choices: { "spellscourged-boon": ["fortified-casting"] },
+      },
+      data,
+    );
+
+    expect(summary.rawGeneralDrawbackValue).toBe(1);
+    expect(summary.manualGeneralDrawbackValue).toBe(2);
+    expect(summary.totalGeneralDrawbackValue).toBe(3);
+    expect(summary.rawBoonSlots).toBe(0);
+    expect(summary.boonSlotsFromGdv).toBe(1);
+    expect(summary.manualBoonSlots).toBe(1);
+    expect(summary.totalBoonSlots).toBe(2);
+    expect(summary.usedBoonSlots).toBe(1);
+    // Free GM boon slot covers the 1 used boon, leaving all 3 GDV unspent.
+    expect(summary.unspentGeneralDrawbackValue).toBe(3);
+    expect(summary.bonusSpellPoints).toContain("+1 per odd level");
+    expect(summary.camOverride).toBe(true);
+    expect(summary.diagnostics.some((d) => d.code === "invalid-cam")).toBe(
+      false,
+    );
+    expect(summary.state.selection.cam).toBe("str");
+
+    const withoutOverride = summarizeTradition(
+      {
+        cam: "str",
+        drawbacks: [],
+        boons: [],
+      },
+      data,
+    );
+    expect(
+      withoutOverride.diagnostics.some((d) => d.code === "invalid-cam"),
+    ).toBe(true);
+    // Invalid CAM is preserved for Share Preview display, never silently dropped.
+    expect(withoutOverride.state.selection.cam).toBe("str");
+  });
+
+  it("prunes orphaned choice keys and invalid option IDs", () => {
+    const pruned = pruneChoicesForSelection(
+      {
+        "card-casting-core": ["cooldown", "bogus-opt", "cooldown"],
+        "orphan-choice": ["x"],
+      },
+      { drawbacks: [{ id: "card-casting" }], boons: [] },
+      data,
+    );
+    expect(pruned).toEqual({ "card-casting-core": ["cooldown"] });
+
+    expect(
+      pruneChoicesForSelection(
+        { "card-casting-core": ["cooldown"] },
+        { drawbacks: [], boons: [] },
+        data,
+      ),
+    ).toBeUndefined();
+  });
+
+  it("does not re-inject preset choiceSelections for a deselected drawback", () => {
+    // card-crusader presets choiceSelections["card-casting-core"] = ["cooldown"],
+    // owned by the card-casting drawback. Removing card-casting must not trigger unknown-choice.
+    const summary = summarizeTradition(
+      {
+        traditionId: "card-crusader",
+        drawbacks: [],
+        boons: [],
+      },
+      data,
+    );
+    expect(summary.state.selection.choices).toBeUndefined();
+    expect(summary.diagnostics.some((d) => d.code === "unknown-choice")).toBe(
+      false,
+    );
+  });
+
+  it("filters FORBIDDEN_KEYS in sanitizeChoices and caps saved records", () => {
+    const clean = sanitizeChoices(
+      JSON.parse(
+        '{"__proto__":["bad"],"constructor":["bad"],"prototype":["bad"],"ok":["a","a"]}',
+      ),
+    );
+    expect(clean).toEqual({ ok: ["a"] });
+    expect(Object.hasOwn(clean ?? {}, "__proto__")).toBe(false);
+    expect(Object.hasOwn(clean ?? {}, "constructor")).toBe(false);
+    expect(Object.hasOwn(clean ?? {}, "prototype")).toBe(false);
+
+    const manyRecords = Array.from(
+      { length: MAX_SAVED_RECORDS + 25 },
+      (_, i) => ({
+        id: `r-${i}`,
+        name: `Tradition ${i}`,
+        drawbacks: [],
+        sphereDrawbacks: [],
+        boons: [],
+      }),
+    );
+    const loaded = loadSavedTraditionsFromStorage({
+      getItem: () => JSON.stringify(manyRecords),
+    });
+    expect(loaded).toHaveLength(MAX_SAVED_RECORDS);
+
+    const withRefs = sanitizeSavedTraditionRecord({
+      id: "ref-rec",
+      name: "Refs",
+      drawbacks: ["somatic-casting"],
+      drawbackRefs: [
+        { id: "somatic-casting", count: 2, option: "gestures" },
+        { id: "orphan", count: 3 },
+      ],
+      sphereDrawbacks: [],
+      boons: [],
+      manualGDV: 500,
+    });
+    expect(withRefs?.manualGDV).toBe(99);
+    expect(withRefs?.drawbackRefs).toEqual([
+      { id: "somatic-casting", count: 2, option: "gestures" },
+    ]);
+  });
+
+  it("generates local IDs safely when crypto.randomUUID is unavailable", () => {
+    const originalCrypto = globalThis.crypto;
+    try {
+      Object.defineProperty(globalThis, "crypto", {
+        configurable: true,
+        value: {
+          getRandomValues: (arr: Uint8Array) => {
+            for (let i = 0; i < arr.length; i += 1) arr[i] = i + 1;
+            return arr;
+          },
+        },
+      });
+      const uuidV4 = generateLocalId();
+      expect(uuidV4).toMatch(
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+      );
+
+      Object.defineProperty(globalThis, "crypto", {
+        configurable: true,
+        value: undefined,
+      });
+      expect(generateLocalId("fallback")).toMatch(
+        /^fallback-[a-z0-9]+-[a-z0-9]+$/,
+      );
+    } finally {
+      Object.defineProperty(globalThis, "crypto", {
+        configurable: true,
+        value: originalCrypto,
+      });
+    }
   });
 });
 
 describe("selectionFromTradition no magicType", () => {
-  const tradition: any = {
+  const tradition: TraditionEntry = {
     type: "tradition",
     id: "t1",
     name: "Test",
@@ -1148,11 +1377,11 @@ describe("selectionFromTradition no magicType", () => {
 
   it("does not include magicType in selection", () => {
     const sel = selectionFromTradition(tradition, { drawbacks: [], boons: [] });
-    expect((sel as any).magicType).toBeUndefined();
+    expect("magicType" in sel).toBe(false);
   });
 
   it("preserves traditionId and choiceSelections through export", () => {
-    const withChoices: any = {
+    const withChoices: TraditionEntry = {
       ...tradition,
       choiceSelections: { "pick-sphere": ["warp"] },
     };

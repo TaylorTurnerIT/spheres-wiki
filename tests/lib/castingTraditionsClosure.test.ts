@@ -1,16 +1,16 @@
+import type { BuilderStore } from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
 import {
   selectionFromTradition,
   validateTradition,
 } from "@spheres-wiki/spheres/castingTraditions/rules";
 import type { TraditionData } from "@spheres-wiki/spheres/castingTraditions/types";
 import { describe, expect, it } from "vitest";
+import { filterBuilderStoreForPreferences } from "@/spheres/castingTraditions/builderFilter";
 import {
-  type BuilderStore,
-  filterBuilderStoreForPreferences,
   serializeBoon,
   serializeDrawback,
   serializeTradition,
-} from "@/spheres/castingTraditions/builderHelpers";
+} from "@/spheres/castingTraditions/builderSerialization";
 import {
   buildDefaultPreferences,
   type ContentPreferences,
@@ -236,7 +236,7 @@ function collectDanglingCatalogRefs(
         dangling.push(`${label} ${t.id} drawback "${ref.id}"`);
       }
     }
-    for (const ref of t.sphereDrawbacks) {
+    for (const ref of t.sphereDrawbacks ?? []) {
       if (rawDrawbackIds.has(ref.id) && !visibleDrawbacks.has(ref.id)) {
         dangling.push(`${label} ${t.id} sphereDrawback "${ref.id}"`);
       }

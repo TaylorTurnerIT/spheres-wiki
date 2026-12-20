@@ -6,10 +6,8 @@ import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro";
 import { buildTocTree } from "@spheres-wiki/core/lib/articleToc";
 import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
 import { url } from "@spheres-wiki/core/lib/url";
-import { exportTraditionMarkdown } from "@spheres-wiki/spheres/castingTraditions/export";
 import { getCastingTraditionPageData } from "@/spheres/castingTraditions/pageData";
 import {
-  buildTraditionState,
   selectionFromTradition,
   validateTradition,
 } from "@spheres-wiki/spheres/castingTraditions/rules";
@@ -58,31 +56,22 @@ const patchBookTitles = resolvePatchBookTitles(
 const description =
   "Define how your magic works in Ultimate Spheres of Power with casting traditions, drawbacks, and boons.";
 
-// Use rules/export functions at build time — satisfies V66 production import requirement
+// Validate standard traditions at build time (production use of validateTradition / V66)
 const _tradData = {
   drawbacks: allPowerDrawbacks,
   boons: allPowerBoons,
   traditions: allPowerTraditions,
 };
-// Validate standard traditions at build time (production use of validateTradition)
 for (const t of allPowerTraditions.filter((tradition) => tradition.traditionKind === "standard")) {
   const sel = selectionFromTradition(t, _tradData);
   validateTradition(sel, _tradData);
 }
-// Production use of buildTraditionState + exportTraditionMarkdown (V66)
-const _exampleState = buildTraditionState(
-  { drawbacks: [], boons: [] },
-  { drawbacks: [], boons: [] },
-);
-const _exampleExport = exportTraditionMarkdown(
-  { name: "Preview", drawbacks: [], boons: [] },
-  { drawbacks: [], boons: [] },
-);
-void _exampleState;
-void _exampleExport;
 
 const renderTabEntry = async (collection: string, articleId: string) => {
-  const tabEntry = await getEntry(collection as any, articleId);
+  const tabEntry = await getEntry(
+    collection as Parameters<typeof getEntry>[0],
+    articleId,
+  );
   if (!tabEntry) return null;
   const rendered = await render(tabEntry);
   return { Content: rendered.Content, headings: rendered.headings };
@@ -203,8 +192,7 @@ const deferredAnchorTabs = {
 </ArticlePage>
 
 <script>
-  import { spheresBuilderStoreFilter } from "@/spheres/castingTraditions/spheresBuilderFilter";
-  import { installTraditionBuilderPage } from "@spheres-wiki/spheres/castingTraditions/traditionBuilderClient";
+  import { installLazyBuilderBootstrap } from "@/spheres/castingTraditions/lazyBuilderBootstrap";
 
-  installTraditionBuilderPage({ storeFilter: spheresBuilderStoreFilter });
+  installLazyBuilderBootstrap();
 </script>

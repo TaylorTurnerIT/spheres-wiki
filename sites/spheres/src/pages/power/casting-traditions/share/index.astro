@@ -146,24 +146,9 @@ import { url } from "@spheres-wiki/core/lib/url";
 </WikiPage>
 
 <script>
-  import { initSharedTraditionPage } from "@/spheres/castingTraditions/sharePreviewClient";
+  import { installSharedTraditionPage } from "@/spheres/castingTraditions/sharePreviewClient";
 
-  let cleanupSharedPage = () => {};
-
-  function mountSharedTraditionPage() {
-    cleanupSharedPage();
-    cleanupSharedPage = initSharedTraditionPage();
-  }
-
-  document.addEventListener("astro:before-swap", () => {
-    cleanupSharedPage();
-    cleanupSharedPage = () => {};
-  });
-  document.addEventListener("astro:page-load", mountSharedTraditionPage);
-  document.addEventListener("DOMContentLoaded", mountSharedTraditionPage, {
-    once: true,
-  });
-  if (document.readyState !== "loading") mountSharedTraditionPage();
+  installSharedTraditionPage();
 </script>
 
 <style>

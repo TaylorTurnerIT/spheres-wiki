@@ -1,12 +1,14 @@
 import { render } from "astro:content";
 import { url } from "@spheres-wiki/core/lib/url";
-import type { BuilderBodiesPayload } from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
+import type {
+  BuilderBodiesPayload,
+  BuilderStore,
+} from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
 import {
-  type BuilderStore,
   serializeBoon,
   serializeDrawback,
   serializeTradition,
-} from "@/spheres/castingTraditions/builderHelpers";
+} from "@/spheres/castingTraditions/builderSerialization";
 import {
   boonDetailPath,
   buildTraditionDetailEntryLists,
@@ -53,7 +55,15 @@ interface BuilderMaps {
   bookMetaMap: Map<string, BookMeta>;
 }
 
-type RawCollectionEntry = { body?: string };
+type RawCollectionEntry = Parameters<typeof render>[0] & { body?: string };
+type RenderedContent = Awaited<ReturnType<typeof render>>["Content"] | null;
+
+function byNameThenId<T extends { name: string; id: string }>(
+  a: T,
+  b: T,
+): number {
+  return a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+}
 
 /**
  * `{system}:{id}` keys of the Ultimate drawbacks, boons, and traditions that a
@@ -96,7 +106,7 @@ export type CastingTraditionCard = {
   href?: string;
   sourceBookTitle: string;
   tagIds: string[];
-  Content?: any;
+  Content?: RenderedContent;
   bodyHtml?: string;
   metadata?: Record<string, string>;
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
@@ -169,11 +179,11 @@ async function getRenderedContent(
   collEntries: Map<string, RawCollectionEntry>,
   bookMetaMap: Map<string, BookMeta>,
   minHeadingDepth = 4,
-): Promise<{ Content: any; bodyHtml?: string }> {
+): Promise<{ Content: RenderedContent; bodyHtml?: string }> {
   const collEntry = collEntries.get(contentEntryKey(type, "power", entry.id));
   if (!collEntry) return { Content: null };
   const edition = entry.edition ?? bookMetaMap.get(entry.sourceBook)?.edition;
-  return renderEmbeddedMarkdownBody(collEntry as any, render as any, {
+  return renderEmbeddedMarkdownBody(collEntry, render, {
     edition,
     system: "power",
     minHeadingDepth,
@@ -183,54 +193,52 @@ async function getRenderedContent(
 
 export async function getCastingTraditionPageData(): Promise<CastingTraditionPageData> {
   const store = await resolveEntryStore();
-  const collEntries = store.rawEntries as Map<string, any>;
+  const collEntries = store.rawEntries as Map<string, RawCollectionEntry>;
   const drawbackMap = store.of<DrawbackEntry>("drawback");
   const boonMap = store.of<BoonEntry>("boon");
   const traditionMap = store.of<TraditionEntry>("tradition");
   const sphereMap = store.of<SphereEntry>("sphere");
   const bookMetaMap = store.books as Map<string, BookMeta>;
   const tagMap = store.tags as Map<string, TagEntry>;
-  const byName = <T extends { name: string }>(a: T, b: T) =>
-    a.name.localeCompare(b.name);
 
   const generalDrawbacks = [...drawbackMap.values()]
     .filter(
       (entry) => entry.drawbackKind === "general" && entry.system === "power",
     )
-    .sort(byName);
+    .sort(byNameThenId);
   const sphereDrawbacks = [...drawbackMap.values()]
     .filter(
       (entry) => entry.drawbackKind === "sphere" && entry.system === "power",
     )
-    .sort(byName);
+    .sort(byNameThenId);
   const dualDrawbacks = [...drawbackMap.values()]
     .filter(
       (entry) =>
         entry.drawbackKind === "dual-sphere" && entry.system === "power",
     )
-    .sort(byName);
+    .sort(byNameThenId);
   const boons = [...boonMap.values()]
     .filter((entry) => entry.system === "power")
-    .sort(byName);
+    .sort(byNameThenId);
   const standardTraditions = [...traditionMap.values()]
     .filter(
       (entry) => entry.system === "power" && entry.traditionKind === "standard",
     )
-    .sort(byName);
+    .sort(byNameThenId);
   const customTraditions = [...traditionMap.values()]
     .filter(
       (entry) => entry.system === "power" && entry.traditionKind !== "standard",
     )
-    .sort(byName);
+    .sort(byNameThenId);
   const allPowerTraditions = [...traditionMap.values()]
     .filter((entry) => entry.system === "power")
-    .sort(byName);
-  const allPowerDrawbacks = [...drawbackMap.values()].filter(
-    (entry) => entry.system === "power",
-  );
-  const allPowerBoons = [...boonMap.values()].filter(
-    (entry) => entry.system === "power",
-  );
+    .sort(byNameThenId);
+  const allPowerDrawbacks = [...drawbackMap.values()]
+    .filter((entry) => entry.system === "power")
+    .sort(byNameThenId);
+  const allPowerBoons = [...boonMap.values()]
+    .filter((entry) => entry.system === "power")
+    .sort(byNameThenId);
   const drawbackRefMap = new Map<string, RefTarget>(
     allPowerDrawbacks.map((entry) => [
       entry.id,
@@ -489,17 +497,21 @@ async function buildCastingTraditionBuilderArtifacts(
   collEntries: Map<string, RawCollectionEntry>,
 ): Promise<BuiltBuilderArtifacts> {
   const drawbacks = powerEntries(maps.drawbackMap.values());
-  const boons = powerEntries(maps.boonMap.values());
-  const traditions = powerEntries(maps.traditionMap.values());
+  const boons = powerEntries(maps.boonMap.values()).sort(byNameThenId);
+  const traditions = powerEntries(maps.traditionMap.values()).sort(
+    byNameThenId,
+  );
   const sphereById = new Map(
     powerEntries(maps.sphereMap.values()).map((entry) => [entry.id, entry]),
   );
-  const allDrawbacks = drawbacks.filter(
-    (entry) =>
-      entry.drawbackKind === "general" ||
-      entry.drawbackKind === "sphere" ||
-      entry.drawbackKind === "dual-sphere",
-  );
+  const allDrawbacks = drawbacks
+    .filter(
+      (entry) =>
+        entry.drawbackKind === "general" ||
+        entry.drawbackKind === "sphere" ||
+        entry.drawbackKind === "dual-sphere",
+    )
+    .sort(byNameThenId);
   const { supersededDrawbacks, supersededBoons, supersededTraditions } =
     buildSupersededSets(maps);
   const [drawbackBodies, boonBodies] = await Promise.all([

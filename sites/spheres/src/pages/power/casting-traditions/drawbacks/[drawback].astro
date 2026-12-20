@@ -25,9 +25,13 @@ import type { BookMeta, BoonEntry, DrawbackEntry, SphereEntry, TagEntry } from "
 import { resolveEntryStore } from "@/spheres/entryStore";
 import { url } from "@spheres-wiki/core/lib/url";
 
+type RenderableCollectionEntry = Parameters<typeof render>[0] & {
+  body?: string;
+};
+
 interface Props {
   drawback: DrawbackEntry;
-  collEntry: any;
+  collEntry: RenderableCollectionEntry | undefined;
   sourceBook: BookMeta | undefined;
   spheres: { id: string; name: string }[];
   incompatibleItems: { name: string; href?: string }[];

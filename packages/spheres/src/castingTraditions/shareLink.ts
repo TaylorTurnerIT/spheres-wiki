@@ -1,23 +1,34 @@
 import {
+  clampManualAdjustment,
+  entryRefHasMetadata,
+  FORBIDDEN_KEYS,
+  MAX_ARRAY_ITEMS,
+  MAX_ENTRY_REPEAT_COUNT,
+  MAX_ID_LENGTH,
+  MAX_OPTION_LENGTH,
   MAX_TRADITION_NAME_LENGTH,
+  mergeEntryRefMetadata,
   parseValidCam,
   SAVED_TRADITIONS_SCHEMA_VERSION,
   type SavedTraditionRecord,
+  sanitizeChoices,
+  sanitizeEntryRefs,
+  sanitizeIdList,
+  sanitizeOptionalId,
   sanitizeTraditionNotes,
 } from "./builderCoreHelpers";
-import type { AbilityScore, TraditionSelection } from "./types";
+import type {
+  AbilityScore,
+  EntryRef,
+  TraditionDraft,
+  TraditionSelection,
+} from "./types";
 
 const TOKEN_PREFIX_DEFLATE = "v1.";
 const TOKEN_PREFIX_RAW = "v1u.";
 const MAX_TOKEN_LENGTH = 8192;
 const MAX_DECOMPRESSED_BYTES = 32768;
-const MAX_ID_LENGTH = 128;
-const MAX_ARRAY_ITEMS = 64;
-const MAX_CHOICE_KEYS = 32;
-const MAX_CHOICE_OPTIONS = 32;
-const MAX_MANUAL_ADJUSTMENT = 99;
 const BASE64URL_RE = /^[A-Za-z0-9_-]+$/;
-const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const RECOGNIZED_WIRE_KEYS = [
   "n",
   "nt",
@@ -29,6 +40,9 @@ const RECOGNIZED_WIRE_KEYS = [
   "d",
   "sd",
   "b",
+  "dr",
+  "sdr",
+  "br",
   "ch",
 ] as const;
 
@@ -44,6 +58,16 @@ export type SharedTraditionPayload = {
   drawbacks: string[];
   sphereDrawbacks: string[];
   boons: string[];
+  drawbackRefs?: EntryRef[];
+  sphereDrawbackRefs?: EntryRef[];
+  boonRefs?: EntryRef[];
+};
+
+type CompactWireEntryRef = {
+  i: string;
+  k?: number;
+  o?: string;
+  sp?: string;
 };
 
 type CompactWirePayload = {
@@ -57,6 +81,9 @@ type CompactWirePayload = {
   d?: string[];
   sd?: string[];
   b?: string[];
+  dr?: CompactWireEntryRef[];
+  sdr?: CompactWireEntryRef[];
+  br?: CompactWireEntryRef[];
   ch?: Record<string, string[]>;
 };
 
@@ -176,45 +203,85 @@ function sanitizeOptionalName(raw: unknown): string | undefined {
   return trimmed || undefined;
 }
 
-function sanitizeOptionalId(raw: unknown): string | undefined {
+function refWireKey(ref: EntryRef): string {
+  return `${ref.id}|${ref.count ?? 1}|${ref.option ?? ""}|${ref.sphere ?? ""}`;
+}
+
+function encodeWireRefs(
+  ids: string[],
+  rawRefs: readonly EntryRef[] | undefined,
+): CompactWireEntryRef[] | undefined {
+  if (!rawRefs || rawRefs.length === 0) return undefined;
+  const allowed = new Set(ids);
+  const refs = sanitizeEntryRefs(rawRefs).filter(
+    (ref) => allowed.has(ref.id) && entryRefHasMetadata(ref),
+  );
+  if (refs.length === 0) return undefined;
+  return refs.map((ref) => ({
+    i: ref.id,
+    ...(ref.count && ref.count > 1 ? { k: ref.count } : {}),
+    ...(ref.option ? { o: ref.option } : {}),
+    ...(ref.sphere ? { sp: ref.sphere } : {}),
+  }));
+}
+
+function parseWireCount(raw: unknown): number | undefined {
+  if (typeof raw !== "number" || !Number.isFinite(raw)) return undefined;
+  const count = Math.min(MAX_ENTRY_REPEAT_COUNT, Math.max(1, Math.trunc(raw)));
+  return count > 1 ? count : undefined;
+}
+
+function parseWireOption(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;
-  const trimmed = raw.trim().slice(0, MAX_ID_LENGTH);
-  return trimmed || undefined;
+  return raw.trim().slice(0, MAX_OPTION_LENGTH) || undefined;
 }
 
-function sanitizeIdList(raw: unknown, maxItems = MAX_ARRAY_ITEMS): string[] {
-  if (!Array.isArray(raw)) return [];
+function parseWireSphere(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const sphere = raw.trim().slice(0, MAX_ID_LENGTH);
+  return sphere && !FORBIDDEN_KEYS.has(sphere) ? sphere : undefined;
+}
+
+function decodeSingleWireRef(
+  item: unknown,
+  allowed: Set<string>,
+): EntryRef | null {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+  const rec = item as Record<string, unknown>;
+  const id = sanitizeOptionalId(rec.i);
+  if (!id || FORBIDDEN_KEYS.has(id) || !allowed.has(id)) return null;
+
+  const ref: EntryRef = { id };
+  const count = parseWireCount(rec.k);
+  if (count) ref.count = count;
+  const option = parseWireOption(rec.o);
+  if (option) ref.option = option;
+  const sphere = parseWireSphere(rec.sp);
+  if (sphere) ref.sphere = sphere;
+
+  return entryRefHasMetadata(ref) ? ref : null;
+}
+
+function decodeWireRefs(
+  raw: unknown,
+  allowedIds: string[],
+): EntryRef[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const allowed = new Set(allowedIds);
   const seen = new Set<string>();
-  const result: string[] = [];
+  const result: EntryRef[] = [];
+
   for (const item of raw) {
-    if (result.length >= maxItems) break;
-    const id = sanitizeOptionalId(item);
-    if (!id || seen.has(id)) continue;
-    seen.add(id);
-    result.push(id);
+    if (result.length >= MAX_ARRAY_ITEMS) break;
+    const ref = decodeSingleWireRef(item, allowed);
+    if (!ref) continue;
+    const key = refWireKey(ref);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(ref);
   }
-  return result;
-}
 
-function sanitizeChoiceMap(raw: unknown): Record<string, string[]> | undefined {
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
-  const result: Record<string, string[]> = {};
-  let count = 0;
-  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
-    if (count >= MAX_CHOICE_KEYS) break;
-    const cleanKey = sanitizeOptionalId(key);
-    if (!cleanKey || FORBIDDEN_KEYS.has(cleanKey)) continue;
-    const options = sanitizeIdList(value, MAX_CHOICE_OPTIONS);
-    if (options.length === 0) continue;
-    result[cleanKey] = options;
-    count += 1;
-  }
-  return count > 0 ? result : undefined;
-}
-
-function clampAdjustment(raw: unknown): number {
-  if (typeof raw !== "number" || !Number.isFinite(raw)) return 0;
-  return Math.min(MAX_MANUAL_ADJUSTMENT, Math.max(0, Math.trunc(raw)));
+  return result.length > 0 ? result : undefined;
 }
 
 function toCompactWirePayload(
@@ -227,9 +294,15 @@ function toCompactWirePayload(
   const drawbacks = sanitizeIdList(payload.drawbacks);
   const sphereDrawbacks = sanitizeIdList(payload.sphereDrawbacks);
   const boons = sanitizeIdList(payload.boons);
-  const choices = sanitizeChoiceMap(payload.choices);
-  const manualGDV = clampAdjustment(payload.manualGDV);
-  const manualBoonSlots = clampAdjustment(payload.manualBoonSlots);
+  const drawbackRefs = encodeWireRefs(drawbacks, payload.drawbackRefs);
+  const sphereDrawbackRefs = encodeWireRefs(
+    sphereDrawbacks,
+    payload.sphereDrawbackRefs,
+  );
+  const boonRefs = encodeWireRefs(boons, payload.boonRefs);
+  const choices = sanitizeChoices(payload.choices);
+  const manualGDV = clampManualAdjustment(payload.manualGDV);
+  const manualBoonSlots = clampManualAdjustment(payload.manualBoonSlots);
 
   const wire: CompactWirePayload = {};
   if (name && name !== "Unnamed Tradition") wire.n = name;
@@ -242,6 +315,9 @@ function toCompactWirePayload(
   if (drawbacks.length > 0) wire.d = drawbacks;
   if (sphereDrawbacks.length > 0) wire.sd = sphereDrawbacks;
   if (boons.length > 0) wire.b = boons;
+  if (drawbackRefs) wire.dr = drawbackRefs;
+  if (sphereDrawbackRefs) wire.sdr = sphereDrawbackRefs;
+  if (boonRefs) wire.br = boonRefs;
   if (choices) wire.ch = choices;
 
   if (Object.keys(wire).length === 0) {
@@ -262,20 +338,29 @@ function fromWireObject(raw: unknown): SharedTraditionPayload | null {
   const notes = sanitizeTraditionNotes(rec.nt);
   const cam = parseValidCam(rec.c);
   const traditionId = sanitizeOptionalId(rec.t);
-  const choices = sanitizeChoiceMap(rec.ch);
+  const choices = sanitizeChoices(rec.ch);
+  const drawbacks = sanitizeIdList(rec.d);
+  const sphereDrawbacks = sanitizeIdList(rec.sd);
+  const boons = sanitizeIdList(rec.b);
+  const drawbackRefs = decodeWireRefs(rec.dr, drawbacks);
+  const sphereDrawbackRefs = decodeWireRefs(rec.sdr, sphereDrawbacks);
+  const boonRefs = decodeWireRefs(rec.br, boons);
 
   return {
     ...(name ? { name } : {}),
     ...(notes ? { notes } : {}),
     ...(cam ? { cam } : {}),
     camOverride: rec.o === 1 || rec.o === true,
-    manualGDV: clampAdjustment(rec.g),
-    manualBoonSlots: clampAdjustment(rec.s),
+    manualGDV: clampManualAdjustment(rec.g),
+    manualBoonSlots: clampManualAdjustment(rec.s),
     ...(traditionId ? { traditionId } : {}),
     ...(choices ? { choices } : {}),
-    drawbacks: sanitizeIdList(rec.d),
-    sphereDrawbacks: sanitizeIdList(rec.sd),
-    boons: sanitizeIdList(rec.b),
+    drawbacks,
+    sphereDrawbacks,
+    boons,
+    ...(drawbackRefs ? { drawbackRefs } : {}),
+    ...(sphereDrawbackRefs ? { sphereDrawbackRefs } : {}),
+    ...(boonRefs ? { boonRefs } : {}),
   };
 }
 
@@ -340,10 +425,10 @@ export function buildTraditionShareUrl(
   return `${origin.replace(/\/$/, "")}${base}${cleanShare}#${token}`;
 }
 
-/** Build the Builder hydration URL so a shared tradition can be edited in place. */
+/** Build the hash-based Builder hydration URL so custom data stays strictly client-side. */
 export function buildBuilderShareUrl(token: string, basePath = "/"): string {
   const base = normalizeBasePath(basePath);
-  return `${base}power/casting-traditions/?share=${encodeURIComponent(token)}#builder`;
+  return `${base}power/casting-traditions/#share=${encodeURIComponent(token)}`;
 }
 
 function tryDecodeUriComponent(value: string): string {
@@ -354,7 +439,7 @@ function tryDecodeUriComponent(value: string): string {
   }
 }
 
-/** Extract a share token from either `#v1...` / `#share=...` or `?share=...` / `?t=...`. */
+/** Extract a share token from `#v1...`, `#share=...`, `#builder&share=...`, `?share=...`, or `?t=...`. */
 export function extractShareTokenFromLocation(locationLike: {
   hash?: string;
   search?: string;
@@ -385,6 +470,105 @@ export function extractShareTokenFromLocation(locationLike: {
   return null;
 }
 
+/** Parse legacy `?d=&sd=&b=&cam=` query parameters into a sanitized `TraditionDraft`. */
+export function decodeLegacyUrlParams(search: string): TraditionDraft | null {
+  if (!search) return null;
+  const params = new URLSearchParams(search);
+  const d = params.get("d");
+  const sd = params.get("sd");
+  const b = params.get("b");
+  const cam = params.get("cam");
+  if (!d && !sd && !b && !cam) return null;
+
+  const parsedCam = parseValidCam(cam);
+  return {
+    ...(parsedCam ? { cam: parsedCam } : {}),
+    camOverride: false,
+    manualGeneralDrawbackValue: 0,
+    manualBoonSlots: 0,
+    drawbacks: d ? sanitizeIdList(d.split(",")).map((id) => ({ id })) : [],
+    sphereDrawbacks: sd
+      ? sanitizeIdList(sd.split(",")).map((id) => ({ id }))
+      : [],
+    boons: b ? sanitizeIdList(b.split(",")).map((id) => ({ id })) : [],
+  };
+}
+
+function splitRefsForShare(refs: readonly EntryRef[]): {
+  ids: string[];
+  metaRefs?: EntryRef[];
+} {
+  const sanitized = sanitizeEntryRefs(refs);
+  const ids: string[] = [];
+  const seen = new Set<string>();
+  const metaRefs: EntryRef[] = [];
+  for (const ref of sanitized) {
+    if (!seen.has(ref.id)) {
+      seen.add(ref.id);
+      ids.push(ref.id);
+    }
+    if (entryRefHasMetadata(ref)) metaRefs.push(ref);
+  }
+  return { ids, metaRefs: metaRefs.length > 0 ? metaRefs : undefined };
+}
+
+export function draftToSharePayload(
+  draft: TraditionDraft,
+): SharedTraditionPayload {
+  const d = splitRefsForShare(draft.drawbacks);
+  const sd = splitRefsForShare(draft.sphereDrawbacks);
+  const b = splitRefsForShare(draft.boons);
+  const name = sanitizeOptionalName(draft.name);
+  const notes = sanitizeTraditionNotes(draft.notes);
+  const cam = parseValidCam(draft.cam);
+  const traditionId = sanitizeOptionalId(draft.traditionId);
+  const choices = sanitizeChoices(draft.choices);
+
+  return {
+    ...(name ? { name } : {}),
+    ...(notes ? { notes } : {}),
+    ...(cam ? { cam } : {}),
+    camOverride: draft.camOverride === true,
+    manualGDV: clampManualAdjustment(draft.manualGeneralDrawbackValue),
+    manualBoonSlots: clampManualAdjustment(draft.manualBoonSlots),
+    ...(traditionId ? { traditionId } : {}),
+    ...(choices ? { choices } : {}),
+    drawbacks: d.ids,
+    sphereDrawbacks: sd.ids,
+    boons: b.ids,
+    ...(d.metaRefs ? { drawbackRefs: d.metaRefs } : {}),
+    ...(sd.metaRefs ? { sphereDrawbackRefs: sd.metaRefs } : {}),
+    ...(b.metaRefs ? { boonRefs: b.metaRefs } : {}),
+  };
+}
+
+export function sharedTraditionToDraft(
+  shared: SharedTraditionPayload,
+): TraditionDraft {
+  return {
+    ...(shared.traditionId ? { traditionId: shared.traditionId } : {}),
+    ...(shared.name ? { name: shared.name } : {}),
+    ...(shared.notes ? { notes: shared.notes } : {}),
+    ...(shared.cam ? { cam: shared.cam } : {}),
+    camOverride: shared.camOverride === true,
+    manualGeneralDrawbackValue: clampManualAdjustment(shared.manualGDV),
+    manualBoonSlots: clampManualAdjustment(shared.manualBoonSlots),
+    drawbacks: mergeEntryRefMetadata(shared.drawbacks, shared.drawbackRefs),
+    sphereDrawbacks: mergeEntryRefMetadata(
+      shared.sphereDrawbacks,
+      shared.sphereDrawbackRefs,
+    ),
+    boons: mergeEntryRefMetadata(shared.boons, shared.boonRefs),
+    ...(shared.choices
+      ? {
+          choices: Object.fromEntries(
+            Object.entries(shared.choices).map(([k, v]) => [k, [...v]]),
+          ),
+        }
+      : {}),
+  };
+}
+
 export function sharedTraditionToSelection(
   shared: SharedTraditionPayload,
 ): TraditionSelection {
@@ -400,9 +584,12 @@ export function sharedTraditionToSelection(
     ...(shared.manualBoonSlots
       ? { manualBoonSlots: shared.manualBoonSlots }
       : {}),
-    drawbacks: shared.drawbacks.map((id) => ({ id })),
-    sphereDrawbacks: shared.sphereDrawbacks.map((id) => ({ id })),
-    boons: shared.boons.map((id) => ({ id })),
+    drawbacks: mergeEntryRefMetadata(shared.drawbacks, shared.drawbackRefs),
+    sphereDrawbacks: mergeEntryRefMetadata(
+      shared.sphereDrawbacks,
+      shared.sphereDrawbackRefs,
+    ),
+    boons: mergeEntryRefMetadata(shared.boons, shared.boonRefs),
     ...(shared.choices ? { choices: shared.choices } : {}),
   };
 }
@@ -424,6 +611,15 @@ export function sharedTraditionToSavedRecord(
     drawbacks: [...shared.drawbacks],
     sphereDrawbacks: [...shared.sphereDrawbacks],
     boons: [...shared.boons],
+    ...(shared.drawbackRefs?.length
+      ? { drawbackRefs: shared.drawbackRefs.map((r) => ({ ...r })) }
+      : {}),
+    ...(shared.sphereDrawbackRefs?.length
+      ? { sphereDrawbackRefs: shared.sphereDrawbackRefs.map((r) => ({ ...r })) }
+      : {}),
+    ...(shared.boonRefs?.length
+      ? { boonRefs: shared.boonRefs.map((r) => ({ ...r })) }
+      : {}),
     ...(shared.cam ? { cam: shared.cam } : {}),
     camOverride: shared.camOverride,
     manualGDV: shared.manualGDV,
@@ -442,6 +638,20 @@ function stableChoiceSignature(
   );
 }
 
+function refListSignature(
+  ids: string[],
+  refs: readonly EntryRef[] | undefined,
+): string {
+  return JSON.stringify(
+    mergeEntryRefMetadata(ids, refs).map((ref) => [
+      ref.id,
+      ref.count ?? 1,
+      ref.option ?? "",
+      ref.sphere ?? "",
+    ]),
+  );
+}
+
 /** Check whether two saved tradition records hold identical tradition content. */
 export function isSameSavedTraditionContent(
   a: SavedTraditionRecord,
@@ -455,9 +665,12 @@ export function isSameSavedTraditionContent(
     a.manualGDV === b.manualGDV &&
     a.manualBoonSlots === b.manualBoonSlots &&
     (a.traditionId ?? "") === (b.traditionId ?? "") &&
-    JSON.stringify(a.drawbacks) === JSON.stringify(b.drawbacks) &&
-    JSON.stringify(a.sphereDrawbacks) === JSON.stringify(b.sphereDrawbacks) &&
-    JSON.stringify(a.boons) === JSON.stringify(b.boons) &&
+    refListSignature(a.drawbacks, a.drawbackRefs) ===
+      refListSignature(b.drawbacks, b.drawbackRefs) &&
+    refListSignature(a.sphereDrawbacks, a.sphereDrawbackRefs) ===
+      refListSignature(b.sphereDrawbacks, b.sphereDrawbackRefs) &&
+    refListSignature(a.boons, a.boonRefs) ===
+      refListSignature(b.boons, b.boonRefs) &&
     stableChoiceSignature(a.choices) === stableChoiceSignature(b.choices)
   );
 }
