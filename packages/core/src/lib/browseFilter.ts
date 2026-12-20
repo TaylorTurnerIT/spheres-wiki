@@ -6,12 +6,6 @@
  * that reads these decisions off the live DOM.
  */
 
-import { wikiThemeConfig } from "virtual:wiki-config/theme";
-
-const DEFAULT_SYSTEM_IDS = wikiThemeConfig.systemAccents.map(
-  (accent) => accent.id,
-);
-
 export interface BrowseState {
   q: string;
   system: string;
@@ -58,7 +52,7 @@ export function parseBrowseParams(search: string): BrowseState {
 /** Parse legacy `/pages/` hash deep links (`#power`, `#prestige-classes`, `#pages-power-rules`). */
 export function parsePagesHash(
   hash: string,
-  systemIds: readonly string[] = DEFAULT_SYSTEM_IDS,
+  systemIds: readonly string[] = [],
 ): Partial<BrowseState> {
   const raw = hash.startsWith("#") ? hash.slice(1) : hash;
   if (!raw) return {};
