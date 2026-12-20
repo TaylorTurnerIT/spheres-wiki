@@ -268,6 +268,39 @@ function rewriteEntryRelationships<T extends CoreIdentityEntry>(
   return { ...record, entry: rewritten as T };
 }
 
+/** Rewrite a single relationship ID field and record its original value on collision rename. */
+export function rewriteFieldWithCanonical(
+  entry: Record<string, unknown>,
+  targetType: string,
+  field: string,
+  canonicalField: string,
+  rewrite: RelatedIdRewriteCallback,
+): void {
+  const original = entry[field];
+  const rewritten = rewrite(targetType, original);
+  entry[field] = rewritten;
+  if (typeof original === "string" && rewritten !== original) {
+    entry[canonicalField] = original;
+  }
+}
+
+/** Rewrite an array of relationship IDs and record the original array on any collision rename. */
+export function rewriteIdListWithCanonical(
+  entry: Record<string, unknown>,
+  targetType: string,
+  field: string,
+  canonicalField: string,
+  rewrite: RelatedIdRewriteCallback,
+): void {
+  const original = entry[field];
+  if (!Array.isArray(original)) return;
+  const rewritten = original.map((id) => rewrite(targetType, id));
+  entry[field] = rewritten;
+  if (rewritten.some((id, index) => id !== original[index])) {
+    entry[canonicalField] = [...original];
+  }
+}
+
 /**
  * Assign deterministic, system-scoped ids without dropping any entry.
  * Explicit ids are reserved before generated suffixes are chosen, and

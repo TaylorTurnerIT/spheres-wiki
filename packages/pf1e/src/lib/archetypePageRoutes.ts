@@ -21,6 +21,7 @@ import {
 import { buildCoreOrderedTagIds } from "@spheres-wiki/core/lib/tags";
 import { url as defaultUrl } from "@spheres-wiki/core/lib/url";
 import type { TocGroup, TocItem } from "@spheres-wiki/core/types";
+import { getPf1eEntryAutoTags } from "../plugins/pf1ePlugin";
 import type {
   Pf1eArchetypeEntry as ArchetypeEntry,
   Pf1eArchetypeFeatureEntry as ArchetypeFeatureEntry,
@@ -575,9 +576,7 @@ function defaultBuildTagIds(
   _bookMetaMap: ReadonlyMap<string, BookMeta>,
   tagMap: ReadonlyMap<string, TagEntry>,
 ): string[] {
-  const autoTags =
-    entry.type === "class-trait" || entry.type === "feat" ? [entry.type] : [];
-  return buildCoreOrderedTagIds(entry, autoTags, tagMap);
+  return buildCoreOrderedTagIds(entry, getPf1eEntryAutoTags(entry), tagMap);
 }
 
 /**

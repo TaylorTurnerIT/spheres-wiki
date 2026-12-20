@@ -2,6 +2,7 @@ import type { z } from "zod";
 import {
   composeEntrySchema,
   type EditionOrderingPolicy,
+  type EntryResolveContext,
   type EntryTypeDef,
   type MutableCoreEntryStore,
   type PathInferenceResult,
@@ -39,6 +40,75 @@ function stripUndefinedFields(
   return clean;
 }
 
+function mergeExtensionFields(
+  target: Record<string, z.ZodRawShape[string]>,
+  source: z.ZodRawShape,
+  owners: Map<string, string>,
+  pluginName: string,
+  label: string,
+): void {
+  for (const [key, fieldSchema] of Object.entries(source)) {
+    const existingOwner = owners.get(key);
+    if (existingOwner) {
+      throw new Error(
+        `Duplicate ${label} "${key}" registered by both "${existingOwner}" and "${pluginName}"`,
+      );
+    }
+    owners.set(key, pluginName);
+    target[key] = fieldSchema;
+  }
+}
+
+function recordSchemaExtensions(
+  plugin: WikiPlugin,
+  schemaExtensions: Map<string, Record<string, z.ZodRawShape[string]>>,
+  schemaFieldOwners: Map<string, Map<string, string>>,
+  schemaExtensionOwners: Map<string, string>,
+): void {
+  if (!plugin.schemaExtensions) return;
+  for (const [type, shape] of Object.entries(plugin.schemaExtensions)) {
+    const existing: Record<string, z.ZodRawShape[string]> =
+      schemaExtensions.get(type) ?? {};
+    const owners = schemaFieldOwners.get(type) ?? new Map<string, string>();
+    mergeExtensionFields(
+      existing,
+      shape,
+      owners,
+      plugin.name,
+      `schema extension for "${type}"`,
+    );
+    schemaExtensions.set(type, existing);
+    schemaFieldOwners.set(type, owners);
+    if (!schemaExtensionOwners.has(type)) {
+      schemaExtensionOwners.set(type, plugin.name);
+    }
+  }
+}
+
+function recordEnrichExtensions(
+  plugin: WikiPlugin,
+  enrichExtensions: Map<
+    string,
+    Array<
+      (
+        entry: Record<string, unknown>,
+        body: string | undefined,
+      ) => Record<string, unknown>
+    >
+  >,
+  enrichExtensionOwners: Map<string, string>,
+): void {
+  if (!plugin.enrichNormalizedExtensions) return;
+  for (const [type, fn] of Object.entries(plugin.enrichNormalizedExtensions)) {
+    const list = enrichExtensions.get(type) ?? [];
+    list.push(fn);
+    enrichExtensions.set(type, list);
+    if (!enrichExtensionOwners.has(type)) {
+      enrichExtensionOwners.set(type, plugin.name);
+    }
+  }
+}
+
 function collectPluginExtensions(plugins: readonly WikiPlugin[]): {
   baseExtensions: z.ZodRawShape;
   schemaExtensions: Map<string, z.ZodRawShape>;
@@ -51,9 +121,17 @@ function collectPluginExtensions(plugins: readonly WikiPlugin[]): {
       ) => Record<string, unknown>
     >
   >;
+  schemaExtensionOwners: Map<string, string>;
+  enrichExtensionOwners: Map<string, string>;
 } {
-  const baseExtensions: z.ZodRawShape = {};
-  const schemaExtensions = new Map<string, z.ZodRawShape>();
+  const baseExtensions: Record<string, z.ZodRawShape[string]> = {};
+  const baseOwners = new Map<string, string>();
+  const schemaExtensions = new Map<
+    string,
+    Record<string, z.ZodRawShape[string]>
+  >();
+  const schemaFieldOwners = new Map<string, Map<string, string>>();
+  const schemaExtensionOwners = new Map<string, string>();
   const enrichExtensions = new Map<
     string,
     Array<
@@ -63,29 +141,34 @@ function collectPluginExtensions(plugins: readonly WikiPlugin[]): {
       ) => Record<string, unknown>
     >
   >();
+  const enrichExtensionOwners = new Map<string, string>();
 
   for (const plugin of plugins) {
     if (plugin.baseFieldExtensions) {
-      Object.assign(baseExtensions, plugin.baseFieldExtensions);
+      mergeExtensionFields(
+        baseExtensions,
+        plugin.baseFieldExtensions,
+        baseOwners,
+        plugin.name,
+        "base field extension",
+      );
     }
-    if (plugin.schemaExtensions) {
-      for (const [type, shape] of Object.entries(plugin.schemaExtensions)) {
-        const existing = schemaExtensions.get(type) ?? {};
-        schemaExtensions.set(type, { ...existing, ...shape });
-      }
-    }
-    if (plugin.enrichNormalizedExtensions) {
-      for (const [type, fn] of Object.entries(
-        plugin.enrichNormalizedExtensions,
-      )) {
-        const list = enrichExtensions.get(type) ?? [];
-        list.push(fn);
-        enrichExtensions.set(type, list);
-      }
-    }
+    recordSchemaExtensions(
+      plugin,
+      schemaExtensions,
+      schemaFieldOwners,
+      schemaExtensionOwners,
+    );
+    recordEnrichExtensions(plugin, enrichExtensions, enrichExtensionOwners);
   }
 
-  return { baseExtensions, schemaExtensions, enrichExtensions };
+  return {
+    baseExtensions,
+    schemaExtensions,
+    enrichExtensions,
+    schemaExtensionOwners,
+    enrichExtensionOwners,
+  };
 }
 
 function buildComposedSchemaVariant(
@@ -127,6 +210,34 @@ function collectTypeEnrichers(
   return enrichers;
 }
 
+function validateExtensionTargets(
+  entryTypesByType: ReadonlyMap<string, EntryTypeDef>,
+  owners: ReadonlyMap<string, string>,
+  label: string,
+): void {
+  for (const [type, owner] of owners) {
+    if (!entryTypesByType.has(type)) {
+      throw new Error(
+        `${label} for unregistered entry type "${type}" registered by plugin "${owner}"`,
+      );
+    }
+  }
+}
+
+function resolveEditionPolicy(
+  plugin: WikiPlugin,
+  current: EditionOrderingPolicy | undefined,
+  currentOwner: string | undefined,
+): { policy: EditionOrderingPolicy | undefined; owner: string | undefined } {
+  if (!plugin.editionPolicy) return { policy: current, owner: currentOwner };
+  if (current) {
+    throw new Error(
+      `Duplicate editionPolicy registered by both "${currentOwner}" and "${plugin.name}"`,
+    );
+  }
+  return { policy: plugin.editionPolicy, owner: plugin.name };
+}
+
 /**
  * Compose layered `WikiPlugin`s (`core`, `pf1e`, `spheres`, etc.) into one
  * validated runtime registry with merged Zod schemas, priority-sorted path
@@ -135,8 +246,13 @@ function collectTypeEnrichers(
 export function composeWikiPlugins(
   plugins: readonly WikiPlugin[],
 ): ComposedWikiPlugins {
-  const { baseExtensions, schemaExtensions, enrichExtensions } =
-    collectPluginExtensions(plugins);
+  const {
+    baseExtensions,
+    schemaExtensions,
+    enrichExtensions,
+    schemaExtensionOwners,
+    enrichExtensionOwners,
+  } = collectPluginExtensions(plugins);
   const hasBaseExtensions = Object.keys(baseExtensions).length > 0;
   const entryTypesByType = new Map<string, EntryTypeDef>();
   const pathRuleEntries: Array<{
@@ -156,10 +272,17 @@ export function composeWikiPlugins(
     >
   >();
   let editionPolicy: EditionOrderingPolicy | undefined;
+  let editionPolicyOwner: string | undefined;
   let order = 0;
 
   for (const plugin of plugins) {
-    if (plugin.editionPolicy) editionPolicy = plugin.editionPolicy;
+    const resolved = resolveEditionPolicy(
+      plugin,
+      editionPolicy,
+      editionPolicyOwner,
+    );
+    editionPolicy = resolved.policy;
+    editionPolicyOwner = resolved.owner;
     if (plugin.postResolve) postResolvers.push(plugin.postResolve);
 
     for (const def of plugin.entryTypes) {
@@ -195,6 +318,17 @@ export function composeWikiPlugins(
     throw new Error("composeWikiPlugins requires at least one EntryTypeDef");
   }
 
+  validateExtensionTargets(
+    entryTypesByType,
+    schemaExtensionOwners,
+    "Schema extension",
+  );
+  validateExtensionTargets(
+    entryTypesByType,
+    enrichExtensionOwners,
+    "Enricher extension",
+  );
+
   pathRuleEntries.sort((a, b) => a.priority - b.priority || a.order - b.order);
 
   return {
@@ -208,6 +342,24 @@ export function composeWikiPlugins(
       variants as [z.ZodObject<z.ZodRawShape>, ...z.ZodObject<z.ZodRawShape>[]],
     ),
   };
+}
+
+/** Return all registered entry type names from a composed plugin registry. */
+export function getRegisteredEntryTypes(
+  registry: ComposedWikiPlugins,
+): readonly string[] {
+  return [...registry.entryTypesByType.keys()];
+}
+
+/** Compute intrinsic plugin-defined auto-tags for an entry via `EntryTypeDef.autoTags`. */
+export function getPluginAutoTags(
+  registry: ComposedWikiPlugins,
+  entry: { readonly type: string } & Record<string, unknown>,
+  ctx?: EntryResolveContext,
+): readonly string[] {
+  const def = registry.entryTypesByType.get(entry.type);
+  if (!def?.autoTags) return [];
+  return def.autoTags(entry, ctx);
 }
 
 /**

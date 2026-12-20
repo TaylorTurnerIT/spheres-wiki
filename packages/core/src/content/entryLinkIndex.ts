@@ -5,12 +5,17 @@ import { parse as parseYaml } from "yaml";
 import {
   type CoreBaseEntry,
   type CoreBookMeta,
-  type CoreIdentityRecord,
+  type CoreEntryStore,
+  type CoreTagEntry,
   type EntryResolveContext,
   mergeNormalizedEntry,
 } from "../contracts/entryPlugin";
 import { contentEntryKey } from "../lib/entryKey";
-import { assignUniqueEntryIds } from "./identity";
+import {
+  buildCoreEntryStore,
+  buildCoreTagMap,
+  type CoreStoreBookInput,
+} from "./entryStore";
 import { type ComposedWikiPlugins, inferEntryFromPath } from "./pluginRegistry";
 
 const FRONTMATTER_CHUNK_SIZE = 4096;
@@ -25,6 +30,7 @@ const DEFAULT_FRONTMATTER_KEYS = new Set([
   "type",
   "edition",
   "modifies",
+  "tags",
   "category",
   "className",
   "archetypeId",
@@ -80,7 +86,8 @@ interface CreateEntryLinkIndexOptions {
   readonly canonicalSphereId?: (sphereId: string, canonical?: string) => string;
 }
 
-interface EntryLinkIndex {
+export interface EntryLinkIndex {
+  bindStore(store: CoreEntryStore): void;
   resolveEditionForFile(filePath?: string): string | undefined;
   getEntryUrl(
     type: string,
@@ -162,10 +169,24 @@ function parseSimpleScalar(rawValue: string): string | null {
   return (commentIndex === -1 ? value : value.slice(0, commentIndex)).trim();
 }
 
+function parseInlineStringArray(rawValue: string): string[] | null {
+  const value = rawValue.trim();
+  if (!value.startsWith("[") || !value.endsWith("]")) return null;
+  const inner = value.slice(1, -1).trim();
+  if (inner === "") return [];
+  const items: string[] = [];
+  for (const token of inner.split(",")) {
+    const parsed = parseSimpleScalar(token);
+    if (parsed === null) return null;
+    items.push(parsed);
+  }
+  return items;
+}
+
 function parseEntryScalarFrontmatter(
   yaml: string,
-): Record<string, string> | null {
-  const frontmatter: Record<string, string> = {};
+): Record<string, unknown> | null {
+  const frontmatter: Record<string, unknown> = {};
   for (const line of yaml.split(/\r?\n/)) {
     const match = line.match(/^([A-Za-z][A-Za-z0-9_-]*):(?:\s*(.*))?$/);
     if (!match) continue;
@@ -173,11 +194,20 @@ function parseEntryScalarFrontmatter(
     if (!DEFAULT_FRONTMATTER_KEYS.has(key)) continue;
     if (key === "isAlternateClassFeature") return null;
 
+    if (key === "tags") {
+      const tags = parseInlineStringArray(rawValue);
+      if (tags === null) return null;
+      frontmatter.tags = tags;
+      continue;
+    }
+
     const value = parseSimpleScalar(rawValue);
     if (value === null) return null;
     frontmatter[key] = value;
   }
-  return frontmatter.name ? frontmatter : null;
+  return typeof frontmatter.name === "string" && frontmatter.name
+    ? frontmatter
+    : null;
 }
 
 function readFrontmatter(filePath: string): Record<string, unknown> {
@@ -255,56 +285,6 @@ export function createEntryLinkIndex(
     return bookYamlCache.get(bookSlug) ?? {};
   }
 
-  function readRecord(
-    filePath: string,
-    sourceIndex: number,
-  ): (CoreIdentityRecord & { entry: Record<string, unknown> }) | null {
-    const relPath = path.relative(contentDir, filePath);
-    const parts = relPath.split(path.sep);
-    const bookSlug = parts[0];
-    const entryPath = parts.slice(1).join("/");
-    const bookMeta = getBookMeta(bookSlug);
-    if (bookMeta.staged === true) return null;
-
-    const frontmatter = readFrontmatter(filePath);
-    const inferred = inferEntryFromPath(registry, entryPath, knownSystems);
-    const normalized = mergeNormalizedEntry(
-      frontmatter,
-      inferred,
-      bookMeta.system,
-    );
-    if (
-      typeof normalized.system === "string" &&
-      stagedSystems.has(normalized.system)
-    ) {
-      return null;
-    }
-
-    const entryType =
-      typeof normalized.type === "string" ? normalized.type : null;
-    const entryId = typeof normalized.id === "string" ? normalized.id : null;
-    if (!entryType || !entryId) return null;
-
-    const fullMeta = {
-      slug: bookSlug,
-      title: bookMeta.title ?? bookSlug,
-      publisher: bookMeta.publisher ?? "",
-      publishedDate: bookMeta.publishedDate ?? "1970-01-01",
-      edition: bookMeta.edition,
-    };
-
-    return {
-      sourceBook: bookSlug,
-      sourceBookTitle: bookMeta.title,
-      publishedDate: bookMeta.publishedDate ?? "1970-01-01",
-      sourceIndex,
-      edition: policy
-        ? policy.effectiveEdition(normalized, fullMeta)
-        : undefined,
-      entry: { ...normalized, type: entryType, id: entryId },
-    };
-  }
-
   function indexSingleEntry(
     idx: IndexCache,
     entry: Record<string, unknown>,
@@ -349,65 +329,186 @@ export function createEntryLinkIndex(
     }
   }
 
-  function buildCache(): IndexCache {
-    const mapsByType = new Map<string, Map<string, CoreBaseEntry>>();
+  function buildIndexFromStore(store: CoreEntryStore): IndexCache {
     const idx: IndexCache = {
       entries: new Map(),
       unscopedIds: new Map(),
       names: new Map(),
       sphereCanonical: new Map(),
       resolveCtx: {
-        books: new Map(),
-        tags: new Map(),
+        books: store.books,
+        tags: store.tags,
         knownSystems,
         routableSystems,
         of<T extends CoreBaseEntry = CoreBaseEntry>(type: string) {
-          return (mapsByType.get(type) ?? new Map()) as ReadonlyMap<string, T>;
+          return store.of<T>(type);
         },
         get<T extends CoreBaseEntry = CoreBaseEntry>(
           type: string,
           system: string | undefined,
           id: string,
         ) {
-          return mapsByType.get(type)?.get(`${system ?? ""}:${id}`) as
-            | T
-            | undefined;
+          return store.get<T>(type, system, id);
         },
       },
     };
 
-    if (!fs.existsSync(contentDir)) return idx;
-
-    const records: Array<
-      CoreIdentityRecord & { entry: Record<string, unknown> }
-    > = [];
-    for (const [sourceIndex, filePath] of getMarkdownFilesRecursively(
-      contentDir,
-    ).entries()) {
-      const rec = readRecord(filePath, sourceIndex);
-      if (rec) records.push(rec);
+    for (const type of store.types()) {
+      for (const entry of store.values(type)) {
+        const record = entry as unknown as Record<string, unknown>;
+        const originalId = entry.canonicalId ?? entry.id;
+        const book = store.books.get(entry.sourceBook);
+        const edition = policy
+          ? policy.effectiveEdition(record, book)
+          : entry.edition;
+        indexSingleEntry(idx, record, originalId, edition);
+      }
     }
 
-    const assigned = assignUniqueEntryIds(records, registry);
-    for (const record of assigned) {
-      if (record.entry.modifies) continue;
-      const entry = record.entry as unknown as CoreBaseEntry;
-      const typeMap = mapsByType.get(entry.type) ?? new Map();
-      typeMap.set(`${entry.system ?? ""}:${entry.id}`, entry);
-      mapsByType.set(entry.type, typeMap);
-    }
-
-    for (const record of assigned) {
-      if (record.entry.modifies) continue;
-      const rawEntry = record.entry as Record<string, unknown>;
-      const typeDef = registry.entryTypesByType.get(String(rawEntry.type));
-      const enriched = typeDef?.enrichResolved
-        ? typeDef.enrichResolved(rawEntry, idx.resolveCtx)
-        : rawEntry;
-      indexSingleEntry(idx, enriched, record.originalId, record.edition);
+    for (const tag of store.tags.values()) {
+      const record = tag as unknown as Record<string, unknown>;
+      const book = store.books.get(tag.sourceBook);
+      const edition = policy
+        ? policy.effectiveEdition(record, book)
+        : undefined;
+      indexSingleEntry(idx, record, tag.id, edition);
     }
 
     return idx;
+  }
+
+  function toFullBookMeta(
+    bookSlug: string,
+    bookMeta: Partial<CoreBookMeta>,
+  ): CoreBookMeta {
+    return {
+      slug: bookSlug,
+      title: bookMeta.title ?? bookSlug,
+      publisher: bookMeta.publisher ?? "",
+      publishedDate: bookMeta.publishedDate ?? "1970-01-01",
+      ...(bookMeta.edition ? { edition: bookMeta.edition } : {}),
+      ...(bookMeta.system ? { system: bookMeta.system } : {}),
+      ...(bookMeta.staged !== undefined ? { staged: bookMeta.staged } : {}),
+    };
+  }
+
+  function readRecord(
+    filePath: string,
+  ): { bookSlug: string; bookMeta: CoreBookMeta; entry: CoreBaseEntry } | null {
+    const relPath = path.relative(contentDir, filePath);
+    const parts = relPath.split(path.sep);
+    const bookSlug = parts[0];
+    const entryPath = parts.slice(1).join("/");
+    const rawMeta = getBookMeta(bookSlug);
+    if (rawMeta.staged === true) return null;
+
+    const frontmatter = readFrontmatter(filePath);
+    const inferred = inferEntryFromPath(registry, entryPath, knownSystems);
+    const normalized = mergeNormalizedEntry(
+      frontmatter,
+      inferred,
+      rawMeta.system,
+    );
+    if (
+      typeof normalized.system === "string" &&
+      stagedSystems.has(normalized.system)
+    ) {
+      return null;
+    }
+
+    const entryType =
+      typeof normalized.type === "string" ? normalized.type : null;
+    const entryId = typeof normalized.id === "string" ? normalized.id : null;
+    if (!entryType || !entryId) return null;
+
+    const isPatch =
+      typeof normalized.modifies === "string" && normalized.modifies.length > 0;
+    const tagField = Array.isArray(normalized.tags)
+      ? { tags: normalized.tags }
+      : isPatch
+        ? {}
+        : { tags: [] };
+    return {
+      bookSlug,
+      bookMeta: toFullBookMeta(bookSlug, rawMeta),
+      entry: {
+        ...normalized,
+        type: entryType,
+        id: entryId,
+        sourceBook: bookSlug,
+        ...tagField,
+      } as unknown as CoreBaseEntry,
+    };
+  }
+
+  function buildCache(): IndexCache {
+    if (!fs.existsSync(contentDir)) {
+      return buildIndexFromStore(
+        buildCoreEntryStore({
+          registry,
+          books: [],
+          stagedSystems,
+          knownSystems,
+          routableSystems,
+        }),
+      );
+    }
+
+    const bookMetaMap = new Map<string, CoreBookMeta>();
+    const entriesByBook = new Map<string, CoreBaseEntry[]>();
+    const tagsByBook = new Map<
+      string,
+      Array<Omit<CoreTagEntry, "type" | "sourceBook">>
+    >();
+
+    for (const filePath of getMarkdownFilesRecursively(contentDir)) {
+      const rec = readRecord(filePath);
+      if (!rec) continue;
+      if (!bookMetaMap.has(rec.bookSlug)) {
+        bookMetaMap.set(rec.bookSlug, rec.bookMeta);
+      }
+      if (rec.entry.type === "tag") {
+        const list = tagsByBook.get(rec.bookSlug) ?? [];
+        list.push(
+          rec.entry as unknown as Omit<CoreTagEntry, "type" | "sourceBook">,
+        );
+        tagsByBook.set(rec.bookSlug, list);
+        continue;
+      }
+      const list = entriesByBook.get(rec.bookSlug) ?? [];
+      list.push(rec.entry);
+      entriesByBook.set(rec.bookSlug, list);
+    }
+
+    const tagMap = buildCoreTagMap(
+      [...tagsByBook.entries()].map(([slug, rawTagEntries]) => ({
+        slug,
+        rawTagEntries,
+      })),
+    );
+    const books: CoreStoreBookInput[] = [...entriesByBook.entries()].map(
+      ([slug, entries]) => {
+        const meta = bookMetaMap.get(slug);
+        return {
+          slug,
+          publishedDate: meta?.publishedDate ?? "1970-01-01",
+          sourceBookTitle: meta?.title,
+          edition: meta?.edition,
+          entries,
+        };
+      },
+    );
+
+    const store = buildCoreEntryStore({
+      registry,
+      books,
+      stagedSystems,
+      knownSystems,
+      routableSystems,
+      bookMetaMap,
+      tagMap,
+    });
+    return buildIndexFromStore(store);
   }
 
   function ensureCache(): IndexCache {
@@ -448,6 +549,13 @@ export function createEntryLinkIndex(
   }
 
   return {
+    bindStore(store: CoreEntryStore): void {
+      for (const [slug, meta] of store.books) {
+        bookYamlCache.set(slug, meta);
+      }
+      cache = buildIndexFromStore(store);
+    },
+
     resolveEditionForFile(filePath?: string): string | undefined {
       if (!filePath || !policy) return undefined;
       const resolved = path.resolve(filePath);

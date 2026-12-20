@@ -12,15 +12,13 @@ import {
   type RawCollectionEntry,
   type ScopedEntryKey,
 } from "../contracts/entryPlugin";
-import { contentEntryKey } from "../lib/entryKey";
+import { contentEntryKey, toScopedEntryKey } from "../lib/entryKey";
 import {
   applySinglePatch,
+  comparePatchRecords,
   type PatchableEntry,
 } from "../lib/errataDagVerifier";
-import {
-  assignUniqueEntryIds,
-  compareRecordsByPublishedDate,
-} from "./identity";
+import { assignUniqueEntryIds } from "./identity";
 import { type ComposedWikiPlugins, inferEntryFromPath } from "./pluginRegistry";
 
 type RawTagInput = Omit<CoreTagEntry, "type" | "sourceBook">;
@@ -52,10 +50,6 @@ interface ResolveCoreStoreInput<
 }
 
 const EMPTY_SCOPED_MAP: ReadonlyMap<ScopedEntryKey, CoreBaseEntry> = new Map();
-
-function scopedKey(system: string | undefined, id: string): ScopedEntryKey {
-  return `${system ?? ""}:${id}`;
-}
 
 function isStaged(
   system: string | undefined,
@@ -175,7 +169,9 @@ function createMapAccessors(
       system: string | undefined,
       id: string,
     ) {
-      return mapsByType.get(type)?.get(scopedKey(system, id)) as T | undefined;
+      return mapsByType.get(type)?.get(toScopedEntryKey(system, id)) as
+        | T
+        | undefined;
     },
   };
 }
@@ -196,17 +192,19 @@ function createResolveContext(
   };
 }
 
-function applyPatchRecord(
-  patch: CoreBaseEntry,
+function applyPatchRecord<TRecord extends CoreAssignedRecord<CoreBaseEntry>>(
+  record: TRecord,
   mapsByType: Map<string, Map<ScopedEntryKey, CoreBaseEntry>>,
   entryPatchSourceBooks: Map<GlobalEntryKey, string[]>,
+  appliedPatchesByKey: Map<GlobalEntryKey, TRecord[]>,
 ): void {
+  const patch = record.entry;
   const typeMap = mapsByType.get(patch.type);
   if (!typeMap) return;
   const targetId = patch.modifies;
   if (!targetId) return;
 
-  const targetKey = scopedKey(patch.system, targetId);
+  const targetKey = toScopedEntryKey(patch.system, targetId);
   const existing = typeMap.get(targetKey);
   if (!existing) {
     throw new Error(
@@ -219,6 +217,10 @@ function applyPatchRecord(
   patchBooks.push(patch.sourceBook);
   entryPatchSourceBooks.set(resolvedKey, patchBooks);
 
+  const patchRecords = appliedPatchesByKey.get(resolvedKey) ?? [];
+  patchRecords.push(record);
+  appliedPatchesByKey.set(resolvedKey, patchRecords);
+
   const patched = applySinglePatch(
     existing as unknown as PatchableEntry,
     patch as unknown as PatchableEntry,
@@ -226,13 +228,16 @@ function applyPatchRecord(
   typeMap.set(targetKey, patched as unknown as CoreBaseEntry);
 }
 
-function buildMapsFromAssigned(
-  assigned: readonly CoreAssignedRecord<CoreBaseEntry>[],
+function buildMapsFromAssigned<
+  TRecord extends CoreAssignedRecord<CoreBaseEntry>,
+>(
+  assigned: readonly TRecord[],
   registry: ComposedWikiPlugins,
 ): {
   mapsByType: Map<string, Map<ScopedEntryKey, CoreBaseEntry>>;
   entrySourceBook: Map<GlobalEntryKey, string>;
   entryPatchSourceBooks: Map<GlobalEntryKey, string[]>;
+  appliedPatchesByKey: Map<GlobalEntryKey, TRecord[]>;
 } {
   const mapsByType = new Map<string, Map<ScopedEntryKey, CoreBaseEntry>>();
   for (const type of registry.entryTypesByType.keys()) {
@@ -243,7 +248,8 @@ function buildMapsFromAssigned(
 
   const entrySourceBook = new Map<GlobalEntryKey, string>();
   const entryPatchSourceBooks = new Map<GlobalEntryKey, string[]>();
-  const patches: CoreAssignedRecord<CoreBaseEntry>[] = [];
+  const appliedPatchesByKey = new Map<GlobalEntryKey, TRecord[]>();
+  const patches: TRecord[] = [];
 
   for (const record of assigned) {
     const { entry } = record;
@@ -257,19 +263,29 @@ function buildMapsFromAssigned(
       typeMap = new Map();
       mapsByType.set(entry.type, typeMap);
     }
-    typeMap.set(scopedKey(entry.system, entry.id), entry);
+    typeMap.set(toScopedEntryKey(entry.system, entry.id), entry);
     entrySourceBook.set(
       contentEntryKey(entry.type, entry.system, entry.id),
       record.sourceBook,
     );
   }
 
-  patches.sort(compareRecordsByPublishedDate);
-  for (const { entry } of patches) {
-    applyPatchRecord(entry, mapsByType, entryPatchSourceBooks);
+  patches.sort(comparePatchRecords);
+  for (const patchRecord of patches) {
+    applyPatchRecord(
+      patchRecord,
+      mapsByType,
+      entryPatchSourceBooks,
+      appliedPatchesByKey,
+    );
   }
 
-  return { mapsByType, entrySourceBook, entryPatchSourceBooks };
+  return {
+    mapsByType,
+    entrySourceBook,
+    entryPatchSourceBooks,
+    appliedPatchesByKey,
+  };
 }
 
 function runResolvedEnrichers(
@@ -507,6 +523,60 @@ function processCollectionBook<
   return { slug, tagEntries, tagRawEntries, contentRecords };
 }
 
+function buildPatchedRawEntry<TRaw extends RawCollectionEntry>(
+  record: CoreAssignedRecord<CoreBaseEntry> & { collEntry: TRaw },
+  patchedEntry: CoreBaseEntry,
+  appliedPatches: ReadonlyArray<
+    CoreAssignedRecord<CoreBaseEntry> & { collEntry: TRaw }
+  >,
+): TRaw {
+  const mergedData: Record<string, unknown> = {
+    ...(record.collEntry.data as Record<string, unknown>),
+    ...patchedEntry,
+  };
+  delete mergedData.modifies;
+
+  if (appliedPatches.length === 0) {
+    return {
+      ...record.collEntry,
+      data: mergedData,
+    };
+  }
+
+  let body = record.collEntry.body;
+  let rendered = (record.collEntry as Record<string, unknown>).rendered;
+  let bodyReplaced = false;
+  const patchDigests: string[] = [];
+  for (const patchRecord of appliedPatches) {
+    const patchBody = patchRecord.collEntry.body;
+    if (typeof patchBody === "string" && patchBody.trim().length > 0) {
+      body = patchBody;
+      bodyReplaced = true;
+      rendered = (patchRecord.collEntry as Record<string, unknown>).rendered;
+    }
+    patchDigests.push(
+      patchRecord.collEntry.digest ??
+        `${patchRecord.sourceBook}:${patchRecord.entry.id}`,
+    );
+  }
+  const digest = `${record.collEntry.digest ?? ""}|${patchDigests.join("|")}`;
+
+  const result = {
+    ...record.collEntry,
+    data: mergedData,
+    body,
+    digest,
+  } as unknown as Record<string, unknown>;
+  if (bodyReplaced) {
+    if (rendered !== undefined) {
+      result.rendered = rendered;
+    } else {
+      delete result.rendered;
+    }
+  }
+  return result as TRaw;
+}
+
 /**
  * Resolve every book collection in parallel into a single `CoreEntryStore`.
  * Site layers inject `bookMetaModules`, `markdownPaths`, and `getCollection`
@@ -548,26 +618,33 @@ export async function resolveCoreEntryStore<
     input.registry,
   ) as Array<CoreAssignedRecord<CoreBaseEntry> & { collEntry: TRaw }>;
 
-  const { mapsByType, entrySourceBook, entryPatchSourceBooks } =
-    buildMapsFromAssigned(assigned, input.registry);
+  const {
+    mapsByType,
+    entrySourceBook,
+    entryPatchSourceBooks,
+    appliedPatchesByKey,
+  } = buildMapsFromAssigned(assigned, input.registry);
 
   const rawEntries = new Map<GlobalEntryKey, TRaw>([
     ...assigned
       .filter(({ entry }) => !entry.modifies)
-      .map(
-        (record) =>
-          [
-            contentEntryKey(
-              record.entry.type,
-              record.entry.system,
-              record.entry.id,
-            ),
-            {
-              ...record.collEntry,
-              data: { ...record.collEntry.data, ...record.entry },
-            },
-          ] as [GlobalEntryKey, TRaw],
-      ),
+      .map((record) => {
+        const key = contentEntryKey(
+          record.entry.type,
+          record.entry.system,
+          record.entry.id,
+        );
+        const patchedEntry =
+          mapsByType
+            .get(record.entry.type)
+            ?.get(toScopedEntryKey(record.entry.system, record.entry.id)) ??
+          record.entry;
+        const appliedPatches = appliedPatchesByKey.get(key) ?? [];
+        return [
+          key,
+          buildPatchedRawEntry(record, patchedEntry, appliedPatches),
+        ] as [GlobalEntryKey, TRaw];
+      }),
     ...processed.flatMap((book) => book.tagRawEntries),
   ]);
 

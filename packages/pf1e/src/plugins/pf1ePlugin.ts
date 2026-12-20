@@ -1,4 +1,8 @@
 import {
+  rewriteFieldWithCanonical,
+  rewriteIdListWithCanonical,
+} from "@spheres-wiki/core/content/identity";
+import {
   createCoreBaseFields,
   type EntryResolveContext,
   type PathInferenceResult,
@@ -187,37 +191,6 @@ export function inferClassPath(
   return null;
 }
 
-function rewriteFieldWithCanonical(
-  entry: Record<string, unknown>,
-  targetType: string,
-  field: string,
-  canonicalField: string,
-  rewrite: RelatedIdRewriteCallback,
-): void {
-  const original = entry[field];
-  const rewritten = rewrite(targetType, original);
-  entry[field] = rewritten;
-  if (typeof original === "string" && rewritten !== original) {
-    entry[canonicalField] = original;
-  }
-}
-
-function rewriteIdListWithCanonical(
-  entry: Record<string, unknown>,
-  targetType: string,
-  field: string,
-  canonicalField: string,
-  rewrite: RelatedIdRewriteCallback,
-): void {
-  const original = entry[field];
-  if (!Array.isArray(original)) return;
-  const rewritten = original.map((id) => rewrite(targetType, id));
-  entry[field] = rewritten;
-  if (rewritten.some((id, index) => id !== original[index])) {
-    entry[canonicalField] = [...original];
-  }
-}
-
 function extractAcfClassName(archetypeId: string): string | undefined {
   if (!archetypeId.endsWith(ACF_ARCHETYPE_SUFFIX)) return undefined;
   const className = archetypeId.slice(0, -ACF_ARCHETYPE_SUFFIX.length);
@@ -279,6 +252,29 @@ function firstFeatCategoryTag(
   return matches[0];
 }
 
+/** Compute intrinsic PF1e auto-tags (shared by `createPf1ePlugin` and route builders). */
+export function getPf1eEntryAutoTags(entry: {
+  readonly type: string;
+  readonly hasPrerequisites?: boolean;
+  readonly dualSphere?: string | null;
+}): readonly string[] {
+  const tags: string[] = [];
+  if (
+    entry.type === "feat" ||
+    entry.type === "class-trait" ||
+    entry.type === "magic-item"
+  ) {
+    tags.push(entry.type);
+  }
+  if (entry.type === "feat") {
+    if (entry.hasPrerequisites === true) tags.push("has-prerequisites");
+    if (entry.dualSphere != null && entry.dualSphere !== "") {
+      tags.push("dual-sphere");
+    }
+  }
+  return tags;
+}
+
 /**
  * Shared Pathfinder 1e `WikiPlugin` registering `magic-item`, `feat`,
  * `archetype`, `archetype-feature`, `class`, `class-feature`, and `class-trait`.
@@ -308,6 +304,7 @@ export function createPf1ePlugin(): WikiPlugin {
         }),
         pathPriority: 10,
         inferFromPath: inferMagicItemPath,
+        autoTags: (entry) => getPf1eEntryAutoTags(entry as { type: string }),
         urlOf(entry) {
           if (!hasStrings(entry, ["system", "id"])) return null;
           const category =
@@ -329,6 +326,14 @@ export function createPf1ePlugin(): WikiPlugin {
         }),
         pathPriority: 20,
         inferFromPath: inferFeatPath,
+        autoTags: (entry) =>
+          getPf1eEntryAutoTags(
+            entry as {
+              type: string;
+              hasPrerequisites?: boolean;
+              dualSphere?: string | null;
+            },
+          ),
         enrichNormalized(entry, body) {
           return hasEntryPrerequisites(body)
             ? { ...entry, hasPrerequisites: true }
@@ -458,11 +463,34 @@ export function createPf1ePlugin(): WikiPlugin {
             "canonicalClassName",
             rewrite,
           );
-          if (Array.isArray(entry.spheres)) {
-            entry.spheres = entry.spheres.map((sphere) =>
-              rewrite("sphere", sphere),
-            );
-          }
+          rewriteIdListWithCanonical(
+            entry,
+            "sphere",
+            "spheres",
+            "canonicalSpheres",
+            rewrite,
+          );
+          rewriteIdListWithCanonical(
+            entry,
+            "archetype",
+            "compatibleWith",
+            "canonicalCompatibleWith",
+            rewrite,
+          );
+          rewriteIdListWithCanonical(
+            entry,
+            "class-trait",
+            "associatedTraits",
+            "canonicalAssociatedTraits",
+            rewrite,
+          );
+          rewriteIdListWithCanonical(
+            entry,
+            "feat",
+            "associatedFeats",
+            "canonicalAssociatedFeats",
+            rewrite,
+          );
           return entry;
         },
         urlOf(entry) {
@@ -481,6 +509,7 @@ export function createPf1ePlugin(): WikiPlugin {
         }),
         pathPriority: 38,
         inferFromPath: inferClassTraitPath,
+        autoTags: (entry) => getPf1eEntryAutoTags(entry as { type: string }),
         rewriteRelationships(entry, rewrite) {
           rewriteFieldWithCanonical(
             entry,

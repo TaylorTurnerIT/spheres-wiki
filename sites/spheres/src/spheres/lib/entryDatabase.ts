@@ -7,6 +7,7 @@ import {
   type EditionBucket,
   pickEditionFromBucket,
 } from "@spheres-wiki/core/content/entryLinkIndex";
+import type { CoreEntryStore } from "@spheres-wiki/core/contracts/entryPlugin";
 import { canonicalSphereId } from "@/spheres/lib/entryIdentity";
 import { SPHERES_EDITION_POLICY } from "@/spheres/plugins/spheresPlugin";
 import type { PowerEdition } from "@/spheres/types";
@@ -49,6 +50,11 @@ export function pickFromBucket(
     SPHERES_EDITION_POLICY.bucketFallbackOrder,
     SPHERES_EDITION_POLICY.defaultBucketFallbackOrder,
   );
+}
+
+/** Bind the resolved `SpheresEntryStore` so post-load markdown links reuse the in-memory graph. */
+export function bindSpheresEntryStore(store: CoreEntryStore): void {
+  defaultIndex.bindStore(store);
 }
 
 export function resolveEditionForFile(

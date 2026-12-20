@@ -3,6 +3,7 @@ import path from "node:path";
 import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
 import {
   applySinglePatch,
+  comparePatchRecords,
   type PatchApplyResult,
   type PatchableEntry,
   type PatchRecord,
@@ -466,5 +467,78 @@ describe("Errata / Patch DAG Verifier (#281)", () => {
     expect(report.violations).toEqual([]);
     expect(report.ok).toBe(true);
     expect(report.baseCount).toBeGreaterThan(1000);
+  });
+
+  it("reports DUPLICATE_KEY for duplicate base and patch ownKey entries without silent overwrite", () => {
+    const baseA: PatchableEntry = {
+      type: "talent",
+      system: "power",
+      id: "aegis",
+      sourceBook: "book-a",
+      name: "Aegis",
+    };
+    const baseB: PatchableEntry = {
+      type: "talent",
+      system: "power",
+      id: "aegis",
+      sourceBook: "book-b",
+      name: "Aegis Duplicate",
+    };
+    const patchA: PatchableEntry = {
+      type: "talent",
+      system: "power",
+      id: "aegis-errata",
+      modifies: "aegis",
+      sourceBook: "book-c",
+      name: "Aegis Revised",
+    };
+    const patchB: PatchableEntry = {
+      type: "talent",
+      system: "power",
+      id: "aegis-errata",
+      modifies: "aegis",
+      sourceBook: "book-d",
+      name: "Aegis Revised 2",
+    };
+
+    const report = verifyErrataDag([
+      recordOf(baseA, "2020-01-01", 0),
+      recordOf(baseB, "2020-02-01", 1),
+      recordOf(patchA, "2021-01-01", 2),
+      recordOf(patchB, "2021-02-01", 3),
+    ]);
+    expect(report.ok).toBe(false);
+    const dupViolations = report.violations.filter(
+      (v) => v.code === "DUPLICATE_KEY",
+    );
+    expect(dupViolations).toHaveLength(2);
+    expect(dupViolations[0]?.key).toBe("talent:power:aegis");
+    expect(dupViolations[1]?.key).toBe("talent:power:aegis-errata");
+  });
+
+  it("orders same-date same-book patches deterministically by entry.id", () => {
+    const sorted = [
+      recordOf(
+        {
+          type: "talent",
+          system: "power",
+          id: "patch-z",
+          sourceBook: "book-a",
+        },
+        "2021-01-01",
+        0,
+      ),
+      recordOf(
+        {
+          type: "talent",
+          system: "power",
+          id: "patch-a",
+          sourceBook: "book-a",
+        },
+        "2021-01-01",
+        1,
+      ),
+    ].sort(comparePatchRecords);
+    expect(sorted.map((r) => r.entry.id)).toEqual(["patch-a", "patch-z"]);
   });
 });

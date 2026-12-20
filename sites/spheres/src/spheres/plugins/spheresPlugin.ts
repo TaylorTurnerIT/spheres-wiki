@@ -1,4 +1,8 @@
-import { compareRecordsByPublishedDate } from "@spheres-wiki/core/content/identity";
+import {
+  compareRecordsByPublishedDate,
+  rewriteFieldWithCanonical,
+  rewriteIdListWithCanonical,
+} from "@spheres-wiki/core/content/identity";
 import {
   type CoreAssignedRecord,
   type CoreBaseEntry,
@@ -11,6 +15,7 @@ import {
   type WikiPlugin,
 } from "@spheres-wiki/core/contracts/entryPlugin";
 import { hasEntryPrerequisites } from "@spheres-wiki/core/lib/entrySummary";
+import { canonicalSphereId } from "@spheres-wiki/spheres/lib/canonicalSphereId";
 import { z } from "zod";
 
 const abilityScoreSchema = z.enum(["str", "dex", "con", "int", "wis", "cha"]);
@@ -451,24 +456,17 @@ function rewriteIncompatibleList(
 
 // ── Post-Resolve Sphere Tag Injection ────────────────────────────────────────
 
-function stripEditionSuffix(sphereId: string, canonical?: string): string {
-  return canonical || sphereId.replace(/-(?:sop|usop)(?:-\d+)?$/, "");
-}
-
 function resolveCanonicalSphereId(
   sphere: CoreBaseEntry,
-  allSpheres: readonly CoreBaseEntry[],
+  spheresBySystemAndName: ReadonlyMap<string, readonly CoreBaseEntry[]>,
 ): string {
   if (sphere.canonicalId) return sphere.canonicalId;
-  const lowerName = sphere.name.toLowerCase();
-  const baseSphere = allSpheres.find(
-    (other) =>
-      other !== sphere &&
-      other.system === sphere.system &&
-      other.name.toLowerCase() === lowerName &&
-      sphere.id.startsWith(`${other.id}-`),
+  const bucketKey = `${sphere.system ?? "_"}:${sphere.name.toLowerCase()}`;
+  const candidates = spheresBySystemAndName.get(bucketKey) ?? [];
+  const baseSphere = candidates.find(
+    (other) => other !== sphere && sphere.id.startsWith(`${other.id}-`),
   );
-  return baseSphere ? baseSphere.id : stripEditionSuffix(sphere.id);
+  return baseSphere ? baseSphere.id : canonicalSphereId(sphere.id);
 }
 
 export function injectSphereTags(
@@ -478,9 +476,15 @@ export function injectSphereTags(
   const existingLabels = new Set(
     [...tagMap.values()].map((tag) => tag.label.toLowerCase()),
   );
-  const allSpheres = [...sphereMap.values()];
-  for (const sphere of allSpheres) {
-    const sphereTagId = `${resolveCanonicalSphereId(sphere, allSpheres)}-sphere`;
+  const spheresBySystemAndName = new Map<string, CoreBaseEntry[]>();
+  for (const sphere of sphereMap.values()) {
+    const key = `${sphere.system ?? "_"}:${sphere.name.toLowerCase()}`;
+    const list = spheresBySystemAndName.get(key) ?? [];
+    list.push(sphere);
+    spheresBySystemAndName.set(key, list);
+  }
+  for (const sphere of sphereMap.values()) {
+    const sphereTagId = `${resolveCanonicalSphereId(sphere, spheresBySystemAndName)}-sphere`;
     if (!tagMap.has(sphereTagId)) {
       const collides = existingLabels.has(sphere.name.toLowerCase());
       tagMap.set(sphereTagId, {
@@ -545,6 +549,7 @@ export function createSpheresPlugin(): WikiPlugin {
         }),
         pathPriority: 20,
         inferFromPath: inferSpherePath,
+        autoTags: () => ["sphere"],
         urlOf(entry) {
           if (!hasStrings(entry, ["system", "id"])) return null;
           return `/${entry.system}/${entry.id}/`;
@@ -561,6 +566,21 @@ export function createSpheresPlugin(): WikiPlugin {
         }),
         pathPriority: 20,
         inferFromPath: inferTalentPath,
+        autoTags(entry) {
+          const tags = ["talent"];
+          if (
+            entry.tier === "base" ||
+            entry.tier === "basic" ||
+            entry.tier === "advanced"
+          ) {
+            tags.push(entry.tier);
+          }
+          if (entry.hasPrerequisites === true) tags.push("has-prerequisites");
+          if (entry.dualSphere != null && entry.dualSphere !== "") {
+            tags.push("dual-sphere");
+          }
+          return tags;
+        },
         enrichNormalized(entry, body) {
           return hasEntryPrerequisites(body)
             ? { ...entry, hasPrerequisites: true }
@@ -600,11 +620,33 @@ export function createSpheresPlugin(): WikiPlugin {
         }),
         pathPriority: 50,
         inferFromPath: inferDrawbackPath,
+        autoTags(entry) {
+          const tags: string[] = [];
+          if (
+            entry.drawbackKind === "sphere" ||
+            entry.drawbackKind === "dual-sphere"
+          ) {
+            tags.push("sphere-specific-drawback");
+          }
+          if (entry.drawbackKind === "dual-sphere") {
+            tags.push("dual-sphere");
+          }
+          return tags;
+        },
         rewriteRelationships(entry, rewrite) {
           rewriteSphereField(entry, "sphere", "canonicalSphere", rewrite);
-          if (Array.isArray(entry.spheres)) {
-            entry.spheres = entry.spheres.map((sphere) =>
-              rewrite("sphere", sphere),
+          rewriteIdListWithCanonical(
+            entry,
+            "sphere",
+            "spheres",
+            "canonicalSpheres",
+            rewrite,
+          );
+          if (Array.isArray(entry.grants)) {
+            entry.grants = rewriteEntryRefList(
+              entry.grants,
+              undefined,
+              rewrite,
             );
           }
           rewriteIncompatibleList(entry, rewrite);
@@ -684,6 +726,20 @@ export function createSpheresPlugin(): WikiPlugin {
         pathPriority: 50,
         inferFromPath: inferTraditionPath,
         rewriteRelationships(entry, rewrite) {
+          rewriteFieldWithCanonical(
+            entry,
+            "tradition",
+            "parentTradition",
+            "canonicalParentTradition",
+            rewrite,
+          );
+          rewriteIdListWithCanonical(
+            entry,
+            "class",
+            "classes",
+            "canonicalClasses",
+            rewrite,
+          );
           if (Array.isArray(entry.drawbacks)) {
             entry.drawbacks = rewriteEntryRefList(
               entry.drawbacks,
