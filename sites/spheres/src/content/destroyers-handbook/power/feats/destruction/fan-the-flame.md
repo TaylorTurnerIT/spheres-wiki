@@ -2,6 +2,7 @@
 id: "fan-the-flame"
 name: "Fan the Flame"
 sphere: destruction
+dualSphere: nature
 tags: []
 tier: feat
 summary: "Fire from your Fire Blast deals damage equal to the largest fire you can affect on the next round instead of 1d6, and can be sustained by concentration or 1 spell point."

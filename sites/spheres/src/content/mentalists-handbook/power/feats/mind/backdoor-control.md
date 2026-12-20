@@ -2,6 +2,7 @@
 id: "backdoor-control"
 name: "Backdoor Control"
 sphere: mind
+dualSphere: enhancement
 tags: []
 tier: feat
 summary: "Treat charm requests against a target's nature as things they wouldn't normally do on subjects of your Bestow Intelligence, Bestow Life, or Give Magic Life."

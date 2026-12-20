@@ -2,6 +2,7 @@
 id: "reforge-object"
 name: "Reforge Object"
 sphere: enhancement
+dualSphere: creation
 tags: []
 tier: feat
 summary: "Alter an animated object you created without spending an extra spell point, and freely reassign a creation point when altering its material or shape."

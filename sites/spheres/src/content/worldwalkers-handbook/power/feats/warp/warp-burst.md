@@ -2,6 +2,7 @@
 id: "warp-burst"
 name: "Warp Burst"
 sphere: warp
+dualSphere: destruction
 tags: []
 tier: feat
 summary: "Increase teleport casting time by one step and spend 1 spell point to launch an explosive orb destructive blast centered on your destination square."

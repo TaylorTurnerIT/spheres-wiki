@@ -2,6 +2,7 @@
 id: "shadow-doppelganger"
 name: "Shadow Doppelganger"
 sphere: dark
+dualSphere: illusion
 tags: []
 tier: feat
 summary: "Give your shadow lurks and shadow double an Illusionary Disguise of you or their spawner for free, using your Disguise ranks with a +10 circumstance bonus."

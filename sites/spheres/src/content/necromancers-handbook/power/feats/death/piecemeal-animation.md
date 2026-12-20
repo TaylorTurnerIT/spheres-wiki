@@ -2,6 +2,7 @@
 id: "piecemeal-animation"
 name: "Piecemeal Animation"
 sphere: death
+dualSphere: telekinesis
 tags: []
 tier: feat
 summary: "Reanimate corpses that are at least half intact or combine smaller parts from the same creature kind into a single undead."

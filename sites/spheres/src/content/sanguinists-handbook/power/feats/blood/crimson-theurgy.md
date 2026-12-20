@@ -2,6 +2,7 @@
 id: "crimson-theurgy"
 name: "Crimson Theurgy"
 sphere: blood
+dualSphere: death
 tags: []
 tier: feat
 summary: "Use the longer range between blood control and ghost strike, and spend a move action and 1 SP to blood-control targets hit by Bleeding Wounds."

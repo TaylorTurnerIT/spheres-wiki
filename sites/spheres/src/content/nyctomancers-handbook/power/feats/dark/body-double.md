@@ -2,6 +2,7 @@
 id: "body-double"
 name: "Body Double"
 sphere: dark
+dualSphere: illusion
 tags: []
 tier: feat
 summary: "Spend 1 extra SP to bind a shadow lurk decoy to its host, giving successful attacks by foes fooled by its disguise a 50% chance to hit the lurk."

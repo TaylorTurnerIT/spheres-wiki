@@ -2,6 +2,7 @@
 id: "kinetic-creation"
 name: "Kinetic Creation"
 sphere: telekinesis
+dualSphere: creation
 tags: []
 tier: feat
 summary: "Create simple objects of regenerating telekinetic force (hardness 10, 3 hp per inch) with the Creation sphere that can be dispelled."

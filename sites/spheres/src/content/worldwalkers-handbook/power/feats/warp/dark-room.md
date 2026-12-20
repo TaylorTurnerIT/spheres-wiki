@@ -2,6 +2,7 @@
 id: "dark-room"
 name: "Dark Room"
 sphere: warp
+dualSphere: dark
 tags: []
 tier: feat
 summary: "Disguise an extradimensional room's portal as a deep shadow requiring a Perception check to spot while allowing those inside to see out clearly."

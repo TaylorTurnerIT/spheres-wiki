@@ -3,11 +3,15 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   ASTRO_CACHE_INPUTS,
+  CI_CLASSIFICATION_RULES,
   classifyChangedFiles,
   computeAstroCacheKey,
   shouldDeployWorkflowRun,
 } from "../../scripts/classify-ci-changes.mjs";
-import { runCommandsInParallel } from "../../scripts/run-parallel.mjs";
+import {
+  parseRunParallelArgs,
+  runCommandsInParallel,
+} from "../../scripts/run-parallel.mjs";
 
 describe("classifyChangedFiles", () => {
   it("runs all jobs with 2 Lighthouse runs on non-PR events", () => {
@@ -59,11 +63,13 @@ describe("classifyChangedFiles", () => {
       "sites/spheres/src/assets/covers/sop.webp",
       "scripts/run-parallel.mjs",
       "scripts/validate.mjs",
+      "scripts/check-archetype-metadata.mjs",
       "scripts/check-feat-category-tags.mjs",
       "scripts/check-cross-sphere.mjs",
       "scripts/check-identity-collisions.mjs",
       "scripts/check-base-abilities.mjs",
       "scripts/lib/tag-validation.mjs",
+      "wiki.verify.config.mjs",
       "tests/lib/content-audit.test.ts",
       "tests/lib/book-yaml.test.ts",
       "package.json",
@@ -159,6 +165,13 @@ describe("classifyChangedFiles", () => {
           "scripts/reconcile-wikidot-inventory.mjs",
           "scripts/generate-bestial-traits.mjs",
           "scripts/palette-tool.mjs",
+          "scripts/convert-wikidot.mjs",
+          "scripts/converter/core/pipeline.mjs",
+          "scripts/converter/spheres/talent.mjs",
+          "scripts/pull-source.mjs",
+          "scripts/repair-feat-category-membership.mjs",
+          "scripts/promote-import-queue.mjs",
+          "scripts/sync-wikidot-rolling.mjs",
           "tests/lib/selfConflictsReport.test.ts",
           "tests/lib/reconcileWikidotInventory.test.ts",
           "tests/lib/entryValidation.test.ts",
@@ -178,6 +191,7 @@ describe("classifyChangedFiles", () => {
     expect(
       classifyChangedFiles(
         [
+          "scripts/lib/entry-validation.mjs",
           "scripts/lib/entry-validation-rules.mjs",
           "scripts/lib/inventory-diff.mjs",
         ],
@@ -188,6 +202,86 @@ describe("classifyChangedFiles", () => {
       site: false,
       lhciRuns: 1,
     });
+  });
+
+  it("classifies every script referenced in package.json and .github/workflows/*.yml explicitly", () => {
+    const rootDir = process.cwd();
+    const scriptRefRe = /scripts\/[A-Za-z0-9_./-]+\.(?:mjs|json|js|ts)/g;
+    const sources = [
+      fs.readFileSync(path.join(rootDir, "package.json"), "utf8"),
+      ...fs
+        .readdirSync(path.join(rootDir, ".github/workflows"))
+        .filter((file) => /\.ya?ml$/.test(file))
+        .map((file) =>
+          fs.readFileSync(
+            path.join(rootDir, ".github/workflows", file),
+            "utf8",
+          ),
+        ),
+    ];
+    const referencedScripts = new Set<string>();
+    for (const source of sources) {
+      for (const match of source.matchAll(scriptRefRe)) {
+        referencedScripts.add(match[0]);
+      }
+    }
+
+    const expected: Record<string, { content: boolean; site: boolean }> = {
+      "scripts/build-import-queue-payload.mjs": { content: false, site: true },
+      "scripts/check-archetype-metadata.mjs": { content: true, site: true },
+      "scripts/check-assets.mjs": { content: false, site: true },
+      "scripts/check-base-abilities.mjs": { content: true, site: true },
+      "scripts/check-compiled-themes.mjs": { content: false, site: true },
+      "scripts/check-content-routes.mjs": { content: false, site: true },
+      "scripts/check-cross-sphere.mjs": { content: true, site: true },
+      "scripts/check-feat-category-membership.mjs": {
+        content: true,
+        site: true,
+      },
+      "scripts/check-feat-category-tags.mjs": { content: true, site: true },
+      "scripts/check-identity-collisions.mjs": { content: true, site: true },
+      "scripts/check-idioms.mjs": { content: false, site: true },
+      "scripts/check-links.mjs": { content: false, site: true },
+      "scripts/check-perf-browser.mjs": { content: false, site: true },
+      "scripts/check-perf-stats.mjs": { content: false, site: true },
+      "scripts/check-performance.mjs": { content: false, site: true },
+      "scripts/check-toc.mjs": { content: false, site: true },
+      "scripts/check-visual-diff.mjs": { content: false, site: true },
+      "scripts/classify-ci-changes.mjs": { content: false, site: true },
+      "scripts/convert-wikidot.mjs": { content: false, site: false },
+      "scripts/fuzz-ux.mjs": { content: false, site: true },
+      "scripts/palette-tool.mjs": { content: false, site: false },
+      "scripts/promote-import-queue.mjs": { content: false, site: false },
+      "scripts/pull-source.mjs": { content: false, site: false },
+      "scripts/repair-feat-category-membership.mjs": {
+        content: false,
+        site: false,
+      },
+      "scripts/run-parallel.mjs": { content: true, site: true },
+      "scripts/spheres-verify.mjs": { content: false, site: true },
+      "scripts/sync-wikidot-rolling.mjs": { content: false, site: false },
+      "scripts/validate-entries.mjs": { content: true, site: false },
+      "scripts/validate.mjs": { content: true, site: true },
+      "scripts/verify-css-equivalence.mjs": { content: false, site: true },
+    };
+
+    expect(CI_CLASSIFICATION_RULES.content.exact).toContain(
+      "scripts/check-archetype-metadata.mjs",
+    );
+    expect(CI_CLASSIFICATION_RULES.content.exact).toContain(
+      "wiki.verify.config.mjs",
+    );
+    expect([...referencedScripts].sort()).toEqual(Object.keys(expected).sort());
+
+    for (const [scriptPath, flags] of Object.entries(expected)) {
+      expect(
+        classifyChangedFiles([scriptPath], "pull_request"),
+        scriptPath,
+      ).toEqual({
+        ...flags,
+        lhciRuns: 1,
+      });
+    }
   });
 
   it("keeps site enabled if any file falls outside the non-site allowlist", () => {
@@ -315,5 +409,100 @@ describe("runCommandsInParallel", () => {
     expect(ok).toBe(false);
     expect(executed).toEqual(["cmd-pass", "cmd-fail", "cmd-after"]);
     expect(results.map((r) => r.code)).toEqual([0, 2, 0]);
+  });
+
+  it("parses optional --concurrency, --timeout-ms, env defaults, and -- separator", () => {
+    expect(parseRunParallelArgs(["echo a", "echo b"], {})).toEqual({
+      commands: ["echo a", "echo b"],
+      concurrency: 0,
+      timeoutMs: 0,
+    });
+    expect(
+      parseRunParallelArgs(
+        ["--concurrency", "2", "--timeout-ms=500", "cmd1"],
+        {},
+      ),
+    ).toEqual({
+      commands: ["cmd1"],
+      concurrency: 2,
+      timeoutMs: 500,
+    });
+    expect(
+      parseRunParallelArgs(["--", "--literal-cmd"], {
+        RUN_PARALLEL_CONCURRENCY: "3",
+        RUN_PARALLEL_TIMEOUT_MS: "1500",
+      }),
+    ).toEqual({
+      commands: ["--literal-cmd"],
+      concurrency: 3,
+      timeoutMs: 1500,
+    });
+    expect(() =>
+      parseRunParallelArgs(["--concurrency", "0", "cmd1"], {}),
+    ).toThrow(/Invalid --concurrency/);
+    expect(() =>
+      parseRunParallelArgs(["--timeout-ms", "-1", "cmd1"], {}),
+    ).toThrow(/Invalid --timeout-ms/);
+  });
+
+  it("respects concurrency limits while preserving result order", async () => {
+    let active = 0;
+    let peak = 0;
+    const { ok, results } = await runCommandsInParallel(
+      ["c1", "c2", "c3", "c4"],
+      async (command) => {
+        active += 1;
+        peak = Math.max(peak, active);
+        await new Promise((resolve) =>
+          setTimeout(resolve, command === "c1" ? 25 : 5),
+        );
+        active -= 1;
+        return { code: 0, stdout: command, stderr: "", durationMs: 1 };
+      },
+      () => {},
+      { concurrency: 2 },
+    );
+
+    expect(ok).toBe(true);
+    expect(peak).toBeLessThanOrEqual(2);
+    expect(results.map((r) => r.command)).toEqual(["c1", "c2", "c3", "c4"]);
+  });
+
+  it("stops launching queued commands when aborted by a shutdown signal", async () => {
+    const controller = new AbortController();
+    const executed: string[] = [];
+    const { ok, results } = await runCommandsInParallel(
+      ["first", "second", "third"],
+      async (command) => {
+        executed.push(command);
+        if (command === "first") controller.abort("SIGTERM");
+        return { code: 0, stdout: "", stderr: "", durationMs: 1 };
+      },
+      () => {},
+      { concurrency: 1, signal: controller.signal },
+    );
+
+    expect(ok).toBe(false);
+    expect(executed).toEqual(["first"]);
+    expect(results).toHaveLength(1);
+  });
+
+  it("terminates timed-out child processes cleanly with default runner", async () => {
+    const { ok, results } = await runCommandsInParallel(
+      [
+        `node -e "setTimeout(() => console.log('late'), 5000)"`,
+        `node -e "console.log('fast')"`,
+      ],
+      undefined,
+      () => {},
+      { timeoutMs: 150, killGraceMs: 100 },
+    );
+
+    expect(ok).toBe(false);
+    expect(results[0].code).toBe(124);
+    expect(results[0].timedOut).toBe(true);
+    expect(results[0].stderr).toContain("timed out");
+    expect(results[1].code).toBe(0);
+    expect(results[1].stdout.trim()).toBe("fast");
   });
 });

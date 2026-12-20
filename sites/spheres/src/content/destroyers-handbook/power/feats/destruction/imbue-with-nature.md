@@ -2,6 +2,7 @@
 id: "imbue-with-nature"
 name: "Imbue with Nature"
 sphere: destruction
+dualSphere: nature
 tags: []
 tier: feat
 summary: "Increase casting time by one step or spend an additional spell point to draw environmental material into a matching blast type, allowing it to bypass spell resistance."

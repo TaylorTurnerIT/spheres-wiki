@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { stripBodySource } from "@spheres-wiki/core/lib/renderBody.ts";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
@@ -15,29 +16,13 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { parse as parseYaml } from "yaml";
+import { inferFromPath } from "../sites/spheres/src/spheres/lib/inferFromPath.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const ACTIVE_STATUSES = new Set(["pending", "needs-review"]);
 const SUMMARY_MAX_CHARS = 180;
-
-const ENTRY_DIR_TYPES = new Map([
-  ["spheres", "sphere"],
-  ["talents", "talent"],
-  ["feats", "feat"],
-  ["magic-items", "magic-item"],
-  ["classes", "class"],
-  ["class-features", "class-feature"],
-  ["class-traits", "class-trait"],
-  ["archetypes", "archetype"],
-  ["archetype-features", "archetype-feature"],
-  ["articles", "article"],
-  ["drawbacks", "drawback"],
-  ["boons", "boon"],
-  ["traditions", "tradition"],
-]);
-
-const LIVE_SYSTEMS = new Set(["power", "might", "guile", "champions", "pf1e"]);
+const GIT_BATCH_MAX_BUFFER = 64 * 1024 * 1024;
 
 const BLOCKED_QUEUE_TAGS = new Set([
   "img",
@@ -86,22 +71,68 @@ function gitRevParse(repoDir, ref) {
   }
 }
 
-function gitShow(repoDir, ref, relPath) {
-  try {
-    return execFileSync("git", ["-C", repoDir, "show", `${ref}:${relPath}`], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
-  } catch {
-    return null;
+function parseGitCatFileBatchResponse(specs, buffer) {
+  const results = new Map();
+  let offset = 0;
+
+  for (const spec of specs) {
+    const lineEnd = buffer.indexOf(0x0a, offset);
+    if (lineEnd === -1) {
+      results.set(spec, null);
+      break;
+    }
+    const header = buffer.subarray(offset, lineEnd).toString("utf8");
+    offset = lineEnd + 1;
+
+    if (header.endsWith(" missing")) {
+      results.set(spec, null);
+      continue;
+    }
+    const parts = header.split(" ");
+    const size = Number(parts[2]);
+    if (!Number.isInteger(size) || size < 0 || offset + size > buffer.length) {
+      results.set(spec, null);
+      break;
+    }
+    results.set(spec, buffer.subarray(offset, offset + size).toString("utf8"));
+    offset += size + 1;
   }
+
+  return results;
 }
 
-function stripBodySource(body) {
-  return String(body ?? "")
-    .replace(/(?:^|\r?\n)[ \t]*\*{1,2}Source:\*{0,2}[^\r\n]*/g, "")
-    .replace(/[ \t]+\*{1,2}Source:\*{0,2}[ \t]+[^\r\n[]+$/gm, "")
-    .trimEnd();
+/**
+ * Read many `<ref>:<path>` blobs from git in a single `git cat-file --batch`
+ * process, returning a map keyed by repo-relative path (`null` when absent).
+ */
+export function gitReadFilesBatch(repoDir, ref, relPaths) {
+  const uniquePaths = [...new Set(relPaths)];
+  const output = new Map();
+  if (uniquePaths.length === 0) return output;
+
+  const specs = uniquePaths.map((relPath) => `${ref}:${relPath}`);
+  try {
+    const rawBuffer = execFileSync(
+      "git",
+      ["-C", repoDir, "cat-file", "--batch"],
+      {
+        input: Buffer.from(`${specs.join("\n")}\n`, "utf8"),
+        stdio: ["pipe", "pipe", "pipe"],
+        maxBuffer: GIT_BATCH_MAX_BUFFER,
+      },
+    );
+    const bySpec = parseGitCatFileBatchResponse(specs, rawBuffer);
+    for (let i = 0; i < uniquePaths.length; i++) {
+      output.set(uniquePaths[i], bySpec.get(specs[i]) ?? null);
+    }
+  } catch {
+    for (const relPath of uniquePaths) output.set(relPath, null);
+  }
+  return output;
+}
+
+function gitShow(repoDir, ref, relPath) {
+  return gitReadFilesBatch(repoDir, ref, [relPath]).get(relPath) ?? null;
 }
 
 function parseFrontmatterAndBody(rawMarkdown) {
@@ -147,42 +178,52 @@ function stripContentPrefix(relPath) {
     : clean;
 }
 
-function inferPathMeta(relPath) {
+/**
+ * Infer `{ system, type, id }` from a content entry path using the canonical
+ * `WikiPlugin` path-inference registry (`inferFromPath`).
+ */
+export function inferQueuePathMeta(relPath) {
   const stripped = stripContentPrefix(relPath);
   const parts = stripped.split("/");
-  const system =
-    parts.length >= 3 && LIVE_SYSTEMS.has(parts[1]) ? parts[1] : null;
-  const matchedDir = parts.find((part) => ENTRY_DIR_TYPES.has(part));
-  const type = matchedDir ? ENTRY_DIR_TYPES.get(matchedDir) : "entry";
-  const id = path.basename(stripped, ".md");
-  return { system, type, id };
+  const fallbackId = path.basename(stripped, ".md");
+  const entryId =
+    parts.length >= 2 ? parts.slice(1).join("/").replace(/\.md$/i, "") : "";
+  const inferred = entryId ? inferFromPath(entryId) : {};
+  return {
+    system: inferred.system ?? null,
+    type: inferred.type ?? "entry",
+    id: inferred.id ?? fallbackId,
+  };
 }
 
-function resolveBookTitle(bookSlug, repoDir, queueRef, bookTitleCache) {
+function normalizeQueueGitPath(relPath) {
+  const clean = String(relPath ?? "").replaceAll("\\", "/");
+  return clean.startsWith(CONTENT_PREFIX) || clean.startsWith("src/content/")
+    ? clean
+    : `${CONTENT_PREFIX}${clean}`;
+}
+
+function readLocalBookYaml(repoDir, bookSlug) {
+  const candidates = [
+    path.join(repoDir, "sites/spheres/src/content", bookSlug, "_book.yaml"),
+    path.join(repoDir, "src/content", bookSlug, "_book.yaml"),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return fs.readFileSync(candidate, "utf8");
+    }
+  }
+  return null;
+}
+
+function resolveBookTitle(bookSlug, ctx) {
   if (!bookSlug) return null;
-  if (bookTitleCache.has(bookSlug)) return bookTitleCache.get(bookSlug);
+  if (ctx.bookTitleCache.has(bookSlug)) return ctx.bookTitleCache.get(bookSlug);
 
   const raw =
-    gitShow(repoDir, queueRef, `${CONTENT_PREFIX}${bookSlug}/_book.yaml`) ??
-    gitShow(repoDir, queueRef, `src/content/${bookSlug}/_book.yaml`) ??
-    (fs.existsSync(
-      path.join(repoDir, "sites/spheres/src/content", bookSlug, "_book.yaml"),
-    )
-      ? fs.readFileSync(
-          path.join(
-            repoDir,
-            "sites/spheres/src/content",
-            bookSlug,
-            "_book.yaml",
-          ),
-          "utf8",
-        )
-      : fs.existsSync(path.join(repoDir, "src/content", bookSlug, "_book.yaml"))
-        ? fs.readFileSync(
-            path.join(repoDir, "src/content", bookSlug, "_book.yaml"),
-            "utf8",
-          )
-        : null);
+    ctx.gitFiles.get(`${CONTENT_PREFIX}${bookSlug}/_book.yaml`) ??
+    ctx.gitFiles.get(`src/content/${bookSlug}/_book.yaml`) ??
+    readLocalBookYaml(ctx.repoDir, bookSlug);
 
   let title = bookSlug;
   if (raw) {
@@ -191,7 +232,7 @@ function resolveBookTitle(bookSlug, repoDir, queueRef, bookTitleCache) {
       title = parsed.title.trim();
     }
   }
-  bookTitleCache.set(bookSlug, title);
+  ctx.bookTitleCache.set(bookSlug, title);
   return title;
 }
 
@@ -231,19 +272,15 @@ function strOrFallback(value, fallback) {
   return typeof value === "string" ? value : fallback;
 }
 
-async function renderQueueEntryFile(relPath, item, { repoDir, queueRef }) {
-  const clean = String(relPath ?? "").replaceAll("\\", "/");
-  const gitPath =
-    clean.startsWith(CONTENT_PREFIX) || clean.startsWith("src/content/")
-      ? clean
-      : `${CONTENT_PREFIX}${clean}`;
-  const raw = gitShow(repoDir, queueRef, gitPath);
+async function renderQueueEntryFile(relPath, item, ctx) {
+  const gitPath = normalizeQueueGitPath(relPath);
+  const raw = ctx.gitFiles.get(gitPath) ?? null;
   if (raw === null) return null;
 
   const { frontmatter, body } = parseFrontmatterAndBody(raw);
   const cleanedBody = stripBodySource(body);
   const bodyHtml = String(await markdownProcessor.process(cleanedBody)).trim();
-  const pathMeta = inferPathMeta(gitPath);
+  const pathMeta = inferQueuePathMeta(gitPath);
   const id = strOrFallback(frontmatter.id, pathMeta.id);
 
   return {
@@ -346,12 +383,7 @@ function buildItemPayloadRecord(item, bookTitle, renderedEntries) {
 async function buildSingleItemPayload(item, ctx) {
   assertSafeSlug(item.slug);
   const renderedEntries = await renderItemEntries(item, ctx);
-  const bookTitle = resolveBookTitle(
-    item.bookSlug,
-    ctx.repoDir,
-    ctx.queueRef,
-    ctx.bookTitleCache,
-  );
+  const bookTitle = resolveBookTitle(item.bookSlug, ctx);
   const summary = renderedEntries[0]
     ? htmlToSummary(renderedEntries[0].bodyHtml)
     : "";
@@ -362,6 +394,20 @@ async function buildSingleItemPayload(item, ctx) {
     itemPayload,
   );
   return toManifestSummary(itemPayload, renderedEntries.length, summary);
+}
+
+function collectBatchGitPaths(activeItems) {
+  const paths = [];
+  for (const item of activeItems) {
+    for (const relPath of item.files ?? []) {
+      paths.push(normalizeQueueGitPath(relPath));
+    }
+    if (item.bookSlug) {
+      paths.push(`${CONTENT_PREFIX}${item.bookSlug}/_book.yaml`);
+      paths.push(`src/content/${item.bookSlug}/_book.yaml`);
+    }
+  }
+  return paths;
 }
 
 /**
@@ -395,10 +441,16 @@ export async function buildImportQueuePayload(rawOpts = {}) {
     return writeEmptyManifest(outDir, generatedAt, queueSha, counts);
   }
 
+  const gitFiles = gitReadFilesBatch(
+    repoDir,
+    queueRef,
+    collectBatchGitPaths(activeItems),
+  );
   const ctx = {
     repoDir,
     queueRef,
     outDir,
+    gitFiles,
     bookTitleCache: new Map(),
   };
   const manifestItems = [];
