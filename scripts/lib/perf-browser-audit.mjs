@@ -8,6 +8,16 @@
  * `strictTimingBudgets`).
  */
 
+import {
+  checkCeiling,
+  formatBytes,
+  formatDeltaPct,
+  formatMs,
+  summarizeSeries,
+} from "./perf-stats-math.mjs";
+
+export { summarizeSeries };
+
 export const DEFAULT_FORBIDDEN_COLD_PATTERNS = [
   "themeModalClient",
   "quickSearch",
@@ -174,65 +184,11 @@ export const DEFAULT_BROWSER_BUDGETS = {
   },
 };
 
-// --- Isolated R-7 statistics helper (wired to perf-stats-math.mjs in Wave 2) ---
-
-function percentileR7(sortedValues, p) {
-  if (sortedValues.length === 0) return 0;
-  if (sortedValues.length === 1) return sortedValues[0];
-  const idx = (p / 100) * (sortedValues.length - 1);
-  const lo = Math.floor(idx);
-  const hi = Math.ceil(idx);
-  if (lo === hi) return sortedValues[lo];
-  return sortedValues[lo] + (sortedValues[hi] - sortedValues[lo]) * (idx - lo);
-}
-
-/**
- * Compute R-7 linear-interpolation summary statistics over numeric values.
- *
- * @public
- * @param {readonly (number | null | undefined)[]} values
- */
-export function summarizeSeries(values) {
-  const nums = values.filter(
-    (value) => typeof value === "number" && Number.isFinite(value),
-  );
-  if (nums.length === 0) {
-    return {
-      count: 0,
-      min: 0,
-      mean: 0,
-      p50: 0,
-      p90: 0,
-      p95: 0,
-      p99: 0,
-      max: 0,
-      total: 0,
-    };
-  }
-  const sorted = [...nums].sort((a, b) => a - b);
-  const total = sorted.reduce((acc, value) => acc + value, 0);
-  return {
-    count: sorted.length,
-    min: sorted[0],
-    mean: total / sorted.length,
-    p50: percentileR7(sorted, 50),
-    p90: percentileR7(sorted, 90),
-    p95: percentileR7(sorted, 95),
-    p99: percentileR7(sorted, 99),
-    max: sorted[sorted.length - 1],
-    total,
-  };
-}
-
 // --- Formatting helpers ---
 
 function fmtNum(value, digits = 1) {
   if (typeof value !== "number" || !Number.isFinite(value)) return "—";
   return value.toFixed(digits);
-}
-
-function fmtMs(value) {
-  return `${fmtNum(value, 1)}ms`;
 }
 
 function fmtDeltaMs(before, after) {
@@ -247,8 +203,7 @@ function fmtDeltaMs(before, after) {
   const diff = after - before;
   const sign = diff > 0 ? "+" : "";
   if (Math.abs(before) < 0.001) return `${sign}${diff.toFixed(1)}ms`;
-  const pct = (diff / before) * 100;
-  return `${sign}${diff.toFixed(1)}ms (${sign}${pct.toFixed(1)}%)`;
+  return `${sign}${diff.toFixed(1)}ms (${formatDeltaPct(before, after)})`;
 }
 
 // --- Ceiling evaluation helpers ---
@@ -257,16 +212,11 @@ function recordCeiling(state, category, metric, actual, limit, format) {
   if (typeof limit !== "number" || !Number.isFinite(limit)) return;
   if (typeof actual !== "number" || !Number.isFinite(actual)) return;
   state.checkedCount += 1;
-  if (actual > limit) {
+  const violation = checkCeiling(metric, actual, limit, format);
+  if (violation) {
     const bucket =
       category === "invariant" ? state.invariantFailures : state.timingFailures;
-    bucket.push({
-      category,
-      metric,
-      actual,
-      limit,
-      message: `${metric}: ${format(actual)} exceeds limit ${format(limit)}`,
-    });
+    bucket.push({ category, ...violation });
   }
 }
 
@@ -348,7 +298,7 @@ function checkColdRouteInvariants(state, profileId, route, entry, invariants) {
       "wireKb",
       statVal(summary, "wireKb", "max"),
       routeLimits.maxWireKb,
-      (v) => `${fmtNum(v, 1)}KB`,
+      (v) => formatBytes(v * 1024),
     ],
     [
       "httpRequests",
@@ -395,7 +345,7 @@ function checkTimingSpec(state, label, summary, limits, spec) {
       `${label} ${metricKey}.${statKey}`,
       summary?.[metricKey]?.[statKey],
       limits[limitKey],
-      fmtMs,
+      formatMs,
     );
   }
 }

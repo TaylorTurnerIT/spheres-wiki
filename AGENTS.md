@@ -40,6 +40,9 @@ bun run preview        # serve the production build locally
 bun run validate       # content validation only (scripts/validate.mjs)
 bun run fallow         # run comprehensive codebase audit (dead code, health, duplication)
 bun run fallow-audit   # build-blocking Fallow audit: zero new dead-code/complexity/duplication findings
+bun run check:perf-stats   # static dist/ payload distribution & budget gate (perf-budgets.json, V97)
+bun run check:perf-browser # live Chrome deterministic invariant & CI timing gate (perf-budgets.json, V97)
+bun run perf:audit         # full static + browser statistical audit writing JSON/Markdown under test-results/
 bun run test           # unit tests (Vitest)
 bunx astro check       # Astro/Volar type check; must report 0 errors, 0 warnings, 0 hints
 ```
@@ -169,6 +172,9 @@ Adding content:
 | `scripts/check-identity-collisions.mjs` | build-blocking scoped identity/collision policy check and report generator |
 | `scripts/check-content-routes.mjs` | post-build assertion that public content entries have generated detail routes |
 | `scripts/check-performance.mjs` | post-build HTML budgets for the largest route classes |
+| `perf-budgets.json` | calibrated static payload and live browser performance/invariant budgets (V97) |
+| `scripts/check-perf-stats.mjs` | deterministic R-7 static `dist/` HTML/JS/CSS/boilerplate/JSON distribution gate (`bun run check:perf-stats`) |
+| `scripts/check-perf-browser.mjs` | live Chrome cold-load, View Transition, and interactive telemetry + invariant gate (`bun run check:perf-browser`, `bun run perf:audit`) |
 | `scripts/class-parser.mjs` | Parses Wikidot class source → class/feature/trait `.md` files |
 | `scripts/generate-bestial-traits.mjs` | Parses Shifter Bestial Trait Wikidot source → trait `.md` files |
 

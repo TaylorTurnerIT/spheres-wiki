@@ -137,6 +137,9 @@ jobs:
         run: git fetch --no-tags --depth=1 origin +refs/heads/import-queue:refs/remotes/origin/import-queue || true
       - id: static-build
         run: bun run build:site
+      - name: Static payload distribution and budget gate
+        id: perf-stats
+        run: mkdir -p test-results && bun run check:perf-stats -- --json test-results/perf-static.json --markdown test-results/perf-static.md
       - name: Resolve compatible Chrome version
         id: chrome-version
         run: node --input-type=module -e 'import { appendFileSync } from "node:fs"; import { PUPPETEER_REVISIONS } from "puppeteer-core"; appendFileSync(process.env.GITHUB_OUTPUT, `version=${PUPPETEER_REVISIONS.chrome}\n`);'
@@ -173,6 +176,10 @@ jobs:
         id: ux-fuzz
         shell: bash
         run: bun run test:ux-fuzz
+      - name: Live browser performance telemetry and invariant gate
+        id: perf-browser
+        shell: bash
+        run: PERF_BROWSER_BASE_URL=http://127.0.0.1:4321 node scripts/check-perf-browser.mjs --mode ci --json test-results/perf-browser.json --markdown test-results/perf-browser.md
       - name: Lighthouse performance and accessibility checks
         id: lighthouse
         env:
@@ -186,6 +193,10 @@ jobs:
           path: |
             test-results/view-transition/
             test-results/ux-fuzz-report.json
+            test-results/perf-static.json
+            test-results/perf-static.md
+            test-results/perf-browser.json
+            test-results/perf-browser.md
             .lighthouseci/
           include-hidden-files: true
           retention-days: 7
@@ -193,8 +204,10 @@ jobs:
         if: >-
           success() && inputs.upload_pages &&
           steps.static-build.outcome == 'success' &&
+          steps.perf-stats.outcome == 'success' &&
           steps.browser-smoke.outcome == 'success' &&
           steps.ux-fuzz.outcome == 'success' &&
+          steps.perf-browser.outcome == 'success' &&
           steps.lighthouse.outcome == 'success'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

@@ -41,7 +41,13 @@ export function percentileR7(sortedValues, p) {
  * }}
  */
 export function summarizeSeries(values) {
-  const sorted = Float64Array.from(values).sort();
+  const finite = [];
+  for (const value of values) {
+    if (typeof value === "number" && Number.isFinite(value)) {
+      finite.push(value);
+    }
+  }
+  const sorted = Float64Array.from(finite).sort();
   const count = sorted.length;
   if (count === 0) {
     return {
