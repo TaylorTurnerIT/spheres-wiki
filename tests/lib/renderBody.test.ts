@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import {
   type FragmentHeading,
   findBaseAbilityByMarker,
+  renderEmbeddedMarkdownBody,
   renderMarkdownFragment,
   renderMarkdownWithHeadings,
   renderPrerequisitesHtml,
@@ -295,6 +296,43 @@ describe("stripBodySource", () => {
     const linked =
       "Ability text. **Source:** [Diamond Polished Spheres](https://example.com)";
     expect(stripBodySource(linked)).toBe(linked);
+  });
+});
+
+describe("renderEmbeddedMarkdownBody", () => {
+  it("strips *Source:* lines even when headings have no hierarchy skip", async () => {
+    let renderEntryCalls = 0;
+    const renderEntry = async () => {
+      renderEntryCalls += 1;
+      return { Content: () => "raw-content", headings: [] };
+    };
+
+    const stripped = await renderEmbeddedMarkdownBody(
+      { body: "Ability text.\n\n*Source: Spheres of Might*" },
+      renderEntry,
+      { minHeadingDepth: 3 },
+    );
+    expect(renderEntryCalls).toBe(0);
+    expect(stripped.Content).toBeNull();
+    expect(stripped.bodyHtml).toContain("<p>Ability text.</p>");
+    expect(stripped.bodyHtml).not.toContain("Source:");
+
+    const emptyAfterStrip = await renderEmbeddedMarkdownBody(
+      { body: "*Source: Spheres of Might*" },
+      renderEntry,
+      { minHeadingDepth: 3 },
+    );
+    expect(renderEntryCalls).toBe(0);
+    expect(emptyAfterStrip).toEqual({ Content: null });
+
+    const clean = await renderEmbeddedMarkdownBody(
+      { body: "Ability text." },
+      renderEntry,
+      { minHeadingDepth: 3 },
+    );
+    expect(renderEntryCalls).toBe(1);
+    expect(clean.bodyHtml).toBeUndefined();
+    expect(clean.Content).not.toBeNull();
   });
 });
 

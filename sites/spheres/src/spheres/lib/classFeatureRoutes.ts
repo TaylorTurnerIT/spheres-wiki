@@ -1,5 +1,4 @@
 // Spheres Wiki edition-aware wiring over `@spheres-wiki/pf1e/lib/classFeatureRoutes`.
-import type { FeatureAliasMap } from "@spheres-wiki/pf1e/lib/classAttachments";
 import {
   buildPf1eArchetypeFeatureStaticPaths,
   buildPf1eClassFeatureStaticPaths,
@@ -17,6 +16,7 @@ import {
   getEditionInfo,
   supersededByPolishedChecker,
 } from "@/spheres/lib/editionCounterparts";
+import { SPHERES_CROSS_EDITION_FEATURE_ALIASES } from "@/spheres/lib/featureAliases";
 import type {
   ArchetypeEntry,
   ArchetypeFeatureEntry,
@@ -27,19 +27,7 @@ import type {
   TagEntry,
 } from "@/spheres/types";
 
-/** Base class features renamed between editions of the same Spheres class. */
-export const SPHERES_CROSS_EDITION_FEATURE_ALIASES: FeatureAliasMap = {
-  "hedgewitch-paths": ["hedgewitch-traditions"],
-  "hedgewitch-traditions": ["hedgewitch-paths"],
-  "hedgewitch-weapon-and-armor-proficiency": [
-    "hedgewitch-weapon-and-armor-training",
-  ],
-  "hedgewitch-weapon-and-armor-training": [
-    "hedgewitch-weapon-and-armor-proficiency",
-  ],
-  "symbiat-danger-sense-ex": ["symbiat-trapsense-ex"],
-  "symbiat-trapsense-ex": ["symbiat-danger-sense-ex"],
-};
+export { SPHERES_CROSS_EDITION_FEATURE_ALIASES };
 
 export type ClassFeaturePageProps = Pf1eClassFeaturePageProps<
   EditionInfo,

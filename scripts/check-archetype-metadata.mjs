@@ -10,6 +10,7 @@ import { resolveClassAttachments } from "@spheres-wiki/pf1e/lib/classAttachments
 import { parse as parseYaml } from "yaml";
 import { buildSpheresEntryStore } from "../sites/spheres/src/spheres/entryStore.ts";
 import { normalizeEntryData } from "../sites/spheres/src/spheres/lib/entryNormalization.ts";
+import { SPHERES_CROSS_EDITION_FEATURE_ALIASES } from "../sites/spheres/src/spheres/lib/featureAliases.ts";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const contentRoot = path.resolve(scriptDir, "../sites/spheres/src/content");
@@ -245,6 +246,7 @@ function checkSphereClassAttachments(maps, bookMetaMap, errors) {
     archetypes: [...maps.archetypeMap.values()],
     archetypeFeatures: [...maps.archetypeFeatureMap.values()],
     bookMetaMap,
+    featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
   };
   const featuresByClass = groupClassFeatures(maps.classFeatureMap);
   for (const cls of maps.classMap.values()) {

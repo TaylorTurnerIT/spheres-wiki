@@ -10,8 +10,6 @@ import {
   type EntryPolicy,
 } from "@spheres-wiki/core/contracts/entryPolicy";
 import { levelLabel } from "@spheres-wiki/core/lib/levelLabel";
-import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
-import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import { buildCoreOrderedTagIds } from "@spheres-wiki/core/lib/tags";
 import { url } from "@spheres-wiki/core/lib/url";
 import TraitCatalogSection from "./TraitCatalogSection.astro";
@@ -19,6 +17,7 @@ import {
   classFeatureDetailPath,
   classTraitDetailPath,
 } from "../lib/classAttachments";
+import { classifyChildProvenance } from "../lib/pf1eEntryHelpers";
 import type {
   Pf1eClassFeatureEntry as ClassFeatureEntry,
   Pf1eClassTraitEntry as ClassTraitEntry,
@@ -60,27 +59,6 @@ const {
   supersededTraitIds,
   entryPolicy = DEFAULT_ENTRY_POLICY,
 } = Astro.props;
-
-function classifyTraitProvenance(trait: ClassTraitEntry): string | undefined {
-  const superseded = supersededTraitIds?.has(systemIdKey(trait.system, trait.id)) ?? false;
-  const raw = entryPolicy.classifyChildProvenance
-    ? entryPolicy.classifyChildProvenance({
-        sourceBook: bookMetaMap.get(trait.sourceBook),
-        entryEdition: trait.edition,
-        system: trait.system,
-        ownerEdition,
-        superseded,
-      })
-    : entryPolicy.classifyProvenance({
-        sourceBook: bookMetaMap.get(trait.sourceBook),
-        entryEdition: trait.edition,
-        system: trait.system,
-        superseded,
-      });
-  return compactProvenance(raw);
-}
-
-
 ---
 
 <div
@@ -126,7 +104,7 @@ function classifyTraitProvenance(trait: ClassTraitEntry): string | undefined {
         tagMap={tagMap}
         bookMetaMap={bookMetaMap}
         system={trait.system}
-        provenance={classifyTraitProvenance(trait)}
+        provenance={classifyChildProvenance(trait, ownerEdition, bookMetaMap, entryPolicy, supersededTraitIds)}
       />
     ))
   )}

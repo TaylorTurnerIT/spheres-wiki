@@ -13,6 +13,7 @@ import { resolveClassAttachments } from "@spheres-wiki/pf1e/lib/classAttachments
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
+import { SPHERES_CROSS_EDITION_FEATURE_ALIASES } from "../../sites/spheres/src/spheres/lib/classFeatureRoutes";
 import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
@@ -326,6 +327,7 @@ function loadClassArchetypes() {
       ...store.values<ArchetypeFeatureEntry>("archetype-feature"),
     ],
     bookMetaMap,
+    featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
   };
   const systems = new Set(["power", "might", "guile", "champions"]);
   const allClassFeatures = [

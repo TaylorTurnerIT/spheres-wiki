@@ -17,6 +17,7 @@ import { Window } from "happy-dom";
 import { describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
+import { SPHERES_CROSS_EDITION_FEATURE_ALIASES } from "../../sites/spheres/src/spheres/lib/classFeatureRoutes";
 import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 import type { AnyEntry, BookMeta } from "../../sites/spheres/src/spheres/types";
 
@@ -499,6 +500,7 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
       archetypes: [...archetypeMap.values()],
       archetypeFeatures: [...archetypeFeatureMap.values()],
       bookMetaMap,
+      featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
     };
 
     const featuresByClass = new Map<string, Pf1eClassFeatureEntry[]>();
@@ -538,6 +540,7 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
       archetypes: [...archetypeMap.values()],
       archetypeFeatures: [...archetypeFeatureMap.values()],
       bookMetaMap,
+      featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
     };
 
     const featuresByClass = new Map<string, Pf1eClassFeatureEntry[]>();
@@ -699,6 +702,7 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
       archetypes: [...archetypeMap.values()],
       archetypeFeatures: [...archetypeFeatureMap.values()],
       bookMetaMap,
+      featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
     };
 
     const targetClasses: Array<{
