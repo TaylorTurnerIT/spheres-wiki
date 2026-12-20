@@ -41,6 +41,7 @@
     "check-toc": "bun scripts/check-toc.mjs",
     "palette": "bun scripts/palette-tool.mjs",
     "convert": "bun scripts/convert-wikidot.mjs",
+    "pull-source": "bun scripts/pull-source.mjs",
     "audit": "bun scripts/validate.mjs && bun scripts/check-base-abilities.mjs && bun scripts/check-cross-sphere.mjs"
   },
   "dependencies": {
