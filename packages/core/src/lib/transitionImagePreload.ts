@@ -23,7 +23,19 @@ export interface PreloadDocumentImagesOptions {
   win?: MediaWindow;
 }
 
+interface PriorityImageEntry {
+  url: string;
+  crossOrigin: string | null;
+}
+
 const pinnedImages = new Map<string, HTMLImageElement>();
+
+function normalizeCrossOrigin(raw: string | null): string | null {
+  if (raw === null) return null;
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === "use-credentials") return "use-credentials";
+  return "anonymous";
+}
 
 function matchesMedia(media: string | null, win?: MediaWindow): boolean {
   const trimmed = media?.trim();
@@ -36,17 +48,16 @@ function matchesMedia(media: string | null, win?: MediaWindow): boolean {
   }
 }
 
-/**
- * Collect matching `<link rel="preload" as="image">` hrefs and eager/high-priority
- * `<img>` sources from an incoming Astro View Transition document.
- */
-export function collectPriorityImageUrls(
+function collectPriorityImages(
   doc: Document,
   win?: MediaWindow,
-): PriorityImageUrls {
+): {
+  preloadEntries: PriorityImageEntry[];
+  eagerEntries: PriorityImageEntry[];
+} {
   const seen = new Set<string>();
-  const preloadUrls: string[] = [];
-  const eagerUrls: string[] = [];
+  const preloadEntries: PriorityImageEntry[] = [];
+  const eagerEntries: PriorityImageEntry[] = [];
 
   for (const link of doc.querySelectorAll<HTMLLinkElement>(
     'link[rel="preload"][as="image"][href]',
@@ -55,33 +66,59 @@ export function collectPriorityImageUrls(
     if (!href || seen.has(href)) continue;
     if (!matchesMedia(link.getAttribute("media"), win)) continue;
     seen.add(href);
-    preloadUrls.push(href);
+    preloadEntries.push({
+      url: href,
+      crossOrigin: normalizeCrossOrigin(link.getAttribute("crossorigin")),
+    });
   }
 
   for (const img of doc.querySelectorAll<HTMLImageElement>(
     'img[loading="eager"][src], img[fetchpriority="high"][src]',
   )) {
-    if (eagerUrls.length >= MAX_EAGER_IMAGES) break;
+    if (eagerEntries.length >= MAX_EAGER_IMAGES) break;
     const src = img.getAttribute("src")?.trim();
     if (!src || seen.has(src)) continue;
     seen.add(src);
-    eagerUrls.push(src);
+    eagerEntries.push({
+      url: src,
+      crossOrigin: normalizeCrossOrigin(img.getAttribute("crossorigin")),
+    });
   }
 
-  return { preloadUrls, eagerUrls };
+  return { preloadEntries, eagerEntries };
 }
 
-function pinImage(src: string, img: HTMLImageElement): void {
-  if (!pinnedImages.has(src) && pinnedImages.size >= MAX_PINNED_IMAGES) {
+/**
+ * Collect matching `<link rel="preload" as="image">` hrefs and eager/high-priority
+ * `<img>` sources from an incoming Astro View Transition document.
+ */
+export function collectPriorityImageUrls(
+  doc: Document,
+  win?: MediaWindow,
+): PriorityImageUrls {
+  const { preloadEntries, eagerEntries } = collectPriorityImages(doc, win);
+  return {
+    preloadUrls: preloadEntries.map((entry) => entry.url),
+    eagerUrls: eagerEntries.map((entry) => entry.url),
+  };
+}
+
+function pinImage(key: string, img: HTMLImageElement): void {
+  if (!pinnedImages.has(key) && pinnedImages.size >= MAX_PINNED_IMAGES) {
     const oldest = pinnedImages.keys().next().value;
     if (oldest !== undefined) pinnedImages.delete(oldest);
   }
-  pinnedImages.set(src, img);
+  pinnedImages.set(key, img);
 }
 
-function decodeSingleImage(src: string, pin: boolean): Promise<void> {
+function decodeSingleImage(
+  src: string,
+  pin: boolean,
+  crossOrigin: string | null = null,
+): Promise<void> {
+  const cacheKey = `${crossOrigin ?? ""}\0${src}`;
   if (pin) {
-    const cached = pinnedImages.get(src);
+    const cached = pinnedImages.get(cacheKey);
     if (cached?.complete && cached.naturalWidth > 0) {
       return Promise.resolve();
     }
@@ -90,8 +127,11 @@ function decodeSingleImage(src: string, pin: boolean): Promise<void> {
 
   const img = new Image();
   img.decoding = "sync";
+  if (crossOrigin !== null) {
+    img.crossOrigin = crossOrigin;
+  }
   img.src = src;
-  if (pin) pinImage(src, img);
+  if (pin) pinImage(cacheKey, img);
 
   if (img.complete && img.naturalWidth > 0) {
     return typeof img.decode === "function"
@@ -125,9 +165,9 @@ export function pinDocumentPreloadImages(
     ? window
     : undefined,
 ): void {
-  const { preloadUrls } = collectPriorityImageUrls(doc, win);
-  for (const url of preloadUrls) {
-    void decodeSingleImage(url, true);
+  const { preloadEntries } = collectPriorityImages(doc, win);
+  for (const entry of preloadEntries) {
+    void decodeSingleImage(entry.url, true, entry.crossOrigin);
   }
 }
 
@@ -144,12 +184,16 @@ export async function preloadDocumentImages(
 
   const win =
     options.win ?? (typeof window !== "undefined" ? window : undefined);
-  const { preloadUrls, eagerUrls } = collectPriorityImageUrls(doc, win);
-  if (preloadUrls.length === 0 && eagerUrls.length === 0) return;
+  const { preloadEntries, eagerEntries } = collectPriorityImages(doc, win);
+  if (preloadEntries.length === 0 && eagerEntries.length === 0) return;
 
   const decodeAll = Promise.all([
-    ...preloadUrls.map((url) => decodeSingleImage(url, true)),
-    ...eagerUrls.map((url) => decodeSingleImage(url, false)),
+    ...preloadEntries.map((entry) =>
+      decodeSingleImage(entry.url, true, entry.crossOrigin),
+    ),
+    ...eagerEntries.map((entry) =>
+      decodeSingleImage(entry.url, false, entry.crossOrigin),
+    ),
   ]).then(() => {});
 
   if (timeoutMs <= 0) {

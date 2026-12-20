@@ -3,6 +3,7 @@
 import {
   collectPriorityImageUrls,
   initTransitionImagePreload,
+  pinDocumentPreloadImages,
   preloadDocumentImages,
 } from "@spheres-wiki/core/lib/transitionImagePreload";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -167,5 +168,86 @@ describe("transitionImagePreload", () => {
 
     expect(originalLoader).toHaveBeenCalledTimes(1);
     expect(seen).toEqual(["/_astro/badge.webp"]);
+  });
+
+  it("preserves crossOrigin before src in pinDocumentPreloadImages and preloadDocumentImages", async () => {
+    const observed: Array<{ src: string; crossOriginAtSrcSet: string | null }> =
+      [];
+
+    class TrackingImage {
+      decoding = "";
+      complete = false;
+      naturalWidth = 0;
+      crossOrigin: string | null = null;
+      private _src = "";
+      set src(val: string) {
+        this._src = val;
+        observed.push({ src: val, crossOriginAtSrcSet: this.crossOrigin });
+      }
+      get src() {
+        return this._src;
+      }
+      decode() {
+        this.complete = true;
+        this.naturalWidth = 64;
+        return Promise.resolve();
+      }
+    }
+    globalThis.Image = TrackingImage as unknown as typeof Image;
+
+    const pinDoc = buildDoc(
+      `
+        <link rel="preload" as="image" href="/_astro/hero-cors-explicit.webp" crossorigin="anonymous" />
+        <link rel="preload" as="image" href="/_astro/hero-cors-empty.webp" crossorigin />
+        <link rel="preload" as="image" href="/_astro/hero-cors-creds.webp" crossorigin="use-credentials" />
+        <link rel="preload" as="image" href="/_astro/hero-no-cors.webp" />
+      `,
+      "",
+    );
+    pinDocumentPreloadImages(pinDoc);
+
+    expect(observed).toEqual([
+      {
+        src: "/_astro/hero-cors-explicit.webp",
+        crossOriginAtSrcSet: "anonymous",
+      },
+      {
+        src: "/_astro/hero-cors-empty.webp",
+        crossOriginAtSrcSet: "anonymous",
+      },
+      {
+        src: "/_astro/hero-cors-creds.webp",
+        crossOriginAtSrcSet: "use-credentials",
+      },
+      {
+        src: "/_astro/hero-no-cors.webp",
+        crossOriginAtSrcSet: null,
+      },
+    ]);
+
+    observed.length = 0;
+    const preloadDoc = buildDoc(
+      `
+        <link rel="preload" as="image" href="/_astro/hero-vt-explicit.webp" crossorigin="anonymous" />
+        <link rel="preload" as="image" href="/_astro/hero-vt-empty.webp" crossorigin="" />
+      `,
+      '<img src="/_astro/eager-cors.webp" loading="eager" crossorigin="anonymous" />',
+    );
+    await preloadDocumentImages(preloadDoc, { timeoutMs: 200 });
+
+    expect(observed).toEqual([
+      {
+        src: "/_astro/hero-vt-explicit.webp",
+        crossOriginAtSrcSet: "anonymous",
+      },
+      {
+        src: "/_astro/hero-vt-empty.webp",
+        crossOriginAtSrcSet: "anonymous",
+      },
+      {
+        src: "/_astro/eager-cors.webp",
+        crossOriginAtSrcSet: "anonymous",
+      },
+    ]);
   });
 });
