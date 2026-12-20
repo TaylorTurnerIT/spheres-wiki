@@ -308,7 +308,7 @@ function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
   );
 
   const coreAndPf1eFiles = srcFiles.filter((f) =>
-    /^(?:packages\/(?:core|pf1e|spheres)\/src|src\/(?:core|pf1e))\//.test(
+    /^packages\/(?:core|pf1e|spheres)\/src\//.test(
       path.relative(rootDir, f).replaceAll(path.sep, "/"),
     ),
   );
@@ -328,7 +328,7 @@ function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
 }
 
 /**
- * Run all portable core idiom checks against `rootDir/src`.
+ * Run all portable core idiom checks across `packages/*\/src` and `sites/*\/src`.
  *
  * @public
  * @param {string} rootDir
@@ -361,7 +361,6 @@ export function runCoreIdiomChecks(rootDir, options = {}) {
     ...listSourceFiles(path.join(rootDir, "packages/pf1e/src")),
     ...listSourceFiles(path.join(rootDir, "packages/spheres/src")),
     ...listSourceFiles(path.join(rootDir, "sites/spheres/src")),
-    ...listSourceFiles(path.join(rootDir, "src")),
   ];
   const scopes = {
     srcFiles,

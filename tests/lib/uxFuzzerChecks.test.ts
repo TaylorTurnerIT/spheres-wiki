@@ -8,6 +8,7 @@ import {
   checkPaintedInkCentering,
   checkSvgUseTarget,
   checkToolbarRowHeights,
+  collectUniqueWarningCounts,
   collectWarningCounts,
   compositeColor,
   contrastRatio,
@@ -423,5 +424,79 @@ describe("checkNoPillShapedControl", () => {
       exempt: true,
       reason: "checkbox-or-radio",
     });
+  });
+});
+
+describe("uniqueWarnings UX fuzzer budget mode", () => {
+  it("deduplicates repeated component warnings per (viewport, route, selector)", () => {
+    const findings = [
+      {
+        route: "/power/",
+        viewport: "mobile-390",
+        category: "touch-target-small",
+        severity: "warn",
+        selector: "a.sphere-card",
+      },
+      {
+        route: "/power/",
+        viewport: "mobile-390",
+        category: "touch-target-small",
+        severity: "warn",
+        selector: "a.sphere-card",
+      },
+      {
+        route: "/power/",
+        viewport: "mobile-360",
+        category: "touch-target-small",
+        severity: "warn",
+        selector: "a.sphere-card",
+      },
+      {
+        route: "/power/",
+        viewport: "mobile-390",
+        category: "missing-hover",
+        severity: "warn",
+        selector: "button.foo",
+      },
+    ];
+
+    expect(collectUniqueWarningCounts({ findings })).toEqual({
+      "missing-hover": 1,
+      "touch-target-small": 2,
+    });
+
+    const pass = evaluateUxFuzzerBudget(
+      { bySeverity: { error: 0 }, findings },
+      {
+        warnings: { "missing-hover": 1 },
+        uniqueWarnings: { "touch-target-small": 2 },
+      },
+    );
+    expect(pass.passed).toBe(true);
+    expect(pass.warningCounts).toEqual({ "missing-hover": 1 });
+    expect(pass.uniqueWarningCounts).toEqual({ "touch-target-small": 2 });
+
+    const failNewComponent = evaluateUxFuzzerBudget(
+      {
+        bySeverity: { error: 0 },
+        findings: [
+          ...findings,
+          {
+            route: "/power/",
+            viewport: "mobile-390",
+            category: "touch-target-small",
+            severity: "warn",
+            selector: "button.new-tiny",
+          },
+        ],
+      },
+      {
+        warnings: { "missing-hover": 1 },
+        uniqueWarnings: { "touch-target-small": 2 },
+      },
+    );
+    expect(failNewComponent.passed).toBe(false);
+    expect(failNewComponent.violations[0]).toContain("touch-target-small");
+    expect(failNewComponent.violations[0]).toContain("3 > 2");
   });
 });

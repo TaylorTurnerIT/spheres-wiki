@@ -11,6 +11,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { getMarkdownFilesRecursively } from "./content-files.mjs";
 import { findContentSecurityViolations } from "./content-security.mjs";
+import { hasHexPrefixId } from "./entry-id.mjs";
 import { verifyTagRules } from "./tag-validation.mjs";
 
 const DEFAULT_VALID_BOOK_LICENSES = new Set(["ogl-1.0a", "cc-by-4.0"]);
@@ -116,12 +117,7 @@ function validateEntryId(
 ) {
   if (!entryId) return;
   const fileSlug = path.basename(filePath, ".md");
-  const prefix6 = entryId.slice(0, 6);
-  if (
-    prefix6.length === 6 &&
-    /^[0-9a-fA-F]+$/.test(prefix6) &&
-    /[0-9]/.test(prefix6)
-  ) {
+  if (hasHexPrefixId(entryId)) {
     errors.push(`V59 Violation: ${filePath} has hex-prefixed ID "${entryId}"`);
   }
   if (entryId !== fileSlug) {

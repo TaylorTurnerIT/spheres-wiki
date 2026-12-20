@@ -4,6 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { SPHERES_ROUTABLE_SYSTEMS } from "../../sites/spheres/src/spheres/wikiPlugins.ts";
 import { classifyArchivePage } from "../converter/core/classifier.mjs";
 import { loadBookLexicon } from "../converter/core/lexicon.mjs";
 import { parseArchetypePage } from "../converter/parsers/archetype.mjs";
@@ -559,7 +560,7 @@ function toSeededConverterItem(item, pageTitle, invCat, lexicon) {
   };
 }
 
-const VALID_SYSTEM_DIRS = new Set(["power", "might", "guile", "champions"]);
+const VALID_SYSTEM_DIRS = SPHERES_ROUTABLE_SYSTEMS;
 
 function inferUniformArchetypeSystem(cls, parsedItems) {
   if (cls.category !== "archetype") return null;

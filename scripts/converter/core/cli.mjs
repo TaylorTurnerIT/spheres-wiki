@@ -28,8 +28,8 @@ const DEFAULT_INVENTORY_PATH = path.join(
   REPO_ROOT,
   "docs/wikidot-inventory.json",
 );
+export const WIKIDOT_ARCHIVE_ENV = "WIKIDOT_ARCHIVE_DIR";
 const ARCHIVE_CANDIDATES = [
-  "/Users/taylor/Projects/spheresofpower-wikidot-archive/pages",
   path.resolve(REPO_ROOT, "../spheresofpower-wikidot-archive/pages"),
   "/tmp/spheresofpower-wikidot-archive/pages",
 ];
@@ -62,8 +62,11 @@ const CATEGORY_PARSERS = {
 
 const SKIPPED_CATEGORIES = new Set(["meta", "out-of-scope"]);
 
-function resolveArchiveDir(explicitDir) {
-  if (explicitDir) return path.resolve(explicitDir);
+function resolveArchiveDir(explicitDir, env = process.env) {
+  const fromArg = explicitDir?.trim();
+  if (fromArg) return path.resolve(fromArg);
+  const fromEnv = env?.[WIKIDOT_ARCHIVE_ENV]?.trim();
+  if (fromEnv) return path.resolve(fromEnv);
   return (
     ARCHIVE_CANDIDATES.find((c) => fs.existsSync(c)) ?? ARCHIVE_CANDIDATES[0]
   );
@@ -71,11 +74,13 @@ function resolveArchiveDir(explicitDir) {
 
 /**
  * Resolve archive `pages/` directory and parent git repository root.
+ * Priority: explicit `explicitDir` -> `env.WIKIDOT_ARCHIVE_DIR` -> sibling/tmp candidates.
  * @param {string} [explicitDir]
+ * @param {NodeJS.ProcessEnv} [env]
  * @returns {{ archiveDir: string, archiveRepo: string }}
  */
-export function resolveArchiveLocations(explicitDir) {
-  const resolved = resolveArchiveDir(explicitDir);
+export function resolveArchiveLocations(explicitDir, env = process.env) {
+  const resolved = resolveArchiveDir(explicitDir, env);
   if (path.basename(resolved) === "pages") {
     return { archiveDir: resolved, archiveRepo: path.dirname(resolved) };
   }
@@ -88,7 +93,9 @@ export function resolveArchiveLocations(explicitDir) {
 
 function listArchiveSlugs(archiveDir) {
   if (!fs.existsSync(archiveDir)) {
-    throw new Error(`Archive directory not found: ${archiveDir}`);
+    throw new Error(
+      `Archive directory not found: ${archiveDir}. Pass --archive-dir <path> or set ${WIKIDOT_ARCHIVE_ENV}.`,
+    );
   }
   return fs
     .readdirSync(archiveDir)
@@ -656,7 +663,7 @@ function runConvertMode(slugs, opts, lexicon) {
 }
 
 /** Parse CLI flags into structured converter options. */
-export function parseCli(argv) {
+export function parseCli(argv, env = process.env) {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
@@ -690,7 +697,7 @@ export function parseCli(argv) {
     since: values.since ?? null,
     classify: values.classify,
     all: values.all,
-    archiveDir: resolveArchiveLocations(values["archive-dir"]).archiveDir,
+    archiveDir: resolveArchiveLocations(values["archive-dir"], env).archiveDir,
     contentDir: path.resolve(values["content-dir"] ?? DEFAULT_CONTENT_DIR),
     write: values.write && !values["dry-run"],
     verify: values.verify,

@@ -1002,19 +1002,98 @@ export function collectWarningCounts(summary = {}) {
 }
 
 /**
+ * Build a stable UI-component signature for unique warning ratcheting.
+ * Groups repeated instances of the same component selector on a route+viewport
+ * so benign content additions (e.g. more hub links or table rows) do not trip
+ * the ceiling, while new small controls or newly regressed routes do.
+ */
+function uniqueWarningSignature(finding) {
+  const viewport = String(finding?.viewport ?? "");
+  const route = String(finding?.route ?? "");
+  const selector = String(finding?.selector ?? "");
+  return `${viewport}|${route}|${selector}`;
+}
+
+/**
+ * Extracts sorted unique `(viewport, route, selector)` warning counts by category.
+ */
+export function collectUniqueWarningCounts(summary = {}) {
+  const buckets = new Map();
+  if (Array.isArray(summary.findings)) {
+    for (const f of summary.findings) {
+      if (f?.severity !== "warn") continue;
+      const cat = f.category || "unknown";
+      const set = buckets.get(cat) ?? new Set();
+      set.add(uniqueWarningSignature(f));
+      buckets.set(cat, set);
+    }
+  } else if (
+    summary.uniqueByCategory &&
+    typeof summary.uniqueByCategory === "object"
+  ) {
+    for (const [cat, count] of Object.entries(summary.uniqueByCategory)) {
+      if (Number.isFinite(count) && count > 0) {
+        const set = new Set();
+        for (let i = 0; i < count; i += 1) set.add(String(i));
+        buckets.set(cat, set);
+      }
+    }
+  }
+  return Object.fromEntries(
+    [...buckets.entries()]
+      .sort(([a], [b]) => compareText(a, b))
+      .map(([cat, set]) => [cat, set.size]),
+  );
+}
+
+/**
+ * Evaluates a single warning category map against its ceiling map.
+ */
+function compareBudgetMap(label, counts, ceilings, violations, reductions) {
+  const allCategories = new Set([
+    ...Object.keys(ceilings),
+    ...Object.keys(counts),
+  ]);
+  for (const cat of [...allCategories].sort(compareText)) {
+    const current = counts[cat] ?? 0;
+    const ceiling = ceilings[cat] ?? 0;
+    if (current > ceiling) {
+      violations.push(
+        `${label} category "${cat}" exceeded budget: ${current} > ${ceiling}`,
+      );
+    } else if (current < ceiling) {
+      reductions.push(
+        `${label} category "${cat}" can be tightened: ${current} < ${ceiling}`,
+      );
+    }
+  }
+}
+
+/**
  * Evaluates UX fuzzer results against the zero-error rule and `ux-fuzzer-budget.json`
- * warning ceilings. Reports both violations (`current > ceiling`) and tightening
- * opportunities (`current < ceiling`).
+ * warning ceilings.
+ *
+ * Categories listed under `budget.uniqueWarnings` are ratcheted by unique
+ * `(viewport, route, selector)` signature count (resilient to benign content
+ * additions); all other warning categories use raw occurrence counts in
+ * `budget.warnings`.
  */
 export function evaluateUxFuzzerBudget(summary = {}, budget = {}) {
   const errorCount = summary?.bySeverity?.error ?? 0;
-  const warningCounts = collectWarningCounts(summary);
-  const ceilings = budget?.warnings ?? {};
-  const allCategories = new Set([
-    ...Object.keys(ceilings),
-    ...Object.keys(warningCounts),
-  ]);
-  const sortedCategories = [...allCategories].sort(compareText);
+  const rawCounts = collectWarningCounts(summary);
+  const allUniqueCounts = collectUniqueWarningCounts(summary);
+  const uniqueCeilings = budget?.uniqueWarnings ?? {};
+  const uniqueCategorySet = new Set(Object.keys(uniqueCeilings));
+
+  const warningCounts = {};
+  const uniqueWarningCounts = {};
+  for (const [cat, count] of Object.entries(rawCounts)) {
+    if (uniqueCategorySet.has(cat)) {
+      uniqueWarningCounts[cat] = allUniqueCounts[cat] ?? 0;
+    } else {
+      warningCounts[cat] = count;
+    }
+  }
 
   const violations = [];
   const reductions = [];
@@ -1023,24 +1102,28 @@ export function evaluateUxFuzzerBudget(summary = {}, budget = {}) {
     violations.push(`UX fuzzer errors must be 0 (found ${errorCount})`);
   }
 
-  for (const cat of sortedCategories) {
-    const current = warningCounts[cat] ?? 0;
-    const ceiling = ceilings[cat] ?? 0;
-    if (current > ceiling) {
-      violations.push(
-        `Warning category "${cat}" exceeded budget: ${current} > ${ceiling}`,
-      );
-    } else if (current < ceiling) {
-      reductions.push(
-        `Warning category "${cat}" can be tightened: ${current} < ${ceiling}`,
-      );
-    }
+  compareBudgetMap(
+    "Warning",
+    warningCounts,
+    budget?.warnings ?? {},
+    violations,
+    reductions,
+  );
+  if (uniqueCategorySet.size > 0) {
+    compareBudgetMap(
+      "Unique warning",
+      uniqueWarningCounts,
+      uniqueCeilings,
+      violations,
+      reductions,
+    );
   }
 
   return {
     passed: violations.length === 0,
     errorCount,
     warningCounts,
+    uniqueWarningCounts,
     violations,
     reductions,
   };

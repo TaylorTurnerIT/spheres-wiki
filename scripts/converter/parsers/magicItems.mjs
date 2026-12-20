@@ -5,6 +5,7 @@
  * `{book}/{system}/magic-items/{category}/{id}.md` entries and preserves any
  * remaining general rules prose in `{book}/{system}/articles/{slug}.md`.
  */
+import { MAGIC_ITEM_CATEGORIES } from "../../../sites/spheres/src/spheres/lib/magicItemCategories.ts";
 import {
   buildArticleFromRaw,
   collectSubtreeLines,
@@ -22,25 +23,10 @@ import {
   stripWikidotColor,
 } from "../core/markup.mjs";
 
-/** Canonical category slugs matching `src/lib/magicItemCategories.ts`. */
-export const VALID_MAGIC_ITEM_CATEGORIES = new Set([
-  "apparatus",
-  "charm",
-  "compound",
-  "implement",
-  "implement-special-ability",
-  "marvelous-item",
-  "armor",
-  "armor-special-ability",
-  "weapon",
-  "weapon-special-ability",
-  "wand",
-  "scroll",
-  "spell-engine",
-  "summoning-orb",
-  "stimulant",
-  "card-sleeve",
-]);
+/** Canonical category slugs from `sites/spheres/src/spheres/lib/magicItemCategories.ts`. */
+export const VALID_MAGIC_ITEM_CATEGORIES = new Set(
+  MAGIC_ITEM_CATEGORIES.map((category) => category.slug),
+);
 
 const SPECIAL_ABILITY_CATEGORIES = new Set([
   "armor-special-ability",

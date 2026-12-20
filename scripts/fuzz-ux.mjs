@@ -11,13 +11,19 @@
  *   node scripts/fuzz-ux.mjs --report-only  # writes report and exits 0 regardless of findings
  *   node scripts/fuzz-ux.mjs --write-budget # updates scripts/ux-fuzzer-budget.json from current warnings
  */
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { PNG } from "pngjs";
 import puppeteer from "puppeteer-core";
+import {
+  getChromeVersion,
+  resolveChromePath,
+  waitForAnimationFrames,
+  waitForElementSettled,
+  waitForPageSettled,
+} from "./lib/chrome.mjs";
 import {
   checkAnchorScrollMargin,
   checkControlClipping,
@@ -38,6 +44,11 @@ import {
   evaluateUxFuzzerBudget,
   summarizeFindings,
 } from "./lib/ux-fuzzer-checks.mjs";
+import { SPHERES_UX_FUZZ_CONFIG } from "./lib/ux-fuzzer-config.mjs";
+import {
+  loadVerifyConfig,
+  resolveConfigSection,
+} from "./lib/verify-config.mjs";
 
 const BASE_URL = (
   process.env.UX_FUZZ_BASE_URL ?? "http://127.0.0.1:4321"
@@ -51,42 +62,8 @@ const BUDGET_PATH = path.resolve(
 const STRICT = process.argv.includes("--strict");
 const REPORT_ONLY = process.argv.includes("--report-only");
 const WRITE_BUDGET = process.argv.includes("--write-budget");
+const HAS_EXPLICIT_CONFIG = process.argv.includes("--config");
 const MAX_SAMPLES_PER_SIGNATURE = 4;
-
-const SYSTEM_BANNER_ROUTES = ["/power/", "/might/", "/guile/", "/champions/"];
-
-const TOOLBAR_ROW_SELECTORS = [
-  ".builder-save-row",
-  ".builder-catalog-row",
-  ".builder-export-tabs",
-  ".tb-buttons",
-  ".sphere-wb-row",
-  ".sphere-wb-selects",
-  ".browse-filters",
-  ".search-page-filters",
-  ".iq-toolbar",
-  ".iq-summary-actions",
-  ".iq-preview-actions",
-  ".sp-action-row",
-  ".pref-actions",
-  ".browse-empty-actions",
-  ".sphere-empty-actions",
-  ".pages-other-links",
-];
-
-const ROUTES = [
-  "/",
-  "/power/",
-  "/power/alteration/",
-  "/power/casting-traditions/",
-  "/feats/",
-  "/tags/",
-  "/power/classes/shifter/",
-  "/search/",
-  "/store/",
-  "/preferences/",
-  "/pages/",
-];
 
 const DESKTOP_VIEWPORT = {
   name: "desktop",
@@ -151,43 +128,6 @@ const PSEUDO_CHECKS = [
 const NO_TRANSITION_STYLE_ID = "__ux-fuzz-no-transition";
 const NO_TRANSITION_CSS =
   "*, *::before, *::after, *::placeholder { transition: none !important; transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; }";
-
-const CHROME_CANDIDATES = [
-  "/usr/bin/google-chrome",
-  "/usr/bin/chromium",
-  "/usr/bin/chromium-browser",
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/Applications/Chromium.app/Contents/MacOS/Chromium",
-];
-
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function resolveExplicitChrome() {
-  const explicit =
-    process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH;
-  if (!explicit) return null;
-  if (!existsSync(explicit)) {
-    throw new Error(`Configured Chrome executable does not exist: ${explicit}`);
-  }
-  return explicit;
-}
-
-function resolveChromePath() {
-  const explicit = resolveExplicitChrome();
-  if (explicit) return explicit;
-  if (process.env.CI) {
-    throw new Error("CI requires CHROME_PATH for the provisioned browser");
-  }
-  const executable = CHROME_CANDIDATES.find((candidate) =>
-    existsSync(candidate),
-  );
-  if (!executable) {
-    throw new Error(
-      "Chrome not found; set CHROME_PATH before running the UX fuzzer",
-    );
-  }
-  return executable;
-}
 
 function makeFinding(route, viewport, category, severity, selector, message) {
   return { route, viewport, category, severity, selector, message };
@@ -534,14 +474,14 @@ async function gotoRoute(page, route, viewportName) {
   throw new Error(`Failed to load ${url} (${viewportName}): HTTP ${status}`);
 }
 
-async function runDesktopSweep(page, cdp, route) {
+async function runDesktopSweep(page, cdp, route, config) {
   await page.emulateMediaFeatures([
     { name: "prefers-reduced-motion", value: "no-preference" },
     { name: "prefers-color-scheme", value: "light" },
   ]);
   await page.setViewport(DESKTOP_VIEWPORT);
   await gotoRoute(page, route, DESKTOP_VIEWPORT.name);
-  await delay(150);
+  await waitForPageSettled(page);
   const { root } = await cdp.send("DOM.getDocument", { depth: 0 });
 
   const sampled = await sampleDesktopControls(page);
@@ -580,18 +520,28 @@ async function runDesktopSweep(page, cdp, route) {
 
   findings.push(...(await checkReducedMotionOnPage(page, route, prepared)));
   findings.push(
-    ...(await runDesktopVisualChecks(page, route, DESKTOP_VIEWPORT.name)),
+    ...(await runDesktopVisualChecks(
+      page,
+      route,
+      DESKTOP_VIEWPORT.name,
+      config,
+    )),
   );
-  if (route === "/power/casting-traditions/") {
-    const builderTab = await page.$("#tab-container-tab-builder");
+  if (route === config.builderRoute && config.builderTabSelector) {
+    const builderTab = await page.$(config.builderTabSelector);
     if (builderTab) {
       await builderTab.click();
-      await delay(200);
+      if (config.builderReadySelector) {
+        await waitForElementSettled(page, config.builderReadySelector);
+      } else {
+        await waitForAnimationFrames(page, 2);
+      }
       findings.push(
         ...(await runDesktopVisualChecks(
           page,
           `${route}#builder`,
           DESKTOP_VIEWPORT.name,
+          config,
         )),
       );
     }
@@ -720,52 +670,58 @@ async function collectDesktopVisualSnapshot(page, toolbarSelectors) {
   }, toolbarSelectors);
 }
 
-async function collectDarkNightControls(page) {
+async function collectDarkNightControls(page, darkTheme) {
+  const themeName = darkTheme?.name ?? "dark-night";
+  const themePolarity = darkTheme?.polarity ?? "dark";
   await setNoTransitionOverride(page, true);
   try {
-    return await page.evaluate(() => {
-      const helpers = window.__uxFuzzDom;
-      const root = document.documentElement;
-      const prevTheme = root.getAttribute("data-theme");
-      const prevPolarity = root.getAttribute("data-polarity");
-      void root.offsetHeight;
-      root.setAttribute("data-theme", "dark-night");
-      root.setAttribute("data-polarity", "dark");
-      void root.offsetHeight;
-
-      try {
-        const sel =
-          'button, a.btn, input, select, textarea, .ts-control, [role="button"], [role="tab"], summary';
-        const controls = [...document.querySelectorAll(sel)].filter((el) =>
-          helpers.isVisibleControl(el),
-        );
-        return controls.map((el) => {
-          const s = getComputedStyle(el);
-          const bgChain = [];
-          for (let cur = el; cur; cur = cur.parentElement) {
-            bgChain.push(getComputedStyle(cur).backgroundColor);
-          }
-          const hasPh =
-            el.matches("input[placeholder], textarea[placeholder]") &&
-            (el.getAttribute("placeholder") || "").length > 0;
-          const ph = hasPh ? getComputedStyle(el, "::placeholder") : null;
-          return {
-            selector: helpers.describe(el),
-            color: s.color,
-            opacity: Number.parseFloat(s.opacity) || 1,
-            bgChain,
-            phColor: ph ? ph.color : null,
-            phOpacity: ph ? Number.parseFloat(ph.opacity) || 1 : 1,
-          };
-        });
-      } finally {
-        if (prevTheme === null) root.removeAttribute("data-theme");
-        else root.setAttribute("data-theme", prevTheme);
-        if (prevPolarity === null) root.removeAttribute("data-polarity");
-        else root.setAttribute("data-polarity", prevPolarity);
+    return await page.evaluate(
+      (name, polarity) => {
+        const helpers = window.__uxFuzzDom;
+        const root = document.documentElement;
+        const prevTheme = root.getAttribute("data-theme");
+        const prevPolarity = root.getAttribute("data-polarity");
         void root.offsetHeight;
-      }
-    });
+        root.setAttribute("data-theme", name);
+        root.setAttribute("data-polarity", polarity);
+        void root.offsetHeight;
+
+        try {
+          const sel =
+            'button, a.btn, input, select, textarea, .ts-control, [role="button"], [role="tab"], summary';
+          const controls = [...document.querySelectorAll(sel)].filter((el) =>
+            helpers.isVisibleControl(el),
+          );
+          return controls.map((el) => {
+            const s = getComputedStyle(el);
+            const bgChain = [];
+            for (let cur = el; cur; cur = cur.parentElement) {
+              bgChain.push(getComputedStyle(cur).backgroundColor);
+            }
+            const hasPh =
+              el.matches("input[placeholder], textarea[placeholder]") &&
+              (el.getAttribute("placeholder") || "").length > 0;
+            const ph = hasPh ? getComputedStyle(el, "::placeholder") : null;
+            return {
+              selector: helpers.describe(el),
+              color: s.color,
+              opacity: Number.parseFloat(s.opacity) || 1,
+              bgChain,
+              phColor: ph ? ph.color : null,
+              phOpacity: ph ? Number.parseFloat(ph.opacity) || 1 : 1,
+            };
+          });
+        } finally {
+          if (prevTheme === null) root.removeAttribute("data-theme");
+          else root.setAttribute("data-theme", prevTheme);
+          if (prevPolarity === null) root.removeAttribute("data-polarity");
+          else root.setAttribute("data-polarity", prevPolarity);
+          void root.offsetHeight;
+        }
+      },
+      themeName,
+      themePolarity,
+    );
   } finally {
     await setNoTransitionOverride(page, false);
   }
@@ -905,12 +861,12 @@ function evaluateDarkContrastFindings(route, viewportName, controls) {
   return findings;
 }
 
-async function runDesktopVisualChecks(page, route, viewportName) {
+async function runDesktopVisualChecks(page, route, viewportName, config) {
   const snapshot = await collectDesktopVisualSnapshot(
     page,
-    TOOLBAR_ROW_SELECTORS,
+    config.toolbarRowSelectors,
   );
-  const darkControls = await collectDarkNightControls(page);
+  const darkControls = await collectDarkNightControls(page, config.darkTheme);
   return [
     ...evaluateDesktopSnapshotFindings(route, viewportName, snapshot),
     ...evaluateDarkContrastFindings(route, viewportName, darkControls),
@@ -1048,20 +1004,23 @@ async function collectMobileAnchors(page) {
   });
 }
 
-async function runMobileSweep(page, route, viewport) {
+async function runMobileSweep(page, route, viewport, config) {
   await page.setViewport(viewport);
   await gotoRoute(page, route, viewport.name);
-  await delay(150);
-  if (route === "/feats/") {
+  await waitForPageSettled(page);
+  const readySelector = config.mobileReadyChecks?.[route];
+  if (readySelector) {
     await page
       .waitForFunction(
-        () => {
-          const el = document.querySelector(".feats-tail-status");
+        (sel) => {
+          const el = document.querySelector(sel);
           return !el || el.hidden || getComputedStyle(el).display === "none";
         },
         { timeout: 3000 },
+        readySelector,
       )
       .catch(() => {});
+    await waitForAnimationFrames(page, 2);
   }
 
   const metrics = await readOverflowAndSticky(page);
@@ -1113,22 +1072,47 @@ async function runMobileSweep(page, route, viewport) {
   return findings;
 }
 
-async function runCrossTabBannerCheck(page) {
+async function runCrossTabBannerCheck(page, config) {
+  const bannerRoutes = config.systemBannerRoutes ?? [];
+  if (bannerRoutes.length < 2) return [];
+  const bcSelector =
+    config.bannerSelectors?.breadcrumb ??
+    ".system-collage-copy .breadcrumb, .breadcrumb";
+  const headingSelector =
+    config.bannerSelectors?.heading ?? ".system-collage-copy h1, main h1, h1";
+  const containerSelector =
+    config.bannerSelectors?.container ?? ".system-collage-banner";
+  const referenceRoute =
+    config.bannerSelectors?.referenceRoute ?? bannerRoutes[0];
+
   await page.setViewport(DESKTOP_VIEWPORT);
   const samples = [];
-  for (const route of SYSTEM_BANNER_ROUTES) {
+  for (const route of bannerRoutes) {
     await gotoRoute(page, route, DESKTOP_VIEWPORT.name);
-    await delay(100);
-    const coords = await page.evaluate(() => {
-      const bc = document.querySelector(
-        ".system-collage-copy .breadcrumb, .breadcrumb",
-      );
-      const h1 = document.querySelector(".system-collage-copy h1, main h1, h1");
-      return {
-        breadcrumbTop: bc ? bc.getBoundingClientRect().top : Number.NaN,
-        h1Top: h1 ? h1.getBoundingClientRect().top : Number.NaN,
-      };
-    });
+    await waitForPageSettled(page);
+    await page
+      .waitForFunction(
+        (bcSel, h1Sel) =>
+          Boolean(
+            document.querySelector(bcSel) && document.querySelector(h1Sel),
+          ),
+        { timeout: 5_000 },
+        bcSelector,
+        headingSelector,
+      )
+      .catch(() => {});
+    const coords = await page.evaluate(
+      (bcSel, h1Sel) => {
+        const bc = document.querySelector(bcSel);
+        const h1 = document.querySelector(h1Sel);
+        return {
+          breadcrumbTop: bc ? bc.getBoundingClientRect().top : Number.NaN,
+          h1Top: h1 ? h1.getBoundingClientRect().top : Number.NaN,
+        };
+      },
+      bcSelector,
+      headingSelector,
+    );
     samples.push({ route, ...coords });
   }
   const res = checkCrossTabBannerDrift(samples);
@@ -1141,11 +1125,11 @@ async function runCrossTabBannerCheck(page) {
     .join(", ");
   return [
     makeFinding(
-      "/power/",
+      referenceRoute,
       DESKTOP_VIEWPORT.name,
       "cross-tab-banner-drift",
       "error",
-      ".system-collage-banner",
+      containerSelector,
       `Banner vertical drift (${res.reasons.join(", ")}): bcDrift=${res.breadcrumbDriftPx.toFixed(2)}px, h1Drift=${res.h1DriftPx.toFixed(2)}px [${detail}]`,
     ),
   ];
@@ -1212,64 +1196,71 @@ async function measureSingleButtonInk(page, route, selector) {
   );
 }
 
-async function runIconCenteringChecks(page) {
+async function runIconCenteringChecks(page, config) {
+  const checks = config.iconCenteringChecks ?? [];
   const findings = [];
+  let currentRoute = null;
   await page.setViewport(DESKTOP_VIEWPORT);
 
-  await gotoRoute(page, "/power/", DESKTOP_VIEWPORT.name);
-  await delay(150);
-  const themeBtnFinding = await measureSingleButtonInk(
-    page,
-    "/power/",
-    "#theme-cycle-btn",
-  );
-  if (themeBtnFinding) findings.push(themeBtnFinding);
-
-  await page.click("#theme-cycle-btn");
-  await delay(150);
-  const modalCloseFinding = await measureSingleButtonInk(
-    page,
-    "/power/",
-    ".theme-modal-close",
-  );
-  if (modalCloseFinding) findings.push(modalCloseFinding);
-  await page.click(".theme-modal-close");
-
-  await page.evaluate(() => window.scrollTo(0, 600));
-  await delay(400);
-  const scrollTopFinding = await measureSingleButtonInk(
-    page,
-    "/power/",
-    "#scroll-to-top",
-  );
-  if (scrollTopFinding) findings.push(scrollTopFinding);
-
-  await gotoRoute(page, "/power/casting-traditions/", DESKTOP_VIEWPORT.name);
-  await delay(150);
-  await page.click("#tab-container-tab-builder");
-  await delay(250);
-  await page.evaluate(() =>
-    document
-      .querySelector("#tb-delete-saved")
-      ?.scrollIntoView({ block: "center" }),
-  );
-  await delay(150);
-  const tbDeleteFinding = await measureSingleButtonInk(
-    page,
-    "/power/casting-traditions/#builder",
-    "#tb-delete-saved",
-  );
-  if (tbDeleteFinding) findings.push(tbDeleteFinding);
+  for (const spec of checks) {
+    if (spec.route !== currentRoute) {
+      await gotoRoute(page, spec.route, DESKTOP_VIEWPORT.name);
+      await waitForPageSettled(page);
+      currentRoute = spec.route;
+    }
+    if (spec.clickBefore) {
+      await page.waitForSelector(spec.clickBefore, { timeout: 10_000 });
+      await page.click(spec.clickBefore);
+    }
+    if (typeof spec.scrollY === "number") {
+      await page.evaluate((y) => window.scrollTo(0, y), spec.scrollY);
+      await page.waitForFunction(
+        (targetY) => Math.abs(window.scrollY - targetY) <= 4,
+        { timeout: 5_000 },
+        spec.scrollY,
+      );
+    }
+    if (spec.waitForSelector) {
+      await waitForElementSettled(page, spec.waitForSelector);
+    }
+    if (spec.scrollIntoView) {
+      await page.evaluate(
+        (sel) =>
+          document.querySelector(sel)?.scrollIntoView({ block: "center" }),
+        spec.scrollIntoView,
+      );
+      await waitForElementSettled(page, spec.selector);
+    }
+    const finding = await measureSingleButtonInk(
+      page,
+      spec.reportRoute ?? spec.route,
+      spec.selector,
+    );
+    if (finding) findings.push(finding);
+    if (spec.clickAfter) {
+      await page.click(spec.clickAfter);
+      await waitForAnimationFrames(page, 2);
+    }
+  }
 
   return findings;
 }
 
-function createInitialReport() {
+async function resolveUxFuzzConfig() {
+  if (!HAS_EXPLICIT_CONFIG) return SPHERES_UX_FUZZ_CONFIG;
+  const loaded = await loadVerifyConfig();
+  return (
+    (await resolveConfigSection(loaded.uxFuzz, loaded)) ??
+    SPHERES_UX_FUZZ_CONFIG
+  );
+}
+
+function createInitialReport(config) {
   return {
     baseUrl: BASE_URL,
     strict: STRICT,
     generatedAt: new Date().toISOString(),
-    routes: ROUTES,
+    routes: config.routes,
     viewports: [DESKTOP_VIEWPORT, ...MOBILE_VIEWPORTS].map(
       ({ name, width, height }) => ({ name, width, height }),
     ),
@@ -1280,16 +1271,18 @@ function createInitialReport() {
   };
 }
 
-async function runAuditRoutes(page, cdp) {
+async function runAuditRoutes(page, cdp, config) {
   const allFindings = [];
-  for (const route of ROUTES) {
-    allFindings.push(...(await runDesktopSweep(page, cdp, route)));
+  for (const route of config.routes) {
+    allFindings.push(...(await runDesktopSweep(page, cdp, route, config)));
     for (const viewport of MOBILE_VIEWPORTS) {
-      allFindings.push(...(await runMobileSweep(page, route, viewport)));
+      allFindings.push(
+        ...(await runMobileSweep(page, route, viewport, config)),
+      );
     }
   }
-  allFindings.push(...(await runCrossTabBannerCheck(page)));
-  allFindings.push(...(await runIconCenteringChecks(page)));
+  allFindings.push(...(await runCrossTabBannerCheck(page, config)));
+  allFindings.push(...(await runIconCenteringChecks(page, config)));
   return allFindings;
 }
 
@@ -1300,16 +1293,17 @@ async function closeBrowserSession(cdp, browser) {
 
 function loadBudget() {
   if (!existsSync(BUDGET_PATH)) {
-    return { warnings: {} };
+    return { warnings: {}, uniqueWarnings: {} };
   }
   return JSON.parse(readFileSync(BUDGET_PATH, "utf8"));
 }
 
-async function writeBudgetFile(warningCounts) {
+async function writeBudgetFile(ratchet) {
   const payload = {
     $comment:
-      "Conflict-free UX fuzzer warning ratchet (Issues #110, #313). Errors must always be 0. CI fails if any warning category exceeds its ceiling; lower ceilings as warnings are burned down.",
-    warnings: warningCounts,
+      "Conflict-free UX fuzzer warning ratchet (Issues #110, #313). Errors must always be 0. Raw counts in `warnings` fail if exceeded; categories in `uniqueWarnings` track distinct `(viewport, route, selector)` UI signatures so benign content additions (more hub links or rows) do not flake CI while new small-control components or regressed routes fail.",
+    warnings: ratchet.warningCounts,
+    uniqueWarnings: ratchet.uniqueWarningCounts,
   };
   await writeFile(BUDGET_PATH, `${JSON.stringify(payload, null, 2)}\n`);
   console.log(
@@ -1320,11 +1314,14 @@ async function writeBudgetFile(warningCounts) {
 async function recordReportResult(report, findings) {
   report.summary = summarizeFindings(findings);
   const budget = loadBudget();
-  const ratchet = evaluateUxFuzzerBudget(report.summary, budget);
+  const ratchet = evaluateUxFuzzerBudget(
+    { ...report.summary, findings },
+    budget,
+  );
   report.ratchet = ratchet;
 
   if (WRITE_BUDGET) {
-    await writeBudgetFile(ratchet.warningCounts);
+    await writeBudgetFile(ratchet);
   }
 
   const failedStrict = STRICT && report.summary.total > 0;
@@ -1350,12 +1347,9 @@ async function recordReportResult(report, findings) {
 }
 
 async function openAuditSession(report) {
-  const executablePath = resolveChromePath();
+  const executablePath = resolveChromePath({ purpose: "the UX fuzzer" });
   report.browser.executablePath = executablePath;
-  report.browser.version = execFileSync(executablePath, ["--version"], {
-    encoding: "utf8",
-    timeout: 5_000,
-  }).trim();
+  report.browser.version = getChromeVersion(executablePath);
   console.log(`Chrome executable: ${executablePath}`);
   console.log(`Chrome version: ${report.browser.version}`);
 
@@ -1380,12 +1374,13 @@ async function openAuditSession(report) {
 
 async function main() {
   await mkdir(path.dirname(REPORT_PATH), { recursive: true });
-  const report = createInitialReport();
+  const config = await resolveUxFuzzConfig();
+  const report = createInitialReport(config);
   let session = { browser: null, cdp: null };
 
   try {
     session = await openAuditSession(report);
-    const findings = await runAuditRoutes(session.page, session.cdp);
+    const findings = await runAuditRoutes(session.page, session.cdp, config);
     await recordReportResult(report, findings);
   } catch (error) {
     report.status = "error";

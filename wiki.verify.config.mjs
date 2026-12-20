@@ -7,6 +7,7 @@
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { SPHERES_UX_FUZZ_CONFIG } from "./scripts/lib/ux-fuzzer-config.mjs";
 import { SITE_ORIGIN, SYSTEMS } from "./sites/spheres/src/config/site.ts";
 import { wikiThemeConfig } from "./sites/spheres/src/config/wiki.theme.config.ts";
 import { SPHERES_SMOKE_CONFIG } from "./tests/e2e/view-transition-smoke.mjs";
@@ -105,6 +106,7 @@ export default {
     };
   },
   smoke: SPHERES_SMOKE_CONFIG,
+  uxFuzz: SPHERES_UX_FUZZ_CONFIG,
   staticCommands: ["bun run check:static"],
   contentCommands: ["bun run check:content"],
   distCommands: [

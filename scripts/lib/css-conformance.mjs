@@ -40,8 +40,6 @@ const DEFAULT_TOKEN_FILES = new Set([
   "packages/core/src/styles/tokens.css",
   "sites/spheres/src/styles/tokens.css",
   "sites/spheres/src/spheres/styles/themes.css.ts",
-  "src/styles/tokens.css",
-  "src/spheres/styles/themes.css.ts",
 ]);
 
 const DEFAULT_GLOBAL_PIERCING_ALLOWLIST = new Set([
@@ -632,8 +630,7 @@ function collectCssTargetFiles(rootDir) {
         const rel = path.relative(rootDir, full).replaceAll(path.sep, "/");
         if (
           rel === "packages/core/src/styles/fonts.css" ||
-          rel === "sites/spheres/src/styles/fonts.css" ||
-          rel === "src/styles/fonts.css"
+          rel === "sites/spheres/src/styles/fonts.css"
         ) {
           continue;
         }
@@ -645,12 +642,12 @@ function collectCssTargetFiles(rootDir) {
   walk(path.join(rootDir, "packages/pf1e/src"));
   walk(path.join(rootDir, "packages/spheres/src"));
   walk(path.join(rootDir, "sites/spheres/src"));
-  walk(path.join(rootDir, "src"));
   return results.sort((a, b) => a.rel.localeCompare(b.rel));
 }
 
 /**
- * Run CSS conformance across all `.css` and `.astro` files under `src/`.
+ * Run CSS conformance across all `.css` and `.astro` files under `packages/*\/src/`
+ * and `sites/*\/src/`.
  *
  * @public
  * @param {string} rootDir

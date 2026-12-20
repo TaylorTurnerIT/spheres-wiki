@@ -1,6 +1,7 @@
 /**
- * Wikidot / legacy converter body-markup guardrails shared by `wiki.verify.config.mjs`
- * and `scripts/validate.mjs`.
+ * Wikidot / legacy converter body-markup guardrails shared by
+ * `wiki.verify.config.mjs`, `scripts/validate.mjs`, and
+ * `scripts/converter/core/pipeline.mjs`.
  */
 export const BODY_MARKUP_RULES = [
   {
@@ -12,6 +13,11 @@ export const BODY_MARKUP_RULES = [
     name: "Wikidot table delimiter",
     re: /\|\|~/,
     hint: "convert Wikidot ||~ table markup to a Markdown GFM table",
+  },
+  {
+    name: "Raw Wikidot pipe table",
+    re: /^\s*\|\|/m,
+    hint: "convert raw Wikidot || pipe table rows to a Markdown GFM table",
   },
   {
     name: "Split GFM table fragment",
@@ -70,13 +76,13 @@ export const BODY_MARKUP_RULES = [
   },
   {
     name: "Stray Wikidot citation bracket",
-    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester's HB|3PP)[^\]]*\]/,
+    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester['’]s HB|3PP)[^\]]*\](?!\()/,
     hint: "remove leftover Wikidot inline book citation tags",
   },
   {
     name: "Wikidot block tag",
-    re: /\[\[(?:collapsible|note|div|tabview|toc)\b/i,
-    hint: "replace Wikidot [[collapsible]]/[[note]]/[[div]]/[[tabview]]/[[toc]] blocks with standard Markdown or HTML <details>",
+    re: /\[\[(?:collapsible|note|div|tabview|toc|table|row|h?cell)\b/i,
+    hint: "replace Wikidot [[collapsible]]/[[note]]/[[div]]/[[tabview]]/[[toc]]/[[table]] blocks with standard Markdown or HTML <details>",
   },
   {
     name: "Wikidot hex color prefix",
@@ -97,5 +103,10 @@ export const BODY_MARKUP_RULES = [
     name: "Glued GFM table",
     re: /^\*\*[^\n]+\*\*\r?\n\|[^\n]+\|\r?\n\|[\s:|-]+\|/m,
     hint: "insert a blank line between table caption and Markdown table header",
+  },
+  {
+    name: "Body Source line",
+    re: /^\s*(?:\*{1,2})?Source:\s+\S/im,
+    hint: "remove inline Source: lines from Markdown bodies (source attribution comes from the owning book folder)",
   },
 ];

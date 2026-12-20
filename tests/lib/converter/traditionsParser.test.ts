@@ -2,14 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { classifyArchivePage } from "../../../scripts/converter/core/classifier.mjs";
+import { resolveArchiveLocations } from "../../../scripts/converter/core/cli.mjs";
 import { loadBookLexicon } from "../../../scripts/converter/core/lexicon.mjs";
 import { buildRepoLinkResolver } from "../../../scripts/converter/core/markup.mjs";
 import { runConversionPipeline } from "../../../scripts/converter/core/pipeline.mjs";
 import { parseTraditionsPage } from "../../../scripts/converter/parsers/traditions.mjs";
 
 const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
-const ARCHIVE_DIR =
-  "/Users/taylor/Projects/spheresofpower-wikidot-archive/pages";
+const { archiveDir: ARCHIVE_DIR } = resolveArchiveLocations();
 const hasArchive = fs.existsSync(ARCHIVE_DIR);
 
 describe("converter/parsers/traditions", () => {

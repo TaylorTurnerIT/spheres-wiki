@@ -6,7 +6,9 @@ import { describe, expect, it } from "vitest";
 import {
   evaluateInventoryAccuracy,
   parseCli,
+  resolveArchiveLocations,
   runCli,
+  WIKIDOT_ARCHIVE_ENV,
 } from "../../../scripts/converter/core/cli.mjs";
 
 describe("converter/core/cli", () => {
@@ -105,6 +107,49 @@ describe("converter/core/cli", () => {
       expect(stats?.sysMatch).toBe(1);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("resolves archive dirs portably via explicit flag, env var, and sibling fallback", () => {
+    const tmpArchive = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-env-"));
+    const pagesDir = path.join(tmpArchive, "pages");
+    const explicitDir = path.join(tmpArchive, "explicit-pages");
+    fs.mkdirSync(pagesDir, { recursive: true });
+    fs.mkdirSync(explicitDir, { recursive: true });
+    try {
+      const fromEnv = resolveArchiveLocations(undefined, {
+        [WIKIDOT_ARCHIVE_ENV]: tmpArchive,
+      });
+      expect(fromEnv).toEqual({
+        archiveDir: pagesDir,
+        archiveRepo: tmpArchive,
+      });
+
+      const cliEnv = parseCli(["--page", "sample"], {
+        [WIKIDOT_ARCHIVE_ENV]: tmpArchive,
+      });
+      expect(cliEnv.archiveDir).toBe(pagesDir);
+
+      const cliExplicit = parseCli(
+        ["--page", "sample", "--archive-dir", explicitDir],
+        { [WIKIDOT_ARCHIVE_ENV]: tmpArchive },
+      );
+      expect(cliExplicit.archiveDir).toBe(explicitDir);
+
+      const missingDir = path.join(tmpArchive, "does-not-exist");
+      expect(() => runCli(["--all", "--archive-dir", missingDir])).toThrowError(
+        new RegExp(WIKIDOT_ARCHIVE_ENV),
+      );
+
+      const fallback = resolveArchiveLocations(undefined, {});
+      expect(fallback.archiveDir).not.toContain(
+        "/Projects/spheresofpower-wikidot-archive",
+      );
+      expect(fallback.archiveDir).toMatch(
+        /spheresofpower-wikidot-archive\/pages$/,
+      );
+    } finally {
+      fs.rmSync(tmpArchive, { recursive: true, force: true });
     }
   });
 
