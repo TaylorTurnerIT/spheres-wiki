@@ -254,20 +254,20 @@ describe("compareRowsByPrice", () => {
 });
 
 describe("column sort state and comparators", () => {
-  it("toggles active column direction and starts new columns ascending", () => {
-    const nameDesc = nextSortState(DEFAULT_SORT, "name");
+  it("cycles each column ascending, descending, then back to default unsorted", () => {
+    expect(DEFAULT_SORT).toEqual({ column: null, direction: "asc" });
+
+    const nameAsc = nextSortState(DEFAULT_SORT, "name");
+    expect(nameAsc).toEqual({ column: "name", direction: "asc" });
+    const nameDesc = nextSortState(nameAsc, "name");
     expect(nameDesc).toEqual({ column: "name", direction: "desc" });
-    expect(nextSortState(nameDesc, "name")).toEqual({
-      column: "name",
-      direction: "asc",
-    });
+    expect(nextSortState(nameDesc, "name")).toEqual(DEFAULT_SORT);
 
     const priceAsc = nextSortState(nameDesc, "price");
     expect(priceAsc).toEqual({ column: "price", direction: "asc" });
-    expect(nextSortState(priceAsc, "price")).toEqual({
-      column: "price",
-      direction: "desc",
-    });
+    const priceDesc = nextSortState(priceAsc, "price");
+    expect(priceDesc).toEqual({ column: "price", direction: "desc" });
+    expect(nextSortState(priceDesc, "price")).toEqual(DEFAULT_SORT);
   });
 
   it("extracts leading numeric sort values from CL, Hit Die, and numbers", () => {

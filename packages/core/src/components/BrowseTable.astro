@@ -79,11 +79,7 @@ const countText =
 
 const headerColumns = columns.map((col) => {
   const isSortable = col.sortable !== false;
-  const ariaSort = isSortable
-    ? col.kind === "name"
-      ? ("ascending" as const)
-      : ("none" as const)
-    : undefined;
+  const ariaSort = isSortable ? ("none" as const) : undefined;
   return {
     key: col.key,
     label: col.label,
