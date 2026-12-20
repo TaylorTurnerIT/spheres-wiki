@@ -4,7 +4,6 @@ import {
   type EntryPolicy,
 } from "@spheres-wiki/core/contracts/entryPolicy";
 import { compareByLevel } from "@spheres-wiki/core/lib/levelLabel";
-import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
 import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import type {
   Pf1eArchetypeEntry as ArchetypeEntry,
@@ -13,28 +12,38 @@ import type {
   Pf1eClassFeatureEntry as ClassFeatureEntry,
   Pf1eClassTraitEntry as ClassTraitEntry,
 } from "../types";
+import {
+  ACF_ROUTE_SEGMENT,
+  acfArchetypeId,
+  acfClassName,
+  type BaseFeatureIdLookup,
+  classifyChildProvenance,
+  matchFeatureInLookup,
+  normalizeFeatureAliasMap,
+  resolveEntryEdition,
+  stripAbilityTypeSuffix,
+} from "./pf1eEntryHelpers";
 
-const ACF_ARCHETYPE_SUFFIX = "-alternate-class-features";
-/** Route segment used for Alternate Class Features under `/{system}/classes/{class}/`. */
-export const ACF_ROUTE_SEGMENT = "alternate-class-features";
-const ABILITY_TYPE_SUFFIX_RE = /-(?:ex|su|sp)$/;
-/** Base class features renamed between editions of the same Spheres class. */
-const CROSS_EDITION_FEATURE_ALIASES: Record<string, readonly string[]> = {
-  "hedgewitch-paths": ["hedgewitch-traditions"],
-  "hedgewitch-traditions": ["hedgewitch-paths"],
-  "hedgewitch-weapon-and-armor-proficiency": [
-    "hedgewitch-weapon-and-armor-training",
-  ],
-  "hedgewitch-weapon-and-armor-training": [
-    "hedgewitch-weapon-and-armor-proficiency",
-  ],
-  "symbiat-danger-sense-ex": ["symbiat-trapsense-ex"],
-  "symbiat-trapsense-ex": ["symbiat-danger-sense-ex"],
-};
+export { ACF_ROUTE_SEGMENT, acfClassName };
 
-interface FeatureIdLookup {
-  exact: Map<string, string>;
-  byStrippedBase: Map<string, string>;
+type FeatureIdLookup = BaseFeatureIdLookup<string>;
+
+export type FeatureAliasMap = Readonly<Record<string, readonly string[]>>;
+
+/** Pre-indexed attachment buckets for O(class-slice) `resolveClassAttachments` calls. */
+export interface ClassAttachmentIndex<
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+> {
+  traitsByOwnClass: Map<string, TTrait[]>;
+  traitsByCanonicalClass: Map<string, TTrait[]>;
+  archetypesByOwnClass: Map<string, TArchetype[]>;
+  archetypesByCanonicalClass: Map<string, TArchetype[]>;
+  acfsByOwnTarget: Map<string, TArchetypeFeature[]>;
+  acfsByCanonicalTarget: Map<string, TArchetypeFeature[]>;
+  featuresByArchetype: Map<string, TArchetypeFeature[]>;
+  normalizedAliases?: Map<string, string[]>;
 }
 
 export interface ClassAttachmentSources<
@@ -48,6 +57,10 @@ export interface ClassAttachmentSources<
   archetypeFeatures: readonly TArchetypeFeature[];
   bookMetaMap: ReadonlyMap<string, TBook>;
   entryPolicy?: EntryPolicy;
+  /** Optional site-specific cross-edition base-feature alias map. */
+  featureAliases?: FeatureAliasMap;
+  /** Optional pre-built index from `buildClassAttachmentIndex`. */
+  index?: ClassAttachmentIndex<TTrait, TArchetype, TArchetypeFeature>;
 }
 
 interface ResolvedClassAttachments<
@@ -86,13 +99,6 @@ export function archetypeDetailPath(
   return `/${archetype.system}/classes/${archetype.className}/${archetype.id}/`;
 }
 
-/** Extract the owning class ID from an ACF virtual `archetypeId` (`{class}-alternate-class-features`). */
-export function acfClassName(archetypeId: string): string | undefined {
-  if (!archetypeId.endsWith(ACF_ARCHETYPE_SUFFIX)) return undefined;
-  const className = archetypeId.slice(0, -ACF_ARCHETYPE_SUFFIX.length);
-  return className || undefined;
-}
-
 /**
  * Build the canonical detail route path for an archetype feature or Alternate
  * Class Feature under its owning class.
@@ -114,24 +120,98 @@ function canonicalIdOf(entry: { id: string; canonicalId?: string }): string {
   return entry.canonicalId ?? entry.id;
 }
 
-function acfArchetypeId(classId: string): string {
-  return `${classId}${ACF_ARCHETYPE_SUFFIX}`;
+function pushToBucket<T>(map: Map<string, T[]>, key: string, item: T): void {
+  const list = map.get(key);
+  if (list) list.push(item);
+  else map.set(key, [item]);
 }
 
-function resolveEffectiveEdition(
-  entry: { sourceBook: string; edition?: string; system: string },
-  bookMetaMap: ReadonlyMap<string, BookMeta>,
-  entryPolicy: EntryPolicy = DEFAULT_ENTRY_POLICY,
-): string | undefined {
-  const book = bookMetaMap.get(entry.sourceBook);
-  if (entryPolicy.resolveEntryEdition) {
-    return entryPolicy.resolveEntryEdition({
-      sourceBook: book,
-      entryEdition: entry.edition,
-      system: entry.system,
-    });
+function canonicalClassOf(entry: {
+  className: string;
+  canonicalClassName?: string;
+}): string {
+  return entry.canonicalClassName ?? entry.className;
+}
+
+function canonicalAcfTargetOf(feature: ArchetypeFeatureEntry): string {
+  return feature.canonicalArchetypeId ?? feature.archetypeId;
+}
+
+/** Pre-index all class traits, archetypes, and archetype features in a single pass. */
+export function buildClassAttachmentIndex<
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+>(sources: {
+  classTraits: readonly TTrait[];
+  archetypes: readonly TArchetype[];
+  archetypeFeatures: readonly TArchetypeFeature[];
+  featureAliases?: FeatureAliasMap;
+}): ClassAttachmentIndex<TTrait, TArchetype, TArchetypeFeature> {
+  const traitsByOwnClass = new Map<string, TTrait[]>();
+  const traitsByCanonicalClass = new Map<string, TTrait[]>();
+  for (const trait of sources.classTraits) {
+    pushToBucket(
+      traitsByOwnClass,
+      systemIdKey(trait.system, trait.className),
+      trait,
+    );
+    pushToBucket(
+      traitsByCanonicalClass,
+      systemIdKey(trait.system, canonicalClassOf(trait)),
+      trait,
+    );
   }
-  return entry.edition ?? book?.edition;
+
+  const archetypesByOwnClass = new Map<string, TArchetype[]>();
+  const archetypesByCanonicalClass = new Map<string, TArchetype[]>();
+  for (const arc of sources.archetypes) {
+    pushToBucket(
+      archetypesByOwnClass,
+      systemIdKey(arc.system, arc.className),
+      arc,
+    );
+    pushToBucket(
+      archetypesByCanonicalClass,
+      systemIdKey(arc.system, canonicalClassOf(arc)),
+      arc,
+    );
+  }
+
+  const acfsByOwnTarget = new Map<string, TArchetypeFeature[]>();
+  const acfsByCanonicalTarget = new Map<string, TArchetypeFeature[]>();
+  const featuresByArchetype = new Map<string, TArchetypeFeature[]>();
+  for (const feature of sources.archetypeFeatures) {
+    if (feature.isAlternateClassFeature === true) {
+      pushToBucket(
+        acfsByOwnTarget,
+        systemIdKey(feature.system, feature.archetypeId),
+        feature,
+      );
+      pushToBucket(
+        acfsByCanonicalTarget,
+        systemIdKey(feature.system, canonicalAcfTargetOf(feature)),
+        feature,
+      );
+    } else {
+      pushToBucket(
+        featuresByArchetype,
+        systemIdKey(feature.system, feature.archetypeId),
+        feature,
+      );
+    }
+  }
+
+  return {
+    traitsByOwnClass,
+    traitsByCanonicalClass,
+    archetypesByOwnClass,
+    archetypesByCanonicalClass,
+    acfsByOwnTarget,
+    acfsByCanonicalTarget,
+    featuresByArchetype,
+    normalizedAliases: normalizeFeatureAliasMap(sources.featureAliases),
+  };
 }
 
 function sharedCanonicalClassId(
@@ -140,7 +220,7 @@ function sharedCanonicalClassId(
   entryPolicy: EntryPolicy = DEFAULT_ENTRY_POLICY,
 ): string | undefined {
   if (!cls.canonicalId || cls.canonicalId === cls.id) return undefined;
-  const classEdition = resolveEffectiveEdition(cls, bookMetaMap, entryPolicy);
+  const classEdition = resolveEntryEdition(cls, bookMetaMap, entryPolicy);
   if (classEdition === undefined) return undefined;
   return cls.canonicalId;
 }
@@ -150,11 +230,7 @@ function isEditionlessEntry(
   bookMetaMap: ReadonlyMap<string, BookMeta>,
   entryPolicy: EntryPolicy = DEFAULT_ENTRY_POLICY,
 ): boolean {
-  return resolveEffectiveEdition(entry, bookMetaMap, entryPolicy) === undefined;
-}
-
-function stripAbilityTypeSuffix(id: string): string {
-  return id.replace(ABILITY_TYPE_SUFFIX_RE, "");
+  return resolveEntryEdition(entry, bookMetaMap, entryPolicy) === undefined;
 }
 
 function recordStrippedFeatureCandidate(
@@ -177,7 +253,7 @@ function buildFeatureIdByCanonical(
   featureEntries: readonly ClassFeatureEntry[],
 ): FeatureIdLookup {
   const exact = new Map<string, string>();
-  const byStrippedBase = new Map<string, string>();
+  const stripped = new Map<string, string>();
   const ambiguousBases = new Set<string>();
 
   for (const feature of featureEntries) {
@@ -189,45 +265,57 @@ function buildFeatureIdByCanonical(
     recordStrippedFeatureCandidate(
       stripAbilityTypeSuffix(canonicalId),
       feature.id,
-      byStrippedBase,
+      stripped,
       ambiguousBases,
     );
   }
 
-  return { exact, byStrippedBase };
+  return { exact, stripped };
 }
 
-function matchFeatureInLookup(
+function collectAliasCandidates(
   id: string,
-  lookup: FeatureIdLookup,
-): string | undefined {
-  return (
-    lookup.exact.get(id) ??
-    lookup.byStrippedBase.get(stripAbilityTypeSuffix(id))
-  );
+  normalizedAliases: ReadonlyMap<string, readonly string[]> | undefined,
+): string[] {
+  if (!normalizedAliases) return [];
+  const candidates: string[] = [];
+  const append = (list: readonly string[] | undefined) => {
+    if (!list) return;
+    for (const alias of list) {
+      if (!candidates.includes(alias)) candidates.push(alias);
+    }
+  };
+  append(normalizedAliases.get(id));
+  const stripped = stripAbilityTypeSuffix(id);
+  if (stripped !== id) append(normalizedAliases.get(stripped));
+  return candidates;
 }
 
 function resolveSingleFeatureId(
   id: string,
   lookup: FeatureIdLookup,
+  normalizedAliases: ReadonlyMap<string, readonly string[]> | undefined,
 ): string | undefined {
   const direct = matchFeatureInLookup(id, lookup);
   if (direct !== undefined) return direct;
-  const aliases = CROSS_EDITION_FEATURE_ALIASES[id] ?? [];
-  return aliases
-    .map((alias) => matchFeatureInLookup(alias, lookup))
-    .find(Boolean);
+  const aliases = collectAliasCandidates(id, normalizedAliases);
+  for (const alias of aliases) {
+    const matched = matchFeatureInLookup(alias, lookup);
+    if (matched !== undefined) return matched;
+  }
+  return undefined;
 }
 
 function resolveFeatureId(
   targetId: string,
   lookup: FeatureIdLookup,
+  normalizedAliases: ReadonlyMap<string, readonly string[]> | undefined,
   canonicalTargetId?: string,
 ): string | undefined {
   return (
-    resolveSingleFeatureId(targetId, lookup) ??
+    resolveSingleFeatureId(targetId, lookup, normalizedAliases) ??
     (canonicalTargetId
-      ? resolveSingleFeatureId(canonicalTargetId, lookup)
+      ? resolveSingleFeatureId(canonicalTargetId, lookup, normalizedAliases)
       : undefined)
   );
 }
@@ -236,32 +324,42 @@ function remapFeatureIds(
   ids: readonly string[] | undefined,
   canonicalIds: readonly string[] | undefined,
   featureLookup: FeatureIdLookup,
+  normalizedAliases: ReadonlyMap<string, readonly string[]> | undefined,
 ): string[] | undefined {
   if (!ids) return undefined;
   return ids.map(
     (id, index) =>
-      resolveFeatureId(id, featureLookup, canonicalIds?.[index]) ?? id,
+      resolveFeatureId(
+        id,
+        featureLookup,
+        normalizedAliases,
+        canonicalIds?.[index],
+      ) ?? id,
   );
 }
 
-function remapArchetypeFeature(
-  feature: ArchetypeFeatureEntry,
+function remapArchetypeFeature<TFeature extends ArchetypeFeatureEntry>(
+  feature: TFeature,
   featureLookup: FeatureIdLookup,
-): ArchetypeFeatureEntry {
+  normalizedAliases: ReadonlyMap<string, readonly string[]> | undefined,
+): TFeature {
   const replaces = remapFeatureIds(
     feature.replaces,
     feature.canonicalReplaces,
     featureLookup,
+    normalizedAliases,
   );
   const alters = remapFeatureIds(
     feature.alters,
     feature.canonicalAlters,
     featureLookup,
+    normalizedAliases,
   );
   const nonExclusiveTargets = remapFeatureIds(
     feature.nonExclusiveTargets,
     feature.canonicalNonExclusiveTargets,
     featureLookup,
+    normalizedAliases,
   );
   return {
     ...feature,
@@ -271,58 +369,47 @@ function remapArchetypeFeature(
   };
 }
 
-function canonicalClassOf(entry: {
-  className: string;
-  canonicalClassName?: string;
-}): string {
-  return entry.canonicalClassName ?? entry.className;
-}
-
-function canonicalAcfTargetOf(feature: ArchetypeFeatureEntry): string {
-  return feature.canonicalArchetypeId ?? feature.archetypeId;
-}
-
-function collectClassTraits(
+function collectClassTraits<TTrait extends ClassTraitEntry>(
   cls: ClassEntry,
   sharedClassId: string | undefined,
   featureLookup: FeatureIdLookup,
-  sources: ClassAttachmentSources,
-): ClassTraitEntry[] {
-  const traits = sources.classTraits;
-  const ownTraits = traits
-    .filter(
-      (trait) => trait.system === cls.system && trait.className === cls.id,
-    )
-    .map((trait) => {
-      const targetFeatureId = resolveFeatureId(
-        trait.featureId,
-        featureLookup,
-        trait.canonicalFeatureId,
-      );
-      return targetFeatureId && targetFeatureId !== trait.featureId
-        ? { ...trait, featureId: targetFeatureId }
-        : trait;
-    });
+  normalizedAliases: ReadonlyMap<string, readonly string[]> | undefined,
+  index: Pick<
+    ClassAttachmentIndex<TTrait>,
+    "traitsByOwnClass" | "traitsByCanonicalClass"
+  >,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
+  entryPolicy?: EntryPolicy,
+): TTrait[] {
+  const rawOwn =
+    index.traitsByOwnClass.get(systemIdKey(cls.system, cls.id)) ?? [];
+  const ownTraits = rawOwn.map((trait) => {
+    const targetFeatureId = resolveFeatureId(
+      trait.featureId,
+      featureLookup,
+      normalizedAliases,
+      trait.canonicalFeatureId,
+    );
+    return targetFeatureId && targetFeatureId !== trait.featureId
+      ? { ...trait, featureId: targetFeatureId }
+      : trait;
+  });
   if (!sharedClassId) {
     return ownTraits.sort((a, b) => a.name.localeCompare(b.name));
   }
 
   const ownCanonicalIds = new Set(ownTraits.map(canonicalIdOf));
-  const attachedTraits: ClassTraitEntry[] = [];
-  for (const trait of traits) {
-    if (
-      trait.system !== cls.system ||
-      canonicalClassOf(trait) !== sharedClassId
-    ) {
-      continue;
-    }
-    if (!isEditionlessEntry(trait, sources.bookMetaMap, sources.entryPolicy)) {
-      continue;
-    }
+  const candidates =
+    index.traitsByCanonicalClass.get(systemIdKey(cls.system, sharedClassId)) ??
+    [];
+  const attachedTraits: TTrait[] = [];
+  for (const trait of candidates) {
+    if (!isEditionlessEntry(trait, bookMetaMap, entryPolicy)) continue;
     if (ownCanonicalIds.has(canonicalIdOf(trait))) continue;
     const targetFeatureId = resolveFeatureId(
       trait.featureId,
       featureLookup,
+      normalizedAliases,
       trait.canonicalFeatureId,
     );
     if (!targetFeatureId) continue;
@@ -334,19 +421,23 @@ function collectClassTraits(
   );
 }
 
-function collectClassArchetypes(
+function collectClassArchetypes<TArchetype extends ArchetypeEntry>(
   cls: ClassEntry,
   sharedClassId: string | undefined,
-  sources: ClassAttachmentSources,
+  index: Pick<
+    ClassAttachmentIndex<ClassTraitEntry, TArchetype>,
+    "archetypesByOwnClass" | "archetypesByCanonicalClass"
+  >,
+  bookMetaMap: ReadonlyMap<string, BookMeta>,
+  entryPolicy?: EntryPolicy,
 ): {
-  archetypes: ArchetypeEntry[];
+  archetypes: TArchetype[];
   ownIds: Set<string>;
   attachedIds: Set<string>;
 } {
-  const allArchetypes = sources.archetypes;
-  const ownArchetypes = allArchetypes.filter(
-    (arc) => arc.system === cls.system && arc.className === cls.id,
-  );
+  const ownArchetypes = [
+    ...(index.archetypesByOwnClass.get(systemIdKey(cls.system, cls.id)) ?? []),
+  ];
   const ownIds = new Set(ownArchetypes.map((arc) => arc.id));
   const attachedIds = new Set<string>();
 
@@ -355,14 +446,13 @@ function collectClassArchetypes(
   }
 
   const ownCanonicalIds = new Set(ownArchetypes.map(canonicalIdOf));
-  const attachedArchetypes: ArchetypeEntry[] = [];
-  for (const arc of allArchetypes) {
-    if (arc.system !== cls.system || canonicalClassOf(arc) !== sharedClassId) {
-      continue;
-    }
-    if (!isEditionlessEntry(arc, sources.bookMetaMap, sources.entryPolicy)) {
-      continue;
-    }
+  const candidates =
+    index.archetypesByCanonicalClass.get(
+      systemIdKey(cls.system, sharedClassId),
+    ) ?? [];
+  const attachedArchetypes: TArchetype[] = [];
+  for (const arc of candidates) {
+    if (!isEditionlessEntry(arc, bookMetaMap, entryPolicy)) continue;
     if (ownCanonicalIds.has(canonicalIdOf(arc))) continue;
     attachedArchetypes.push(arc);
     attachedIds.add(arc.id);
@@ -375,64 +465,72 @@ function collectClassArchetypes(
   };
 }
 
-function collectClassAcfFeatures(
+function collectClassAcfFeatures<TFeature extends ArchetypeFeatureEntry>(
   cls: ClassEntry,
   sharedClassId: string | undefined,
   featureLookup: FeatureIdLookup,
-  allArchetypeFeatures: readonly ArchetypeFeatureEntry[],
+  normalizedAliases: ReadonlyMap<string, readonly string[]> | undefined,
+  index: Pick<
+    ClassAttachmentIndex<ClassTraitEntry, ArchetypeEntry, TFeature>,
+    "acfsByOwnTarget" | "acfsByCanonicalTarget"
+  >,
   bookMetaMap: ReadonlyMap<string, BookMeta>,
   entryPolicy?: EntryPolicy,
-): ArchetypeFeatureEntry[] {
-  const ownAcfTarget = acfArchetypeId(cls.id);
-  const ownAcfs = allArchetypeFeatures
-    .filter(
-      (feature) =>
-        feature.system === cls.system &&
-        feature.isAlternateClassFeature === true &&
-        feature.archetypeId === ownAcfTarget,
-    )
-    .map((feature) => remapArchetypeFeature(feature, featureLookup));
+): TFeature[] {
+  const rawOwn =
+    index.acfsByOwnTarget.get(
+      systemIdKey(cls.system, acfArchetypeId(cls.id)),
+    ) ?? [];
+  const ownAcfs = rawOwn.map((feature) =>
+    remapArchetypeFeature(feature, featureLookup, normalizedAliases),
+  );
   if (!sharedClassId) return ownAcfs;
 
-  const sharedAcfTarget = acfArchetypeId(sharedClassId);
   const ownCanonicalIds = new Set(ownAcfs.map(canonicalIdOf));
-  const attachedAcfs: ArchetypeFeatureEntry[] = [];
-  for (const feature of allArchetypeFeatures) {
-    if (
-      feature.system !== cls.system ||
-      feature.isAlternateClassFeature !== true ||
-      canonicalAcfTargetOf(feature) !== sharedAcfTarget
-    ) {
-      continue;
-    }
+  const candidates =
+    index.acfsByCanonicalTarget.get(
+      systemIdKey(cls.system, acfArchetypeId(sharedClassId)),
+    ) ?? [];
+  const attachedAcfs: TFeature[] = [];
+  for (const feature of candidates) {
     if (!isEditionlessEntry(feature, bookMetaMap, entryPolicy)) continue;
     if (ownCanonicalIds.has(canonicalIdOf(feature))) continue;
-    attachedAcfs.push(remapArchetypeFeature(feature, featureLookup));
+    attachedAcfs.push(
+      remapArchetypeFeature(feature, featureLookup, normalizedAliases),
+    );
   }
 
   return [...ownAcfs, ...attachedAcfs];
 }
 
-function collectArchetypeFeaturesForClass(
+function collectArchetypeFeaturesForClass<
+  TFeature extends ArchetypeFeatureEntry,
+>(
   cls: ClassEntry,
   ownArchetypeIds: ReadonlySet<string>,
   attachedArchetypeIds: ReadonlySet<string>,
-  acfFeatures: readonly ArchetypeFeatureEntry[],
+  acfFeatures: readonly TFeature[],
   featureLookup: FeatureIdLookup,
-  allArchetypeFeatures: readonly ArchetypeFeatureEntry[],
-): ArchetypeFeatureEntry[] {
-  const features: ArchetypeFeatureEntry[] = [...acfFeatures];
-  for (const feature of allArchetypeFeatures) {
-    if (feature.system !== cls.system || feature.isAlternateClassFeature) {
-      continue;
+  normalizedAliases: ReadonlyMap<string, readonly string[]> | undefined,
+  featuresByArchetype: ReadonlyMap<string, TFeature[]>,
+): TFeature[] {
+  const features: TFeature[] = [...acfFeatures];
+  const seenArchetypeIds = new Set<string>();
+  const appendForIds = (ids: ReadonlySet<string>) => {
+    for (const archetypeId of ids) {
+      if (seenArchetypeIds.has(archetypeId)) continue;
+      seenArchetypeIds.add(archetypeId);
+      const list =
+        featuresByArchetype.get(systemIdKey(cls.system, archetypeId)) ?? [];
+      for (const feature of list) {
+        features.push(
+          remapArchetypeFeature(feature, featureLookup, normalizedAliases),
+        );
+      }
     }
-    if (
-      ownArchetypeIds.has(feature.archetypeId) ||
-      attachedArchetypeIds.has(feature.archetypeId)
-    ) {
-      features.push(remapArchetypeFeature(feature, featureLookup));
-    }
-  }
+  };
+  appendForIds(ownArchetypeIds);
+  appendForIds(attachedArchetypeIds);
   return features.sort(compareByLevel);
 }
 
@@ -453,6 +551,9 @@ export function resolveClassAttachments<
   featureEntries: readonly ClassFeatureEntry[],
   sources: ClassAttachmentSources<TTrait, TArchetype, TArchetypeFeature, TBook>,
 ): ResolvedClassAttachments<TTrait, TArchetype, TArchetypeFeature> {
+  const index = sources.index ?? buildClassAttachmentIndex(sources);
+  const normalizedAliases =
+    index.normalizedAliases ?? normalizeFeatureAliasMap(sources.featureAliases);
   const sharedClassId = sharedCanonicalClassId(
     cls,
     sources.bookMetaMap,
@@ -463,34 +564,40 @@ export function resolveClassAttachments<
     cls,
     sharedClassId,
     featureLookup,
-    sources,
-  ) as TTrait[];
+    normalizedAliases,
+    index,
+    sources.bookMetaMap,
+    sources.entryPolicy,
+  );
   const { archetypes, ownIds, attachedIds } = collectClassArchetypes(
     cls,
     sharedClassId,
-    sources,
+    index,
+    sources.bookMetaMap,
+    sources.entryPolicy,
   );
-  const allArchetypeFeatures = sources.archetypeFeatures;
   const acfFeatures = collectClassAcfFeatures(
     cls,
     sharedClassId,
     featureLookup,
-    allArchetypeFeatures,
+    normalizedAliases,
+    index,
     sources.bookMetaMap,
     sources.entryPolicy,
-  ) as TArchetypeFeature[];
+  );
   const archetypeFeatures = collectArchetypeFeaturesForClass(
     cls,
     ownIds,
     attachedIds,
     acfFeatures,
     featureLookup,
-    allArchetypeFeatures,
-  ) as TArchetypeFeature[];
+    normalizedAliases,
+    index.featuresByArchetype,
+  );
 
   return {
     traits,
-    archetypes: archetypes as TArchetype[],
+    archetypes,
     acfFeatures,
     archetypeFeatures,
   };
@@ -528,36 +635,6 @@ interface BuildClassArchetypeListsInput {
   entryPolicy?: EntryPolicy;
 }
 
-function classifyClassChildProvenance(
-  entry: {
-    id: string;
-    system: string;
-    sourceBook: string;
-    edition?: string;
-  },
-  classEdition: string | undefined,
-  bookMetaMap: ReadonlyMap<string, BookMeta>,
-  supersededKeys: ReadonlySet<string> | undefined,
-  entryPolicy: EntryPolicy,
-): string | undefined {
-  const superseded = supersededKeys?.has(systemIdKey(entry.system, entry.id));
-  const raw = entryPolicy.classifyChildProvenance
-    ? entryPolicy.classifyChildProvenance({
-        sourceBook: bookMetaMap.get(entry.sourceBook),
-        entryEdition: entry.edition,
-        system: entry.system,
-        ownerEdition: classEdition,
-        superseded: Boolean(superseded),
-      })
-    : entryPolicy.classifyProvenance({
-        sourceBook: bookMetaMap.get(entry.sourceBook),
-        entryEdition: entry.edition,
-        system: entry.system,
-        superseded: Boolean(superseded),
-      });
-  return compactProvenance(raw);
-}
-
 function compareLinkItems(
   a: ClassArchetypeLinkItem,
   b: ClassArchetypeLinkItem,
@@ -577,12 +654,12 @@ export function buildClassArchetypeLists(
   const archetypeById = new Map<string, ClassArchetypeLinkItem>();
   for (const arc of input.archetypes) {
     if (archetypeById.has(arc.id)) continue;
-    const provenance = classifyClassChildProvenance(
+    const provenance = classifyChildProvenance(
       arc,
       input.classEdition,
       input.bookMetaMap,
-      input.supersededArchetypeKeys,
       policy,
+      input.supersededArchetypeKeys,
     );
     archetypeById.set(arc.id, {
       id: arc.id,
@@ -597,11 +674,10 @@ export function buildClassArchetypeLists(
   const acfById = new Map<string, ClassArchetypeLinkItem>();
   for (const af of input.acfFeatures) {
     if (acfById.has(af.id)) continue;
-    const provenance = classifyClassChildProvenance(
+    const provenance = classifyChildProvenance(
       af,
       input.classEdition,
       input.bookMetaMap,
-      undefined,
       policy,
     );
     const ownerClass = acfClassName(af.archetypeId) ?? input.classId;

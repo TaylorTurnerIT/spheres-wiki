@@ -1,6 +1,7 @@
 import type {
   CoreBookMeta,
   CoreTagEntry,
+  RawCollectionEntry,
 } from "@spheres-wiki/core/contracts/entryPlugin";
 import type { EntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
 import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
@@ -190,10 +191,15 @@ describe("PF1e route shell helpers", () => {
       tags: [],
     };
 
-    const rawEntries = new Map<string, any>([
+    const rawEntries = new Map<string, RawCollectionEntry>([
       [
         contentEntryKey("class", "power", "incanter"),
-        { id: "incanter", digest: "cls-digest", body: "Class overview." },
+        {
+          id: "incanter",
+          digest: "cls-digest",
+          body: "Class overview.",
+          data: {},
+        },
       ],
       [
         contentEntryKey("class-feature", "power", "incanter-specialization"),
@@ -201,11 +207,17 @@ describe("PF1e route shell helpers", () => {
           id: "incanter-specialization",
           digest: "feat-digest",
           body: "Choose a sphere.",
+          data: {},
         },
       ],
       [
         contentEntryKey("class-trait", "power", "alteration-spec"),
-        { id: "alteration-spec", digest: "trait-digest", body: "Gain +1 CL." },
+        {
+          id: "alteration-spec",
+          digest: "trait-digest",
+          body: "Gain +1 CL.",
+          data: {},
+        },
       ],
       [
         contentEntryKey("archetype", "power", "wild-incanter"),
@@ -213,15 +225,21 @@ describe("PF1e route shell helpers", () => {
           id: "wild-incanter",
           digest: "arc-digest",
           body: "Wild magic archetype.",
+          data: {},
         },
       ],
       [
         contentEntryKey("archetype-feature", "power", "wild-surge"),
-        { id: "wild-surge", digest: "af-digest", body: "Surge." },
+        { id: "wild-surge", digest: "af-digest", body: "Surge.", data: {} },
       ],
       [
         contentEntryKey("archetype-feature", "power", "focused-casting"),
-        { id: "focused-casting", digest: "acf-digest", body: "Focused body." },
+        {
+          id: "focused-casting",
+          digest: "acf-digest",
+          body: "Focused body.",
+          data: {},
+        },
       ],
       [
         contentEntryKey("article", "power", "incanter-fcbs"),
@@ -229,6 +247,7 @@ describe("PF1e route shell helpers", () => {
           id: "incanter-fcbs",
           digest: "fcb-digest",
           body: "**Human:** +1/6 talent.",
+          data: {},
         },
       ],
     ]);
@@ -282,9 +301,12 @@ describe("PF1e route shell helpers", () => {
     expect(route.props.patchBooks).toEqual(["might-book"]);
     expect(route.props.favoredClassBonuses).toHaveLength(1);
     expect(route.props.archetypes).toHaveLength(2);
-    expect((route.props.archetypes[1] as { _acfDesc?: string })._acfDesc).toBe(
-      "Replaces: Sphere Specialization",
-    );
+    expect(route.props.archetypes[0].kind).toBe("archetype");
+    const acfOption = route.props.archetypes[1];
+    expect(acfOption.kind).toBe("acf");
+    if (acfOption.kind === "acf") {
+      expect(acfOption.description).toBe("Replaces: Sphere Specialization");
+    }
 
     const progressionProvider: ClassProgressionProvider = {
       getProgression: () => ({
@@ -325,11 +347,84 @@ describe("PF1e route shell helpers", () => {
     expect(renderData.archetypeFeatureHrefs.get("focused-casting")).toBe(
       "/base/power/classes/incanter/alternate-class-features/focused-casting/",
     );
+    expect(
+      renderData.renderedArchetypeFeatures.map((r) => r.feature.id),
+    ).toEqual(["focused-casting", "wild-surge"]);
     expect(renderData.tocGroups.map((g) => g.label)).toEqual([
       "Progression",
       "Class Features",
       "Class Options",
     ]);
+  });
+
+  it("escapes customSaveRows and extraRowData HTML while keeping provider HTML and accepts pre-parsed classTable objects", async () => {
+    const cls: Pf1eClassEntry = {
+      type: "class",
+      id: "hacker",
+      name: "Hacker",
+      system: "might",
+      sourceBook: "might-book",
+      tags: [],
+      maxLevel: 1,
+      babProgression: "3/4",
+      classTable: {
+        extraHeaders: ["Notes"],
+        specialSource: {},
+        extraRowData: { 1: ['<img src=x onerror="alert(1)">'] },
+        customSaveHeaders: ["Good", "Poor"],
+        customSaveRows: { 1: ["<b>+2</b>", "+0 & <1>"] },
+      },
+    };
+    const renderData = await preparePf1eClassRenderData(
+      {
+        system: "might",
+        cls,
+        classCollEntry: undefined,
+        featureEntries: [],
+        featureCollEntries: new Map(),
+        traitEntries: [],
+        traitCollEntries: new Map(),
+        sourceBook: books.get("might-book"),
+        archetypes: [],
+        archetypeFeatures: [],
+        archetypeFeatureCollEntries: new Map(),
+        archetypeCollEntries: new Map(),
+        tagMap: tags,
+        bookMetaMap: books,
+        patchBooks: [],
+        superseded: { cls: false, traits: new Set(), archetypes: new Set() },
+        favoredClassBonuses: [],
+      },
+      {
+        renderEntryContent: vi.fn().mockResolvedValue(null),
+        renderEmbeddedBody: vi.fn().mockResolvedValue({ Content: null }),
+        progressionProvider: {
+          getProgression: () => ({
+            headers: ["Custom"],
+            tooltips: [],
+            cellsAtLevel: () => ['<span class="tt">ok</span>'],
+          }),
+        },
+        entryPolicy: testPolicy,
+        urlFn: (p) => p,
+      },
+    );
+
+    expect(renderData.allHeaders).toEqual([
+      "Level",
+      "Base Attack Bonus",
+      "Good",
+      "Poor",
+      "Special",
+      "Custom",
+      "Notes",
+    ]);
+    expect(renderData.tableRows[0].cells[2]).toBe("&lt;b&gt;+2&lt;/b&gt;");
+    expect(renderData.tableRows[0].cells[3]).toBe("+0 &amp; &lt;1&gt;");
+    expect(renderData.tableRows[0].cells[5]).toBe('<span class="tt">ok</span>');
+    expect(renderData.tableRows[0].cells[6]).toBe(
+      "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;",
+    );
   });
 
   it("builds static paths and render data for archetype pages including pf1e carrier classes", async () => {
@@ -394,26 +489,26 @@ describe("PF1e route shell helpers", () => {
       tags: ["combat"],
     };
 
-    const rawEntries = new Map<string, any>([
+    const rawEntries = new Map<string, RawCollectionEntry>([
       [
         contentEntryKey("archetype", "might", "runic-fighter"),
-        { id: "runic-fighter", digest: "arc1", body: "Runic." },
+        { id: "runic-fighter", digest: "arc1", body: "Runic.", data: {} },
       ],
       [
         contentEntryKey("archetype", "might", "shield-fighter"),
-        { id: "shield-fighter", digest: "arc2", body: "Shield." },
+        { id: "shield-fighter", digest: "arc2", body: "Shield.", data: {} },
       ],
       [
         contentEntryKey("archetype-feature", "might", "rune-mastery"),
-        { id: "rune-mastery", digest: "af1", body: "Gain runes." },
+        { id: "rune-mastery", digest: "af1", body: "Gain runes.", data: {} },
       ],
       [
         contentEntryKey("class-trait", "might", "runic-stance"),
-        { id: "runic-stance", digest: "t1", body: "Stance." },
+        { id: "runic-stance", digest: "t1", body: "Stance.", data: {} },
       ],
       [
         contentEntryKey("feat", "might", "runic-strike"),
-        { id: "runic-strike", digest: "f1", body: "Strike." },
+        { id: "runic-strike", digest: "f1", body: "Strike.", data: {} },
       ],
     ]);
 
@@ -491,11 +586,32 @@ describe("PF1e route shell helpers", () => {
       "/w/might/feats/combat/runic-strike/",
     );
     expect(renderData.hasOutline).toBe(true);
+    expect(renderData.associatedTraitsLabel).toBe("Associated Traits");
     expect(renderData.tocGroups.map((g) => g.label)).toEqual([
       "Archetype Features",
       "Associated Traits",
       "Associated Feats",
     ]);
+
+    const customLabelData = await preparePf1eArchetypeRenderData(
+      { ...runicRoute.props, system: "might" },
+      {
+        renderEntryContent: vi.fn().mockResolvedValue(null),
+        renderEmbeddedBody: vi.fn().mockResolvedValue({
+          Content: null,
+          bodyHtml: "<p>Body</p>",
+        }),
+        entryPolicy: testPolicy,
+        associatedTraitsLabel: "Associated Bestial Traits",
+        urlFn: (p) => `/w${p}`,
+      },
+    );
+    expect(customLabelData.associatedTraitsLabel).toBe(
+      "Associated Bestial Traits",
+    );
+    expect(customLabelData.tocGroups[1].label).toBe(
+      "Associated Bestial Traits",
+    );
   });
 
   it("builds static paths for class traits, feats, and magic items via entryDetailRoutes", () => {
@@ -554,18 +670,18 @@ describe("PF1e route shell helpers", () => {
       tags: [],
     };
 
-    const rawEntries = new Map<string, any>([
+    const rawEntries = new Map<string, RawCollectionEntry>([
       [
         contentEntryKey("class-trait", "power", "shifter-claws"),
-        { digest: "td" },
+        { id: "shifter-claws", digest: "td", data: {} },
       ],
       [
         contentEntryKey("feat", "might", "power-attack-sphere"),
-        { digest: "fd" },
+        { id: "power-attack-sphere", digest: "fd", data: {} },
       ],
       [
         contentEntryKey("magic-item", "power", "staff-of-light"),
-        { digest: "md" },
+        { id: "staff-of-light", digest: "md", data: {} },
       ],
     ]);
 

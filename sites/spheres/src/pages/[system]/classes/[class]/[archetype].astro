@@ -27,18 +27,38 @@ import { buildOrderedTagIds } from "@/spheres/lib/tags";
 import type {
   ArchetypeEntry,
   ArchetypeFeatureEntry,
+  BookMeta,
   ClassEntry,
   ClassFeatureEntry,
   ClassTraitEntry,
   FeatEntry,
+  TagEntry,
 } from "@/spheres/types";
 
-type Props = Pf1eArchetypePageProps<EditionInfo>;
+type Props = Pf1eArchetypePageProps<
+  EditionInfo,
+  ArchetypeEntry,
+  ClassEntry,
+  ArchetypeFeatureEntry,
+  ClassTraitEntry,
+  FeatEntry,
+  BookMeta,
+  TagEntry
+>;
 
 export async function getStaticPaths() {
   const store = await resolveEntryStore();
 
-  return buildPf1eArchetypeStaticPaths<EditionInfo>({
+  return buildPf1eArchetypeStaticPaths<
+    EditionInfo,
+    ArchetypeEntry,
+    ClassEntry,
+    ArchetypeFeatureEntry,
+    ClassTraitEntry,
+    FeatEntry,
+    BookMeta,
+    TagEntry
+  >({
     classMap: store.of<ClassEntry>("class"),
     classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
     archetypeMap: store.of<ArchetypeEntry>("archetype"),
@@ -54,31 +74,28 @@ export async function getStaticPaths() {
     editionHooks: {
       buildArchetypeEdition(routableArchetypes, allArchetypes, bookMetaMap) {
         const editions = buildEditionInfo(
-          routableArchetypes as readonly ArchetypeEntry[],
-          bookMetaMap as any,
+          routableArchetypes,
+          bookMetaMap,
           ARCHETYPE_PAIRING,
         );
         const isSuperseded = supersededByPolishedChecker(
-          allArchetypes as Iterable<ArchetypeEntry>,
-          bookMetaMap as any,
+          allArchetypes,
+          bookMetaMap,
           ARCHETYPE_PAIRING.scopeOf,
         );
         return {
           getEdition: (arc) => getEditionInfo(editions, arc),
-          isSuperseded: (arc) => isSuperseded(arc as ArchetypeEntry),
+          isSuperseded: (arc) => isSuperseded(arc),
         };
       },
       getSupersededTraitIds: (traits, bookMetaMap) =>
         supersededKeysByPolished(
-          traits as Iterable<ClassTraitEntry>,
-          bookMetaMap as any,
+          traits,
+          bookMetaMap,
           CLASS_TRAIT_PAIRING.scopeOf,
         ),
       getSupersededFeatIds: (feats, bookMetaMap) =>
-        supersededKeysByPolished(
-          feats as Iterable<FeatEntry>,
-          bookMetaMap as any,
-        ),
+        supersededKeysByPolished(feats, bookMetaMap),
       cacheKey: (collEntry, edition) =>
         editionCacheKey(collEntry, edition?.counterparts),
     },
@@ -101,13 +118,16 @@ const renderData = await preparePf1eArchetypeRenderData(
   { ...props, system: system! },
   {
     renderEntryContent: async (collEntry) =>
-      collEntry ? (await render(collEntry)).Content : null,
+      collEntry
+        ? (await render(collEntry as Parameters<typeof render>[0])).Content
+        : null,
     renderEmbeddedBody: (collEntry, options) =>
       renderEmbeddedMarkdownBody(collEntry, render, options),
     entryPolicy: spheresEntryPolicy,
     canonicalClassIdOf: canonicalClassId,
+    associatedTraitsLabel: "Associated Bestial Traits",
     buildTagIds: (entry, books, tags) =>
-      buildOrderedTagIds(entry as any, books as any, tags as any, {}),
+      buildOrderedTagIds(entry, books, tags, {}),
     urlFn: url,
   },
 );

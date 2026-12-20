@@ -9,7 +9,7 @@ interface Props {
   clsName: string;
   /** Ordered column headers (Level, BAB, Fort Save, …, Special, …caster cols, …extra cols) */
   allHeaders: string[];
-  /** Precomputed rows — cells are HTML strings rendered via set:html */
+  /** Precomputed rows — cells are pre-escaped/trusted HTML (`buildSpecialCell`, escaped `classTable` values, or `ClassProgressionProvider` tooltips) */
   tableRows: TableRow[];
   /** Whether the class uses prestige save progression */
   isPrestige?: boolean;

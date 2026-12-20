@@ -1,16 +1,9 @@
+import { escapeHtml } from "@spheres-wiki/core/lib/html";
 import {
   matchBaseFeature,
   sourceSubAbility,
   splitCellText,
 } from "./archetypeSwapTable";
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
 
 /**
  * A feature link for the progression table. It keeps the source table's

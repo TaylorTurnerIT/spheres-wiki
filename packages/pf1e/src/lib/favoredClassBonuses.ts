@@ -26,6 +26,7 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 import type { Pf1eClassEntry as ClassEntry } from "../types";
+import { resolveEntryEdition } from "./pf1eEntryHelpers";
 
 export const FCB_SECTION_ID = "favored-class-bonuses";
 export const FCB_SECTION_LABEL = "Favored Class Bonuses";
@@ -258,18 +259,16 @@ function editionAllows(
   bookMetaMap: ReadonlyMap<string, BookMeta>,
   entryPolicy: EntryPolicy = DEFAULT_ENTRY_POLICY,
 ): boolean {
-  const edition = (entry: ArticleEntry | ClassEntry) => {
-    const book = bookMetaMap.get(entry.sourceBook);
-    return entryPolicy.resolveEntryEdition
-      ? entryPolicy.resolveEntryEdition({
-          sourceBook: book,
-          entryEdition: entry.edition,
-          system: entry.system,
-        })
-      : (entry.edition ?? book?.edition);
-  };
-  const articleEdition = edition(article);
-  const classEdition = edition(cls);
+  const articleEdition = resolveEntryEdition(
+    {
+      sourceBook: article.sourceBook,
+      edition: article.edition,
+      system: article.system ?? "",
+    },
+    bookMetaMap,
+    entryPolicy,
+  );
+  const classEdition = resolveEntryEdition(cls, bookMetaMap, entryPolicy);
   if (!articleEdition || !classEdition) return true;
   return articleEdition === classEdition;
 }

@@ -18,8 +18,26 @@ import {
   renderEmbeddedMarkdownBody,
   renderMarkdownFragment,
 } from "@/spheres/lib/renderBody";
+import type {
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  BookMeta,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  TagEntry,
+} from "@/spheres/types";
 
-type Props = Pf1eClassPageProps<EditionInfo>;
+type Props = Pf1eClassPageProps<
+  EditionInfo,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  BookMeta,
+  TagEntry
+>;
 
 export async function getStaticPaths() {
   return buildSpheresClassStaticPaths();
@@ -32,31 +50,34 @@ const {
   sourceBook,
   bookMetaMap,
   tagMap,
-  archetypeFeatures = [],
-  archetypeFeatureCollEntries = new Map(),
+  archetypeFeatures,
   edition,
   superseded,
   favoredClassBonuses,
 } = props;
 
-const renderData = await preparePf1eClassRenderData(
-  { ...props, system: system! },
-  {
-    renderEntryContent: async (collEntry) =>
-      collEntry ? (await render(collEntry)).Content : null,
-    renderEmbeddedBody: (collEntry, options) =>
-      renderEmbeddedMarkdownBody(collEntry, render, options),
-    progressionProvider: spheresClassProgressionProvider,
-    entryPolicy: spheresEntryPolicy,
-    articleHrefOf: getArticleHref as (article: any) => string,
-    urlFn: url,
-  },
-);
-
 const archetypeFeaturesSrc =
   archetypeFeatures.length > 0
     ? url(archetypeFeaturesEndpointPath(system!, cls.id))
     : undefined;
+
+const renderData = await preparePf1eClassRenderData(
+  { ...props, system: system! },
+  {
+    renderEntryContent: async (collEntry) =>
+      collEntry
+        ? (await render(collEntry as Parameters<typeof render>[0])).Content
+        : null,
+    renderEmbeddedBody: (collEntry, options) =>
+      renderEmbeddedMarkdownBody(collEntry, render, options),
+    progressionProvider: spheresClassProgressionProvider,
+    entryPolicy: spheresEntryPolicy,
+    articleHrefOf: (article) =>
+      getArticleHref({ id: article.id, system: article.system }),
+    urlFn: url,
+    skipArchetypeFeatureRender: Boolean(archetypeFeaturesSrc),
+  },
+);
 ---
 
 <WikiPage
@@ -71,8 +92,6 @@ const archetypeFeaturesSrc =
     sourceBook={sourceBook}
     bookMetaMap={bookMetaMap}
     tagMap={tagMap}
-    archetypeFeatures={archetypeFeatures}
-    archetypeFeatureCollEntries={archetypeFeatureCollEntries}
     archetypeFeaturesSrc={archetypeFeaturesSrc}
     supersededTraitIds={superseded.traits}
     favoredClassBonuses={favoredClassBonuses}
