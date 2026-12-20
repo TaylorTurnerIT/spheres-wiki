@@ -99,6 +99,22 @@ describe("rehypeNoteCallouts", () => {
     expect(html).not.toContain("note-callout");
   });
 
+  it("does not convert or mutate label-only note paragraphs or blockquotes", async () => {
+    const labelOnlyCases = [
+      "**Author's Note:**",
+      "**Wiki Note:**   ",
+      "> **Author's Note:**",
+      "> **Wiki Note:**",
+    ];
+
+    for (const md of labelOnlyCases) {
+      const html = await renderMd(md);
+      expect(html).not.toContain("note-callout");
+      expect(html).not.toContain("<p></p>");
+      expect(html).toMatch(/<strong>(?:Author's|Wiki) Note:<\/strong>/);
+    }
+  });
+
   it("renders real repository content entries cleanly (V67)", async () => {
     const root = process.cwd();
     const primalBlast = fs.readFileSync(

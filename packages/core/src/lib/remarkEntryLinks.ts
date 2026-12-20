@@ -6,6 +6,23 @@ import {
   lookupExternalWikiLink,
 } from "../contracts/entryPlugin";
 
+export interface MdastNode {
+  type: string;
+  value?: string;
+  url?: string;
+  children?: MdastNode[];
+}
+
+export interface MdastParagraphNode extends MdastNode {
+  type: "paragraph";
+  children: MdastNode[];
+}
+
+interface VFileLike {
+  path?: string;
+  history?: string[];
+}
+
 export interface EntryResolvers {
   resolveSphere: (name: string, base: string) => string | null;
   resolveTalent: (
@@ -52,9 +69,41 @@ interface RemarkEntryLinksOptions {
 }
 
 function prefixInternalPath(value: string, base: string): string {
-  if (!value.startsWith("/") || value.startsWith(base)) return value;
+  if (!value.startsWith("/") || value.startsWith("//")) return value;
   const basePath = base.endsWith("/") ? base.slice(0, -1) : base;
+  if (!basePath) return value;
+  if (
+    value === basePath ||
+    value.startsWith(`${basePath}/`) ||
+    value.startsWith(`${basePath}?`) ||
+    value.startsWith(`${basePath}#`)
+  ) {
+    return value;
+  }
   return `${basePath}${value}`;
+}
+
+function splitIdAndFragment(rawId: string): { id: string; fragment: string } {
+  const hashIndex = rawId.indexOf("#");
+  if (hashIndex === -1) return { id: rawId, fragment: "" };
+  return {
+    id: rawId.slice(0, hashIndex),
+    fragment: rawId.slice(hashIndex + 1),
+  };
+}
+
+function parseSystemAndSphereFromUrl(sphereUrl?: string): {
+  urlSystem?: string;
+  sphere?: string;
+} {
+  if (!sphereUrl) return {};
+  const cleanPath = sphereUrl.split(/[?#]/, 1)[0] ?? "";
+  const segments = cleanPath.split("/").filter(Boolean);
+  if (segments.length < 2) return {};
+  return {
+    urlSystem: segments[segments.length - 2],
+    sphere: segments[segments.length - 1],
+  };
 }
 
 export function createEntryResolvers(
@@ -66,8 +115,7 @@ export function createEntryResolvers(
     resolveSphere: (name, base) =>
       getEntryUrlByName("sphere", name, base, system, undefined, edition),
     resolveTalent: (name, base, sphereUrl) => {
-      const [urlSystem, sphere] =
-        sphereUrl?.split("/").filter(Boolean).slice(-2) ?? [];
+      const { urlSystem, sphere } = parseSystemAndSphereFromUrl(sphereUrl);
       return getEntryUrlByName(
         "talent",
         name,
@@ -114,7 +162,7 @@ export function createRemarkEntryLinks(config: RemarkEntryLinksPluginConfig) {
     if (!match) return null;
     const [, wikiSlug, system, rawType, rawId] = match;
     const type = config.typeAliases?.[rawType] ?? rawType;
-    const [id, fragment] = rawId.split("#", 2);
+    const { id, fragment } = splitIdAndFragment(rawId);
     const resolved = lookupExternalWikiLink(externalManifests, wikiSlug, {
       type,
       id,
@@ -142,7 +190,7 @@ export function createRemarkEntryLinks(config: RemarkEntryLinksPluginConfig) {
 
     const [, system, rawType, rawId] = match;
     const type = config.typeAliases?.[rawType] ?? rawType;
-    const [id, fragment] = rawId.split("#", 2);
+    const { id, fragment } = splitIdAndFragment(rawId);
     const resolved = config.getEntryUrl(type, id, base, system, edition);
     return resolved && fragment ? `${resolved}#${fragment}` : resolved;
   }
@@ -154,15 +202,18 @@ export function createRemarkEntryLinks(config: RemarkEntryLinksPluginConfig) {
   ): string {
     return value.replace(
       /href=(["'])([^"']*)\1/g,
-      (_attribute, quote, href) => {
+      (attribute, quote: string, href: string) => {
         if (href.startsWith("@")) {
           const resolved = resolveExplicitEntryLink(href, base, edition);
-          if (!resolved) {
+          if (resolved) {
+            return `href=${quote}${resolved}${quote}`;
+          }
+          if (isKnownExplicitPrefix(href)) {
             throw new Error(
               `[remarkEntryLinks] Unresolved entry link: ${href}`,
             );
           }
-          return `href=${quote}${resolved}${quote}`;
+          return attribute;
         }
         return `href=${quote}${prefixInternalPath(href, base)}${quote}`;
       },
@@ -172,7 +223,7 @@ export function createRemarkEntryLinks(config: RemarkEntryLinksPluginConfig) {
   return function remarkEntryLinks(options: RemarkEntryLinksOptions = {}) {
     const base = options.base || "/";
 
-    return (tree: any, file?: { path?: string; history?: string[] }) => {
+    return (tree: MdastNode, file?: VFileLike) => {
       const edition =
         options.edition ??
         config.resolveEditionForFile?.(file?.path ?? file?.history?.[0]);
@@ -185,8 +236,8 @@ export function createRemarkEntryLinks(config: RemarkEntryLinksPluginConfig) {
             )
           : defaultResolvers;
 
-      visit(tree, "link", (node: any) => {
-        if (node.url?.startsWith("@")) {
+      visit(tree, "link", (node: MdastNode) => {
+        if (typeof node.url === "string" && node.url.startsWith("@")) {
           const original = node.url;
           const resolved = resolveExplicitEntryLink(original, base, edition);
           if (resolved) {
@@ -201,19 +252,20 @@ export function createRemarkEntryLinks(config: RemarkEntryLinksPluginConfig) {
         }
       });
 
-      visit(tree, "html", (node: any) => {
+      visit(tree, "html", (node: MdastNode) => {
         if (typeof node.value === "string") {
           node.value = replaceEntryAndInternalLinks(node.value, base, edition);
         }
       });
 
-      const prereqParagraphs: any[] = [];
-      visit(tree, "paragraph", (paraNode: any) => {
-        if (!paraNode.children || paraNode.children.length < 2) return;
-        const hasPrereq = paraNode.children.some((_child: any, idx: number) =>
-          isPrereqLabel(paraNode.children, idx),
+      const prereqParagraphs: MdastParagraphNode[] = [];
+      visit(tree, "paragraph", (paraNode: MdastNode) => {
+        const children = paraNode.children;
+        if (!children || children.length < 2) return;
+        const hasPrereq = children.some((_child, idx) =>
+          isPrereqLabel(children, idx),
         );
-        if (hasPrereq) prereqParagraphs.push(paraNode);
+        if (hasPrereq) prereqParagraphs.push(paraNode as MdastParagraphNode);
       });
 
       for (const paraNode of prereqParagraphs) {
@@ -223,18 +275,23 @@ export function createRemarkEntryLinks(config: RemarkEntryLinksPluginConfig) {
   };
 }
 
-function isLineStartChild(children: any[], index: number): boolean {
+function isLineStartChild(children: MdastNode[], index: number): boolean {
   if (index === 0) return true;
   const prev = children[index - 1];
   if (prev.type === "break") return true;
-  return prev.type === "text" && /\r?\n[ \t]*$/.test(prev.value);
+  return (
+    prev.type === "text" &&
+    typeof prev.value === "string" &&
+    /\r?\n[ \t]*$/.test(prev.value)
+  );
 }
 
-function getSingleTextStrong(node: any): string | null {
+function getSingleTextStrong(node: MdastNode): string | null {
   if (
     node.type === "strong" &&
     node.children?.length === 1 &&
-    node.children[0].type === "text"
+    node.children[0].type === "text" &&
+    typeof node.children[0].value === "string"
   ) {
     return node.children[0].value.trim();
   }
@@ -245,20 +302,28 @@ function hasSameLineContent(value: string): boolean {
   return /^[ \t]/.test(value) && !/^[ \t]*\r?\n/.test(value);
 }
 
-function hasColonPrefix(node: any): boolean {
-  return node?.type === "text" && /^\s*:/.test(node.value);
+function hasColonPrefix(node: MdastNode | undefined): boolean {
+  return (
+    node?.type === "text" &&
+    typeof node.value === "string" &&
+    /^\s*:/.test(node.value)
+  );
 }
 
-function isLineStartNoColonPrereq(children: any[], index: number): boolean {
+function isLineStartNoColonPrereq(
+  children: MdastNode[],
+  index: number,
+): boolean {
   const next = children[index + 1];
   return (
     isLineStartChild(children, index) &&
     next?.type === "text" &&
+    typeof next.value === "string" &&
     hasSameLineContent(next.value)
   );
 }
 
-function isPrereqLabel(children: any[], index: number): boolean {
+function isPrereqLabel(children: MdastNode[], index: number): boolean {
   const label =
     index < children.length - 1 ? getSingleTextStrong(children[index]) : null;
   if (!label) return false;
@@ -271,14 +336,14 @@ function isPrereqLabel(children: any[], index: number): boolean {
   );
 }
 
-function isFieldLabelStrong(children: any[], index: number): boolean {
+function isFieldLabelStrong(children: MdastNode[], index: number): boolean {
   const label = getSingleTextStrong(children[index]);
   if (!label) return false;
   return label.endsWith(":") || hasColonPrefix(children[index + 1]);
 }
 
 function appendLinkedPrereqText(
-  out: any[],
+  out: MdastNode[],
   value: string,
   base: string,
   resolvers: EntryResolvers,
@@ -304,12 +369,12 @@ function appendLinkedPrereqText(
 }
 
 export function autoLinkCorePrerequisites(
-  paraNode: any,
+  paraNode: MdastParagraphNode,
   base: string,
   resolvers: EntryResolvers,
-) {
+): void {
   const children = paraNode.children;
-  const newChildren: any[] = [];
+  const newChildren: MdastNode[] = [];
   let inPrereq = false;
 
   for (let i = 0; i < children.length; i++) {
@@ -328,7 +393,7 @@ export function autoLinkCorePrerequisites(
       newChildren.push(child);
       continue;
     }
-    if (child.type !== "text") {
+    if (child.type !== "text" || typeof child.value !== "string") {
       newChildren.push(child);
       continue;
     }
@@ -353,7 +418,7 @@ export function parseCorePrerequisiteText(
   text: string,
   base: string,
   resolvers: EntryResolvers,
-): any[] | null {
+): MdastNode[] | null {
   const segments: TextSegment[] = [];
   const claimed = new Set<number>();
 
@@ -643,8 +708,8 @@ function findBareTalents(
   }
 }
 
-function buildNodes(text: string, segments: TextSegment[]) {
-  const nodes: any[] = [];
+function buildNodes(text: string, segments: TextSegment[]): MdastNode[] {
+  const nodes: MdastNode[] = [];
   let pos = 0;
 
   for (const seg of segments) {

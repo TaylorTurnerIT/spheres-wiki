@@ -3,13 +3,19 @@
  * paragraphs from entry markdown bodies (SPEC V42). Source attribution is
  * rendered from frontmatter metadata instead.
  */
+interface MdastNode {
+  type: string;
+  value?: string;
+  children?: MdastNode[];
+}
+
 const SOURCE_PREFIX_RE = /^\s*Source:/i;
 
-function isBlankText(node: any): boolean {
+function isBlankText(node: MdastNode | undefined): boolean {
   return node?.type === "text" && /^\s*$/.test(node.value ?? "");
 }
 
-function isSourceEmphasis(node: any): boolean {
+function isSourceEmphasis(node: MdastNode | undefined): boolean {
   if (node?.type !== "emphasis") return false;
   const firstChild = node.children?.[0];
   return (
@@ -17,7 +23,7 @@ function isSourceEmphasis(node: any): boolean {
   );
 }
 
-function stripTrailingSourceInParagraph(node: any): boolean {
+function stripTrailingSourceInParagraph(node: MdastNode | undefined): boolean {
   if (node?.type !== "paragraph" || !Array.isArray(node.children)) {
     return false;
   }
@@ -27,14 +33,14 @@ function stripTrailingSourceInParagraph(node: any): boolean {
   if (!isSourceEmphasis(node.children.at(-1))) return false;
   node.children.pop();
   const prev = node.children.at(-1);
-  if (prev?.type === "text") {
+  if (prev?.type === "text" && typeof prev.value === "string") {
     prev.value = prev.value.replace(/\r?\n[ \t]*$/, "");
   }
-  return node.children.every((child: any) => isBlankText(child));
+  return node.children.every((child) => isBlankText(child));
 }
 
 export default function remarkStripBodySource() {
-  return (tree: any) => {
+  return (tree: MdastNode) => {
     if (!Array.isArray(tree?.children)) return;
     while (tree.children.length > 0) {
       const last = tree.children.at(-1);

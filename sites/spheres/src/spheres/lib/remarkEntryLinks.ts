@@ -6,8 +6,12 @@ import {
   createEntryResolvers,
   createRemarkEntryLinks,
   type EntryResolvers,
+  type MdastNode,
+  type MdastParagraphNode,
   parseCorePrerequisiteText,
 } from "@spheres-wiki/core/lib/remarkEntryLinks.ts";
+import type { PowerEdition } from "../types.ts";
+import { SPHERES_ENTRY_TYPES as REGISTERED_ENTRY_TYPES } from "../wikiPlugins.js";
 import {
   getEntryUrl,
   getEntryUrlByName,
@@ -16,52 +20,64 @@ import {
 
 export type { EntryResolvers };
 
-const SPHERES_ENTRY_TYPES = [
-  "talent",
-  "feat",
-  "sphere",
-  "class",
-  "class-feature",
-  "ability",
-  "article",
-  "archetype",
-  "archetype-feature",
-  "class-trait",
-  "tag",
-  "magic-item",
-  "drawback",
-  "boon",
-  "tradition",
-] as const;
+const SPHERES_TYPE_ALIASES = { ability: "talent" } as const;
+const SPHERES_ENTRY_TYPES = Array.from(
+  new Set([...REGISTERED_ENTRY_TYPES, ...Object.keys(SPHERES_TYPE_ALIASES)]),
+);
+
+function asPowerEdition(edition?: string): PowerEdition | undefined {
+  if (
+    edition === "polished" ||
+    edition === "ultimate" ||
+    edition === "original"
+  ) {
+    return edition;
+  }
+  return undefined;
+}
 
 const defaultResolvers = createEntryResolvers(
   (type, name, base, system, sphere, edition) =>
-    getEntryUrlByName(type, name, base, system, sphere, edition as any),
+    getEntryUrlByName(
+      type,
+      name,
+      base,
+      system,
+      sphere,
+      asPowerEdition(edition),
+    ),
 );
 
 export function autoLinkPrerequisites(
-  paraNode: any,
+  paraNode: MdastParagraphNode,
   base: string,
   resolvers: EntryResolvers = defaultResolvers,
-) {
-  return autoLinkCorePrerequisites(paraNode, base, resolvers);
+): void {
+  autoLinkCorePrerequisites(paraNode, base, resolvers);
 }
 
 export function parsePrerequisiteText(
   text: string,
   base: string,
   resolvers: EntryResolvers = defaultResolvers,
-): any[] | null {
+): MdastNode[] | null {
   return parseCorePrerequisiteText(text, base, resolvers);
 }
 
 const remarkEntryLinks = createRemarkEntryLinks({
   entryTypes: SPHERES_ENTRY_TYPES,
-  typeAliases: { ability: "talent" },
+  typeAliases: SPHERES_TYPE_ALIASES,
   getEntryUrl: (type, id, base, system, edition) =>
-    getEntryUrl(type, id, base, system, edition as any),
+    getEntryUrl(type, id, base, system, asPowerEdition(edition)),
   getEntryUrlByName: (type, name, base, system, sphere, edition) =>
-    getEntryUrlByName(type, name, base, system, sphere, edition as any),
+    getEntryUrlByName(
+      type,
+      name,
+      base,
+      system,
+      sphere,
+      asPowerEdition(edition),
+    ),
   resolveEditionForFile,
 });
 

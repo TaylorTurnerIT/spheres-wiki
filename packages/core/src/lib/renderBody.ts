@@ -9,7 +9,9 @@ import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { EXCLUDE_SENTINEL, type RenderedHeading } from "./articleToc";
 import rehypeNormalizeHeadings, {
+  extractHastText,
   hasHeadingHierarchySkip,
+  slugifyHeading,
 } from "./rehypeNormalizeHeadings";
 import rehypeNoteCallouts from "./rehypeNoteCallouts";
 import rehypeSanitizeContent from "./rehypeSanitizeContent";
@@ -35,28 +37,12 @@ export function stripBodySource(body: string): string {
     .trimEnd();
 }
 
-function extractHastText(node: {
-  type?: string;
+interface HastElementNode {
+  type: string;
+  tagName?: string;
   value?: string;
-  children?: any[];
-}): string {
-  if (node?.type === "text" && typeof node.value === "string") {
-    return node.value;
-  }
-  if (!Array.isArray(node?.children)) return "";
-  return node.children.map(extractHastText).join("");
-}
-
-function slugifyHeading(text: string): string {
-  const slug = text
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/[\s-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return slug || "section";
+  properties?: Record<string, unknown>;
+  children?: HastElementNode[];
 }
 
 function nextHeadingSlug(baseSlug: string, usedSlugs: Set<string>): string {
@@ -73,45 +59,40 @@ function nextHeadingSlug(baseSlug: string, usedSlugs: Set<string>): string {
   return unique;
 }
 
-function rehypeFragmentHeadings() {
-  return (tree: any, file: any) => {
-    const headings = file.data?.fragmentHeadings as
-      | FragmentHeading[]
-      | undefined;
-    const headingIdPrefix = file.data?.headingIdPrefix as string | undefined;
-    if (!headings && !headingIdPrefix) return;
-
-    const usedSlugs =
-      (file.data?.usedSlugs as Set<string> | undefined) ?? new Set<string>();
-    const counts = new Map<string, number>();
-    visit(tree, "element", (node: any) => {
-      const depth = headingDepth(node);
-      if (depth === null) return;
-      const label = extractHastText(node).trim();
-      if (!label) return;
-      const existingId =
-        typeof node.properties?.id === "string" ? node.properties.id : "";
-      let id = existingId;
-      if (!id) {
-        if (headingIdPrefix) {
-          const baseSlug = slugifyHeading(label);
-          const count = counts.get(baseSlug) ?? 0;
-          counts.set(baseSlug, count + 1);
-          const localSlug = count === 0 ? baseSlug : `${baseSlug}-${count}`;
-          id = `${headingIdPrefix}--${localSlug}`;
-        } else if (headings && (depth === 2 || depth === 3)) {
-          id = nextHeadingSlug(slugifyHeading(label), usedSlugs);
-        }
+function applyFragmentHeadings(
+  tree: HastElementNode,
+  headings?: FragmentHeading[],
+  usedSlugs: Set<string> = new Set(),
+  headingIdPrefix?: string,
+): void {
+  const counts = new Map<string, number>();
+  visit(tree, "element", (node: HastElementNode) => {
+    const depth = headingDepth(node);
+    if (depth === null) return;
+    const label = extractHastText(node).trim();
+    if (!label) return;
+    const existingId =
+      typeof node.properties?.id === "string" ? node.properties.id : "";
+    let id = existingId;
+    if (!id) {
+      if (headingIdPrefix) {
+        const baseSlug = slugifyHeading(label);
+        const count = counts.get(baseSlug) ?? 0;
+        counts.set(baseSlug, count + 1);
+        const localSlug = count === 0 ? baseSlug : `${baseSlug}-${count}`;
+        id = `${headingIdPrefix}--${localSlug}`;
+      } else if (headings && (depth === 2 || depth === 3)) {
+        id = nextHeadingSlug(slugifyHeading(label), usedSlugs);
       }
-      if (id) {
-        node.properties ??= {};
-        node.properties.id = id;
-      }
-      if (headings && (depth === 2 || depth === 3) && id) {
-        headings.push({ id, label, depth });
-      }
-    });
-  };
+    }
+    if (id) {
+      node.properties ??= {};
+      node.properties.id = id;
+    }
+    if (headings && (depth === 2 || depth === 3) && id) {
+      headings.push({ id, label, depth });
+    }
+  });
 }
 
 function headingDepth(node: { tagName?: unknown }): number | null {
@@ -134,27 +115,26 @@ function resolveHeadingId(
   return count === 0 ? baseSlug : `${baseSlug}-${count}`;
 }
 
-function rehypeCollectHeadings() {
-  return (tree: any, file: any) => {
-    const headings: RenderedHeading[] = [];
-    const counts = new Map<string, number>();
-    visit(tree, "element", (node: any) => {
-      const depth = headingDepth(node);
-      if (depth === null) return;
+function collectHeadings(
+  tree: HastElementNode,
+  headings: RenderedHeading[],
+): void {
+  const counts = new Map<string, number>();
+  visit(tree, "element", (node: HastElementNode) => {
+    const depth = headingDepth(node);
+    if (depth === null) return;
 
-      const rawText = extractHastText(node);
-      const cleanText = rawText.replaceAll(EXCLUDE_SENTINEL, "").trim();
-      const slug = resolveHeadingId(node, cleanText, counts);
+    const rawText = extractHastText(node);
+    const cleanText = rawText.replaceAll(EXCLUDE_SENTINEL, "").trim();
+    const slug = resolveHeadingId(node, cleanText, counts);
 
-      node.properties ??= {};
-      node.properties.id = slug;
+    node.properties ??= {};
+    node.properties.id = slug;
 
-      if (!rawText.includes(EXCLUDE_SENTINEL) && cleanText) {
-        headings.push({ depth, slug, text: cleanText });
-      }
-    });
-    file.data.headings = headings;
-  };
+    if (!rawText.includes(EXCLUDE_SENTINEL) && cleanText) {
+      headings.push({ depth, slug, text: cleanText });
+    }
+  });
 }
 
 interface CoreMarkdownRenderOptions {
@@ -166,31 +146,26 @@ interface CoreMarkdownRenderOptions {
   headingIdPrefix?: string;
 }
 
+interface FrozenProcessorKeyOptions {
+  edition?: string;
+  system?: string;
+  minHeadingDepth?: number;
+}
+
 export function createMarkdownRenderer(
   remarkEntryLinksPlugin?: (options: {
     base?: string;
     edition?: string;
     system?: string;
-  }) => any,
+  }) => unknown,
 ) {
-  const processorCache = new Map<string, any>();
-
-  function getProcessor(
-    mode: "fragment" | "headings",
+  function buildFrozenProcessor(
     base: string,
-    options: {
-      edition?: string;
-      system?: string;
-      minHeadingDepth?: number;
-    } = {},
+    options: FrozenProcessorKeyOptions,
   ) {
-    const cacheKey = `${mode}|${base}|${options.edition ?? ""}|${options.system ?? ""}|${options.minHeadingDepth ?? ""}`;
-    const cached = processorCache.get(cacheKey);
-    if (cached) return cached;
-
     const chain = unified().use(remarkParse);
     if (remarkEntryLinksPlugin) {
-      chain.use(remarkEntryLinksPlugin, {
+      chain.use(remarkEntryLinksPlugin as never, {
         base,
         edition: options.edition,
         system: options.system,
@@ -209,17 +184,22 @@ export function createMarkdownRenderer(
         minDepth: options.minHeadingDepth,
       });
     }
-    if (mode === "fragment") {
-      chain.use(rehypeFragmentHeadings);
-    }
-    chain.use(rehypeTableScroll);
-    if (mode === "headings") {
-      chain.use(rehypeCollectHeadings);
-    }
+    return chain.use(rehypeTableScroll).use(rehypeStringify).freeze();
+  }
 
-    const frozen = chain.use(rehypeStringify).freeze();
-    processorCache.set(cacheKey, frozen);
-    return frozen;
+  type FrozenProcessor = ReturnType<typeof buildFrozenProcessor>;
+  const processorCache = new Map<string, FrozenProcessor>();
+
+  function getFrozenProcessor(
+    base: string,
+    options: FrozenProcessorKeyOptions,
+  ): FrozenProcessor {
+    const key = `${base}\0${options.edition ?? ""}\0${options.system ?? ""}\0${options.minHeadingDepth ?? ""}`;
+    const cached = processorCache.get(key);
+    if (cached) return cached;
+    const created = buildFrozenProcessor(base, options);
+    processorCache.set(key, created);
+    return created;
   }
 
   async function renderMarkdownFragment(
@@ -227,20 +207,25 @@ export function createMarkdownRenderer(
     options?: CoreMarkdownRenderOptions,
   ): Promise<string> {
     const base = import.meta.env.BASE_URL;
-    const processor = getProcessor("fragment", base, {
+    const processor = getFrozenProcessor(base, {
       edition: options?.edition,
       system: options?.system,
       minHeadingDepth: options?.minHeadingDepth,
     });
-    const file = await processor.process({
+    const parsed = processor.parse(md);
+    // Fresh VFile object per run keeps concurrent Promise.all calls isolated.
+    const tree = (await processor.run(parsed, {
       value: md,
-      data: {
-        fragmentHeadings: options?.headings,
-        usedSlugs: options?.usedSlugs,
-        headingIdPrefix: options?.headingIdPrefix,
-      },
-    });
-    return String(file);
+    })) as HastElementNode;
+    if (options?.headings || options?.headingIdPrefix) {
+      applyFragmentHeadings(
+        tree,
+        options.headings,
+        options.usedSlugs,
+        options.headingIdPrefix,
+      );
+    }
+    return String(processor.stringify(tree as never));
   }
 
   async function renderMarkdownWithHeadings(
@@ -248,15 +233,18 @@ export function createMarkdownRenderer(
     options?: { edition?: string; system?: string; minHeadingDepth?: number },
   ): Promise<{ html: string; headings: RenderedHeading[] }> {
     const base = import.meta.env.BASE_URL;
-    const processor = getProcessor("headings", base, {
+    const headings: RenderedHeading[] = [];
+    const processor = getFrozenProcessor(base, {
       edition: options?.edition,
       system: options?.system,
       minHeadingDepth: options?.minHeadingDepth,
     });
-    const file = await processor.process(md);
-    const headings =
-      (file.data.headings as RenderedHeading[] | undefined) ?? [];
-    return { html: String(file), headings };
+    const parsed = processor.parse(md);
+    const tree = (await processor.run(parsed, {
+      value: md,
+    })) as HastElementNode;
+    collectHeadings(tree, headings);
+    return { html: String(processor.stringify(tree as never)), headings };
   }
 
   async function renderEntryDetailBody(

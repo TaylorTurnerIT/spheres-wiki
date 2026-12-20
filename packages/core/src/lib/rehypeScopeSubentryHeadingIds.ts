@@ -1,5 +1,9 @@
 import { visit } from "unist-util-visit";
-import { normalizeVFilePath } from "./rehypeNormalizeHeadings";
+import {
+  extractHastText,
+  normalizeVFilePath,
+  slugifyHeading,
+} from "./rehypeNormalizeHeadings";
 
 const SUBENTRY_FILE_RE =
   /(?:^|\/)(?:class-traits|archetype-features|class-features|talents|feats)\/(?:.+\/)?([^/]+)\.md$/;
@@ -29,30 +33,6 @@ function extractSubentrySlug(file: VFileLike | undefined): string | null {
   return null;
 }
 
-function extractText(node: HastNode): string {
-  if (node.type === "text" && typeof node.value === "string") {
-    return node.value;
-  }
-  if (!Array.isArray(node.children)) return "";
-  let out = "";
-  for (const child of node.children) {
-    out += extractText(child);
-  }
-  return out;
-}
-
-function slugifyHeading(text: string): string {
-  const slug = text
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/[\s-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return slug || "section";
-}
-
 function nextUniqueSlug(baseSlug: string, counts: Map<string, number>): string {
   const count = counts.get(baseSlug) ?? 0;
   counts.set(baseSlug, count + 1);
@@ -65,7 +45,7 @@ function nextUniqueSlug(baseSlug: string, counts: Map<string, number>): string {
  * class, archetype, or sphere index pages.
  */
 export default function rehypeScopeSubentryHeadingIds() {
-  return (tree: any, file: VFileLike) => {
+  return (tree: HastNode, file?: VFileLike) => {
     const entrySlug = extractSubentrySlug(file);
     if (!entrySlug) return;
 
@@ -76,7 +56,7 @@ export default function rehypeScopeSubentryHeadingIds() {
       }
       if (typeof node.properties?.id === "string") return;
 
-      const baseSlug = slugifyHeading(extractText(node));
+      const baseSlug = slugifyHeading(extractHastText(node));
       const localSlug = nextUniqueSlug(baseSlug, counts);
       node.properties ??= {};
       node.properties.id = `${entrySlug}--${localSlug}`;
