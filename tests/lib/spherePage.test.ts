@@ -10,7 +10,9 @@ import {
   teardownSpherePage,
 } from "@spheres-wiki/core/lib/catalogHubClient";
 import { attachGlobalSearchShortcut } from "@spheres-wiki/core/lib/quickSearch";
+import { collectDualSpheresCore } from "@spheres-wiki/spheres/lib/sphereCatalog";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { spheresEntryPolicy } from "../../sites/spheres/src/spheres/entryPolicy";
 import {
   advancedTierLabel,
   buildRenderedSphereDrawbacks,
@@ -19,7 +21,11 @@ import {
   buildSphereMetaDescription,
   collectDualSpheres,
   collectSphereArchetypes,
+  collectSphereArchetypesFromIndex,
   collectSphereDrawbacks,
+  collectSphereDrawbacksFromIndex,
+  createSphereArchetypeIndex,
+  createSphereDrawbackIndex,
   isCompatiblePowerEdition,
 } from "../../sites/spheres/src/spheres/lib/spherePage";
 import type {
@@ -2167,5 +2173,277 @@ describe("collectSphereArchetypes", () => {
     expect(relatedSrc).toContain('id="associated-archetypes"');
     expect(relatedSrc).toContain("data-pref-system=");
     expect(relatedSrc).toContain("data-pref-provenance=");
+  });
+
+  it("matches pre-indexed drawback and archetype lookups with single-shot helpers", () => {
+    const books = new Map<string, BookMeta>([
+      [
+        "usop",
+        {
+          slug: "usop",
+          title: "Ultimate Spheres of Power",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2020-01-01",
+          edition: "ultimate",
+        },
+      ],
+    ]);
+    const spheres = new Map<string, SphereEntry>([
+      [
+        "power:dark",
+        {
+          type: "sphere",
+          id: "dark",
+          system: "power",
+          name: "Dark",
+          icon: "dark",
+          sourceBook: "usop",
+          tags: [],
+        },
+      ],
+    ]);
+    const drawbacks = new Map<string, DrawbackEntry>([
+      [
+        "power:d1",
+        {
+          type: "drawback",
+          id: "d1",
+          system: "power",
+          name: "Shadow Bound",
+          sourceBook: "usop",
+          drawbackKind: "sphere",
+          drawbackValue: 1,
+          sphere: "dark",
+          tags: [],
+        },
+      ],
+    ]);
+    const classes = new Map<string, ClassEntry>([
+      [
+        "power:thaumaturge",
+        {
+          type: "class",
+          id: "thaumaturge",
+          system: "power",
+          name: "Thaumaturge",
+          sourceBook: "usop",
+          tags: [],
+          hitDie: "d8",
+          alignment: "Any",
+          startingWealth: "3d6 x 10 gp",
+          skillRanks: 4,
+          classSkills: [],
+          babProgression: "medium",
+          fortSaveProgression: "poor",
+          refSaveProgression: "poor",
+          willSaveProgression: "good",
+          classTable: "[]",
+          casterTier: "high",
+        },
+      ],
+    ]);
+    const archetypes: ArchetypeEntry[] = [
+      {
+        type: "archetype",
+        id: "night-adept",
+        system: "power",
+        className: "thaumaturge",
+        name: "Night Adept",
+        spheres: ["dark"],
+        sourceBook: "usop",
+        tags: [],
+      },
+    ];
+    const dbIdx = createSphereDrawbackIndex(drawbacks, books);
+    expect(
+      collectSphereDrawbacksFromIndex(dbIdx, "power", "dark", "ultimate"),
+    ).toEqual(
+      collectSphereDrawbacks(drawbacks, "power", "dark", "ultimate", books),
+    );
+    const arcIdx = createSphereArchetypeIndex(
+      archetypes,
+      spheres,
+      classes,
+      books,
+    );
+    const darkSphere = spheres.get("power:dark");
+    if (!darkSphere) throw new Error("Expected power:dark fixture");
+    expect(collectSphereArchetypesFromIndex(arcIdx, darkSphere)).toEqual(
+      collectSphereArchetypes(archetypes, spheres, darkSphere, classes, books),
+    );
+  });
+
+  it("keeps unchanged Ultimate partner spheres on Polished pages while excluding Ultimate entries and superseded partners", () => {
+    const books = new Map<string, BookMeta>([
+      [
+        "dps-dark",
+        {
+          slug: "dps-dark",
+          title: "Diamond-Polished Spheres: Dark",
+          publisher: "Diamond Recreational Studios",
+          publishedDate: "2024-01-01",
+          edition: "polished",
+        },
+      ],
+      [
+        "usop",
+        {
+          slug: "usop",
+          title: "Ultimate Spheres of Power",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2020-01-01",
+          edition: "ultimate",
+        },
+      ],
+      [
+        "sop",
+        {
+          slug: "sop",
+          title: "Spheres of Power",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2014-09-01",
+          edition: "original",
+        },
+      ],
+    ]);
+    const darkPolished: SphereEntry = {
+      type: "sphere",
+      id: "dark",
+      system: "power",
+      name: "Dark",
+      icon: "dark",
+      sourceBook: "dps-dark",
+      tags: [],
+    };
+    const darkUsop: SphereEntry = {
+      type: "sphere",
+      id: "dark-usop",
+      canonicalId: "dark",
+      system: "power",
+      name: "Dark",
+      icon: "dark",
+      sourceBook: "usop",
+      tags: [],
+    };
+    const illusionUlt: SphereEntry = {
+      type: "sphere",
+      id: "illusion",
+      system: "power",
+      name: "Illusion",
+      icon: "illusion",
+      sourceBook: "usop",
+      tags: [],
+    };
+    const lightOrig: SphereEntry = {
+      type: "sphere",
+      id: "light-sop",
+      system: "power",
+      name: "Light",
+      icon: "light",
+      sourceBook: "sop",
+      tags: [],
+    };
+    const sphereMap = new Map<string, SphereEntry>([
+      ["power:dark", darkPolished],
+      ["power:dark-usop", darkUsop],
+      ["power:illusion", illusionUlt],
+      ["power:light-sop", lightOrig],
+    ]);
+    const feats: FeatEntry[] = [
+      {
+        type: "feat",
+        id: "polished-shadow-trick",
+        system: "power",
+        name: "Polished Shadow Trick",
+        sphere: "dark",
+        dualSphere: "illusion",
+        sourceBook: "dps-dark",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "legacy-shadow-trick",
+        system: "power",
+        name: "Legacy Shadow Trick",
+        sphere: "dark",
+        dualSphere: "illusion",
+        sourceBook: "usop",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "superseded-partner-trick",
+        system: "power",
+        name: "Superseded Partner Trick",
+        sphere: "dark",
+        dualSphere: "dark-usop",
+        sourceBook: "dps-dark",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "orig-partner-trick",
+        system: "power",
+        name: "Orig Partner Trick",
+        sphere: "dark",
+        dualSphere: "light-sop",
+        sourceBook: "dps-dark",
+        tags: [],
+      },
+    ];
+    const groups = collectDualSpheres(
+      [],
+      feats.filter((f) => f.sphere === "dark" || f.dualSphere === "dark"),
+      sphereMap,
+      darkPolished,
+      books,
+      { sphereIds: new Set(["dark-usop"]) },
+    );
+    expect(groups.map((g) => g.id)).toEqual(["illusion"]);
+    expect(groups[0].entries.map((e) => e.id)).toEqual([
+      "polished-shadow-trick",
+    ]);
+
+    // On a replaced Ultimate sphere's own page, its Ultimate partners and entries stay visible.
+    const usopFeats: FeatEntry[] = [
+      {
+        type: "feat",
+        id: "usop-shadow-trick",
+        system: "power",
+        name: "USoP Shadow Trick",
+        sphere: "dark-usop",
+        dualSphere: "illusion",
+        sourceBook: "usop",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "usop-orig-partner-trick",
+        system: "power",
+        name: "USoP Orig Partner Trick",
+        sphere: "dark-usop",
+        dualSphere: "light-sop",
+        sourceBook: "usop",
+        tags: [],
+      },
+    ];
+    const usopGroups = collectDualSpheresCore({
+      talents: [],
+      feats: usopFeats,
+      sphereMap,
+      currentSphere: darkUsop,
+      bookMetaMap: books,
+      entryPolicy: spheresEntryPolicy,
+      isEntryCompatible: (entryEd, sphereEd) =>
+        isCompatiblePowerEdition(
+          entryEd as "polished" | "ultimate" | "original" | undefined,
+          sphereEd as "polished" | "ultimate" | "original" | undefined,
+        ),
+      supersededSphereIds: new Set(["dark-usop"]),
+    });
+    expect(usopGroups.map((g) => g.id)).toEqual(["illusion"]);
+    expect(usopGroups[0].entries.map((e) => e.id)).toEqual([
+      "usop-shadow-trick",
+    ]);
   });
 });

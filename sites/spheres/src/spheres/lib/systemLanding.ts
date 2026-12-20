@@ -20,6 +20,7 @@ import {
   type PagesIndexResult,
   type PageTopicId,
 } from "@/spheres/lib/pagesIndex";
+import { capitalizeFirst, titleCaseSlug } from "@/spheres/lib/textFormat";
 import type {
   ArchetypeEntry,
   ArticleEntry,
@@ -191,19 +192,6 @@ const EXAMPLE_BUILD_GLOSS: Record<string, string> = {
 
 function toRoman(partNumber: number): string {
   return ROMAN_NUMERALS[partNumber - 1] ?? String(partNumber);
-}
-
-function titleCaseSlug(slug: string): string {
-  return slug
-    .split("-")
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
-
-function capitalizeFirst(text: string): string {
-  if (!text) return text;
-  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function formatCategorySummary(labels: string[], suffix = ""): string {
@@ -449,12 +437,39 @@ interface SeriesInfo {
   label: string;
 }
 
+const ID_PART_RE = /^(.+)-part-(\d+)$/;
+const TITLE_PART_RE = /^(.+?)\s*\(Part\s+(\d+)(?:\s+of\s+\d+)?\)\s*$/i;
+
+interface SeriesSiblingIndex {
+  partBaseKeys: Set<string>;
+  titleBaseKeys: Set<string>;
+}
+
+function buildSeriesSiblingIndex(
+  entries: readonly PageIndexEntry[],
+): SeriesSiblingIndex {
+  const partBaseKeys = new Set<string>();
+  const titleBaseKeys = new Set<string>();
+  for (const entry of entries) {
+    const provKey = entry.provenance ?? "";
+    const idPart = entry.id.match(ID_PART_RE);
+    if (idPart) {
+      partBaseKeys.add(`${idPart[1]}::${provKey}`);
+    }
+    const titlePart = entry.name.match(TITLE_PART_RE);
+    if (titlePart) {
+      titleBaseKeys.add(`${titlePart[1].trim().toLowerCase()}::${provKey}`);
+    }
+  }
+  return { partBaseKeys, titleBaseKeys };
+}
+
 function detectSeriesInfo(
   entry: PageIndexEntry,
-  allEntries: readonly PageIndexEntry[],
+  siblings: SeriesSiblingIndex,
 ): SeriesInfo {
   const provKey = entry.provenance ?? "";
-  const idPart = entry.id.match(/^(.+)-part-(\d+)$/);
+  const idPart = entry.id.match(ID_PART_RE);
   if (idPart) {
     const [, baseId, numStr] = idPart;
     return {
@@ -463,21 +478,14 @@ function detectSeriesInfo(
       label: stripPartTitle(entry.name),
     };
   }
-  const hasPartSibling = allEntries.some(
-    (other) =>
-      other.id.startsWith(`${entry.id}-part-`) &&
-      (other.provenance ?? "") === provKey,
-  );
-  if (hasPartSibling) {
+  if (siblings.partBaseKeys.has(`${entry.id}::${provKey}`)) {
     return {
       key: `id:${entry.id}::${provKey}`,
       partNumber: 1,
       label: stripPartTitle(entry.name),
     };
   }
-  const titlePart = entry.name.match(
-    /^(.+?)\s*\(Part\s+(\d+)(?:\s+of\s+\d+)?\)\s*$/i,
-  );
+  const titlePart = entry.name.match(TITLE_PART_RE);
   if (titlePart) {
     const [, baseTitle, numStr] = titlePart;
     return {
@@ -487,16 +495,7 @@ function detectSeriesInfo(
     };
   }
   const normalizedTitle = entry.name.trim().toLowerCase();
-  const hasTitleSibling = allEntries.some((other) => {
-    if (other.id === entry.id || (other.provenance ?? "") !== provKey) {
-      return false;
-    }
-    const otherPart = other.name.match(
-      /^(.+?)\s*\(Part\s+\d+(?:\s+of\s+\d+)?\)\s*$/i,
-    );
-    return otherPart?.[1].trim().toLowerCase() === normalizedTitle;
-  });
-  if (hasTitleSibling) {
+  if (siblings.titleBaseKeys.has(`${normalizedTitle}::${provKey}`)) {
     return {
       key: `title:${normalizedTitle}::${provKey}`,
       partNumber: 1,
@@ -514,12 +513,13 @@ function collapseMultipartSeries(
   entries: readonly PageIndexEntry[],
   articleById: Map<string, ArticleEntry>,
 ): SystemRuleItem[] {
+  const siblings = buildSeriesSiblingIndex(entries);
   const buckets = new Map<
     string,
     Array<{ entry: PageIndexEntry; info: SeriesInfo }>
   >();
   for (const entry of entries) {
-    const info = detectSeriesInfo(entry, entries);
+    const info = detectSeriesInfo(entry, siblings);
     const list = buckets.get(info.key);
     if (list) list.push({ entry, info });
     else buckets.set(info.key, [{ entry, info }]);

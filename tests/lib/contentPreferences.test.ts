@@ -241,6 +241,14 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(
       resolveEffectivePowerEdition(usop, undefined, "champions"),
     ).toBeUndefined();
+    expect(
+      resolveEffectivePowerEdition(usop, undefined, undefined),
+    ).toBeUndefined();
+    expect(
+      resolveEffectivePowerEdition(usop, undefined, undefined, {
+        allowSystemless: true,
+      }),
+    ).toBe("ultimate");
 
     // Same-edition intrinsic child omits edition:* but preserves pub:* (and april-fools)
     const ultOnUlt = classifyChildCardProvenance(

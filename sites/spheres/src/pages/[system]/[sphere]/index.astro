@@ -31,8 +31,10 @@ import {
 } from "@/spheres/lib/renderBody";
 import {
   advancedTierLabel,
-  collectSphereArchetypes,
-  collectSphereDrawbacks,
+  collectSphereArchetypesFromIndex,
+  collectSphereDrawbacksFromIndex,
+  createSphereArchetypeIndex,
+  createSphereDrawbackIndex,
   isCompatiblePowerEdition,
 } from "@/spheres/lib/spherePage";
 import {
@@ -109,8 +111,12 @@ export async function getStaticPaths() {
     bookMetaMap,
     ARCHETYPE_PAIRING.scopeOf,
   );
-  const sphereLinkedArchetypes = [...archetypeMap.values()].filter(
-    (arc) => arc.spheres && arc.spheres.length > 0,
+  const drawbackIndex = createSphereDrawbackIndex(drawbackMap, bookMetaMap);
+  const archetypeIndex = createSphereArchetypeIndex(
+    archetypeMap.values(),
+    sphereMap,
+    classMap,
+    bookMetaMap,
   );
   const noSuperseded = new Set<string>();
 
@@ -140,82 +146,54 @@ export async function getStaticPaths() {
         editionCacheKey({ digest }, edition?.counterparts).cacheKey,
     },
     collectDrawbacks: ({ system, sphere, sphereEdition }) =>
-      collectSphereDrawbacks(
-        drawbackMap,
+      collectSphereDrawbacksFromIndex(
+        drawbackIndex,
         system,
         sphere.id,
         sphereEdition as PowerEdition | undefined,
-        bookMetaMap,
       ),
     collectAssociatedArchetypes: ({ sphere, ownPageOfReplacedSphere }) =>
-      collectSphereArchetypes(
-        sphereLinkedArchetypes,
-        sphereMap,
+      collectSphereArchetypesFromIndex(
+        archetypeIndex,
         sphere,
-        classMap,
-        bookMetaMap,
         ownPageOfReplacedSphere ? noSuperseded : supersededArchetypeIds,
       ),
   });
 }
 
 const { system } = Astro.params;
-const {
-  sphere,
-  base,
-  allTalents,
-  feats,
-  sections,
-  dualSpheres,
-  associatedArchetypes,
-  sphereDrawbacks,
-  mainCollEntry,
-  talentCollEntries,
-  featCollEntries,
-  drawbackCollEntries,
-  sourceBook,
-  bookMetaMap,
-  tagMap,
-  patchBooks,
-  edition,
-  superseded,
-} = Astro.props;
+const { edition } = Astro.props;
 ---
 <SpherePageShell
   system={system!}
-  sphere={sphere}
-  base={base}
-  allTalents={allTalents}
-  feats={feats}
-  sections={sections}
-  dualSpheres={dualSpheres}
-  associatedArchetypes={associatedArchetypes}
-  sphereDrawbacks={sphereDrawbacks}
-  mainCollEntry={mainCollEntry}
-  talentCollEntries={talentCollEntries}
-  featCollEntries={featCollEntries}
-  drawbackCollEntries={drawbackCollEntries}
-  sourceBook={sourceBook}
-  bookMetaMap={bookMetaMap}
-  tagMap={tagMap}
-  patchBooks={patchBooks}
-  superseded={superseded}
-  entryPolicy={spheresEntryPolicy}
+  page={Astro.props}
+  policy={{
+    entryPolicy: spheresEntryPolicy,
+    resolveTagIds: (entry, sphereId) =>
+      buildOrderedTagIds(
+        entry as AnyEntry,
+        Astro.props.bookMetaMap as ReadonlyMap<string, BookMeta>,
+        Astro.props.tagMap as ReadonlyMap<string, TagEntry>,
+        { currentSphereId: sphereId },
+      ),
+    advancedTierLabel,
+    featUrlOf: (feat) =>
+      url(
+        getFeatUrl(
+          feat as FeatEntry,
+          Astro.props.tagMap as ReadonlyMap<string, TagEntry>,
+        ),
+      ),
+    drawbackUrlOf: (drawback) => url(drawbackDetailPath(drawback as DrawbackEntry)),
+  }}
   markdownRenderer={{ renderMarkdownFragment, renderEmbeddedMarkdownBody }}
-  resolveTagIds={(entry, sphereId) =>
-    buildOrderedTagIds(
-      entry as AnyEntry,
-      bookMetaMap as ReadonlyMap<string, BookMeta>,
-      tagMap as ReadonlyMap<string, TagEntry>,
-      { currentSphereId: sphereId },
-    )}
-  advancedTierLabel={advancedTierLabel}
-  featUrlOf={(feat) =>
-    url(getFeatUrl(feat as FeatEntry, tagMap as ReadonlyMap<string, TagEntry>))}
-  drawbackUrlOf={(drawback) => url(drawbackDetailPath(drawback as DrawbackEntry))}
-  drawbacksHref="/power/casting-traditions/#sphere-specific-drawbacks"
-  archetypesHref="/archetypes/"
-  extraEarlyBootScripts={[SPHERES_EARLY_BOOT_SCRIPT]}
+  links={{
+    drawbacksHref: "/power/casting-traditions/#sphere-specific-drawbacks",
+    archetypesHref: "/archetypes/",
+  }}
+  site={{
+    extraEarlyBootScripts: [SPHERES_EARLY_BOOT_SCRIPT],
+  }}
 >
   <SpheresHeadStyle slot="head-style" />
   <SpheresSvgSprite slot="sprite" />

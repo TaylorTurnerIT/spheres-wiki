@@ -379,20 +379,36 @@ describe("spherePageRoutes (ruleset-agnostic)", () => {
         sourceBook: "spheres-5e",
         tags: [],
       },
+      {
+        type: "drawback",
+        id: "db-explicit",
+        name: "Drawback Explicit",
+        system: "power",
+        sourceBook: "spheres-5e",
+        summary: "Explicit drawback summary.",
+        tags: [],
+      },
     ];
     const renderedDrawbacks = buildRenderedSphereDrawbacksCore({
       drawbacks,
-      drawbackContentMap: new Map([["db-1", "Comp"]]),
-      drawbackBodyMap: new Map([["db-1", "Short summary line."]]),
+      drawbackContentMap: new Map([
+        ["db-1", "Comp"],
+        ["db-explicit", "Comp2"],
+      ]),
+      drawbackBodyMap: new Map([
+        ["db-1", "Short summary line."],
+        ["db-explicit", "Fallback body sentence."],
+      ]),
       bookMetaMap: bookMap,
       tagMap,
     });
-    expect(renderedDrawbacks).toHaveLength(1);
+    expect(renderedDrawbacks).toHaveLength(2);
     expect(renderedDrawbacks[0].anchorId).toBe("drawback-db-1");
     expect(renderedDrawbacks[0].href).toBe(
       "/power/casting-traditions/drawbacks/db-1/",
     );
     expect(renderedDrawbacks[0].summary).toBe("Short summary line.");
+    expect(renderedDrawbacks[1].summary).toBe("Explicit drawback summary.");
 
     const { overview, groups } = buildSphereToc({
       overviewSub: [{ id: "blast", label: "Blast" }],
@@ -652,6 +668,7 @@ describe("TraditionBuilder parameterization & ruleset isolation", () => {
     const portableFiles = [
       "packages/spheres/src/lib/sphereMarkers.ts",
       "packages/spheres/src/lib/spherePageRoutes.ts",
+      "packages/spheres/src/lib/spherePageViewModel.ts",
       "packages/spheres/src/lib/talentPageRoutes.ts",
       "packages/spheres/src/components/SpherePageShell.astro",
       "packages/spheres/src/castingTraditions/builderCoreHelpers.ts",
