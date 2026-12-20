@@ -41,6 +41,7 @@ const classOptions = archetypeClassOptions(allRows);
     categoryPlaceholder="All classes…"
     categoryOptions={classOptions}
     tailUrl="/archetypes/data.json"
+    deferTail={true}
     searchTextUrl="/archetypes/search-text.json"
     rows={allRows}
     ssrCap={BROWSE_SSR_CAP}

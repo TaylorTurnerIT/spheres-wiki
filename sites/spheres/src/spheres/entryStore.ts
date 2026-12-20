@@ -4,6 +4,7 @@ import {
   resolveCoreEntryStore,
 } from "@spheres-wiki/core/content/entryStore";
 import type { CoreEntryStore } from "@spheres-wiki/core/contracts/entryPlugin";
+import { discoverLiveBookSlugs } from "@/spheres/liveBooks";
 import type { AnyEntry, BookMeta, TagEntry } from "@/spheres/types";
 import {
   SPHERES_KNOWN_SYSTEMS,
@@ -29,12 +30,12 @@ export async function resolveEntryStore(): Promise<SpheresEntryStore> {
     "/src/content/**/_book.yaml",
     { eager: true },
   );
-  const markdownPaths = Object.keys(import.meta.glob("/src/content/**/*.md"));
+  const collectionSlugs = discoverLiveBookSlugs();
 
   cachedStore = await resolveCoreEntryStore<BookMeta, TagEntry, any>({
     registry: SPHERES_PLUGIN_REGISTRY,
     bookMetaModules,
-    markdownPaths,
+    collectionSlugs,
     getCollection: (slug) => getCollection(slug as any),
     knownSystems: SPHERES_KNOWN_SYSTEMS,
     routableSystems: SPHERES_ROUTABLE_SYSTEMS,

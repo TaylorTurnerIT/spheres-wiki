@@ -84,8 +84,12 @@ export function serializeBrowseColumns(
   }));
 }
 
-/** The lowercase haystack behind each row's data-search attribute — shared
-    by the SSR table and the tail endpoint so both filter identically. */
+/**
+ * The lowercase haystack behind each row's search metadata — kept exported
+ * for search-text unit tests and parity verification.
+ *
+ * @public
+ */
 export function browseSearchText(
   row: Pick<
     BrowseRow,
@@ -198,13 +202,71 @@ function compactCellTooltipKeys(
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
-function optionalTailFields(row: BrowseTableRow): Record<string, unknown> {
+interface StringInterner {
+  table: string[];
+  intern(value: string | undefined): number | undefined;
+}
+
+function buildInterner(values: Iterable<string | undefined>): StringInterner {
+  const counts = new Map<string, number>();
+  for (const v of values) {
+    if (!v) continue;
+    counts.set(v, (counts.get(v) ?? 0) + 1);
+  }
+  const table = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([v]) => v);
+  const index = new Map(table.map((v, i) => [v, i]));
+  return {
+    table,
+    intern(value: string | undefined) {
+      return value ? index.get(value) : undefined;
+    },
+  };
+}
+
+interface TailInterners {
+  books: StringInterner;
+  provs: StringInterner;
+  tags: StringInterner;
+}
+
+function internTagList(
+  tagIds: readonly string[],
+  tags: StringInterner,
+): number[] {
+  const out: number[] = [];
+  for (const id of tagIds) {
+    const idx = tags.intern(id);
+    if (idx !== undefined) out.push(idx);
+  }
+  return out;
+}
+
+function optionalTailFields(
+  row: BrowseTableRow,
+  interners: TailInterners,
+): Record<string, unknown> {
+  const detail = browseRowDetail(row);
+  const extra = [row.sphereLabel, row.extraSearch]
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+  const tagIndices = internTagList(row.tags, interners.tags);
+  const displayTagIndices = row.displayTags
+    ? internTagList(row.displayTags, interners.tags)
+    : undefined;
   const entries: Array<[string, unknown]> = [
-    ["pr", compactProvenance(row.provenance)],
+    ["t", tagIndices.length > 0 ? tagIndices : undefined],
+    ["dtg", displayTagIndices],
+    ["p", detail || undefined],
+    ["m", row.summary || undefined],
+    ["b", interners.books.intern(row.sourceBookTitle)],
+    ["pr", interners.provs.intern(compactProvenance(row.provenance))],
+    ["x", extra ? extra.toLowerCase() : undefined],
     ["c", compactRecord(row.cells)],
     ["ck", compactRecord(row.cellLinks)],
     ["ct", compactCellTooltipKeys(row.cellTooltips)],
-    ["dtg", row.displayTags],
     ["syss", row.systems?.length ? row.systems : undefined],
     ["pv", row.priceValue],
     ["dt", row.detailTooltip?.key],
@@ -216,33 +278,23 @@ function optionalTailFields(row: BrowseTableRow): Record<string, unknown> {
   return out;
 }
 
-function toTailRow(
-  row: BrowseTableRow,
-  tagMap: ReadonlyMap<string, BrowseTagMeta>,
-) {
+function toTailRow(row: BrowseTableRow, interners: TailInterners) {
   return {
     n: row.name,
     u: row.href,
     sys: row.system,
-    k: row.cssKey,
-    sl: wikiSiteConfig.systems[row.system]?.shortLabel ?? row.system,
     cat: row.category,
-    cl: row.categoryLabel,
-    t: row.tags,
-    p: browseRowDetail(row),
-    m: row.summary,
-    q: browseSearchText(row, tagMap),
-    ...optionalTailFields(row),
+    ...optionalTailFields(row, interners),
   };
 }
 
 /** Labels for the tail's tags, omitting those that equal the tag id. */
 function collectTailLabels(
-  tail: ReadonlyArray<{ t: string[] }>,
+  tagIds: readonly string[],
   tagMap: ReadonlyMap<string, { label?: string }>,
 ): Record<string, string> {
   const labels: Record<string, string> = {};
-  for (const id of new Set(tail.flatMap((row) => row.t))) {
+  for (const id of tagIds) {
     const label = tagMap.get(id)?.label;
     if (label && label !== id) labels[id] = label;
   }
@@ -280,23 +332,41 @@ function collectTailTooltips(
 }
 
 /**
- * The data.json response of a catalog: the rows beyond the server-rendered cap,
- * fetched and appended by lib/browseFilterClient on idle. Keeps the catalog
- * HTML light (the fully server-rendered feat table was ~2.5MB).
+ * The compact v2 `data.json` response of a catalog: rows beyond the
+ * server-rendered cap, with `books[]`, `provs[]`, and `tags[]` interned and
+ * derivable fields (`k`, `sl`, `cl`, `q`) omitted. Reconstructed by
+ * `lib/browseFilterClient` with an identical search haystack.
  */
 export function browseTailResponse(
   rows: ReadonlyArray<BrowseTableRow>,
   tagMap: ReadonlyMap<string, BrowseTagMeta>,
 ): Response {
   const tailRows = rows.slice(BROWSE_SSR_CAP);
-  const tail = tailRows.map((row) => toTailRow(row, tagMap));
-  const labels = collectTailLabels(tail, tagMap);
+  const interners: TailInterners = {
+    books: buildInterner(tailRows.map((r) => r.sourceBookTitle)),
+    provs: buildInterner(tailRows.map((r) => compactProvenance(r.provenance))),
+    tags: buildInterner(
+      tailRows.flatMap((r) => [...r.tags, ...(r.displayTags ?? [])]),
+    ),
+  };
+  const tail = tailRows.map((row) => toTailRow(row, interners));
+  const labels = collectTailLabels(interners.tags.table, tagMap);
   const tooltips = collectTailTooltips(tailRows);
   return new Response(
     JSON.stringify({
+      v: 2,
       cap: BROWSE_SSR_CAP,
       total: rows.length,
       labels,
+      ...(interners.tags.table.length > 0
+        ? { tags: interners.tags.table }
+        : {}),
+      ...(interners.books.table.length > 0
+        ? { books: interners.books.table }
+        : {}),
+      ...(interners.provs.table.length > 0
+        ? { provs: interners.provs.table }
+        : {}),
       ...(Object.keys(tooltips).length > 0 ? { tooltips } : {}),
       tail,
     }),

@@ -1,3 +1,4 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
 /*
  * Home page Quick Reference column 4 + directory cards. Imported only by
  * src/pages/index.astro. Color comes from --clr-ns / --clr-brand and the

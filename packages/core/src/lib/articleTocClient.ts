@@ -29,6 +29,7 @@ function initToc(nav: HTMLElement) {
   let lastActiveKey = "";
   engine = createTocEngine({
     nav,
+    deferInitial: true,
     onChange(active, activeSub) {
       const key = `${active?.dataset.tocSection ?? ""}|${activeSub?.dataset.tocItem ?? ""}`;
       if (key !== lastActiveKey) {

@@ -63,8 +63,10 @@ const showBlank =
   (kind === "text" && !text);
 ---
 
-<td class:list={["browse-cell", colCls]}>
-  <span class="browse-cell-label">{col.label}</span>
+<td
+  class:list={["browse-cell", colCls]}
+  data-label={kind === "name" ? undefined : col.label}
+>
   {showNameTag && (
     <TagBadge
       tagId={row.nameTagId!}

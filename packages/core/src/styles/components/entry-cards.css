@@ -1,25 +1,5 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
 @layer components {
-  /* ── Breadcrumb ─────────────────────────────────────────── */
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    font-size: var(--fs-xs);
-    color: var(--clr-muted);
-    margin-bottom: 12px;
-  }
-  .breadcrumb a {
-    color: var(--clr-brand);
-    text-decoration: none;
-  }
-  .breadcrumb a:hover {
-    text-decoration: underline;
-  }
-  .breadcrumb-sep {
-    opacity: 0.4;
-  }
-
   /* ── Entry grid (namespace index pages) ────────────────── */
   .entry-grid {
     display: grid;
@@ -74,12 +54,6 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-  }
-
-  .page-title-icon {
-    width: clamp(44px, 6vw, 64px);
-    height: clamp(44px, 6vw, 64px);
-    flex-shrink: 0;
   }
 
   /* ── Utility: accent-left card frame ────────────────────── */
@@ -170,212 +144,271 @@
     min-width: 0;
     overflow-wrap: break-word;
   }
-  .talent-source {
-    font-family: var(--font-display);
-    font-size: var(--fs-3xs);
-    font-weight: 600;
-    color: var(--clr-muted);
-    font-style: italic;
-    white-space: normal;
-    overflow-wrap: break-word;
-    min-width: 0;
-    max-width: 100%;
+
+  /* ── Collapsible EntryCard & class-feature cards ────────── */
+  .class-feature,
+  .class-feature .entry-card-block,
+  .trait-catalog .entry-card-block {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px;
   }
-  /* The whole tag pill. Put it on one element: never nest it in a wrapper. */
-  .talent-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    vertical-align: middle;
-    font-family: var(--font-display);
-    font-size: var(--fs-3xs);
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    padding: 1px 6px;
-    border-radius: 3px;
-    --tag-clr: var(--clr-ns, var(--clr-brand));
-    background: color-mix(in srgb, var(--tag-clr) 12%, transparent);
-    color: var(--tag-clr);
-    border: 1px solid color-mix(in srgb, var(--tag-clr) 40%, transparent);
-    white-space: nowrap;
+  .entry-card--collapsible {
+    --entry-card-bg: var(--clr-bg);
+    background: var(--entry-card-bg);
+    padding: 0;
+    overflow: hidden;
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  a.talent-tag {
+  .entry-card--collapsible[data-open="false"] {
     cursor: pointer;
   }
-  a.talent-tag:hover {
-    filter: brightness(1.1);
-    text-decoration: none;
+  .entry-card--collapsible:hover {
+    border-color: color-mix(in srgb, var(--clr-active) 44%, var(--clr-border));
+    border-left-color: var(--clr-active);
   }
-  .talent-tag[data-tag="base"] {
-    --tag-clr: var(--clr-tag-tier-base);
+  .entry-card--collapsible[data-open="false"]:hover:not(:has(a:hover)) {
+    background: color-mix(in srgb, var(--clr-active) 5%, var(--entry-card-bg));
   }
-  .talent-tag[data-tag="basic"] {
-    --tag-clr: var(--clr-tag-tier-basic);
+  .entry-card--collapsible[data-open="false"]:active:not(:has(a:active)) {
+    background: color-mix(in srgb, var(--clr-active) 10%, var(--entry-card-bg));
   }
-  .talent-tag[data-tag="advanced"] {
-    --tag-clr: var(--clr-tag-tier-adv);
+  .entry-header-main {
+    display: contents;
   }
-  .talent-tag:is(
-    [data-tag="extraordinary"],
-    [data-tag="supernatural"],
-    [data-tag="spell-like"]
-  ) {
-    --tag-clr: var(--clr-tag-rules);
-  }
-  /* Visual base — unified with InfoTooltip.astro */
-  .tag-tooltip {
-    width: max-content;
-    max-width: min(300px, calc(100vw - 24px));
-    background: var(--clr-surface);
-    border: 1px solid var(--clr-border);
-    border-radius: 10px;
-    box-shadow: var(--shadow-floating);
-    padding: 8px 12px;
-    color: var(--clr-text);
-    font-family: var(--font-body);
-    font-size: var(--fs-2xs);
-    font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: normal;
-    text-transform: none;
-    text-align: left;
-    white-space: normal;
-    flex-direction: column;
-    gap: 4px;
-    overflow: visible;
-  }
-  /* Portal tooltip — Popover API places this in the top layer, above all z-index */
-  #global-tag-tooltip {
-    position: fixed;
-    inset: auto; /* override UA popover default (inset: 0) */
-    margin: 0; /* override UA popover default (margin: auto) */
-    overflow: visible; /* override UA popover overflow: auto so caret is unclipped */
-    display: none;
-    pointer-events: none;
-    opacity: 0;
-    transform: translateY(4px) scale(0.95);
-    transform-origin: var(--tt-arrow-x, 50%) 100%;
-    transition:
-      opacity 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-      transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    z-index: var(
-      --z-tooltip
-    ); /* fallback for browsers without popover support */
-  }
-  #global-tag-tooltip[data-placement="bottom"] {
-    transform: translateY(-4px) scale(0.95);
-    transform-origin: var(--tt-arrow-x, 50%) 0%;
-  }
-  #global-tag-tooltip:popover-open {
+  .entry-card--collapsible > .entry-card-summary {
+    position: relative;
+    isolation: isolate;
     display: flex;
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
-  }
-  /* Fallback for browsers without popover API (kept separate so unknown :popover-open does not invalidate .is-visible) */
-  #global-tag-tooltip.is-visible {
-    display: flex;
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
-  }
-  /* Spring scale + lift on open (requires @starting-style — Chrome 117+, Firefox 129+, Safari 17.5+) */
-  @starting-style {
-    #global-tag-tooltip:popover-open {
-      opacity: 0;
-      transform: translateY(4px) scale(0.95);
-    }
-    #global-tag-tooltip[data-placement="bottom"]:popover-open {
-      opacity: 0;
-      transform: translateY(-4px) scale(0.95);
-    }
-  }
-  /* Crisp 7px/6px border+fill caret pointing at the trigger center */
-  #global-tag-tooltip::before,
-  #global-tag-tooltip::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: var(--tt-arrow-x, 50%);
-    transform: translateX(-50%);
-    border-style: solid;
-    pointer-events: none;
-  }
-  #global-tag-tooltip::before {
-    border-width: 7px;
-    border-color: var(--clr-border) transparent transparent transparent;
-    z-index: 1;
-  }
-  #global-tag-tooltip::after {
-    border-width: 6px;
-    border-color: var(--clr-surface) transparent transparent transparent;
-    z-index: 2;
-  }
-  #global-tag-tooltip[data-placement="bottom"]::before,
-  #global-tag-tooltip[data-placement="bottom"]::after {
-    top: auto;
-    bottom: 100%;
-  }
-  #global-tag-tooltip[data-placement="bottom"]::before {
-    border-color: transparent transparent var(--clr-border) transparent;
-  }
-  #global-tag-tooltip[data-placement="bottom"]::after {
-    border-color: transparent transparent var(--clr-surface) transparent;
-  }
-  .tag-tooltip-name {
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--clr-text);
-    margin: 0;
-  }
-  .tag-tooltip-desc {
-    font-size: var(--fs-2xs);
-    color: var(--clr-text);
-    line-height: 1.4;
-    white-space: pre-line;
-    font-variant-numeric: tabular-nums;
-    margin: 0;
-  }
-  .tag-tooltip-source {
-    font-size: var(--fs-3xs);
-    color: var(--clr-muted);
-    font-style: italic;
-    margin: 0;
-  }
-  .browse-detail-wrap {
-    display: inline-flex;
+    flex-direction: row;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-bottom: 0;
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid transparent;
+    user-select: none;
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .browse-detail-tip {
+  .entry-card--collapsible:has(> .entry-card-preview) > .entry-card-summary,
+  .entry-card--collapsible[data-open="true"] > .entry-card-summary {
+    border-bottom-color: var(--clr-border);
+  }
+  .entry-card-toggle {
+    appearance: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: transparent;
-    color: var(--clr-muted);
-    cursor: help;
-    border-radius: 50%;
-    line-height: 1;
     flex-shrink: 0;
-    transition: color 0.15s ease;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--clr-muted);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .browse-detail-tip:hover,
-  .browse-detail-tip:focus-visible {
+  .entry-card-toggle:hover {
     color: var(--clr-active);
   }
-  .browse-detail-tip:focus-visible {
-    outline: 2px solid var(--clr-active);
-    outline-offset: 2px;
+  .entry-card-toggle:active {
+    color: var(--clr-active);
+    opacity: 0.78;
   }
-  .browse-detail-tip svg {
-    width: 14px;
-    height: 14px;
+  .entry-card-toggle > .entry-chevron {
+    position: relative;
+    z-index: 1;
+  }
+  .entry-card-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: transparent;
+    transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card-toggle:focus-visible {
+    outline: none;
+  }
+  .entry-card-toggle:focus-visible::after {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: -2px;
+  }
+  .entry-card--collapsible[data-open="true"] .entry-card-toggle:hover::after {
+    background: color-mix(in srgb, var(--clr-active) 5%, transparent);
+  }
+  .entry-card--collapsible[data-open="true"] .entry-card-toggle:active::after {
+    background: color-mix(in srgb, var(--clr-active) 10%, transparent);
+  }
+  .entry-card--collapsible .entry-header-main {
+    flex: 1 1 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+  }
+  .entry-card--collapsible .talent-header-top {
+    display: contents;
+  }
+  .entry-card--collapsible .talent-name {
+    font-size: calc(
+      clamp(1.0625rem, 1.02rem + 0.25vw, 1.1875rem) *
+      var(--content-scale)
+    );
+    line-height: 1.25;
+  }
+  .entry-card--collapsible a.talent-name {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    padding: 2px 6px;
+    margin: -2px -6px;
+    border-radius: var(--radius-sm);
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      text-decoration-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card--collapsible a.talent-name:hover,
+  .entry-card--collapsible a.talent-name:focus-visible {
+    background: color-mix(in srgb, var(--clr-active) 14%, transparent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--clr-active);
+  }
+  .entry-card--collapsible a.talent-name:active {
+    background: color-mix(in srgb, var(--clr-active) 22%, transparent);
+  }
+  .entry-card--collapsible a.talent-name:focus-visible {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: 1px;
+  }
+  .entry-card--collapsible .talent-header-bottom {
+    align-items: center;
+    margin-top: 0;
+  }
+  .entry-card--collapsible .talent-header-bottom .talent-tag {
+    position: relative;
+    z-index: 2;
+  }
+  .entry-card--collapsible .talent-source {
+    flex: 0 1 auto;
+    max-width: 36%;
+    text-align: right;
+    line-height: 1.3;
+    pointer-events: none;
+  }
+  .entry-card--collapsible .entry-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--clr-muted);
+    flex-shrink: 0;
+    pointer-events: none;
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card--collapsible .entry-chevron::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-1.5px) rotate(45deg);
+  }
+  .entry-card--collapsible[data-open="true"] .entry-chevron::before {
+    transform: translateY(1.5px) rotate(-135deg);
+  }
+  .entry-card--collapsible[data-open="false"]:hover:not(:has(a:hover))
+    .entry-chevron {
+    color: var(--clr-active);
+    transform: translateY(1.5px);
+  }
+  .entry-card--collapsible[data-open="false"]:active:not(:has(a:active))
+    .entry-chevron {
+    transform: translateY(2.5px);
+  }
+  .entry-card--collapsible[data-open="true"]
+    > .entry-card-summary:has(.entry-card-toggle:hover)
+    .entry-chevron {
+    color: var(--clr-active);
+  }
+  /* One-line preview of a closed card; rendered below the fixed-height header
+     so opening and closing never resizes .entry-card-summary. Uses margin
+     instead of bottom padding so -webkit-line-clamp cannot bleed into padding. */
+  .entry-card-preview {
+    margin: var(--sp-2) var(--sp-4) var(--sp-3);
+    padding: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--clr-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .entry-card-preview mark {
+    background: color-mix(in srgb, var(--clr-active) 20%, transparent);
+    color: var(--clr-text);
+    font-weight: 600;
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+  .entry-card--collapsible[data-open="true"] > .entry-card-preview {
+    display: none;
+  }
+  .entry-card-body {
+    display: contents;
+  }
+  .entry-card--collapsible > .entry-card-body:not([hidden]) {
     display: block;
+    padding: var(--sp-4) var(--sp-5);
+    content-visibility: visible;
+  }
+  .entry-card--collapsible > .entry-card-body[hidden] {
+    display: none;
+  }
+  @supports (content-visibility: hidden) {
+    .entry-card--collapsible > .entry-card-body[hidden="until-found"] {
+      display: block;
+      padding: 0;
+      content-visibility: hidden;
+    }
+  }
+  .entry-card--collapsible .entry-description {
+    margin-bottom: 0;
+  }
+  @keyframes sphere-target-highlight {
+    0% {
+      box-shadow: 0 0 0 2px var(--clr-active);
+      background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-bg));
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  .entry-card-block.is-hash-target {
+    animation: sphere-target-highlight 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (max-width: 768px) {
+    .entry-grid {
+      grid-template-columns: 1fr;
+    }
   }
 }

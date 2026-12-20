@@ -6,6 +6,7 @@
  * source book). Site layers wrap this to inject shell chrome, prerequisites
  * rendering, and edition switchers.
  */
+import "../styles/components/toc.css";
 import Breadcrumb from "./Breadcrumb.astro";
 import DetailSummaryCard, {
   type DetailMetaValue,
@@ -126,6 +127,16 @@ const hasRail =
   Astro.slots.has("rail-before") ||
   Astro.slots.has("rail-after");
 const pageDescription = summary || extractEntrySummary(body) || undefined;
+const hasNoteCallout = Boolean(
+  bodyHtml?.includes('href="#ui-feather"') ||
+    bodyHtml?.includes('href="#ui-bookmarklet"') ||
+    (body && /\b(?:author(?:['’]?s|s['’]?)?|wiki)\s+note\b/i.test(body)),
+);
+const coreSpriteVariant = hasNoteCallout
+  ? "full"
+  : hasSourceBook
+    ? "cart"
+    : "minimal";
 ---
 
 <WikiPage
@@ -134,6 +145,7 @@ const pageDescription = summary || extractEntrySummary(body) || undefined;
   activeNamespace={system}
   pagefindIgnore={pagefindIgnore}
   extraEarlyBootScripts={extraEarlyBootScripts}
+  coreSprite={coreSpriteVariant}
 >
   <slot name="head" slot="head" />
   <slot name="head-style" slot="head-style" />
@@ -226,6 +238,7 @@ const pageDescription = summary || extractEntrySummary(body) || undefined;
 </WikiPage>
 
 <style>
+  @layer reset, tokens, base, prose, layout, components, utilities, overrides;
   @layer components {
   .content-columns--single {
     grid-template-columns: minmax(0, 1fr);

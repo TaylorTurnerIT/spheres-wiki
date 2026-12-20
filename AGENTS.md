@@ -40,6 +40,9 @@ bun run preview        # serve the production build locally
 bun run validate       # content validation only (scripts/validate.mjs)
 bun run fallow         # run comprehensive codebase audit (dead code, health, duplication)
 bun run fallow-audit   # build-blocking Fallow audit: zero new dead-code/complexity/duplication findings
+bun run check:perf-stats   # static dist/ payload distribution & budget gate (perf-budgets.json, V99)
+bun run check:perf-browser # live Chrome deterministic invariant & CI timing gate (perf-budgets.json, V99)
+bun run perf:audit         # full static + browser statistical audit writing JSON/Markdown under test-results/
 bun run test           # unit tests (Vitest)
 bunx astro check       # Astro/Volar type check; must report 0 errors, 0 warnings, 0 hints
 ```
@@ -169,6 +172,9 @@ Adding content:
 | `scripts/check-identity-collisions.mjs` | build-blocking scoped identity/collision policy check and report generator |
 | `scripts/check-content-routes.mjs` | post-build assertion that public content entries have generated detail routes |
 | `scripts/check-performance.mjs` | post-build HTML budgets for the largest route classes |
+| `perf-budgets.json` | calibrated static payload and live browser performance/invariant budgets (V99) |
+| `scripts/check-perf-stats.mjs` | deterministic R-7 static `dist/` HTML/JS/CSS/boilerplate/JSON distribution gate (`bun run check:perf-stats`) |
+| `scripts/check-perf-browser.mjs` | live Chrome cold-load, View Transition, and interactive telemetry + invariant gate (`bun run check:perf-browser`, `bun run perf:audit`) |
 | `scripts/class-parser.mjs` | Parses Wikidot class source → class/feature/trait `.md` files |
 | `scripts/generate-bestial-traits.mjs` | Parses Shifter Bestial Trait Wikidot source → trait `.md` files |
 
@@ -194,7 +200,7 @@ Adding content:
 - **Recent Changes changelog**: Whenever user-facing features or content are added, add a concise entry at the top of `src/data/changelog.ts` (powers `/recent-changes/`, `/rss.xml`, and `LATEST_ANNOUNCEMENT` via `CHANGELOG_ENTRIES[0]`). Summarize notable user-facing additions rather than mirroring the full git log, keep `YYYY-MM-DD` dates non-increasing and titles unique, and verify all internal `links` routes.
 - **No custom SVGs from agents (SPEC V96, guard-enforced)**: Never hand-author new inline `<svg>` shapes, `data:image/svg+xml` URIs, or standalone `.svg` files. New UI and editorial icons must come verbatim from an established licensed icon library (prefer [Game-icons.net](https://game-icons.net) CC BY 3.0), be added as a `<symbol>` in `CoreSvgSprite.astro`, be attributed in `sites/spheres/src/content/__built-in__/articles/legal.md`, and be referenced via `<svg><use href="#..."/></svg>`.
 - **No AI-generated artwork (SPEC V97)**: Never run `image-generator` / `generate_image` or commit AI-generated images to site assets (`packages/*/src/assets/`, `sites/*/src/assets/`, `sites/*/public/`). Sphere medallions, hero art, class portraits, covers, and other visual assets must come exclusively from verified publisher originals, human-made or commissioned artwork, or established licensed icon libraries with attribution in `sites/spheres/src/content/__built-in__/articles/legal.md`.
-- **Visual verification & response reporting**: When making visual UI or styling modifications, verify changes visually using headless browser screenshots (e.g. `chromium --headless ...` or equivalent) and embed the rendered screenshots (`![caption](/absolute/path.png)`) directly in the response to the user so visual changes are immediately inspectable.
+- **Mandatory pixel-shift analysis & visual verification (V98)**: Every change affecting UI, layout, CSS, artwork/images, or page rendering **MUST** run deterministic pixel-shift analysis via `bun run check:visual-diff` against a pre-change baseline (`--capture <baseline-dir>` before edits, then `--baseline <baseline-dir>` after rebuild — or `--base-dist <base-dist> --dist dist`). The gate fails on any non-zero pixel shift (`--max-diff-pct 0`) unless every shifted route is explicitly validated as intentional (`--intentional "<reason>"`, optionally scoped via `--intentional-routes`). Report exact pixel diff counts and percentages, confirm that every shift is intentional, and embed rendered screenshots (plus diff images when shifts occur) directly in the response to the user so visual changes are immediately inspectable.
 
 ## Shared idioms — reuse, never reimplement
 

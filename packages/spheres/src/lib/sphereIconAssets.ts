@@ -29,17 +29,25 @@ export const vectorSphereIcons = Array.from(
   (match) => match[1],
 );
 
-// The largest sphere badge is 90 CSS pixels. Resolve its 2x images once per
-// build, rather than repeating every transform for every rendered page.
+// Resolve 2x images once per build: 180px for 90px SphereBadges and 64px for
+// 22-32px RefCard, Dual-Sphere, and quick-search icons.
 export const sphereIcons = Object.fromEntries(
   await Promise.all(
     Object.entries(originals).map(async ([path, src]) => {
-      const image = await getImage({
-        src,
-        width: Math.min(180, src.width),
-        format: "webp",
-        quality: 80,
-      });
+      const [image, smImage] = await Promise.all([
+        getImage({
+          src,
+          width: Math.min(180, src.width),
+          format: "webp",
+          quality: 80,
+        }),
+        getImage({
+          src,
+          width: Math.min(64, src.width),
+          format: "webp",
+          quality: 80,
+        }),
+      ]);
       const name = path
         .slice(path.lastIndexOf("/") + 1)
         .replace(/\.[^.]+$/, "")
@@ -50,6 +58,11 @@ export const sphereIcons = Object.fromEntries(
           src: image.src,
           width: image.attributes.width,
           height: image.attributes.height,
+          sm: {
+            src: smImage.src,
+            width: smImage.attributes.width,
+            height: smImage.attributes.height,
+          },
           inset: !fullBleedArtwork.has(name),
         },
       ];

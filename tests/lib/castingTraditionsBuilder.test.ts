@@ -149,6 +149,9 @@ describe("serializeDrawback / serializeBoon / serializeTradition", () => {
     expect(clientSingle.provenance).toBe(
       "pub:drop-dead-studios edition:original",
     );
+    expect(clientSingle.snippet).toBe("Original body");
+    expect(clientSingle.bodyHtml).toBeUndefined();
+    expect(clientSingle.bodyPlain).toBeUndefined();
     expect(clientDual.spheres).toEqual(["alteration", "technomancy"]);
 
     const grouped = groupBySphere([clientSingle, clientDual]);
@@ -939,5 +942,26 @@ describe("Casting Tradition Builder XSS sanitization & accessibility contracts",
     expect(componentSrc).not.toMatch(
       /<label class="builder-check-item"[\s\S]*?<a href="#/,
     );
+  });
+
+  it("lazy-loads shareLink and export modules on demand instead of statically bundling them on cold load", () => {
+    const clientSrc = fs.readFileSync(
+      path.resolve(
+        "packages/spheres/src/castingTraditions/traditionBuilderClient.ts",
+      ),
+      "utf8",
+    );
+    expect(clientSrc).not.toMatch(
+      /^import\s+\{[^}]*\}\s+from\s+["']\.\/shareLink["'];/m,
+    );
+    expect(clientSrc).not.toMatch(
+      /^import\s+\{[^}]*\}\s+from\s+["']\.\/export["'];/m,
+    );
+    expect(clientSrc).toContain(
+      'import type { SharedTraditionPayload } from "./shareLink";',
+    );
+    expect(clientSrc).toContain('import("./shareLink")');
+    expect(clientSrc).toContain('import("./export")');
+    expect(clientSrc).toContain("hasShareTokenInLocation");
   });
 });

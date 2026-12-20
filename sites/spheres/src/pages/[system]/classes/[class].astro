@@ -2,87 +2,27 @@
 import { render } from "astro:content";
 import { url } from "@spheres-wiki/core/lib/url";
 import ClassDetailContent from "@spheres-wiki/pf1e/components/ClassDetailContent.astro";
+import { archetypeFeaturesEndpointPath } from "@spheres-wiki/pf1e/lib/archetypeSwapFeatures";
 import {
-  buildPf1eClassStaticPaths,
   type Pf1eClassPageProps,
   preparePf1eClassRenderData,
 } from "@spheres-wiki/pf1e/lib/classPageRoutes";
 import { spheresClassProgressionProvider } from "@/spheres/classProgressionProvider";
 import EditionSwitcher from "@/spheres/components/EditionSwitcher.astro";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
-import { resolveEntryStore } from "@/spheres/entryStore";
 import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import { getArticleHref } from "@/spheres/lib/articleRoutes";
+import { buildSpheresClassStaticPaths } from "@/spheres/lib/classStaticPaths";
+import type { EditionInfo } from "@/spheres/lib/editionCounterparts";
 import {
-  ARCHETYPE_PAIRING,
-  buildEditionInfo,
-  CLASS_PAIRING,
-  CLASS_TRAIT_PAIRING,
-  type EditionInfo,
-  editionCacheKey,
-  getEditionInfo,
-  supersededByPolishedChecker,
-  supersededKeysByPolished,
-} from "@/spheres/lib/editionCounterparts";
-import { renderEmbeddedMarkdownBody, renderMarkdownFragment } from "@/spheres/lib/renderBody";
-import type {
-  ArchetypeEntry,
-  ArchetypeFeatureEntry,
-  ArticleEntry,
-  ClassEntry,
-  ClassFeatureEntry,
-  ClassTraitEntry,
-} from "@/spheres/types";
+  renderEmbeddedMarkdownBody,
+  renderMarkdownFragment,
+} from "@/spheres/lib/renderBody";
 
 type Props = Pf1eClassPageProps<EditionInfo>;
 
 export async function getStaticPaths() {
-  const store = await resolveEntryStore();
-
-  return buildPf1eClassStaticPaths<EditionInfo>({
-    classMap: store.of<ClassEntry>("class"),
-    classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
-    classTraitMap: store.of<ClassTraitEntry>("class-trait"),
-    archetypeMap: store.of<ArchetypeEntry>("archetype"),
-    archetypeFeatureMap: store.of<ArchetypeFeatureEntry>("archetype-feature"),
-    articleMap: store.of<ArticleEntry>("article"),
-    bookMetaMap: store.books,
-    tagMap: store.tags,
-    entryPatchSourceBooks: store.entryPatchSourceBooks,
-    allCollEntries: store.rawEntries,
-    entryPolicy: spheresEntryPolicy,
-    editionHooks: {
-      buildClassEdition(classes, bookMetaMap) {
-        const editions = buildEditionInfo(
-          classes as Iterable<ClassEntry>,
-          bookMetaMap as any,
-          CLASS_PAIRING,
-        );
-        const isSuperseded = supersededByPolishedChecker(
-          classes as Iterable<ClassEntry>,
-          bookMetaMap as any,
-        );
-        return {
-          getEdition: (cls) => getEditionInfo(editions, cls),
-          isSuperseded: (cls) => isSuperseded(cls as ClassEntry),
-        };
-      },
-      getSupersededTraitIds: (traits, bookMetaMap) =>
-        supersededKeysByPolished(
-          traits as readonly ClassTraitEntry[],
-          bookMetaMap as any,
-          CLASS_TRAIT_PAIRING.scopeOf,
-        ),
-      getSupersededArchetypeIds: (archetypes, bookMetaMap) =>
-        supersededKeysByPolished(
-          archetypes as readonly ArchetypeEntry[],
-          bookMetaMap as any,
-          ARCHETYPE_PAIRING.scopeOf,
-        ),
-      cacheKey: (collEntry, edition) =>
-        editionCacheKey(collEntry, edition?.counterparts),
-    },
-  });
+  return buildSpheresClassStaticPaths();
 }
 
 const { system } = Astro.params;
@@ -112,6 +52,11 @@ const renderData = await preparePf1eClassRenderData(
     urlFn: url,
   },
 );
+
+const archetypeFeaturesSrc =
+  archetypeFeatures.length > 0
+    ? url(archetypeFeaturesEndpointPath(system!, cls.id))
+    : undefined;
 ---
 
 <WikiPage
@@ -128,6 +73,7 @@ const renderData = await preparePf1eClassRenderData(
     tagMap={tagMap}
     archetypeFeatures={archetypeFeatures}
     archetypeFeatureCollEntries={archetypeFeatureCollEntries}
+    archetypeFeaturesSrc={archetypeFeaturesSrc}
     supersededTraitIds={superseded.traits}
     favoredClassBonuses={favoredClassBonuses}
     renderMarkdown={renderMarkdownFragment}

@@ -1,7 +1,7 @@
 // DOM-free Theme Builder state and operations. Imported by /preferences/ only:
 // it pulls in the color-math engine.
 
-import { wikiThemeConfig } from "virtual:wiki-config/theme";
+import { wikiThemeConfig, wikiThemeRecipes } from "virtual:wiki-config/theme";
 import { parseHex, rgbToOklch } from "../lib/colorMath";
 import { DEFAULT_TIER_MIXES } from "./colorPareto";
 import {
@@ -109,7 +109,7 @@ export function draftFromPreset(
   const preset =
     wikiThemeConfig.themeById[id] ??
     wikiThemeConfig.themeById[wikiThemeConfig.defaultLightTheme];
-  const recipe = wikiThemeConfig.themeRecipes?.find(
+  const recipe = (wikiThemeRecipes ?? wikiThemeConfig.themeRecipes)?.find(
     (item) => item.id === preset.id,
   );
   return {

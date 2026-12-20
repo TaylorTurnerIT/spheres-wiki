@@ -1,0 +1,48 @@
+/* Static edition/visibility rules (formerly inline in SpheresHeadStyle.astro).
+   Kept unlayered with >= (0,3,0) specificity so display:none overrides every
+   layered rule and scoped component rule without needing !important. */
+/* Edition tokens: polished (default) ⊃ ultimate; original is isolated.
+   superseded:polished hides an Ultimate entry once its Polished rework
+   shows, unless the rework publisher is hidden (data-drs-hidden). */
+:root[data-power-edition="ultimate"] [data-pref-provenance~="edition:polished"],
+:root[data-power-edition="ultimate"] [data-provenance~="edition:polished"],
+:root[data-power-edition="ultimate"] [data-pref-provenance~="edition:original"],
+:root[data-power-edition="ultimate"] [data-provenance~="edition:original"],
+:root[data-power-edition="ultimate"] [data-pref-provenance~="original"],
+:root[data-power-edition="ultimate"] [data-provenance~="original"],
+:root[data-power-edition="original"] [data-pref-provenance~="edition:polished"],
+:root[data-power-edition="original"] [data-provenance~="edition:polished"],
+:root[data-power-edition="original"] [data-pref-provenance~="edition:ultimate"],
+:root[data-power-edition="original"] [data-provenance~="edition:ultimate"],
+:root:not([data-power-edition="ultimate"]):not([data-power-edition="original"])
+  [data-pref-provenance~="edition:original"],
+:root:not([data-power-edition="ultimate"]):not([data-power-edition="original"])
+  [data-provenance~="edition:original"],
+:root:not([data-power-edition="ultimate"]):not([data-power-edition="original"])
+  [data-pref-provenance~="original"],
+:root:not([data-power-edition="ultimate"]):not([data-power-edition="original"])
+  [data-provenance~="original"],
+:root:not([data-power-edition="ultimate"]):not(
+    [data-power-edition="original"]
+  ):not([data-drs-hidden="true"])
+  [data-pref-provenance~="superseded:polished"],
+:root:not([data-power-edition="ultimate"]):not(
+    [data-power-edition="original"]
+  ):not([data-drs-hidden="true"])
+  [data-provenance~="superseded:polished"] {
+  display: none;
+}
+:root:not([data-unverified-imports="on"]) [data-unverified-imports-nav] {
+  display: none;
+}
+:root[data-sphere-card-view="compact"]
+  .sphere-catalog:not([data-sphere-ready="true"])
+  .entry-card--collapsible
+  > .entry-card-body,
+:root[data-sphere-card-view="compact"]
+  .sphere-page:not([data-sphere-ready="true"])
+  .sphere-overview
+  .entry-card--collapsible
+  > .entry-card-body {
+  display: none;
+}

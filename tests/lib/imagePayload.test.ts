@@ -50,7 +50,7 @@ describe("V91 sphere image payload", () => {
     }
   });
 
-  it("rejects live SVG raster fetches and unreserved or eager list images", () => {
+  it("rejects live SVG raster fetches, unreserved dimensions, eager async decode, and oversized ref-card icons", () => {
     const dir = buildFixture();
     expect(() =>
       measureSphereImages(
@@ -70,9 +70,33 @@ describe("V91 sphere image payload", () => {
         ),
       ).toThrow();
     }
+    expect(() =>
+      measureSphereImages(
+        '<h1><img data-sphere-image src="/_astro/icon.webp" width="180" height="180" loading="eager" decoding="async"></h1>',
+        dir,
+      ),
+    ).toThrow('decoding="async"');
+    expect(() =>
+      measureSphereImages(
+        '<div class="sphere-cols"><img data-sphere-image src="/_astro/icon.webp" width="180" height="180" loading="eager" decoding="sync"></div>',
+        dir,
+      ),
+    ).toThrow("<= 64px");
     expect(
       measureSphereImages(
-        '<h1><img data-sphere-image src="/_astro/icon.webp" width="180" height="180" loading="eager"></h1>',
+        '<h1><img data-sphere-image src="/_astro/icon.webp" width="180" height="180" loading="eager" decoding="sync"></h1>',
+        dir,
+      ).count,
+    ).toBe(1);
+    expect(
+      measureSphereImages(
+        '<div class="sphere-badge-grid"><img data-sphere-image src="/_astro/icon.webp" width="180" height="180" loading="eager" decoding="sync"></div>',
+        dir,
+      ).count,
+    ).toBe(1);
+    expect(
+      measureSphereImages(
+        '<div class="sphere-cols"><img data-sphere-image src="/_astro/icon.webp" width="64" height="64" loading="eager" decoding="sync"></div>',
         dir,
       ).count,
     ).toBe(1);

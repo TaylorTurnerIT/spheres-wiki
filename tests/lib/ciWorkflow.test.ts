@@ -89,6 +89,9 @@ describe("CI build contract (deploy.yml + reusable verify-wiki.yml)", () => {
     const selectIndex = steps.findIndex((step) => step.env?.INSTALLED_CHROME);
     const smokeIndex = steps.findIndex((step) => step.id === "browser-smoke");
     const fuzzIndex = steps.findIndex((step) => step.id === "ux-fuzz");
+    const perfBrowserIndex = steps.findIndex(
+      (step) => step.id === "perf-browser",
+    );
     const lighthouseIndex = steps.findIndex((step) => step.id === "lighthouse");
 
     expect(resolveIndex).toBeGreaterThanOrEqual(0);
@@ -111,18 +114,26 @@ describe("CI build contract (deploy.yml + reusable verify-wiki.yml)", () => {
     );
     expect(smokeIndex).toBeGreaterThan(selectIndex);
     expect(fuzzIndex).toBeGreaterThan(smokeIndex);
-    expect(lighthouseIndex).toBeGreaterThan(fuzzIndex);
+    expect(perfBrowserIndex).toBeGreaterThan(fuzzIndex);
+    expect(lighthouseIndex).toBeGreaterThan(perfBrowserIndex);
     expect(steps[smokeIndex].shell).toBe("bash");
     expect(steps[smokeIndex].run).toContain(
       "bun run test:browser 2>&1 | tee test-results/view-transition/browser.log",
     );
     expect(steps[fuzzIndex].run).toContain("bun run test:ux-fuzz");
+    expect(steps[perfBrowserIndex].run).toContain(
+      "scripts/check-perf-browser.mjs --mode ci",
+    );
     const reports = steps.find((step) =>
       usesAction(step, "actions/upload-artifact"),
     );
     expect(reports?.if).toBe("always()");
     expect(reports?.with.path).toContain("test-results/view-transition/");
     expect(reports?.with.path).toContain("test-results/ux-fuzz-report.json");
+    expect(reports?.with.path).toContain("test-results/perf-static.json");
+    expect(reports?.with.path).toContain("test-results/perf-static.md");
+    expect(reports?.with.path).toContain("test-results/perf-browser.json");
+    expect(reports?.with.path).toContain("test-results/perf-browser.md");
     expect(reports?.with.path).toContain(".lighthouseci/");
     expect(reports?.with["include-hidden-files"]).toBe(true);
   });
@@ -180,7 +191,14 @@ describe("CI build contract (deploy.yml + reusable verify-wiki.yml)", () => {
     expect(
       steps.filter((step) => step.run === "bun run build:site"),
     ).toHaveLength(1);
-    const required = ["static-build", "browser-smoke", "ux-fuzz", "lighthouse"];
+    const required = [
+      "static-build",
+      "perf-stats",
+      "browser-smoke",
+      "ux-fuzz",
+      "perf-browser",
+      "lighthouse",
+    ];
     let previous = -1;
     for (const id of required) {
       const index = steps.findIndex((step) => step.id === id);
@@ -211,8 +229,10 @@ describe("CI build contract (deploy.yml + reusable verify-wiki.yml)", () => {
     expect(upload?.if.replace(/\s+/g, " ").trim()).toBe(
       "success() && inputs.upload_pages && " +
         "steps.static-build.outcome == 'success' && " +
+        "steps.perf-stats.outcome == 'success' && " +
         "steps.browser-smoke.outcome == 'success' && " +
         "steps.ux-fuzz.outcome == 'success' && " +
+        "steps.perf-browser.outcome == 'success' && " +
         "steps.lighthouse.outcome == 'success'",
     );
     expect(deployWorkflow.jobs.deploy.needs).toEqual(["changes", "verify"]);

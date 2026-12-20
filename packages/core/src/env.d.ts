@@ -6,6 +6,9 @@ declare module "virtual:wiki-config/site" {
 
 declare module "virtual:wiki-config/theme" {
   export const wikiThemeConfig: import("./contracts/wikiConfig").WikiThemeConfig;
+  export const wikiThemeRecipes:
+    | readonly import("./contracts/wikiConfig").WikiThemeRecipe[]
+    | undefined;
 }
 
 declare module "virtual:wiki-config/covers" {

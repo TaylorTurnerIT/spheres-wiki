@@ -1,9 +1,47 @@
 import { SYSTEMS } from "../../sites/spheres/src/config/site.ts";
 import { measureSphereImages } from "./image-payload.mjs";
+import { measureJsPayload } from "./js-payload.mjs";
 
 const PLAYER_SYSTEMS = new Set(Object.keys(SYSTEMS));
+const NON_SPHERE_SUBDIRS = new Set([
+  "articles",
+  "casting-traditions",
+  "classes",
+  "feats",
+  "magic-items",
+]);
+
+function isEntryDetailRoute(file) {
+  const parts = file.split("/");
+  if (!PLAYER_SYSTEMS.has(parts[0]) || parts.at(-1) !== "index.html") {
+    return false;
+  }
+  if (parts.length === 4 && !NON_SPHERE_SUBDIRS.has(parts[1])) {
+    return true;
+  }
+  return (
+    parts.length === 5 && (parts[1] === "feats" || parts[1] === "magic-items")
+  );
+}
 
 const SPHERES_HTML_BUDGETS = [
+  {
+    label: "home",
+    max: 210_000,
+    matches: (file) => file === "index.html",
+  },
+  {
+    label: "system landing",
+    max: 190_000,
+    matches: (file) => {
+      const parts = file.split("/");
+      return (
+        parts.length === 2 &&
+        PLAYER_SYSTEMS.has(parts[0]) &&
+        parts[1] === "index.html"
+      );
+    },
+  },
   {
     label: "search",
     max: 400_000,
@@ -73,6 +111,13 @@ const SPHERES_HTML_BUDGETS = [
       );
     },
   },
+  {
+    label: "entry detail",
+    max: 80_000,
+    maxMedian: 48_000,
+    summaryOnly: true,
+    matches: isEntryDetailRoute,
+  },
 ];
 
 const SPHERES_JSON_BUDGETS = [
@@ -83,12 +128,12 @@ const SPHERES_JSON_BUDGETS = [
   },
   {
     label: "quick-search manifest JSON",
-    max: 450_000,
+    max: 90_000,
     matches: (file) => file === "search/quick-manifest.json",
   },
   {
     label: "feats tail JSON",
-    max: 1_200_000,
+    max: 700_000,
     matches: (file) => file === "feats/data.json",
   },
   {
@@ -98,7 +143,7 @@ const SPHERES_JSON_BUDGETS = [
   },
   {
     label: "magic-items tail JSON",
-    max: 900_000,
+    max: 500_000,
     matches: (file) => file === "magic-items/data.json",
   },
   {
@@ -108,7 +153,7 @@ const SPHERES_JSON_BUDGETS = [
   },
   {
     label: "archetypes tail JSON",
-    max: 300_000,
+    max: 200_000,
     matches: (file) => file === "archetypes/data.json",
   },
   {
@@ -118,7 +163,7 @@ const SPHERES_JSON_BUDGETS = [
   },
   {
     label: "casting builder JSON",
-    max: 850_000,
+    max: 320_000,
     matches: (file) => file === "power/casting-traditions/builder-data.json",
   },
   {
@@ -159,8 +204,25 @@ export function createSpheresPerformanceConfig() {
       label: "Sphere artwork",
       measure: measureSphereImages,
       maxCount: 80,
-      maxTotalBytes: 700_000,
-      maxPerImageBytes: 20_000,
+      maxTotalBytes: 320_000,
+      maxPerImageBytes: 16_000,
+    },
+    resolveJsRoutes: (files) => {
+      const firstDetail = files.find(isEntryDetailRoute);
+      const firstSystem = [...PLAYER_SYSTEMS]
+        .map((system) => `${system}/index.html`)
+        .find((route) => files.includes(route));
+      return new Set([
+        "index.html",
+        ...(firstSystem ? [firstSystem] : []),
+        ...(firstDetail ? [firstDetail] : []),
+      ]);
+    },
+    jsBudget: {
+      label: "Cold-load JS",
+      measure: measureJsPayload,
+      maxTotalBytes: 85_000,
+      maxModuleCount: 22,
     },
   };
 }

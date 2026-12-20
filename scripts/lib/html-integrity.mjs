@@ -5,7 +5,10 @@ const ID_ATTR_RE = /(?<![a-zA-Z0-9_-])id="([^"]+)"/g;
 const TABLE_RE = /<table\b[^>]*>[\s\S]*?<\/table>/g;
 const ROW_RE = /<tr\b[^>]*>([\s\S]*?)<\/tr>/g;
 const CELL_RE = /<t[hd]\b/g;
-const BALANCED_TAGS = ["details", "summary"];
+const BALANCED_TAG_CHECKS = [
+  { tagName: "details", re: /<(\/?)details(?=[\s/>])[^>]*>/gi },
+  { tagName: "summary", re: /<(\/?)summary(?=[\s/>])[^>]*>/gi },
+];
 
 function extractMainWithoutTemplates(html) {
   const match = MAIN_RE.exec(html);
@@ -52,8 +55,7 @@ function findMismatchedTables(mainHtml) {
   return issues;
 }
 
-function checkBalancedTag(mainHtml, tagName, relPath, errors) {
-  const tagRe = new RegExp(`<(/?)${tagName}(?=[\\s/>])[^>]*>`, "gi");
+function checkBalancedTag(mainHtml, tagName, tagRe, relPath, errors) {
   let depth = 0;
   let openCount = 0;
   let closeCount = 0;
@@ -97,8 +99,8 @@ export function checkHtmlIntegrity(html, relPath) {
   if (mainHtml.includes("&amp;amp;")) {
     errors.push(`${relPath}: double-escaped &amp;amp; entity inside <main>`);
   }
-  for (const tagName of BALANCED_TAGS) {
-    checkBalancedTag(mainHtml, tagName, relPath, errors);
+  for (const { tagName, re } of BALANCED_TAG_CHECKS) {
+    checkBalancedTag(mainHtml, tagName, re, relPath, errors);
   }
   return errors;
 }

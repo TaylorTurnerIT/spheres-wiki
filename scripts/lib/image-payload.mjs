@@ -2,19 +2,35 @@ import fs from "node:fs";
 import path from "node:path";
 import { Window } from "happy-dom";
 
+const ABOVE_THE_FOLD_EAGER_SELECTOR = "h1, .sphere-badge-grid, .sphere-cols";
+const COMPACT_SPHERE_ICON_MAX_WIDTH = 64;
+
 function checkNativeImage(image, label) {
   const loading = image.getAttribute("loading");
-  const eagerHeading = loading === "eager" && image.closest("h1");
-  if (loading !== "lazy" && !eagerHeading) {
-    throw new Error(`${label} images must be lazy except for the page heading`);
+  const decoding = image.getAttribute("decoding");
+  const inAboveFoldContainer = Boolean(
+    image.closest(ABOVE_THE_FOLD_EAGER_SELECTOR),
+  );
+  const eagerAllowed = loading === "eager" && inAboveFoldContainer;
+  if (loading !== "lazy" && !eagerAllowed) {
+    throw new Error(
+      `${label} images must be lazy except inside the page heading or above-the-fold sphere grids`,
+    );
   }
-  if (
-    !(
-      Number(image.getAttribute("width")) > 0 &&
-      Number(image.getAttribute("height")) > 0
-    )
-  ) {
+  if (loading === "eager" && decoding === "async") {
+    throw new Error(
+      `${label} eager images must not use decoding="async" (prevents post-paint pop-in)`,
+    );
+  }
+  const width = Number(image.getAttribute("width"));
+  const height = Number(image.getAttribute("height"));
+  if (!(width > 0 && height > 0)) {
     throw new Error(`${label} images must reserve their intrinsic dimensions`);
+  }
+  if (image.closest(".sphere-cols") && width > COMPACT_SPHERE_ICON_MAX_WIDTH) {
+    throw new Error(
+      `${label} compact ref-card icons must use <= ${COMPACT_SPHERE_ICON_MAX_WIDTH}px variants (found ${width}px)`,
+    );
   }
 }
 

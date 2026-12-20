@@ -73,12 +73,16 @@ function nextHeadingSlug(baseSlug: string, usedSlugs: Set<string>): string {
   return unique;
 }
 
-function rehypeFragmentHeadings(
-  headings?: FragmentHeading[],
-  usedSlugs: Set<string> = new Set(),
-  headingIdPrefix?: string,
-) {
-  return () => (tree: any) => {
+function rehypeFragmentHeadings() {
+  return (tree: any, file: any) => {
+    const headings = file.data?.fragmentHeadings as
+      | FragmentHeading[]
+      | undefined;
+    const headingIdPrefix = file.data?.headingIdPrefix as string | undefined;
+    if (!headings && !headingIdPrefix) return;
+
+    const usedSlugs =
+      (file.data?.usedSlugs as Set<string> | undefined) ?? new Set<string>();
     const counts = new Map<string, number>();
     visit(tree, "element", (node: any) => {
       const depth = headingDepth(node);
@@ -130,8 +134,9 @@ function resolveHeadingId(
   return count === 0 ? baseSlug : `${baseSlug}-${count}`;
 }
 
-function rehypeCollectHeadings(headings: RenderedHeading[]) {
-  return () => (tree: any) => {
+function rehypeCollectHeadings() {
+  return (tree: any, file: any) => {
+    const headings: RenderedHeading[] = [];
     const counts = new Map<string, number>();
     visit(tree, "element", (node: any) => {
       const depth = headingDepth(node);
@@ -148,6 +153,7 @@ function rehypeCollectHeadings(headings: RenderedHeading[]) {
         headings.push({ depth, slug, text: cleanText });
       }
     });
+    file.data.headings = headings;
   };
 }
 
@@ -167,18 +173,21 @@ export function createMarkdownRenderer(
     system?: string;
   }) => any,
 ) {
-  function buildProcessor(
+  const processorCache = new Map<string, any>();
+
+  function getProcessor(
+    mode: "fragment" | "headings",
     base: string,
     options: {
       edition?: string;
       system?: string;
-      fragmentHeadings?: FragmentHeading[];
-      usedSlugs?: Set<string>;
-      renderedHeadings?: RenderedHeading[];
       minHeadingDepth?: number;
-      headingIdPrefix?: string;
     } = {},
   ) {
+    const cacheKey = `${mode}|${base}|${options.edition ?? ""}|${options.system ?? ""}|${options.minHeadingDepth ?? ""}`;
+    const cached = processorCache.get(cacheKey);
+    if (cached) return cached;
+
     const chain = unified().use(remarkParse);
     if (remarkEntryLinksPlugin) {
       chain.use(remarkEntryLinksPlugin, {
@@ -200,21 +209,17 @@ export function createMarkdownRenderer(
         minDepth: options.minHeadingDepth,
       });
     }
-    if (options.fragmentHeadings || options.headingIdPrefix) {
-      chain.use(
-        rehypeFragmentHeadings(
-          options.fragmentHeadings,
-          options.usedSlugs,
-          options.headingIdPrefix,
-        ),
-      );
+    if (mode === "fragment") {
+      chain.use(rehypeFragmentHeadings);
     }
     chain.use(rehypeTableScroll);
-    if (options.renderedHeadings) {
-      chain.use(rehypeCollectHeadings(options.renderedHeadings));
+    if (mode === "headings") {
+      chain.use(rehypeCollectHeadings);
     }
 
-    return chain.use(rehypeStringify);
+    const frozen = chain.use(rehypeStringify).freeze();
+    processorCache.set(cacheKey, frozen);
+    return frozen;
   }
 
   async function renderMarkdownFragment(
@@ -222,14 +227,19 @@ export function createMarkdownRenderer(
     options?: CoreMarkdownRenderOptions,
   ): Promise<string> {
     const base = import.meta.env.BASE_URL;
-    const file = await buildProcessor(base, {
+    const processor = getProcessor("fragment", base, {
       edition: options?.edition,
       system: options?.system,
-      fragmentHeadings: options?.headings,
-      usedSlugs: options?.usedSlugs,
       minHeadingDepth: options?.minHeadingDepth,
-      headingIdPrefix: options?.headingIdPrefix,
-    }).process(md);
+    });
+    const file = await processor.process({
+      value: md,
+      data: {
+        fragmentHeadings: options?.headings,
+        usedSlugs: options?.usedSlugs,
+        headingIdPrefix: options?.headingIdPrefix,
+      },
+    });
     return String(file);
   }
 
@@ -238,13 +248,14 @@ export function createMarkdownRenderer(
     options?: { edition?: string; system?: string; minHeadingDepth?: number },
   ): Promise<{ html: string; headings: RenderedHeading[] }> {
     const base = import.meta.env.BASE_URL;
-    const headings: RenderedHeading[] = [];
-    const file = await buildProcessor(base, {
+    const processor = getProcessor("headings", base, {
       edition: options?.edition,
       system: options?.system,
-      renderedHeadings: headings,
       minHeadingDepth: options?.minHeadingDepth,
-    }).process(md);
+    });
+    const file = await processor.process(md);
+    const headings =
+      (file.data.headings as RenderedHeading[] | undefined) ?? [];
     return { html: String(file), headings };
   }
 

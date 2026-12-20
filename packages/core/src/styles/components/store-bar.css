@@ -1,0 +1,97 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
+@layer components {
+  /* ── Home store section (StoreBar.astro: Home + Store) ───── */
+  .home-store {
+    margin-top: 24px;
+    border-top: 1.5px solid var(--clr-border);
+    padding-top: 16px;
+    container-type: inline-size;
+  }
+  /* Store page: showcase sits directly under the breadcrumb without a top rule. */
+  .home-store--bare {
+    margin: var(--sp-2) 0 var(--sp-4);
+    border-top: none;
+    padding-top: 0;
+  }
+  /* The item's flex gap already spaces a slotted heading from its cards. */
+  .home-store .section-heading {
+    margin-bottom: var(--sp-1);
+  }
+  .home-store-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .home-store-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--clr-text);
+  }
+  .home-store-browse {
+    font-size: var(--fs-3xs);
+    color: var(--clr-brand);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .home-store-browse:hover {
+    text-decoration: underline;
+  }
+  .home-store-body {
+    --home-store-cols: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .home-store-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .home-store-divider {
+    border-top: 0.5px solid var(--clr-border);
+  }
+  .home-store-row,
+  .home-store-core-row {
+    display: grid;
+    grid-template-columns: repeat(var(--home-store-cols), minmax(0, 180px));
+    gap: var(--sp-2);
+  }
+  /* Six books split evenly into 2, 3, or 6 full-size (180px) columns: no short last row. */
+  @container (min-width: 440px) {
+    .home-store-body {
+      --home-store-cols: 3;
+    }
+    .home-store-row,
+    .home-store-core-row {
+      gap: var(--sp-3);
+    }
+  }
+  /* Full desktop width (1140px): six 180px cards + five 12px gaps fill one exact row. */
+  @container (min-width: 1080px) {
+    .home-store-body {
+      --home-store-cols: 6;
+    }
+  }
+  .home-store-group-label {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+  }
+  .shop-platform {
+    font-family: var(--font-body);
+    font-size: var(--fs-3xs);
+    color: var(--clr-muted);
+    text-align: center;
+    padding: 0 10px 6px;
+    font-style: italic;
+  }
+}

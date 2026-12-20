@@ -4,7 +4,48 @@ import {
   type SearchClientFacetMeta,
   type SearchClientKindMeta,
 } from "@spheres-wiki/core/contracts/searchRegistry";
-import { wikiSiteConfig } from "@/config/wiki.site.config";
+import type { WikiSystemConfig } from "@spheres-wiki/core/contracts/wikiConfig";
+
+// Minimal client-safe system descriptors so importing SPHERES_SEARCH_CLIENT_CONFIG
+// in browser code never pulls wiki.site.config.ts or site.ts onto every route.
+const SPHERES_SEARCH_SYSTEMS: Readonly<
+  Record<
+    string,
+    Pick<
+      WikiSystemConfig,
+      "label" | "shortLabel" | "cssKey" | "route" | "sphereLabel"
+    >
+  >
+> = {
+  power: {
+    label: "Spheres of Power",
+    shortLabel: "Power",
+    cssKey: "power",
+    route: "/power/",
+    sphereLabel: "Magic sphere",
+  },
+  might: {
+    label: "Spheres of Might",
+    shortLabel: "Might",
+    cssKey: "might",
+    route: "/might/",
+    sphereLabel: "Combat sphere",
+  },
+  guile: {
+    label: "Spheres of Guile",
+    shortLabel: "Guile",
+    cssKey: "guile",
+    route: "/guile/",
+    sphereLabel: "Skill sphere",
+  },
+  champions: {
+    label: "Champions of the Spheres",
+    shortLabel: "Champions",
+    cssKey: "champ",
+    route: "/champions/",
+    sphereLabel: "Champion sphere",
+  },
+};
 
 export const SPHERES_SEARCH_KINDS: readonly SearchClientKindMeta[] = [
   {
@@ -127,7 +168,7 @@ const SPHERES_SEARCH_FACETS: readonly SearchClientFacetMeta[] = [
 ];
 
 export const SPHERES_SEARCH_CLIENT_CONFIG = buildSearchClientConfig(
-  wikiSiteConfig.systems,
+  SPHERES_SEARCH_SYSTEMS as Readonly<Record<string, WikiSystemConfig>>,
   SPHERES_SEARCH_KINDS,
   SPHERES_SEARCH_FACETS,
   { cardLabelOverrides: { champions: "Champions" } },

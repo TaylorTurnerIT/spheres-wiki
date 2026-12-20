@@ -10,11 +10,53 @@ let cleanupTabsPage = () => {};
 let initializedContainers: HTMLElement[] = [];
 let activeTabsController: AbortController | null = null;
 
+const deferredAnchorIndexCache = new WeakMap<
+  HTMLElement,
+  Map<string, string>
+>();
+
+function getDeferredAnchorIndex(container: HTMLElement): Map<string, string> {
+  const cached = deferredAnchorIndexCache.get(container);
+  if (cached) return cached;
+  const index = new Map<string, string>();
+  const script = container.querySelector<HTMLScriptElement>(
+    'script[type="application/json"][data-deferred-anchors]',
+  );
+  if (script?.textContent) {
+    try {
+      const parsed = JSON.parse(script.textContent) as Record<string, unknown>;
+      for (const [tabSlug, ids] of Object.entries(parsed)) {
+        if (!Array.isArray(ids)) continue;
+        for (const id of ids) {
+          if (typeof id === "string" && !index.has(id)) {
+            index.set(id, tabSlug);
+          }
+        }
+      }
+    } catch {
+      // Ignore malformed deferred anchor JSON; fallback selectors still run.
+    }
+  }
+  deferredAnchorIndexCache.set(container, index);
+  return index;
+}
+
 function parseTabFragment(html: string): DocumentFragment {
   const parsed = new DOMParser().parseFromString(html, "text/html");
   const fragmentRoot = parsed.querySelector("[data-tab-fragment]");
-  const markup = fragmentRoot ? fragmentRoot.outerHTML : html;
-  return document.createRange().createContextualFragment(markup);
+  const tocTemplates = Array.from(
+    parsed.querySelectorAll<HTMLTemplateElement>(
+      "template[data-toc-template], template[data-mobile-toc-template]",
+    ),
+  );
+  const parts: string[] = [];
+  for (const tpl of tocTemplates) {
+    if (!fragmentRoot?.contains(tpl)) {
+      parts.push(tpl.outerHTML);
+    }
+  }
+  parts.push(fragmentRoot ? fragmentRoot.outerHTML : html);
+  return document.createRange().createContextualFragment(parts.join(""));
 }
 
 function createTabHydrator(signal: AbortSignal) {
@@ -48,7 +90,7 @@ function createTabHydrator(signal: AbortSignal) {
         if (signal.aborted) return;
         targetPanel.appendChild(parseTabFragment(html));
         for (const anchor of targetPanel.querySelectorAll<HTMLElement>(
-          "[data-deferred-anchor-id]",
+          "[data-deferred-anchor-id], [data-deferred-anchor-placeholder]",
         )) {
           anchor.remove();
         }
@@ -203,13 +245,17 @@ function updateSidebarForTab(
   slug: string,
 ): void {
   if (sidebar) {
-    const oldToc = sidebar.querySelector(".article-toc");
-    if (oldToc) oldToc.remove();
-
-    const template = findTocTemplate(container, slug);
-    if (template) {
-      sidebar.prepend(template.content.cloneNode(true));
+    const oldToc = sidebar.querySelector<HTMLElement>(".article-toc");
+    if (oldToc && oldToc.dataset.tocTab === slug) {
       document.dispatchEvent(new CustomEvent("article-toc:reinit"));
+    } else {
+      if (oldToc) oldToc.remove();
+
+      const template = findTocTemplate(container, slug);
+      if (template) {
+        sidebar.prepend(template.content.cloneNode(true));
+        document.dispatchEvent(new CustomEvent("article-toc:reinit"));
+      }
     }
   }
 
@@ -263,6 +309,9 @@ function resolveTargetTabForAnchor(
   if (Array.from(tabs).some((tab) => tab.dataset.tab === targetId)) {
     return targetId;
   }
+  const mappedTab = getDeferredAnchorIndex(container).get(targetId);
+  if (mappedTab) return mappedTab;
+
   const deferredTab = Array.from(
     container.querySelectorAll<HTMLElement>("[data-deferred-anchor-id]"),
   ).find((anchor) => anchor.dataset.deferredAnchorId === targetId)?.dataset

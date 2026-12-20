@@ -1,5 +1,5 @@
 import { recipe } from "@vanilla-extract/recipes";
-import { componentsLayer } from "./cascadeLayers.css";
+import { componentsLayer } from "./cascadeLayers";
 import { themeVars } from "./themeContract.css";
 
 /**

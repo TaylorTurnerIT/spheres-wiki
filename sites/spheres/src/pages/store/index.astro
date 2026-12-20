@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import { coverImages } from 'virtual:wiki-config/covers';
 import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
 import Breadcrumb from '@spheres-wiki/core/components/Breadcrumb.astro';
 import BookCard from '@spheres-wiki/core/components/BookCard.astro';
@@ -40,6 +42,37 @@ const featuredCoreBooks: FeaturedBook[] = CORE_BOOK_SLUGS.map(slug => {
   };
 });
 
+const STORE_COVER_WIDTHS = [184, 360];
+const STORE_COVER_SIZES = "(max-width: 768px) 162px, 182px";
+
+const lcpCoreBook = featuredCoreBooks.find(
+  (book) => !book.isComingSoon && Boolean(book.coverImage?.trim()),
+);
+let lcpCoverPreload:
+  | { src: string; srcSet?: string; sizes: string }
+  | undefined;
+const lcpCoverKey = lcpCoreBook?.coverImage?.trim();
+if (lcpCoverKey) {
+  const loader = coverImages[lcpCoverKey];
+  if (loader) {
+    const coverImg = (await loader()).default;
+    const optimized = await getImage({
+      src: coverImg,
+      widths: STORE_COVER_WIDTHS,
+      sizes: STORE_COVER_SIZES,
+      width: 360,
+    });
+    lcpCoverPreload = {
+      src: optimized.src,
+      srcSet:
+        optimized.srcSet.values.length > 0
+          ? optimized.srcSet.attribute
+          : undefined,
+      sizes: STORE_COVER_SIZES,
+    };
+  }
+}
+
 // Core books have their own shelf, so they never repeat under New Arrivals.
 // Prefer illustrated covers so the carousel leads with visual releases.
 const latestArrivals = latestReleases(
@@ -54,6 +87,17 @@ const publisherGroups = groupByPublisher(storeBooks);
   title="Store — Spheres Wiki"
   description="Browse Spheres sourcebooks by publisher referenced across Spheres Wiki."
 >
+  {lcpCoverPreload && (
+    <link
+      rel="preload"
+      as="image"
+      href={lcpCoverPreload.srcSet ? undefined : lcpCoverPreload.src}
+      imagesrcset={lcpCoverPreload.srcSet}
+      imagesizes={lcpCoverPreload.srcSet ? lcpCoverPreload.sizes : undefined}
+      fetchpriority="high"
+      slot="head"
+    />
+  )}
   <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Store" }]} />
   <h1 class="sr-only">Store</h1>
 
@@ -69,7 +113,7 @@ const publisherGroups = groupByPublisher(storeBooks);
     </p>
   </aside>
 
-  <StoreBar coreBooks={featuredCoreBooks} showHeader={false}>
+  <StoreBar coreBooks={featuredCoreBooks} showHeader={false} eagerCoreBooks>
     <SectionHeading slot="core-heading" level="eyebrow" label="Core Books" size="md" />
   </StoreBar>
 
@@ -137,6 +181,8 @@ const publisherGroups = groupByPublisher(storeBooks);
 
     .store-publisher-group {
       margin-top: 15px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 340px;
     }
 
     .store-publisher-group [id^="publisher-"] {

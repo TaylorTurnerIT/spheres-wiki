@@ -182,4 +182,44 @@ describe("compact v2 /search/data.json client integration (#322)", () => {
     expect(resultsEl.textContent).toContain("Wild Magic");
     expect(nativeSearch).not.toHaveBeenCalled();
   });
+
+  it("defers TomSelect hydration on /search/ when placeholders exist until interaction or URL facet", async () => {
+    document.body.innerHTML += `
+      <div class="ts-wrapper single ts-placeholder-wrapper" id="sp-system-select-placeholder">
+        <div class="ts-control"><input readonly /></div>
+      </div>`;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => encodeCompactSearchManifest([]),
+      }),
+    );
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(widgets.size).toBe(0);
+    expect(
+      document.getElementById("sp-system-select-placeholder"),
+    ).not.toBeNull();
+
+    // Clicking the placeholder hydrates TomSelect and swaps out the placeholder.
+    document.getElementById("sp-system-select-placeholder")?.click();
+    await flush();
+    expect(widgets.size).toBe(4);
+    expect(document.getElementById("sp-system-select-placeholder")).toBeNull();
+
+    // Deep-linked facet query param hydrates immediately on page-load.
+    widgets.clear();
+    document.dispatchEvent(new Event("astro:before-swap"));
+    history.replaceState({}, "", "/search/?system=power");
+    document.body.innerHTML += `
+      <div class="ts-wrapper single ts-placeholder-wrapper" id="sp-system-select-placeholder">
+        <div class="ts-control"><input readonly /></div>
+      </div>`;
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(widgets.size).toBe(4);
+    expect(document.getElementById("sp-system-select-placeholder")).toBeNull();
+  });
 });

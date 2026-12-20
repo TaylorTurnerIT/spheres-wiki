@@ -57,3 +57,20 @@ export function buildTocTree(headings: RenderedHeading[]): TocNode[] {
 
   return roots;
 }
+
+function flattenTocChildren(
+  nodes: TocNode[],
+): Array<{ id: string; label: string }> {
+  return nodes.flatMap((node) => [
+    { id: node.id, label: node.label },
+    ...flattenTocChildren(node.children),
+  ]);
+}
+
+export function toMobileTocItems(items: TocNode[]) {
+  return items.map((item) => ({
+    id: item.id,
+    label: item.label,
+    children: flattenTocChildren(item.children),
+  }));
+}

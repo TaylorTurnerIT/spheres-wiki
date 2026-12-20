@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "description": "Calibrated static payload and live browser performance budgets for spheres.wiki (V99). Static budgets allow ~10-15% content-growth headroom on HTML/JSON while tightly gating cold-load JS/CSS and boilerplate; browser budgets enforce zero-tolerance deterministic invariants alongside CI and strict statistical timing ceilings.",
+  "static": {
+    "html": {
+      "totalRaw": 956000000,
+      "totalGz": 211000000,
+      "byClass": {
+        "all": {
+          "raw": { "p50": 45000, "p95": 95000, "p99": 210000, "max": 835000 },
+          "gz": { "p50": 10800, "p95": 24500, "p99": 42000, "max": 135000 }
+        },
+        "home": {
+          "raw": { "max": 182000 },
+          "gz": { "max": 32500 }
+        },
+        "systemHub": {
+          "raw": { "max": 165000 },
+          "gz": { "max": 29500 }
+        },
+        "sphere": {
+          "raw": { "p50": 385000, "p95": 655000, "max": 835000 },
+          "gz": { "p50": 59000, "p95": 94000, "max": 135000 }
+        },
+        "class": {
+          "raw": { "p50": 175000, "p95": 295000, "max": 435000 },
+          "gz": { "p50": 38500, "p95": 60000, "max": 70000 }
+        },
+        "entryDetail": {
+          "raw": { "p50": 45000, "p95": 55000, "max": 148000 },
+          "gz": { "p50": 10500, "p95": 13000, "max": 39000 }
+        },
+        "browseCatalog": {
+          "raw": { "p50": 112000, "p95": 330000, "max": 555000 },
+          "gz": { "p50": 24500, "p95": 34000, "max": 56500 }
+        },
+        "article": {
+          "raw": { "p50": 95000, "p95": 208000, "max": 615000 },
+          "gz": { "p50": 26000, "p95": 52000, "max": 92000 }
+        },
+        "store": {
+          "raw": { "max": 295000 },
+          "gz": { "max": 37000 }
+        },
+        "search": {
+          "raw": { "max": 235000 },
+          "gz": { "max": 50000 }
+        },
+        "meta": {
+          "raw": { "max": 260000 },
+          "gz": { "max": 61500 }
+        }
+      }
+    },
+    "coldLoad": {
+      "default": {
+        "jsRaw": 125000,
+        "jsGz": 45000,
+        "jsModules": 25,
+        "jsDepth": 3,
+        "cssRaw": 118000,
+        "cssGz": 26000,
+        "cssFiles": 11
+      },
+      "routes": {
+        "/": {
+          "jsRaw": 82000,
+          "jsGz": 32500,
+          "jsModules": 20,
+          "jsDepth": 3,
+          "cssRaw": 122000,
+          "cssGz": 26000,
+          "cssFiles": 7
+        },
+        "/power/": {
+          "jsRaw": 72000,
+          "jsGz": 28000,
+          "jsModules": 16,
+          "jsDepth": 3,
+          "cssRaw": 88000,
+          "cssGz": 18500,
+          "cssFiles": 3
+        },
+        "/power/alteration/": {
+          "jsRaw": 94000,
+          "jsGz": 36000,
+          "jsModules": 22,
+          "jsDepth": 3,
+          "cssRaw": 116000,
+          "cssGz": 25000,
+          "cssFiles": 10
+        },
+        "/power/classes/shifter/": {
+          "jsRaw": 84000,
+          "jsGz": 33000,
+          "jsModules": 22,
+          "jsDepth": 3,
+          "cssRaw": 118000,
+          "cssGz": 26000,
+          "cssFiles": 9
+        },
+        "/power/casting-traditions/": {
+          "jsRaw": 125000,
+          "jsGz": 45000,
+          "jsModules": 25,
+          "jsDepth": 3,
+          "cssRaw": 118000,
+          "cssGz": 26000,
+          "cssFiles": 11
+        },
+        "/feats/": {
+          "jsRaw": 103000,
+          "jsGz": 37000,
+          "jsModules": 19,
+          "jsDepth": 3,
+          "cssRaw": 92000,
+          "cssGz": 20000,
+          "cssFiles": 6
+        },
+        "/magic-items/": {
+          "jsRaw": 103000,
+          "jsGz": 37000,
+          "jsModules": 19,
+          "jsDepth": 3,
+          "cssRaw": 92000,
+          "cssGz": 20000,
+          "cssFiles": 6
+        },
+        "/archetypes/": {
+          "jsRaw": 103000,
+          "jsGz": 37000,
+          "jsModules": 19,
+          "jsDepth": 3,
+          "cssRaw": 92000,
+          "cssGz": 20000,
+          "cssFiles": 6
+        },
+        "/store/": {
+          "jsRaw": 73000,
+          "jsGz": 28000,
+          "jsModules": 17,
+          "jsDepth": 3,
+          "cssRaw": 80000,
+          "cssGz": 17500,
+          "cssFiles": 4
+        },
+        "/search/": {
+          "jsRaw": 98000,
+          "jsGz": 38000,
+          "jsModules": 20,
+          "jsDepth": 3,
+          "cssRaw": 104000,
+          "cssGz": 22500,
+          "cssFiles": 7
+        },
+        "/power/alteration/size-change/": {
+          "jsRaw": 72000,
+          "jsGz": 28000,
+          "jsModules": 16,
+          "jsDepth": 3,
+          "cssRaw": 84000,
+          "cssGz": 18500,
+          "cssFiles": 6
+        }
+      }
+    },
+    "boilerplate": {
+      "execScript": { "p50": 9000, "p95": 9000, "max": 11500 },
+      "jsonScript": { "p50": 500, "p95": 1500, "max": 56000 },
+      "inlineSvg": { "p50": 10000, "p95": 47000, "max": 78500 },
+      "inlineStyle": { "p50": 2900, "p95": 3000, "max": 3200 }
+    },
+    "json": {
+      "allRaw": { "p95": 900000, "max": 3220000, "total": 17800000 },
+      "allGz": { "p95": 160000, "max": 376000, "total": 3520000 },
+      "endpoints": {
+        "link-index.json": { "raw": 3220000, "gz": 376000 },
+        "feats/search-text.json": { "raw": 1570000, "gz": 370000 },
+        "magic-items/search-text.json": { "raw": 1290000, "gz": 310000 },
+        "feats/data.json": { "raw": 650000, "gz": 150000 },
+        "magic-items/data.json": { "raw": 430000, "gz": 78000 },
+        "archetypes/data.json": { "raw": 180000, "gz": 36000 },
+        "search/data.json": { "raw": 605000, "gz": 168000 },
+        "search/quick-manifest.json": { "raw": 67000, "gz": 17500 },
+        "power/casting-traditions/builder-data.json": {
+          "raw": 290000,
+          "gz": 50000
+        },
+        "power/casting-traditions/builder-bodies.json": {
+          "raw": 265000,
+          "gz": 74000
+        }
+      }
+    }
+  },
+  "browser": {
+    "invariants": {
+      "maxConsoleErrors": 0,
+      "maxPageErrors": 0,
+      "maxFailedRequests": 0,
+      "maxDuplicateColdFetches": 0,
+      "maxIncompleteEagerImagesAtLoad": 0,
+      "maxLazyLeaks": 0,
+      "forbiddenColdPatterns": [
+        "themeModalClient",
+        "quickSearch",
+        "quick-manifest.json",
+        "tomSelectInit",
+        "archetype-features.json",
+        "builder-bodies.json",
+        "feats/data.json",
+        "magic-items/data.json"
+      ],
+      "requireInteractiveLazyFetches": true,
+      "maxCls": 0.005,
+      "coldRouteLimits": {
+        "/": { "maxDomNodes": 1750, "maxWireKb": 630, "maxHttpRequests": 118 },
+        "/power/": {
+          "maxDomNodes": 1600,
+          "maxWireKb": 550,
+          "maxHttpRequests": 72
+        },
+        "/might/": {
+          "maxDomNodes": 1100,
+          "maxWireKb": 600,
+          "maxHttpRequests": 74
+        },
+        "/power/alteration/": {
+          "maxDomNodes": 6000,
+          "maxWireKb": 335,
+          "maxHttpRequests": 52
+        },
+        "/power/destruction/": {
+          "maxDomNodes": 8400,
+          "maxWireKb": 340,
+          "maxHttpRequests": 52
+        },
+        "/power/classes/shifter/": {
+          "maxDomNodes": 2950,
+          "maxWireKb": 270,
+          "maxHttpRequests": 50
+        },
+        "/power/casting-traditions/": {
+          "maxDomNodes": 950,
+          "maxWireKb": 280,
+          "maxHttpRequests": 54
+        },
+        "/feats/": {
+          "maxDomNodes": 4700,
+          "maxWireKb": 275,
+          "maxHttpRequests": 44
+        },
+        "/magic-items/": {
+          "maxDomNodes": 5700,
+          "maxWireKb": 275,
+          "maxHttpRequests": 44
+        },
+        "/store/": {
+          "maxDomNodes": 2450,
+          "maxWireKb": 520,
+          "maxHttpRequests": 68
+        },
+        "/search/": {
+          "maxDomNodes": 2150,
+          "maxWireKb": 465,
+          "maxHttpRequests": 46
+        },
+        "/power/alteration/size-change/": {
+          "maxDomNodes": 500,
+          "maxWireKb": 230,
+          "maxHttpRequests": 40
+        }
+      },
+      "coldDefaultLimits": {
+        "maxDomNodes": 6500,
+        "maxWireKb": 650,
+        "maxHttpRequests": 120
+      },
+      "scrollStress": {
+        "maxSessionStorageWrites": 10,
+        "maxLongTasks": 0
+      }
+    },
+    "ciTimingBudgets": {
+      "cold": {
+        "desktop_unthrottled": {
+          "default": {
+            "fcpP95Ms": 350,
+            "lcpP95Ms": 400,
+            "loadP95Ms": 500,
+            "tbtP95Ms": 100
+          }
+        },
+        "desktop_throttled": {
+          "default": { "fcpP95Ms": 2600, "lcpP95Ms": 3400, "tbtP95Ms": 150 },
+          "routes": {
+            "/store/": { "lcpP95Ms": 2400 }
+          }
+        },
+        "mobile_throttled": {
+          "default": { "fcpP95Ms": 2500, "lcpP95Ms": 3200, "tbtP95Ms": 150 },
+          "routes": {
+            "/store/": { "lcpP95Ms": 1850 }
+          }
+        }
+      },
+      "vt": {
+        "desktop_warm": {
+          "default": { "totalP50Ms": 195, "totalP95Ms": 260, "tbtP95Ms": 100 },
+          "hops": {
+            "/ -> /power/": {
+              "totalP50Ms": 120,
+              "totalP95Ms": 165,
+              "tbtP95Ms": 40
+            },
+            "/power/ -> /power/alteration/": {
+              "totalP50Ms": 130,
+              "totalP95Ms": 185,
+              "tbtP95Ms": 50
+            },
+            "/power/alteration/ -> /feats/": {
+              "totalP50Ms": 190,
+              "totalP95Ms": 240,
+              "tbtP95Ms": 95
+            },
+            "/feats/ -> /power/classes/shifter/": {
+              "totalP50Ms": 120,
+              "totalP95Ms": 160,
+              "tbtP95Ms": 40
+            }
+          }
+        },
+        "mobile_warm_4x": {
+          "default": { "totalP50Ms": 270, "totalP95Ms": 365, "tbtP95Ms": 130 },
+          "hops": {
+            "/ -> /power/": {
+              "totalP50Ms": 230,
+              "totalP95Ms": 280,
+              "tbtP95Ms": 65
+            },
+            "/power/ -> /power/alteration/": {
+              "totalP50Ms": 265,
+              "totalP95Ms": 350,
+              "tbtP95Ms": 85
+            },
+            "/power/alteration/ -> /feats/": {
+              "totalP50Ms": 255,
+              "totalP95Ms": 360,
+              "tbtP95Ms": 120
+            },
+            "/feats/ -> /power/classes/shifter/": {
+              "totalP50Ms": 230,
+              "totalP95Ms": 280,
+              "tbtP95Ms": 65
+            }
+          }
+        }
+      },
+      "interactive": {
+        "desktop": {
+          "quicksearch": {
+            "totalP50Ms": 300,
+            "totalP95Ms": 400,
+            "postInputP95Ms": 120,
+            "tbtP95Ms": 40
+          },
+          "theme_switcher": {
+            "totalP50Ms": 220,
+            "totalP95Ms": 320,
+            "tbtP95Ms": 50
+          },
+          "feats_filter_tail": {
+            "totalP50Ms": 550,
+            "totalP95Ms": 680,
+            "tbtP95Ms": 65
+          },
+          "shifter_archetype_swap": {
+            "totalP50Ms": 250,
+            "totalP95Ms": 380,
+            "tbtP95Ms": 50
+          },
+          "alteration_scroll_stress": {
+            "maxFrameGapP95Ms": 45,
+            "tbtP95Ms": 50
+          }
+        },
+        "mobile_4x": {
+          "quicksearch": {
+            "totalP50Ms": 420,
+            "totalP95Ms": 540,
+            "postInputP95Ms": 160,
+            "tbtP95Ms": 60
+          },
+          "theme_switcher": {
+            "totalP50Ms": 320,
+            "totalP95Ms": 450,
+            "tbtP95Ms": 80
+          },
+          "feats_filter_tail": {
+            "totalP50Ms": 680,
+            "totalP95Ms": 850,
+            "tbtP95Ms": 90
+          },
+          "shifter_archetype_swap": {
+            "totalP50Ms": 420,
+            "totalP95Ms": 580,
+            "tbtP95Ms": 80
+          },
+          "alteration_scroll_stress": {
+            "maxFrameGapP95Ms": 60,
+            "tbtP95Ms": 80
+          }
+        }
+      }
+    },
+    "strictTimingBudgets": {
+      "cold": {
+        "desktop_unthrottled": {
+          "default": {
+            "fcpP95Ms": 150,
+            "lcpP95Ms": 150,
+            "loadP95Ms": 140,
+            "tbtP95Ms": 20
+          }
+        },
+        "desktop_throttled": {
+          "default": { "fcpP95Ms": 1850, "lcpP95Ms": 2400, "tbtP95Ms": 40 },
+          "routes": {
+            "/store/": { "lcpP95Ms": 1800 }
+          }
+        },
+        "mobile_throttled": {
+          "default": { "fcpP95Ms": 1750, "lcpP95Ms": 2100, "tbtP95Ms": 40 },
+          "routes": {
+            "/store/": { "lcpP95Ms": 1300 }
+          }
+        }
+      },
+      "vt": {
+        "desktop_warm": {
+          "default": { "totalP50Ms": 125, "totalP95Ms": 155, "tbtP95Ms": 60 },
+          "hops": {
+            "/ -> /power/": {
+              "totalP50Ms": 65,
+              "totalP95Ms": 85,
+              "tbtP95Ms": 10
+            },
+            "/power/ -> /power/alteration/": {
+              "totalP50Ms": 70,
+              "totalP95Ms": 95,
+              "tbtP95Ms": 15
+            },
+            "/power/alteration/ -> /feats/": {
+              "totalP50Ms": 125,
+              "totalP95Ms": 145,
+              "tbtP95Ms": 55
+            },
+            "/feats/ -> /power/classes/shifter/": {
+              "totalP50Ms": 65,
+              "totalP95Ms": 85,
+              "tbtP95Ms": 10
+            }
+          }
+        },
+        "mobile_warm_4x": {
+          "default": { "totalP50Ms": 160, "totalP95Ms": 215, "tbtP95Ms": 80 },
+          "hops": {
+            "/ -> /power/": {
+              "totalP50Ms": 95,
+              "totalP95Ms": 125,
+              "tbtP95Ms": 20
+            },
+            "/power/ -> /power/alteration/": {
+              "totalP50Ms": 125,
+              "totalP95Ms": 215,
+              "tbtP95Ms": 30
+            },
+            "/power/alteration/ -> /feats/": {
+              "totalP50Ms": 160,
+              "totalP95Ms": 190,
+              "tbtP95Ms": 85
+            },
+            "/feats/ -> /power/classes/shifter/": {
+              "totalP50Ms": 105,
+              "totalP95Ms": 135,
+              "tbtP95Ms": 25
+            }
+          }
+        }
+      },
+      "interactive": {
+        "desktop": {
+          "quicksearch": {
+            "totalP50Ms": 165,
+            "totalP95Ms": 200,
+            "postInputP95Ms": 50,
+            "tbtP95Ms": 15
+          },
+          "theme_switcher": {
+            "totalP50Ms": 110,
+            "totalP95Ms": 140,
+            "tbtP95Ms": 15
+          },
+          "feats_filter_tail": {
+            "totalP50Ms": 365,
+            "totalP95Ms": 400,
+            "tbtP95Ms": 20
+          },
+          "shifter_archetype_swap": {
+            "totalP50Ms": 120,
+            "totalP95Ms": 150,
+            "tbtP95Ms": 15
+          },
+          "alteration_scroll_stress": {
+            "maxFrameGapP95Ms": 25,
+            "tbtP95Ms": 10
+          }
+        },
+        "mobile_4x": {
+          "quicksearch": {
+            "totalP50Ms": 265,
+            "totalP95Ms": 300,
+            "postInputP95Ms": 75,
+            "tbtP95Ms": 20
+          },
+          "theme_switcher": {
+            "totalP50Ms": 180,
+            "totalP95Ms": 225,
+            "tbtP95Ms": 20
+          },
+          "feats_filter_tail": {
+            "totalP50Ms": 420,
+            "totalP95Ms": 470,
+            "tbtP95Ms": 25
+          },
+          "shifter_archetype_swap": {
+            "totalP50Ms": 230,
+            "totalP95Ms": 290,
+            "tbtP95Ms": 25
+          },
+          "alteration_scroll_stress": {
+            "maxFrameGapP95Ms": 28,
+            "tbtP95Ms": 20
+          }
+        }
+      }
+    }
+  }
+}

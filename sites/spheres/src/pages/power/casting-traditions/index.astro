@@ -1,7 +1,9 @@
 ---
 import { getEntry, render } from "astro:content";
-import EntryCardList from "@spheres-wiki/core/components/EntryCardList.astro";
+import "@spheres-wiki/core/styles/components/entry-cards.css";
+import ArticleTOC from "@spheres-wiki/core/components/ArticleTOC.astro";
 import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro";
+import { buildTocTree } from "@spheres-wiki/core/lib/articleToc";
 import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
 import { url } from "@spheres-wiki/core/lib/url";
 import { exportTraditionMarkdown } from "@spheres-wiki/spheres/castingTraditions/export";
@@ -31,7 +33,6 @@ const article = entry.data as ArticleEntry;
 const {
   book,
   bookMetaMap,
-  tagMap,
   allPowerDrawbacks,
   allPowerBoons,
   allPowerTraditions,
@@ -80,12 +81,27 @@ const _exampleExport = exportTraditionMarkdown(
 void _exampleState;
 void _exampleExport;
 
+const renderTabEntry = async (collection: string, articleId: string) => {
+  const tabEntry = await getEntry(collection as any, articleId);
+  if (!tabEntry) return null;
+  const rendered = await render(tabEntry);
+  return { Content: rendered.Content, headings: rendered.headings };
+};
+
+const rulesTabRendered = await renderTabEntry(
+  "ultimate-spheres-of-power",
+  "power/articles/casting-traditions/rules",
+);
+const initialTabTocItems = rulesTabRendered
+  ? buildTocTree(rulesTabRendered.headings)
+  : [];
+
 const tabs = [
   {
     label: "Rules",
     slug: "rules",
-    articleId: "power/articles/casting-traditions/rules",
-    collection: "ultimate-spheres-of-power",
+    Content: rulesTabRendered?.Content,
+    headings: rulesTabRendered?.headings,
     showToc: true,
   },
   {
@@ -143,13 +159,6 @@ const deferredAnchorTabs = {
   ],
   boons: boonCards.map((card) => card.id),
 };
-
-const renderTabEntry = async (collection: string, articleId: string) => {
-  const tabEntry = await getEntry(collection as any, articleId);
-  if (!tabEntry) return null;
-  const rendered = await render(tabEntry);
-  return { Content: rendered.Content, headings: rendered.headings };
-};
 ---
 
 <ArticlePage
@@ -160,6 +169,14 @@ const renderTabEntry = async (collection: string, articleId: string) => {
   supersededByPolished={supersededByPolished}
   patchBookTitles={patchBookTitles}
 >
+  {initialTabTocItems.length > 0 && (
+    <ArticleTOC
+      slot="sidebar"
+      items={initialTabTocItems}
+      system={article.system}
+      tabSlug="rules"
+    />
+  )}
   <TabbedContent
     tabs={tabs}
     renderTabEntry={renderTabEntry}
@@ -174,57 +191,11 @@ const renderTabEntry = async (collection: string, articleId: string) => {
     ]}
     deferredAnchorTabs={deferredAnchorTabs}
   >
-    <!-- Standard Traditions -->
-    <div slot="standard">
-      <EntryCardList
-        items={standardTraditionCards}
-        emptyMessage="No standard traditions defined yet."
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
-    <!-- Custom Traditions -->
-    <div slot="custom">
-      <EntryCardList
-        items={customTraditionCards}
-        emptyMessage="No custom traditions defined yet."
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
-    <!-- General Drawbacks -->
-    <div slot="general-drawbacks">
-      <EntryCardList
-        items={generalDrawbackCards}
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
-    <!-- Sphere Drawbacks -->
-    <div slot="sphere-drawbacks">
-      <EntryCardList
-        sections={sphereDrawbackSections}
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
-    <!-- Boons -->
-    <div slot="boons">
-      <EntryCardList
-        items={boonCards}
-        tagMap={tagMap}
-        bookMetaMap={bookMetaMap}
-      />
-    </div>
-
     <!-- Builder -->
     <TraditionBuilder
       slot="builder"
       builderDataSrc={url("/power/casting-traditions/builder-data.json")}
+      builderBodiesSrc={url("/power/casting-traditions/builder-bodies.json")}
       baseUrl={url("/")}
       manualInit
     />

@@ -36,7 +36,6 @@ import {
   resolveColumnSortType,
 } from "../lib/browseColumns";
 import {
-  browseSearchText,
   rowCellText,
   rowCellTooltip,
   serializeBrowseColumns,
@@ -49,6 +48,7 @@ interface Props {
   rows: BrowseTableRow[];
   tagMap: ReadonlyMap<string, CoreTagEntry>;
   bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
+  noun?: string;
   idPrefix?: string;
   /** Names of the full catalog, so the jump strip covers rows loaded later */
   allNames?: string[];
@@ -61,6 +61,7 @@ const {
   rows,
   tagMap,
   bookMetaMap,
+  noun = "entries",
   idPrefix = "browse",
   allNames = rows.map((row) => row.name),
   columns = DEFAULT_BROWSE_COLUMNS,
@@ -72,10 +73,11 @@ const textColumns = columns.filter((col) => col.kind === "text");
 const serializedColumns = JSON.stringify(serializeBrowseColumns(columns));
 const serializedSystems = JSON.stringify(buildClientSystemsMap());
 const isDense = columns.length >= 6;
+const nounLower = noun.toLowerCase();
 const countText =
   rows.length < allNames.length
-    ? `Showing ${rows.length}+ of ${allNames.length} entries`
-    : `Showing ${allNames.length} ${allNames.length === 1 ? "entry" : "entries"}`;
+    ? `Showing ${rows.length} of ${allNames.length} ${nounLower}`
+    : `Showing ${allNames.length} ${allNames.length === 1 && nounLower === "entries" ? "entry" : nounLower}`;
 
 const headerColumns = columns.map((col) => {
   const isSortable = col.sortable !== false;
@@ -94,13 +96,28 @@ const headerColumns = columns.map((col) => {
   };
 });
 
+const bookTitles: string[] = [];
+const bookIndex = new Map<string, number>();
+
+function internBookTitle(title: string | undefined): string | undefined {
+  if (!title) return undefined;
+  let idx = bookIndex.get(title);
+  if (idx === undefined) {
+    idx = bookTitles.length;
+    bookTitles.push(title);
+    bookIndex.set(title, idx);
+  }
+  return String(idx);
+}
+
 type PreparedRow = {
   row: BrowseTableRow;
   systemLinks: Array<{ route: string; label: string; cssKey: string }>;
   displayTags: string[];
   textCells: Map<string, PreparedTextCell>;
   dataName: string;
-  dataSearch: string;
+  dataBook: string | undefined;
+  dataExtra: string | undefined;
   dataSystem: string;
   dataProvenance: string | undefined;
   dataTags: string;
@@ -118,6 +135,10 @@ function prepareRow(row: BrowseTableRow): PreparedRow {
       tip: rowCellTooltip(row, col.key),
     });
   }
+  const extraParts = [row.sphereLabel, row.extraSearch]
+    .filter(Boolean)
+    .join(" ")
+    .trim();
   return {
     row,
     systemLinks: rowSystems.map((sys) => ({
@@ -128,7 +149,8 @@ function prepareRow(row: BrowseTableRow): PreparedRow {
     displayTags: row.displayTags ?? row.tags,
     textCells,
     dataName: row.name.toLowerCase(),
-    dataSearch: browseSearchText(row, tagMap),
+    dataBook: internBookTitle(row.sourceBookTitle),
+    dataExtra: extraParts ? extraParts.toLowerCase() : undefined,
     dataSystem: row.systems ? row.systems.join(" ") : row.system,
     dataProvenance: compactProvenance(row.provenance),
     dataTags: row.tags.join(" "),
@@ -143,6 +165,8 @@ for (const row of rows) {
   const letter = letterOf(row.name);
   (groups.get(letter) ?? groups.set(letter, []).get(letter)!).push(prepareRow(row));
 }
+const serializedBooks =
+  bookTitles.length > 0 ? JSON.stringify(bookTitles) : undefined;
 const letters = [...groups.keys()].sort(compareLetters);
 const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
 ---
@@ -192,6 +216,7 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   id={`${idPrefix}-table`}
   data-columns={serializedColumns}
   data-systems={serializedSystems}
+  data-books={serializedBooks}
   data-preferences-href={url(preferencesHref)}
   data-pagefind-ignore
 >
@@ -235,12 +260,12 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
           <tr
             class:list={["browse-row", item.row.cssKey]}
             data-name={item.dataName}
-            data-search={item.dataSearch}
+            data-b={item.dataBook}
+            data-x={item.dataExtra}
             data-system={item.dataSystem}
             data-provenance={item.dataProvenance}
             data-category={item.row.category}
             data-tags={item.dataTags}
-            data-href={item.row.href}
             data-price={item.dataPrice}
           >
             {columns.map((col) => (
@@ -461,9 +486,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
   .browse-blank {
     color: var(--clr-muted);
     opacity: 0.6;
-  }
-  .browse-cell-label {
-    display: none;
   }
 
   /* One line: the letters shrink before anything wraps. */
@@ -770,17 +792,9 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       box-shadow: none;
       padding-left: 12px;
     }
-    .browse-cell-label {
+    .browse-cell[data-label]::before {
+      content: attr(data-label);
       display: block;
-      position: static;
-      width: auto;
-      height: auto;
-      padding: 0;
-      margin: 0;
-      overflow: visible;
-      clip: auto;
-      white-space: normal;
-      border: 0;
       flex: 0 0 110px;
       font-family: var(--font-display);
       font-size: var(--fs-3xs);
@@ -788,9 +802,6 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--clr-muted);
-    }
-    .browse-cell-name .browse-cell-label {
-      display: none;
     }
     .browse-cell-name {
       padding-bottom: var(--sp-1);

@@ -1,4 +1,5 @@
 ---
+import "../styles/components/toc.css";
 import ArticleTocNode from './ArticleTocNode.astro';
 import type { TocNode } from '../lib/articleToc';
 
@@ -6,15 +7,22 @@ interface Props {
   items: TocNode[];
   /** Scopes --clr-active when a tab belongs to a different system than the page. */
   system?: string;
+  /** Identifies which tab owns this TOC when rendered for TabbedContent. */
+  tabSlug?: string;
 }
 
-const { items, system } = Astro.props;
+const { items, system, tabSlug } = Astro.props;
 ---
-<nav class="toc article-toc" aria-label="On this page" data-system={system}>
+<nav
+  class="toc article-toc"
+  aria-label="On this page"
+  data-system={system}
+  data-toc-tab={tabSlug}
+>
   <p class="toc-title">On This Page</p>
   <ul class="toc-list">
-    {items.map(item => (
-      <ArticleTocNode node={item} isTop rootDepth={item.depth} />
+    {items.map((item, index) => (
+      <ArticleTocNode node={item} isTop isActive={index === 0} rootDepth={item.depth} />
     ))}
   </ul>
 </nav>

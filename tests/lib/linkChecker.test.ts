@@ -45,4 +45,29 @@ describe("link-checker malformed external URL guard", () => {
       "index.html: malformed external URL (missing //): http:example.com/foo",
     ]);
   });
+
+  it("reports cached root-relative broken links on every page while resolving page-local hashes independently", () => {
+    const distDir = makeTempDist({
+      "a/index.html": `<!doctype html><html><body>
+        <h2 id="local-a">A</h2>
+        <a href="#local-a">ok-local</a>
+        <a href="/missing-root/">broken-root</a>
+      </body></html>`,
+      "b/index.html": `<!doctype html><html><body>
+        <a href="#local-a">broken-local</a>
+        <a href="/missing-root/">broken-root</a>
+      </body></html>`,
+    });
+
+    const result = runLinkCheck({
+      distDir,
+      checkIntegrity: () => [],
+    });
+
+    expect(result.errors).toEqual([
+      "a/index.html: no generated target: /missing-root/",
+      "b/index.html: missing anchor #local-a: #local-a",
+      "b/index.html: no generated target: /missing-root/",
+    ]);
+  });
 });

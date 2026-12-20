@@ -39,9 +39,7 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
 
   it("verifies TableOfContents.astro queries both data-feature-id and data-cat-id", () => {
     const content = fs.readFileSync(tocPath, "utf8");
-    expect(content).toContain(
-      `[data-feature-id="\${cat.dataset.tocSection}"], [data-cat-id="\${cat.dataset.tocSection}"]`,
-    );
+    expect(content).toContain("[data-feature-id], [data-cat-id]");
   });
 
   it("verifies that trait catalog toggles pass the feature id through collapseClient", () => {

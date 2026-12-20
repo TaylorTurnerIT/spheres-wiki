@@ -36,6 +36,7 @@ interface Props {
   tagMap: ReadonlyMap<string, TagEntry>;
   archetypeFeatures: ArchetypeFeatureEntry[];
   archetypeFeatureCollEntries: Map<string, any>;
+  archetypeFeaturesSrc?: string;
   supersededTraitIds: ReadonlySet<string>;
   favoredClassBonuses: FcbSource[];
   renderMarkdown: (md: string, options?: { edition?: string }) => Promise<string>;
@@ -52,6 +53,7 @@ const {
   tagMap,
   archetypeFeatures,
   archetypeFeatureCollEntries,
+  archetypeFeaturesSrc,
   supersededTraitIds,
   favoredClassBonuses,
   renderMarkdown,
@@ -82,6 +84,7 @@ const ClassContent = renderData.ClassContent;
         archetypeFeatures={archetypeFeatures}
         archetypeFeatureCollEntries={archetypeFeatureCollEntries}
         archetypeFeatureHrefs={renderData.archetypeFeatureHrefs}
+        featuresSrc={archetypeFeaturesSrc}
       />
     </div>
     <slot name="header-extra" />

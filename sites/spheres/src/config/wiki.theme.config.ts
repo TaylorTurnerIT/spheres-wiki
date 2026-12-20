@@ -59,5 +59,6 @@ export const wikiThemeConfig = defineWikiThemeConfig({
   darkThemes: DARK_THEMES,
   themeById: THEME_BY_ID,
   legacyAliases: LEGACY_THEME_ALIASES,
-  themeRecipes: THEME_RECIPES,
 });
+
+export const wikiThemeRecipes = THEME_RECIPES;

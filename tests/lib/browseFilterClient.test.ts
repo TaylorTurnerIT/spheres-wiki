@@ -962,6 +962,30 @@ describe("browseFilterClient catalog endpoints and column sort", () => {
     ).toBe(false);
   });
 
+  it("keeps non-default column sort accurate when unmounted tail rows materialize after clearing a filter", async () => {
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    search.value = "bauble";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    await settle();
+
+    // Only SSR "alpha" and matching tail "bauble" are mounted; "crown" & "dice" remain unmounted.
+    expect(document.querySelector('[data-name="dice"]')).toBeNull();
+    expect(document.querySelector('[data-name="crown"]')).toBeNull();
+
+    // Sort by price while filtered, then clear the search filter.
+    await clickSort("price");
+    search.value = "";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+
+    // All 4 rows are now materialized and sorted ascending by price inside the flat group.
+    expect(names()).toEqual(["dice", "alpha", "bauble", "crown"]);
+    expect(
+      document.querySelectorAll(".browse-flat-group .browse-row:not([hidden])"),
+    ).toHaveLength(4);
+  });
+
   it("renders tail rows with declarative columns, escaped cells, and zero fake tag pills", async () => {
     await clickSort("price");
     const row = document.querySelector<HTMLElement>('[data-name="dice"]');
@@ -1554,12 +1578,28 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     expect(descStatusEl.hidden).toBe(true);
   });
 
-  it("pre-filters tail chunks before appending new letter groups", async () => {
+  it("filters tail rows in memory on active search without mounting non-matching groups, then materializes them when cleared", async () => {
+    document.querySelector("#feats-table")?.insertAdjacentHTML(
+      "beforebegin",
+      `<p id="feats-count" data-total-count="4">Showing 1 of 4 feats</p>
+       <div id="feats-active-bar" hidden>
+         <span id="feats-active-text"></span>
+         <button id="feats-active-reset" type="button">Reset filters</button>
+       </div>
+       <nav id="feats-jump">
+         <button type="button" data-letter-jump="A">A</button>
+         <button type="button" data-letter-jump="B">B</button>
+         <button type="button" data-letter-jump="V">V</button>
+         <button type="button" data-letter-jump="Z">Z</button>
+       </nav>`,
+    );
+    localStorage.setItem("pref:hidden-publishers", '["studio-m"]');
+
     const fetchMock = vi.fn().mockResolvedValueOnce({
       ok: true,
       json: async () => ({
         cap: 1,
-        total: 3,
+        total: 6,
         labels: {},
         tail: [
           {
@@ -1576,8 +1616,8 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
             q: "beta bolt",
           },
           {
-            n: "Zeta Bolt",
-            u: "/power/feats/general/zeta/",
+            n: "Hidden Studio M",
+            u: "/power/feats/general/hidden-studio-m/",
             sys: "power",
             k: "power",
             sl: "Spheres of Power",
@@ -1585,8 +1625,48 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
             cl: "General",
             t: [],
             p: "",
-            m: "Zeta",
-            q: "zeta bolt",
+            m: "Excluded",
+            q: "hidden studio m",
+            pr: "pub:studio-m",
+          },
+          {
+            n: "Vampire Bite",
+            u: "/power/feats/general/vampire-bite/",
+            sys: "power",
+            k: "power",
+            sl: "Spheres of Power",
+            cat: "general",
+            cl: "General",
+            t: [],
+            p: "",
+            m: "Vampire",
+            q: "vampire bite",
+          },
+          {
+            n: "Vital Strike",
+            u: "/power/feats/general/vital-strike/",
+            sys: "power",
+            k: "power",
+            sl: "Spheres of Power",
+            cat: "general",
+            cl: "General",
+            t: [],
+            p: "",
+            m: "Vital",
+            q: "vital strike",
+          },
+          {
+            n: "Vortex",
+            u: "/power/feats/general/vortex/",
+            sys: "power",
+            k: "power",
+            sl: "Spheres of Power",
+            cat: "general",
+            cl: "General",
+            t: [],
+            p: "",
+            m: "Vortex",
+            q: "vortex",
           },
         ],
       }),
@@ -1611,21 +1691,180 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
 
     const search = document.querySelector<HTMLInputElement>("#feats-search");
     if (!search) throw new Error("Missing search input");
-    search.value = "zeta";
+    search.value = "vital";
     search.dispatchEvent(new Event("input"));
     await new Promise((resolve) => setTimeout(resolve, 260));
     await flush();
 
-    expect(added.get("B")).toBe(true);
-    expect(added.get("Z")).toBe(false);
+    // Only the matching letter group and row are constructed & appended.
+    expect(added.has("B")).toBe(false);
+    expect(added.get("V")).toBe(false);
     expect(
-      document.querySelector<HTMLElement>('.browse-row[data-name="beta bolt"]')
-        ?.hidden,
+      document.querySelector('.browse-row[data-name="beta bolt"]'),
+    ).toBeNull();
+    expect(
+      document.querySelector('.browse-row[data-name="vampire bite"]'),
+    ).toBeNull();
+    expect(
+      document.querySelector('.browse-row[data-name="vortex"]'),
+    ).toBeNull();
+    expect(
+      document.querySelector<HTMLElement>(
+        '.browse-row[data-name="vital strike"]',
+      )?.hidden,
+    ).toBe(false);
+    // Exact eligible count includes unmounted eligible tail rows and excludes
+    // the preference-hidden row (1 SSR + 4 eligible tail = 5 eligible).
+    expect(document.getElementById("feats-active-text")?.textContent).toBe(
+      "Showing 1 of 5 feats",
+    );
+    expect(
+      document.querySelector<HTMLButtonElement>('[data-letter-jump="B"]')
+        ?.disabled,
     ).toBe(true);
     expect(
-      document.querySelector<HTMLElement>('.browse-row[data-name="zeta bolt"]')
-        ?.hidden,
+      document.querySelector<HTMLButtonElement>('[data-letter-jump="V"]')
+        ?.disabled,
     ).toBe(false);
+
+    // Clearing the filter materializes remaining eligible tail rows in exact
+    // alphabetical order (both across letter groups and inside letter V).
+    document.getElementById("feats-active-reset")?.click();
+    expect(
+      Array.from(
+        document.querySelectorAll<HTMLElement>(".browse-letter-group"),
+        (g) => g.dataset.letter,
+      ),
+    ).toEqual(["A", "B", "V"]);
+    expect(
+      Array.from(
+        document.querySelectorAll<HTMLElement>(
+          '.browse-letter-group[data-letter="V"] .browse-row',
+        ),
+        (r) => r.dataset.name,
+      ),
+    ).toEqual(["vampire bite", "vital strike", "vortex"]);
+    expect(
+      document.querySelector('.browse-row[data-name="hidden studio m"]'),
+    ).toBeNull();
+    expect(document.getElementById("feats-count")?.textContent).toBe(
+      "Showing 5 feats",
+    );
+    expect(
+      document.querySelector<HTMLButtonElement>('[data-letter-jump="B"]')
+        ?.disabled,
+    ).toBe(false);
+    vi.restoreAllMocks();
+  });
+
+  it("skips redundant DOM hidden mutations on default unfiltered initial load while still applying URL filters and preferences", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ cap: 2, total: 2, labels: {}, tail: [] }),
+      }),
+    );
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.setAttribute("data-tail-defer", "true");
+    document
+      .querySelector("#feats-table")
+      ?.insertAdjacentHTML(
+        "beforebegin",
+        '<p id="feats-count" data-total-count="300">Showing 2 of 300 feats</p>',
+      );
+    const tbody = document.querySelector<HTMLElement>(".browse-letter-group");
+    if (!tbody) throw new Error("Missing tbody");
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    tbody.innerHTML = `
+      <tr class="browse-row power" data-name="alpha" data-search="alpha" data-system="power" data-provenance="pub:drop-dead-studios edition:ultimate" data-category="general" data-tags="" data-href="/power/feats/general/alpha/"><td>Alpha</td></tr>
+      <tr class="browse-row might" data-name="alacrity" data-search="alacrity" data-system="might" data-provenance="pub:drop-dead-studios" data-category="combat" data-tags="" data-href="/might/feats/combat/alacrity/"><td>Alacrity</td></tr>
+    `;
+
+    const hiddenWrites: string[] = [];
+    const watchHidden = (el: HTMLElement, label: string) => {
+      const proto = Object.getOwnPropertyDescriptor(
+        HTMLElement.prototype,
+        "hidden",
+      );
+      if (!proto?.get || !proto.set) return;
+      Object.defineProperty(el, "hidden", {
+        configurable: true,
+        get() {
+          return proto.get?.call(this);
+        },
+        set(value: boolean) {
+          hiddenWrites.push(`${label}=${value}`);
+          proto.set?.call(this, value);
+        },
+      });
+    };
+    document.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
+      watchHidden(row, row.dataset.name ?? "row");
+    });
+    watchHidden(tbody, "group-A");
+    const replaceStateSpy = vi.spyOn(history, "replaceState");
+
+    // 1. Default unfiltered load with zero default-hidden rows: zero mutations.
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(hiddenWrites).toEqual([]);
+    expect(replaceStateSpy).not.toHaveBeenCalled();
+
+    // 2. Active URL filter bypasses fast-path and hides non-matching row immediately.
+    document.dispatchEvent(new Event("astro:before-swap"));
+    history.replaceState({}, "", "/feats/?q=alpha");
+    replaceStateSpy.mockClear();
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(hiddenWrites).toContain("alacrity=true");
+    expect(
+      document.querySelector<HTMLElement>('[data-name="alpha"]')?.hidden,
+    ).toBe(false);
+    expect(
+      document.querySelector<HTMLElement>('[data-name="alacrity"]')?.hidden,
+    ).toBe(true);
+
+    // 3. Non-default preferences bypass fast-path and filter immediately.
+    document.dispatchEvent(new Event("astro:before-swap"));
+    history.replaceState({}, "", "/feats/");
+    search.value = "";
+    tbody.hidden = false;
+    tbody.querySelectorAll<HTMLElement>(".browse-row").forEach((r) => {
+      r.hidden = false;
+    });
+    hiddenWrites.length = 0;
+    localStorage.setItem("pref:hidden-publishers", '["drop-dead-studios"]');
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(
+      document.querySelector<HTMLElement>('[data-name="alpha"]')?.hidden,
+    ).toBe(true);
+    expect(
+      document.querySelector<HTMLElement>('[data-name="alacrity"]')?.hidden,
+    ).toBe(true);
+
+    // 4. Default Polished mode hides only edition:original rows without touching
+    // already-visible Ultimate/Might rows.
+    document.dispatchEvent(new Event("astro:before-swap"));
+    localStorage.clear();
+    search.value = "";
+    tbody.hidden = false;
+    tbody.innerHTML = `
+      <tr class="browse-row power" data-name="alpha" data-search="alpha" data-system="power" data-provenance="pub:drop-dead-studios edition:ultimate" data-category="general" data-tags="" data-href="/power/feats/general/alpha/"><td>Alpha</td></tr>
+      <tr class="browse-row power" data-name="alpha orig" data-search="alpha orig" data-system="power" data-provenance="pub:drop-dead-studios edition:original" data-category="general" data-tags="" data-href="/power/feats/general/alpha-orig/"><td>Alpha Orig</td></tr>
+    `;
+    hiddenWrites.length = 0;
+    document.querySelectorAll<HTMLElement>(".browse-row").forEach((row) => {
+      watchHidden(row, row.dataset.name ?? "row");
+    });
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(hiddenWrites).toEqual(["alpha orig=true"]);
+    expect(document.getElementById("feats-count")?.textContent).toBe(
+      "Showing 1 of 300 feats",
+    );
+    replaceStateSpy.mockRestore();
   });
 
   it("shows a preferences empty state with link and hides Reset when preferences hide all rows", async () => {
@@ -1655,5 +1894,164 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     expect(prefLink?.hidden).toBe(false);
     expect(prefLink?.getAttribute("href")).toContain("/preferences/");
     expect(reset?.hidden).toBe(true);
+  });
+
+  it("decodes compact v2 browseTailResponse with data-label cells, lazy search text, and stable total counts", async () => {
+    const tableWrap = document.getElementById("feats-table") as HTMLElement;
+    tableWrap.setAttribute(
+      "data-systems",
+      JSON.stringify({
+        power: {
+          label: "Spheres of Power",
+          shortLabel: "Power",
+          cssKey: "power",
+          route: "/power/",
+        },
+      }),
+    );
+    tableWrap.setAttribute("data-books", JSON.stringify(["Ultimate Spheres"]));
+    tableWrap.insertAdjacentHTML(
+      "beforebegin",
+      '<p id="feats-count" data-total-count="302">Showing 1 of 302 feats</p>',
+    );
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.setAttribute("data-tail-defer", "true");
+    const ssrRow = document.querySelector<HTMLElement>(".browse-row");
+    if (ssrRow) {
+      ssrRow.removeAttribute("data-search");
+      ssrRow.removeAttribute("data-href");
+      ssrRow.setAttribute("data-b", "0");
+      ssrRow.setAttribute("data-x", "alteration");
+      ssrRow.innerHTML =
+        '<td class="browse-cell browse-cell-name"><a href="/power/feats/general/alpha/" class="browse-name-link">Alpha</a></td>';
+    }
+
+    const catalogRows: BrowseRow[] = [
+      ...Array.from({ length: BROWSE_SSR_CAP }, (_, i) => ({
+        key: `/power/feats/general/head-${i}/`,
+        id: `head-${i}`,
+        name: `Head ${i}`,
+        system: "power",
+        cssKey: "power",
+        category: "general",
+        categoryLabel: "General",
+        sourceBook: "usop",
+        sourceBookTitle: "Ultimate Spheres",
+        provenance: "pub:drop-dead-studios",
+        tags: ["feat"],
+        detail: "",
+        summary: "Head summary",
+        href: `/power/feats/general/head-${i}/`,
+      })),
+      {
+        key: "/power/feats/general/zodiac-bolt/",
+        id: "zodiac-bolt",
+        name: "Zodiac Bolt",
+        system: "power",
+        cssKey: "power",
+        category: "general",
+        categoryLabel: "General",
+        sourceBook: "arcforge",
+        sourceBookTitle: "Arcforge Compendium",
+        provenance: "pub:legendary-games",
+        tags: ["feat", "magic-feat"],
+        displayTags: ["magic-feat"],
+        sphereLabel: "Destruction",
+        detail: "Caster level 5th",
+        summary: "Starlight blast",
+        href: "/power/feats/general/zodiac-bolt/",
+      },
+    ];
+    const tagMap = new Map([
+      ["feat", { label: "Feat" }],
+      ["magic-feat", { label: "Magic Feat" }],
+    ]);
+    const tailJson = await browseTailResponse(catalogRows, tagMap).json();
+    expect(tailJson.v).toBe(2);
+    expect(tailJson.books).toContain("Arcforge Compendium");
+
+    const fetchMock = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => tailJson,
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    // Deferred tail preserves accurate total count without churning to "1+".
+    const countEl = document.getElementById("feats-count") as HTMLElement;
+    expect(countEl.textContent).toBe("Showing 1 of 302 feats");
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    // Lazy search matches interned book title on tail row after filter triggers tail load.
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    search.value = "arcforge";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    await flush();
+
+    const tailRowEl = document.querySelector<HTMLElement>(
+      '.browse-row[data-name="zodiac bolt"]',
+    );
+    expect(tailRowEl).not.toBeNull();
+    expect(tailRowEl?.hidden).toBe(false);
+    expect(tailRowEl?.hasAttribute("data-search")).toBe(false);
+    expect(tailRowEl?.hasAttribute("data-href")).toBe(false);
+    expect(tailRowEl?.querySelector(".browse-cell-label")).toBeNull();
+    expect(
+      tailRowEl?.querySelector(".browse-cell-name")?.hasAttribute("data-label"),
+    ).toBe(false);
+    expect(
+      tailRowEl?.querySelector(".browse-cell-tags")?.getAttribute("data-label"),
+    ).toBe("Tags");
+    expect(
+      document.querySelector<HTMLElement>('.browse-row[data-name="alpha"]')
+        ?.hidden,
+    ).toBe(true);
+  });
+
+  it("defers TomSelect hydration when placeholders are present until interaction or URL filter", async () => {
+    const tomMod = await import("@spheres-wiki/core/lib/tomSelectInit");
+    const spy = vi.spyOn(tomMod, "createTomSelect");
+    spy.mockClear();
+
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.removeAttribute("data-tail-url");
+    document
+      .getElementById("feats-system")
+      ?.insertAdjacentHTML(
+        "beforebegin",
+        '<div class="ts-wrapper single ts-placeholder-wrapper" id="feats-system-placeholder"><div class="ts-control"><input readonly /></div></div>',
+      );
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(spy).not.toHaveBeenCalled();
+    expect(document.getElementById("feats-system-placeholder")).not.toBeNull();
+
+    // Pointer hover triggers lazy TomSelect mount and removes placeholder.
+    document
+      .getElementById("feats-system-placeholder")
+      ?.dispatchEvent(new Event("pointerenter"));
+    await flush();
+    expect(spy).toHaveBeenCalled();
+    expect(document.getElementById("feats-system-placeholder")).toBeNull();
+
+    // Active URL query param hydrates immediately even with placeholder present.
+    spy.mockClear();
+    document.dispatchEvent(new Event("astro:before-swap"));
+    history.replaceState({}, "", "/feats/?system=power");
+    document
+      .getElementById("feats-system")
+      ?.insertAdjacentHTML(
+        "beforebegin",
+        '<div class="ts-wrapper single ts-placeholder-wrapper" id="feats-system-placeholder"><div class="ts-control"><input readonly /></div></div>',
+      );
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    expect(spy).toHaveBeenCalled();
+    expect(document.getElementById("feats-system-placeholder")).toBeNull();
+    spy.mockRestore();
   });
 });

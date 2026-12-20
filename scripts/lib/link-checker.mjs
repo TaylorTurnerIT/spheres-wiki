@@ -106,10 +106,11 @@ function validateFragment(target, targetUrl, href, fragmentIdCache) {
   return ids.has(fragment) ? null : `missing anchor #${fragment}: ${href}`;
 }
 
-function validateHref(href, sourceUrl, ctx) {
-  if (/^https?:(?!\/\/)/i.test(href)) {
-    return `malformed external URL (missing //): ${href}`;
-  }
+function isRootRelativeHref(href) {
+  return href.startsWith("/") && !href.startsWith("//");
+}
+
+function validateInternalHref(href, sourceUrl, ctx) {
   const parsed = parseInternalUrl(href, sourceUrl, ctx.origin);
   if (!parsed) return null;
   if (parsed.error) return parsed.error;
@@ -124,6 +125,19 @@ function validateHref(href, sourceUrl, ctx) {
     );
   }
   return null;
+}
+
+function validateHref(href, sourceUrl, ctx) {
+  if (/^https?:(?!\/\/)/i.test(href)) {
+    return `malformed external URL (missing //): ${href}`;
+  }
+  if (isRootRelativeHref(href)) {
+    if (ctx.rootHrefCache.has(href)) return ctx.rootHrefCache.get(href);
+    const result = validateInternalHref(href, "/", ctx);
+    ctx.rootHrefCache.set(href, result);
+    return result;
+  }
+  return validateInternalHref(href, sourceUrl, ctx);
 }
 
 export function runLinkCheck({
@@ -148,6 +162,7 @@ export function runLinkCheck({
     knownFiles: new Set(htmlFiles),
     existsCache: new Map(),
     fragmentIdCache: new Map(),
+    rootHrefCache: new Map(),
   };
 
   const errors = [];

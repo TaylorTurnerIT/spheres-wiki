@@ -1,3 +1,4 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
 /*
  * Canonical TomSelect stylesheet — complete replacement for
  * `tom-select/dist/css/tom-select.css`.
@@ -149,6 +150,7 @@
     color: var(--clr-text);
     font-size: var(--fs-sm);
     padding: 0.5rem 0.75rem;
+    min-height: 2.25rem;
     cursor: text;
   }
 
@@ -156,6 +158,10 @@
     color: var(--clr-text);
     font-size: var(--fs-sm);
     min-width: 7rem;
+  }
+
+  .archetypes-selector-group .ts-placeholder-wrapper .ts-control > input {
+    cursor: text;
   }
 
   .archetypes-selector-group .ts-control > input::placeholder {

@@ -424,4 +424,126 @@ describe("tabbedContentClient (#42)", () => {
         ?.getAttribute("data-toc"),
     ).toBe("rules");
   });
+
+  it("resolves deferred anchors from compact JSON map and hydrates lazy TOC templates from tab fragments", async () => {
+    teardownTabbedContent();
+    let reinitCount = 0;
+    const onReinit = () => {
+      reinitCount += 1;
+    };
+    document.addEventListener("article-toc:reinit", onReinit);
+    try {
+      document.body.innerHTML = `
+        <div class="article-layout">
+          <div class="content-area">
+            <div class="tabbed-content" id="tabs-json" data-initial-tab="rules">
+              <nav class="tab-nav">
+                <button class="tab active" data-tab="rules" aria-selected="true" tabindex="0">Rules</button>
+                <button class="tab" data-tab="boons" aria-selected="false" tabindex="-1">Boons</button>
+              </nav>
+              <details class="tabbed-mobile-toc">
+                <summary>On this page</summary>
+                <nav class="sphere-mobile-toc-body"></nav>
+              </details>
+              <script type="application/json" data-deferred-anchors>{"boons":["boons-heading","wild-surge"]}</script>
+              <div class="tab-panels">
+                <div class="tab-panel active" data-tab-panel="rules">
+                  <template data-toc-template="rules"><nav class="article-toc" data-toc="rules"></nav></template>
+                  <template data-mobile-toc-template="rules"><div><a href="#rules-top">Rules</a></div></template>
+                  <a id="jump-wild-surge" href="#wild-surge">Wild Surge</a>
+                </div>
+                <div class="tab-panel" data-tab-panel="boons" hidden>
+                  <span id="boons-heading" data-deferred-anchor-placeholder hidden></span>
+                  <template data-tab-content-src="/tabs/boons/"></template>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside id="article-sidebar"></aside>
+        </div>
+      `;
+
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          ok: true,
+          text: async () => `
+            <template data-toc-template="boons"><nav class="article-toc" data-toc="boons"></nav></template>
+            <template data-mobile-toc-template="boons"><div><a href="#wild-surge">Wild Surge</a></div></template>
+            <div data-tab-fragment><h2 id="boons-heading">Boons</h2><article id="wild-surge">Wild Surge</article></div>
+          `,
+        }),
+      );
+
+      initializeTabbedContent();
+      await new Promise((resolve) => setTimeout(resolve, 25));
+      await flush();
+
+      document.getElementById("jump-wild-surge")?.click();
+      await flush();
+
+      expect(
+        document
+          .querySelector<HTMLElement>('[data-tab="boons"]')
+          ?.getAttribute("aria-selected"),
+      ).toBe("true");
+      expect(
+        document
+          .querySelector("#article-sidebar .article-toc")
+          ?.getAttribute("data-toc"),
+      ).toBe("boons");
+      expect(
+        document.querySelector(
+          ".tabbed-mobile-toc .sphere-mobile-toc-body a[href='#wild-surge']",
+        )?.textContent,
+      ).toBe("Wild Surge");
+      expect(document.querySelectorAll("#boons-heading")).toHaveLength(1);
+      expect(reinitCount).toBeGreaterThanOrEqual(2);
+    } finally {
+      document.removeEventListener("article-toc:reinit", onReinit);
+    }
+  });
+
+  it("preserves an SSR sidebar ArticleTOC matching the active tab slug and swaps it on tab change", async () => {
+    const sidebar = document.getElementById("article-sidebar");
+    const ssrToc = sidebar?.querySelector<HTMLElement>(".article-toc");
+    if (!ssrToc) throw new Error("Missing sidebar .article-toc fixture");
+    ssrToc.dataset.tocTab = "rules";
+
+    let reinitCount = 0;
+    const onReinit = () => {
+      reinitCount++;
+    };
+    document.addEventListener("article-toc:reinit", onReinit);
+
+    try {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          ok: true,
+          text: async () => "<div class='loaded-boons'>Boons</div>",
+        }),
+      );
+
+      initializeTabbedContent();
+      await new Promise((resolve) => setTimeout(resolve, 25));
+      await flush();
+
+      expect(document.querySelector("#article-sidebar .article-toc")).toBe(
+        ssrToc,
+      );
+      expect(reinitCount).toBeGreaterThanOrEqual(1);
+
+      document.querySelector<HTMLButtonElement>('[data-tab="boons"]')?.click();
+      await flush();
+
+      const swappedToc = document.querySelector<HTMLElement>(
+        "#article-sidebar .article-toc",
+      );
+      expect(swappedToc).not.toBe(ssrToc);
+      expect(swappedToc?.getAttribute("data-toc")).toBe("boons");
+    } finally {
+      document.removeEventListener("article-toc:reinit", onReinit);
+    }
+  });
 });

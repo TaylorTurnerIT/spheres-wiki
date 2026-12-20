@@ -1,5 +1,6 @@
 import { render } from "astro:content";
 import { url } from "@spheres-wiki/core/lib/url";
+import type { BuilderBodiesPayload } from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
 import {
   type BuilderStore,
   serializeBoon,
@@ -482,10 +483,17 @@ export async function getCastingTraditionPageData(): Promise<CastingTraditionPag
   };
 }
 
-async function buildCastingTraditionBuilderStore(
+interface BuiltBuilderArtifacts {
+  store: BuilderStore;
+  bodies: BuilderBodiesPayload;
+}
+
+let cachedBuilderArtifacts: Promise<BuiltBuilderArtifacts> | null = null;
+
+async function buildCastingTraditionBuilderArtifacts(
   maps: BuilderMaps,
   collEntries: Map<string, RawCollectionEntry>,
-): Promise<BuilderStore> {
+): Promise<BuiltBuilderArtifacts> {
   const drawbacks = powerEntries(maps.drawbackMap.values());
   const boons = powerEntries(maps.boonMap.values());
   const traditions = powerEntries(maps.traditionMap.values());
@@ -505,51 +513,80 @@ async function buildCastingTraditionBuilderStore(
     renderBodies(boons, "boon", collEntries, maps.bookMetaMap),
   ]);
 
+  const drawbackBodyMap: Record<string, string> = {};
+  const serializedDrawbacks = allDrawbacks.map((entry, index) => {
+    const html = drawbackBodies[index] ?? "";
+    if (html) drawbackBodyMap[entry.id] = html;
+    return serializeDrawback(
+      entry,
+      html,
+      maps.bookMetaMap,
+      sphereById,
+      supersededDrawbacks.has(supersededEntryKey(entry)),
+    );
+  });
+
+  const boonBodyMap: Record<string, string> = {};
+  const serializedBoons = boons.map((entry, index) => {
+    const html = boonBodies[index] ?? "";
+    if (html) boonBodyMap[entry.id] = html;
+    return serializeBoon(
+      entry,
+      html,
+      maps.bookMetaMap,
+      supersededBoons.has(supersededEntryKey(entry)),
+    );
+  });
+
   return {
-    drawbacks: allDrawbacks.map((entry, index) =>
-      serializeDrawback(
-        entry,
-        drawbackBodies[index] ?? "",
-        maps.bookMetaMap,
-        sphereById,
-        supersededDrawbacks.has(supersededEntryKey(entry)),
+    store: {
+      drawbacks: serializedDrawbacks,
+      boons: serializedBoons,
+      traditions: traditions.map((entry) =>
+        serializeTradition(
+          entry,
+          maps.bookMetaMap,
+          supersededTraditions.has(supersededEntryKey(entry)),
+        ),
       ),
-    ),
-    boons: boons.map((entry, index) =>
-      serializeBoon(
-        entry,
-        boonBodies[index] ?? "",
-        maps.bookMetaMap,
-        supersededBoons.has(supersededEntryKey(entry)),
-      ),
-    ),
-    traditions: traditions.map((entry) =>
-      serializeTradition(
-        entry,
-        maps.bookMetaMap,
-        supersededTraditions.has(supersededEntryKey(entry)),
-      ),
-    ),
+    },
+    bodies: {
+      drawbacks: drawbackBodyMap,
+      boons: boonBodyMap,
+    },
   };
 }
 
+function getBuilderArtifactsFromContent(): Promise<BuiltBuilderArtifacts> {
+  if (!cachedBuilderArtifacts) {
+    cachedBuilderArtifacts = (async () => {
+      const store = await resolveEntryStore();
+      const maps: BuilderMaps = {
+        drawbackMap: store.of<DrawbackEntry>("drawback") as Map<
+          string,
+          DrawbackEntry
+        >,
+        boonMap: store.of<BoonEntry>("boon") as Map<string, BoonEntry>,
+        traditionMap: store.of<TraditionEntry>("tradition") as Map<
+          string,
+          TraditionEntry
+        >,
+        sphereMap: store.of<SphereEntry>("sphere") as Map<string, SphereEntry>,
+        bookMetaMap: store.books as Map<string, BookMeta>,
+      };
+      return buildCastingTraditionBuilderArtifacts(
+        maps,
+        store.rawEntries as Map<string, RawCollectionEntry>,
+      );
+    })();
+  }
+  return cachedBuilderArtifacts;
+}
+
 export async function buildCastingTraditionBuilderStoreFromContent(): Promise<BuilderStore> {
-  const store = await resolveEntryStore();
-  const maps: BuilderMaps = {
-    drawbackMap: store.of<DrawbackEntry>("drawback") as Map<
-      string,
-      DrawbackEntry
-    >,
-    boonMap: store.of<BoonEntry>("boon") as Map<string, BoonEntry>,
-    traditionMap: store.of<TraditionEntry>("tradition") as Map<
-      string,
-      TraditionEntry
-    >,
-    sphereMap: store.of<SphereEntry>("sphere") as Map<string, SphereEntry>,
-    bookMetaMap: store.books as Map<string, BookMeta>,
-  };
-  return buildCastingTraditionBuilderStore(
-    maps,
-    store.rawEntries as Map<string, RawCollectionEntry>,
-  );
+  return (await getBuilderArtifactsFromContent()).store;
+}
+
+export async function buildCastingTraditionBuilderBodiesFromContent(): Promise<BuilderBodiesPayload> {
+  return (await getBuilderArtifactsFromContent()).bodies;
 }

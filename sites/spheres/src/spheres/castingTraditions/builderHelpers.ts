@@ -1,8 +1,9 @@
-import type {
-  BuilderStore,
-  ClientBoon,
-  ClientDrawback,
-  ClientTradition,
+import {
+  type BuilderStore,
+  type ClientBoon,
+  type ClientDrawback,
+  type ClientTradition,
+  stripHtml,
 } from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
 import { canonicalSphereId } from "@spheres-wiki/spheres/lib/canonicalSphereId";
 import {
@@ -43,15 +44,11 @@ export {
 
 // ── Serialization ───────────────────────────────────────────────────────────
 
-function stripHtml(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .trim();
+const BUILDER_SNIPPET_LIMIT = 200;
+
+function toSnippet(bodyHtml: string): string | undefined {
+  const plain = stripHtml(bodyHtml);
+  return plain ? plain.slice(0, BUILDER_SNIPPET_LIMIT) : undefined;
 }
 
 function powerEntryProvenance(
@@ -120,24 +117,24 @@ export function serializeDrawback(
     supersededByPolished,
   );
   const { sphere, spheres } = normalizeDrawbackSpheres(entry, sphereById);
+  const snippet = toSnippet(bodyHtml);
   return {
     id: entry.id,
     name: entry.name,
     drawbackKind: entry.drawbackKind,
     drawbackValue: entry.drawbackValue,
-    sphere,
-    spheres,
+    ...(sphere ? { sphere } : {}),
+    ...(spheres ? { spheres } : {}),
     sourceBookTitle:
       bookMetaMap.get(entry.sourceBook)?.title ?? entry.sourceBook,
     ...(provenance ? { provenance } : {}),
     tags: entry.tags ?? [],
-    bodyHtml,
-    bodyPlain: stripHtml(bodyHtml),
-    choices: entry.choices ?? null,
-    requires: entry.requires ?? null,
-    incompatible: entry.incompatible ?? null,
-    rules: entry.rules ?? null,
-    buyoff: entry.buyoff ?? null,
+    ...(snippet ? { snippet } : {}),
+    ...(entry.choices ? { choices: entry.choices } : {}),
+    ...(entry.requires ? { requires: entry.requires } : {}),
+    ...(entry.incompatible ? { incompatible: entry.incompatible } : {}),
+    ...(entry.rules ? { rules: entry.rules } : {}),
+    ...(entry.buyoff ? { buyoff: entry.buyoff } : {}),
   };
 }
 
@@ -152,6 +149,7 @@ export function serializeBoon(
     bookMetaMap,
     supersededByPolished,
   );
+  const snippet = toSnippet(bodyHtml);
   return {
     id: entry.id,
     name: entry.name,
@@ -160,12 +158,11 @@ export function serializeBoon(
       bookMetaMap.get(entry.sourceBook)?.title ?? entry.sourceBook,
     ...(provenance ? { provenance } : {}),
     tags: entry.tags ?? [],
-    bodyHtml,
-    bodyPlain: stripHtml(bodyHtml),
-    choices: entry.choices ?? null,
-    requires: entry.requires ?? null,
-    incompatible: entry.incompatible ?? null,
-    rules: entry.rules ?? null,
+    ...(snippet ? { snippet } : {}),
+    ...(entry.choices ? { choices: entry.choices } : {}),
+    ...(entry.requires ? { requires: entry.requires } : {}),
+    ...(entry.incompatible ? { incompatible: entry.incompatible } : {}),
+    ...(entry.rules ? { rules: entry.rules } : {}),
   };
 }
 
@@ -188,8 +185,10 @@ export function serializeTradition(
     drawbacks: entry.drawbacks ?? [],
     sphereDrawbacks: entry.sphereDrawbacks ?? [],
     boons: entry.boons ?? [],
-    choices: entry.choices ?? null,
-    choiceSelections: entry.choiceSelections ?? null,
+    ...(entry.choices ? { choices: entry.choices } : {}),
+    ...(entry.choiceSelections
+      ? { choiceSelections: entry.choiceSelections }
+      : {}),
   };
 }
 

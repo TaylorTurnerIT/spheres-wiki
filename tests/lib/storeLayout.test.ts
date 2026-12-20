@@ -58,4 +58,38 @@ describe("Store top showcase", () => {
     expect(store).not.toContain("data-publisher-tier");
     expect(store).toContain("activeBookSlugs");
   });
+
+  it("prioritizes above-the-fold Store Core Books, uses responsive cover widths and #ui-cart, and applies content-visibility", () => {
+    const bookCard = readSrc("packages/core/src/components/BookCard.astro");
+    expect(store).toMatch(/<StoreBar[^>]*eagerCoreBooks/);
+    expect(storeBar).toContain("eagerCoreBooks = false");
+    expect(storeBar).toContain("const EAGER_CORE_BOOK_LIMIT = 2;");
+    expect(storeBar).toContain("eager={index < eagerCoreCount}");
+    expect(storeBar).toContain("priority={index === firstPriorityCoreIndex}");
+    expect(bookCard).toContain("widths={[184, 360]}");
+    expect(bookCard).toContain('sizes="(max-width: 768px) 162px, 182px"');
+    expect(store).toContain("const STORE_COVER_WIDTHS = [184, 360];");
+    expect(store).toContain(
+      'const STORE_COVER_SIZES = "(max-width: 768px) 162px, 182px";',
+    );
+    expect(store).toContain('rel="preload"');
+    expect(store).toContain('as="image"');
+    expect(store).toContain("imagesrcset={lcpCoverPreload.srcSet}");
+    expect(store).toContain(
+      "imagesizes={lcpCoverPreload.srcSet ? lcpCoverPreload.sizes : undefined}",
+    );
+    expect(store).toContain(
+      "href={lcpCoverPreload.srcSet ? undefined : lcpCoverPreload.src}",
+    );
+    expect(store).toContain('fetchpriority="high"');
+    expect(store).toContain('slot="head"');
+    expect(bookCard).toContain('href="#ui-cart"');
+    expect(bookCard).not.toContain("M2 2h2l2.5 8h6l1.5-5H6.5");
+    expect(bookCard).toContain("fetchpriority={coverFetchPriority}");
+    expect(store).toContain("content-visibility: auto;");
+    expect(store).toContain("contain-intrinsic-size: auto 340px;");
+    expect(css).toContain(
+      ".class-feature,\n  .class-feature .entry-card-block",
+    );
+  });
 });

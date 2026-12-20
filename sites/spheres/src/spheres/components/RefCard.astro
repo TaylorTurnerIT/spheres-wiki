@@ -1,4 +1,6 @@
 ---
+import "@spheres-wiki/core/styles/components/ref-cards.css";
+import "@/styles/components/spheres-ref-cards.css";
 import SphereIcon from "@spheres-wiki/spheres/components/SphereIcon.astro";
 import { url } from "@spheres-wiki/core/lib/url";
 import { SYSTEMS, SYSTEM_DEFAULT } from '@/config/site';
@@ -48,7 +50,7 @@ const cfg = sys
               data-pref-system={system}
               data-pref-provenance={provenanceOf(s, supersededSpheres)}
             >
-              <SphereIcon icon={s.icon} system={system} /><span class="sphere-col-name">{s.name}</span>
+              <SphereIcon icon={s.icon} system={system} size="sm" loading="eager" /><span class="sphere-col-name">{s.name}</span>
             </a>
           ))}
         </div>

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   buildContentSecurityPolicy,
+  compactInlineScript,
   serializeInlineJson,
   sha256CspHash,
 } from "@spheres-wiki/core/lib/csp";
@@ -73,7 +74,9 @@ describe("Content Security Policy (#273)", () => {
     expect(base).toContain(
       '<meta http-equiv="Content-Security-Policy" content={cspContent} />',
     );
-    expect(base).toContain("buildContentSecurityPolicy([earlyBootScript]");
+    expect(base).toContain(
+      "buildContentSecurityPolicy(\n  [standardEarlyBootScript, collageEarlyBootScript],",
+    );
     expect(base).toContain("<script is:inline set:html={earlyBootScript} />");
     expect(tabFragment).toContain(
       '<meta http-equiv="Content-Security-Policy" content={cspContent} />',
@@ -87,13 +90,14 @@ describe("Content Security Policy (#273)", () => {
     const scrapeProof = readRepoFile(
       "packages/core/src/components/ScrapeProof.astro",
     );
-    expect(tabbed).not.toMatch(/<script\b[^>]*\bis:inline\b/);
-    // ScrapeProof may only emit a non-executable JSON data block via is:inline.
-    const scrapeInlineMatches = [
-      ...scrapeProof.matchAll(/<script\b([^>]*\bis:inline\b[^>]*)>/g),
-    ];
-    for (const m of scrapeInlineMatches) {
-      expect(m[1]).toContain('type="application/json"');
+    // TabbedContent and ScrapeProof may only emit non-executable JSON data blocks via is:inline.
+    for (const src of [tabbed, scrapeProof]) {
+      const inlineMatches = [
+        ...src.matchAll(/<script\b([^>]*\bis:inline\b[^>]*)>/g),
+      ];
+      for (const m of inlineMatches) {
+        expect(m[1]).toContain('type="application/json"');
+      }
     }
   });
 
@@ -110,5 +114,15 @@ describe("Content Security Policy (#273)", () => {
       );
       expect(limit("_astro/icon.svg", Buffer.from("<svg/>"))).toBeUndefined();
     }
+  });
+
+  it("compacts inline boot scripts safely and memoizes identical CSP policies", () => {
+    const raw =
+      "  // comment line\n\n  var a = 1;\n  var re = /^#[0-9a-f]{6}$/i;\n";
+    const compacted = compactInlineScript(raw);
+    expect(compacted).toBe("var a = 1;\nvar re = /^#[0-9a-f]{6}$/i;");
+    expect(buildContentSecurityPolicy([compacted])).toBe(
+      buildContentSecurityPolicy([compacted]),
+    );
   });
 });

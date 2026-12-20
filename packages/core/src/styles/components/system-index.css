@@ -1,13 +1,6 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
 @layer components {
   /* ── System Index Pages Layout ───────────────────────────── */
-  .page-subtitle {
-    font-family: var(--font-body);
-    font-size: var(--fs-md);
-    font-style: italic;
-    color: var(--clr-muted);
-    margin-bottom: 20px;
-    line-height: 1.55;
-  }
   .gs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -266,5 +259,11 @@
     .class-roster {
       grid-template-columns: 1fr;
     }
+  }
+}
+
+@layer overrides {
+  .class-item[hidden] {
+    display: none;
   }
 }

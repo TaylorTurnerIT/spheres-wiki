@@ -307,6 +307,41 @@ describe("renderMarkdownWithHeadings", () => {
       { depth: 2, slug: "visible-heading", text: "Visible Heading" },
     ]);
   });
+
+  it("isolates heading collection across concurrent cached processor calls", async () => {
+    const fragA: FragmentHeading[] = [];
+    const fragB: FragmentHeading[] = [];
+
+    const [resA, resB, htmlA, htmlB] = await Promise.all([
+      renderMarkdownWithHeadings("## Alpha\n\n### Sub A"),
+      renderMarkdownWithHeadings("## Beta\n\n### Sub B"),
+      renderMarkdownFragment("## Frag One", {
+        headings: fragA,
+        headingIdPrefix: "entry-a",
+      }),
+      renderMarkdownFragment("## Frag Two", {
+        headings: fragB,
+        headingIdPrefix: "entry-b",
+      }),
+    ]);
+
+    expect(resA.headings).toEqual([
+      { depth: 2, slug: "alpha", text: "Alpha" },
+      { depth: 3, slug: "sub-a", text: "Sub A" },
+    ]);
+    expect(resB.headings).toEqual([
+      { depth: 2, slug: "beta", text: "Beta" },
+      { depth: 3, slug: "sub-b", text: "Sub B" },
+    ]);
+    expect(htmlA).toContain('id="entry-a--frag-one"');
+    expect(htmlB).toContain('id="entry-b--frag-two"');
+    expect(fragA).toEqual([
+      { id: "entry-a--frag-one", label: "Frag One", depth: 2 },
+    ]);
+    expect(fragB).toEqual([
+      { id: "entry-b--frag-two", label: "Frag Two", depth: 2 },
+    ]);
+  });
 });
 
 describe("renderPrerequisitesHtml", () => {

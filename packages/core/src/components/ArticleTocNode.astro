@@ -5,14 +5,17 @@ import type { TocNode } from '../lib/articleToc';
 interface Props {
   node: TocNode;
   isTop?: boolean;
+  isActive?: boolean;
   rootDepth: number;
 }
 
-const { node, isTop = false, rootDepth } = Astro.props;
-const indentLevel = Math.min(node.depth - rootDepth, 3);
+const TOC_DEPTH_CLASSES = ["toc-d0", "toc-d1", "toc-d2", "toc-d3"] as const;
+const { node, isTop = false, isActive = false, rootDepth } = Astro.props;
+const indentLevel = Math.max(0, Math.min(node.depth - rootDepth, 3));
+const depthClass = TOC_DEPTH_CLASSES[indentLevel];
 ---
 {isTop ? (
-  <li class="toc-category" data-toc-section={node.id}>
+  <li class:list={["toc-category", { "is-active": isActive }]} data-toc-section={node.id}>
     <a href={`#${node.id}`} class="toc-cat-link">
       <span>{node.label}</span>
     </a>
@@ -28,7 +31,7 @@ const indentLevel = Math.min(node.depth - rootDepth, 3);
   </li>
 ) : (
   <>
-    <a href={`#${node.id}`} data-toc-item={node.id} style={`--toc-depth: ${indentLevel}`}>{node.label}</a>
+    <a href={`#${node.id}`} data-toc-item={node.id} class={depthClass}>{node.label}</a>
     {node.children.map(child => (
       <ArticleTocNode node={child} rootDepth={rootDepth} />
     ))}

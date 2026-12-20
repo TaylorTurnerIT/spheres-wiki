@@ -13,6 +13,22 @@ export function sha256CspHash(scriptContent: string): string {
   return `'sha256-${digest}'`;
 }
 
+const cspCache = new Map<string, string>();
+const compactedScriptCache = new Map<string, string>();
+
+/** Strip full-line comments, blank lines, and indentation from inline boot JS. */
+export function compactInlineScript(source: string): string {
+  const cached = compactedScriptCache.get(source);
+  if (cached !== undefined) return cached;
+  const compacted = source
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !line.startsWith("//"))
+    .join("\n");
+  compactedScriptCache.set(source, compacted);
+  return compacted;
+}
+
 /**
  * Build the `<meta http-equiv="Content-Security-Policy">` directive list (#273).
  *
@@ -27,6 +43,10 @@ export function buildContentSecurityPolicy(
   inlineScripts: readonly string[],
   options: { isDev?: boolean } = {},
 ): string {
+  const cacheKey = `${options.isDev ? "dev" : "prod"}\0${inlineScripts.join("\0")}`;
+  const cached = cspCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+
   const scriptSources = options.isDev
     ? ["'self'", "'unsafe-inline'", "'wasm-unsafe-eval'"]
     : ["'self'", "'wasm-unsafe-eval'", ...inlineScripts.map(sha256CspHash)];
@@ -34,7 +54,7 @@ export function buildContentSecurityPolicy(
     ? "connect-src 'self' ws:"
     : "connect-src 'self'";
 
-  return [
+  const policy = [
     "default-src 'self'",
     `script-src ${scriptSources.join(" ")}`,
     "style-src 'self' 'unsafe-inline'",
@@ -45,4 +65,6 @@ export function buildContentSecurityPolicy(
     "base-uri 'self'",
     "form-action 'self'",
   ].join("; ");
+  cspCache.set(cacheKey, policy);
+  return policy;
 }

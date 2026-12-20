@@ -1,4 +1,5 @@
 ---
+import "../styles/components/store-bar.css";
 import BookCard from './BookCard.astro';
 import type { CoreBookMeta } from '../contracts/entryPlugin';
 import { url } from '../lib/url';
@@ -10,17 +11,32 @@ interface Props {
   coreBooks: ShelfBook[];
   /** Header row and top rule; off where the page has its own title. */
   showHeader?: boolean;
+  /** Load up to the first 2 Core Books covers eagerly (or a custom count; `priority` on the first cover) for above-the-fold showcases. */
+  eagerCoreBooks?: boolean | number;
   title?: string;
   browseHref?: string;
 }
+
+const EAGER_CORE_BOOK_LIMIT = 2;
 
 const {
   latestBooks = [],
   coreBooks,
   showHeader = true,
+  eagerCoreBooks = false,
   title = "Featured Books",
   browseHref = "/store/",
 } = Astro.props;
+const eagerCoreCount =
+  typeof eagerCoreBooks === "number"
+    ? Math.max(0, eagerCoreBooks)
+    : eagerCoreBooks
+      ? EAGER_CORE_BOOK_LIMIT
+      : 0;
+const firstPriorityCoreIndex =
+  eagerCoreCount > 0
+    ? coreBooks.findIndex((book) => !book.isComingSoon)
+    : -1;
 ---
 <div class:list={["home-store", !showHeader && "home-store--bare"]}>
   {showHeader && (
@@ -37,7 +53,14 @@ const {
           <div class="home-store-group-label">Core Books</div>
         </slot>
         <div class="home-store-core-row">
-          {coreBooks.map(book => <BookCard book={book} comingSoon={book.isComingSoon} />)}
+          {coreBooks.map((book, index) => (
+            <BookCard
+              book={book}
+              comingSoon={book.isComingSoon}
+              eager={index < eagerCoreCount}
+              priority={index === firstPriorityCoreIndex}
+            />
+          ))}
         </div>
       </div>
     )}

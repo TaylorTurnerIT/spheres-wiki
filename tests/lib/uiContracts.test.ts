@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ANNOUNCEMENT, SYSTEMS } from "../../sites/spheres/src/config/site";
+import { SYSTEMS } from "../../sites/spheres/src/config/site";
 import {
   CHANGELOG_ENTRIES,
   LATEST_ANNOUNCEMENT,
@@ -42,7 +42,10 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(banner).not.toMatch(/var\(--clr-(power|might|guile|champ)\)/);
     expect(banner).not.toContain("pill");
     expect(banner).not.toContain("data-sphere-image");
-    expect(banner).toContain("initSystemCollageShuffle");
+    expect(banner).not.toContain("<script>");
+    expect(readSrc("packages/core/src/layouts/Base.astro")).toContain(
+      "initSystemCollageShuffle",
+    );
     expect(banner).toMatch(
       /\.system-collage-copy\s+\.page-title\s*\{[^}]*font-size:\s*calc\(clamp\([^)]+\)\s*\*\s*var\(--content-scale\)\);[^}]*text-box-trim:\s*trim-both;[^}]*text-box-edge:\s*cap alphabetic;/s,
     );
@@ -120,7 +123,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
 
   it("does not enable incompatible Astro incrementalBuild alongside concurrency > 1 (#54)", () => {
     const config = readSrc("sites/spheres/astro.config.mjs");
-    expect(config).toContain("concurrency: 6");
+    expect(config).toMatch(/concurrency:\s*(?:[2-9]|\d{2,}|Number\()/);
     expect(config).not.toMatch(/incrementalBuild\s*:\s*true/);
   });
 
@@ -137,7 +140,10 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     ).toBe(false);
     const preloadMatches =
       base.match(/<link\s+rel="preload"[^>]*as="font"[^>]*>/g) ?? [];
-    expect(preloadMatches).toHaveLength(3);
+    expect(preloadMatches).toHaveLength(4);
+    expect(
+      preloadMatches.some((tag) => tag.includes('media="(min-width: 1025px)"')),
+    ).toBe(true);
     for (const tag of preloadMatches) {
       expect(tag).toContain('type="font/woff2"');
       expect(tag).toContain("crossorigin");
@@ -215,7 +221,6 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const page = readSrc("sites/spheres/src/pages/recent-changes/index.astro");
     expect(CHANGELOG_ENTRIES.length).toBeGreaterThanOrEqual(3);
     expect(LATEST_ANNOUNCEMENT).toBeTruthy();
-    expect(ANNOUNCEMENT).toBe(LATEST_ANNOUNCEMENT);
     expect(page).not.toContain("will appear here as they are published");
     expect(page).toContain("CHANGELOG_ENTRIES");
 
@@ -411,13 +416,17 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     const swapper = readSrc(
       "packages/pf1e/src/components/ArchetypeSwapper.astro",
     );
+    const swapperClient = readSrc(
+      "packages/pf1e/src/lib/archetypeSwapperClient.ts",
+    );
 
     expect(catalog).toContain('hidden="until-found"');
     expect(catalog).not.toMatch(/\sinert[\s>]/);
     expect(catalog).toContain("data-trait-filter");
     // classPageClient is the only toggle binding for trait catalogs.
     expect(swapper).not.toContain(".inert");
-    expect(swapper).toContain("CLASS_FEATURES_RESET_EVENT");
+    expect(swapperClient).not.toContain(".inert");
+    expect(swapperClient).toContain("CLASS_FEATURES_RESET_EVENT");
   });
 
   it("does not reintroduce arbitrary inventory counts on sphere or index pages", () => {
@@ -614,7 +623,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       "sites/spheres/src/spheres/components/SpheresEntryDetailPage.astro",
     );
     expect(callout).not.toContain('style="display: flex;');
-    expect(callout).toContain(".source-callout-wrapper {");
+    expect(readSrc("packages/core/src/styles/components/store.css")).toContain(
+      ".source-callout-wrapper {",
+    );
 
     const summaryCard = readSrc(
       "packages/core/src/components/DetailSummaryCard.astro",
@@ -704,10 +715,19 @@ describe("three-edition Power CSS contract", () => {
     .replace(/\s+/g, " ")
     .replace(/\( /g, "(")
     .replace(/ \)/g, ")");
-  const headStyle =
-    spheresHeadStyle.match(/<style is:inline>([\s\S]*?)<\/style>/)?.[1] ?? "";
+  const headStyle = readSrc("sites/spheres/src/styles/edition-visibility.css")
+    .replace(/\s+/g, " ")
+    .replace(/\( /g, "(")
+    .replace(/ \)/g, ")");
   const POLISHED =
     ':root:not([data-power-edition="ultimate"]):not([data-power-edition="original"])';
+
+  it("externalizes static edition rules out of SpheresHeadStyle.astro into styles/index.css", () => {
+    expect(spheresHeadStyle).not.toContain("<style");
+    expect(readSrc("sites/spheres/src/styles/index.css")).toContain(
+      '@import "./edition-visibility.css";',
+    );
+  });
 
   it("sets Polished as the head-script default and mirrors the DRS toggle", () => {
     expect(spheresEarlyBoot).toContain("var edition = 'polished'");
@@ -964,15 +984,21 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(crumb).toContain('aria-hidden="true"');
   });
 
-  it("isolates view-transition canvas background and keeps unlayered @media print last in styles/index.css", () => {
+  it("isolates view-transition canvas background and loads unlayered @media print non-blocking via media=print", () => {
     const indexCss = readSrc("sites/spheres/src/styles/index.css");
+    const printBundleCss = readSrc("sites/spheres/src/styles/print-bundle.css");
     const printCss = readSrc("packages/core/src/styles/print.css");
+    const spheresHeadStyle = readSrc(
+      "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
+    );
     const css = readLayeredCss();
     expect(css).toMatch(
       /html,\s*::view-transition\s*\{\s*background-color:\s*var\(--clr-bg\);/,
     );
     expect(printCss).not.toContain("@layer ");
-    expect(indexCss.trim().endsWith('@import "./print.css";')).toBe(true);
+    expect(indexCss).not.toContain("print.css");
+    expect(printBundleCss.trim().endsWith('@import "./print.css";')).toBe(true);
+    expect(spheresHeadStyle).toContain('media="print"');
     const firstPrint = css.indexOf("@media print {");
     const lastMobile = css.lastIndexOf("@media (max-width: 360px)");
     expect(firstPrint).toBeGreaterThan(lastMobile);
@@ -984,8 +1010,8 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("wires opt-in Unverified Imports SEO, privacy, preferences, and zero-flash contracts", () => {
     const spheresEarlyBoot = readSrc("sites/spheres/src/spheres/earlyBoot.ts");
-    const spheresHeadStyle = readSrc(
-      "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
+    const editionVisibilityCss = readSrc(
+      "sites/spheres/src/styles/edition-visibility.css",
     );
     const prefsPage = readSrc(
       "sites/spheres/src/pages/preferences/index.astro",
@@ -1014,7 +1040,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
     expect(spheresEarlyBoot).toContain("applyStoredUnverifiedImports");
     expect(spheresEarlyBoot).toContain("pref:show-unverified-imports");
-    expect(spheresHeadStyle).toContain(
+    expect(editionVisibilityCss).toContain(
       ':root:not([data-unverified-imports="on"]) [data-unverified-imports-nav]',
     );
 
@@ -1057,9 +1083,12 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
       "packages/spheres/src/components/SpherePageShell.astro",
     );
     const css = readLayeredCss();
-    const spheresHeadStyle = readSrc(
-      "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
-    );
+    const editionVisibilityCss = readSrc(
+      "sites/spheres/src/styles/edition-visibility.css",
+    )
+      .replace(/\s+/g, " ")
+      .replace(/\( /g, "(")
+      .replace(/ \)/g, ")");
 
     expect(entryCard).not.toContain("entry-card--base");
     expect(entryCard).not.toContain('variant?: "default" | "base"');
@@ -1071,7 +1100,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(css).toContain(
       ".sphere-catalog .entry-card--collapsible,\n  .sphere-related .entry-card--collapsible {\n    content-visibility: auto;",
     );
-    expect(spheresHeadStyle).toContain(
+    expect(editionVisibilityCss).toContain(
       ':root[data-sphere-card-view="compact"] .sphere-page:not([data-sphere-ready="true"]) .sphere-overview .entry-card--collapsible > .entry-card-body',
     );
 
@@ -1227,5 +1256,40 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(
       tagDetailShell.match(/browse-heading \$\{browseHeadingClass\}/g),
     ).toHaveLength(2);
+  });
+
+  it("enforces eager sync above-the-fold images, compact home icons, and View Transition image preloading", () => {
+    const sphereIcon = readSrc(
+      "packages/spheres/src/components/SphereIcon.astro",
+    );
+    const refCard = readSrc(
+      "sites/spheres/src/spheres/components/RefCard.astro",
+    );
+    const sphereBadge = readSrc(
+      "packages/spheres/src/components/SphereBadge.astro",
+    );
+    const collageBanner = readSrc(
+      "packages/core/src/components/SystemBookCollageBanner.astro",
+    );
+    const sidebar = readSrc(
+      "sites/spheres/src/spheres/components/Sidebar.astro",
+    );
+    const base = readSrc("packages/core/src/layouts/Base.astro");
+    const systemIndex = readSrc("sites/spheres/src/pages/[system]/index.astro");
+
+    expect(sphereIcon).toContain("size?: 'default' | 'sm';");
+    expect(sphereIcon).toContain("loading === 'eager' ? 'sync' : 'async'");
+    expect(refCard).toContain('size="sm" loading="eager"');
+    expect(sphereBadge).toContain('loading="eager"');
+    expect(collageBanner).toContain('loading="eager"');
+    expect(collageBanner).toContain('decoding="sync"');
+    expect(collageBanner).not.toContain('fetchpriority="high"');
+    expect(collageBanner).toContain("data-collage-count={covers.length}");
+    expect(sidebar).toContain('transition:persist="site-sidebar"');
+    expect(sidebar).not.toContain('decoding="async"');
+    expect(base).toContain("initTransitionImagePreload");
+    expect(base).toContain("initSystemCollageShuffle");
+    expect(base).toContain("spheres-collage-shuffle");
+    expect(systemIndex).toContain('name="spheres-collage-shuffle"');
   });
 });

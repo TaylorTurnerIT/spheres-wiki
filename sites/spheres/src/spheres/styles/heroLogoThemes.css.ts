@@ -1,5 +1,5 @@
 import "@spheres-wiki/core/styles/layers.css";
-import { tokensLayer } from "@spheres-wiki/core/styles/cascadeLayers.css";
+import { tokensLayer } from "@spheres-wiki/core/styles/cascadeLayers";
 import { globalStyle } from "@vanilla-extract/css";
 import { THEME_BY_ID, THEMES } from "@/config/themes";
 import { wikiThemeConfig } from "@/config/wiki.theme.config";

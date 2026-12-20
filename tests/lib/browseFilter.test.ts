@@ -88,24 +88,28 @@ describe("rowPassesFilters", () => {
 });
 
 describe("parsePagesHash", () => {
+  const systems = ["power", "might", "guile", "champions"] as const;
+
   it("maps legacy system, prestige-classes, and topic hashes to browse state", () => {
-    expect(parsePagesHash("#power")).toEqual({ system: "power" });
-    expect(parsePagesHash("#might")).toEqual({ system: "might" });
-    expect(parsePagesHash("#guile")).toEqual({ system: "guile" });
-    expect(parsePagesHash("#champions")).toEqual({ system: "champions" });
-    expect(parsePagesHash("#prestige-classes")).toEqual({
+    expect(parsePagesHash("#power", systems)).toEqual({ system: "power" });
+    expect(parsePagesHash("#might", systems)).toEqual({ system: "might" });
+    expect(parsePagesHash("#guile", systems)).toEqual({ system: "guile" });
+    expect(parsePagesHash("#champions", systems)).toEqual({
+      system: "champions",
+    });
+    expect(parsePagesHash("#prestige-classes", systems)).toEqual({
       category: "prestige-classes",
     });
-    expect(parsePagesHash("#pages-power-rules")).toEqual({
+    expect(parsePagesHash("#pages-power-rules", systems)).toEqual({
       system: "power",
       category: "rules",
     });
-    expect(parsePagesHash("#pages-might-getting-started")).toEqual({
+    expect(parsePagesHash("#pages-might-getting-started", systems)).toEqual({
       system: "might",
       category: "getting-started",
     });
-    expect(parsePagesHash("#unknown")).toEqual({});
-    expect(parsePagesHash("")).toEqual({});
+    expect(parsePagesHash("#unknown", systems)).toEqual({});
+    expect(parsePagesHash("", systems)).toEqual({});
   });
 });
 

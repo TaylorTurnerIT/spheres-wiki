@@ -1,5 +1,44 @@
-<svg data-core-sprite class="svg-sprite-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+---
+interface Props {
+  variant?: "full" | "cart" | "minimal";
+}
+
+const { variant = "full" } = Astro.props;
+---
+{variant === "minimal" ? (
+<svg data-core-sprite="minimal" class="svg-sprite-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
+<symbol id="ui-chevron-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 15l-6-6-6 6"/>
+</g></symbol>
+</defs>
+</svg>
+) : variant === "cart" ? (
+<svg data-core-sprite="cart" class="svg-sprite-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="ui-chevron-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 15l-6-6-6 6"/>
+</g></symbol>
+<symbol id="ui-cart" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 2h2l2.5 8h6l1.5-5H6.5"/>
+  <circle cx="8.5" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
+  <circle cx="12" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
+</g></symbol>
+</defs>
+</svg>
+) : (
+<svg data-core-sprite="full" class="svg-sprite-defs" transition:persist="core-svg-sprite-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="ui-chevron-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 15l-6-6-6 6"/>
+</g></symbol>
+
+<symbol id="ui-cart" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 2h2l2.5 8h6l1.5-5H6.5"/>
+  <circle cx="8.5" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
+  <circle cx="12" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
+</g></symbol>
+
 <symbol id="ui-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
   <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
@@ -34,3 +73,4 @@
 </symbol>
 </defs>
 </svg>
+)}

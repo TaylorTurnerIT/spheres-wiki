@@ -6,7 +6,6 @@ import EditionSwitcher from "@/spheres/components/EditionSwitcher.astro";
 import Sidebar from "@/spheres/components/Sidebar.astro";
 import SiteHeader from "@/spheres/components/SiteHeader.astro";
 import SpheresHeadStyle from "@/spheres/components/SpheresHeadStyle.astro";
-import SpheresSvgSprite from "@spheres-wiki/spheres/components/SpheresSvgSprite.astro";
 import { SPHERES_EARLY_BOOT_SCRIPT } from "@/spheres/earlyBoot";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import type { EditionInfo } from "@/spheres/lib/editionCounterparts";
@@ -64,14 +63,9 @@ const prerequisitesHtml = prerequisites
 >
   <slot name="head" slot="head" />
   <SpheresHeadStyle slot="head-style" />
-  <SpheresSvgSprite slot="sprite" />
   <SiteHeader slot="header" />
   <Sidebar slot="sidebar" />
   <slot name="after-meta" slot="after-meta" />
   {edition && <EditionSwitcher slot="header-extra" edition={edition} label="Entry edition" />}
   <slot name="after-body" slot="after-body" />
 </CoreEntryDetailPage>
-
-<script>
-  import "@/spheres/clientBoot";
-</script>

@@ -67,7 +67,7 @@ export function createWikiConfigVitePlugin(options: WikiConfigPluginOptions) {
         return `export { wikiSiteConfig } from ${siteImport};\n`;
       }
       if (id === RESOLVED_THEME_ID) {
-        return `export { wikiThemeConfig } from ${themeImport};\n`;
+        return `export { wikiThemeConfig, wikiThemeRecipes } from ${themeImport};\n`;
       }
       if (id === RESOLVED_COVERS_ID) {
         return buildCoversModuleCode(options.coversDir);

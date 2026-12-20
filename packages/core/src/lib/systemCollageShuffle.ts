@@ -14,6 +14,7 @@ interface ShuffleCollageOptions {
   cols?: number;
   rng?: () => number;
   force?: boolean;
+  root?: ParentNode;
 }
 
 function detectGridColumns(): number {
@@ -106,13 +107,15 @@ export function shuffleCollageGrid(
   return true;
 }
 
-/** Shuffle every `.system-collage-grid` currently in the document. */
+/** Shuffle every `.system-collage-grid` currently in `options.root` (defaults to `document`). */
 export function shuffleAllCollageGrids(
   options: ShuffleCollageOptions = {},
 ): number {
-  if (typeof document === "undefined") return 0;
+  const root =
+    options.root ?? (typeof document !== "undefined" ? document : undefined);
+  if (!root) return 0;
   let shuffled = 0;
-  for (const grid of document.querySelectorAll<HTMLElement>(
+  for (const grid of root.querySelectorAll<HTMLElement>(
     COLLAGE_GRID_SELECTOR,
   )) {
     if (shuffleCollageGrid(grid, options)) shuffled += 1;
@@ -122,16 +125,29 @@ export function shuffleAllCollageGrids(
 
 /**
  * Bind singleton View Transition and bfcache listeners so each visit to a
- * system landing page displays its book cover collage in a fresh random order.
+ * system landing page displays its book cover collage in a fresh random order
+ * before the browser paints or captures the View Transition snapshot.
  */
 export function initSystemCollageShuffle(): void {
   if (typeof document === "undefined" || typeof window === "undefined") return;
-  shuffleAllCollageGrids();
+  const hasClientRouter =
+    document.querySelector('meta[name="astro-view-transitions-enabled"]') !==
+    null;
+  if (!hasClientRouter) {
+    shuffleAllCollageGrids();
+  }
 
   const win = window as unknown as Record<string, unknown>;
   if (win[RUNTIME_KEY]) return;
   win[RUNTIME_KEY] = true;
 
+  document.addEventListener("astro:before-swap", (event) => {
+    const newDocument = (event as Event & { newDocument?: Document })
+      .newDocument;
+    if (newDocument) {
+      shuffleAllCollageGrids({ root: newDocument });
+    }
+  });
   document.addEventListener("astro:after-swap", () => {
     shuffleAllCollageGrids();
   });

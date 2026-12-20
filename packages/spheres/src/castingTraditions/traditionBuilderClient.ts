@@ -5,17 +5,20 @@ import { getClientEntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
 import { escapeHtml } from "@spheres-wiki/core/lib/html";
 import {
   addDrawbackIdToSelection,
+  type BuilderBodiesPayload,
   type BuilderStore,
   type ClientDrawback,
   collectRequiredIds,
   filterByText,
   formatIncompatibleName,
   groupBySphere,
+  hydrateBuilderStoreBodies,
   isSafeFix,
   loadSavedTraditionsFromStorage,
   parseValidCam,
   prerequisiteExcerpt,
   pruneSelectionForStore,
+  resolveEntrySnippet,
   SAVED_TRADITIONS_SCHEMA_VERSION,
   type SavedTraditionRecord,
   type SelectedIds,
@@ -23,7 +26,6 @@ import {
   sanitizeTraditionNotes,
   saveSavedTraditionsToStorage,
 } from "./builderCoreHelpers";
-import { exportTraditionJson, exportTraditionMarkdown } from "./export";
 import {
   bonusSpellPointFormula,
   buildTraditionState,
@@ -35,18 +37,38 @@ import {
   type TraditionRulesConfig,
   validateTradition,
 } from "./rules";
-import {
-  buildTraditionShareUrl,
-  decodeTraditionShareToken,
-  encodeTraditionShareToken,
-  extractShareTokenFromLocation,
-  type SharedTraditionPayload,
-} from "./shareLink";
+import type { SharedTraditionPayload } from "./shareLink";
 import type {
   AbilityScore,
   TraditionPredicate,
   TraditionSelection,
 } from "./types";
+
+type ExportModule = typeof import("./export");
+type ShareLinkModule = typeof import("./shareLink");
+
+let exportModulePromise: Promise<ExportModule> | null = null;
+let shareLinkModulePromise: Promise<ShareLinkModule> | null = null;
+
+function loadExportModule(): Promise<ExportModule> {
+  if (!exportModulePromise) {
+    exportModulePromise = import("./export").catch((err) => {
+      exportModulePromise = null;
+      throw err;
+    });
+  }
+  return exportModulePromise;
+}
+
+function loadShareLinkModule(): Promise<ShareLinkModule> {
+  if (!shareLinkModulePromise) {
+    shareLinkModulePromise = import("./shareLink").catch((err) => {
+      shareLinkModulePromise = null;
+      throw err;
+    });
+  }
+  return shareLinkModulePromise;
+}
 
 interface TraditionBuilderApi {
   toggleEntry: (id: string, kind: string) => void;
@@ -85,6 +107,10 @@ interface BuilderCtx {
   rulesConfig?: TraditionRulesConfig;
   storeFilter: BuilderStoreFilter;
   sharePath: string;
+  bodiesUrl: string | undefined;
+  bodiesLoaded: boolean;
+  bodiesRequest: Promise<void> | null;
+  exportMod: ExportModule;
   rawStore: BuilderStore;
   store: BuilderStore;
   prefsSig: string;
@@ -571,6 +597,23 @@ function renderDiagnosticsPanel(
     });
 }
 
+function ensureBuilderBodies(ctx: BuilderCtx): Promise<void> {
+  if (ctx.bodiesLoaded || !ctx.bodiesUrl) return Promise.resolve();
+  if (ctx.bodiesRequest) return ctx.bodiesRequest;
+  ctx.bodiesRequest = fetchBuilderBodies(ctx.bodiesUrl)
+    .then((bodies) => {
+      if (ctx.signal.aborted) return;
+      hydrateBuilderStoreBodies(ctx.rawStore, bodies);
+      hydrateBuilderStoreBodies(ctx.store, bodies);
+      ctx.bodiesLoaded = true;
+      updateExportOutput(ctx, getSelection(ctx.state));
+    })
+    .catch(() => {
+      ctx.bodiesRequest = null;
+    });
+  return ctx.bodiesRequest;
+}
+
 function updateExportOutput(
   ctx: BuilderCtx,
   selection: TraditionSelection,
@@ -579,16 +622,21 @@ function updateExportOutput(
     "tb-export-output",
   ) as HTMLTextAreaElement | null;
   if (!output) return;
+  const needsBodies =
+    ctx.state.exportMode === "json" || ctx.state.detailedExport;
+  if (needsBodies && !ctx.bodiesLoaded && ctx.bodiesUrl) {
+    void ensureBuilderBodies(ctx);
+  }
   const data = toTraditionData(ctx.store);
   output.value =
     ctx.state.exportMode === "md"
-      ? exportTraditionMarkdown(
+      ? ctx.exportMod.exportTraditionMarkdown(
           selection,
           data,
           ctx.state.detailedExport,
           ctx.rulesConfig,
         )
-      : exportTraditionJson(selection, data);
+      : ctx.exportMod.exportTraditionJson(selection, data);
 }
 
 function renderSummary(ctx: BuilderCtx): void {
@@ -655,7 +703,7 @@ function renderGeneralDrawbacks(ctx: BuilderCtx): void {
         const checked = ctx.state.drawbacks.includes(d.id) ? "checked" : "";
         const safeId = escapeHtml(d.id);
         const safeName = escapeHtml(d.name);
-        return `<div class="builder-check-item" title="${escapeHtml(d.bodyPlain.slice(0, 200))}">
+        return `<div class="builder-check-item" title="${escapeHtml(resolveEntrySnippet(d))}">
             <label class="builder-check-label">
               <input type="checkbox" data-drawback="${safeId}" ${checked} />
               <span class="bcl-name">${safeName}</span>
@@ -704,7 +752,7 @@ function renderSphereDrawbacks(ctx: BuilderCtx): void {
           : "";
         const safeId = escapeHtml(d.id);
         const safeName = escapeHtml(d.name);
-        html += `<div class="builder-check-item" title="${escapeHtml(d.bodyPlain.slice(0, 200))}">
+        html += `<div class="builder-check-item" title="${escapeHtml(resolveEntrySnippet(d))}">
             <label class="builder-check-label">
               <input type="checkbox" data-sphere-drawback="${safeId}" ${checked} />
               <span class="bcl-name">${safeName}</span>
@@ -743,7 +791,7 @@ function renderBoons(ctx: BuilderCtx): void {
         const safeId = escapeHtml(b.id);
         const safeName = escapeHtml(b.name);
         const slotLabel = `${escapeHtml(b.boonCost)} slot${b.boonCost !== 1 ? "s" : ""}`;
-        return `<div class="builder-check-item" title="${escapeHtml(b.bodyPlain.slice(0, 200))}">
+        return `<div class="builder-check-item" title="${escapeHtml(resolveEntrySnippet(b))}">
             <label class="builder-check-label">
               <input type="checkbox" data-boon="${safeId}" ${checked} />
               <span class="bcl-name">${safeName}</span>
@@ -1153,6 +1201,16 @@ function exportBackupCatalog(): void {
   URL.revokeObjectURL(blobUrl);
 }
 
+async function fetchBuilderBodies(
+  bodiesUrl: string,
+): Promise<BuilderBodiesPayload> {
+  const response = await fetch(bodiesUrl);
+  if (!response.ok) {
+    throw new Error(`Builder bodies request failed: ${response.status}`);
+  }
+  return (await response.json()) as BuilderBodiesPayload;
+}
+
 async function fetchBuilderStore(
   dataUrl: string | undefined,
 ): Promise<BuilderStore> {
@@ -1203,20 +1261,56 @@ function loadLegacyUrlParams(state: BuilderState): boolean {
   return true;
 }
 
+function hasShareTokenInLocation(locationLike: {
+  search?: string;
+  hash?: string;
+}): boolean {
+  if (locationLike.search) {
+    const params = new URLSearchParams(locationLike.search);
+    if (params.get("share")?.trim() || params.get("t")?.trim()) {
+      return true;
+    }
+  }
+  const rawHash = (locationLike.hash ?? "").replace(/^#/, "").trim();
+  if (!rawHash) return false;
+  if (rawHash.startsWith("v1.") || rawHash.startsWith("v1u.")) {
+    return true;
+  }
+  if (rawHash.includes("=")) {
+    const hashParams = new URLSearchParams(rawHash);
+    if (hashParams.get("share")?.trim() || hashParams.get("t")?.trim()) {
+      return true;
+    }
+  }
+  return false;
+}
+
 async function loadInitialUrlState(
   ctx: BuilderCtx,
 ): Promise<"share" | "legacy" | false> {
-  const shareToken = extractShareTokenFromLocation({
-    search: window.location.search,
-  });
-  if (shareToken) {
-    const decoded = await decodeTraditionShareToken(shareToken);
-    if (ctx.signal.aborted) return false;
-    if (decoded) {
-      applySharedPayload(ctx, decoded);
-      return "share";
+  if (hasShareTokenInLocation(window.location)) {
+    try {
+      const { extractShareTokenFromLocation, decodeTraditionShareToken } =
+        await loadShareLinkModule();
+      if (ctx.signal.aborted) return false;
+      const shareToken = extractShareTokenFromLocation({
+        search: window.location.search,
+        hash: window.location.hash,
+      });
+      if (shareToken) {
+        const decoded = await decodeTraditionShareToken(shareToken);
+        if (ctx.signal.aborted) return false;
+        if (decoded) {
+          applySharedPayload(ctx, decoded);
+          return "share";
+        }
+        showShareStatus("The shared tradition link could not be decoded.");
+      }
+    } catch {
+      if (!ctx.signal.aborted) {
+        showShareStatus("The shared tradition link could not be loaded.");
+      }
     }
-    showShareStatus("The shared tradition link could not be decoded.");
   }
   return loadLegacyUrlParams(ctx.state) ? "legacy" : false;
 }
@@ -1339,16 +1433,27 @@ function wireExportAndShareEvents(ctx: BuilderCtx): void {
   document.getElementById("tb-preview-share-btn")?.addEventListener(
     "click",
     async () => {
-      const token = await encodeTraditionShareToken(getSharePayload(ctx.state));
-      if (signal.aborted) return;
-      window.location.assign(
-        buildTraditionShareUrl(
-          token,
-          window.location.origin,
-          root.dataset.baseUrl ?? "/",
-          ctx.sharePath,
-        ),
-      );
+      try {
+        const { encodeTraditionShareToken, buildTraditionShareUrl } =
+          await loadShareLinkModule();
+        if (signal.aborted) return;
+        const token = await encodeTraditionShareToken(
+          getSharePayload(ctx.state),
+        );
+        if (signal.aborted) return;
+        window.location.assign(
+          buildTraditionShareUrl(
+            token,
+            window.location.origin,
+            root.dataset.baseUrl ?? "/",
+            ctx.sharePath,
+          ),
+        );
+      } catch {
+        if (!signal.aborted) {
+          showShareStatus("Unable to generate share link.");
+        }
+      }
     },
     { signal },
   );
@@ -1358,14 +1463,25 @@ async function handleShareCopyClick(ctx: BuilderCtx): Promise<void> {
   const btn = document.getElementById(
     "tb-share-btn",
   ) as HTMLButtonElement | null;
-  const token = await encodeTraditionShareToken(getSharePayload(ctx.state));
-  if (ctx.signal.aborted) return;
-  const shareUrl = buildTraditionShareUrl(
-    token,
-    window.location.origin,
-    ctx.root.dataset.baseUrl ?? "/",
-    ctx.sharePath,
-  );
+  let shareUrl: string;
+  try {
+    const { encodeTraditionShareToken, buildTraditionShareUrl } =
+      await loadShareLinkModule();
+    if (ctx.signal.aborted) return;
+    const token = await encodeTraditionShareToken(getSharePayload(ctx.state));
+    if (ctx.signal.aborted) return;
+    shareUrl = buildTraditionShareUrl(
+      token,
+      window.location.origin,
+      ctx.root.dataset.baseUrl ?? "/",
+      ctx.sharePath,
+    );
+  } catch {
+    if (!ctx.signal.aborted) {
+      showShareStatus("Unable to generate share link.");
+    }
+    return;
+  }
   const copied = await navigator.clipboard
     ?.writeText(shareUrl)
     .then(() => true)
@@ -1493,15 +1609,25 @@ async function initTraditionBuilder(
     options.rulesConfig ??
     parseTraditionRulesConfig(builder.dataset.rulesConfig);
   const storeFilter = options.storeFilter ?? createDefaultStoreFilter();
-  const rawStore = await fetchBuilderStore(builder.dataset.builderDataSrc);
+  const [rawStore, exportMod] = await Promise.all([
+    fetchBuilderStore(builder.dataset.builderDataSrc),
+    loadExportModule(),
+  ]);
   if (signal.aborted) return null;
 
+  const hasInlineBodies =
+    rawStore.drawbacks.some((d) => Boolean(d.bodyHtml || d.bodyPlain)) ||
+    rawStore.boons.some((b) => Boolean(b.bodyHtml || b.bodyPlain));
   const ctx: BuilderCtx = {
     root: builder,
     signal,
     rulesConfig,
     storeFilter,
     sharePath: builder.dataset.sharePath ?? DEFAULT_SHARE_PATH,
+    bodiesUrl: builder.dataset.builderBodiesSrc,
+    bodiesLoaded: hasInlineBodies || !builder.dataset.builderBodiesSrc,
+    bodiesRequest: null,
+    exportMod,
     rawStore,
     store: storeFilter.filterStore(rawStore),
     prefsSig: storeFilter.getSignature(),
@@ -1594,6 +1720,7 @@ async function initTraditionBuilder(
 }
 
 function hasBuilderUrlState(): boolean {
+  if (hasShareTokenInLocation(window.location)) return true;
   const params = new URLSearchParams(window.location.search);
   return ["share", "t", "d", "sd", "b", "cam"].some((key) =>
     Boolean(params.get(key)),
@@ -1737,10 +1864,9 @@ function initializeTraditionBuilderPage(
   );
 
   if (hasBuilderUrlState()) {
-    const params = new URLSearchParams(window.location.search);
     if (
       builderTab &&
-      (params.get("share") || params.get("t")) &&
+      hasShareTokenInLocation(window.location) &&
       builderTab.getAttribute("aria-selected") !== "true"
     ) {
       builderTab.click();

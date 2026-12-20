@@ -1,3 +1,4 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
 @layer components {
   /* ── TableOfContents ────────────────────────────────────── */
   .toc {
@@ -75,6 +76,9 @@
     visibility: hidden;
     transition: none;
   }
+  .toc-category.is-active > .toc-sub-list {
+    max-height: none;
+  }
   .article-toc .toc-category:is(.is-active, :focus-within) > .toc-sub-list {
     max-height: none;
     visibility: visible;
@@ -92,6 +96,18 @@
     line-height: 1.35;
     display: block;
     padding: 1px 0 1px calc((var(--toc-depth, 1) - 1) * 10px);
+  }
+  .toc-sub-list a.toc-d0 {
+    --toc-depth: 0;
+  }
+  .toc-sub-list a.toc-d1 {
+    --toc-depth: 1;
+  }
+  .toc-sub-list a.toc-d2 {
+    --toc-depth: 2;
+  }
+  .toc-sub-list a.toc-d3 {
+    --toc-depth: 3;
   }
   .toc-sub-list a:hover {
     color: var(--clr-active);
@@ -124,25 +140,5 @@
     display: flex;
     flex-direction: column;
     gap: 3px;
-  }
-
-  /* ── SourceBookCallout ──────────────────────────────────── */
-  .source-callout-label {
-    font-size: var(--fs-3xs);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--clr-muted);
-    font-family: var(--font-display);
-  }
-
-  /* ── ErrataNotice ───────────────────────────────────────── */
-  .errata-notice {
-    background: color-mix(in srgb, var(--clr-active) 8%, transparent);
-    border-left: 3px solid var(--clr-active);
-    border-radius: var(--radius);
-    padding: 8px 12px;
-    font-size: var(--fs-xs);
-    color: var(--clr-active);
-    margin-bottom: 8px;
   }
 }

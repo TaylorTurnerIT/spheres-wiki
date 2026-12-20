@@ -310,6 +310,13 @@ export function applyThemeToDocument(
 ): void {
   root.dataset.theme = selection.themeId;
   root.dataset.polarity = selection.polarity;
+  root.dataset.themeIcon =
+    selection.polarity === "light"
+      ? "light"
+      : wikiThemeConfig.themeById[selection.themeId]?.heroVariant ===
+          "parchment"
+        ? "parchment"
+        : "night";
   if (isHighContrastSelection(selection, customRecord)) {
     root.dataset.contrast = "high";
   } else {

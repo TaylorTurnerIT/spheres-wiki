@@ -1,35 +1,7 @@
 ---
 import "@/styles/index.css";
 import "@/spheres/styles/themes.css";
+import printCssUrl from "@/styles/print-bundle.css?url";
 ---
 
-<style is:inline>
-  /* Edition tokens: polished (default) ⊃ ultimate; original is isolated.
-     superseded:polished hides an Ultimate entry once its Polished rework
-     shows, unless the rework publisher is hidden (data-drs-hidden). */
-  :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-pref-provenance~="edition:original"],
-  :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-provenance~="edition:original"],
-  :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-pref-provenance~="original"],
-  :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]) [data-provenance~="original"],
-  :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]):not([data-drs-hidden="true"]) [data-pref-provenance~="superseded:polished"],
-  :root:not([data-power-edition="ultimate"]):not([data-power-edition="original"]):not([data-drs-hidden="true"]) [data-provenance~="superseded:polished"],
-  :root[data-power-edition="ultimate"] [data-pref-provenance~="edition:polished"],
-  :root[data-power-edition="ultimate"] [data-provenance~="edition:polished"],
-  :root[data-power-edition="ultimate"] [data-pref-provenance~="edition:original"],
-  :root[data-power-edition="ultimate"] [data-provenance~="edition:original"],
-  :root[data-power-edition="ultimate"] [data-pref-provenance~="original"],
-  :root[data-power-edition="ultimate"] [data-provenance~="original"],
-  :root[data-power-edition="original"] [data-pref-provenance~="edition:polished"],
-  :root[data-power-edition="original"] [data-provenance~="edition:polished"],
-  :root[data-power-edition="original"] [data-pref-provenance~="edition:ultimate"],
-  :root[data-power-edition="original"] [data-provenance~="edition:ultimate"] {
-    display: none !important;
-  }
-  :root:not([data-unverified-imports="on"]) [data-unverified-imports-nav] {
-    display: none !important;
-  }
-  :root[data-sphere-card-view="compact"] .sphere-catalog:not([data-sphere-ready="true"]) .entry-card--collapsible > .entry-card-body,
-  :root[data-sphere-card-view="compact"] .sphere-page:not([data-sphere-ready="true"]) .sphere-overview .entry-card--collapsible > .entry-card-body {
-    display: none;
-  }
-</style>
+<link rel="stylesheet" href={printCssUrl} media="print" />
