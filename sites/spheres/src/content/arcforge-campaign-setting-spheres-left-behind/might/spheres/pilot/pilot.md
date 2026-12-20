@@ -23,7 +23,7 @@ sectionDefinitions:
 
 > **Author's Note (Deprecated Sphere):** In the rework of the spheres options in the Arcforge Players Compendium, the Pilot Sphere was revised and split into multiple talents that are now contained within the Artifice and Athletics spheres rather than being a distinct sphere. The original version of the sphere is kept here for posterity, but the author suggests that players and GMs use the updated rules for mechs and their associated sphere abilities which can be found elsewhere.
 
-**Wiki Note:** The Pilot Sphere was first published in Arcforge Campaign Setting: Spheres Left Behind by Legendary Games, making it a 3PP sphere. Since it's a full 3PP sphere, all extra material - including legendary talents, feats, and character options relating to this sphere - is kept on this page.
+**Wiki Note:** The Pilot Sphere was first published in Arcforge Campaign Setting: Spheres Left Behind by Legendary Games, making it a 3PP sphere.
 
 When you gain the Pilot sphere, you gain one of the following packages with its included abilities. You may take the Expanded Piloting talent to gain additional packages.
 

@@ -162,6 +162,7 @@ describe("Sphere medallion assets and sprite invariants", () => {
       "Game-icons.net",
       "CC BY 3.0",
       "Delapouite",
+      "Lorc",
       "Guvnor Co.",
       "https://thenounproject.com/icon/crossed-axes-240658/",
     ]) {
@@ -169,7 +170,6 @@ describe("Sphere medallion assets and sprite invariants", () => {
     }
     for (const retiredCredit of [
       "Placeholder sphere icons",
-      "Lorc",
       "Skoll",
       "Sparker",
     ]) {

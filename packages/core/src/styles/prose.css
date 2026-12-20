@@ -355,4 +355,68 @@
     :is(h1, h2, h3, h4):not([class]):not(:first-child) {
     margin-top: 0.75em;
   }
+
+  /* ── Author's Note & Wiki Note callouts (rehypeNoteCallouts) ─ */
+  .note-callout {
+    margin: var(--sp-3) 0;
+    padding: 0.65rem 0.85rem;
+    font-size: var(--fs-md);
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  .note-callout:last-child {
+    margin-bottom: 0;
+  }
+
+  .note-callout-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: var(--sp-1);
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.25;
+  }
+
+  .note-callout-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .note-callout-body > :first-child {
+    margin-top: 0;
+  }
+
+  .note-callout-body > :last-child,
+  :is(.article-content, .entry-description, .talent-body)
+    .note-callout-body
+    > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .note-callout--author {
+    background: color-mix(in srgb, var(--clr-active) 8%, transparent);
+    border-left: 3px solid var(--clr-active);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  .note-callout--author .note-callout-head {
+    color: var(--clr-active);
+  }
+
+  .note-callout--wiki {
+    background: color-mix(in srgb, var(--clr-bg) 45%, var(--clr-surface));
+    border: 1px dashed var(--clr-control-border);
+    border-radius: var(--radius-md);
+  }
+
+  .note-callout--wiki .note-callout-head {
+    color: var(--clr-text-strong);
+  }
 }

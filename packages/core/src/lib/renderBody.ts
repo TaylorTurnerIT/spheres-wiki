@@ -11,6 +11,7 @@ import { EXCLUDE_SENTINEL, type RenderedHeading } from "./articleToc";
 import rehypeNormalizeHeadings, {
   hasHeadingHierarchySkip,
 } from "./rehypeNormalizeHeadings";
+import rehypeNoteCallouts from "./rehypeNoteCallouts";
 import rehypeSanitizeContent from "./rehypeSanitizeContent";
 import rehypeTableScroll from "./rehypeTableScroll";
 import remarkStripTocFlags from "./remarkStripTocFlags";
@@ -191,7 +192,8 @@ export function createMarkdownRenderer(
       .use(remarkGfm)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
-      .use(rehypeSanitizeContent);
+      .use(rehypeSanitizeContent)
+      .use(rehypeNoteCallouts);
 
     if (typeof options.minHeadingDepth === "number") {
       chain.use(rehypeNormalizeHeadings, {

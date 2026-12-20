@@ -2487,6 +2487,8 @@ Spheres Wiki is provided as a public good at the maintainer's own expense and ea
 
 The Quick-Jump clear broom icon uses artwork (with minor modifications) from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), made by [Delapouite](https://delapouite.com).
 
+The Author's Note feather icon ([Feather](https://game-icons.net/1x1/lorc/feather.html)) and Wiki Note bookmark icon ([Bookmarklet](https://game-icons.net/1x1/lorc/bookmarklet.html)) are from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), made by [Lorc](https://lorcblog.blogspot.com/).
+
 The Spheres of Might crossed axes emblem incorporates [Crossed Axes](https://thenounproject.com/icon/crossed-axes-240658/) by Guvnor Co. from [The Noun Project](https://thenounproject.com/), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ### Terms of Use

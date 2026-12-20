@@ -20,14 +20,14 @@ A bound double-weapon must divide its enhancement bonuses and special abilities 
 
 **Author's Note:** A bound implement may take any shape a normal implement could (e.g. as a held item, magic item slot, or slotless).
 
-**Wiki Note:** Most of the following abilities can be found on one of these pages:
-
-- [Melee Weapon Qualities](https://aonprd.com/MagicWeapons.aspx?Category=MeleeWeaponQuality) (Archives of Nethys)
-- [Ranged Weapon Qualities](https://aonprd.com/MagicWeapons.aspx?Category=RangedWeaponQuality) (Archives of Nethys)
-- [Armor Qualities](https://aonprd.com/MagicArmor.aspx?Category=ArmorQuality) (Archives of Nethys)
-- [Shield Qualities](https://aonprd.com/MagicArmor.aspx?Category=ShieldQuality) (Archives of Nethys)
-- [Weapons](@article:weapons)
-- [Armor](@article:armor)
+> **Wiki Note:** Most of the following abilities can be found on one of these pages:
+>
+> - [Melee Weapon Qualities](https://aonprd.com/MagicWeapons.aspx?Category=MeleeWeaponQuality) (Archives of Nethys)
+> - [Ranged Weapon Qualities](https://aonprd.com/MagicWeapons.aspx?Category=RangedWeaponQuality) (Archives of Nethys)
+> - [Armor Qualities](https://aonprd.com/MagicArmor.aspx?Category=ArmorQuality) (Archives of Nethys)
+> - [Shield Qualities](https://aonprd.com/MagicArmor.aspx?Category=ShieldQuality) (Archives of Nethys)
+> - [Weapons](@article:weapons)
+> - [Armor](@article:armor)
 
 **Table: Bound Equipment**
 

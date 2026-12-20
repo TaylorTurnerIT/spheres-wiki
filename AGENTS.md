@@ -192,6 +192,7 @@ Adding content:
   2. Multiple independent async ops (e.g. `render()` calls for set of entries) → wrap in `Promise.all([...])`, not `await` in loop.
   3. Never look up an entry by `id`+`system` with `[...map.values()].find(...)` inside a loop — O(n²) at build. Build `buildSystemIdIndex(map.values())` once before the loop and use `index.get(systemIdKey(system, id))` (`src/lib/systems.ts`).
 - **Recent Changes changelog**: Whenever user-facing features or content are added, add a concise entry at the top of `src/data/changelog.ts` (powers `/recent-changes/`, `/rss.xml`, and `LATEST_ANNOUNCEMENT` via `CHANGELOG_ENTRIES[0]`). Summarize notable user-facing additions rather than mirroring the full git log, keep `YYYY-MM-DD` dates non-increasing and titles unique, and verify all internal `links` routes.
+- **No custom SVGs from agents (SPEC V96, guard-enforced)**: Never hand-author new inline `<svg>` shapes, `data:image/svg+xml` URIs, or standalone `.svg` files. New UI and editorial icons must come verbatim from an established licensed icon library (prefer [Game-icons.net](https://game-icons.net) CC BY 3.0), be added as a `<symbol>` in `CoreSvgSprite.astro`, be attributed in `sites/spheres/src/content/__built-in__/articles/legal.md`, and be referenced via `<svg><use href="#..."/></svg>`.
 - **Visual verification & response reporting**: When making visual UI or styling modifications, verify changes visually using headless browser screenshots (e.g. `chromium --headless ...` or equivalent) and embed the rendered screenshots (`![caption](/absolute/path.png)`) directly in the response to the user so visual changes are immediately inspectable.
 
 ## Shared idioms — reuse, never reimplement
@@ -211,6 +212,7 @@ One idiom = one home. Cohesion remediation (2026-07-06, SPEC B23/V70–V72) remo
 | Collapse/expand sections | `collapseClient.ts` | ad-hoc grid-rows toggle handlers |
 | Level ordinals ("3rd, 5th") | `levelLabel.ts` | inline `ordinal()` copies |
 | Sphere artwork | `SphereIcon.astro` + `sphereIconAssets.ts` | eager raster `<image>` in SVG; direct raster imports in consumers; client-generated icon markup |
+| UI & editorial icons | `CoreSvgSprite.astro` `<symbol>` (Game-icons.net / licensed pack) + `<use href>` | hand-authored inline `<svg>` shapes, `data:image/svg+xml`, or new standalone `.svg` files (guard-enforced, V96) |
 | Tag badge + colors | `TagBadge` + tag entry `color` (SSR templates for client JS) | client-side tag-markup or color tables (V51) |
 | Tooltips | `InfoTooltip.astro` (inline `(i)`) + `#global-tag-tooltip` (`[data-tooltip]` / `TagBadge`) | `content: attr(data-tooltip)` pseudo-elements, per-component `.tooltip-content` bubbles, or raw `title=` info icons |
 | Source-line stripping | `stripBodySource()` in `renderBody.ts` | per-page regex copies |
