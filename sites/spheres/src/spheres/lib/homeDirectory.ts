@@ -162,13 +162,3 @@ export function buildHomeTopics(
       };
     });
 }
-
-/** Format a changelog `YYYY-MM-DD` date as "6 December 2026" (UTC, build-stable). */
-export function formatChangelogDate(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}

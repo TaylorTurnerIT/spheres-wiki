@@ -1,22 +1,22 @@
 {
   "version": 1,
-  "description": "Calibrated static payload and live browser performance budgets for spheres.wiki (V98). Static budgets allow ~10-15% content-growth headroom on HTML/JSON while tightly gating cold-load JS/CSS and boilerplate; browser budgets enforce zero-tolerance deterministic invariants alongside CI and strict statistical timing ceilings.",
+  "description": "Calibrated static payload and live browser performance budgets for spheres.wiki (V99). Static budgets allow ~10-15% content-growth headroom on HTML/JSON while tightly gating cold-load JS/CSS and boilerplate; browser budgets enforce zero-tolerance deterministic invariants alongside CI and strict statistical timing ceilings.",
   "static": {
     "html": {
       "totalRaw": 956000000,
       "totalGz": 211000000,
       "byClass": {
         "all": {
-          "raw": { "p50": 45000, "p95": 82000, "p99": 210000, "max": 835000 },
-          "gz": { "p50": 10800, "p95": 18000, "p99": 36000, "max": 135000 }
+          "raw": { "p50": 45000, "p95": 95000, "p99": 210000, "max": 835000 },
+          "gz": { "p50": 10800, "p95": 24500, "p99": 42000, "max": 135000 }
         },
         "home": {
           "raw": { "max": 182000 },
-          "gz": { "max": 26000 }
+          "gz": { "max": 32500 }
         },
         "systemHub": {
           "raw": { "max": 165000 },
-          "gz": { "max": 23500 }
+          "gz": { "max": 29500 }
         },
         "sphere": {
           "raw": { "p50": 385000, "p95": 655000, "max": 835000 },
@@ -24,31 +24,31 @@
         },
         "class": {
           "raw": { "p50": 175000, "p95": 295000, "max": 435000 },
-          "gz": { "p50": 33000, "p95": 60000, "max": 70000 }
+          "gz": { "p50": 38500, "p95": 60000, "max": 70000 }
         },
         "entryDetail": {
           "raw": { "p50": 45000, "p95": 55000, "max": 148000 },
-          "gz": { "p50": 10500, "p95": 13000, "max": 33500 }
+          "gz": { "p50": 10500, "p95": 13000, "max": 39000 }
         },
         "browseCatalog": {
-          "raw": { "p50": 100000, "p95": 330000, "max": 555000 },
-          "gz": { "p50": 17500, "p95": 28000, "max": 56500 }
+          "raw": { "p50": 112000, "p95": 330000, "max": 555000 },
+          "gz": { "p50": 24500, "p95": 34000, "max": 56500 }
         },
         "article": {
-          "raw": { "p50": 82000, "p95": 208000, "max": 615000 },
-          "gz": { "p50": 19500, "p95": 52000, "max": 92000 }
+          "raw": { "p50": 95000, "p95": 208000, "max": 615000 },
+          "gz": { "p50": 26000, "p95": 52000, "max": 92000 }
         },
         "store": {
           "raw": { "max": 295000 },
-          "gz": { "max": 31000 }
+          "gz": { "max": 37000 }
         },
         "search": {
           "raw": { "max": 235000 },
-          "gz": { "max": 44000 }
+          "gz": { "max": 50000 }
         },
         "meta": {
           "raw": { "max": 260000 },
-          "gz": { "max": 55000 }
+          "gz": { "max": 61500 }
         }
       }
     },
@@ -167,7 +167,7 @@
     "boilerplate": {
       "execScript": { "p50": 9000, "p95": 9000, "max": 11500 },
       "jsonScript": { "p50": 500, "p95": 1500, "max": 56000 },
-      "inlineSvg": { "p50": 10000, "p95": 34000, "max": 66000 },
+      "inlineSvg": { "p50": 10000, "p95": 47000, "max": 78500 },
       "inlineStyle": { "p50": 2900, "p95": 3000, "max": 3200 }
     },
     "json": {

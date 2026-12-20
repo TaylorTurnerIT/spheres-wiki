@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Deterministic pixel-shift regression gate (V97).
+ * Deterministic pixel-shift regression gate (V98).
  *
  * Captures deterministic headless-Chrome screenshots across key desktop and
  * mobile routes and compares candidate builds against a baseline using

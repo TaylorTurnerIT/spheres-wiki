@@ -29,15 +29,14 @@ const provenanceOf = (entry: SphereEntry | ClassEntry, superseded: ReadonlySet<s
 const sys = SYSTEMS[system];
 const nsClass = sys?.cssKey ?? SYSTEM_DEFAULT.cssKey;
 const cfg = sys
-  ? { title: sys.label, subtitle: sys.subtitle, classLabel: sys.classLabel,
+  ? { title: sys.label, classLabel: sys.classLabel,
       buildText: sys.buildText, buildHref: sys.buildHref, nsRoute: system }
-  : { title: system, subtitle: '', classLabel: 'Classes',
+  : { title: system, classLabel: 'Classes',
       buildText: 'Browse →', buildHref: `/${system}/`, nsRoute: system };
 ---
 <div class:list={['ref-card', 'ref-card--system', nsClass]}>
   <div class="ref-card-header">
     <a href={url(`/${cfg.nsRoute}/`)} class="ref-card-title" data-astro-prefetch="hover">{cfg.title}</a>
-    <span class="ref-card-subtitle">{cfg.subtitle}</span>
   </div>
   <div class="ref-card-body">
     <div class="ref-card-lists">

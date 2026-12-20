@@ -411,9 +411,9 @@ function letterGroup(ctx: Ctx, letter: string): HTMLElement | null {
   );
 }
 
-/** Non-name sorts put every row in one flat group instead of letter groups. */
+/** Non-name column sorts put every row in one flat group instead of letter groups. */
 function isFlatSort(sort: BrowseSortState): boolean {
-  return sort.column !== "name";
+  return sort.column !== null && sort.column !== "name";
 }
 
 function isDefaultSort(sort: BrowseSortState): boolean {
@@ -786,8 +786,8 @@ function rowCellAt(
     | undefined;
 }
 
-function sortByColumn(ctx: Ctx, table: HTMLElement): void {
-  const { column, direction } = ctx.sort;
+function sortByColumn(ctx: Ctx, table: HTMLElement, column: string): void {
+  const { direction } = ctx.sort;
   const { colIndex, sortType } = resolveSortColumnMeta(ctx, table, column);
   if (sortType === "price") {
     sortByPrice(table, direction);
@@ -834,10 +834,14 @@ function sortByName(ctx: Ctx, table: HTMLElement, mode: "asc" | "desc"): void {
 function applySort(ctx: Ctx): void {
   const table = ctx.els.table.querySelector("table");
   if (!table) return;
-  if (isFlatSort(ctx.sort)) {
-    sortByColumn(ctx, table);
+  if (isFlatSort(ctx.sort) && ctx.sort.column) {
+    sortByColumn(ctx, table, ctx.sort.column);
   } else {
-    sortByName(ctx, table, ctx.sort.direction);
+    sortByName(
+      ctx,
+      table,
+      ctx.sort.column === "name" ? ctx.sort.direction : "asc",
+    );
   }
   syncSortHeaders(ctx);
 }

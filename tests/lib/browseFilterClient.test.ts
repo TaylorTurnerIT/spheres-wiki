@@ -51,7 +51,7 @@ beforeEach(() => {
         <table>
           <thead>
             <tr>
-              <th data-sort-col="name" data-sort-type="text" aria-sort="ascending">
+              <th data-sort-col="name" data-sort-type="text" aria-sort="none">
                 <button type="button" data-sort-trigger="name">Name</button>
               </th>
             </tr>
@@ -302,6 +302,7 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
       '[data-sort-trigger="name"]',
     );
     if (!nameSort) throw new Error("Missing name sort button");
+    nameSort.click();
     nameSort.click();
 
     idleCallback({ didTimeout: false, timeRemaining: () => 50 });
@@ -754,7 +755,7 @@ describe("browseFilterClient catalog endpoints and column sort", () => {
         const th = document.createElement("th");
         th.dataset.sortCol = col.key;
         th.dataset.sortType = col.sortType ?? "text";
-        th.setAttribute("aria-sort", col.key === "name" ? "ascending" : "none");
+        th.setAttribute("aria-sort", "none");
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.sortTrigger = col.key;
@@ -822,7 +823,7 @@ describe("browseFilterClient catalog endpoints and column sort", () => {
   }
 
   it("loads the whole tail from the catalog's URL before a price column sort", async () => {
-    expect(ariaSort("name")).toBe("ascending");
+    expect(ariaSort("name")).toBe("none");
     expect(ariaSort("price")).toBe("none");
 
     await clickSort("price");
@@ -847,6 +848,36 @@ describe("browseFilterClient catalog endpoints and column sort", () => {
     await clickSort("price");
     expect(names()).toEqual(["bauble", "alpha", "dice", "crown"]);
     expect(ariaSort("price")).toBe("descending");
+
+    await clickSort("price");
+    expect(names()).toEqual(["alpha", "bauble", "crown", "dice"]);
+    expect(ariaSort("price")).toBe("none");
+    expect(ariaSort("name")).toBe("none");
+    expect(
+      document.querySelector<HTMLElement>(".browse-flat-group")?.hidden,
+    ).toBe(true);
+    expect(
+      document.querySelectorAll(".browse-flat-group .browse-row"),
+    ).toHaveLength(0);
+    expect(
+      document.querySelector<HTMLButtonElement>("[data-letter-jump]")?.disabled,
+    ).toBe(false);
+  });
+
+  it("cycles the name column through ascending, descending, and back to unsorted", async () => {
+    expect(ariaSort("name")).toBe("none");
+
+    await clickSort("name");
+    expect(names()).toEqual(["alpha", "bauble", "crown", "dice"]);
+    expect(ariaSort("name")).toBe("ascending");
+
+    await clickSort("name");
+    expect(names()).toEqual(["dice", "crown", "bauble", "alpha"]);
+    expect(ariaSort("name")).toBe("descending");
+
+    await clickSort("name");
+    expect(names()).toEqual(["alpha", "bauble", "crown", "dice"]);
+    expect(ariaSort("name")).toBe("none");
   });
 
   it("sorts text and numeric columns with blanks last and updates aria-sort", async () => {
@@ -867,6 +898,11 @@ describe("browseFilterClient catalog endpoints and column sort", () => {
     await clickSort("cl");
     expect(names()).toEqual(["bauble", "alpha", "dice", "crown"]);
     expect(ariaSort("cl")).toBe("descending");
+
+    await clickSort("cl");
+    expect(names()).toEqual(["alpha", "bauble", "crown", "dice"]);
+    expect(ariaSort("cl")).toBe("none");
+    expect(ariaSort("name")).toBe("none");
   });
 
   /** Whether each letter group was hidden when it first entered the table. */
@@ -1326,6 +1362,14 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     nameSort.click();
     await flush();
     expect(
+      document
+        .querySelector('[data-sort-col="name"]')
+        ?.getAttribute("aria-sort"),
+    ).toBe("ascending");
+
+    nameSort.click();
+    await flush();
+    expect(
       Array.from(
         document.querySelectorAll<HTMLElement>(".browse-row"),
         (r) => r.dataset.name,
@@ -1349,7 +1393,7 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
       document
         .querySelector('[data-sort-col="name"]')
         ?.getAttribute("aria-sort"),
-    ).toBe("ascending");
+    ).toBe("none");
     expect(
       Array.from(
         document.querySelectorAll<HTMLElement>(".browse-row"),
@@ -1415,6 +1459,15 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     await new Promise((resolve) => setTimeout(resolve, 30));
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(
+      Array.from(
+        document.querySelectorAll<HTMLElement>(".browse-row"),
+        (r) => r.dataset.name,
+      ),
+    ).toEqual(["alpha", "zeta talent"]);
+
+    nameSort.click();
+    await new Promise((resolve) => setTimeout(resolve, 30));
     expect(
       Array.from(
         document.querySelectorAll<HTMLElement>(".browse-row"),

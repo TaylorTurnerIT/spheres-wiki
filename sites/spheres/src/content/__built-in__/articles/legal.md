@@ -2485,7 +2485,7 @@ Spheres Wiki is provided as a public good at the maintainer's own expense and ea
 
 ### Icon Attribution
 
-The Quick-Jump clear broom icon uses artwork (with minor modifications) from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), made by [Delapouite](https://delapouite.com).
+Placeholder sphere icons (Bear, Technomancy, Veilweaving, Pilot, Tinker, and Occultism) and the Quick-Jump clear broom icon use artwork (with minor modifications) from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): Icons made by [Delapouite](https://delapouite.com), [Lorc](https://lorcblog.blogspot.com), Skoll, and [Sparker](http://citizenparker.com).
 
 The Author's Note feather icon ([Feather](https://game-icons.net/1x1/lorc/feather.html)) and Wiki Note bookmark icon ([Bookmarklet](https://game-icons.net/1x1/lorc/bookmarklet.html)) are from [Game-icons.net](https://game-icons.net) licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), made by [Lorc](https://lorcblog.blogspot.com/).
 
