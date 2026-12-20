@@ -1,0 +1,3 @@
+/* Non-render-blocking print stylesheet bundle (loaded via <link media="print">). */
+@import "@spheres-wiki/core/styles/print.css";
+@import "./print.css";

@@ -6,6 +6,7 @@
  * source book). Site layers wrap this to inject shell chrome, prerequisites
  * rendering, and edition switchers.
  */
+import "../styles/components/toc.css";
 import Breadcrumb from "./Breadcrumb.astro";
 import DetailSummaryCard, {
   type DetailMetaValue,
@@ -227,6 +228,7 @@ const pageDescription = summary || extractEntrySummary(body) || undefined;
 </WikiPage>
 
 <style>
+  @layer reset, tokens, base, prose, layout, components, utilities, overrides;
   @layer components {
   .content-columns--single {
     grid-template-columns: minmax(0, 1fr);

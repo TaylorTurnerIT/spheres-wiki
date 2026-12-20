@@ -1,3 +1,4 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
 @layer components {
   .sphere-badge-grid {
     display: grid;
@@ -99,5 +100,11 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
     flex-shrink: 0;
+  }
+}
+
+@layer overrides {
+  .sphere-badge[hidden] {
+    display: none;
   }
 }

@@ -46,6 +46,7 @@
  *   });
  */
 import TomSelect from "tom-select";
+import "../styles/tomSelect.css";
 
 /** TomSelect settings passthrough — the constructor's own settings type. */
 type TomSelectSettings = ConstructorParameters<typeof TomSelect>[1];

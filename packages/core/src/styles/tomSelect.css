@@ -1,3 +1,4 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
 /*
  * Canonical TomSelect stylesheet — complete replacement for
  * `tom-select/dist/css/tom-select.css`.

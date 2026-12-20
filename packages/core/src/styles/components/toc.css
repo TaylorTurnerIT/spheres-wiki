@@ -1,3 +1,4 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
 @layer components {
   /* ── TableOfContents ────────────────────────────────────── */
   .toc {
@@ -136,25 +137,5 @@
     display: flex;
     flex-direction: column;
     gap: 3px;
-  }
-
-  /* ── SourceBookCallout ──────────────────────────────────── */
-  .source-callout-label {
-    font-size: var(--fs-3xs);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--clr-muted);
-    font-family: var(--font-display);
-  }
-
-  /* ── ErrataNotice ───────────────────────────────────────── */
-  .errata-notice {
-    background: color-mix(in srgb, var(--clr-active) 8%, transparent);
-    border-left: 3px solid var(--clr-active);
-    border-radius: var(--radius);
-    padding: 8px 12px;
-    font-size: var(--fs-xs);
-    color: var(--clr-active);
-    margin-bottom: 8px;
   }
 }

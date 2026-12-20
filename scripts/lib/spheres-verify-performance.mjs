@@ -113,8 +113,8 @@ const SPHERES_HTML_BUDGETS = [
   },
   {
     label: "entry detail",
-    max: 115_000,
-    maxMedian: 85_000,
+    max: 80_000,
+    maxMedian: 48_000,
     summaryOnly: true,
     matches: isEntryDetailRoute,
   },
@@ -128,12 +128,12 @@ const SPHERES_JSON_BUDGETS = [
   },
   {
     label: "quick-search manifest JSON",
-    max: 450_000,
+    max: 90_000,
     matches: (file) => file === "search/quick-manifest.json",
   },
   {
     label: "feats tail JSON",
-    max: 1_200_000,
+    max: 700_000,
     matches: (file) => file === "feats/data.json",
   },
   {
@@ -143,7 +143,7 @@ const SPHERES_JSON_BUDGETS = [
   },
   {
     label: "magic-items tail JSON",
-    max: 900_000,
+    max: 500_000,
     matches: (file) => file === "magic-items/data.json",
   },
   {
@@ -153,7 +153,7 @@ const SPHERES_JSON_BUDGETS = [
   },
   {
     label: "archetypes tail JSON",
-    max: 300_000,
+    max: 200_000,
     matches: (file) => file === "archetypes/data.json",
   },
   {
@@ -163,7 +163,7 @@ const SPHERES_JSON_BUDGETS = [
   },
   {
     label: "casting builder JSON",
-    max: 850_000,
+    max: 320_000,
     matches: (file) => file === "power/casting-traditions/builder-data.json",
   },
   {
@@ -221,8 +221,8 @@ export function createSpheresPerformanceConfig() {
     jsBudget: {
       label: "Cold-load JS",
       measure: measureJsPayload,
-      maxTotalBytes: 150_000,
-      maxModuleCount: 32,
+      maxTotalBytes: 85_000,
+      maxModuleCount: 22,
     },
   };
 }

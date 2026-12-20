@@ -1,10 +1,5 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
 @layer components {
-  /* ── Article prose headers ───────────────────────────────── */
-  /* The page title outranks every heading in the article body. */
-  .article-header .page-title {
-    font-size: calc(clamp(1.75rem, 4.2vw, 2.25rem) * var(--content-scale));
-    line-height: 1.15;
-  }
   /* ── Article edition switcher ────────────────────────────── */
   .article-edition-bar {
     display: flex;
@@ -111,19 +106,5 @@
     .article-edition-pill {
       min-height: 44px;
     }
-  }
-
-  .tab-load-error {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-3);
-    padding: var(--sp-3) var(--sp-4);
-    margin: var(--sp-3) 0;
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--clr-brand) 10%, transparent);
-    border: 1px solid color-mix(in srgb, var(--clr-brand) 35%, transparent);
-    color: var(--clr-brand);
-    font-size: var(--fs-sm);
   }
 }

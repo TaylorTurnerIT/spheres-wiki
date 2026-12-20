@@ -6,7 +6,9 @@ import {
   resolveSearchClientConfig,
   type SearchClientConfig,
 } from "../contracts/searchRegistry";
+import searchDropdownCssUrl from "../styles/components/search-dropdown.css?url";
 import {
+  decodeQuickManifestEntries,
   detectEntryType,
   groupSearchResults,
   type HeaderSearchItem,
@@ -15,6 +17,7 @@ import {
   renderSearchErrorPanel,
 } from "./headerSearchClient";
 import { escapeHtml } from "./html";
+import { ensureStylesheet } from "./loadStylesheet";
 import {
   loadPagefind,
   type PagefindClient,
@@ -27,25 +30,11 @@ import {
   readRecentPages,
   togglePinInStorage,
 } from "./recentPages";
-import { slugifyManifestTitle } from "./searchManifestDecoder";
 
 interface QuickSphereIconEntry {
   src: string;
   inset?: boolean;
 }
-
-type QuickManifestTuple = readonly [
-  string,
-  string | 0,
-  number,
-  number,
-  number,
-  number?,
-  number?,
-  number?,
-  number?,
-  number?,
-];
 
 interface QuickManifestPayload {
   v?: number;
@@ -86,55 +75,6 @@ function buildSphereIconTemplatesFromPayload(
       `<svg class="search-panel-sphere-icon" width="32" height="32" aria-hidden="true"><use href="#si-${escapeHtml(name)}"/></svg>`;
   }
   return templates;
-}
-
-function decodeQuickManifestTuple(
-  tuple: QuickManifestTuple,
-  strings: readonly string[],
-): Record<string, string | undefined> {
-  const [
-    title,
-    slugOrUrl,
-    pfxIdx,
-    sysIdx,
-    typeIdx,
-    sphIdx = -1,
-    provIdx = -1,
-    subIdx = -1,
-    tagsIdx = -1,
-    iconIdx = -1,
-  ] = tuple;
-  const pick = (idx: number) => (idx >= 0 ? strings[idx] : undefined);
-  const url =
-    pfxIdx >= 0
-      ? `${strings[pfxIdx] ?? ""}${slugOrUrl === 0 ? slugifyManifestTitle(title) : slugOrUrl}/`
-      : String(slugOrUrl);
-  return {
-    title,
-    url,
-    system: pick(sysIdx),
-    type: pick(typeIdx),
-    sphere: pick(sphIdx),
-    provenance: pick(provIdx),
-    subtitle: pick(subIdx),
-    tags: pick(tagsIdx),
-    icon: pick(iconIdx),
-  };
-}
-
-function decodeQuickManifestEntries(typed: QuickManifestPayload): any[] {
-  if (typed.v === 2 && Array.isArray(typed.s)) {
-    const strings = typed.s;
-    return typed.entries.map((row) =>
-      Array.isArray(row)
-        ? decodeQuickManifestTuple(
-            row as unknown as QuickManifestTuple,
-            strings,
-          )
-        : row,
-    );
-  }
-  return typed.entries;
 }
 
 function applyQuickManifestPayload(payload: unknown): void {
@@ -439,6 +379,7 @@ export function attachQuickSearch({
   signal,
   config: explicitConfig,
 }: QuickSearchOptions): void {
+  ensureStylesheet(searchDropdownCssUrl);
   ensureNarrowSearchStyles();
   const resolveConfig = () => explicitConfig ?? readSearchConfigFromDom(input);
   const optionIdPrefix = resultsDiv.id || input.id || "qs";

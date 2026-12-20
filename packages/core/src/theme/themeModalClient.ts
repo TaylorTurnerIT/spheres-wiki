@@ -3,6 +3,8 @@
 // the color-math modules here — they belong to /preferences/ only.
 
 import { wikiThemeConfig } from "virtual:wiki-config/theme";
+import { ensureStylesheet } from "../lib/loadStylesheet";
+import modalCssUrl from "../styles/components/theme-picker-modal.css?url";
 import type { CustomThemeRecord } from "./themeRuntime";
 import { themeSwatchHtml } from "./themeSwatch";
 import {
@@ -262,10 +264,12 @@ const runtimeKey = "__spheresWikiThemeRuntime";
 
 /** Register document listeners once per window, then bind the current page. */
 export function startThemeRuntime(): void {
+  ensureStylesheet(modalCssUrl);
   const win = window as typeof window & { [runtimeKey]?: boolean };
   if (!win[runtimeKey]) {
     win[runtimeKey] = true;
     document.addEventListener("astro:page-load", () => {
+      ensureStylesheet(modalCssUrl);
       initThemeModal();
     });
     document.addEventListener("astro:before-swap", () => cleanupThemeModal());

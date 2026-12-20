@@ -623,7 +623,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       "sites/spheres/src/spheres/components/SpheresEntryDetailPage.astro",
     );
     expect(callout).not.toContain('style="display: flex;');
-    expect(callout).toContain(".source-callout-wrapper {");
+    expect(readSrc("packages/core/src/styles/components/store.css")).toContain(
+      ".source-callout-wrapper {",
+    );
 
     const summaryCard = readSrc(
       "packages/core/src/components/DetailSummaryCard.astro",
@@ -713,10 +715,19 @@ describe("three-edition Power CSS contract", () => {
     .replace(/\s+/g, " ")
     .replace(/\( /g, "(")
     .replace(/ \)/g, ")");
-  const headStyle =
-    spheresHeadStyle.match(/<style is:inline>([\s\S]*?)<\/style>/)?.[1] ?? "";
+  const headStyle = readSrc("sites/spheres/src/styles/edition-visibility.css")
+    .replace(/\s+/g, " ")
+    .replace(/\( /g, "(")
+    .replace(/ \)/g, ")");
   const POLISHED =
     ':root:not([data-power-edition="ultimate"]):not([data-power-edition="original"])';
+
+  it("externalizes static edition rules out of SpheresHeadStyle.astro into styles/index.css", () => {
+    expect(spheresHeadStyle).not.toContain("<style");
+    expect(readSrc("sites/spheres/src/styles/index.css")).toContain(
+      '@import "./edition-visibility.css";',
+    );
+  });
 
   it("sets Polished as the head-script default and mirrors the DRS toggle", () => {
     expect(spheresEarlyBoot).toContain("var edition = 'polished'");
@@ -973,15 +984,21 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(crumb).toContain('aria-hidden="true"');
   });
 
-  it("isolates view-transition canvas background and keeps unlayered @media print last in styles/index.css", () => {
+  it("isolates view-transition canvas background and loads unlayered @media print non-blocking via media=print", () => {
     const indexCss = readSrc("sites/spheres/src/styles/index.css");
+    const printBundleCss = readSrc("sites/spheres/src/styles/print-bundle.css");
     const printCss = readSrc("packages/core/src/styles/print.css");
+    const spheresHeadStyle = readSrc(
+      "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
+    );
     const css = readLayeredCss();
     expect(css).toMatch(
       /html,\s*::view-transition\s*\{\s*background-color:\s*var\(--clr-bg\);/,
     );
     expect(printCss).not.toContain("@layer ");
-    expect(indexCss.trim().endsWith('@import "./print.css";')).toBe(true);
+    expect(indexCss).not.toContain("print.css");
+    expect(printBundleCss.trim().endsWith('@import "./print.css";')).toBe(true);
+    expect(spheresHeadStyle).toContain('media="print"');
     const firstPrint = css.indexOf("@media print {");
     const lastMobile = css.lastIndexOf("@media (max-width: 360px)");
     expect(firstPrint).toBeGreaterThan(lastMobile);
@@ -993,8 +1010,8 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
   it("wires opt-in Unverified Imports SEO, privacy, preferences, and zero-flash contracts", () => {
     const spheresEarlyBoot = readSrc("sites/spheres/src/spheres/earlyBoot.ts");
-    const spheresHeadStyle = readSrc(
-      "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
+    const editionVisibilityCss = readSrc(
+      "sites/spheres/src/styles/edition-visibility.css",
     );
     const prefsPage = readSrc(
       "sites/spheres/src/pages/preferences/index.astro",
@@ -1023,7 +1040,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
 
     expect(spheresEarlyBoot).toContain("applyStoredUnverifiedImports");
     expect(spheresEarlyBoot).toContain("pref:show-unverified-imports");
-    expect(spheresHeadStyle).toContain(
+    expect(editionVisibilityCss).toContain(
       ':root:not([data-unverified-imports="on"]) [data-unverified-imports-nav]',
     );
 
@@ -1066,9 +1083,12 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
       "packages/spheres/src/components/SpherePageShell.astro",
     );
     const css = readLayeredCss();
-    const spheresHeadStyle = readSrc(
-      "sites/spheres/src/spheres/components/SpheresHeadStyle.astro",
-    );
+    const editionVisibilityCss = readSrc(
+      "sites/spheres/src/styles/edition-visibility.css",
+    )
+      .replace(/\s+/g, " ")
+      .replace(/\( /g, "(")
+      .replace(/ \)/g, ")");
 
     expect(entryCard).not.toContain("entry-card--base");
     expect(entryCard).not.toContain('variant?: "default" | "base"');
@@ -1080,7 +1100,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(css).toContain(
       ".sphere-catalog .entry-card--collapsible,\n  .sphere-related .entry-card--collapsible {\n    content-visibility: auto;",
     );
-    expect(spheresHeadStyle).toContain(
+    expect(editionVisibilityCss).toContain(
       ':root[data-sphere-card-view="compact"] .sphere-page:not([data-sphere-ready="true"]) .sphere-overview .entry-card--collapsible > .entry-card-body',
     );
 

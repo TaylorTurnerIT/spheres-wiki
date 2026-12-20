@@ -1,4 +1,7 @@
-/* Canonical stylesheet entry: deterministic cascade layer order first, unlayered print last. */
+/* Canonical global stylesheet entry: deterministic cascade layer order first.
+   Route- and feature-specific stylesheets live on their owning components/pages
+   inside @layer components / @layer overrides so cascade order stays identical.
+   Print rules load non-render-blocking via <link media="print"> in SpheresHeadStyle. */
 @import "@spheres-wiki/core/styles/layers.css";
 @import "@spheres-wiki/core/styles/reset.css";
 @import "@spheres-wiki/core/styles/tokens.css";
@@ -6,20 +9,8 @@
 @import "@spheres-wiki/core/styles/prose.css";
 @import "@spheres-wiki/core/styles/layout.css";
 @import "@spheres-wiki/core/styles/components/primitives.css";
+@import "@spheres-wiki/core/styles/components/tag-tooltip.css";
 @import "@spheres-wiki/core/styles/components/theme-picker.css";
-@import "@spheres-wiki/core/styles/components/search-dropdown.css";
-@import "@spheres-wiki/core/styles/components/ref-cards.css";
-@import "./components/spheres-ref-cards.css";
-@import "@spheres-wiki/core/styles/components/entry-cards.css";
-@import "@spheres-wiki/core/styles/components/store.css";
-@import "@spheres-wiki/core/styles/components/toc.css";
-@import "@spheres-wiki/core/styles/components/system-index.css";
-@import "@spheres-wiki/spheres/styles/components/spheres-system-index.css";
-@import "./components/edition-switcher.css";
-@import "@spheres-wiki/spheres/styles/components/sphere-page.css";
-@import "@spheres-wiki/core/styles/tomSelect.css";
 @import "@spheres-wiki/core/styles/overrides.css";
-@import "./overrides.css";
 @import "@spheres-wiki/core/styles/reduced-motion.css";
-@import "@spheres-wiki/core/styles/print.css";
-@import "./print.css";
+@import "./edition-visibility.css";
