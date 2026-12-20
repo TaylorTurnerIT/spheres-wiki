@@ -42,6 +42,7 @@ const ALL_COLD_ROUTES = [
   "/power/",
   "/might/",
   "/power/alteration/",
+  "/power/destruction/",
   "/power/classes/shifter/",
   "/power/casting-traditions/",
   "/feats/",
@@ -54,6 +55,7 @@ const ALL_COLD_ROUTES = [
 const DESKTOP_THROTTLED_ROUTES = [
   "/",
   "/power/alteration/",
+  "/power/destruction/",
   "/power/classes/shifter/",
   "/feats/",
   "/magic-items/",

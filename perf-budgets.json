@@ -54,13 +54,13 @@
     },
     "coldLoad": {
       "default": {
-        "jsRaw": 136000,
-        "jsGz": 50000,
+        "jsRaw": 125000,
+        "jsGz": 45000,
         "jsModules": 25,
         "jsDepth": 3,
         "cssRaw": 118000,
         "cssGz": 26000,
-        "cssFiles": 13
+        "cssFiles": 11
       },
       "routes": {
         "/": {
@@ -70,7 +70,7 @@
           "jsDepth": 3,
           "cssRaw": 96000,
           "cssGz": 22000,
-          "cssFiles": 9
+          "cssFiles": 7
         },
         "/power/": {
           "jsRaw": 72000,
@@ -79,7 +79,7 @@
           "jsDepth": 3,
           "cssRaw": 88000,
           "cssGz": 18500,
-          "cssFiles": 5
+          "cssFiles": 3
         },
         "/power/alteration/": {
           "jsRaw": 94000,
@@ -88,7 +88,7 @@
           "jsDepth": 3,
           "cssRaw": 116000,
           "cssGz": 25000,
-          "cssFiles": 12
+          "cssFiles": 10
         },
         "/power/classes/shifter/": {
           "jsRaw": 84000,
@@ -97,43 +97,43 @@
           "jsDepth": 3,
           "cssRaw": 118000,
           "cssGz": 26000,
-          "cssFiles": 11
+          "cssFiles": 9
         },
         "/power/casting-traditions/": {
-          "jsRaw": 136000,
-          "jsGz": 50000,
+          "jsRaw": 125000,
+          "jsGz": 45000,
           "jsModules": 25,
           "jsDepth": 3,
           "cssRaw": 118000,
           "cssGz": 26000,
-          "cssFiles": 13
+          "cssFiles": 11
         },
         "/feats/": {
-          "jsRaw": 116000,
-          "jsGz": 42000,
-          "jsModules": 21,
+          "jsRaw": 103000,
+          "jsGz": 37000,
+          "jsModules": 19,
           "jsDepth": 3,
           "cssRaw": 92000,
           "cssGz": 20000,
-          "cssFiles": 8
+          "cssFiles": 6
         },
         "/magic-items/": {
-          "jsRaw": 116000,
-          "jsGz": 42000,
-          "jsModules": 21,
+          "jsRaw": 103000,
+          "jsGz": 37000,
+          "jsModules": 19,
           "jsDepth": 3,
           "cssRaw": 92000,
           "cssGz": 20000,
-          "cssFiles": 8
+          "cssFiles": 6
         },
         "/archetypes/": {
-          "jsRaw": 116000,
-          "jsGz": 42000,
-          "jsModules": 21,
+          "jsRaw": 103000,
+          "jsGz": 37000,
+          "jsModules": 19,
           "jsDepth": 3,
           "cssRaw": 92000,
           "cssGz": 20000,
-          "cssFiles": 8
+          "cssFiles": 6
         },
         "/store/": {
           "jsRaw": 73000,
@@ -142,7 +142,7 @@
           "jsDepth": 3,
           "cssRaw": 80000,
           "cssGz": 17500,
-          "cssFiles": 6
+          "cssFiles": 4
         },
         "/search/": {
           "jsRaw": 98000,
@@ -151,7 +151,7 @@
           "jsDepth": 3,
           "cssRaw": 104000,
           "cssGz": 22500,
-          "cssFiles": 9
+          "cssFiles": 7
         },
         "/power/alteration/size-change/": {
           "jsRaw": 72000,
@@ -160,7 +160,7 @@
           "jsDepth": 3,
           "cssRaw": 84000,
           "cssGz": 18500,
-          "cssFiles": 8
+          "cssFiles": 6
         }
       }
     },
@@ -212,7 +212,7 @@
         "magic-items/data.json"
       ],
       "requireInteractiveLazyFetches": true,
-      "maxCls": 0.05,
+      "maxCls": 0.005,
       "coldRouteLimits": {
         "/": { "maxDomNodes": 1750, "maxWireKb": 630, "maxHttpRequests": 118 },
         "/power/": {
@@ -228,6 +228,11 @@
         "/power/alteration/": {
           "maxDomNodes": 6000,
           "maxWireKb": 335,
+          "maxHttpRequests": 52
+        },
+        "/power/destruction/": {
+          "maxDomNodes": 8400,
+          "maxWireKb": 340,
           "maxHttpRequests": 52
         },
         "/power/classes/shifter/": {
@@ -287,26 +292,77 @@
           }
         },
         "desktop_throttled": {
-          "default": { "fcpP95Ms": 2600, "lcpP95Ms": 3400, "tbtP95Ms": 150 }
+          "default": { "fcpP95Ms": 2600, "lcpP95Ms": 3400, "tbtP95Ms": 150 },
+          "routes": {
+            "/store/": { "lcpP95Ms": 2400 }
+          }
         },
         "mobile_throttled": {
-          "default": { "fcpP95Ms": 2500, "lcpP95Ms": 3200, "tbtP95Ms": 150 }
+          "default": { "fcpP95Ms": 2500, "lcpP95Ms": 3200, "tbtP95Ms": 150 },
+          "routes": {
+            "/store/": { "lcpP95Ms": 1850 }
+          }
         }
       },
       "vt": {
         "desktop_warm": {
-          "default": { "totalP50Ms": 220, "totalP95Ms": 320, "tbtP95Ms": 140 }
+          "default": { "totalP50Ms": 195, "totalP95Ms": 260, "tbtP95Ms": 100 },
+          "hops": {
+            "/ -> /power/": {
+              "totalP50Ms": 120,
+              "totalP95Ms": 165,
+              "tbtP95Ms": 40
+            },
+            "/power/ -> /power/alteration/": {
+              "totalP50Ms": 130,
+              "totalP95Ms": 185,
+              "tbtP95Ms": 50
+            },
+            "/power/alteration/ -> /feats/": {
+              "totalP50Ms": 190,
+              "totalP95Ms": 240,
+              "tbtP95Ms": 95
+            },
+            "/feats/ -> /power/classes/shifter/": {
+              "totalP50Ms": 120,
+              "totalP95Ms": 160,
+              "tbtP95Ms": 40
+            }
+          }
         },
         "mobile_warm_4x": {
-          "default": { "totalP50Ms": 280, "totalP95Ms": 380, "tbtP95Ms": 160 }
+          "default": { "totalP50Ms": 250, "totalP95Ms": 340, "tbtP95Ms": 130 },
+          "hops": {
+            "/ -> /power/": {
+              "totalP50Ms": 165,
+              "totalP95Ms": 220,
+              "tbtP95Ms": 60
+            },
+            "/power/ -> /power/alteration/": {
+              "totalP50Ms": 210,
+              "totalP95Ms": 310,
+              "tbtP95Ms": 80
+            },
+            "/power/alteration/ -> /feats/": {
+              "totalP50Ms": 235,
+              "totalP95Ms": 295,
+              "tbtP95Ms": 120
+            },
+            "/feats/ -> /power/classes/shifter/": {
+              "totalP50Ms": 180,
+              "totalP95Ms": 240,
+              "tbtP95Ms": 65
+            }
+          }
         }
       },
       "interactive": {
         "desktop": {
           "quicksearch": {
-            "totalP50Ms": 650,
-            "totalP95Ms": 800,
-            "tbtP95Ms": 50
+            "totalP50Ms": 300,
+            "totalP95Ms": 400,
+            "postInputP95Ms": 120,
+            "tbtP95Ms": 40
           },
           "theme_switcher": {
             "totalP50Ms": 220,
@@ -314,9 +370,9 @@
             "tbtP95Ms": 50
           },
           "feats_filter_tail": {
-            "totalP50Ms": 900,
-            "totalP95Ms": 1100,
-            "tbtP95Ms": 100
+            "totalP50Ms": 550,
+            "totalP95Ms": 680,
+            "tbtP95Ms": 65
           },
           "shifter_archetype_swap": {
             "totalP50Ms": 250,
@@ -330,9 +386,10 @@
         },
         "mobile_4x": {
           "quicksearch": {
-            "totalP50Ms": 750,
-            "totalP95Ms": 950,
-            "tbtP95Ms": 80
+            "totalP50Ms": 420,
+            "totalP95Ms": 540,
+            "postInputP95Ms": 160,
+            "tbtP95Ms": 60
           },
           "theme_switcher": {
             "totalP50Ms": 320,
@@ -340,9 +397,9 @@
             "tbtP95Ms": 80
           },
           "feats_filter_tail": {
-            "totalP50Ms": 1500,
-            "totalP95Ms": 1850,
-            "tbtP95Ms": 150
+            "totalP50Ms": 680,
+            "totalP95Ms": 850,
+            "tbtP95Ms": 90
           },
           "shifter_archetype_swap": {
             "totalP50Ms": 420,
@@ -367,25 +424,76 @@
           }
         },
         "desktop_throttled": {
-          "default": { "fcpP95Ms": 1850, "lcpP95Ms": 2400, "tbtP95Ms": 40 }
+          "default": { "fcpP95Ms": 1850, "lcpP95Ms": 2400, "tbtP95Ms": 40 },
+          "routes": {
+            "/store/": { "lcpP95Ms": 1800 }
+          }
         },
         "mobile_throttled": {
-          "default": { "fcpP95Ms": 1750, "lcpP95Ms": 2100, "tbtP95Ms": 40 }
+          "default": { "fcpP95Ms": 1750, "lcpP95Ms": 2100, "tbtP95Ms": 40 },
+          "routes": {
+            "/store/": { "lcpP95Ms": 1300 }
+          }
         }
       },
       "vt": {
         "desktop_warm": {
-          "default": { "totalP50Ms": 140, "totalP95Ms": 185, "tbtP95Ms": 80 }
+          "default": { "totalP50Ms": 125, "totalP95Ms": 155, "tbtP95Ms": 60 },
+          "hops": {
+            "/ -> /power/": {
+              "totalP50Ms": 65,
+              "totalP95Ms": 85,
+              "tbtP95Ms": 10
+            },
+            "/power/ -> /power/alteration/": {
+              "totalP50Ms": 70,
+              "totalP95Ms": 95,
+              "tbtP95Ms": 15
+            },
+            "/power/alteration/ -> /feats/": {
+              "totalP50Ms": 125,
+              "totalP95Ms": 145,
+              "tbtP95Ms": 55
+            },
+            "/feats/ -> /power/classes/shifter/": {
+              "totalP50Ms": 65,
+              "totalP95Ms": 85,
+              "tbtP95Ms": 10
+            }
+          }
         },
         "mobile_warm_4x": {
-          "default": { "totalP50Ms": 175, "totalP95Ms": 220, "tbtP95Ms": 95 }
+          "default": { "totalP50Ms": 160, "totalP95Ms": 215, "tbtP95Ms": 80 },
+          "hops": {
+            "/ -> /power/": {
+              "totalP50Ms": 95,
+              "totalP95Ms": 125,
+              "tbtP95Ms": 20
+            },
+            "/power/ -> /power/alteration/": {
+              "totalP50Ms": 125,
+              "totalP95Ms": 215,
+              "tbtP95Ms": 30
+            },
+            "/power/alteration/ -> /feats/": {
+              "totalP50Ms": 160,
+              "totalP95Ms": 190,
+              "tbtP95Ms": 85
+            },
+            "/feats/ -> /power/classes/shifter/": {
+              "totalP50Ms": 105,
+              "totalP95Ms": 135,
+              "tbtP95Ms": 25
+            }
+          }
         }
       },
       "interactive": {
         "desktop": {
           "quicksearch": {
-            "totalP50Ms": 420,
-            "totalP95Ms": 480,
+            "totalP50Ms": 165,
+            "totalP95Ms": 200,
+            "postInputP95Ms": 50,
             "tbtP95Ms": 15
           },
           "theme_switcher": {
@@ -394,9 +502,9 @@
             "tbtP95Ms": 15
           },
           "feats_filter_tail": {
-            "totalP50Ms": 560,
-            "totalP95Ms": 620,
-            "tbtP95Ms": 25
+            "totalP50Ms": 365,
+            "totalP95Ms": 400,
+            "tbtP95Ms": 20
           },
           "shifter_archetype_swap": {
             "totalP50Ms": 120,
@@ -410,8 +518,9 @@
         },
         "mobile_4x": {
           "quicksearch": {
-            "totalP50Ms": 480,
-            "totalP95Ms": 540,
+            "totalP50Ms": 265,
+            "totalP95Ms": 300,
+            "postInputP95Ms": 75,
             "tbtP95Ms": 20
           },
           "theme_switcher": {
@@ -420,9 +529,9 @@
             "tbtP95Ms": 20
           },
           "feats_filter_tail": {
-            "totalP50Ms": 980,
-            "totalP95Ms": 1120,
-            "tbtP95Ms": 35
+            "totalP50Ms": 420,
+            "totalP95Ms": 470,
+            "tbtP95Ms": 25
           },
           "shifter_archetype_swap": {
             "totalP50Ms": 230,

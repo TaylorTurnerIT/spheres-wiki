@@ -117,10 +117,10 @@ function makeCleanReport() {
             quicksearch: {
               label: "QuickSearch open + query (shifter)",
               summary: {
-                totalMs: makeSeries(330),
-                postInputMs: makeSeries(220),
+                totalMs: makeSeries(115),
+                postInputMs: makeSeries(14),
                 tbtMs: makeSeries(0),
-                wireKb: makeSeries(44),
+                wireKb: makeSeries(49),
               },
               invariants: {
                 consoleErrors: 0,
@@ -266,12 +266,14 @@ describe("evaluateBrowserBudgets", () => {
 
   it("distinguishes CI runner timing budgets from tighter strict timing budgets", () => {
     const report = makeCleanReport();
-    // 250ms LCP on desktop_unthrottled passes CI (450ms) but fails strict (160ms).
+    // 250ms LCP on desktop_unthrottled passes CI (450ms) but fails strict (150ms).
     report.cold.profiles.desktop_unthrottled.perRoute["/"].summary.lcp =
       makeSeries(250);
-    // 480ms QuickSearch passes CI (600ms p50 / 900ms p95) but fails strict (380ms / 440ms).
+    // 220ms QuickSearch (80ms postInput) passes CI (300/400/120ms) but fails strict (165/200/50ms).
     report.interactive.profiles.desktop.flows.quicksearch.summary.totalMs =
-      makeSeries(480);
+      makeSeries(220);
+    report.interactive.profiles.desktop.flows.quicksearch.summary.postInputMs =
+      makeSeries(80);
 
     const ciEval = evaluateBrowserBudgets(report, DEFAULT_BROWSER_BUDGETS, {
       strictTiming: false,
@@ -290,8 +292,176 @@ describe("evaluateBrowserBudgets", () => {
         "cold[desktop_unthrottled] / lcp.p95",
         "interactive[desktop] quicksearch totalMs.p50",
         "interactive[desktop] quicksearch totalMs.p95",
+        "interactive[desktop] quicksearch postInputMs.p95",
       ]),
     );
+  });
+
+  it("enforces per-hop View Transition ceilings tighter than the global VT default", () => {
+    const report = makeCleanReport();
+    // 95ms on fast hop "/ -> /power/" is below global strict default (155ms)
+    // but exceeds the per-hop strict ceiling (65ms p50 / 85ms p95).
+    report.vt.profiles.desktop_warm.perHop["/ -> /power/"].summary.totalMs =
+      makeSeries(95);
+    report.vt.profiles.desktop_warm.perHop["/ -> /power/"].summary.tbtMs =
+      makeSeries(15);
+    // Add the heavier /power/alteration/ -> /feats/ hop and exceed its per-hop TBT ceiling (55ms).
+    report.vt.profiles.desktop_warm.hops.push("/power/alteration/ -> /feats/");
+    report.vt.profiles.desktop_warm.perHop["/power/alteration/ -> /feats/"] = {
+      summary: {
+        totalMs: makeSeries(150),
+        prepToSwapMs: makeSeries(20),
+        swapMs: makeSeries(25),
+        hydrationMs: makeSeries(105),
+        tbtMs: makeSeries(58),
+        longTasks: makeSeries(1),
+        incompleteEagerImages: makeSeries(0),
+        wireKb: makeSeries(48),
+      },
+      invariants: {
+        consoleErrors: 0,
+        pageErrors: 0,
+        maxIncompleteEagerImages: 0,
+        incompleteEagerSrcs: [],
+      },
+    };
+
+    const ciEval = evaluateBrowserBudgets(report, DEFAULT_BROWSER_BUDGETS, {
+      strictTiming: false,
+    });
+    expect(ciEval.passed).toBe(true);
+
+    const strictEval = evaluateBrowserBudgets(report, DEFAULT_BROWSER_BUDGETS, {
+      strictTiming: true,
+    });
+    expect(strictEval.passed).toBe(false);
+    expect(strictEval.timingFailures.map((f) => f.metric)).toEqual(
+      expect.arrayContaining([
+        "vt[desktop_warm] / -> /power/ totalMs.p50",
+        "vt[desktop_warm] / -> /power/ totalMs.p95",
+        "vt[desktop_warm] / -> /power/ tbtMs.p95",
+        "vt[desktop_warm] /power/alteration/ -> /feats/ totalMs.p50",
+        "vt[desktop_warm] /power/alteration/ -> /feats/ totalMs.p95",
+        "vt[desktop_warm] /power/alteration/ -> /feats/ tbtMs.p95",
+      ]),
+    );
+  });
+
+  it("enforces per-route cold LCP ceilings for /store/ and tightened global/per-route CLS limits", () => {
+    const report = makeCleanReport();
+    // 0.0062 CLS fails the tightened 0.005 global invariant.
+    report.cold.profiles.desktop_unthrottled.perRoute["/"].summary.cls =
+      makeSeries(0.0062);
+
+    // Add mobile_throttled and desktop_throttled /store/ cold entries that pass global
+    // defaults (2100ms / 2400ms strict) but exceed /store/ per-route LCP limits (1300ms / 1800ms).
+    const makeStoreEntry = (lcpMs: number, clsVal: number) => ({
+      summary: {
+        ttfb: makeSeries(150),
+        fcp: makeSeries(950),
+        lcp: makeSeries(lcpMs),
+        dcl: makeSeries(1100),
+        load: makeSeries(2500),
+        cls: makeSeries(clsVal),
+        longTasks: makeSeries(0),
+        tbtMs: makeSeries(0),
+        domNodes: makeSeries(2124),
+        wireKb: makeSeries(436),
+        httpRequests: makeSeries(40),
+        failedRequests: makeSeries(0),
+        duplicateFetchCount: makeSeries(0),
+        incompleteEagerImages: makeSeries(0),
+        lazyLeakCount: makeSeries(0),
+        consoleErrors: makeSeries(0),
+        pageErrors: makeSeries(0),
+      },
+      invariants: {
+        consoleErrors: 0,
+        pageErrors: 0,
+        failedRequests: 0,
+        duplicateFetches: [],
+        maxDuplicateFetchCount: 0,
+        maxIncompleteEagerImages: 0,
+        incompleteEagerSrcs: [],
+        lazyLeaks: [],
+      },
+    });
+
+    (report.cold.profiles as Record<string, unknown>).mobile_throttled = {
+      label: "Mobile 390x844 (Fast-4G + 4x CPU)",
+      iterations: 3,
+      routes: ["/store/"],
+      perRoute: { "/store/": makeStoreEntry(1572, 0) },
+    };
+    (report.cold.profiles as Record<string, unknown>).desktop_throttled = {
+      label: "Desktop 1440x900 (Fast-4G + 4x CPU)",
+      iterations: 3,
+      routes: ["/store/"],
+      perRoute: { "/store/": makeStoreEntry(1875, 0) },
+    };
+
+    const strictEval = evaluateBrowserBudgets(report, DEFAULT_BROWSER_BUDGETS, {
+      strictTiming: true,
+    });
+    expect(strictEval.invariantFailures.map((f) => f.metric)).toEqual([
+      "cold[desktop_unthrottled] / cls",
+    ]);
+    expect(strictEval.timingFailures.map((f) => f.metric)).toEqual(
+      expect.arrayContaining([
+        "cold[mobile_throttled] /store/ lcp.p95",
+        "cold[desktop_throttled] /store/ lcp.p95",
+      ]),
+    );
+
+    // Optional per-route maxCls override in coldRouteLimits takes precedence over global maxCls.
+    const customBudgets = structuredClone(DEFAULT_BROWSER_BUDGETS);
+    (
+      customBudgets.invariants.coldRouteLimits["/"] as Record<string, number>
+    ).maxCls = 0.01;
+    const overrideEval = evaluateBrowserBudgets(report, customBudgets, {
+      strictTiming: false,
+    });
+    expect(overrideEval.invariantFailures).toHaveLength(0);
+    expect(overrideEval.timingFailures).toHaveLength(0);
+  });
+
+  it("keeps perf-budgets.json synchronized with tightened Wave 1/2 browser gates", () => {
+    const parsed = JSON.parse(
+      fs.readFileSync(path.resolve("perf-budgets.json"), "utf8"),
+    );
+    const { browser } = parsed;
+    expect(browser.invariants.maxCls).toBeLessThanOrEqual(0.005);
+    expect(browser.invariants.coldRouteLimits["/power/destruction/"]).toEqual(
+      expect.objectContaining({
+        maxDomNodes: expect.any(Number),
+        maxWireKb: expect.any(Number),
+        maxHttpRequests: expect.any(Number),
+      }),
+    );
+    expect(
+      browser.strictTimingBudgets.cold.mobile_throttled.routes["/store/"]
+        .lcpP95Ms,
+    ).toBeLessThan(1572);
+    expect(
+      browser.strictTimingBudgets.cold.desktop_throttled.routes["/store/"]
+        .lcpP95Ms,
+    ).toBeLessThan(1875);
+    expect(
+      browser.strictTimingBudgets.vt.desktop_warm.hops["/ -> /power/"]
+        .totalP95Ms,
+    ).toBeLessThanOrEqual(100);
+    expect(
+      browser.strictTimingBudgets.vt.desktop_warm.hops[
+        "/power/alteration/ -> /feats/"
+      ].tbtP95Ms,
+    ).toBeLessThanOrEqual(60);
+    expect(
+      browser.strictTimingBudgets.interactive.desktop.quicksearch.totalP95Ms,
+    ).toBeLessThan(250);
+    expect(
+      browser.strictTimingBudgets.interactive.desktop.feats_filter_tail
+        .totalP95Ms,
+    ).toBeLessThan(450);
   });
 });
 
@@ -307,7 +477,7 @@ describe("formatBrowserMarkdown", () => {
     candidate.vt.profiles.desktop_warm.perHop["/ -> /power/"].summary.totalMs =
       makeSeries(28);
     candidate.interactive.profiles.desktop.flows.quicksearch.summary.totalMs =
-      makeSeries(363);
+      makeSeries(126.5);
 
     const evaluation = evaluateBrowserBudgets(
       candidate,
@@ -321,7 +491,7 @@ describe("formatBrowserMarkdown", () => {
     expect(md).toContain("Δ Total p95");
     expect(md).toContain("-7.0ms (-20.0%)");
     expect(md).toContain("Δ p95");
-    expect(md).toContain("+33.0ms (+10.0%)");
+    expect(md).toContain("+11.5ms (+10.0%)");
     expect(md).toContain("### Hard Invariant Failures (1)");
     expect(md).toContain("duplicateFetches");
   });

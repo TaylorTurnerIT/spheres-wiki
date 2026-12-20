@@ -39,7 +39,7 @@ export const DEFAULT_BROWSER_BUDGETS = {
     maxLazyLeaks: 0,
     forbiddenColdPatterns: DEFAULT_FORBIDDEN_COLD_PATTERNS,
     requireInteractiveLazyFetches: true,
-    maxCls: 0.05,
+    maxCls: 0.005,
     coldRouteLimits: {
       "/": { maxDomNodes: 2000, maxWireKb: 680, maxHttpRequests: 120 },
       "/power/": { maxDomNodes: 1800, maxWireKb: 580, maxHttpRequests: 80 },
@@ -48,6 +48,11 @@ export const DEFAULT_BROWSER_BUDGETS = {
         maxDomNodes: 6200,
         maxWireKb: 360,
         maxHttpRequests: 60,
+      },
+      "/power/destruction/": {
+        maxDomNodes: 8400,
+        maxWireKb: 340,
+        maxHttpRequests: 52,
       },
       "/power/classes/shifter/": {
         maxDomNodes: 3200,
@@ -94,88 +99,192 @@ export const DEFAULT_BROWSER_BUDGETS = {
         },
       },
       desktop_throttled: {
-        default: { lcpP95Ms: 3200, fcpP95Ms: 2400, tbtP95Ms: 150 },
+        default: { lcpP95Ms: 3400, fcpP95Ms: 2600, tbtP95Ms: 150 },
+        routes: {
+          "/store/": { lcpP95Ms: 2400 },
+        },
       },
       mobile_throttled: {
-        default: { lcpP95Ms: 3200, fcpP95Ms: 2400, tbtP95Ms: 150 },
+        default: { lcpP95Ms: 3200, fcpP95Ms: 2500, tbtP95Ms: 150 },
+        routes: {
+          "/store/": { lcpP95Ms: 1850 },
+        },
       },
     },
     vt: {
       desktop_warm: {
-        default: { totalP50Ms: 200, totalP95Ms: 350, tbtP95Ms: 150 },
+        default: { totalP50Ms: 195, totalP95Ms: 260, tbtP95Ms: 100 },
+        hops: {
+          "/ -> /power/": { totalP50Ms: 120, totalP95Ms: 165, tbtP95Ms: 40 },
+          "/power/ -> /power/alteration/": {
+            totalP50Ms: 130,
+            totalP95Ms: 185,
+            tbtP95Ms: 50,
+          },
+          "/power/alteration/ -> /feats/": {
+            totalP50Ms: 190,
+            totalP95Ms: 240,
+            tbtP95Ms: 95,
+          },
+          "/feats/ -> /power/classes/shifter/": {
+            totalP50Ms: 120,
+            totalP95Ms: 160,
+            tbtP95Ms: 40,
+          },
+        },
       },
       mobile_warm_4x: {
-        default: { totalP50Ms: 300, totalP95Ms: 450, tbtP95Ms: 180 },
+        default: { totalP50Ms: 250, totalP95Ms: 340, tbtP95Ms: 130 },
+        hops: {
+          "/ -> /power/": { totalP50Ms: 165, totalP95Ms: 220, tbtP95Ms: 60 },
+          "/power/ -> /power/alteration/": {
+            totalP50Ms: 210,
+            totalP95Ms: 310,
+            tbtP95Ms: 80,
+          },
+          "/power/alteration/ -> /feats/": {
+            totalP50Ms: 235,
+            totalP95Ms: 295,
+            tbtP95Ms: 120,
+          },
+          "/feats/ -> /power/classes/shifter/": {
+            totalP50Ms: 180,
+            totalP95Ms: 240,
+            tbtP95Ms: 65,
+          },
+        },
       },
     },
     interactive: {
       desktop: {
-        quicksearch: { totalP50Ms: 600, totalP95Ms: 900, tbtP95Ms: 50 },
-        theme_switcher: { totalP50Ms: 250, totalP95Ms: 400, tbtP95Ms: 50 },
-        feats_filter_tail: { totalP50Ms: 900, totalP95Ms: 1300, tbtP95Ms: 100 },
-        shifter_archetype_swap: {
+        quicksearch: {
           totalP50Ms: 300,
-          totalP95Ms: 450,
+          totalP95Ms: 400,
+          postInputP95Ms: 120,
+          tbtP95Ms: 40,
+        },
+        theme_switcher: { totalP50Ms: 220, totalP95Ms: 320, tbtP95Ms: 50 },
+        feats_filter_tail: { totalP50Ms: 550, totalP95Ms: 680, tbtP95Ms: 65 },
+        shifter_archetype_swap: {
+          totalP50Ms: 250,
+          totalP95Ms: 380,
           tbtP95Ms: 50,
         },
-        alteration_scroll_stress: { maxFrameGapP95Ms: 50, tbtP95Ms: 50 },
+        alteration_scroll_stress: { maxFrameGapP95Ms: 45, tbtP95Ms: 50 },
       },
       mobile_4x: {
-        quicksearch: { totalP50Ms: 750, totalP95Ms: 1100, tbtP95Ms: 80 },
-        theme_switcher: { totalP50Ms: 350, totalP95Ms: 550, tbtP95Ms: 80 },
+        quicksearch: {
+          totalP50Ms: 420,
+          totalP95Ms: 540,
+          postInputP95Ms: 160,
+          tbtP95Ms: 60,
+        },
+        theme_switcher: { totalP50Ms: 320, totalP95Ms: 450, tbtP95Ms: 80 },
         feats_filter_tail: {
-          totalP50Ms: 1400,
-          totalP95Ms: 1900,
-          tbtP95Ms: 150,
+          totalP50Ms: 680,
+          totalP95Ms: 850,
+          tbtP95Ms: 90,
         },
         shifter_archetype_swap: {
-          totalP50Ms: 450,
-          totalP95Ms: 650,
+          totalP50Ms: 420,
+          totalP95Ms: 580,
           tbtP95Ms: 80,
         },
-        alteration_scroll_stress: { maxFrameGapP95Ms: 65, tbtP95Ms: 80 },
+        alteration_scroll_stress: { maxFrameGapP95Ms: 60, tbtP95Ms: 80 },
       },
     },
   },
   strictTimingBudgets: {
     cold: {
       desktop_unthrottled: {
-        default: { lcpP95Ms: 160, fcpP95Ms: 140, loadP95Ms: 160, tbtP95Ms: 20 },
+        default: { lcpP95Ms: 150, fcpP95Ms: 150, loadP95Ms: 140, tbtP95Ms: 20 },
       },
       desktop_throttled: {
-        default: { lcpP95Ms: 2200, fcpP95Ms: 1700, tbtP95Ms: 50 },
+        default: { lcpP95Ms: 2400, fcpP95Ms: 1850, tbtP95Ms: 40 },
+        routes: {
+          "/store/": { lcpP95Ms: 1800 },
+        },
       },
       mobile_throttled: {
-        default: { lcpP95Ms: 2100, fcpP95Ms: 1600, tbtP95Ms: 50 },
+        default: { lcpP95Ms: 2100, fcpP95Ms: 1750, tbtP95Ms: 40 },
+        routes: {
+          "/store/": { lcpP95Ms: 1300 },
+        },
       },
     },
     vt: {
       desktop_warm: {
-        default: { totalP50Ms: 120, totalP95Ms: 180, tbtP95Ms: 80 },
+        default: { totalP50Ms: 125, totalP95Ms: 155, tbtP95Ms: 60 },
+        hops: {
+          "/ -> /power/": { totalP50Ms: 65, totalP95Ms: 85, tbtP95Ms: 10 },
+          "/power/ -> /power/alteration/": {
+            totalP50Ms: 70,
+            totalP95Ms: 95,
+            tbtP95Ms: 15,
+          },
+          "/power/alteration/ -> /feats/": {
+            totalP50Ms: 125,
+            totalP95Ms: 145,
+            tbtP95Ms: 55,
+          },
+          "/feats/ -> /power/classes/shifter/": {
+            totalP50Ms: 65,
+            totalP95Ms: 85,
+            tbtP95Ms: 10,
+          },
+        },
       },
       mobile_warm_4x: {
-        default: { totalP50Ms: 160, totalP95Ms: 220, tbtP95Ms: 100 },
+        default: { totalP50Ms: 160, totalP95Ms: 215, tbtP95Ms: 80 },
+        hops: {
+          "/ -> /power/": { totalP50Ms: 95, totalP95Ms: 125, tbtP95Ms: 20 },
+          "/power/ -> /power/alteration/": {
+            totalP50Ms: 125,
+            totalP95Ms: 215,
+            tbtP95Ms: 30,
+          },
+          "/power/alteration/ -> /feats/": {
+            totalP50Ms: 160,
+            totalP95Ms: 190,
+            tbtP95Ms: 85,
+          },
+          "/feats/ -> /power/classes/shifter/": {
+            totalP50Ms: 105,
+            totalP95Ms: 135,
+            tbtP95Ms: 25,
+          },
+        },
       },
     },
     interactive: {
       desktop: {
-        quicksearch: { totalP50Ms: 380, totalP95Ms: 440, tbtP95Ms: 10 },
-        theme_switcher: { totalP50Ms: 110, totalP95Ms: 150, tbtP95Ms: 10 },
-        feats_filter_tail: { totalP50Ms: 520, totalP95Ms: 600, tbtP95Ms: 20 },
+        quicksearch: {
+          totalP50Ms: 165,
+          totalP95Ms: 200,
+          postInputP95Ms: 50,
+          tbtP95Ms: 15,
+        },
+        theme_switcher: { totalP50Ms: 110, totalP95Ms: 140, tbtP95Ms: 15 },
+        feats_filter_tail: { totalP50Ms: 365, totalP95Ms: 400, tbtP95Ms: 20 },
         shifter_archetype_swap: {
           totalP50Ms: 120,
-          totalP95Ms: 160,
-          tbtP95Ms: 10,
+          totalP95Ms: 150,
+          tbtP95Ms: 15,
         },
-        alteration_scroll_stress: { maxFrameGapP95Ms: 24, tbtP95Ms: 10 },
+        alteration_scroll_stress: { maxFrameGapP95Ms: 25, tbtP95Ms: 10 },
       },
       mobile_4x: {
-        quicksearch: { totalP50Ms: 450, totalP95Ms: 520, tbtP95Ms: 20 },
-        theme_switcher: { totalP50Ms: 180, totalP95Ms: 230, tbtP95Ms: 20 },
-        feats_filter_tail: { totalP50Ms: 900, totalP95Ms: 1050, tbtP95Ms: 30 },
+        quicksearch: {
+          totalP50Ms: 265,
+          totalP95Ms: 300,
+          postInputP95Ms: 75,
+          tbtP95Ms: 20,
+        },
+        theme_switcher: { totalP50Ms: 180, totalP95Ms: 225, tbtP95Ms: 20 },
+        feats_filter_tail: { totalP50Ms: 420, totalP95Ms: 470, tbtP95Ms: 25 },
         shifter_archetype_swap: {
-          totalP50Ms: 220,
-          totalP95Ms: 280,
+          totalP50Ms: 230,
+          totalP95Ms: 290,
           tbtP95Ms: 25,
         },
         alteration_scroll_stress: { maxFrameGapP95Ms: 28, tbtP95Ms: 20 },
