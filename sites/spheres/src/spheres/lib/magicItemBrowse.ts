@@ -3,6 +3,7 @@
  * description text behind the `/magic-items/` catalog.
  */
 
+import { hasOwnKey } from "@spheres-wiki/core/lib/asyncState";
 import {
   type BrowseColumn,
   type BrowseOption,
@@ -105,7 +106,7 @@ export function formatPriceAndCl(
 
 function browsableMagicItems(maps: MagicItemBrowseMaps): MagicItemEntry[] {
   return [...maps.magicItemMap.values()]
-    .filter((item) => SYSTEMS[item.system])
+    .filter((item) => hasOwnKey(SYSTEMS, item.system))
     .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
 }
 

@@ -27,6 +27,7 @@ import {
   browseCountSummaryClass,
   browseTableWrapClass,
 } from "../styles/browse.css";
+import { ownGet } from "../lib/asyncState";
 import { compareLetters, letterOf } from "../lib/browseFilter";
 import {
   type BrowseColumn,
@@ -141,11 +142,14 @@ function prepareRow(row: BrowseTableRow): PreparedRow {
     .trim();
   return {
     row,
-    systemLinks: rowSystems.map((sys) => ({
-      route: url(wikiSiteConfig.systems[sys]?.route || "/"),
-      label: wikiSiteConfig.systems[sys]?.shortLabel ?? sys,
-      cssKey: systemCssKey(sys),
-    })),
+    systemLinks: rowSystems.map((sys) => {
+      const sysMeta = ownGet(wikiSiteConfig.systems, sys);
+      return {
+        route: url(sysMeta?.route || "/"),
+        label: sysMeta?.shortLabel ?? sys,
+        cssKey: systemCssKey(sys),
+      };
+    }),
     displayTags: row.displayTags ?? row.tags,
     textCells,
     dataName: row.name.toLowerCase(),

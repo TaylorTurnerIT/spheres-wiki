@@ -31,18 +31,18 @@ interface TagBrowseMaps {
 }
 
 function mapsAsStore(maps: TagBrowseMaps): SpheresEntryStore {
-  const byType: Record<string, ReadonlyMap<string, any>> = {
-    talent: maps.talentMap,
-    feat: maps.featMap,
-    "magic-item": maps.magicItemMap,
-    sphere: maps.sphereMap,
-    class: maps.classMap,
-  };
+  const byType = new Map<string, ReadonlyMap<string, any>>([
+    ["talent", maps.talentMap],
+    ["feat", maps.featMap],
+    ["magic-item", maps.magicItemMap],
+    ["sphere", maps.sphereMap],
+    ["class", maps.classMap],
+  ]);
   return {
     books: maps.bookMetaMap,
     tags: maps.tagMap,
-    values: (type: string) => byType[type]?.values() ?? [],
-    of: (type: string) => byType[type] ?? new Map(),
+    values: (type: string) => byType.get(type)?.values() ?? [],
+    of: (type: string) => byType.get(type) ?? new Map(),
   } as unknown as SpheresEntryStore;
 }
 

@@ -5,6 +5,7 @@
  */
 import { wikiSiteConfig } from "virtual:wiki-config/site";
 import type { CoreTagMeta } from "../contracts/entryPlugin";
+import { hasOwnKey, ownGet } from "./asyncState";
 import {
   BROWSE_SSR_CAP,
   type BrowseColumn,
@@ -32,7 +33,7 @@ function browseRowDetail(row: BrowseTableRow): string {
 }
 
 export function rowCellText(row: BrowseTableRow, colKey: string): string {
-  if (row.cells && colKey in row.cells) return row.cells[colKey] ?? "";
+  if (hasOwnKey(row.cells, colKey)) return ownGet(row.cells, colKey) ?? "";
   if (colKey === "detail" || colKey === "prerequisites") {
     return browseRowDetail(row);
   }
@@ -44,7 +45,7 @@ export function rowCellTooltip(
   colKey: string,
 ): BrowseDetailTooltip | undefined {
   return (
-    row.cellTooltips?.[colKey] ??
+    ownGet(row.cellTooltips, colKey) ??
     (colKey === "detail" || colKey === "prerequisites"
       ? row.detailTooltip
       : undefined)
@@ -107,8 +108,8 @@ export function browseSearchText(
 ): string {
   const systems = wikiSiteConfig.systems;
   const systemText = row.systems?.length
-    ? row.systems.map((s) => systems[s]?.label ?? s).join(" ")
-    : (systems[row.system]?.label ?? row.system);
+    ? row.systems.map((s) => ownGet(systems, s)?.label ?? s).join(" ")
+    : (ownGet(systems, row.system)?.label ?? row.system);
   const parts = [
     row.tags.map((t) => tagMap.get(t)?.label ?? t).join(" "),
     row.sphereLabel ?? "",
@@ -258,9 +259,11 @@ function optionalTailFields(
     : undefined;
   const entries: Array<[string, unknown]> = [
     ["t", tagIndices.length > 0 ? tagIndices : undefined],
+    ["nt", row.nameTagId],
     ["dtg", displayTagIndices],
     ["p", detail || undefined],
     ["m", row.summary || undefined],
+    ["mh", row.summaryHtml],
     ["b", interners.books.intern(row.sourceBookTitle)],
     ["pr", interners.provs.intern(compactProvenance(row.provenance))],
     ["x", extra ? extra.toLowerCase() : undefined],
@@ -288,7 +291,7 @@ function toTailRow(row: BrowseTableRow, interners: TailInterners) {
   };
 }
 
-/** Labels for the tail's tags, omitting those that equal the tag id. */
+/** Labels for the tail's tags (and nameTagId), omitting those that equal the tag id. */
 function collectTailLabels(
   tagIds: readonly string[],
   tagMap: ReadonlyMap<string, { label?: string }>,
@@ -305,7 +308,7 @@ function recordTooltip(
   tooltips: Record<string, { title: string; text: string; ariaLabel?: string }>,
   tip: BrowseDetailTooltip | undefined,
 ): void {
-  if (!tip || tooltips[tip.key]) return;
+  if (!tip || hasOwnKey(tooltips, tip.key)) return;
   tooltips[tip.key] = {
     title: tip.title,
     text: tip.text,
@@ -346,7 +349,11 @@ export function browseTailResponse(
     books: buildInterner(tailRows.map((r) => r.sourceBookTitle)),
     provs: buildInterner(tailRows.map((r) => compactProvenance(r.provenance))),
     tags: buildInterner(
-      tailRows.flatMap((r) => [...r.tags, ...(r.displayTags ?? [])]),
+      tailRows.flatMap((r) => [
+        ...r.tags,
+        ...(r.displayTags ?? []),
+        ...(r.nameTagId ? [r.nameTagId] : []),
+      ]),
     ),
   };
   const tail = tailRows.map((row) => toTailRow(row, interners));

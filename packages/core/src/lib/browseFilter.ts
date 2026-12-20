@@ -6,6 +6,8 @@
  * that reads these decisions off the live DOM.
  */
 
+import { ownGet } from "./asyncState";
+
 export interface BrowseState {
   q: string;
   system: string;
@@ -102,7 +104,9 @@ export function rowPassesQuery(
   if (!state.q) return true;
   const q = state.q.toLowerCase();
   if (row.name.includes(q) || row.search.includes(q)) return true;
-  if (state.desc && descText) return (descText[row.href] ?? "").includes(q);
+  if (state.desc && descText) {
+    return (ownGet(descText, row.href) ?? "").includes(q);
+  }
   return false;
 }
 
@@ -174,6 +178,35 @@ export const DEFAULT_SORT: BrowseSortState = {
   column: null,
   direction: "asc",
 };
+
+/** Non-name column sorts put every row in one flat group instead of letter groups. */
+export function isFlatSort(sort: BrowseSortState): boolean {
+  return sort.column !== null && sort.column !== "name";
+}
+
+/** True when the table is in its default unsorted letter-grouped order. */
+export function isDefaultSort(sort: BrowseSortState): boolean {
+  return (
+    sort.column === DEFAULT_SORT.column &&
+    sort.direction === DEFAULT_SORT.direction
+  );
+}
+
+/** Format the dynamic browse heading for a selected category without duplicating the noun. */
+export function formatCategoryHeading(label: string, noun: string): string {
+  const lower = label.toLowerCase();
+  const nounLower = noun.toLowerCase();
+  if (
+    lower.endsWith(nounLower) ||
+    (nounLower === "pages" &&
+      (lower === "prestige classes" ||
+        lower.endsWith("articles") ||
+        lower === "example builds"))
+  ) {
+    return `Browse ${label}`;
+  }
+  return `Browse ${label} ${noun}`;
+}
 
 /**
  * Compute the next sort state when a column header is clicked.

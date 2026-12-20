@@ -46,7 +46,6 @@ const DEFAULT_CUSTOM_SVG_ALLOWLIST = new Set([
   "packages/core/src/components/NetworkSwitcher.astro",
   "packages/core/src/components/StoreCarousel.astro",
   "packages/core/src/components/ThemeSwitcher.astro",
-  "packages/core/src/lib/browseFilterClient.ts",
   // Lazy runtime mirror of existing legacy sprite symbols (#ui-pin, #si-system-*, #si-fallback)
   "packages/core/src/lib/quickSearchSprites.ts",
   "packages/spheres/src/castingTraditions/TraditionBuilder.astro",
