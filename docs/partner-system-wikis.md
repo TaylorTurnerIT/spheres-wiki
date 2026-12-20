@@ -1,6 +1,6 @@
-# Partner System Wikis — Post-v1.0.0 Architecture Plan
+# Partner System Wikis — Architecture & Rollout Plan
 
-> **Status:** Planned (post-v1.0.0, after January release). Do not implement before v1.0.0 ships.
+> **Status:** 4-package monorepo foundation (`#324`: `@spheres-wiki/core`, `@spheres-wiki/pf1e`, `@spheres-wiki/spheres`, `sites/spheres`) is **landed on `main`**. Rolling out partner wikis **fastest-first**, starting with **`akashic.spheres.wiki`** (`#364`) as the live canary.
 
 ## Goal
 
@@ -33,8 +33,9 @@ Supporting both PF1e Spheres (`spheres.wiki`), D&D 5e Spheres (`5e.spheres.wiki`
 | Site | Ruleset Package | Subsystem Package |
 | --- | --- | --- |
 | **`spheres.wiki`** | `@spheres-wiki/pf1e` | `@spheres-wiki/spheres` |
-| **`5e.spheres.wiki`** | `@spheres-wiki/dnd5e` | `@spheres-wiki/spheres` |
-| **`mythic.spheres.wiki`** *(Priority PF1e Partner)* | `@spheres-wiki/pf1e` | Mythic (site-local + cross-links to `spheres.wiki`) |
+| **`akashic.spheres.wiki`** *(Fastest-First Canary, `#364`)* | `@spheres-wiki/pf1e` | Akashic (site-local + `@spheres:` cross-links + Metzofitz/d20pfsrd ETL) |
+| **`mythic.spheres.wiki`** *(Priority PF1e Partner, `#342`)* | `@spheres-wiki/pf1e` | Mythic (site-local + `@spheres:` cross-links + Character Tracker) |
+| **`5e.spheres.wiki`** (`#340`) | `@spheres-wiki/dnd5e` | `@spheres-wiki/spheres` |
 | **`kineticist.spheres.wiki`** | `@spheres-wiki/pf1e` | Kineticist (site-local) |
 
 No shared UI or build logic should be copy-pasted across repositories.
@@ -91,29 +92,46 @@ See [wiki-federation-plan.md](./wiki-federation-plan.md#4-zero-cost-cloudflare-h
 
 ---
 
+## Fastest-First Rollout Strategy (Active Plan)
+
+Because `@spheres-wiki/core` and `@spheres-wiki/pf1e` are already extracted as workspace packages, small PF1e partner wikis with already-archived Markdown content can stand up and deploy quickly on Cloudflare Workers Static Assets Free (`$0/mo`, `< 20,000` files). We roll them out **fastest-first** to prove the full multi-site pipeline early and accumulate reusable converters along the way:
+
+1. **Wave 1 — Live Canary (`akashic.spheres.wiki`, `#364`):**
+   - Only `45` archived Markdown files in `sites/spheres/src/content/akashic-mysteries-archive/akashic/articles/`, zero new ruleset package (`core` + `pf1e`), and real `@spheres:` cross-links back to *Akashic Spheres: Unwoven Magic* and *Spheres of Akasha* on `spheres.wiki`.
+   - Proves subdomain DNS, Cloudflare `$0/mo` deploy, `<NetworkSwitcher />`, `sw_ui` cross-subdomain dark mode, and custom Akashic-native color taxonomy + hero design (not Spheres' 4-sphere layout).
+   - Doubles as the launchpad for a **reusable long-term Library of Metzofitz + d20pfsrd converter** to audit and pull missing OGL Akashic content (and later feed Kineticist, Strange Magic, Pact Magic, and Mythic).
+2. **Wave 2 — Quick Already-Archived PF1e Wins:**
+   - Reuse the proven `sites/<partner>/` template and Metzofitz/d20pfsrd ETL to ship other small archived PF1e partner wikis quickly: **`jade-oath.spheres.wiki`** (`40` files), **`templates.spheres.wiki`** (`103` uniform template files), **`kineticist.spheres.wiki`** (`58+` files, Milestone 1 browse/search MVP before builder), **`gonzo.spheres.wiki`** (`71`), **`pact-magic.spheres.wiki`** (`99`), **`cthulhu.spheres.wiki`** (`124`), and **`strange-magic.spheres.wiki`** (`132`).
+3. **Wave 3 — Flagship Multi-PR Partner & Sister Wikis:**
+   - **`mythic.spheres.wiki` (`#342` — Game-Priority PF1e Partner):** Full Paizo *Mythic Adventures* OGL + 463 archived Wikidot files (`7,560` entries) + standalone Mythic Character Tracker.
+   - **`5e.spheres.wiki` (`#340` — Sister Edition):** Build `@spheres-wiki/dnd5e`, reuse `@spheres-wiki/spheres` (`~80%` shared UI/icons/Tradition Builder), and import `spheres5e.wikidot.com`.
+   - **Author Claim Page (`/authors/`, `#361`):** Parked for later — lets official creators and 3PP authors prove authorship, join as contributors, customize themes, and connect custom domains.
+
+---
+
 ## Proposed Partner & Sister Wikis (Complete Catalog from Original Wiki Content)
 
 Beyond the core PF1e Spheres wiki (`spheres.wiki`), the existing original Wikidot content and Drop Dead Studios' sibling 5e Wikidot map directly onto **12 proposed partner and sister wikis**:
 
-### Tier A — Priority Sister Edition & First Partner Wikis
+### Tier A — Canary, Priority Sister Edition & First Partner Wikis
 
 | Proposed Subdomain | Wiki Name | Base Ruleset & Packages | Source / Existing Archive | Scope & Notes |
 | --- | --- | --- | --- | --- |
-| **`mythic.spheres.wiki`** | **Mythic Rules Wiki** *(Priority PF1e Partner, `#342`)* | PF1e (`core` + `pf1e`) | `mythic-rules-archive/mythic/articles/` (**394 files** already archived) | 11 Mythic Paths (6 core + Universal + Psionic + Genius, Living Saint, Overmind, Stranger), 28+ Mythic Class Options pages, 19 Mythic Feat collections, 14 Mythic Spell & Psionic Power collections, Mythic Magic Items/Curses/Traps/Rules, and **296 Mythic Monsters (`CR`/`MR`)**; cross-links to the 4 *Mythic Spheres* books on `spheres.wiki`. |
+| **`akashic.spheres.wiki`** | **Akashic Mysteries Wiki** *(Fastest-First Canary, `#364`)* | PF1e (`core` + `pf1e`) | `akashic-mysteries-archive/akashic/` (`45` files archived) + new Library of Metzofitz & d20pfsrd | Veilweaving rules, Vizier/Guru/Daevic/Rajah/Zodiac/Nexus/Eclipse/Radiant + expanded LoM/d20pfsrd classes, veils, chakra binds, investitures, feats, races, and items; Akashic-native color taxonomy + hero; `@spheres:` cross-links to *Akashic Spheres: Unwoven Magic* and *Spheres of Akasha* on `spheres.wiki`. |
+| **`mythic.spheres.wiki`** | **Mythic Rules Wiki** *(Priority PF1e Partner, `#342`)* | PF1e (`core` + `pf1e`) | `mythic-rules-archive/mythic/articles/` (**394 files** archived; 463 total in Wikidot archive) + Paizo *Mythic Adventures* OGL | 11 Mythic Paths (6 core + Universal + Psionic + Genius, Living Saint, Overmind, Stranger), 28+ Mythic Class Options pages, 19 Mythic Feat collections, 14 Mythic Spell & Psionic Power collections, Mythic Magic Items/Curses/Traps/Rules, **296 Mythic Monsters (`CR`/`MR`)**, and client-side Mythic Character Tracker; cross-links to the 4 *Mythic Spheres* books on `spheres.wiki`. |
 | **`5e.spheres.wiki`** | **Spheres 5e Wiki** (`#340`) | D&D 5e (`core` + `spheres` + `dnd5e`) | `spheres5e.wikidot.com` (same Wikidot markup as PF1e) | Drop Dead Studios *Spheres of Power 5e*, *Spheres of Might 5e*, *Spheres of Guile 5e* / expansions. Reuses Sphere icons, talent grouping, and Tradition Builder (for both Casting & Martial Traditions); adds 5e Subclass Picker, Proficiency Bonus tables, Backgrounds, Variants, and `ogl-1.0a` / `cc-by-4.0` license checks. At ~3,000–5,000 pages, fits easily inside Cloudflare Workers Static Assets Free (`< 20,000` files, `$0/mo`). |
-| **`kineticist.spheres.wiki`** | **Kineticist Wiki** | PF1e (`core` + `pf1e`) | `other-options-archive/other-options/` (58+ Kineticist articles already archived) | *Kineticists of Porphyra I–IV* and *Legendary Kineticists I–II*: 12 elements, simple/composite blasts, elemental defenses, infusions, utility wild talents, 30+ archetypes, feats, spells, magic items, plus a streamlined Kineticist Builder. |
+| **`kineticist.spheres.wiki`** | **Kineticist Wiki** | PF1e (`core` + `pf1e`) | `other-options-archive/other-options/` (58+ Kineticist articles archived) + Library of Metzofitz | *Kineticists of Porphyra I–IV* and *Legendary Kineticists I–II*: 12 elements, simple/composite blasts, elemental defenses, infusions, utility wild talents, 30+ archetypes, feats, spells, magic items, plus a streamlined Kineticist Builder. |
 
-### Tier B — Dedicated PF1e Subsystem & Publisher Partner Wikis (Lower Priority)
+### Tier B — Quick Already-Archived PF1e Partner Wikis & Lower-Priority Lines
 
 | Proposed Subdomain | Wiki Name | Current Archive Directory | Entries | Publisher / Source | Notes & Cross-Links |
 | --- | --- | --- | ---: | --- | --- |
-| **`strange-magic.spheres.wiki`** | **Strange Magic Wiki** | `strange-magic-archive/strange-magic/` | 132 | Interjection Games | Ethermagic (Ethermancer/Ethermagus), Truenaming, Composition/Cantor, Cartomancy, Herbalism, Breakdancer, Runesmithing, and manifestations. |
-| **`cthulhu.spheres.wiki`** | **Cthulhu Mythos PF1e Wiki** | `sandy-petersens-cthulhu-mythos/cthulhu-mythos/` | 124 | Petersen Games | *Sandy Petersen's Cthulhu Mythos for Pathfinder*: races, cults, Great Old Ones/Outer Gods, dread/insanity, Mythos spells, rituals, and alchemical/magic items. |
-| **`templates.spheres.wiki`** | **Creature Templates Compendium** | `creature-templates-compendium/creature-templates/` | 103 | Wikidot Archive | Standalone PF1e creature templates reference with CR adjustments, type changes, and traits. |
-| **`pact-magic.spheres.wiki`** | **Pact Magic Wiki** | `grimoire-of-lost-souls/pact-magic/` | 99 | Radiance House | *Grimoire of Lost Souls*: Pactmaker classes, constellations, spirits, seals, rituals, feats, and occult pact rules. |
+| **`jade-oath.spheres.wiki`** | **Heroes of the Jade Oath Wiki** | `heroes-of-the-jade-oath/jade-oath/` | 40 | Rite Publishing | Fast Wave 2 deploy; Jade Oath setting classes, archetypes, races, feats, spells, and martial/ki traditions. |
+| **`templates.spheres.wiki`** | **Creature Templates Compendium** | `creature-templates-compendium/creature-templates/` | 103 | Wikidot Archive | Fast Wave 2 deploy; uniform PF1e creature templates reference with CR adjustments, type changes, and traits. |
 | **`gonzo.spheres.wiki`** | **Gonzo Wiki** | `gonzo-archive/gonzo/` | 71 | Little Red Goblin Games | Gonzo classes, archetypes, races, feats, and genre-mashup PF1e options. |
-| **`akashic.spheres.wiki`** | **Akashic Mysteries Wiki** | `akashic-mysteries-archive/akashic/` | 45 | Dreamscarred Press / Studio M— | Veilweaving rules, Vizier/Guru/Daevic/Rajah/Zodiac/Nexus/Eclipse classes, veils, and investitures; cross-links to *Akashic Spheres: Unwoven Magic* (77 entries on `spheres.wiki`). |
-| **`jade-oath.spheres.wiki`** | **Heroes of the Jade Oath Wiki** | `heroes-of-the-jade-oath/jade-oath/` | 40 | Rite Publishing | Jade Oath setting classes, archetypes, races, feats, spells, and martial/ki traditions. |
+| **`pact-magic.spheres.wiki`** | **Pact Magic Wiki** | `grimoire-of-lost-souls/pact-magic/` | 99 | Radiance House | *Grimoire of Lost Souls*: Pactmaker classes, constellations, spirits, seals, rituals, feats, and occult pact rules. |
+| **`cthulhu.spheres.wiki`** | **Cthulhu Mythos PF1e Wiki** | `sandy-petersens-cthulhu-mythos/cthulhu-mythos/` | 124 | Petersen Games | *Sandy Petersen's Cthulhu Mythos for Pathfinder*: races, cults, Great Old Ones/Outer Gods, dread/insanity, Mythos spells, rituals, and alchemical/magic items. |
+| **`strange-magic.spheres.wiki`** | **Strange Magic Wiki** | `strange-magic-archive/strange-magic/` | 132 | Interjection Games | Ethermagic (Ethermancer/Ethermagus), Truenaming, Composition/Cantor, Cartomancy, Herbalism, Breakdancer, Runesmithing, and manifestations. |
 | **`arcforge.spheres.wiki`** | **Arcforge Wiki** *(lower priority)* | Legendary Games *Arcforge* line (695 Spheres entries stay canonical on `spheres.wiki`) | 695 (Spheres) | Legendary Games | Non-Spheres PF1e Arcforge tech, psionics, classes, and setting rules; cross-links to `spheres.wiki` via `@spheres:...`. |
 
 ### Tier C — Remaining Small Original-Wiki Archives
