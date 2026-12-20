@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -12,7 +12,7 @@ const legalSource = readFileSync(
   "utf8",
 );
 
-const MEDALLION_SPHERE_IDS = [
+const PLACEHOLDER_IDS = [
   "bear",
   "technomancy",
   "veilweaving",
@@ -53,46 +53,38 @@ function extractSymbolBlock(id: string): string {
   return match[0];
 }
 
-describe("Sphere medallion assets and sprite invariants", () => {
-  it("provides non-empty WebP raster medallions for all 6 spheres", () => {
-    for (const id of MEDALLION_SPHERE_IDS) {
+describe("Game-icons.net placeholder sphere medallions", () => {
+  it("defines all 6 sphere symbols with 512x512 viewBox and currentColor only", () => {
+    for (const id of PLACEHOLDER_IDS) {
+      const symbol = extractSymbolBlock(id);
+      expect(symbol).toMatch(
+        /^<symbol\s+id="si-[^"]+"\s+viewBox="0 0 512 512">/,
+      );
+      expect(symbol).toContain('<use href="#medallion-frame" />');
+      expect(symbol).toContain("currentColor");
+      expect(symbol).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    }
+  });
+
+  it("does not ship unapproved raster medallions for the 6 placeholder spheres", () => {
+    for (const id of PLACEHOLDER_IDS) {
       const filePath = path.join(
         ROOT,
         `packages/spheres/src/assets/spheres-icons/${id}.webp`,
       );
-      const iconStat = statSync(filePath);
-      expect(iconStat.size).toBeGreaterThan(0);
-
-      const header = readFileSync(filePath).subarray(0, 12);
-      expect(header.subarray(0, 4).toString("ascii")).toBe("RIFF");
-      expect(header.subarray(8, 12).toString("ascii")).toBe("WEBP");
+      expect(existsSync(filePath)).toBe(false);
     }
   });
 
-  it("removes the 6 retired placeholder SVG symbols from SpheresSvgSprite.astro", () => {
+  it("matches the sphereIconAssets.ts symbol discovery regex", () => {
     const discovered = new Set(
       Array.from(
         spriteSource.matchAll(/<symbol\s+id="si-([^"]+)"/g),
         (m) => m[1],
       ),
     );
-
-    for (const id of MEDALLION_SPHERE_IDS) {
-      expect(discovered.has(id)).toBe(false);
-      expect(spriteSource).not.toContain(`id="si-${id}"`);
-    }
-  });
-
-  it("keeps the 6 square medallions on default inset framing in sphereIconAssets.ts", () => {
-    const assetsSource = readComponent(
-      "packages/spheres/src/lib/sphereIconAssets.ts",
-    );
-    const fullBleedBlock =
-      assetsSource.match(
-        /const fullBleedArtwork = new Set\(\[([\s\S]*?)\]\);/,
-      )?.[1] ?? "";
-    for (const id of MEDALLION_SPHERE_IDS) {
-      expect(fullBleedBlock).not.toContain(`"${id}"`);
+    for (const id of PLACEHOLDER_IDS) {
+      expect(discovered.has(id)).toBe(true);
     }
   });
 
@@ -151,7 +143,7 @@ describe("Sphere medallion assets and sprite invariants", () => {
     }
   });
 
-  it("attributes still-used Game-icons.net and Noun Project CC BY 3.0 authors in legal.md", () => {
+  it("attributes Game-icons.net and Noun Project CC BY 3.0 authors in legal.md", () => {
     expect(legalSource).toContain("### Icon Attribution");
     const attrSection = legalSource.slice(
       legalSource.indexOf("### Icon Attribution"),
@@ -163,17 +155,36 @@ describe("Sphere medallion assets and sprite invariants", () => {
       "CC BY 3.0",
       "Delapouite",
       "Lorc",
+      "Skoll",
+      "Sparker",
       "Guvnor Co.",
       "https://thenounproject.com/icon/crossed-axes-240658/",
     ]) {
       expect(attrSection).toContain(credit);
     }
-    for (const retiredCredit of [
-      "Placeholder sphere icons",
-      "Skoll",
-      "Sparker",
+  });
+
+  it("uses polished processor, magic-swirl, and ringless circumcenter-aligned pentagram paths", () => {
+    const technomancy = extractSymbolBlock("technomancy");
+    expect(technomancy).toContain("M228.844 32.22");
+    expect(technomancy).not.toContain("M413.72 19.395");
+
+    const veilweaving = extractSymbolBlock("veilweaving");
+    expect(veilweaving).toContain("M247.79 18.734");
+    expect(veilweaving).not.toContain("M477.117 18");
+
+    const occultism = extractSymbolBlock("occultism");
+    expect(occultism).toContain(
+      'transform="translate(71.68 55.01) scale(0.72)"',
+    );
+    for (const arcCmd of [
+      "a183.269",
+      "a182.425",
+      "a182.447",
+      "a181.922",
+      "a183.685",
     ]) {
-      expect(attrSection).not.toContain(retiredCredit);
+      expect(occultism).not.toContain(arcCmd);
     }
   });
 

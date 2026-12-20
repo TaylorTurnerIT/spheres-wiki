@@ -171,6 +171,7 @@ describe("Legacy external link hygiene", () => {
       ),
       "utf-8",
     );
+    expect(legal).toContain("https://lorcblog.blogspot.com");
     expect(legal).toContain("https://delapouite.com");
     expect(legal).toContain("https://thenounproject.com");
     expect(legal).not.toContain("http://lorcblog.blogspot.com");
