@@ -172,25 +172,28 @@ export function compareLetters(a: string, b: string): number {
 type SortDirection = "asc" | "desc";
 
 export interface BrowseSortState {
-  column: string;
+  column: string | null;
   direction: SortDirection;
 }
 
 export const DEFAULT_SORT: BrowseSortState = {
-  column: "name",
+  column: null,
   direction: "asc",
 };
 
-/** Compute the next sort state when a column header is clicked. */
+/**
+ * Compute the next sort state when a column header is clicked.
+ * Each column cycles ascending → descending → default (unsorted).
+ */
 export function nextSortState(
   current: BrowseSortState,
   clickedColumn: string,
 ): BrowseSortState {
   if (current.column === clickedColumn) {
-    return {
-      column: clickedColumn,
-      direction: current.direction === "asc" ? "desc" : "asc",
-    };
+    if (current.direction === "asc") {
+      return { column: clickedColumn, direction: "desc" };
+    }
+    return { ...DEFAULT_SORT };
   }
   return { column: clickedColumn, direction: "asc" };
 }
