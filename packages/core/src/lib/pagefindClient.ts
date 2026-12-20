@@ -1,3 +1,5 @@
+import { type AsyncState, createSingleFlightLoader } from "./asyncState";
+
 export interface SearchResult {
   url: string;
   meta: Record<string, string>;
@@ -26,23 +28,21 @@ export interface PagefindClient {
   ): Promise<{ results: PagefindResultHandle[] }>;
 }
 
-let clientPromise: Promise<PagefindClient> | null = null;
+const pagefindLoader = createSingleFlightLoader<PagefindClient>(async () => {
+  const client = (await import(
+    /* @vite-ignore */ `${import.meta.env.BASE_URL}pagefind/pagefind.js`
+  )) as PagefindClient;
+  await client.options({ excerptLength: 30 });
+  await client.init();
+  return client;
+});
 
-/** Share initialization, including concurrent searches during the first load. */
+/** Share initialization across concurrent callers and retry after transient failures. */
 export function loadPagefind(): Promise<PagefindClient> {
-  if (!clientPromise) {
-    clientPromise = import(
-      /* @vite-ignore */ `${import.meta.env.BASE_URL}pagefind/pagefind.js`
-    )
-      .then(async (client: PagefindClient) => {
-        await client.options({ excerptLength: 30 });
-        await client.init();
-        return client;
-      })
-      .catch((error: unknown) => {
-        clientPromise = null;
-        throw error;
-      });
-  }
-  return clientPromise;
+  return pagefindLoader.load();
+}
+
+/** Expose current Pagefind loader typestate (`idle | loading | loaded | failed`). */
+export function getPagefindState(): AsyncState<PagefindClient> {
+  return pagefindLoader.getState();
 }

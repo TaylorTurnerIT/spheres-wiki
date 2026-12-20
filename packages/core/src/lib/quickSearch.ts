@@ -8,6 +8,11 @@ import {
 } from "../contracts/searchRegistry";
 import searchDropdownCssUrl from "../styles/components/search-dropdown.css?url";
 import {
+  createSerialTaskRunner,
+  createSingleFlightLoader,
+  hasOwnKey,
+} from "./asyncState";
+import {
   decodeQuickManifestEntries,
   detectEntryType,
   groupSearchResults,
@@ -30,33 +35,49 @@ import {
   readRecentPages,
   togglePinInStorage,
 } from "./recentPages";
+import { isSafeHref, sanitizeHref } from "./safeDom";
+import { bindGlobalSearchShortcut, bindTypeToSearch } from "./searchShortcuts";
 
 interface QuickSphereIconEntry {
   src: string;
   inset?: boolean;
 }
 
+interface QuickManifestEntry {
+  url: string;
+  title?: string;
+  type?: string;
+  sphere?: string;
+  system?: string;
+  icon?: string;
+  subtitle?: string;
+  tags?: string;
+  tier?: string;
+  provenance?: string;
+}
+
 interface QuickManifestPayload {
   v?: number;
   s?: readonly string[];
-  entries: any[];
+  entries: unknown[];
   sphereIcons?: Record<string, QuickSphereIconEntry>;
   vectorIcons?: string[];
   classImages?: Record<string, string>;
 }
 
+interface LoadedQuickManifest {
+  entries: QuickManifestEntry[];
+  classImages: Record<string, string>;
+  sphereIconTemplates: Record<string, string>;
+}
+
 const QUICK_SEARCH_DEBOUNCE_MS = 180;
 const QUICK_MANIFEST_PROMISE_KEY = "__spheresQuickManifestPromise";
+const VECTOR_ICON_NAME_RE = /^[a-z0-9-]+$/i;
 
 type QuickSearchWarmupWindow = typeof window & {
   [QUICK_MANIFEST_PROMISE_KEY]?: Promise<unknown> | null;
 };
-
-let browseManifest: any[] = [];
-let classImageMap: Record<string, string> = {};
-let manifestSphereIconTemplates: Record<string, string> = {};
-let browseManifestPromise: Promise<boolean> | null = null;
-let searchSerial = 0;
 
 function hasWindowManifestPromise(): boolean {
   if (typeof window === "undefined") return false;
@@ -82,27 +103,51 @@ function readSearchConfigFromDom(input: HTMLInputElement): SearchClientConfig {
 function buildSphereIconTemplatesFromPayload(
   payload: QuickManifestPayload,
 ): Record<string, string> {
-  const templates: Record<string, string> = {};
+  const templates: Record<string, string> = Object.create(null);
   for (const [name, icon] of Object.entries(payload.sphereIcons ?? {})) {
     if (!icon?.src) continue;
+    const safeSrc = sanitizeHref(icon.src, "");
+    if (!safeSrc) continue;
     const cls = icon.inset
       ? "search-panel-sphere-icon sphere-icon-img--inset"
       : "search-panel-sphere-icon";
     templates[name] =
-      `<img class="${cls}" src="${escapeHtml(icon.src)}" alt="" width="32" height="32" loading="lazy" decoding="async" />`;
+      `<img class="${cls}" src="${escapeHtml(safeSrc)}" alt="" width="32" height="32" loading="lazy" decoding="async" />`;
   }
   for (const name of payload.vectorIcons ?? []) {
-    if (!name || Object.hasOwn(templates, name)) continue;
+    if (
+      !name ||
+      !VECTOR_ICON_NAME_RE.test(name) ||
+      hasOwnKey(templates, name)
+    ) {
+      continue;
+    }
     templates[name] =
       `<svg class="search-panel-sphere-icon" width="32" height="32" aria-hidden="true"><use href="#si-${escapeHtml(name)}"/></svg>`;
   }
   return templates;
 }
 
-function applyQuickManifestPayload(payload: unknown): void {
+function sanitizeClassImageMap(
+  raw: Record<string, string> | undefined,
+): Record<string, string> {
+  const clean: Record<string, string> = Object.create(null);
+  if (!raw || typeof raw !== "object") return clean;
+  for (const [key, value] of Object.entries(raw)) {
+    if (typeof value !== "string") continue;
+    const safeSrc = sanitizeHref(value, "");
+    if (safeSrc) clean[key] = safeSrc;
+  }
+  return clean;
+}
+
+function parseQuickManifestPayload(payload: unknown): LoadedQuickManifest {
   if (Array.isArray(payload)) {
-    browseManifest = payload;
-    return;
+    return {
+      entries: payload as QuickManifestEntry[],
+      classImages: Object.create(null),
+      sphereIconTemplates: Object.create(null),
+    };
   }
   if (
     payload &&
@@ -110,14 +155,35 @@ function applyQuickManifestPayload(payload: unknown): void {
     Array.isArray((payload as QuickManifestPayload).entries)
   ) {
     const typed = payload as QuickManifestPayload;
-    browseManifest = decodeQuickManifestEntries(typed);
-    if (typed.classImages && typeof typed.classImages === "object") {
-      classImageMap = typed.classImages;
-    }
-    manifestSphereIconTemplates = buildSphereIconTemplatesFromPayload(typed);
-    return;
+    return {
+      entries: decodeQuickManifestEntries(typed),
+      classImages: sanitizeClassImageMap(typed.classImages),
+      sphereIconTemplates: buildSphereIconTemplatesFromPayload(typed),
+    };
   }
   throw new Error("Invalid search manifest payload");
+}
+
+const quickManifestLoader = createSingleFlightLoader<LoadedQuickManifest>(
+  async () => {
+    const warmedPromise = consumeWindowManifestPromise();
+    const payload: unknown = warmedPromise
+      ? await warmedPromise
+      : await fetch(`${import.meta.env.BASE_URL}search/quick-manifest.json`).then(
+          (res) => {
+            if (!res.ok) {
+              throw new Error(`Search manifest request failed: ${res.status}`);
+            }
+            return res.json();
+          },
+        );
+    return parseQuickManifestPayload(payload);
+  },
+);
+
+function getLoadedManifest(): LoadedQuickManifest | null {
+  const state = quickManifestLoader.getState();
+  return state.status === "loaded" ? state.data : null;
 }
 
 function ensureNarrowSearchStyles(): void {
@@ -147,29 +213,33 @@ async function fetchPagefind(): Promise<{
 }
 
 async function loadBrowseManifest(): Promise<boolean> {
-  if (browseManifest.length > 0) return true;
-  if (!browseManifestPromise) {
-    const rawPromise =
-      consumeWindowManifestPromise() ??
-      fetch(`${import.meta.env.BASE_URL}search/quick-manifest.json`).then(
-        (r) => {
-          if (!r.ok) {
-            throw new Error(`Search manifest request failed: ${r.status}`);
-          }
-          return r.json();
-        },
-      );
-    browseManifestPromise = rawPromise
-      .then((payload: unknown) => {
-        applyQuickManifestPayload(payload);
-        return true;
-      })
-      .catch(() => {
-        browseManifestPromise = null;
-        return false;
-      });
+  try {
+    await quickManifestLoader.load();
+    return true;
+  } catch {
+    return false;
   }
-  return browseManifestPromise;
+}
+
+function handleSearchEnter(
+  input: HTMLInputElement,
+  resultsDiv: HTMLElement,
+  selectedIndex: number,
+): void {
+  const items = [
+    ...resultsDiv.querySelectorAll<HTMLAnchorElement>(".search-panel-item"),
+  ];
+  if (selectedIndex >= 0 && items[selectedIndex]) {
+    const targetHref = items[selectedIndex].getAttribute("href") ?? "";
+    if (isSafeHref(targetHref)) {
+      window.location.href = targetHref;
+    }
+    return;
+  }
+  const q = input.value.trim();
+  if (q.length >= 2) {
+    window.location.href = `${import.meta.env.BASE_URL}search/?q=${encodeURIComponent(q)}`;
+  }
 }
 
 function handleSearchKeydown(
@@ -193,9 +263,9 @@ function handleSearchKeydown(
       } else if (resultsDiv.children.length > 0) {
         setExpanded(true);
       }
-    } else {
-      updateSelection(selectedIndex + 1);
+      return;
     }
+    updateSelection(selectedIndex + 1);
     return;
   }
   if (e.key === "ArrowUp") {
@@ -207,21 +277,14 @@ function handleSearchKeydown(
   }
   if (e.key === "Enter") {
     e.preventDefault();
-    const items = [
-      ...resultsDiv.querySelectorAll<HTMLAnchorElement>(".search-panel-item"),
-    ];
-    if (selectedIndex >= 0 && items[selectedIndex]) {
-      window.location.href = items[selectedIndex].href;
-      return;
-    }
-    const q = input.value.trim();
-    if (q.length >= 2) {
-      window.location.href = `${import.meta.env.BASE_URL}search/?q=${encodeURIComponent(q)}`;
-    }
+    handleSearchEnter(input, resultsDiv, selectedIndex);
   }
 }
 
-function matchesManifestEntry(entry: any, qLower: string): boolean {
+function matchesManifestEntry(
+  entry: QuickManifestEntry,
+  qLower: string,
+): boolean {
   return (
     (entry.title || "").toLowerCase().includes(qLower) ||
     (entry.sphere || "").toLowerCase().includes(qLower) ||
@@ -230,7 +293,7 @@ function matchesManifestEntry(entry: any, qLower: string): boolean {
   );
 }
 
-function toManifestSearchItem(entry: any): HeaderSearchItem {
+function toManifestSearchItem(entry: QuickManifestEntry): HeaderSearchItem {
   const tagList = entry.tags
     ? entry.tags
         .split(",")
@@ -239,8 +302,8 @@ function toManifestSearchItem(entry: any): HeaderSearchItem {
     : [];
   return {
     url: entry.url,
-    title: entry.title,
-    type: entry.type,
+    title: entry.title || "Untitled",
+    type: entry.type || "other",
     sphere: entry.sphere,
     system: entry.system,
     icon: entry.icon,
@@ -251,17 +314,32 @@ function toManifestSearchItem(entry: any): HeaderSearchItem {
   };
 }
 
+function createVisibilityMemo(): (sys?: string, prov?: string) => boolean {
+  const policy = getClientEntryPolicy();
+  const cache = new Map<string, boolean>();
+  return (sys, prov) => {
+    const key = `${sys ?? ""}\0${prov ?? ""}`;
+    let allowed = cache.get(key);
+    if (allowed === undefined) {
+      allowed = policy.isEntryVisible(sys, prov);
+      cache.set(key, allowed);
+    }
+    return allowed;
+  };
+}
+
 function queryBrowseManifest(
   query: string,
   seenUrls: Set<string>,
+  isVisible: (sys?: string, prov?: string) => boolean,
 ): HeaderSearchItem[] {
-  if (browseManifest.length === 0) return [];
-  const policy = getClientEntryPolicy();
+  const manifest = getLoadedManifest();
+  if (!manifest || manifest.entries.length === 0) return [];
   const qLower = query.toLowerCase();
   const items: HeaderSearchItem[] = [];
 
-  for (const entry of browseManifest) {
-    if (!policy.isEntryVisible(entry.system, entry.provenance)) {
+  for (const entry of manifest.entries) {
+    if (!isVisible(entry.system, entry.provenance)) {
       seenUrls.add(entry.url);
       continue;
     }
@@ -303,11 +381,12 @@ async function queryPagefind(
   query: string,
   seenUrls: Set<string>,
   signal: AbortSignal,
-  serial: number,
+  isCurrent: () => boolean,
   config: SearchClientConfig,
+  isVisible: (sys?: string, prov?: string) => boolean,
 ): Promise<{ items: HeaderSearchItem[]; total: number; ok: boolean }> {
   const { client: pf, ok } = await fetchPagefind();
-  if (!pf || signal.aborted || serial !== searchSerial) {
+  if (!pf || signal.aborted || !isCurrent()) {
     return { items: [], total: 0, ok };
   }
   const policy = getClientEntryPolicy();
@@ -317,12 +396,12 @@ async function queryPagefind(
       PagefindFilterValue
     >;
     const search = await pf.search(query, { filters });
-    if (signal.aborted || serial !== searchSerial) {
+    if (signal.aborted || !isCurrent()) {
       return { items: [], total: 0, ok: true };
     }
     const top = search.results.slice(0, 20);
     const rawData = await Promise.all(top.map((r: any) => r.data()));
-    if (signal.aborted || serial !== searchSerial) {
+    if (signal.aborted || !isCurrent()) {
       return { items: [], total: 0, ok: true };
     }
     const items: HeaderSearchItem[] = [];
@@ -330,7 +409,7 @@ async function queryPagefind(
     for (const r of rawData) {
       if (r.url.endsWith("#overview") || seenUrls.has(r.url)) continue;
       const item = toPagefindSearchItem(r, config);
-      if (!policy.isEntryVisible(item.system, item.provenance)) {
+      if (!isVisible(item.system, item.provenance)) {
         seenUrls.add(r.url);
         hiddenByPrefs += 1;
         continue;
@@ -405,20 +484,28 @@ export function attachQuickSearch({
   ensureNarrowSearchStyles();
   const resolveConfig = () => explicitConfig ?? readSearchConfigFromDom(input);
   const optionIdPrefix = resultsDiv.id || input.id || "qs";
-  const sphereIconTemplates = Object.fromEntries(
-    [
-      ...document.querySelectorAll<HTMLTemplateElement>(
-        "template[data-sphere-icon-template]",
-      ),
-    ].map((template) => [
-      template.dataset.sphereIconTemplate ?? "",
-      template.innerHTML,
-    ]),
-  );
+  const sphereIconTemplates: Record<string, string> = Object.create(null);
+  for (const template of document.querySelectorAll<HTMLTemplateElement>(
+    "template[data-sphere-icon-template]",
+  )) {
+    const key = template.dataset.sphereIconTemplate ?? "";
+    if (key) sphereIconTemplates[key] = template.innerHTML;
+  }
+  const serialRunner = createSerialTaskRunner();
   let selectedIndex = -1;
   let totalItems = 0;
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
   let pointerInResults = false;
+
+  const mergeSphereTemplates = (): Record<string, string> => {
+    const manifest = getLoadedManifest();
+    const merged: Record<string, string> = Object.create(null);
+    if (manifest) {
+      Object.assign(merged, manifest.sphereIconTemplates);
+    }
+    Object.assign(merged, sphereIconTemplates);
+    return merged;
+  };
 
   const clearDebounce = () => {
     if (debounceTimer) {
@@ -427,6 +514,8 @@ export function attachQuickSearch({
     }
   };
   signal.addEventListener("abort", () => {
+    serialRunner.invalidate();
+    pointerInResults = false;
     clearDebounce();
     setExpanded(false);
   });
@@ -494,10 +583,11 @@ export function attachQuickSearch({
     }
     ensureQuickSearchSprites();
     const prevIdx = preserveSelection ? selectedIndex : -1;
+    const manifest = getLoadedManifest();
     const { html, totalRendered } = renderRecentResultsPanel(
       recentItems,
-      classImageMap,
-      { ...manifestSphereIconTemplates, ...sphereIconTemplates },
+      manifest?.classImages ?? {},
+      mergeSphereTemplates(),
       optionIdPrefix,
       resolveConfig(),
     );
@@ -537,12 +627,13 @@ export function attachQuickSearch({
     config: SearchClientConfig,
   ): void {
     const groups = groupSearchResults(searchItems, query, config);
+    const manifest = getLoadedManifest();
     const { html, totalRendered } = renderResultsPanel(
       groups,
-      classImageMap,
+      manifest?.classImages ?? {},
       query,
       totalCount,
-      { ...manifestSphereIconTemplates, ...sphereIconTemplates },
+      mergeSphereTemplates(),
       optionIdPrefix,
       config,
     );
@@ -557,18 +648,27 @@ export function attachQuickSearch({
     wasManifestRendered: () => boolean,
     markComplete: () => void,
   ): Promise<void> {
+    const isCurrent = () => serialRunner.isLatest(serial);
     const [{ ok: pfInitOk }, manifestOk] = await Promise.all([
       fetchPagefind(),
       manifestPromise,
     ]);
-    if (signal.aborted || serial !== searchSerial) return;
+    if (signal.aborted || !isCurrent()) return;
 
+    const isVisible = createVisibilityMemo();
     const seenUrls = new Set<string>();
-    const manifestItems = queryBrowseManifest(query, seenUrls);
+    const manifestItems = queryBrowseManifest(query, seenUrls, isVisible);
     const pfResponse = pfInitOk
-      ? await queryPagefind(query, seenUrls, signal, serial, config)
+      ? await queryPagefind(
+          query,
+          seenUrls,
+          signal,
+          isCurrent,
+          config,
+          isVisible,
+        )
       : { items: [], total: 0, ok: false };
-    if (signal.aborted || serial !== searchSerial) return;
+    if (signal.aborted || !isCurrent()) return;
 
     markComplete();
     const searchItems = [...manifestItems, ...pfResponse.items];
@@ -595,8 +695,14 @@ export function attachQuickSearch({
     let pagefindFinished = false;
     let manifestPromise: Promise<boolean>;
 
-    if (browseManifest.length > 0) {
-      const manifestItems = queryBrowseManifest(query, new Set<string>());
+    const loadedManifest = getLoadedManifest();
+    if (loadedManifest && loadedManifest.entries.length > 0) {
+      const isVisible = createVisibilityMemo();
+      const manifestItems = queryBrowseManifest(
+        query,
+        new Set<string>(),
+        isVisible,
+      );
       if (manifestItems.length > 0) {
         renderSearchItems(query, manifestItems, manifestItems.length, config);
         manifestRendered = true;
@@ -609,13 +715,18 @@ export function attachQuickSearch({
       manifestPromise = loadBrowseManifest().then((manifestOk) => {
         if (
           signal.aborted ||
-          serial !== searchSerial ||
+          !serialRunner.isLatest(serial) ||
           pagefindFinished ||
           !manifestOk
         ) {
           return manifestOk;
         }
-        const manifestItems = queryBrowseManifest(query, new Set<string>());
+        const isVisible = createVisibilityMemo();
+        const manifestItems = queryBrowseManifest(
+          query,
+          new Set<string>(),
+          isVisible,
+        );
         if (manifestItems.length > 0) {
           renderSearchItems(query, manifestItems, manifestItems.length, config);
           manifestRendered = true;
@@ -626,7 +737,7 @@ export function attachQuickSearch({
 
     debounceTimer = setTimeout(() => {
       debounceTimer = null;
-      if (!signal.aborted && serial === searchSerial) {
+      if (!signal.aborted && serialRunner.isLatest(serial)) {
         void runPagefindFallback(
           query,
           serial,
@@ -729,7 +840,7 @@ export function attachQuickSearch({
     "input",
     (e) => {
       const query = (e.target as HTMLInputElement).value.trim();
-      const serial = ++searchSerial;
+      const serial = serialRunner.next();
       clearDebounce();
       if (query.length === 0) {
         if (document.activeElement === input) {
@@ -756,13 +867,11 @@ export function attachQuickSearch({
     },
     { signal },
   );
-  window.addEventListener(
-    "pointerup",
-    () => {
-      pointerInResults = false;
-    },
-    { signal },
-  );
+  const clearPointerInResults = () => {
+    pointerInResults = false;
+  };
+  window.addEventListener("pointerup", clearPointerInResults, { signal });
+  window.addEventListener("pointercancel", clearPointerInResults, { signal });
 
   const handleFocusOut = (e: FocusEvent) => {
     if (pointerInResults) return;
@@ -843,22 +952,10 @@ export function attachQuickSearch({
   );
 }
 
-function isEditableTarget(target: HTMLElement | null): boolean {
-  if (!target) return false;
-  const tag = target.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    target.isContentEditable
-  );
-}
-
 const DEDICATED_PAGE_SEARCH_SELECTORS = [
   "#sp-input",
   "#browse-search",
   ".browse-search-input",
-  "#pages-search-input",
 ] as const;
 
 function isHiddenByStyle(el: HTMLElement): boolean {
@@ -909,77 +1006,16 @@ function getActiveSearchInput(): HTMLInputElement | null {
   );
 }
 
-function isPrintableSearchKey(e: KeyboardEvent): boolean {
-  return (
-    e.key.length === 1 &&
-    !e.ctrlKey &&
-    !e.metaKey &&
-    !e.altKey &&
-    !e.isComposing &&
-    e.key !== " " &&
-    e.key !== "/"
-  );
-}
-
-function isPlainSlashKey(e: KeyboardEvent): boolean {
-  return e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey;
-}
-
-function isSearchPaletteShortcut(e: KeyboardEvent): boolean {
-  return (
-    (e.metaKey || e.ctrlKey) &&
-    !e.altKey &&
-    !e.shiftKey &&
-    e.key.toLowerCase() === "k"
-  );
-}
-
-function isGlobalShortcutBlocked(e: KeyboardEvent): boolean {
-  if (e.defaultPrevented) return true;
-  if (document.querySelector('[aria-modal="true"]') !== null) return true;
-  return (
-    isEditableTarget(e.target as HTMLElement | null) ||
-    isEditableTarget(document.activeElement as HTMLElement | null)
-  );
-}
-
 export function attachHomeTypeToSearch(signal: AbortSignal): void {
-  window.addEventListener(
-    "keydown",
-    (e: KeyboardEvent) => {
-      if (!isPrintableSearchKey(e) || isGlobalShortcutBlocked(e)) return;
-
-      const targetInput = getActiveSearchInput();
-      if (!targetInput) return;
-
-      e.preventDefault();
-      targetInput.focus();
-      const nextValue = targetInput.value + e.key;
-      targetInput.value = nextValue;
-      targetInput.setSelectionRange?.(nextValue.length, nextValue.length);
-      targetInput.dispatchEvent(new Event("input", { bubbles: true }));
-    },
-    { signal },
-  );
+  bindTypeToSearch({ signal, getTargetInput: getActiveSearchInput });
 }
 
 export function attachGlobalSearchShortcut(signal: AbortSignal): void {
-  window.addEventListener(
-    "keydown",
-    (e: KeyboardEvent) => {
-      const isSlash = isPlainSlashKey(e) && !isGlobalShortcutBlocked(e);
-      const isPalette =
-        isSearchPaletteShortcut(e) &&
-        !e.defaultPrevented &&
-        document.querySelector('[aria-modal="true"]') === null;
-      if (!isSlash && !isPalette) return;
-      const targetInput = getActiveSearchInput();
-      if (!targetInput) return;
-      e.preventDefault();
-      targetInput.focus();
-      targetInput.select();
+  bindGlobalSearchShortcut({
+    signal,
+    getTargetInput: getActiveSearchInput,
+    onFocus(targetInput) {
       targetInput.dispatchEvent(new CustomEvent("spheres:quick-search-open"));
     },
-    { signal },
-  );
+  });
 }

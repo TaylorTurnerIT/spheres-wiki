@@ -454,4 +454,84 @@ describe("Header Search Client: magic items", () => {
     expect(errorHtml).toContain("alter &lt;bad&gt;");
     expect(errorHtml).not.toContain("No results found");
   });
+
+  it("groups manifest-only kinds (drawback, boon, tradition) into own groups and preserves subtitles", () => {
+    const items: HeaderSearchItem[] = [
+      {
+        url: "/power/casting-traditions/drawbacks/wild-magic/",
+        title: "Wild Magic",
+        type: "drawback",
+        system: "Spheres of Power",
+        subtitle: "General Drawback",
+      },
+      {
+        url: "/power/casting-traditions/boons/easy-focus/",
+        title: "Easy Focus",
+        type: "boon",
+        system: "Spheres of Power",
+        subtitle: "Magic Boon",
+      },
+      {
+        url: "/power/casting-traditions/traditions/druidic/",
+        title: "Druidic",
+        type: "tradition",
+        system: "Spheres of Power",
+        subtitle: "Sample Tradition",
+      },
+    ];
+
+    const groups = groupSearchResults(items, "a");
+    expect(groups.get("drawback")).toHaveLength(1);
+    expect(groups.get("boon")).toHaveLength(1);
+    expect(groups.get("tradition")).toHaveLength(1);
+    expect(groups.get("other")).toHaveLength(0);
+
+    expect(formatSubtitle(items[0])).toBe(
+      "General Drawback · Spheres of Power",
+    );
+    expect(formatSubtitle(items[1])).toBe("Magic Boon · Spheres of Power");
+    expect(formatSubtitle(items[2])).toBe(
+      "Sample Tradition · Spheres of Power",
+    );
+    expect(
+      formatSubtitle({
+        url: "/power/casting-traditions/boons/no-sub/",
+        title: "No Sub",
+        type: "boon",
+        system: "Spheres of Power",
+      }),
+    ).toBe("Spheres of Power · Boon");
+
+    const { html } = renderResultsPanel(groups, {}, "a");
+    expect(html).toContain("DRAWBACKS");
+    expect(html).toContain("BOONS");
+    expect(html).toContain("TRADITIONS");
+    expect(html).not.toContain(">OTHER<");
+  });
+
+  it("guards prototype-key lookups and sanitizes unsafe URLs in result panels", () => {
+    const items: HeaderSearchItem[] = [
+      {
+        url: "javascript:alert(1)",
+        title: "Unsafe Link",
+        type: "class",
+        system: "constructor",
+        tier: "toString",
+      },
+      {
+        url: "/power/classes/constructor/",
+        title: "Proto Class",
+        type: "class",
+      },
+    ];
+    const { html } = renderResultsPanel(
+      groupSearchResults(items),
+      { bad: "javascript:alert(2)" },
+      "test",
+    );
+    expect(html).not.toContain("javascript:");
+    expect(html).not.toContain("function Object");
+    expect(html).not.toContain("function toString");
+    expect(html).toContain('href="#"');
+  });
 });

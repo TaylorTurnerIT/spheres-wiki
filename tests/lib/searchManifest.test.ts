@@ -6,6 +6,7 @@ import {
 } from "@spheres-wiki/core/lib/searchManifest";
 import {
   decodeCompactSearchManifest,
+  decodeCompactSearchManifestChunked,
   isCompactSearchManifest,
   slugifyManifestTitle,
 } from "@spheres-wiki/core/lib/searchManifestDecoder";
@@ -476,5 +477,35 @@ describe("compact search manifest codec (#322)", () => {
 
     // Legacy v1 object entries still decode unchanged.
     expect(decodeQuickManifestEntries({ entries })).toEqual(entries);
+  });
+
+  it("chunk-decodes v2 compact manifests with yielding and supports AbortSignal", async () => {
+    const entries: ManifestEntry[] = Array.from({ length: 10 }, (_, i) => ({
+      url: `/power/dark/talent-${i}/`,
+      title: `Talent ${i}`,
+      system: "Spheres of Power",
+      type: "talent",
+      sphere: "Dark",
+      tags: "talent, basic",
+    }));
+    const compact = encodeCompactSearchManifest(entries);
+    let yields = 0;
+    const decoded = await decodeCompactSearchManifestChunked(compact, {
+      chunkSize: 3,
+      yieldFn: async () => {
+        yields += 1;
+      },
+    });
+    expect(yields).toBe(3);
+    expect(decoded).toEqual(decodeCompactSearchManifest(compact));
+
+    const controller = new AbortController();
+    controller.abort();
+    await expect(
+      decodeCompactSearchManifestChunked(compact, {
+        chunkSize: 3,
+        signal: controller.signal,
+      }),
+    ).rejects.toThrow("Manifest decode aborted");
   });
 });

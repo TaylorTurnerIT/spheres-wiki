@@ -3,7 +3,9 @@
 // default) so SSR <EntryCard> and client-rendered cards share identical DOM
 // and CSS with zero layout shift.
 
+import { ownGet } from "./asyncState";
 import { escapeHtml } from "./html";
+import { sanitizeHref, sanitizePagefindExcerptHtml } from "./safeDom";
 import { slugifyManifestTitle } from "./searchManifestDecoder";
 
 export interface SearchCardSystemMeta {
@@ -55,9 +57,7 @@ export function buildSearchCardTagIds(
     if (id && !out.includes(id)) out.push(id);
   };
 
-  const sysEntry = Object.hasOwn(ctx.systemMetaByLabel, input.system)
-    ? ctx.systemMetaByLabel[input.system]
-    : undefined;
+  const sysEntry = ownGet(ctx.systemMetaByLabel, input.system);
   if (sysEntry && ctx.hasTag(sysEntry.key)) {
     pushUnique(sysEntry.key);
   }
@@ -88,18 +88,37 @@ function renderTagBadgeList(
   if (tagIds.length === 0) return "";
   const badges = tagIds
     .map((tagId) => {
-      const fallbackLabel = Object.hasOwn(ctx.kindLabels, tagId)
-        ? ctx.kindLabels[tagId]
-        : undefined;
+      const fallbackLabel = ownGet(ctx.kindLabels, tagId);
       return ctx.resolveTagHtml(tagId, fallbackLabel);
     })
     .join("");
   return `<div class="talent-header-bottom">${badges}</div>`;
 }
 
+function sanitizeExcerptHtmlSafe(rawHtml: string): string {
+  if (typeof DOMParser !== "undefined" && typeof document !== "undefined") {
+    return sanitizePagefindExcerptHtml(rawHtml);
+  }
+  // Zero-DOM strict fallback (Node SSR / unit tests): allow only balanced bare <mark> tags.
+  const escaped = escapeHtml(rawHtml);
+  let depth = 0;
+  return escaped.replace(/&lt;(\/?mark)&gt;/gi, (_match, tag: string) => {
+    if (tag.toLowerCase() === "mark") {
+      depth += 1;
+      return "<mark>";
+    }
+    if (depth > 0) {
+      depth -= 1;
+      return "</mark>";
+    }
+    return "";
+  });
+}
+
 function renderPreviewSpan(input: SearchCardInput): string {
   if (input.excerptHtml) {
-    return `<span class="entry-card-preview" data-pagefind-ignore>${input.excerptHtml}</span>`;
+    const safeExcerpt = sanitizeExcerptHtmlSafe(input.excerptHtml);
+    return `<span class="entry-card-preview" data-pagefind-ignore>${safeExcerpt}</span>`;
   }
   if (input.summary) {
     return `<span class="entry-card-preview" data-pagefind-ignore>${escapeHtml(input.summary)}</span>`;
@@ -120,9 +139,7 @@ export function renderSearchCard(
 ): string {
   const title = input.title || "Untitled";
   const system = input.system ?? "";
-  const sysEntry = Object.hasOwn(ctx.systemMetaByLabel, system)
-    ? ctx.systemMetaByLabel[system]
-    : undefined;
+  const sysEntry = ownGet(ctx.systemMetaByLabel, system);
   const sysClass = sysEntry?.cssKey ? ` ${escapeHtml(sysEntry.cssKey)}` : "";
 
   const book = (input.book ?? "").trim();
@@ -134,7 +151,7 @@ export function renderSearchCard(
   const tagsHtml = renderTagBadgeList(tagIds, ctx);
   const previewHtml = renderPreviewSpan(input);
 
-  const safeHref = escapeHtml(input.url);
+  const safeHref = escapeHtml(sanitizeHref(input.url));
   const safeTitle = escapeHtml(title);
   const bodyId =
     input.cardIndex !== undefined ? `sp-card-${input.cardIndex}-body` : "";
@@ -146,7 +163,7 @@ export function renderSearchCard(
 
 /** Canonical EntryCard footer rendered below expanded search result bodies. */
 export function renderExpandedCardFooter(href: string, name: string): string {
-  const safeHref = escapeHtml(href);
+  const safeHref = escapeHtml(sanitizeHref(href));
   const safeName = escapeHtml(name);
   return `<div class="entry-card-footer"><a href="${safeHref}" class="entry-detail-link" data-astro-prefetch="hover"><span>Open full page</span><span class="entry-detail-arrow" aria-hidden="true">&rarr;</span></a><div class="entry-card-footer-actions"><button type="button" class="entry-copy-btn" data-sp-copy-link="${safeHref}" data-sp-copy-name="${safeName}" aria-label="Copy link to ${safeName}" title="Copy link"><svg class="entry-action-icon" aria-hidden="true"><use href="#ui-link" /></svg><span class="entry-copy-label">Copy link</span></button><button type="button" class="entry-copy-btn" data-sp-copy-text="" data-sp-copy-name="${safeName}" aria-label="Copy text of ${safeName}" title="Copy text"><svg class="entry-action-icon" aria-hidden="true"><use href="#ui-copy" /></svg><span class="entry-copy-label">Copy text</span></button></div></div>`;
 }

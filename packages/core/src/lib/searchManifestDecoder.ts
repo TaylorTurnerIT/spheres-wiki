@@ -219,3 +219,53 @@ export function decodeCompactSearchManifest(
   }
   return entries;
 }
+
+interface ChunkedDecodeOptions {
+  chunkSize?: number;
+  yieldFn?: () => Promise<void>;
+  signal?: AbortSignal;
+}
+
+const DEFAULT_DECODE_CHUNK_SIZE = 2000;
+
+function defaultYieldToMain(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+/**
+ * Decode a v2 compact manifest payload in chunks, yielding between chunks so
+ * large manifests do not block the browser main thread.
+ */
+export async function decodeCompactSearchManifestChunked(
+  payload: unknown,
+  options: ChunkedDecodeOptions = {},
+): Promise<CompactSearchManifestEntry[]> {
+  if (!isCompactSearchManifest(payload)) {
+    throw new Error("Invalid search manifest payload");
+  }
+  const chunkSize = Math.max(
+    1,
+    Math.floor(options.chunkSize ?? DEFAULT_DECODE_CHUNK_SIZE),
+  );
+  const yieldFn = options.yieldFn ?? defaultYieldToMain;
+  const { signal } = options;
+
+  const tagComboStrings = resolveTagCombos(payload.tagIds, payload.tagCombos);
+  const subtitles = resolveSparseSubtitles(payload.sub, payload.c.sub);
+  const len = payload.c.title.length;
+  const entries = new Array<CompactSearchManifestEntry>(len);
+
+  for (let start = 0; start < len; start += chunkSize) {
+    if (signal?.aborted) {
+      throw new DOMException("Manifest decode aborted", "AbortError");
+    }
+    const end = Math.min(start + chunkSize, len);
+    for (let i = start; i < end; i++) {
+      entries[i] = decodeRow(i, payload, tagComboStrings, subtitles);
+    }
+    if (end < len) {
+      await yieldFn();
+    }
+  }
+  return entries;
+}
