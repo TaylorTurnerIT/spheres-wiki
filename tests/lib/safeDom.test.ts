@@ -119,7 +119,7 @@ describe("safeDom HTML sanitizers", () => {
       "<meta http-equiv='refresh' content='0;url=https://evil.example'>",
       '<a href="javascript:alert(1)" onclick="alert(2)">Bad</a>',
       '<a href="https://example.com" target="_blank">External</a>',
-      "<p data-safe='ok'>Rules text</p>",
+      "<aside class=\"wiki-note\"><section><p data-safe='ok'>Rules text</p></section></aside>",
     ].join("");
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
@@ -164,7 +164,11 @@ describe("safeDom HTML sanitizers", () => {
     expect(uses[0].getAttribute("href")).toBe("#ui-info");
     expect(uses[1].getAttribute("href")).toBeNull();
 
-    expect(out.querySelector("p")?.getAttribute("data-safe")).toBe("ok");
-    expect(out.querySelector("p")?.textContent).toBe("Rules text");
+    expect(
+      out.querySelector("aside.wiki-note section p")?.getAttribute("data-safe"),
+    ).toBe("ok");
+    expect(out.querySelector("aside.wiki-note section p")?.textContent).toBe(
+      "Rules text",
+    );
   });
 });

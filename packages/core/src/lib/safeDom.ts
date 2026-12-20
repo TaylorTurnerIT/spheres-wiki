@@ -91,6 +91,8 @@ const ALLOWED_HTML_TAGS = new Set([
   "q",
   "details",
   "summary",
+  "aside",
+  "section",
   "a",
 ]);
 

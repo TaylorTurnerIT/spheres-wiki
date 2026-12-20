@@ -29,6 +29,15 @@ describe("urlSync", () => {
     expect(window.location.search).toBe("?a=2");
     expect(window.location.hash).toBe("#ability-a");
     expect(window.history.state).toEqual({ index: 7, scrollY: 42 });
+
+    spy.mockClear();
+    replaceUrlPreservingState("?a=2#ability-a");
+    expect(spy).not.toHaveBeenCalled();
+
+    spy.mockImplementationOnce(() => {
+      throw new DOMException("Rate limited", "SecurityError");
+    });
+    expect(() => replaceUrlPreservingState("?a=3")).not.toThrow();
   });
 
   it("updates query params and clears hash via syncQueryAndHash", () => {

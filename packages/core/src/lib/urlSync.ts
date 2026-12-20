@@ -57,10 +57,16 @@ export function replaceUrlPreservingState(nextUrl: string): void {
   if (typeof window === "undefined") return;
   const resolved = nextUrl.startsWith("#")
     ? `${window.location.pathname}${window.location.search}${nextUrl}`
-    : nextUrl;
+    : nextUrl.startsWith("?")
+      ? `${window.location.pathname}${nextUrl}`
+      : nextUrl;
   const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   if (resolved === current) return;
-  window.history.replaceState(window.history.state, "", resolved);
+  try {
+    window.history.replaceState(window.history.state, "", resolved);
+  } catch {
+    // Ignore history rate-limit / SecurityError in restricted environments.
+  }
 }
 
 /** Update query parameters and/or hash while preserving `history.state`. */
