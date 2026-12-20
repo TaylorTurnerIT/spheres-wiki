@@ -185,11 +185,6 @@
   .ref-card .ref-card-title {
     color: var(--clr-ns, inherit);
   }
-  .ref-card-subtitle {
-    font-size: var(--fs-3xs);
-    color: var(--clr-muted);
-    font-style: italic;
-  }
   .ref-card-body {
     padding: 8px 12px 10px;
     display: flex;

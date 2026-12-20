@@ -9,15 +9,13 @@ import { url } from "@spheres-wiki/core/lib/url";
 
 interface Props {
   box: HomeLinkBox;
-  subtitle: string;
 }
 
-const { box, subtitle } = Astro.props;
+const { box } = Astro.props;
 ---
 <div class="ref-card home-brand-card">
   <div class="ref-card-header">
     <span class="ref-card-title">{box.title}</span>
-    <span class="ref-card-subtitle">{subtitle}</span>
   </div>
   <div class="ref-card-body">
     <div class="ref-card-lists">
