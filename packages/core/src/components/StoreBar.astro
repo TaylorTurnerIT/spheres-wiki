@@ -11,11 +11,13 @@ interface Props {
   coreBooks: ShelfBook[];
   /** Header row and top rule; off where the page has its own title. */
   showHeader?: boolean;
-  /** Load Core Books covers eagerly (with `priority` on the first cover) for above-the-fold showcases. */
-  eagerCoreBooks?: boolean;
+  /** Load up to the first 2 Core Books covers eagerly (or a custom count; `priority` on the first cover) for above-the-fold showcases. */
+  eagerCoreBooks?: boolean | number;
   title?: string;
   browseHref?: string;
 }
+
+const EAGER_CORE_BOOK_LIMIT = 2;
 
 const {
   latestBooks = [],
@@ -25,9 +27,16 @@ const {
   title = "Featured Books",
   browseHref = "/store/",
 } = Astro.props;
-const firstPriorityCoreIndex = eagerCoreBooks
-  ? coreBooks.findIndex((book) => !book.isComingSoon)
-  : -1;
+const eagerCoreCount =
+  typeof eagerCoreBooks === "number"
+    ? Math.max(0, eagerCoreBooks)
+    : eagerCoreBooks
+      ? EAGER_CORE_BOOK_LIMIT
+      : 0;
+const firstPriorityCoreIndex =
+  eagerCoreCount > 0
+    ? coreBooks.findIndex((book) => !book.isComingSoon)
+    : -1;
 ---
 <div class:list={["home-store", !showHeader && "home-store--bare"]}>
   {showHeader && (
@@ -48,7 +57,7 @@ const firstPriorityCoreIndex = eagerCoreBooks
             <BookCard
               book={book}
               comingSoon={book.isComingSoon}
-              eager={eagerCoreBooks}
+              eager={index < eagerCoreCount}
               priority={index === firstPriorityCoreIndex}
             />
           ))}

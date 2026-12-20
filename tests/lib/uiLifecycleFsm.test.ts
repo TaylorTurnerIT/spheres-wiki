@@ -507,6 +507,13 @@ describe("QuickSearch & Sidebar FSM + ARIA invariants (#280)", () => {
           type: "sphere",
           tags: "",
         },
+        {
+          url: "/power/war/",
+          title: "War",
+          system: "Spheres of Power",
+          type: "sphere",
+          tags: "",
+        },
       ],
     });
     await flush();

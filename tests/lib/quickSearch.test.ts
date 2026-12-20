@@ -64,6 +64,12 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
     controller.abort();
     document.body.innerHTML = "";
     localStorage.clear();
+    delete (
+      window as typeof window & {
+        __spheresQuickManifestPromise?: Promise<unknown> | null;
+      }
+    ).__spheresQuickManifestPromise;
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -937,5 +943,114 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
     expect(document.getElementById("si-system-wiki")).not.toBeNull();
     expect(document.getElementById("ui-pin")).not.toBeNull();
     controller.abort();
+  });
+
+  it("renders local quick-manifest matches immediately (0 ms debounce) while keeping Pagefind debounced", async () => {
+    vi.useFakeTimers();
+    vi.resetModules();
+    const { attachQuickSearch: attachFreshQuickSearch } = await import(
+      "../../packages/core/src/lib/quickSearch"
+    );
+
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => [
+        {
+          url: "/power/classes/shifter/",
+          title: "Shifter",
+          system: "Spheres of Power",
+          type: "class",
+          tags: "class",
+        },
+      ],
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.body.innerHTML = `
+      <input id="page-search" type="search" />
+      <div id="search-results" role="listbox" hidden></div>
+    `;
+    const input = document.getElementById("page-search") as HTMLInputElement;
+    const resultsDiv = document.getElementById("search-results") as HTMLElement;
+
+    attachFreshQuickSearch({ input, resultsDiv, signal: controller.signal });
+
+    // First query: manifest resolves asynchronously without waiting for 180ms debounce.
+    input.value = "shifter";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(resultsDiv.hidden).toBe(false);
+    expect(resultsDiv.textContent).toContain("Shifter");
+    expect(resultsDiv.querySelectorAll(".search-panel-item")).toHaveLength(1);
+
+    // Subsequent query with manifest already in memory renders synchronously (0 ms).
+    resultsDiv.innerHTML = "";
+    input.value = "shif";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(resultsDiv.hidden).toBe(false);
+    expect(resultsDiv.textContent).toContain("Shifter");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("reuses a pre-warmed window.__spheresQuickManifestPromise with zero duplicate fetches", async () => {
+    vi.resetModules();
+    const { attachQuickSearch: attachFreshQuickSearch } = await import(
+      "../../packages/core/src/lib/quickSearch"
+    );
+
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const warmedPayload = [
+      {
+        url: "/power/alteration/",
+        title: "Alteration",
+        system: "Spheres of Power",
+        type: "sphere",
+        tags: "",
+      },
+    ];
+    (
+      window as typeof window & {
+        __spheresQuickManifestPromise?: Promise<unknown> | null;
+      }
+    ).__spheresQuickManifestPromise = Promise.resolve(warmedPayload);
+
+    document.body.innerHTML = `
+      <input id="page-search" type="search" />
+      <div id="search-results" role="listbox" hidden></div>
+    `;
+    const input = document.getElementById("page-search") as HTMLInputElement;
+    const resultsDiv = document.getElementById("search-results") as HTMLElement;
+
+    attachFreshQuickSearch({ input, resultsDiv, signal: controller.signal });
+    await vi.waitFor(() => {
+      input.value = "alt";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      expect(resultsDiv.textContent).toContain("Alteration");
+    });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("warms quickSearch and quick-manifest.json in parallel on first user intent in SiteHeader and Home hero stubs", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const siteHeader = fs.readFileSync(
+      path.resolve("sites/spheres/src/spheres/components/SiteHeader.astro"),
+      "utf8",
+    );
+    const homePage = fs.readFileSync(
+      path.resolve("sites/spheres/src/pages/index.astro"),
+      "utf8",
+    );
+
+    for (const src of [siteHeader, homePage]) {
+      expect(src).toContain("__spheresQuickSearchModulePromise");
+      expect(src).toContain("__spheresQuickManifestPromise");
+      expect(src).toContain("search/quick-manifest.json");
+      expect(src).toContain("pointerenter");
+    }
   });
 });

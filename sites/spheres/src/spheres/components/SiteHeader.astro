@@ -210,22 +210,50 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
   import { recordCurrentPageVisit } from "@spheres-wiki/core/lib/recentPages";
 
   const runtimeKey = "__spheresHeaderSearchRuntime";
-  const win = window as typeof window & { [runtimeKey]?: boolean };
+  type QuickSearchModule = typeof import("@spheres-wiki/core/lib/quickSearch");
+  const win = window as typeof window & {
+    [runtimeKey]?: boolean;
+    __spheresQuickSearchModulePromise?: Promise<QuickSearchModule> | null;
+    __spheresQuickManifestPromise?: Promise<unknown> | null;
+  };
 
   if (!win[runtimeKey]) {
     win[runtimeKey] = true;
 
-    let quickSearchPromise: Promise<typeof import("@spheres-wiki/core/lib/quickSearch")> | null = null;
     let attachedInput: HTMLInputElement | null = null;
     let headerSearchController: AbortController | null = null;
     let shortcutController: AbortController | null = null;
     let stubController: AbortController | null = null;
 
     const loadQuickSearch = () => {
-      if (!quickSearchPromise) {
-        quickSearchPromise = import("@spheres-wiki/core/lib/quickSearch");
+      if (!win.__spheresQuickSearchModulePromise) {
+        win.__spheresQuickSearchModulePromise = import(
+          "@spheres-wiki/core/lib/quickSearch"
+        ).catch((err) => {
+          win.__spheresQuickSearchModulePromise = null;
+          throw err;
+        });
+        if (!win.__spheresQuickManifestPromise) {
+          const manifestReq = fetch(
+            `${import.meta.env.BASE_URL}search/quick-manifest.json`,
+          )
+            .then((r) => {
+              if (!r.ok) {
+                throw new Error(`Search manifest request failed: ${r.status}`);
+              }
+              return r.json();
+            })
+            .catch((err) => {
+              if (win.__spheresQuickManifestPromise === manifestReq) {
+                win.__spheresQuickManifestPromise = null;
+              }
+              throw err;
+            });
+          manifestReq.catch(() => {});
+          win.__spheresQuickManifestPromise = manifestReq;
+        }
       }
-      return quickSearchPromise;
+      return win.__spheresQuickSearchModulePromise;
     };
 
     const isHomePath = () => {
@@ -309,6 +337,7 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
       stubController = controller;
 
       const searchIconBtn = document.getElementById("search-icon-btn") as HTMLButtonElement | null;
+      searchInput.addEventListener("pointerenter", () => { void ensureHeaderQuickSearch(); }, { once: true, signal });
       searchInput.addEventListener("pointerdown", () => { void ensureHeaderQuickSearch(); }, { once: true, signal });
       searchInput.addEventListener("focus", () => { void ensureHeaderQuickSearch("focus"); }, { once: true, signal });
       searchInput.addEventListener("input", () => { void ensureHeaderQuickSearch("input"); }, { once: true, signal });

@@ -46,12 +46,34 @@ interface QuickManifestPayload {
 }
 
 const QUICK_SEARCH_DEBOUNCE_MS = 180;
-let pagefindReady = false;
+const QUICK_MANIFEST_PROMISE_KEY = "__spheresQuickManifestPromise";
+
+type QuickSearchWarmupWindow = typeof window & {
+  [QUICK_MANIFEST_PROMISE_KEY]?: Promise<unknown> | null;
+};
+
 let browseManifest: any[] = [];
 let classImageMap: Record<string, string> = {};
 let manifestSphereIconTemplates: Record<string, string> = {};
 let browseManifestPromise: Promise<boolean> | null = null;
 let searchSerial = 0;
+
+function hasWindowManifestPromise(): boolean {
+  if (typeof window === "undefined") return false;
+  return Boolean(
+    (window as QuickSearchWarmupWindow)[QUICK_MANIFEST_PROMISE_KEY],
+  );
+}
+
+function consumeWindowManifestPromise(): Promise<unknown> | null {
+  if (typeof window === "undefined") return null;
+  const win = window as QuickSearchWarmupWindow;
+  const promise = win[QUICK_MANIFEST_PROMISE_KEY] ?? null;
+  if (promise) {
+    win[QUICK_MANIFEST_PROMISE_KEY] = null;
+  }
+  return promise;
+}
 
 function readSearchConfigFromDom(input: HTMLInputElement): SearchClientConfig {
   return resolveSearchClientConfig(input);
@@ -118,10 +140,8 @@ async function fetchPagefind(): Promise<{
 }> {
   try {
     const client = await loadPagefind();
-    pagefindReady = true;
     return { client, ok: true };
   } catch {
-    pagefindReady = false;
     return { client: null, ok: false };
   }
 }
@@ -129,15 +149,17 @@ async function fetchPagefind(): Promise<{
 async function loadBrowseManifest(): Promise<boolean> {
   if (browseManifest.length > 0) return true;
   if (!browseManifestPromise) {
-    browseManifestPromise = fetch(
-      `${import.meta.env.BASE_URL}search/quick-manifest.json`,
-    )
-      .then((r) => {
-        if (!r.ok) {
-          throw new Error(`Search manifest request failed: ${r.status}`);
-        }
-        return r.json();
-      })
+    const rawPromise =
+      consumeWindowManifestPromise() ??
+      fetch(`${import.meta.env.BASE_URL}search/quick-manifest.json`).then(
+        (r) => {
+          if (!r.ok) {
+            throw new Error(`Search manifest request failed: ${r.status}`);
+          }
+          return r.json();
+        },
+      );
+    browseManifestPromise = rawPromise
       .then((payload: unknown) => {
         applyQuickManifestPayload(payload);
         return true;
@@ -490,30 +512,31 @@ export function attachQuickSearch({
   }
 
   setExpanded(!resultsDiv.hidden);
+  if (hasWindowManifestPromise()) {
+    void loadBrowseManifest();
+  }
 
-  async function runQuickSearch(query: string, serial: number): Promise<void> {
-    const [{ ok: pfInitOk }, manifestOk] = await Promise.all([
-      fetchPagefind(),
-      loadBrowseManifest(),
-    ]);
-    if (signal.aborted || serial !== searchSerial) return;
+  function showLoadingStatus(): void {
+    resultsDiv.innerHTML = `<div class="search-panel-empty search-panel-loading" role="status">Searching…</div>`;
+    totalItems = 0;
+    selectedIndex = -1;
+    setExpanded(true);
+  }
 
-    const config = resolveConfig();
-    const seenUrls = new Set<string>();
-    const manifestItems = queryBrowseManifest(query, seenUrls);
-    const pfResponse = pfInitOk
-      ? await queryPagefind(query, seenUrls, signal, serial, config)
-      : { items: [], total: 0, ok: false };
-    if (signal.aborted || serial !== searchSerial) return;
+  function clearResultsPanel(): void {
+    resultsDiv.innerHTML = "";
+    totalItems = 0;
+    selectedIndex = -1;
+    setExpanded(false);
+  }
 
-    const searchItems = [...manifestItems, ...pfResponse.items];
-    if (!manifestOk && !pfResponse.ok && searchItems.length === 0) {
-      showQuickSearchPanel(renderSearchErrorPanel(query), 0);
-      return;
-    }
-
+  function renderSearchItems(
+    query: string,
+    searchItems: HeaderSearchItem[],
+    totalCount: number,
+    config: SearchClientConfig,
+  ): void {
     const groups = groupSearchResults(searchItems, query, config);
-    const totalCount = Math.max(searchItems.length, pfResponse.total);
     const { html, totalRendered } = renderResultsPanel(
       groups,
       classImageMap,
@@ -524,6 +547,98 @@ export function attachQuickSearch({
       config,
     );
     showQuickSearchPanel(html, totalRendered);
+  }
+
+  async function runPagefindFallback(
+    query: string,
+    serial: number,
+    config: SearchClientConfig,
+    manifestPromise: Promise<boolean>,
+    wasManifestRendered: () => boolean,
+    markComplete: () => void,
+  ): Promise<void> {
+    const [{ ok: pfInitOk }, manifestOk] = await Promise.all([
+      fetchPagefind(),
+      manifestPromise,
+    ]);
+    if (signal.aborted || serial !== searchSerial) return;
+
+    const seenUrls = new Set<string>();
+    const manifestItems = queryBrowseManifest(query, seenUrls);
+    const pfResponse = pfInitOk
+      ? await queryPagefind(query, seenUrls, signal, serial, config)
+      : { items: [], total: 0, ok: false };
+    if (signal.aborted || serial !== searchSerial) return;
+
+    markComplete();
+    const searchItems = [...manifestItems, ...pfResponse.items];
+    if (!manifestOk && !pfResponse.ok && searchItems.length === 0) {
+      showQuickSearchPanel(renderSearchErrorPanel(query), 0);
+      return;
+    }
+
+    const totalCount = Math.max(searchItems.length, pfResponse.total);
+    if (
+      wasManifestRendered() &&
+      pfResponse.items.length === 0 &&
+      totalCount <= manifestItems.length
+    ) {
+      return;
+    }
+
+    renderSearchItems(query, searchItems, totalCount, config);
+  }
+
+  function startQuickSearch(query: string, serial: number): void {
+    const config = resolveConfig();
+    let manifestRendered = false;
+    let pagefindFinished = false;
+    let manifestPromise: Promise<boolean>;
+
+    if (browseManifest.length > 0) {
+      const manifestItems = queryBrowseManifest(query, new Set<string>());
+      if (manifestItems.length > 0) {
+        renderSearchItems(query, manifestItems, manifestItems.length, config);
+        manifestRendered = true;
+      } else {
+        showLoadingStatus();
+      }
+      manifestPromise = Promise.resolve(true);
+    } else {
+      showLoadingStatus();
+      manifestPromise = loadBrowseManifest().then((manifestOk) => {
+        if (
+          signal.aborted ||
+          serial !== searchSerial ||
+          pagefindFinished ||
+          !manifestOk
+        ) {
+          return manifestOk;
+        }
+        const manifestItems = queryBrowseManifest(query, new Set<string>());
+        if (manifestItems.length > 0) {
+          renderSearchItems(query, manifestItems, manifestItems.length, config);
+          manifestRendered = true;
+        }
+        return manifestOk;
+      });
+    }
+
+    debounceTimer = setTimeout(() => {
+      debounceTimer = null;
+      if (!signal.aborted && serial === searchSerial) {
+        void runPagefindFallback(
+          query,
+          serial,
+          config,
+          manifestPromise,
+          () => manifestRendered,
+          () => {
+            pagefindFinished = true;
+          },
+        );
+      }
+    }, QUICK_SEARCH_DEBOUNCE_MS);
   }
 
   iconBtn?.addEventListener(
@@ -620,34 +735,16 @@ export function attachQuickSearch({
         if (document.activeElement === input) {
           showEmptyRecentPanel(false);
         } else {
-          resultsDiv.innerHTML = "";
-          totalItems = 0;
-          selectedIndex = -1;
-          setExpanded(false);
+          clearResultsPanel();
         }
         return;
       }
       if (query.length < 2) {
-        resultsDiv.innerHTML = "";
-        totalItems = 0;
-        selectedIndex = -1;
-        setExpanded(false);
+        clearResultsPanel();
         return;
       }
 
-      if (!pagefindReady || browseManifest.length === 0) {
-        resultsDiv.innerHTML = `<div class="search-panel-empty search-panel-loading" role="status">Searching…</div>`;
-        totalItems = 0;
-        selectedIndex = -1;
-        setExpanded(true);
-      }
-
-      debounceTimer = setTimeout(() => {
-        debounceTimer = null;
-        if (!signal.aborted && serial === searchSerial) {
-          void runQuickSearch(query, serial);
-        }
-      }, QUICK_SEARCH_DEBOUNCE_MS);
+      startQuickSearch(query, serial);
     },
     { signal },
   );
