@@ -7,6 +7,7 @@ import sitemap from "@astrojs/sitemap";
 import { vanillaExtractIntegration } from "@spheres-wiki/core/astro/vanillaExtractIntegration.ts";
 import { wikiConfigIntegration } from "@spheres-wiki/core/astro/wikiConfigIntegration.ts";
 import rehypeNormalizeHeadings from "@spheres-wiki/core/lib/rehypeNormalizeHeadings.ts";
+import rehypeNoteCallouts from "@spheres-wiki/core/lib/rehypeNoteCallouts.ts";
 import rehypeSanitizeContent from "@spheres-wiki/core/lib/rehypeSanitizeContent.ts";
 import rehypeScopeSubentryHeadingIds from "@spheres-wiki/core/lib/rehypeScopeSubentryHeadingIds.ts";
 import rehypeTableScroll from "@spheres-wiki/core/lib/rehypeTableScroll.ts";
@@ -91,6 +92,7 @@ export default defineConfig({
       rehypePlugins: [
         rehypeRaw,
         rehypeSanitizeContent,
+        rehypeNoteCallouts,
         [
           rehypeNormalizeHeadings,
           {
