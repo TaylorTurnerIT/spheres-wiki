@@ -245,13 +245,17 @@ function updateSidebarForTab(
   slug: string,
 ): void {
   if (sidebar) {
-    const oldToc = sidebar.querySelector(".article-toc");
-    if (oldToc) oldToc.remove();
-
-    const template = findTocTemplate(container, slug);
-    if (template) {
-      sidebar.prepend(template.content.cloneNode(true));
+    const oldToc = sidebar.querySelector<HTMLElement>(".article-toc");
+    if (oldToc && oldToc.dataset.tocTab === slug) {
       document.dispatchEvent(new CustomEvent("article-toc:reinit"));
+    } else {
+      if (oldToc) oldToc.remove();
+
+      const template = findTocTemplate(container, slug);
+      if (template) {
+        sidebar.prepend(template.content.cloneNode(true));
+        document.dispatchEvent(new CustomEvent("article-toc:reinit"));
+      }
     }
   }
 

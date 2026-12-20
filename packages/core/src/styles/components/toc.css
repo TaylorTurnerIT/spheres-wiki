@@ -76,6 +76,9 @@
     visibility: hidden;
     transition: none;
   }
+  .toc-category.is-active > .toc-sub-list {
+    max-height: none;
+  }
   .article-toc .toc-category:is(.is-active, :focus-within) > .toc-sub-list {
     max-height: none;
     visibility: visible;

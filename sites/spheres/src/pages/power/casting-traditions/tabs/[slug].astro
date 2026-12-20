@@ -126,7 +126,7 @@ const cspContent = buildContentSecurityPolicy([], {
   </head>
   <body>
     <template data-toc-template={slug}>
-      {tocItems.length > 0 && <ArticleTOC items={tocItems} system="power" />}
+      {tocItems.length > 0 && <ArticleTOC items={tocItems} system="power" tabSlug={slug} />}
     </template>
     <template data-mobile-toc-template={slug}>
       {mobileTocItems.map((item) => (

@@ -1,5 +1,5 @@
 import { style } from "@vanilla-extract/css";
-import { componentsLayer } from "./cascadeLayers.css";
+import { componentsLayer } from "./cascadeLayers";
 
 /**
  * Typed Vanilla Extract styles for `TagBadge.astro`.

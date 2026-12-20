@@ -266,7 +266,7 @@ const deferredAnchorsJson =
           {/* TOC templates stay inline for immediate tabs; external deferred tabs ship their TOC inside the lazy fragment. */}
           {!isExternalDefer && (
             <template data-toc-template={tab.slug}>
-               {tocItems.length > 0 && <ArticleTOC items={tocItems} system={tab.system ?? system} />}
+               {tocItems.length > 0 && <ArticleTOC items={tocItems} system={tab.system ?? system} tabSlug={tab.slug} />}
             </template>
           )}
           {!isExternalDefer && hasAnyToc && (
@@ -461,9 +461,9 @@ const deferredAnchorsJson =
     font: inherit;
   }
 
-  /* Sidebar clearance */
+  /* Sidebar clearance: matches single-row desktop .tab-nav height (41px) + 1.5rem bottom margin */
   :global(.article-content:has(.tabbed-content) .article-sidebar) {
-    margin-top: var(--tab-nav-clearance, 50px);
+    margin-top: var(--tab-nav-clearance, 65px);
   }
 
   .tabbed-mobile-toc {

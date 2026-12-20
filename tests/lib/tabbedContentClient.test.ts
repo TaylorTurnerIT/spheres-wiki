@@ -503,4 +503,47 @@ describe("tabbedContentClient (#42)", () => {
       document.removeEventListener("article-toc:reinit", onReinit);
     }
   });
+
+  it("preserves an SSR sidebar ArticleTOC matching the active tab slug and swaps it on tab change", async () => {
+    const sidebar = document.getElementById("article-sidebar");
+    const ssrToc = sidebar?.querySelector<HTMLElement>(".article-toc");
+    if (!ssrToc) throw new Error("Missing sidebar .article-toc fixture");
+    ssrToc.dataset.tocTab = "rules";
+
+    let reinitCount = 0;
+    const onReinit = () => {
+      reinitCount++;
+    };
+    document.addEventListener("article-toc:reinit", onReinit);
+
+    try {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue({
+          ok: true,
+          text: async () => "<div class='loaded-boons'>Boons</div>",
+        }),
+      );
+
+      initializeTabbedContent();
+      await new Promise((resolve) => setTimeout(resolve, 25));
+      await flush();
+
+      expect(document.querySelector("#article-sidebar .article-toc")).toBe(
+        ssrToc,
+      );
+      expect(reinitCount).toBeGreaterThanOrEqual(1);
+
+      document.querySelector<HTMLButtonElement>('[data-tab="boons"]')?.click();
+      await flush();
+
+      const swappedToc = document.querySelector<HTMLElement>(
+        "#article-sidebar .article-toc",
+      );
+      expect(swappedToc).not.toBe(ssrToc);
+      expect(swappedToc?.getAttribute("data-toc")).toBe("boons");
+    } finally {
+      document.removeEventListener("article-toc:reinit", onReinit);
+    }
+  });
 });

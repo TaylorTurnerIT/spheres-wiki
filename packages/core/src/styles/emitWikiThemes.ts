@@ -1,6 +1,6 @@
 import { globalStyle } from "@vanilla-extract/css";
 import type { WikiThemeConfig } from "../contracts/wikiConfig";
-import { tokensLayer } from "./cascadeLayers.css";
+import { tokensLayer } from "./cascadeLayers";
 
 /**
  * Emit `:root` default light palette, `:root[data-theme="..."]` presets,
