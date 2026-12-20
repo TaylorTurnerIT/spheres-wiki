@@ -10,10 +10,8 @@ import { isPrestigeClass } from '@spheres-wiki/pf1e/lib/classProgression';
 import { resolveEntryStore } from '@/spheres/entryStore';
 import type { ArticleEntry, ClassEntry, SphereEntry } from '@/spheres/types';
 import { SYSTEMS } from '@/config/site';
-import { CHANGELOG_ENTRIES } from '@/data/changelog';
 import {
   buildHomeTopics,
-  formatChangelogDate,
   HOME_INDEX_BOX,
   HOME_WIKI_BOX,
 } from '@/spheres/lib/homeDirectory';
@@ -53,10 +51,6 @@ const mainSystems = systemData.filter(({ id }) => id !== 'champions');
 const champions = systemData.find(({ id }) => id === 'champions');
 
 const homeTopics = buildHomeTopics({ articleMap, classMap, bookMetaMap });
-const latestChange = CHANGELOG_ENTRIES[0];
-const wikiSubtitle = latestChange
-  ? `Updated ${formatChangelogDate(latestChange.date)}`
-  : 'Site & community';
 ---
 <WikiPage
   title="Home — Spheres Wiki"
@@ -123,13 +117,13 @@ const wikiSubtitle = latestChange
     ))}
     <div class="home-col-stack">
       {champions && <RefCard system="champions" spheres={[]} classes={champions.classes} bookMetaMap={bookMetaMap} />}
-      <HomeIndexBox box={HOME_INDEX_BOX} subtitle="All systems" />
+      <HomeIndexBox box={HOME_INDEX_BOX} />
     </div>
   </div>
 
   <div class="home-split">
     <HomeTopicDirectory topics={homeTopics} />
-    <HomeIndexBox box={HOME_WIKI_BOX} subtitle={wikiSubtitle} />
+    <HomeIndexBox box={HOME_WIKI_BOX} />
   </div>
 
   <StoreBar latestBooks={latestBooks} coreBooks={coreBooks} title="Shop the Spheres" />

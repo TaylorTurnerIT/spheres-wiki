@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   buildHomeTopics,
-  formatChangelogDate,
   HOME_ALL_PAGES_HREF,
   HOME_INDEX_BOX,
   HOME_WIKI_BOX,
@@ -91,13 +90,6 @@ describe("buildHomeTopics", () => {
 
   it("returns no topics when there are no live articles", () => {
     expect(buildHomeTopics(maps([]))).toEqual([]);
-  });
-});
-
-describe("formatChangelogDate", () => {
-  it("formats changelog dates in UTC without day shift", () => {
-    expect(formatChangelogDate("2026-12-06")).toBe("6 December 2026");
-    expect(formatChangelogDate("2026-01-01")).toBe("1 January 2026");
   });
 });
 
