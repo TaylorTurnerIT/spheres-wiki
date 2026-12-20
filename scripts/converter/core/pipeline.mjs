@@ -17,6 +17,7 @@ import {
   analyzeTokenDiff,
   tokenizeRules,
 } from "../../lib/entry-validation-diff.mjs";
+import { SOURCE_ARTIFACT_RULES } from "../sources/normalizedDoc.mjs";
 import { isKnownCitationToken } from "./lexicon.mjs";
 import { expandPipeSuperHeadersForDiff, normalizeQuotes } from "./markup.mjs";
 
@@ -159,19 +160,23 @@ function validateFrontmatter(item, errors) {
 }
 
 /** Return list of body artifact rule names violated in `body`. */
-export function findBodyArtifacts(body) {
-  return BODY_ARTIFACT_RULES.filter((rule) => rule.re.test(body)).map(
-    (rule) => rule.name,
-  );
+export function findBodyArtifacts(
+  body,
+  { includeSourceArtifacts = false } = {},
+) {
+  const rules = includeSourceArtifacts
+    ? [...BODY_ARTIFACT_RULES, ...SOURCE_ARTIFACT_RULES]
+    : BODY_ARTIFACT_RULES;
+  return rules.filter((rule) => rule.re.test(body)).map((rule) => rule.name);
 }
 
-function validateBody(item, errors) {
+function validateBody(item, errors, options = {}) {
   const { relPath, body, allowEmptyBody } = item;
   if (!allowEmptyBody && !body?.trim()) {
     errors.push(`[${relPath}] Converted body is empty`);
     return [];
   }
-  const artifacts = findBodyArtifacts(body ?? "");
+  const artifacts = findBodyArtifacts(body ?? "", options);
   for (const name of artifacts) {
     errors.push(`[${relPath}] Body artifact rule failed: ${name}`);
   }
@@ -270,11 +275,17 @@ function persistFiles(renderedItems, outDir) {
 /**
  * Run two-phase validate-before-write conversion pipeline.
  * @param {Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock?: string, allowEmptyBody?: boolean }>} items
- * @param {{ write?: boolean, contentDir?: string | null, minRecall?: number, quarantined?: unknown[] }} [options]
+ * @param {{ write?: boolean, contentDir?: string | null, minRecall?: number, quarantined?: unknown[], includeSourceArtifacts?: boolean }} [options]
  */
 export function runConversionPipeline(
   items,
-  { write = false, contentDir = null, minRecall = 0.95, quarantined = [] } = {},
+  {
+    write = false,
+    contentDir = null,
+    minRecall = 0.95,
+    quarantined = [],
+    includeSourceArtifacts = false,
+  } = {},
 ) {
   const errors = [];
   const warnings = [];
@@ -285,7 +296,7 @@ export function runConversionPipeline(
 
   for (const item of items) {
     validateFrontmatter(item, errors);
-    const artifacts = validateBody(item, errors);
+    const artifacts = validateBody(item, errors, { includeSourceArtifacts });
     const diff = checkTokenConservation(item, minRecall, warnings);
     const content = renderMarkdownDocument(item.frontmatter, item.body ?? "");
     renderedItems.push({ ...item, content, artifacts, diff });
