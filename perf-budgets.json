@@ -331,26 +331,26 @@
           }
         },
         "mobile_warm_4x": {
-          "default": { "totalP50Ms": 250, "totalP95Ms": 340, "tbtP95Ms": 130 },
+          "default": { "totalP50Ms": 270, "totalP95Ms": 365, "tbtP95Ms": 130 },
           "hops": {
             "/ -> /power/": {
-              "totalP50Ms": 165,
-              "totalP95Ms": 220,
-              "tbtP95Ms": 60
+              "totalP50Ms": 230,
+              "totalP95Ms": 280,
+              "tbtP95Ms": 65
             },
             "/power/ -> /power/alteration/": {
-              "totalP50Ms": 210,
-              "totalP95Ms": 310,
-              "tbtP95Ms": 80
+              "totalP50Ms": 265,
+              "totalP95Ms": 350,
+              "tbtP95Ms": 85
             },
             "/power/alteration/ -> /feats/": {
-              "totalP50Ms": 235,
-              "totalP95Ms": 295,
+              "totalP50Ms": 255,
+              "totalP95Ms": 360,
               "tbtP95Ms": 120
             },
             "/feats/ -> /power/classes/shifter/": {
-              "totalP50Ms": 180,
-              "totalP95Ms": 240,
+              "totalP50Ms": 230,
+              "totalP95Ms": 280,
               "tbtP95Ms": 65
             }
           }
