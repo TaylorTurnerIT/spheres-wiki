@@ -21,9 +21,11 @@ describe("ArticleTOC rename", () => {
     expect(content).not.toContain("local-toc");
   });
 
-  it("articleTocClient.ts exposes reinitArticleToc", () => {
+  it("articleTocClient.ts uses ARTICLE_TOC_REINIT_EVENT without window.reinitArticleToc", () => {
     const content = read("packages/core/src/lib/articleTocClient.ts");
-    expect(content).toContain("reinitArticleToc");
+    expect(content).toContain("ARTICLE_TOC_REINIT_EVENT");
+    expect(content).not.toContain("window as any");
+    expect(content).not.toContain("reinitArticleToc");
     expect(content).not.toContain("reinitLocalToc");
   });
 

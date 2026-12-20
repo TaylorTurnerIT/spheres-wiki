@@ -52,7 +52,7 @@ This site writes small values to your browser's local and session storage to rem
       <td><code>sw_ui</code></td>
       <td>First-party cookie (<code>.spheres.wiki</code>)</td>
       <td>Optional cross-subdomain UI sync for color theme, reading text scale, and sphere card density when customized</td>
-      <td>Up to 1 year (reset via Restore Defaults, theme reset, or browser site data clear)</td>
+      <td>Up to 1 year (expired immediately with <code>Max-Age=0</code> when theme, scale, and card view all match defaults; reset via Restore Defaults, theme reset, or browser site data clear)</td>
     </tr>
     <tr>
       <td><code>pref:sphere-card-view</code></td>

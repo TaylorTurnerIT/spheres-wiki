@@ -110,9 +110,45 @@ export function formatSharedUiCookie(
   return `${SHARED_UI_COOKIE_NAME}=${encoded}; Path=/${domainPart}; Max-Age=${maxAgeSeconds}; SameSite=Lax${securePart}`;
 }
 
+/** @public Format an expiring Set-Cookie string that deletes the shared UI cookie. */
+export function formatExpiredSharedUiCookie(domain: string | null): string {
+  const domainPart = domain ? `; Domain=${domain}` : "";
+  const securePart = domain ? "; Secure" : "";
+  return `${SHARED_UI_COOKIE_NAME}=; Path=/${domainPart}; Max-Age=0; SameSite=Lax${securePart}`;
+}
+
+function hasRawSharedUiCookie(cookieString: string | undefined): boolean {
+  if (!cookieString) return false;
+  return cookieString
+    .split(";")
+    .some((part) => part.trim().startsWith(`${SHARED_UI_COOKIE_NAME}=`));
+}
+
+function mergeSharedUiPayload(
+  existing: SharedUiCookiePayload,
+  patch: Partial<SharedUiCookiePayload>,
+): SharedUiCookiePayload {
+  const merged: SharedUiCookiePayload = { ...existing };
+  if (patch.scale !== undefined) {
+    if (patch.scale === DEFAULT_CONTENT_SCALE) delete merged.scale;
+    else merged.scale = patch.scale;
+  }
+  if (patch.cardView !== undefined) {
+    if (patch.cardView === DEFAULT_CARD_VIEW) delete merged.cardView;
+    else merged.cardView = patch.cardView;
+  }
+  if (patch.theme !== undefined) {
+    const cleanTheme = patch.theme.trim();
+    if (!cleanTheme || cleanTheme === "system") delete merged.theme;
+    else merged.theme = cleanTheme;
+  }
+  return merged;
+}
+
 /**
  * Merge a partial UI preference update into the shared first-party cookie when
- * running on a host matching `rootDomain`. No-op on localhost or when unset.
+ * running on a host matching `rootDomain`. Expires the cookie with `Max-Age=0`
+ * when no non-default fields remain. No-op on localhost or when unset.
  */
 export function syncSharedUiCookie(
   patch: Partial<SharedUiCookiePayload>,
@@ -121,14 +157,20 @@ export function syncSharedUiCookie(
   if (typeof document === "undefined") return;
   const domain = resolveSharedCookieDomain(undefined, rootDomain);
   if (!domain) return;
-  const merged: SharedUiCookiePayload = {
-    ...readSharedUiCookie(document.cookie),
-    ...patch,
-  };
-  if (patch.scale === DEFAULT_CONTENT_SCALE) delete merged.scale;
-  if (patch.cardView === DEFAULT_CARD_VIEW) delete merged.cardView;
-  if (patch.theme === "system" || patch.theme === "") delete merged.theme;
-  document.cookie = formatSharedUiCookie(merged, domain);
+  const rawCookie = document.cookie;
+  const hadCookie = hasRawSharedUiCookie(rawCookie);
+  const merged = mergeSharedUiPayload(readSharedUiCookie(rawCookie), patch);
+  let nextCookie: string | null = null;
+  if (Object.keys(merged).length === 0) {
+    if (hadCookie) {
+      nextCookie = formatExpiredSharedUiCookie(domain);
+    }
+  } else {
+    nextCookie = formatSharedUiCookie(merged, domain);
+  }
+  if (nextCookie !== null) {
+    document.cookie = nextCookie;
+  }
 }
 
 /** Compact filter token for serialized payloads (omits `"core"` / empty). */
@@ -139,6 +181,17 @@ export function compactProvenance(
   return !trimmed || trimmed === "core" ? undefined : trimmed;
 }
 
+function resolveReadableStorage(
+  storage?: ReadableStorage | null,
+): ReadableStorage | null {
+  if (storage !== undefined) return storage;
+  try {
+    return typeof localStorage !== "undefined" ? localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
 function readStoredUiPref<T>(
   key: string,
   normalize: (raw: unknown) => T,
@@ -147,14 +200,7 @@ function readStoredUiPref<T>(
   storage?: ReadableStorage | null,
   cookieString?: string,
 ): T {
-  let store = storage;
-  if (store === undefined) {
-    try {
-      store = typeof localStorage !== "undefined" ? localStorage : null;
-    } catch {
-      store = null;
-    }
-  }
+  const store = resolveReadableStorage(storage);
   if (store) {
     try {
       const stored = store.getItem(key);
@@ -165,6 +211,29 @@ function readStoredUiPref<T>(
   }
   const fromCookie = readSharedUiCookie(cookieString);
   return fallbackFromCookie(fromCookie) ?? defaultValue;
+}
+
+/**
+ * @public Read a saved theme preference from storage (treating empty or
+ * whitespace-only values as unset) with shared-cookie fallback.
+ */
+export function readStoredTheme(
+  storageKey: string,
+  storage?: ReadableStorage | null,
+  cookieString?: string,
+): string | null {
+  const store = resolveReadableStorage(storage);
+  if (store) {
+    try {
+      const stored = store.getItem(storageKey);
+      const trimmed = typeof stored === "string" ? stored.trim() : "";
+      if (trimmed) return trimmed;
+    } catch {
+      // Storage unavailable
+    }
+  }
+  const fromCookie = readSharedUiCookie(cookieString).theme;
+  return fromCookie ? fromCookie.trim() || null : null;
 }
 
 /** Read content scale from storage with optional shared-cookie fallback. */

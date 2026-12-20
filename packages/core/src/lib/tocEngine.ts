@@ -201,41 +201,61 @@ export function createTocEngine(opts: TocEngineOptions): TocEngine | null {
     ...nav.querySelectorAll<HTMLAnchorElement>("[data-toc-item]"),
   ];
   const allSubItems = headings.flatMap((h) => h.subItems);
-  let hasApplied = false;
-  let prevActive: HTMLElement | null = null;
-  let prevActiveSub: HTMLAnchorElement | null = null;
+  let lastActive: HTMLElement | null = null;
+  let lastActiveSub: HTMLAnchorElement | null = null;
+  let hasRendered = false;
 
-  function recalc(force = false) {
+  function syncSubLinks(
+    activeSub: HTMLAnchorElement | null,
+    fullScan: boolean,
+  ) {
+    if (fullScan) {
+      for (const link of allSubLinks) {
+        link.classList.toggle("is-current", link === activeSub);
+      }
+      return;
+    }
+    if (lastActiveSub) lastActiveSub.classList.remove("is-current");
+    if (activeSub) activeSub.classList.add("is-current");
+  }
+
+  function runRecalc(force = false) {
     if (isNavHidden(nav)) return;
     const vh = window.innerHeight;
     const active = findCurrentSection(headings, vh * 0.25);
     const activeSub = findCurrentSubLink(allSubItems, vh * 0.15);
-    if (
-      !force &&
-      hasApplied &&
-      active === prevActive &&
-      activeSub === prevActiveSub
-    ) {
-      return;
+
+    const activeChanged = !hasRendered || active !== lastActive;
+    const subChanged = !hasRendered || activeSub !== lastActiveSub;
+
+    if (!force && !activeChanged && !subChanged) return;
+
+    if (force || activeChanged) {
+      applyActive(categories, active);
     }
-    hasApplied = true;
-    prevActive = active;
-    prevActiveSub = activeSub;
-    applyActive(categories, active);
-    for (const link of allSubLinks)
-      link.classList.toggle("is-current", link === activeSub);
+    if (force || subChanged) {
+      syncSubLinks(activeSub, !hasRendered);
+    }
+
+    lastActive = active;
+    lastActiveSub = activeSub;
+    hasRendered = true;
     onChange?.(active, activeSub);
   }
 
   let rafPending = false;
   let rafId: number | null = null;
+  let pendingForce = false;
   const scheduleRecalc = (force = false) => {
+    if (force) pendingForce = true;
     if (rafPending) return;
     rafPending = true;
     rafId = requestAnimationFrame(() => {
+      const shouldForce = pendingForce;
+      pendingForce = false;
       rafPending = false;
       rafId = null;
-      recalc(force);
+      runRecalc(shouldForce);
     });
   };
   const scrollHandler = () => scheduleRecalc(false);
@@ -243,7 +263,7 @@ export function createTocEngine(opts: TocEngineOptions): TocEngine | null {
 
   const observer = new IntersectionObserver(
     () => {
-      if (hasApplied) scheduleRecalc(false);
+      if (hasRendered) scheduleRecalc(false);
     },
     {
       rootMargin: "-5% 0px -5% 0px",
@@ -257,12 +277,12 @@ export function createTocEngine(opts: TocEngineOptions): TocEngine | null {
   if (deferInitial && typeof requestAnimationFrame === "function") {
     scheduleRecalc(true);
   } else {
-    recalc(true);
+    runRecalc(true);
   }
 
   return {
     recalc(force = true) {
-      recalc(force);
+      runRecalc(force);
     },
     stop() {
       observer.disconnect();

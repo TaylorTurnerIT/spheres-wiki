@@ -6,21 +6,21 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import {
-  buildAuditAccents,
-  buildEvaluationContext,
-  evaluateCandidate,
-  parseThemePalettes,
-  sweepAccentPareto,
-} from "@spheres-wiki/core/theme/colorPareto.ts";
+import { buildAuditAccents } from "@spheres-wiki/core/theme/colorPareto.ts";
 import {
   auditThemePalette,
   formatThemeCss,
-  renderThemePreviewHtml,
   synthesizeTheme,
 } from "@spheres-wiki/core/theme/themeSynth.ts";
 import { THEMES } from "../sites/spheres/src/config/themes.ts";
 import { wikiThemeConfig } from "../sites/spheres/src/config/wiki.theme.config.ts";
+import {
+  buildEvaluationContext,
+  evaluateCandidate,
+  parseThemePalettes,
+  sweepAccentPareto,
+} from "./lib/color-pareto-cli.mjs";
+import { renderThemePreviewHtml } from "./lib/theme-preview-html.mjs";
 
 const SYSTEM_ACCENT_KEYS = wikiThemeConfig.systemAccents.map((a) => a.cssKey);
 const AUDIT_ACCENTS = buildAuditAccents(SYSTEM_ACCENT_KEYS);
@@ -70,6 +70,21 @@ Examples:
   bun run palette presets --html /tmp/spheres-theme-presets.html
 `;
 
+const PACKAGE_STYLE_PREFIXES = [
+  ["@spheres-wiki/core/", "packages/core/src"],
+  ["@spheres-wiki/pf1e/", "packages/pf1e/src"],
+  ["@spheres-wiki/spheres/", "packages/spheres/src"],
+];
+
+function resolveStyleImport(spec, indexDir) {
+  for (const [prefix, baseDir] of PACKAGE_STYLE_PREFIXES) {
+    if (spec.startsWith(prefix)) {
+      return path.resolve(REPO_ROOT, baseDir, spec.slice(prefix.length));
+    }
+  }
+  return path.resolve(indexDir, spec);
+}
+
 function loadGlobalCss() {
   const themeBlocks = THEMES.map((theme) => {
     const body = Object.entries(theme.tokens)
@@ -82,15 +97,7 @@ function loadGlobalCss() {
   const indexSrc = readFileSync(STYLES_INDEX_PATH, "utf8");
   const chunks = [...themeBlocks];
   for (const match of indexSrc.matchAll(/@import\s+["']([^"']+)["']\s*;/g)) {
-    const spec = match[1];
-    const target = spec.startsWith("@spheres-wiki/core/")
-      ? path.resolve(
-          REPO_ROOT,
-          "packages/core/src",
-          spec.slice("@spheres-wiki/core/".length),
-        )
-      : path.resolve(indexDir, spec);
-    chunks.push(readFileSync(target, "utf8"));
+    chunks.push(readFileSync(resolveStyleImport(match[1], indexDir), "utf8"));
   }
   return chunks.join("\n");
 }

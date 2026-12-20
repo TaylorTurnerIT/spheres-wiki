@@ -156,6 +156,18 @@ export default defineConfig({
       // View Transitions (#273). Non-JS assets keep Vite's 4 KiB inline default.
       assetsInlineLimit: (filePath) =>
         /\.(?:m?js)$/.test(filePath) ? false : undefined,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: "core-runtime",
+                test: /packages\/core\/src\/(?:lib\/pageLifecycle|contracts\/entryPolicy)\.ts$/,
+              },
+            ],
+          },
+        },
+      },
     },
     css: {
       transformer: "lightningcss",

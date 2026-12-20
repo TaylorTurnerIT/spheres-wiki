@@ -3,7 +3,6 @@ import { parseHex, wcagContrast } from "@spheres-wiki/core/lib/colorMath";
 import {
   DEFAULT_TIER_MIXES,
   deriveTagTiers,
-  parseThemePalettes,
   worstPillContrast,
 } from "@spheres-wiki/core/theme/colorPareto";
 import { auditThemePalette } from "@spheres-wiki/core/theme/themeSynth";
@@ -16,6 +15,7 @@ import {
   THEMES,
 } from "@/config/themes";
 import { wikiThemeConfig } from "@/config/wiki.theme.config";
+import { parseThemePalettes } from "../../scripts/lib/color-pareto-cli.mjs";
 import { readLayeredCss } from "./readLayeredCss";
 
 const readSrc = (relPath: string) =>

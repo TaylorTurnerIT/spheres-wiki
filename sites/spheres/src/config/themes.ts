@@ -4,6 +4,10 @@
 
 import type { WikiThemeRecipe } from "@spheres-wiki/core/contracts/wikiConfig";
 import type { ThemePolarity } from "@spheres-wiki/core/theme/themeSynth";
+import {
+  STRUCTURAL_BASE_TOKEN_KEYS,
+  STRUCTURAL_TAIL_TOKEN_KEYS,
+} from "@spheres-wiki/core/theme/themeTokens";
 
 export const THEME_STORAGE_KEY = "spheres-wiki-theme";
 export const CUSTOM_THEME_STORAGE_KEY = "spheres-wiki-custom-theme";
@@ -11,20 +15,12 @@ export const DEFAULT_LIGHT_THEME = "light";
 export const DEFAULT_DARK_THEME = "dark-night";
 
 export const THEME_TOKEN_KEYS = [
-  "--clr-bg",
-  "--clr-surface",
-  "--clr-border",
-  "--clr-control-border",
-  "--clr-text",
-  "--clr-muted",
-  "--clr-brand",
+  ...STRUCTURAL_BASE_TOKEN_KEYS,
   "--clr-power",
   "--clr-might",
   "--clr-guile",
   "--clr-champ",
-  "--clr-active",
-  "--clr-cta",
-  "--clr-tag-rules",
+  ...STRUCTURAL_TAIL_TOKEN_KEYS,
 ] as const;
 
 type ThemeTokenKey = (typeof THEME_TOKEN_KEYS)[number];

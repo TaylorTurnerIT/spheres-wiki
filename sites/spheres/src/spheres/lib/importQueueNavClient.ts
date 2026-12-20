@@ -185,7 +185,9 @@ async function syncImportQueueNav(): Promise<void> {
   navGeneration += 1;
   const gen = navGeneration;
 
-  const enabled = readPreferences().showUnverifiedImports;
+  const enabled = readPreferences(undefined, {
+    includeUiCookie: false,
+  }).showUnverifiedImports;
   syncUnverifiedImportsAttribute(enabled);
 
   const navLink = document.querySelector<HTMLAnchorElement>(
@@ -210,7 +212,11 @@ async function syncImportQueueNav(): Promise<void> {
   if (!manifestUrl) return;
 
   const manifest = await fetchManifestCached(manifestUrl);
-  if (gen !== navGeneration || !readPreferences().showUnverifiedImports) {
+  if (
+    gen !== navGeneration ||
+    !readPreferences(undefined, { includeUiCookie: false })
+      .showUnverifiedImports
+  ) {
     return;
   }
 

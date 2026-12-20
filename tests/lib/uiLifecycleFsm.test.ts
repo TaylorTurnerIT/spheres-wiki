@@ -15,6 +15,11 @@ import {
   teardownTabbedContent,
 } from "@spheres-wiki/core/lib/tabbedContentClient";
 import { revealActiveTab } from "@spheres-wiki/core/lib/tabNavClient";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { initSpheresClientEntryPolicy } from "../../sites/spheres/src/spheres/clientEntryPolicy";
+import { SPHERES_EARLY_BOOT_SCRIPT } from "../../sites/spheres/src/spheres/earlyBoot";
+import { buildDefaultPreferences } from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { applyDomPreferenceFilters } from "../../sites/spheres/src/spheres/lib/preferencesDomClient";
 import {
   COLLAPSIBLE_FSM,
   DEFERRED_TAB_FSM,
@@ -25,12 +30,7 @@ import {
   findTabNavAriaViolations,
   VIEW_TRANSITION_FSM,
   verifyFsmCompleteness,
-} from "@spheres-wiki/core/lib/uiLifecycleInvariants";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { initSpheresClientEntryPolicy } from "../../sites/spheres/src/spheres/clientEntryPolicy";
-import { SPHERES_EARLY_BOOT_SCRIPT } from "../../sites/spheres/src/spheres/earlyBoot";
-import { buildDefaultPreferences } from "../../sites/spheres/src/spheres/lib/contentPreferences";
-import { applyDomPreferenceFilters } from "../../sites/spheres/src/spheres/lib/preferencesDomClient";
+} from "./helpers/uiLifecycleInvariants";
 
 const flush = async () => {
   for (let i = 0; i < 12; i++) await Promise.resolve();

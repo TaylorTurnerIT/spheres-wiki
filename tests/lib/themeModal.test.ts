@@ -72,6 +72,7 @@ describe("header theme modal", () => {
     cleanup();
     window.matchMedia = originalMatchMedia;
     localStorage.clear();
+    document.cookie = "sw_ui=; Path=/; Max-Age=0";
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.removeAttribute("data-polarity");
     document.documentElement.removeAttribute("style");
@@ -203,6 +204,17 @@ describe("header theme modal", () => {
     prefersDark = false;
     for (const listener of schemeListeners) listener();
     expect(document.documentElement.dataset.theme).toBe("light-sage");
+  });
+
+  it("preserves a shared sw_ui cookie theme on initThemeModal instead of overwriting with system", () => {
+    const payload = encodeURIComponent(JSON.stringify({ theme: "dark-aon" }));
+    document.cookie = `sw_ui=${payload}; Path=/`;
+    cleanup();
+    cleanup = initThemeModal();
+    expect(document.documentElement.dataset.theme).toBe("dark-aon");
+    expect(document.documentElement.dataset.polarity).toBe("dark");
+    button().click();
+    expect(card("dark-aon").getAttribute("aria-pressed")).toBe("true");
   });
 });
 

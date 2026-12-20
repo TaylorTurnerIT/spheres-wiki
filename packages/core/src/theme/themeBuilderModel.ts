@@ -14,19 +14,24 @@ import {
   auditThemePalette,
   formatThemeCss,
   harmonizeAccents,
+  NEUTRAL_AUDIT_FLOORS,
   synthesizeTheme,
   type ThemeAuditReport,
   type ThemePolarity,
   type ThemeSpec,
 } from "./themeSynth";
+import {
+  clampChroma,
+  clampContrast,
+  clampLightness,
+  type ValidatedRoleHueOverrides,
+  type ValidatedThemeSpec,
+  wrapValidatedHue,
+} from "./themeTokens";
 
 export const DEFAULT_THEME_NAME = "My Custom Theme";
 const DEFAULT_CONTRAST = 4.5;
 const MAX_SURFACE_TINT = 0.04;
-// Neutral-text floors, matching auditThemePalette() in themeSynth.
-const TEXT_MIN_WCAG = 10;
-const TEXT_MIN_APCA = 85;
-const MUTED_MIN_WCAG = 5;
 
 export const CANVAS_DEPTH: Record<
   ThemePolarity,
@@ -46,6 +51,8 @@ export interface BuilderDraft {
   name: string;
   spec: BuilderSpec;
   tokens: ThemeTokenRecord;
+  /** Cached audit report produced by synthesizeDraft(); cleared on manual edits. */
+  audit?: ThemeAuditReport;
 }
 
 /** The hand-editable tokens. --clr-active and --clr-cta follow brand and champ. */
@@ -148,7 +155,7 @@ export function setDraftToken(
   const tokens = { ...draft.tokens, [key]: hex };
   const linked = LINKED_TOKENS[key];
   if (linked) tokens[linked] = hex;
-  return { ...draft, tokens };
+  return { name: draft.name, spec: draft.spec, tokens };
 }
 
 const SITE_ACCENT_CONFIG = {
@@ -158,12 +165,12 @@ const SITE_ACCENT_CONFIG = {
 };
 
 export function synthesizeDraft(draft: BuilderDraft): BuilderDraft {
-  const { tokens } = synthesizeTheme(
+  const { tokens, audit } = synthesizeTheme(
     draft.spec,
     DEFAULT_TIER_MIXES,
     SITE_ACCENT_CONFIG,
   );
-  return { ...draft, tokens: { ...tokens } };
+  return { ...draft, tokens: { ...tokens }, audit };
 }
 
 /** Re-solve the accents while keeping the current neutrals. */
@@ -175,7 +182,8 @@ export function harmonizeDraft(draft: BuilderDraft): BuilderDraft {
     SITE_ACCENT_CONFIG,
   );
   return {
-    ...draft,
+    name: draft.name,
+    spec: draft.spec,
     tokens: { ...harmonized },
   };
 }
@@ -195,13 +203,39 @@ export function flipDraftPolarity(
   });
 }
 
+function toValidatedSpec(spec: BuilderSpec): ValidatedThemeSpec {
+  const validated: ValidatedThemeSpec = {
+    polarity: spec.polarity,
+    surfaceHue: wrapValidatedHue(spec.surfaceHue),
+    brandHue: wrapValidatedHue(spec.brandHue),
+    surfaceChroma: clampChroma(spec.surfaceChroma),
+    bgLightness: clampLightness(spec.bgLightness),
+    minContrast: clampContrast(spec.minContrast),
+  };
+  if (spec.roleHueOverrides) {
+    const overrides: ValidatedRoleHueOverrides = {};
+    for (const [role, rule] of Object.entries(spec.roleHueOverrides)) {
+      if (!rule) continue;
+      overrides[role] = {
+        min: wrapValidatedHue(rule.min),
+        max: wrapValidatedHue(rule.max),
+        target: wrapValidatedHue(rule.target),
+      };
+    }
+    if (Object.keys(overrides).length > 0) {
+      validated.roleHueOverrides = overrides;
+    }
+  }
+  return validated;
+}
+
 export function draftToRecord(draft: BuilderDraft): CustomThemeRecord {
   return {
     version: 1,
     name: draft.name.trim() || DEFAULT_THEME_NAME,
     polarity: draft.spec.polarity,
     tokens: draft.tokens,
-    spec: draft.spec,
+    spec: toValidatedSpec(draft.spec),
   };
 }
 
@@ -254,9 +288,9 @@ function textMiss({
   textMinWcag,
   textMinApca,
 }: ThemeAuditReport["neutrals"]): string {
-  return textMinWcag < TEXT_MIN_WCAG
-    ? `text ${textMinWcag.toFixed(2)} < ${TEXT_MIN_WCAG}`
-    : `text APCA ${textMinApca.toFixed(1)} < ${TEXT_MIN_APCA}`;
+  return textMinWcag < NEUTRAL_AUDIT_FLOORS.textMinWcag
+    ? `text ${textMinWcag.toFixed(2)} < ${NEUTRAL_AUDIT_FLOORS.textMinWcag}`
+    : `text APCA ${textMinApca.toFixed(1)} < ${NEUTRAL_AUDIT_FLOORS.textMinApca}`;
 }
 
 /** Each failing check with its measured value and the threshold it misses. */
@@ -270,7 +304,10 @@ function checkMisses(report: ThemeAuditReport): string[] {
     );
   if (wcagSummary.failing.includes("text")) misses.push(textMiss(neutrals));
   if (wcagSummary.failing.includes("muted")) {
-    const floor = Math.max(MUTED_MIN_WCAG, minContrastTarget);
+    const floor = Math.max(
+      NEUTRAL_AUDIT_FLOORS.mutedMinWcag,
+      minContrastTarget,
+    );
     misses.push(
       `muted ${neutrals.mutedMinWcag.toFixed(2)} < ${floor.toFixed(1)}`,
     );

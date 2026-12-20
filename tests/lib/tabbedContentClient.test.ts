@@ -546,4 +546,146 @@ describe("tabbedContentClient (#42)", () => {
       document.removeEventListener("article-toc:reinit", onReinit);
     }
   });
+
+  it("blocks cross-origin tab fragment URLs, strips scripts, rebinds deferred filters, and manages aria-busy/focus/events", async () => {
+    const crossOriginPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="boons"]',
+    );
+    const boonsTpl = crossOriginPanel?.querySelector<HTMLTemplateElement>(
+      "template[data-tab-content-src]",
+    );
+    if (boonsTpl) {
+      boonsTpl.dataset.tabContentSrc = "https://evil.example/payload.html";
+    }
+
+    const drawbacksFetch = deferred<{
+      ok: boolean;
+      text: () => Promise<string>;
+    }>();
+    const fetchMock = vi.fn().mockImplementation((src: string) => {
+      if (src.includes("/tabs/drawbacks/")) return drawbacksFetch.promise;
+      return Promise.resolve({ ok: true, text: async () => "" });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const activated: Array<{ slug: string; hydrated: boolean }> = [];
+    const onActivated = (e: Event) => {
+      const detail = (e as CustomEvent<{ slug: string; hydrated: boolean }>)
+        .detail;
+      activated.push({ slug: detail.slug, hydrated: detail.hydrated });
+    };
+    document.addEventListener("tab:activated", onActivated);
+
+    try {
+      initializeTabbedContent();
+      await new Promise((resolve) => setTimeout(resolve, 25));
+      await flush();
+
+      // 1. Cross-origin tab fetch is blocked without calling fetch, shows error banner, and focuses Retry.
+      const boonsTab =
+        document.querySelector<HTMLButtonElement>('[data-tab="boons"]');
+      boonsTab?.click();
+      await flush();
+      expect(fetchMock).not.toHaveBeenCalled();
+      const retryBtn =
+        crossOriginPanel?.querySelector<HTMLButtonElement>("[data-tab-retry]");
+      expect(retryBtn).not.toBeNull();
+      expect(document.activeElement).toBe(retryBtn);
+      expect(crossOriginPanel?.hasAttribute("aria-busy")).toBe(false);
+
+      // 2. Deferred tab sets aria-busy during fetch, strips <script>, and rebinds [data-sphere-feat-filter].
+      const drawbacksTab = document.querySelector<HTMLButtonElement>(
+        '[data-tab="drawbacks"]',
+      );
+      const drawbacksPanel = document.querySelector<HTMLElement>(
+        '[data-tab-panel="drawbacks"]',
+      );
+      drawbacksTab?.click();
+      await flush();
+      expect(drawbacksPanel?.getAttribute("aria-busy")).toBe("true");
+
+      drawbacksFetch.resolve({
+        ok: true,
+        text: async () =>
+          "<div data-tab-fragment>" +
+          "<script>window.__tabScriptRan = true;</script>" +
+          '<select data-sphere-feat-filter><option value="all">All</option><option value="alt">Alt</option></select>' +
+          '<div class="entry-card-scope" data-filter-key="alt">Alt Card</div>' +
+          '<div class="entry-card-scope" data-filter-key="war">War Card</div>' +
+          "</div>",
+      });
+      await flush();
+
+      expect(drawbacksPanel?.hasAttribute("aria-busy")).toBe(false);
+      expect(drawbacksPanel?.querySelector("script")).toBeNull();
+      expect(
+        (window as unknown as { __tabScriptRan?: boolean }).__tabScriptRan,
+      ).toBeUndefined();
+
+      const select = drawbacksPanel?.querySelector<HTMLSelectElement>(
+        "[data-sphere-feat-filter]",
+      );
+      expect(select).not.toBeNull();
+      if (select) {
+        select.value = "alt";
+        select.dispatchEvent(new Event("change"));
+      }
+      const warCard = drawbacksPanel?.querySelector<HTMLElement>(
+        '[data-filter-key="war"]',
+      );
+      const altCard = drawbacksPanel?.querySelector<HTMLElement>(
+        '[data-filter-key="alt"]',
+      );
+      expect(warCard?.hidden).toBe(true);
+      expect(altCard?.hidden).toBe(false);
+
+      expect(activated.some((a) => a.slug === "drawbacks" && a.hydrated)).toBe(
+        true,
+      );
+    } finally {
+      document.removeEventListener("tab:activated", onActivated);
+      errorSpy.mockRestore();
+    }
+  });
+
+  it("does not scroll to a stale initial hash when retrying a failed manual tab click", async () => {
+    const rulesPanel = document.querySelector<HTMLElement>(
+      '[data-tab-panel="rules"]',
+    );
+    const staleAnchor = document.createElement("h2");
+    staleAnchor.id = "stale-heading";
+    const scrollSpy = vi.fn();
+    staleAnchor.scrollIntoView = scrollSpy;
+    rulesPanel?.appendChild(staleAnchor);
+
+    history.replaceState({}, "", "/power/casting-traditions/#stale-heading");
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500, text: async () => "" })
+      .mockResolvedValueOnce({
+        ok: true,
+        text: async () => "<div data-tab-fragment><p>Loaded</p></div>",
+      });
+    vi.stubGlobal("fetch", fetchMock);
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    try {
+      initializeTabbedContent();
+      await new Promise((resolve) => setTimeout(resolve, 25));
+      await flush();
+      scrollSpy.mockClear();
+
+      document
+        .querySelector<HTMLButtonElement>('[data-tab="drawbacks"]')
+        ?.click();
+      await flush();
+      document.querySelector<HTMLButtonElement>("[data-tab-retry]")?.click();
+      await flush();
+
+      expect(scrollSpy).not.toHaveBeenCalled();
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
 });

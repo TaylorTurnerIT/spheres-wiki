@@ -250,9 +250,10 @@ describe("globalTooltipClient", () => {
     expect(isOpen()).toBe(false);
   });
 
-  it("keeps standalone .info-tooltip dismissed after focusout and refocus while hovered, and leaves .pref-segmented untouched", () => {
+  it("keeps standalone .info-tooltip dismissed after focusout and refocus while hovered, and dismisses .pref-segmented on its container", () => {
     const info = byId("standalone-info");
     const prefInfo = byId("pref-info");
+    const prefSegmented = prefInfo.closest<HTMLElement>(".pref-segmented");
 
     info.focus();
     focusIn(info);
@@ -282,6 +283,7 @@ describe("globalTooltipClient", () => {
     mouseOver(prefInfo);
     pressEscape();
     expect(prefInfo.dataset.tooltipDismissed).toBeUndefined();
+    expect(prefSegmented?.dataset.tooltipDismissed).toBe("true");
   });
 
   it("closes on non-bubbling nested container scroll but ignores unrelated element scroll", () => {
@@ -468,5 +470,148 @@ describe("globalTooltipClient", () => {
       byId("global-tag-tooltip").querySelector(".tag-tooltip-source")
         ?.textContent,
     ).toBe("Ultimate Spheres of Power");
+  });
+
+  it("renders data-tt-desc safely without dangerous elements, attributes, or unsafe URLs", () => {
+    const badge = byId("tag-badge");
+    badge.dataset.ttDesc =
+      'Safe <script>window.__xss=1</script><style>.x{}</style><svg><text>no</text></svg><img src=x onerror="window.__xss=2">' +
+      '<a href="https://example.com/guide" onclick="window.__xss=3">Ext</a> ' +
+      '<a href="/tags/other/">Rel</a> ' +
+      '<a href="//evil.example/x">ProtoRel</a> ' +
+      '<a href="javascript:alert(1)">Bad</a>';
+
+    mouseOver(badge);
+    const desc = document.querySelector(
+      "#global-tag-tooltip .tag-tooltip-desc",
+    );
+    expect(desc?.querySelector("script, style, svg, img")).toBeNull();
+    expect((window as unknown as { __xss?: number }).__xss).toBeUndefined();
+
+    const links = Array.from(desc?.querySelectorAll("a") ?? []);
+    expect(links).toHaveLength(2);
+    expect(links[0].getAttribute("href")).toBe("https://example.com/guide");
+    expect(links[0].getAttribute("target")).toBe("_blank");
+    expect(links[0].getAttribute("rel")).toBe("noopener noreferrer");
+    expect(links[0].getAttribute("onclick")).toBeNull();
+    expect(links[1].getAttribute("href")).toBe("/tags/other/");
+    expect(desc?.textContent).toContain("ProtoRel");
+    expect(desc?.textContent).toContain("Bad");
+  });
+
+  it("falls back to .is-visible when showPopover() throws", () => {
+    cleanup?.();
+    const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
+    const origMatches = Element.prototype.matches;
+    proto.showPopover = vi.fn(() => {
+      throw new DOMException("Not allowed", "InvalidStateError");
+    });
+    proto.hidePopover = vi.fn();
+    Element.prototype.matches = function (selector: string) {
+      if (selector === ":popover-open") return false;
+      return origMatches.call(this, selector);
+    };
+
+    try {
+      cleanup = initGlobalTooltipRuntime().cleanup;
+      const dds = byId("dds-link");
+      mouseOver(dds);
+      expect(isOpen()).toBe(true);
+      pressEscape();
+      expect(isOpen()).toBe(false);
+    } finally {
+      cleanup?.();
+      cleanup = null;
+      Reflect.deleteProperty(proto, "showPopover");
+      Reflect.deleteProperty(proto, "hidePopover");
+      Element.prototype.matches = origMatches;
+    }
+  });
+
+  it("supports keyboard Tab navigation through #global-tag-tooltip links and Escape focus return", () => {
+    const badge = byId("tag-badge");
+    const afterBadge = document.createElement("button");
+    afterBadge.id = "after-badge";
+    afterBadge.type = "button";
+    afterBadge.textContent = "Next";
+    badge.after(afterBadge);
+    badge.dataset.ttDesc =
+      'See <a href="/tags/a/">A</a> and <a href="https://example.com/b">B</a>.';
+
+    badge.focus();
+    focusIn(badge);
+    expect(isOpen()).toBe(true);
+
+    // Tab from trigger enters first link.
+    badge.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Tab",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("#global-tag-tooltip a"),
+    );
+    expect(links).toHaveLength(2);
+    expect(document.activeElement).toBe(links[0]);
+
+    // Pending closeTimer must not close while focus lives inside tooltip.
+    vi.advanceTimersByTime(500);
+    expect(isOpen()).toBe(true);
+
+    // Shift+Tab from first link returns focus to trigger.
+    links[0].dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Tab",
+        shiftKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(document.activeElement).toBe(badge);
+
+    // Tab back into tooltip, move to last link, then Tab out closes & focuses afterBadge.
+    badge.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Tab",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    links[1].focus();
+    links[1].dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Tab",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(isOpen()).toBe(false);
+    expect(document.activeElement).toBe(afterBadge);
+
+    // Escape while focused inside tooltip closes, marks dismissed, and returns focus to trigger.
+    badge.blur();
+    focusOut(badge, document.body);
+    badge.focus();
+    focusIn(badge);
+    expect(isOpen()).toBe(true);
+    const newLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("#global-tag-tooltip a"),
+    );
+    newLinks[0].focus();
+    pressEscape();
+    expect(isOpen()).toBe(false);
+    expect(document.activeElement).toBe(badge);
+  });
+
+  it("blocks .info-tooltip clicks inside .pref-segmented labels from bubbling", () => {
+    const prefInfo = byId("pref-info");
+    const outerClick = vi.fn();
+    prefInfo.closest(".pref-segmented")?.addEventListener("click", outerClick);
+    const evt = new MouseEvent("click", { bubbles: true, cancelable: true });
+    prefInfo.dispatchEvent(evt);
+    expect(evt.defaultPrevented).toBe(true);
+    expect(outerClick).not.toHaveBeenCalled();
   });
 });
