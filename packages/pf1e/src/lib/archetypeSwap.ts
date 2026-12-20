@@ -105,11 +105,8 @@ function claimsOf(feature: SwapFeature): Claim[] {
 }
 
 function isExclusiveClaim(claim: Claim): boolean {
-  const { nonExclusiveTargets, mutuallyExclusive } = claim.feature;
-  if (nonExclusiveTargets && nonExclusiveTargets.length > 0) {
-    return !nonExclusiveTargets.includes(claim.target);
-  }
-  return mutuallyExclusive;
+  if (!claim.feature.mutuallyExclusive) return false;
+  return !claim.feature.nonExclusiveTargets?.includes(claim.target);
 }
 
 /** Only different archetypes conflict, and only when both claims are exclusive. */
@@ -158,19 +155,87 @@ function toConflict(a: Claim, b: Claim): ArchetypeConflict {
   };
 }
 
+function indexClaimsByTarget(claims: readonly Claim[]): Map<string, Claim[]> {
+  const byTarget = new Map<string, Claim[]>();
+  for (const claim of claims) {
+    const bucket = byTarget.get(claim.target);
+    if (bucket) bucket.push(claim);
+    else byTarget.set(claim.target, [claim]);
+  }
+  return byTarget;
+}
+
+function claimsConflict(
+  mine: Claim,
+  other: Claim,
+  baseNames?: ReadonlyMap<string, string>,
+): boolean {
+  if (!sameTarget(mine, other)) return false;
+  if (!isExclusivePair(mine, other)) return false;
+  return !disjointBoundReplace(mine, other, baseNames);
+}
+
+function forEachSelfConflictPair(
+  claims: readonly Claim[],
+  baseNames: ReadonlyMap<string, string> | undefined,
+  onConflict: (conflict: ArchetypeConflict) => boolean,
+): void {
+  for (let i = 0; i < claims.length; i++) {
+    const mine = claims[i];
+    for (let j = i + 1; j < claims.length; j++) {
+      const other = claims[j];
+      if (!claimsConflict(mine, other, baseNames)) continue;
+      if (onConflict(toConflict(mine, other))) return;
+    }
+  }
+}
+
+function forEachConflictPair(
+  left: readonly SwapFeature[],
+  right: readonly SwapFeature[],
+  baseNames: ReadonlyMap<string, string> | undefined,
+  onConflict: (conflict: ArchetypeConflict) => boolean,
+): void {
+  const leftClaims = left.flatMap(claimsOf);
+  if (left === right) {
+    forEachSelfConflictPair(leftClaims, baseNames, onConflict);
+    return;
+  }
+  const rightByTarget = indexClaimsByTarget(right.flatMap(claimsOf));
+  for (const mine of leftClaims) {
+    const candidates = rightByTarget.get(mine.target);
+    if (!candidates) continue;
+    for (const other of candidates) {
+      if (!claimsConflict(mine, other, baseNames)) continue;
+      if (onConflict(toConflict(mine, other))) return;
+    }
+  }
+}
+
 function conflictsBetween(
   left: readonly SwapFeature[],
   right: readonly SwapFeature[],
   baseNames?: ReadonlyMap<string, string>,
 ): ArchetypeConflict[] {
-  const theirs = right.flatMap(claimsOf);
-  return left.flatMap(claimsOf).flatMap((mine) =>
-    theirs
-      .filter((other) => sameTarget(mine, other))
-      .filter((other) => isExclusivePair(mine, other))
-      .filter((other) => !disjointBoundReplace(mine, other, baseNames))
-      .map((other) => toConflict(mine, other)),
-  );
+  const conflicts: ArchetypeConflict[] = [];
+  forEachConflictPair(left, right, baseNames, (conflict) => {
+    conflicts.push(conflict);
+    return false;
+  });
+  return conflicts;
+}
+
+function hasConflictBetween(
+  left: readonly SwapFeature[],
+  right: readonly SwapFeature[],
+  baseNames?: ReadonlyMap<string, string>,
+): boolean {
+  let found = false;
+  forEachConflictPair(left, right, baseNames, () => {
+    found = true;
+    return true;
+  });
+  return found;
 }
 
 /** The most severe conflict among the features of the selected archetypes. */
@@ -209,9 +274,10 @@ export function isArchetypeCompatible(
   features: readonly SwapFeature[],
   baseNames?: ReadonlyMap<string, string>,
 ): boolean {
+  const selectedSet = new Set(selectedIds);
   const mine = features.filter((f) => f.archetypeId === candidateId);
-  const theirs = features.filter((f) => selectedIds.includes(f.archetypeId));
-  return conflictsBetween(mine, theirs, baseNames).length === 0;
+  const theirs = features.filter((f) => selectedSet.has(f.archetypeId));
+  return !hasConflictBetween(mine, theirs, baseNames);
 }
 
 export function minLevel(level: number | number[]): number {
@@ -303,6 +369,12 @@ const SINGLE_ORDINAL = String.raw`(?:\d+(?:st|nd|rd|th)|${WORD_ORDINAL_PATTERN})
 const ORDINALS = `${SINGLE_ORDINAL}(?:(?:,? (?:and|or)|,) ${SINGLE_ORDINAL})*`;
 const HYPHEN_ORDINALS = `${SINGLE_ORDINAL}-?(?:(?:,? (?:and|or)|,) ${SINGLE_ORDINAL}-?)*`;
 const CARDINALS = String.raw`\d+(?:(?:,? (?:and|or)|,) \d+)*`;
+const REPLACES_CLAUSE_RE = /\breplaces\b((?:(?! - )[^.;—–])*)/gi;
+const LEVEL_NUMBER_RE = new RegExp(
+  `\\d+|\\b(?:${WORD_ORDINAL_PATTERN})\\b`,
+  "gi",
+);
+const BOUND_LEVEL_PATTERNS_CACHE = new Map<string, readonly RegExp[]>();
 
 export const SHORT_BASE_ALIASES: Record<string, readonly string[]> = {
   "bestial trait": ["bestial talent"],
@@ -330,25 +402,33 @@ function targetNamePattern(baseName: string): string {
   return variants.length > 1 ? `(?:${variants.join("|")})` : variants[0];
 }
 
-function extractLevelNumbers(segment: string): number[] {
-  const pattern = new RegExp(`\\d+|\\b(?:${WORD_ORDINAL_PATTERN})\\b`, "gi");
-  return (segment.match(pattern) ?? [])
-    .map((token) => WORD_ORDINALS[token.toLowerCase()] ?? Number(token))
-    .filter((value) => Number.isFinite(value));
-}
-
-function extractLevelsFromClause(clause: string, name: string): number[] {
+function compiledBoundLevelPatterns(baseName: string): readonly RegExp[] {
+  const cached = BOUND_LEVEL_PATTERNS_CACHE.get(baseName);
+  if (cached) return cached;
+  const name = targetNamePattern(baseName);
   const atTarget = `\\b${name}s?(?: ability| class feature)?(?: normally)?(?: (?:gained|selected)(?: by [^.;]*?)?)? at`;
-  const patterns = [
+  const compiled = [
     `${atTarget} (${ORDINALS}) levels?`,
     `${atTarget} levels (${CARDINALS})\\b`,
     `${atTarget} level (\\d+)\\b`,
     `\\b(${HYPHEN_ORDINALS})[- ]level ${name}`,
-  ];
+  ].map((pattern) => new RegExp(pattern, "gi"));
+  BOUND_LEVEL_PATTERNS_CACHE.set(baseName, compiled);
+  return compiled;
+}
+
+function extractLevelNumbers(segment: string): number[] {
+  return (segment.match(LEVEL_NUMBER_RE) ?? [])
+    .map((token) => WORD_ORDINALS[token.toLowerCase()] ?? Number(token))
+    .filter((value) => Number.isFinite(value));
+}
+
+function extractLevelsFromClause(
+  clause: string,
+  patterns: readonly RegExp[],
+): number[] {
   return patterns
-    .flatMap((pattern) =>
-      Array.from(clause.matchAll(new RegExp(pattern, "gi"))),
-    )
+    .flatMap((pattern) => Array.from(clause.matchAll(pattern)))
     .flatMap((match) => extractLevelNumbers(match[1]));
 }
 
@@ -358,16 +438,16 @@ function extractLevelsFromClause(clause: string, name: string): number[] {
  * "4th- and 8th-level bonus feats", or "at level 4". Empty means the whole feature.
  */
 export function boundLevels(html: string, baseName: string): number[] {
-  const name = targetNamePattern(baseName);
+  const patterns = compiledBoundLevelPatterns(baseName);
   const text = plainText(html);
   const clauses = Array.from(
-    text.matchAll(/\breplaces\b((?:(?! - )[^.;—–])*)/gi),
+    text.matchAll(REPLACES_CLAUSE_RE),
     (match) => match[1],
   );
   const seen = new Set<number>();
   const levels: number[] = [];
   for (const clause of clauses) {
-    for (const level of extractLevelsFromClause(clause, name)) {
+    for (const level of extractLevelsFromClause(clause, patterns)) {
       if (!seen.has(level)) {
         seen.add(level);
         levels.push(level);

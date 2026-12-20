@@ -1,4 +1,5 @@
 ---
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import EntryCard from "@spheres-wiki/core/components/EntryCard.astro";
 import type {
   CoreBookMeta as BookMeta,
@@ -25,7 +26,7 @@ import type {
 
 interface RenderedTrait {
   trait: ClassTraitEntry;
-  Content: any;
+  Content: AstroComponentFactory | null;
   bodyHtml?: string;
   sourceBookTitle: string | null;
 }
@@ -33,7 +34,7 @@ interface RenderedTrait {
 interface Props {
   feature: ClassFeatureEntry;
   /** Pre-rendered markdown content for the feature body */
-  Content: any;
+  Content: AstroComponentFactory | null;
   bodyHtml?: string;
   sourceBookTitle: string | null;
   /** All traits attached to this feature (container and non-container) */

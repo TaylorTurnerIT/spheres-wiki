@@ -678,4 +678,90 @@ describe("plain table cells", () => {
       "/power/classes/shifter/features/bond-su/",
     );
   });
+
+  it("parses single-level data-level attributes when picking the lowest-level base slot", () => {
+    document.body.innerHTML = `
+      <main>
+        ${card({ id: "high-lvl", name: "High Feature", level: 5 })}
+        ${card({ id: "low-lvl", name: "Low Feature", level: 1 })}
+      </main>
+    `;
+
+    applyArchetypeSwap(
+      document,
+      [
+        feature("swap-slot", "Swap Slot", {
+          level: 1,
+          replaces: ["high-lvl", "low-lvl"],
+        }),
+      ],
+      archetypeName,
+    );
+
+    // low-lvl (data-level="1") must be chosen over high-lvl (data-level="5")
+    expect(visibleCards()).toEqual(["swap-slot"]);
+    const highCard = document.getElementById("high-lvl");
+    expect(highCard?.style.display).toBe("none");
+    expect(document.getElementById("low-lvl")).toBeNull();
+  });
+
+  it("handles mixed single-level, multi-level, empty, and malformed data-level attributes safely", () => {
+    document.body.innerHTML = `
+      <main>
+        <div class="class-feature" id="bad-lvl" data-name="Bad" data-level="{not-json">
+          <h2 class="class-feature-heading"><span>Bad |<span class="class-feature-level"> —</span></span></h2>
+        </div>
+        <div class="class-feature" id="empty-lvl" data-name="Empty" data-level="">
+          <h2 class="class-feature-heading"><span>Empty |<span class="class-feature-level"> —</span></span></h2>
+        </div>
+        <div class="class-feature" id="multi-lvl" data-name="Multi" data-level="[3,7]">
+          <h2 class="class-feature-heading"><span>Multi |<span class="class-feature-level"> 3rd, 7th</span></span></h2>
+        </div>
+        <div class="class-feature" id="single-lvl" data-name="Single" data-level="2">
+          <h2 class="class-feature-heading"><span>Single |<span class="class-feature-level"> 2nd</span></span></h2>
+        </div>
+      </main>
+    `;
+
+    applyArchetypeSwap(
+      document,
+      [
+        feature("early-slot", "Early Slot", {
+          level: 2,
+          replaces: ["bad-lvl", "empty-lvl", "multi-lvl", "single-lvl"],
+        }),
+      ],
+      archetypeName,
+    );
+
+    // single-lvl (2) beats multi-lvl (3), empty-lvl (99), and bad-lvl (99).
+    expect(visibleCards()).toEqual(["early-slot"]);
+    expect(document.getElementById("single-lvl")).toBeNull();
+    expect(document.getElementById("multi-lvl")?.style.display).toBe("none");
+    expect(document.getElementById("bad-lvl")?.style.display).toBe("none");
+  });
+
+  it("escapes special characters in rail TOC data-toc-section selectors", () => {
+    document.body.innerHTML = `
+      <main>
+        <div class="class-feature" id='weird"id' data-name="Weird" data-level="1">
+          <h2 class="class-feature-heading"><span>Weird |<span class="class-feature-level"> 1st</span></span></h2>
+        </div>
+      </main>
+      <ul class="toc-list">
+        <li class="toc-category" data-toc-section='weird"id'><a href='#weird"id' class="toc-cat-link"><span>Weird</span><span class="toc-cat-level">1st</span></a></li>
+      </ul>
+    `;
+
+    expect(() =>
+      applyArchetypeSwap(
+        document,
+        [feature("clean-id", "Clean", { replaces: ['weird"id'] })],
+        archetypeName,
+      ),
+    ).not.toThrow();
+    expect(
+      document.querySelector('.toc-category[data-toc-section="clean-id"]'),
+    ).not.toBeNull();
+  });
 });

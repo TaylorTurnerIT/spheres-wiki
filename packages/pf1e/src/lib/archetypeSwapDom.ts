@@ -58,7 +58,27 @@ function escapeSelectorId(id: string): string {
   if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
     return CSS.escape(id);
   }
-  return id.replace(/([ #;?%&,.+*~':"!^$[\]()=>|/@])/g, "\\$1");
+  return id.replace(/([ #;?%&,.+*~':"!^$[\]()=>|/@\\])/g, "\\$1");
+}
+
+function parseLevels(raw: string | undefined): number[] {
+  if (!raw) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (typeof parsed === "number") {
+    return Number.isFinite(parsed) ? [parsed] : [];
+  }
+  if (Array.isArray(parsed)) {
+    return parsed.filter(
+      (value): value is number =>
+        typeof value === "number" && Number.isFinite(value),
+    );
+  }
+  return [];
 }
 
 // ── Snapshot ────────────────────────────────────────────────────────────────
@@ -221,16 +241,29 @@ function newCard(
 }
 
 function cardLevel(card: HTMLElement): number {
-  return minLevel(JSON.parse(card.dataset.level || "0"));
+  const levels = parseLevels(card.dataset.level);
+  return levels.length > 0 ? Math.min(...levels) : 0;
 }
 
-/** Insert a card before the first card of a higher level. */
-function insertByLevel(root: ParentNode, card: HTMLElement): void {
-  const cards = queryAll(root, ".class-feature");
-  const level = cardLevel(card);
-  const next = cards.find((other) => cardLevel(other) > level);
-  if (next) next.before(card);
-  else cards[cards.length - 1]?.after(card);
+interface PlacedCardEntry {
+  card: HTMLElement;
+  level: number;
+}
+
+/** Insert a card before the first card of a higher level and keep the tracked list sorted in DOM order. */
+function insertByLevel(
+  placed: PlacedCardEntry[],
+  card: HTMLElement,
+  level: number,
+): void {
+  const nextIndex = placed.findIndex((other) => other.level > level);
+  if (nextIndex >= 0) {
+    placed[nextIndex].card.before(card);
+    placed.splice(nextIndex, 0, { card, level });
+  } else {
+    placed[placed.length - 1]?.card.after(card);
+    placed.push({ card, level });
+  }
 }
 
 function placeCards(
@@ -242,10 +275,20 @@ function placeCards(
   const [first] = baseCards.values();
   if (!first) return;
   const model = first.cloneNode(true) as HTMLElement;
+  const placed: PlacedCardEntry[] = queryAll(root, ".class-feature").map(
+    (card) => ({ card, level: cardLevel(card) }),
+  );
+  const placedByCard = new Map(placed.map((entry) => [entry.card, entry]));
   for (const { feature, slot } of cards) {
     const card = slot ? baseCards.get(slot) : undefined;
-    if (card) takeSlot(card, feature, names);
-    else insertByLevel(root, newCard(model, feature, names));
+    if (card) {
+      takeSlot(card, feature, names);
+      const entry = placedByCard.get(card);
+      if (entry) entry.level = minLevel(feature.level);
+    } else {
+      const created = newCard(model, feature, names);
+      insertByLevel(placed, created, minLevel(feature.level));
+    }
   }
 }
 
@@ -333,10 +376,20 @@ function railOutline(list: HTMLElement): Outline {
   const label = (item: HTMLElement) =>
     item.querySelector<HTMLElement>(".toc-cat-link > span");
   return {
-    item: (id) =>
-      list.querySelector<HTMLElement>(
-        `.toc-category[data-toc-section="${id}"]`,
-      ),
+    item: (id) => {
+      try {
+        return list.querySelector<HTMLElement>(
+          `.toc-category[data-toc-section="${escapeSelectorId(id)}"]`,
+        );
+      } catch {
+        // Fallback for environments whose CSS selector parser rejects `\"` inside quoted attributes.
+        return (
+          queryAll(list, ".toc-category[data-toc-section]").find(
+            (el) => el.getAttribute("data-toc-section") === id,
+          ) ?? null
+        );
+      }
+    },
     retarget: (item, feature, title) => {
       item.dataset.tocSection = feature.featureId;
       item.querySelector(".toc-sub-list")?.remove();
@@ -387,9 +440,16 @@ function blankEntry(model: HTMLElement): HTMLElement {
 function addOutlineEntries(
   root: ParentNode,
   outline: Outline,
+  itemCache: Map<string, HTMLElement | null>,
   model: HTMLElement,
   cards: SwapCard<RenderedSwapFeature>[],
 ): void {
+  const lookupItem = (id: string): HTMLElement | null => {
+    if (itemCache.has(id)) return itemCache.get(id) ?? null;
+    const found = outline.item(id);
+    itemCache.set(id, found);
+    return found;
+  };
   const added = new Map(
     cards.map((card) => [card.feature.featureId, card.feature]),
   );
@@ -397,16 +457,27 @@ function addOutlineEntries(
   // Last card first, so each one finds the entry that must follow it.
   for (let index = ids.length - 1; index >= 0; index--) {
     const feature = added.get(ids[index]);
-    if (!feature || outline.item(feature.featureId)) continue;
+    if (!feature || lookupItem(feature.featureId)) continue;
     const entry = blankEntry(model);
     outline.retarget(entry, feature, "Archetype feature");
-    const next = ids.slice(index + 1).find((id) => outline.item(id));
-    if (next) {
-      outline.item(next)?.before(entry);
-    } else {
-      const previous = ids.slice(0, index).reverse().find(outline.item);
-      if (previous) outline.item(previous)?.after(entry);
+    let anchor: HTMLElement | null = null;
+    for (let nextIdx = index + 1; nextIdx < ids.length; nextIdx++) {
+      anchor = lookupItem(ids[nextIdx]);
+      if (anchor) {
+        anchor.before(entry);
+        break;
+      }
     }
+    if (!anchor) {
+      for (let prevIdx = index - 1; prevIdx >= 0; prevIdx--) {
+        anchor = lookupItem(ids[prevIdx]);
+        if (anchor) {
+          anchor.after(entry);
+          break;
+        }
+      }
+    }
+    itemCache.set(feature.featureId, entry);
   }
 }
 
@@ -417,25 +488,41 @@ function applyOutline(
   names: SwapNames,
   baseIds: string[],
 ): void {
-  const model = baseIds.map(outline.item).find(Boolean);
+  const itemCache = new Map<string, HTMLElement | null>();
+  const lookupItem = (id: string): HTMLElement | null => {
+    if (itemCache.has(id)) return itemCache.get(id) ?? null;
+    const found = outline.item(id);
+    itemCache.set(id, found);
+    return found;
+  };
+  const model = baseIds.map(lookupItem).find(Boolean);
   if (!model) return;
   const blank = blankEntry(model);
   for (const { feature, slot } of plan.cards) {
-    const item = slot ? outline.item(slot) : null;
+    const item = slot ? lookupItem(slot) : null;
     if (!item) continue;
     const replaced = feature.replaces.map(names.base).join(", ");
     outline.retarget(item, feature, `Replaces ${replaced}`);
+    if (slot) itemCache.set(slot, null);
+    itemCache.set(feature.featureId, item);
   }
-  for (const id of plan.hidden) outline.item(id)?.remove();
-  addOutlineEntries(root, outline, blank, plan.cards);
-  markAlteredItems(outline, plan);
+  for (const id of plan.hidden) {
+    lookupItem(id)?.remove();
+    itemCache.set(id, null);
+  }
+  addOutlineEntries(root, outline, itemCache, blank, plan.cards);
+  markAlteredItems(outline, lookupItem, plan);
 }
 
 /** A replaced entry gets no mark. It is still on the page if only some levels are replaced. */
-function markAlteredItems(outline: Outline, plan: Plan): void {
+function markAlteredItems(
+  outline: Outline,
+  lookupItem: (id: string) => HTMLElement | null,
+  plan: Plan,
+): void {
   for (const id of plan.altered.keys()) {
     const gone = plan.replaced.has(id) && !plan.kept.has(id);
-    const item = gone ? null : outline.item(id);
+    const item = gone ? null : lookupItem(id);
     if (item) outline.markAltered(item);
   }
 }
@@ -523,15 +610,19 @@ export function applyArchetypeSwap(
     base: (id) => baseNames.get(id) ?? id,
   };
   const listed = tableLevels(root, baseNames);
+  const cardLevelsById = new Map<string, number[]>();
+  for (const card of baseCards) {
+    const levels = parseLevels(card.dataset.level);
+    const prev = cardLevelsById.get(card.id);
+    if (prev) prev.push(...levels);
+    else cardLevelsById.set(card.id, levels);
+  }
   // The card shows only the first level, so it counts if the table has none.
   const grantLevels = (id: string) =>
-    listed.get(id) ??
-    baseCards
-      .filter((card) => card.id === id)
-      .flatMap((card) => JSON.parse(card.dataset.level || "[]"));
+    listed.get(id) ?? cardLevelsById.get(id) ?? [];
   const baseLevels = new Map(
     baseCards.map((card) => {
-      const levels = JSON.parse(card.dataset.level || "[]") as number[];
+      const levels = cardLevelsById.get(card.id) ?? [];
       return [card.id, levels.length > 0 ? Math.min(...levels) : 99];
     }),
   );
