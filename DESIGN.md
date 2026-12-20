@@ -265,6 +265,10 @@ Base: background `--clr-bg`, border `0.5px solid --clr-border`, radius `--radius
 ### Badges & Icons
 **Sphere icon (`.si`)**: 32px, `drop-shadow(0 1.5px 2px rgba(0,0,0,.4)) drop-shadow(0 0 2px rgba(255,255,255,.3))`. Might/Guile get extra `saturate/contrast/brightness`.
 **Sphere badge grid (`.sphere-badge`)**: square-ish (`aspect 1/1.1`), 90px icon in `--clr-ns`; hover `inset 0 0 0 2px var(--clr-ns)` ring + `scale(1.02)`.
+**UI & editorial icons (V96)**: Do not hand-author new custom `<svg>` shapes, `data:image/svg+xml` URIs, or standalone `.svg` files. Source new icons verbatim from an established licensed pack (prefer Game-icons.net, CC BY 3.0, with artist attribution in `legal.md`), register them as `<symbol>` entries in `CoreSvgSprite.astro`, and reference them via `<svg><use href="#..."/></svg>`.
+**Note callouts (`rehypeNoteCallouts.ts` + `.note-callout`)**: Paragraphs (or blockquotes) beginning with `Author's Note:` or `Wiki Note:` render as semantic `<aside class="note-callout">` blocks using Direction A (Ruled Marginalia):
+- **Author's Note (`.note-callout--author`)**: Solid `3px solid var(--clr-active)` left rule, `color-mix(in srgb, var(--clr-active) 8%, transparent)` wash, Cinzel `--fs-xs` uppercase header in `--clr-active` with Game-icons `lorc/feather` (`#ui-feather`).
+- **Wiki Note (`.note-callout--wiki`)**: Neutral `1px dashed var(--clr-control-border)` frame on `color-mix(in srgb, var(--clr-bg) 45%, var(--clr-surface))`, Cinzel `--fs-xs` uppercase header in `--clr-text-strong` with Game-icons `lorc/bookmarklet` (`#ui-bookmarklet`). No right-aligned side-labels or pills.
 
 ---
 

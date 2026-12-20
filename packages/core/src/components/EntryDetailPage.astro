@@ -127,6 +127,16 @@ const hasRail =
   Astro.slots.has("rail-before") ||
   Astro.slots.has("rail-after");
 const pageDescription = summary || extractEntrySummary(body) || undefined;
+const hasNoteCallout = Boolean(
+  bodyHtml?.includes('href="#ui-feather"') ||
+    bodyHtml?.includes('href="#ui-bookmarklet"') ||
+    (body && /\b(?:author(?:['’]?s|s['’]?)?|wiki)\s+note\b/i.test(body)),
+);
+const coreSpriteVariant = hasNoteCallout
+  ? "full"
+  : hasSourceBook
+    ? "cart"
+    : "minimal";
 ---
 
 <WikiPage
@@ -135,7 +145,7 @@ const pageDescription = summary || extractEntrySummary(body) || undefined;
   activeNamespace={system}
   pagefindIgnore={pagefindIgnore}
   extraEarlyBootScripts={extraEarlyBootScripts}
-  coreSprite={hasSourceBook ? "cart" : "none"}
+  coreSprite={coreSpriteVariant}
 >
   <slot name="head" slot="head" />
   <slot name="head-style" slot="head-style" />

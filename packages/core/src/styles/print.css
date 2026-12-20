@@ -79,6 +79,9 @@
   table {
     break-inside: auto;
   }
+  .note-callout {
+    break-inside: avoid;
+  }
   thead {
     display: table-header-group;
   }

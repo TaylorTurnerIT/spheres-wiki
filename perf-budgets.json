@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Calibrated static payload and live browser performance budgets for spheres.wiki (V97). Static budgets allow ~10-15% content-growth headroom on HTML/JSON while tightly gating cold-load JS/CSS and boilerplate; browser budgets enforce zero-tolerance deterministic invariants alongside CI and strict statistical timing ceilings.",
+  "description": "Calibrated static payload and live browser performance budgets for spheres.wiki (V98). Static budgets allow ~10-15% content-growth headroom on HTML/JSON while tightly gating cold-load JS/CSS and boilerplate; browser budgets enforce zero-tolerance deterministic invariants alongside CI and strict statistical timing ceilings.",
   "static": {
     "html": {
       "totalRaw": 956000000,
@@ -64,12 +64,12 @@
       },
       "routes": {
         "/": {
-          "jsRaw": 76000,
-          "jsGz": 30000,
-          "jsModules": 19,
+          "jsRaw": 82000,
+          "jsGz": 32500,
+          "jsModules": 20,
           "jsDepth": 3,
-          "cssRaw": 96000,
-          "cssGz": 22000,
+          "cssRaw": 122000,
+          "cssGz": 26000,
           "cssFiles": 7
         },
         "/power/": {

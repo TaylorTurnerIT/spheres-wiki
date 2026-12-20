@@ -27,7 +27,7 @@ function solidPng(
   return PNG.sync.write(png);
 }
 
-describe("pixel-shift visual diff gate (V96)", () => {
+describe("pixel-shift visual diff gate (V97)", () => {
   it("reports zero diff for identical PNGs and exact diff counts for shifted pixels", () => {
     const base = solidPng(10, 10, [20, 30, 40, 255]);
     const same = solidPng(10, 10, [20, 30, 40, 255]);

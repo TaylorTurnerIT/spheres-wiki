@@ -19,6 +19,46 @@ interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-20",
+    title: "Distinct Author's Note and Wiki Note Callouts",
+    bannerText:
+      "Author's Notes and Wiki Notes now render as visually distinct callout blocks across all entries and articles",
+    summary:
+      "Added a dedicated callout presentation for Author's Notes (solid active-system accent rule with feather icon) and Wiki Notes (neutral dashed editorial slip with bookmark icon) so publisher clarifications stay clearly separated from third-party wiki notes across every theme. Also added a Wiki Note on Nomad Shamans linking the unreprinted Restricted Enhancement drawback from The Enhancer's Handbook.",
+    links: [
+      {
+        label: "Primal Blast (Author's Note)",
+        href: "/power/feats/nature/primal-blast/",
+      },
+      {
+        label: "Nomad Shamans (Wiki Note)",
+        href: "/power/casting-traditions/traditions/nomad-shamans/",
+      },
+      {
+        label: "Legal & Icon Attribution",
+        href: "/legal/",
+      },
+    ],
+  },
+  {
+    date: "2026-12-18",
+    title: "Google Search Console Disclosure in Privacy Policy",
+    bannerText:
+      "Updated the Privacy Policy to disclose aggregated Google Search Console reporting alongside our zero on-site tracking policy",
+    summary:
+      "Added a Google Search Console section to the Privacy Policy explaining that Spheres Wiki reviews aggregated, non-personally-identifiable search metrics from Google Search while running zero on-site analytics scripts, tracking pixels, or tracking cookies. Updated the About page and site spec invariants to match.",
+    links: [
+      {
+        label: "Privacy Policy",
+        href: "/privacy/",
+      },
+      {
+        label: "About",
+        href: "/about/",
+      },
+    ],
+  },
+  {
     date: "2026-12-17",
     title: "Unified Search Page with Expandable Talent Cards",
     bannerText:

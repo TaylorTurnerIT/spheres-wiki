@@ -31,6 +31,42 @@ const DEFAULT_SPHERE_ARTWORK_ALLOWLIST = new Set([
   "sites/spheres/src/pages/search/quick-manifest.json.ts",
 ]);
 
+// Frozen legacy allowlist for V96 (custom-SVG ban). Do not add new entries;
+// new UI/editorial icons must come from Game-icons.net (or another licensed
+// icon library attributed in legal.md), live in CoreSvgSprite.astro, and be
+// referenced via <svg><use href="#..."/></svg>.
+const DEFAULT_CUSTOM_SVG_ALLOWLIST = new Set([
+  "packages/core/src/components/BookCard.astro",
+  "packages/core/src/components/BrowseControls.astro",
+  "packages/core/src/components/BrowseTable.astro",
+  "packages/core/src/components/ContactCard.astro",
+  "packages/core/src/components/CoreSvgSprite.astro",
+  "packages/core/src/components/DetailTooltipButton.astro",
+  "packages/core/src/components/InfoTooltip.astro",
+  "packages/core/src/components/NetworkSwitcher.astro",
+  "packages/core/src/components/StoreCarousel.astro",
+  "packages/core/src/components/ThemeSwitcher.astro",
+  "packages/core/src/lib/browseFilterClient.ts",
+  // Lazy runtime mirror of existing legacy sprite symbols (#ui-pin, #si-system-*, #si-fallback)
+  "packages/core/src/lib/quickSearchSprites.ts",
+  "packages/spheres/src/castingTraditions/TraditionBuilder.astro",
+  "packages/spheres/src/castingTraditions/traditionBuilderClient.ts",
+  "packages/spheres/src/components/SphereWorkbench.astro",
+  "packages/spheres/src/components/SpheresSvgSprite.astro",
+  "sites/spheres/src/pages/index.astro",
+  "sites/spheres/src/pages/search/index.astro",
+  "sites/spheres/src/spheres/components/HomeHeroArt.astro",
+  "sites/spheres/src/spheres/components/HomeLinkIcon.astro",
+  "sites/spheres/src/spheres/components/SiteHeader.astro",
+]);
+
+const DEFAULT_SVG_ASSET_ALLOWLIST = new Set([
+  "sites/spheres/public/favicon.svg",
+]);
+
+const SVG_SHAPE_PRIMITIVE_RE =
+  /<(?:path|circle|rect|line|polygon|polyline|ellipse)\b/i;
+
 const DEFAULT_SITE_BRAND_PATTERN =
   /Drop Dead Studios|Diamond Recreational|Shop the Spheres|Spheres Wiki — Recent Changes/;
 
@@ -180,6 +216,54 @@ function checkComponentIdioms(rootDir, scopes, opts, failures) {
   );
 }
 
+function listSvgAssetFiles(dir) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "dist" || entry.name === "node_modules") continue;
+      results.push(...listSvgAssetFiles(fullPath));
+    } else if (entry.name.endsWith(".svg")) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
+function checkCustomSvgBan(rootDir, srcFiles, opts, failures) {
+  const inlineViolations = srcFiles
+    .map((file) => ({
+      file,
+      rel: path.relative(rootDir, file).replaceAll(path.sep, "/"),
+    }))
+    .filter(({ file, rel }) => {
+      if (opts.customSvgAllowlist.has(rel)) return false;
+      const content = fs.readFileSync(file, "utf8");
+      return /<svg\b/i.test(content) && SVG_SHAPE_PRIMITIVE_RE.test(content);
+    })
+    .map(({ rel }) => rel);
+
+  const dataUriViolations = findMatches(
+    rootDir,
+    srcFiles,
+    /data:image\/svg\+xml/i,
+  );
+
+  const svgAssetViolations = [
+    ...listSvgAssetFiles(path.join(rootDir, "packages")),
+    ...listSvgAssetFiles(path.join(rootDir, "sites")),
+  ]
+    .map((file) => path.relative(rootDir, file).replaceAll(path.sep, "/"))
+    .filter((rel) => !opts.svgAssetAllowlist.has(rel));
+
+  pushGroup(
+    failures,
+    'V96: new custom/inline SVGs are banned — import an icon from Game-icons.net (attributed in legal.md) into CoreSvgSprite.astro and reference it with <svg><use href="#..."/></svg>:',
+    [...inlineViolations, ...dataUriViolations, ...svgAssetViolations],
+  );
+}
+
 function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
   const { srcFiles, astroFiles } = scopes;
 
@@ -239,6 +323,8 @@ function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
     "Modularization boundary violation (`core` ⊥ `pf1e`/`spheres`/`config`; `pf1e` ⊥ `spheres`/`config`):",
     checkLayerBoundaries(srcFiles, rootDir),
   );
+
+  checkCustomSvgBan(rootDir, srcFiles, opts, failures);
 }
 
 /**
@@ -250,6 +336,8 @@ function checkMarkupAndBoundaryIdioms(rootDir, scopes, opts, failures) {
  *   entryCardAllowlist?: Set<string>,
  *   tomSelectAllowlist?: Set<string>,
  *   sphereArtworkAllowlist?: Set<string>,
+ *   customSvgAllowlist?: Set<string>,
+ *   svgAssetAllowlist?: Set<string>,
  *   siteBrandPattern?: RegExp,
  * }} [options]
  * @returns {{ passed: boolean, failures: string[] }}
@@ -262,6 +350,9 @@ export function runCoreIdiomChecks(rootDir, options = {}) {
       options.tomSelectAllowlist ?? DEFAULT_TOM_SELECT_ALLOWLIST,
     sphereArtworkAllowlist:
       options.sphereArtworkAllowlist ?? DEFAULT_SPHERE_ARTWORK_ALLOWLIST,
+    customSvgAllowlist:
+      options.customSvgAllowlist ?? DEFAULT_CUSTOM_SVG_ALLOWLIST,
+    svgAssetAllowlist: options.svgAssetAllowlist ?? DEFAULT_SVG_ASSET_ALLOWLIST,
     siteBrandPattern: options.siteBrandPattern ?? DEFAULT_SITE_BRAND_PATTERN,
   };
 

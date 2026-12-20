@@ -3,12 +3,12 @@ id: privacy
 name: "Privacy Policy"
 type: article
 tags: []
-summary: "Explains the wiki's zero-tracking policy and documents browser local and session storage keys used for preferences."
+summary: "Explains the wiki's no-tracking policy, Google Search Console aggregate search reporting, hosting logs, and browser storage keys."
 ---
 
-*Last updated: 2026-12-16.*
+*Last updated: 2026-12-18.*
 
-Spheres Wiki is a free, non-commercial reference site. We collect no analytics, use no tracking cookies, and require no accounts.
+Spheres Wiki is a free, non-commercial reference site. We run no on-site analytics scripts, use no tracking cookies, and require no accounts. We review aggregated search-performance reports in [Google Search Console](#google-search-console).
 
 ## Browser Storage
 
@@ -107,9 +107,15 @@ You can clear all stored values via your browser's developer tools (Application 
 
 This site is hosted on **GitHub Pages** (GitHub, Inc. / Microsoft). GitHub automatically collects server access logs including IP addresses for security and operational purposes. This is outside our control. GitHub's privacy statement: [docs.github.com](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
+## Google Search Console
+
+We use **Google Search Console** to monitor indexing health, crawl errors, and how Spheres Wiki appears in Google Search results. Google provides aggregated, non-personally-identifiable search analytics, including search queries, impressions, clicks, average ranking position, and country or device summaries. This data comes from Google Search activity, not from on-site tracking.
+
+Google Search Console adds no scripts, tracking pixels, or cookies to Spheres Wiki. It does not track your browsing activity on this site. Google collects that search activity when you use Google Search, under Google's privacy policy: [policies.google.com/privacy](https://policies.google.com/privacy).
+
 ## Third-Party Links
 
-This site links to external services including GitHub, Discord, Google Docs, Drop Dead Studios, and DriveThruRPG. Outbound store links to DriveThruRPG append an affiliate identifier (`affiliate_id`) governed by DriveThruRPG's own privacy policy, while Spheres Wiki itself collects no analytics or tracking cookies. Those services have their own privacy policies independent of this site. Following an external link means you are subject to that service's terms, not ours.
+This site links to external services including GitHub, Discord, Google Docs, Drop Dead Studios, and DriveThruRPG. Outbound store links to DriveThruRPG append an affiliate identifier (`affiliate_id`) that goes directly to Rednal of the original [Spheres of Power Wiki](http://spheresofpower.wikidot.com/) — Spheres Wiki is provided as a public good at the maintainer's own expense and earns no revenue. Those links are governed by DriveThruRPG's own privacy policy, while Spheres Wiki itself runs no on-site analytics scripts or tracking cookies. External services have their own privacy policies independent of this site. Following an external link means you are subject to that service's terms, not ours.
 
 ## Contact
 

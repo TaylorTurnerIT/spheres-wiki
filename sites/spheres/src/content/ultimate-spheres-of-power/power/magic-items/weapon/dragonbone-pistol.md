@@ -26,4 +26,4 @@ A misfire with a dragonbone pistol causes the spell to be immediately lost. The 
 **Construction Requirements**
 Smith Magical Weapons And Armor, Craft Implement Of Power, Destruction sphere (Fire Blast (blast type, fire)), Enhancement sphere; **Cost** 17,300 gp
 
-**Wiki Note:** A dragonbone pistol's enhancement bonus as an implement is equal to its constant enhancement bonus as an item. Other effects which would increase the dragonbone pistole's enhancement bonus, such as using the Enhancement sphere, do not increase the pistol's caster level bonus.
+**Wiki Note:** A dragonbone pistol's enhancement bonus as an implement is equal to its constant enhancement bonus as an item. Other effects which would increase the dragonbone pistol's enhancement bonus, such as using the Enhancement sphere, do not increase the pistol's caster level bonus.

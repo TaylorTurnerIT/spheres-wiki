@@ -101,6 +101,18 @@ const publisherGroups = groupByPublisher(storeBooks);
   <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Store" }]} />
   <h1 class="sr-only">Store</h1>
 
+  <aside class="store-support-note" aria-label="Supporting the authors and affiliate disclosure">
+    <p>
+      <strong>Support the authors:</strong> Spheres Wiki is provided as a public good at the
+      maintainer&rsquo;s own expense and earns no revenue. If you want to support the wiki,
+      purchase books below so the authors can continue making new content. All affiliate links
+      on this page go directly to <strong>Rednal</strong> in acknowledgement of the original{" "}
+      <a href="http://spheresofpower.wikidot.com/" target="_blank" rel="noopener noreferrer">Spheres of Power Wiki</a>{" "}
+      and the authors and contributors who ported the rules.{" "}
+      <a href={url("/about/#acknowledgements")}>Read full acknowledgements &rarr;</a>
+    </p>
+  </aside>
+
   <StoreBar coreBooks={featuredCoreBooks} showHeader={false} eagerCoreBooks>
     <SectionHeading slot="core-heading" level="eyebrow" label="Core Books" size="md" />
   </StoreBar>
@@ -133,6 +145,32 @@ const publisherGroups = groupByPublisher(storeBooks);
 
 <style is:global>
   @layer components {
+    .store-support-note {
+      margin: 0 0 var(--sp-4);
+      padding: var(--sp-3) var(--sp-4);
+      background: var(--clr-bg);
+      border: 1px solid var(--clr-border);
+      border-left: 3px solid var(--clr-brand);
+      border-radius: var(--radius);
+      font-size: var(--fs-sm);
+      line-height: 1.55;
+      color: var(--clr-text);
+    }
+
+    .store-support-note p {
+      margin: 0;
+    }
+
+    .store-support-note a {
+      color: var(--clr-active);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .store-support-note a:hover {
+      color: var(--clr-brand);
+    }
+
     .store-arrivals {
       margin-top: var(--sp-5);
     }

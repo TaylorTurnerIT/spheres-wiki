@@ -3,7 +3,7 @@ id: about
 name: "About"
 type: article
 tags: []
-summary: "Introduces Spheres Wiki, its four Pathfinder 1e Spheres systems, content preferences, and licensing."
+summary: "Introduces Spheres Wiki, its acknowledgements, four Pathfinder 1e Spheres systems, content preferences, and licensing."
 ---
 
 ## What Is Spheres Wiki?
@@ -11,6 +11,14 @@ summary: "Introduces Spheres Wiki, its four Pathfinder 1e Spheres systems, conte
 Spheres Wiki is a fast, static, ad-free reference site for the Spheres tabletop roleplaying ruleset from Drop Dead Studios and all indexed Spheres publishers. It replaces the legacy Wikidot site with instant client-side search, clean typography, and direct source attribution.
 
 All game rules on the site are generated from structured content files with cross-referenced talents, feats, spheres, classes, and archetypes.
+
+## Acknowledgements
+
+Spheres Wiki exists only because of the incredible work of **Rednal**, the original [Spheres of Power Wiki on Wikidot](http://spheresofpower.wikidot.com/), and the authors and contributors who built and maintained it. Their work porting the rules into a structured reference made this site possible.
+
+The maintainer's primary contribution is the site itself, built in close collaboration with Rednal and close friends who provided user testing and advice.
+
+This wiki is provided as a public good at the maintainer's own expense and earns no revenue. All affiliate links in the [Store](/store/) go directly to Rednal. If you want to support the wiki, support the authors by purchasing their books in the [Store](/store/) so they can continue making new content.
 
 ## The Four Systems
 
@@ -38,7 +46,7 @@ Every talent, feat, trait, and article shows its source book so you can verify t
 
 Errata updates are tracked alongside source books and applied in publication order while keeping original book attribution intact.
 
-Spheres Wiki collects no analytics, uses no tracking cookies, and requires no accounts. Read the [Privacy Policy](/privacy/) for browser storage details and the [Legal & OGL](/legal/) page for Open Game License notices and icon attributions.
+Spheres Wiki runs no on-site analytics scripts, uses no tracking cookies, and requires no accounts. Read the [Privacy Policy](/privacy/) for browser storage, hosting, and Google Search Console details. Read the [Legal & OGL](/legal/) page for Open Game License notices and icon attributions.
 
 ## Navigating the Wiki
 
