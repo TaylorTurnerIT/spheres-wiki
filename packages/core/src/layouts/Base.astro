@@ -315,19 +315,30 @@ const collageEarlyBootBody = String.raw`
       }
 `;
 
-const combinedEarlyBootBody = [
-  coreEarlyBootBody,
-  includeCollageShuffle ? collageEarlyBootBody : "",
-  ...extraEarlyBootScripts,
-]
-  .filter(Boolean)
-  .join("\n");
-const earlyBootScript = compactInlineScript(
-  `(function(){\n${earlyBootVars}\n${combinedEarlyBootBody}\n})();`,
+const buildEarlyBootVariant = (withCollage: boolean) => {
+  const body = [
+    coreEarlyBootBody,
+    withCollage ? collageEarlyBootBody : "",
+    ...extraEarlyBootScripts,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return compactInlineScript(`(function(){\n${earlyBootVars}\n${body}\n})();`);
+};
+const standardEarlyBootScript = buildEarlyBootVariant(false);
+const collageEarlyBootScript = buildEarlyBootVariant(true);
+const earlyBootScript = includeCollageShuffle
+  ? collageEarlyBootScript
+  : standardEarlyBootScript;
+// Emit both boot-script hashes in every route's CSP so View Transitions
+// (which intersect <meta> CSP policies across navigations) allow navigating
+// freely between system hubs (with collage shuffle) and all other routes.
+const cspContent = buildContentSecurityPolicy(
+  [standardEarlyBootScript, collageEarlyBootScript],
+  {
+    isDev: import.meta.env.DEV,
+  },
 );
-const cspContent = buildContentSecurityPolicy([earlyBootScript], {
-  isDev: import.meta.env.DEV,
-});
 ---
 <!doctype html>
 <html lang="en">

@@ -74,7 +74,9 @@ describe("Content Security Policy (#273)", () => {
     expect(base).toContain(
       '<meta http-equiv="Content-Security-Policy" content={cspContent} />',
     );
-    expect(base).toContain("buildContentSecurityPolicy([earlyBootScript]");
+    expect(base).toContain(
+      "buildContentSecurityPolicy(\n  [standardEarlyBootScript, collageEarlyBootScript],",
+    );
     expect(base).toContain("<script is:inline set:html={earlyBootScript} />");
     expect(tabFragment).toContain(
       '<meta http-equiv="Content-Security-Policy" content={cspContent} />',
