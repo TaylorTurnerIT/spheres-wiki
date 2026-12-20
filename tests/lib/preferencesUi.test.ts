@@ -2,13 +2,16 @@ import {
   CONTENT_SCALE_STEPS,
   DEFAULT_CARD_VIEW,
   DEFAULT_CONTENT_SCALE,
+  DEFAULT_SHOW_RECENT_HISTORY,
   formatExpiredSharedUiCookie,
   formatSharedUiCookie,
   normalizeCardView,
   normalizeContentScale,
+  normalizeShowRecentHistory,
   readSharedUiCookie,
   readStoredCardView,
   readStoredContentScale,
+  readStoredShowRecentHistory,
   readStoredTheme,
   resolveSharedCookieDomain,
   SHARED_UI_COOKIE_NAME,
@@ -47,7 +50,12 @@ describe("core preferencesUi", () => {
     expect(resolveSharedCookieDomain("spheres.wiki")).toBeNull();
 
     const header = formatSharedUiCookie(
-      { scale: 115, cardView: "compact", theme: "parchment" },
+      {
+        scale: 115,
+        cardView: "compact",
+        theme: "parchment",
+        showRecentHistory: false,
+      },
       domain,
     );
     expect(header).toContain(`${SHARED_UI_COOKIE_NAME}=`);
@@ -60,6 +68,7 @@ describe("core preferencesUi", () => {
       scale: 115,
       cardView: "compact",
       theme: "parchment",
+      showRecentHistory: false,
     });
     expect(readSharedUiCookie(`${SHARED_UI_COOKIE_NAME}=not-json`)).toEqual({});
   });
@@ -124,5 +133,29 @@ describe("core preferencesUi", () => {
     expect(
       readStoredTheme("spheres-wiki-theme", { getItem: () => null }, ""),
     ).toBeNull();
+  });
+
+  it("normalizes and reads stored showRecentHistory with cookie fallback", () => {
+    expect(DEFAULT_SHOW_RECENT_HISTORY).toBe(true);
+    expect(normalizeShowRecentHistory("false")).toBe(false);
+    expect(normalizeShowRecentHistory(" false ")).toBe(false);
+    expect(normalizeShowRecentHistory(false)).toBe(false);
+    expect(normalizeShowRecentHistory("true")).toBe(true);
+    expect(normalizeShowRecentHistory(null)).toBe(true);
+    expect(normalizeShowRecentHistory(undefined)).toBe(true);
+
+    const hiddenStore = {
+      getItem: (key: string) =>
+        key === UI_PREF_KEYS.showRecentHistory ? "false" : null,
+    };
+    expect(readStoredShowRecentHistory(hiddenStore, "")).toBe(false);
+
+    const emptyStore = { getItem: () => null };
+    const cookie = formatSharedUiCookie(
+      { showRecentHistory: false },
+      null,
+    ).split(";")[0];
+    expect(readStoredShowRecentHistory(emptyStore, cookie)).toBe(false);
+    expect(readStoredShowRecentHistory(emptyStore, "")).toBe(true);
   });
 });

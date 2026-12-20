@@ -6,10 +6,12 @@ import {
   compactProvenance,
   DEFAULT_CARD_VIEW,
   DEFAULT_CONTENT_SCALE,
+  DEFAULT_SHOW_RECENT_HISTORY,
   normalizeCardView,
   normalizeContentScale,
   readStoredCardView,
   readStoredContentScale,
+  readStoredShowRecentHistory,
   syncSharedUiCookie,
 } from "@spheres-wiki/core/lib/preferencesUi";
 import {
@@ -43,6 +45,7 @@ export interface ContentPreferences {
   powerEdition: PowerEdition;
   contentScale: number;
   sphereCardView: SphereCardView;
+  showRecentHistory: boolean;
   showUnverifiedImports: boolean;
 }
 
@@ -54,6 +57,7 @@ export const PREF_KEYS = {
   powerEdition: `${PREF_STORAGE_PREFIX}power-edition`,
   contentScale: `${PREF_STORAGE_PREFIX}content-scale`,
   sphereCardView: `${PREF_STORAGE_PREFIX}sphere-card-view`,
+  showRecentHistory: `${PREF_STORAGE_PREFIX}show-recent-history`,
   showUnverifiedImports: `${PREF_STORAGE_PREFIX}show-unverified-imports`,
 } as const;
 
@@ -233,7 +237,7 @@ export function classifyBookProvenance(
   return classifyEntryProvenance(book, undefined, "power");
 }
 
-/** Build the default content preferences (all publishers visible, Polished Power, 100% scale, full sphere cards, unverified imports off). */
+/** Build the default content preferences (all publishers visible, Polished Power, 100% scale, full sphere cards, recent history on, unverified imports off). */
 export function buildDefaultPreferences(): ContentPreferences {
   return {
     hiddenPublishers: [],
@@ -241,6 +245,7 @@ export function buildDefaultPreferences(): ContentPreferences {
     powerEdition: DEFAULT_POWER_EDITION,
     contentScale: DEFAULT_CONTENT_SCALE,
     sphereCardView: DEFAULT_SPHERE_CARD_VIEW,
+    showRecentHistory: DEFAULT_SHOW_RECENT_HISTORY,
     showUnverifiedImports: false,
   };
 }
@@ -454,13 +459,18 @@ function readPreferencesFromStore(
         includeUiCookie &&
         (storeLength === 0 ||
           store.getItem(PREF_KEYS.contentScale) === null ||
-          store.getItem(PREF_KEYS.sphereCardView) === null);
+          store.getItem(PREF_KEYS.sphereCardView) === null ||
+          store.getItem(PREF_KEYS.showRecentHistory) === null);
       const cookieString =
         needsCookieFallback && typeof document !== "undefined"
           ? document.cookie
           : "";
       prefs.contentScale = readStoredContentScale(store, cookieString);
       prefs.sphereCardView = readStoredCardView(store, cookieString);
+      prefs.showRecentHistory = readStoredShowRecentHistory(
+        store,
+        cookieString,
+      );
     }
     if (checkLegacy && storeLength !== 0) {
       migrateLegacyPreferences(store, prefs);
@@ -555,6 +565,12 @@ export function savePreferences(
       store.setItem(PREF_KEYS.sphereCardView, sphereCardView);
     }
 
+    if (prefs.showRecentHistory) {
+      store.removeItem(PREF_KEYS.showRecentHistory);
+    } else {
+      store.setItem(PREF_KEYS.showRecentHistory, "false");
+    }
+
     if (prefs.showUnverifiedImports) {
       store.setItem(PREF_KEYS.showUnverifiedImports, "true");
     } else {
@@ -563,7 +579,11 @@ export function savePreferences(
 
     if (storage === undefined) {
       syncSharedUiCookie(
-        { scale, cardView: sphereCardView },
+        {
+          scale,
+          cardView: sphereCardView,
+          showRecentHistory: prefs.showRecentHistory,
+        },
         SHARED_UI_COOKIE_DOMAIN,
       );
       invalidatePreferencesCache(false);
@@ -613,7 +633,11 @@ export function resetAllPreferences(
   }
   if (storage === undefined) {
     syncSharedUiCookie(
-      { scale: DEFAULT_CONTENT_SCALE, cardView: DEFAULT_CARD_VIEW },
+      {
+        scale: DEFAULT_CONTENT_SCALE,
+        cardView: DEFAULT_CARD_VIEW,
+        showRecentHistory: DEFAULT_SHOW_RECENT_HISTORY,
+      },
       SHARED_UI_COOKIE_DOMAIN,
     );
     invalidatePreferencesCache(true);

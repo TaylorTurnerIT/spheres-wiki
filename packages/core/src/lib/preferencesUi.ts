@@ -13,11 +13,13 @@ export const CONTENT_SCALE_STEPS = [
 
 export const DEFAULT_CONTENT_SCALE = 100;
 export const DEFAULT_CARD_VIEW: CardView = "full";
+export const DEFAULT_SHOW_RECENT_HISTORY = true;
 
 /** @public Storage keys for universal reading-display preferences. */
 export const UI_PREF_KEYS = {
   contentScale: "pref:content-scale",
   cardView: "pref:sphere-card-view",
+  showRecentHistory: "pref:show-recent-history",
 } as const;
 
 /** @public First-party shared cookie name for cross-subdomain UI preferences. */
@@ -28,6 +30,7 @@ export interface SharedUiCookiePayload {
   scale?: number;
   cardView?: CardView;
   theme?: string;
+  showRecentHistory?: boolean;
 }
 
 type ReadableStorage = Pick<Storage, "getItem">;
@@ -45,6 +48,12 @@ export function normalizeContentScale(raw: unknown): number {
 /** Validate a stored or requested collapsible card view (`"compact"` or default `"full"`). */
 export function normalizeCardView(raw: unknown): CardView {
   return String(raw ?? "").trim() === "compact" ? "compact" : "full";
+}
+
+/** Validate a stored or requested recent history visibility preference (default `true`). */
+export function normalizeShowRecentHistory(raw: unknown): boolean {
+  if (typeof raw === "boolean") return raw;
+  return String(raw ?? "").trim() !== "false";
 }
 
 /** @public Parse the lightweight first-party shared UI cookie if present. */
@@ -73,6 +82,9 @@ export function readSharedUiCookie(
       }
       if (typeof parsed.theme === "string" && parsed.theme.trim()) {
         out.theme = parsed.theme.trim();
+      }
+      if (typeof parsed.showRecentHistory === "boolean") {
+        out.showRecentHistory = parsed.showRecentHistory;
       }
       return out;
     } catch {
@@ -141,6 +153,13 @@ function mergeSharedUiPayload(
     const cleanTheme = patch.theme.trim();
     if (!cleanTheme || cleanTheme === "system") delete merged.theme;
     else merged.theme = cleanTheme;
+  }
+  if (patch.showRecentHistory !== undefined) {
+    if (patch.showRecentHistory === DEFAULT_SHOW_RECENT_HISTORY) {
+      delete merged.showRecentHistory;
+    } else {
+      merged.showRecentHistory = patch.showRecentHistory;
+    }
   }
   return merged;
 }
@@ -261,6 +280,21 @@ export function readStoredCardView(
     normalizeCardView,
     (cookie) => cookie.cardView,
     DEFAULT_CARD_VIEW,
+    storage,
+    cookieString,
+  );
+}
+
+/** Read recent history strip visibility from storage with optional shared-cookie fallback. */
+export function readStoredShowRecentHistory(
+  storage?: ReadableStorage | null,
+  cookieString?: string,
+): boolean {
+  return readStoredUiPref(
+    UI_PREF_KEYS.showRecentHistory,
+    normalizeShowRecentHistory,
+    (cookie) => cookie.showRecentHistory,
+    DEFAULT_SHOW_RECENT_HISTORY,
     storage,
     cookieString,
   );

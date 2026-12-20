@@ -465,6 +465,7 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
         powerEdition: "original",
         contentScale: 115,
         sphereCardView: "full",
+        showRecentHistory: true,
         showUnverifiedImports: false,
       },
       localStorage,
@@ -521,6 +522,7 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     localStorage.setItem(PREF_KEYS.powerEdition, "original");
     localStorage.setItem(PREF_KEYS.contentScale, "120");
     localStorage.setItem(PREF_KEYS.sphereCardView, "compact");
+    localStorage.setItem(PREF_KEYS.showRecentHistory, "false");
     localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
 
     const reset = resetAllPreferences(localStorage);
@@ -574,6 +576,25 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     savePreferences(buildDefaultPreferences(), localStorage);
     expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBeNull();
     expect(readPreferences(localStorage).sphereCardView).toBe("full");
+  });
+
+  it("defaults showRecentHistory to true without exclusions and persists only when disabled", () => {
+    expect(buildDefaultPreferences().showRecentHistory).toBe(true);
+    expect(readPreferences(localStorage).showRecentHistory).toBe(true);
+
+    const hiddenPrefs = {
+      ...buildDefaultPreferences(),
+      showRecentHistory: false,
+    };
+    expect(hasActivePreferenceExclusions(hiddenPrefs)).toBe(false);
+
+    savePreferences(hiddenPrefs, localStorage);
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBe("false");
+    expect(readPreferences(localStorage).showRecentHistory).toBe(false);
+
+    savePreferences(buildDefaultPreferences(), localStorage);
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
+    expect(readPreferences(localStorage).showRecentHistory).toBe(true);
   });
 
   it("migrates legacy per-system and edition keys once and removes them from storage", () => {
@@ -783,6 +804,7 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(privacy).toContain("pref:content-scale");
     expect(privacy).toContain("sw_ui");
     expect(privacy).toContain("pref:sphere-card-view");
+    expect(privacy).toContain("pref:show-recent-history");
     expect(privacy).toContain("pref:show-unverified-imports");
     expect(privacy).not.toContain("pref:*-third-party");
     expect(privacy).not.toContain("pref:*-polished");
