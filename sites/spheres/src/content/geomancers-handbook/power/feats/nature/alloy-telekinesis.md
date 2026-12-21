@@ -2,6 +2,7 @@
 id: "alloy-telekinesis"
 name: "Alloy Telekinesis"
 sphere: nature
+dualSphere: telekinesis
 tags: []
 tier: feat
 summary: "Combine recover ore and telekinesis in one action; adding a step of casting time uses caster level for the attack and adds your casting modifier to damage."

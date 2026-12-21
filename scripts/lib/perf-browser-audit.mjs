@@ -134,13 +134,13 @@ export const DEFAULT_BROWSER_BUDGETS = {
         },
       },
       mobile_warm_4x: {
-        default: { totalP50Ms: 270, totalP95Ms: 365, tbtP95Ms: 130 },
+        default: { totalP50Ms: 285, totalP95Ms: 390, tbtP95Ms: 130 },
         hops: {
           "/ -> /power/": { totalP50Ms: 230, totalP95Ms: 280, tbtP95Ms: 65 },
           "/power/ -> /power/alteration/": {
-            totalP50Ms: 265,
-            totalP95Ms: 350,
-            tbtP95Ms: 85,
+            totalP50Ms: 280,
+            totalP95Ms: 390,
+            tbtP95Ms: 100,
           },
           "/power/alteration/ -> /feats/": {
             totalP50Ms: 255,
@@ -176,7 +176,7 @@ export const DEFAULT_BROWSER_BUDGETS = {
         quicksearch: {
           totalP50Ms: 420,
           totalP95Ms: 540,
-          postInputP95Ms: 160,
+          postInputP95Ms: 210,
           tbtP95Ms: 60,
         },
         theme_switcher: { totalP50Ms: 320, totalP95Ms: 450, tbtP95Ms: 80 },

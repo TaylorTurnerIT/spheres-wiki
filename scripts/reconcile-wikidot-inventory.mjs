@@ -18,6 +18,7 @@ import {
   inferFromPath,
   STAGED_SYSTEMS,
 } from "../sites/spheres/src/spheres/lib/inferFromPath.ts";
+import { SPHERES_ROUTABLE_SYSTEMS } from "../sites/spheres/src/spheres/wikiPlugins.ts";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 import {
   applySourceEvidence,
@@ -55,7 +56,7 @@ const DEFAULT_ARCHIVE_DIR = path.resolve(
   "../spheresofpower-wikidot-archive/pages",
 );
 const OUT_OF_SCOPE_PRESCAN_SHARD = "out_of_scope_prescan";
-const LIVE_SYSTEMS = new Set(["power", "might", "guile", "champions", "pf1e"]);
+const LIVE_SYSTEMS = new Set([...SPHERES_ROUTABLE_SYSTEMS, "pf1e"]);
 const EXACT_OWNED_TYPES = new Set(["archetype", "class", "sphere"]);
 
 const CITATION_TITLES = {

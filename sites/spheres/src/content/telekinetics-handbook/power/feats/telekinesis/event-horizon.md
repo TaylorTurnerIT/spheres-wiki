@@ -2,6 +2,7 @@
 id: "event-horizon"
 name: "Event Horizon"
 sphere: telekinesis
+dualSphere: dark
 tags: []
 tier: feat
 summary: "Apply Gravity Well or Gravity Shift as a Dark sphere darkness talent across a darkness or blot, or Gravity Manipulation as a darkness or blot talent."

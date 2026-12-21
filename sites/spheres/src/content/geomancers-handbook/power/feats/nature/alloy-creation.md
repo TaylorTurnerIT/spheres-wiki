@@ -2,6 +2,7 @@
 id: "alloy-creation"
 name: "Alloy Creation"
 sphere: nature
+dualSphere: creation
 tags: []
 tier: feat
 summary: "Create and alter objects from metals your recover ore can summon without Expanded Materials; magnetize and heat metal treat your recover ore size as doubled."

@@ -19,6 +19,7 @@ import http from "node:http";
 import path from "node:path";
 import process from "node:process";
 import puppeteer from "puppeteer-core";
+import { resolveChromePath } from "./lib/chrome.mjs";
 import {
   buildEquivalenceCells,
   comparePngBuffers,
@@ -43,28 +44,6 @@ const MIME_TYPES = {
   ".woff2": "font/woff2",
   ".ico": "image/x-icon",
 };
-
-function findChromeExecutable() {
-  const explicit =
-    process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH;
-  if (explicit) {
-    if (!fs.existsSync(explicit)) {
-      throw new Error(`Configured Chrome executable not found: ${explicit}`);
-    }
-    return explicit;
-  }
-  const candidates = [
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-  ];
-  const found = candidates.find((candidate) => fs.existsSync(candidate));
-  if (!found) {
-    throw new Error("Chrome not found; set CHROME_PATH to a Chrome binary.");
-  }
-  return found;
-}
 
 function resolveStaticFile(rootDir, rawUrl) {
   const urlPath = (rawUrl || "/").split("?")[0].split("#")[0];
@@ -337,7 +316,10 @@ async function main() {
       : await startStaticServer(args.candidate);
 
   const browser = await puppeteer.launch({
-    executablePath: findChromeExecutable(),
+    executablePath: resolveChromePath({
+      requireExplicitInCi: false,
+      purpose: "CSS equivalence verification",
+    }),
     headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
   });

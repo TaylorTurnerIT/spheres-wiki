@@ -2,6 +2,7 @@
 id: "tactile-illusion"
 name: "Tactile Illusion"
 sphere: illusion
+dualSphere: telekinesis
 tags: []
 tier: feat
 summary: "Allow your illusions to deal lethal damage and support weight or block movement up to your telekinesis size limit for creatures who have not disbelieved."

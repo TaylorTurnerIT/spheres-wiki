@@ -2,6 +2,7 @@
 id: "cooperative-destruction"
 name: "Cooperative Destruction"
 sphere: creation
+dualSphere: destruction
 tags: []
 tier: feat
 summary: "Boost an ally's fire or electric destructive blast CL by 1 + 1 per 4 repair CL (ready action, or 1 SP immediate), or spend 1-2 SP to boost your own."

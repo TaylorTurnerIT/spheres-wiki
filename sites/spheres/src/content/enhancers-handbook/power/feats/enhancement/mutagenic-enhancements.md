@@ -2,6 +2,7 @@
 id: "mutagenic-enhancements"
 name: "Mutagenic Enhancements"
 sphere: enhancement
+dualSphere: alteration
 tags: []
 tier: feat
 summary: "Enhance a creature to grant it a shapeshift trait, making the effect polymorph; only one such enhancement at a time, and the trait ignores your shapeshift limit."

@@ -1,7 +1,9 @@
 {
-  "$comment": "Conflict-free UX fuzzer warning ratchet (Issues #110, #313). Errors must always be 0. CI fails if any warning category exceeds its ceiling; lower ceilings as warnings are burned down.",
+  "$comment": "Conflict-free UX fuzzer warning ratchet (Issues #110, #313). Errors must always be 0. Raw counts in `warnings` fail if exceeded; categories in `uniqueWarnings` track distinct `(viewport, route, selector)` UI signatures so benign content additions (more hub links or rows) do not flake CI while new small-control components or regressed routes fail.",
   "warnings": {
-    "missing-hover": 1,
-    "touch-target-small": 4282
+    "missing-hover": 1
+  },
+  "uniqueWarnings": {
+    "touch-target-small": 110
   }
 }

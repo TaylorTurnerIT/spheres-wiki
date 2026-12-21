@@ -2,6 +2,7 @@
 id: "hypnotic-darkness"
 name: "Hypnotic Darkness"
 sphere: dark
+dualSphere: mind
 tags: []
 tier: feat
 summary: "Your areas of darkness and blot always count as imbued with Looming Darkness when you use the Confusion, Fascinate, Fear, or Sleep talents."

@@ -2,6 +2,7 @@
 id: "formed-construct"
 name: "Formed Construct"
 sphere: blood
+dualSphere: conjuration
 tags: []
 tier: feat
 summary: "Grant a Conjuration form talent you possess to any blood construct you create."

@@ -4,6 +4,7 @@
  * `scripts/validate.mjs` body rules and Zod frontmatter contracts.
  */
 import { stringify as stringifyYaml } from "yaml";
+import { ensureV59SafeId } from "./entry-id.mjs";
 import { convertWikidotTable, normalizeQuotes } from "./wikidot-markup.mjs";
 
 const CITATION_BRACKET_RE =
@@ -21,12 +22,7 @@ export function slugifyArchiveId(raw) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
   if (!cleaned) return "untitled";
-  const prefix6 = cleaned.slice(0, 6);
-  const looksLikeHexColor =
-    prefix6.length === 6 &&
-    /^[0-9a-f]+$/.test(prefix6) &&
-    /[0-9]/.test(prefix6);
-  return looksLikeHexColor ? `entry-${cleaned}` : cleaned;
+  return ensureV59SafeId(cleaned);
 }
 
 /** Convert a Wikidot `[[collapsible ...]]` opening line into HTML `<details>`. */

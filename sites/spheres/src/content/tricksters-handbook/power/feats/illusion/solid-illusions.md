@@ -2,6 +2,7 @@
 id: "solid-illusions"
 name: "Solid Illusions"
 sphere: illusion
+dualSphere: enhancement
 tags: []
 tier: feat
 summary: "Apply Enhancement sphere effects to your illusions or their specific parts as if they were real creatures or objects."

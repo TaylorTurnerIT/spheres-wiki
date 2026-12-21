@@ -5,46 +5,19 @@
  * so both Spheres Wiki and partner wikis share one browser verification engine.
  */
 
-import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import puppeteer from "puppeteer-core";
-
-const WAIT_MS = 450;
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+import {
+  getChromeVersion,
+  resolveChromePath,
+  waitForAnimationFrames,
+  waitForPageSettled,
+} from "./chrome.mjs";
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
-}
-
-function resolveChromePath() {
-  const explicit =
-    process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH;
-  if (explicit) {
-    if (!existsSync(explicit)) {
-      throw new Error(
-        `Configured Chrome executable does not exist: ${explicit}`,
-      );
-    }
-    return explicit;
-  }
-  if (process.env.CI) {
-    throw new Error("CI requires CHROME_PATH for the provisioned browser");
-  }
-  const candidates = [
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-  ];
-  const executable = candidates.find((candidate) => existsSync(candidate));
-  if (!executable) {
-    throw new Error(
-      "Chrome not found; set CHROME_PATH before running the browser smoke test",
-    );
-  }
-  return executable;
 }
 
 async function startCapture(page, run, capture, artifactDir) {
@@ -186,7 +159,14 @@ export async function waitForSelectorCount(page, selector, minCount = 1) {
 }
 
 function installTransitionProbe() {
-  const state = { events: [], frames: [], native: false, sampling: false };
+  const state = {
+    events: [],
+    frames: [],
+    native: false,
+    sampling: false,
+    pageLoaded: false,
+    transitionFinished: false,
+  };
   window.__spheresTransitionProbe = state;
 
   const mainSnapshot = () => {
@@ -273,7 +253,20 @@ function installTransitionProbe() {
       to: event?.to?.pathname,
       style: styleSnapshot(),
     });
+    if (name === "astro:page-load") {
+      state.pageLoaded = true;
+      if (!state.native) state.sampling = false;
+    }
+    if (
+      name === "view-transition-finished" ||
+      name === "view-transition-finished-error"
+    ) {
+      state.transitionFinished = true;
+      state.sampling = false;
+    }
     if (name === "astro:before-preparation") {
+      state.pageLoaded = false;
+      state.transitionFinished = false;
       state.sampling = true;
       state.sampleStart = performance.now();
       const sample = () => {
@@ -350,13 +343,16 @@ async function runSingleTransition(
   { baseUrl, fromRoute, toPath, expectedSystem, run, capture, artifactDir },
 ) {
   await page.goto(`${baseUrl}${fromRoute}`, { waitUntil: "load" });
-  await delay(250);
+  await waitForPageSettled(page);
   const stopCapture = await startCapture(page, run, capture, artifactDir);
   try {
     await page.evaluate((targetHref) => {
       const state = window.__spheresTransitionProbe;
       state.events = [];
       state.frames = [];
+      state.pageLoaded = false;
+      state.transitionFinished = false;
+      state.sampling = false;
       const link = [...document.querySelectorAll("a")].find(
         (candidate) => candidate.getAttribute("href") === targetHref,
       );
@@ -365,17 +361,22 @@ async function runSingleTransition(
       link.click();
     }, toPath);
     await page.waitForFunction(
-      (targetPath, expSys) =>
-        location.pathname === targetPath &&
-        (!expSys ||
-          Boolean(
-            document.querySelector(`.content-area[data-system="${expSys}"]`),
-          )),
+      (targetPath, expSys) => {
+        const state = window.__spheresTransitionProbe;
+        const onTarget =
+          location.pathname === targetPath &&
+          (!expSys ||
+            Boolean(
+              document.querySelector(`.content-area[data-system="${expSys}"]`),
+            ));
+        if (!onTarget || !state?.pageLoaded) return false;
+        return !state.native || state.transitionFinished;
+      },
       { timeout: 15_000 },
       toPath,
       expectedSystem ?? "",
     );
-    await delay(WAIT_MS);
+    await waitForAnimationFrames(page, 2);
     const trace = await page.evaluate(() => window.__spheresTransitionProbe);
     validateTrace(trace, run, toPath, expectedSystem);
     return trace;
@@ -441,12 +442,10 @@ export async function runViewTransitionSmoke(options) {
 
   let browser;
   try {
-    report.browser.executablePath = resolveChromePath();
-    report.browser.version = execFileSync(
-      report.browser.executablePath,
-      ["--version"],
-      { encoding: "utf8", timeout: 5_000 },
-    ).trim();
+    report.browser.executablePath = resolveChromePath({
+      purpose: "the browser smoke test",
+    });
+    report.browser.version = getChromeVersion(report.browser.executablePath);
     console.log(`Chrome executable: ${report.browser.executablePath}`);
     console.log(`Chrome version: ${report.browser.version}`);
     browser = await puppeteer.launch({

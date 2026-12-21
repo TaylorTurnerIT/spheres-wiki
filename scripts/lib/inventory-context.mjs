@@ -131,15 +131,12 @@ function bookTitles(slugs, repoRoot) {
   const byTitle = new Map();
   const bySlug = new Map();
   for (const slug of slugs) {
-    const siteFile = path.join(
+    const file = path.join(
       repoRoot,
       "sites/spheres/src/content",
       slug,
       "_book.yaml",
     );
-    const file = fs.existsSync(siteFile)
-      ? siteFile
-      : path.join(repoRoot, "src/content", slug, "_book.yaml");
     if (!fs.existsSync(file)) continue;
     const { title } = parseYaml(fs.readFileSync(file, "utf8")) ?? {};
     if (!title) continue;

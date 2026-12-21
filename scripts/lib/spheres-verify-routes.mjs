@@ -1,24 +1,18 @@
 import fs from "node:fs";
 import path from "node:path";
 import { buildCoreTagMap } from "@spheres-wiki/core/content/entryStore.ts";
-import {
-  acfClassName,
-  archetypeFeatureDetailPath,
-  classFeatureDetailPath,
-} from "@spheres-wiki/pf1e/lib/classAttachments.ts";
-import { getCanonicalFeatCategory } from "@spheres-wiki/pf1e/lib/featCategories.ts";
+import { systemIdKey } from "@spheres-wiki/core/lib/systemKey.ts";
 import { parse as parseYaml } from "yaml";
-import { SITE_ORIGIN, SYSTEMS } from "../../sites/spheres/src/config/site.ts";
-import {
-  boonDetailPath,
-  drawbackDetailPath,
-  traditionDetailPath,
-} from "../../sites/spheres/src/spheres/castingTraditions/routes.ts";
-import { CANONICAL_ARTICLE_ROUTES } from "../../sites/spheres/src/spheres/lib/articleRoutes.ts";
+import { SITE_ORIGIN } from "../../sites/spheres/src/config/site.ts";
 import { assignSystemUniqueIds } from "../../sites/spheres/src/spheres/lib/entryIdentity.ts";
 import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization.ts";
-import { STAGED_SYSTEMS } from "../../sites/spheres/src/spheres/lib/inferFromPath.ts";
-import { getMagicItemUrl } from "../../sites/spheres/src/spheres/lib/magicItemCategories.ts";
+import {
+  SPHERES_CANONICAL_ARTICLE_ROUTES,
+  SPHERES_KNOWN_SYSTEMS,
+  SPHERES_PLUGIN_REGISTRY,
+  SPHERES_ROUTABLE_SYSTEMS,
+  STAGED_SYSTEMS,
+} from "../../sites/spheres/src/spheres/wikiPlugins.ts";
 import { loadBookMeta } from "./book-meta.mjs";
 import { getMarkdownFilesRecursively } from "./content-files.mjs";
 
@@ -29,12 +23,15 @@ function readFrontmatter(filePath) {
 }
 
 function parseEntryFile(filePath, contentDir, bookMeta) {
-  const relative = path.relative(contentDir, filePath);
-  const [sourceBook, ...entryParts] = relative.split(path.sep);
+  const relative = path
+    .relative(contentDir, filePath)
+    .replaceAll(path.sep, "/");
+  const [sourceBook, ...entryParts] = relative.split("/");
+  const entryId = entryParts.join("/").replace(/\.md$/i, "");
   const meta = bookMeta.get(sourceBook);
   const normalized = normalizeEntryData(
     readFrontmatter(filePath),
-    entryParts.join("/"),
+    entryId,
     meta?.system,
   );
   if (!normalized.type || !normalized.id) return null;
@@ -77,86 +74,42 @@ function collectEntries(contentDir) {
   return { records, tagMap: buildCoreTagMap(tagBooks) };
 }
 
-function systemRoute(builder) {
-  return (entry, tagMap, archetypeClassMap) =>
-    SYSTEMS[entry.system] ? builder(entry, tagMap, archetypeClassMap) : null;
+const UNSCOPED_ROUTE_TYPES = new Set(["tag", "article"]);
+
+function createRouteResolveContext(tagMap, archetypeMap) {
+  const emptyMap = new Map();
+  const of = (type) => (type === "archetype" ? archetypeMap : emptyMap);
+  return {
+    books: new Map(),
+    tags: tagMap,
+    knownSystems: SPHERES_KNOWN_SYSTEMS,
+    routableSystems: SPHERES_ROUTABLE_SYSTEMS,
+    of,
+    get: (type, system, id) => of(type).get(systemIdKey(system, id)),
+  };
 }
 
-const ROUTE_BUILDERS = new Map([
-  ["tag", (entry) => `/tags/${entry.id}/`],
-  [
-    "article",
-    (entry) =>
-      entry.system
-        ? `/${entry.system}/articles/${entry.id}/`
-        : `/articles/${entry.id}/`,
-  ],
-  ["sphere", systemRoute((entry) => `/${entry.system}/${entry.id}/`)],
-  [
-    "talent",
-    systemRoute((entry) =>
-      entry.sphere ? `/${entry.system}/${entry.sphere}/${entry.id}/` : null,
-    ),
-  ],
-  [
-    "feat",
-    systemRoute((entry, tagMap) => {
-      const category = getCanonicalFeatCategory(entry, tagMap);
-      return `/${entry.system}/feats/${category}/${entry.id}/`;
-    }),
-  ],
-  ["magic-item", systemRoute(getMagicItemUrl)],
-  ["class", systemRoute((entry) => `/${entry.system}/classes/${entry.id}/`)],
-  [
-    "class-feature",
-    systemRoute((entry) =>
-      entry.className ? classFeatureDetailPath(entry) : null,
-    ),
-  ],
-  [
-    "class-trait",
-    systemRoute((entry) =>
-      entry.className
-        ? `/${entry.system}/classes/${entry.className}/traits/${entry.id}/`
-        : null,
-    ),
-  ],
-  [
-    "archetype",
-    systemRoute((entry) =>
-      entry.className
-        ? `/${entry.system}/classes/${entry.className}/${entry.id}/`
-        : null,
-    ),
-  ],
-  [
-    "archetype-feature",
-    systemRoute((entry, _tagMap, archetypeClassMap) => {
-      if (!entry.archetypeId) return null;
-      const ownerClass = entry.isAlternateClassFeature
-        ? acfClassName(entry.archetypeId)
-        : archetypeClassMap.get(`${entry.system}:${entry.archetypeId}`);
-      return ownerClass ? archetypeFeatureDetailPath(entry, ownerClass) : null;
-    }),
-  ],
-  [
-    "drawback",
-    (entry) => (entry.system === "power" ? drawbackDetailPath(entry) : null),
-  ],
-  [
-    "boon",
-    (entry) => (entry.system === "power" ? boonDetailPath(entry) : null),
-  ],
-  [
-    "tradition",
-    (entry) => (entry.system === "power" ? traditionDetailPath(entry) : null),
-  ],
-]);
+function resolveCanonicalRoute(entry, resolved) {
+  const typeDef = SPHERES_PLUGIN_REGISTRY.entryTypesByType.get(entry.type);
+  if (!typeDef?.urlOf) return null;
+  if (
+    !UNSCOPED_ROUTE_TYPES.has(entry.type) &&
+    !SPHERES_ROUTABLE_SYSTEMS.has(entry.system)
+  ) {
+    return null;
+  }
+  const ctx = resolved?.resolveCtx;
+  const enriched =
+    ctx && typeDef.enrichResolved ? typeDef.enrichResolved(entry, ctx) : entry;
+  return typeDef.urlOf(enriched, ctx);
+}
 
-const canonicalAliasPaths = Object.keys(CANONICAL_ARTICLE_ROUTES).map((key) => {
-  const [system, id] = key.split("/");
-  return `/${system}/articles/${id}/`;
-});
+const canonicalAliasPaths = Object.keys(SPHERES_CANONICAL_ARTICLE_ROUTES).map(
+  (key) => {
+    const [system, id] = key.split("/");
+    return `/${system}/articles/${id}/`;
+  },
+);
 
 const SPHERES_SEO_ASSERTIONS = [
   {
@@ -222,25 +175,20 @@ export function createSpheresRouteCheckConfig() {
     resolveEntriesForRouteCheck(contentDir) {
       const { records, tagMap } = collectEntries(contentDir);
       const assigned = assignSystemUniqueIds(records);
-      const archetypeClassMap = new Map();
+      const archetypeMap = new Map();
       for (const { entry } of assigned) {
         if (!entry.modifies && entry.type === "archetype" && entry.className) {
-          archetypeClassMap.set(`${entry.system}:${entry.id}`, entry.className);
+          archetypeMap.set(systemIdKey(entry.system, entry.id), entry);
         }
       }
       return {
         entries: assigned.map((r) => r.entry),
         recordCount: records.length,
         tagMap,
-        archetypeClassMap,
+        resolveCtx: createRouteResolveContext(tagMap, archetypeMap),
       };
     },
-    routeFor: (entry, resolved) =>
-      ROUTE_BUILDERS.get(entry.type)?.(
-        entry,
-        resolved?.tagMap,
-        resolved?.archetypeClassMap,
-      ) ?? null,
+    routeFor: (entry, resolved) => resolveCanonicalRoute(entry, resolved),
     isHiddenEntry: (entry) =>
       (entry.type === "class" && entry.system === "pf1e") ||
       Boolean(entry.system && STAGED_SYSTEMS.has(entry.system)),

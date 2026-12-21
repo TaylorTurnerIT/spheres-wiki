@@ -14,6 +14,7 @@ import {
   stripDangerousHtmlBlocks,
   stripHiddenPromptContent,
 } from "../../lib/content-security.mjs";
+import { ensureV59SafeId } from "../../lib/entry-id.mjs";
 import { isKnownCitationToken, listSubdirectories } from "./lexicon.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -72,12 +73,7 @@ export function slugifyId(raw) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
   if (!cleaned) return "untitled";
-  const prefix6 = cleaned.slice(0, 6);
-  const isHexColorPrefix =
-    prefix6.length === 6 &&
-    /^[0-9a-f]+$/.test(prefix6) &&
-    /[0-9]/.test(prefix6);
-  return isHexColorPrefix ? `entry-${cleaned}` : cleaned;
+  return ensureV59SafeId(cleaned);
 }
 
 /** Strip Wikidot `##color|text##` wrappers and stray `##RRGGBB|` prefixes. */

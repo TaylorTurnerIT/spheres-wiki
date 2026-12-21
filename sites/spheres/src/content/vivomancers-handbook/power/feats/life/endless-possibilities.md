@@ -2,6 +2,7 @@
 id: "endless-possibilities"
 name: "Endless Possibilities"
 sphere: life
+dualSphere: fate
 tags: []
 tier: feat
 summary: "Grant allies targeted by your Life sphere abilities a +1 luck bonus (+1 per 5 Life caster levels) to attacks, saves, and checks until their next turn ends."

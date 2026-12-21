@@ -19,7 +19,11 @@ const DEFAULT_CONTENT_DIR = path.resolve(
   "../../../sites/spheres/src/content",
 );
 
-const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
+export const VALID_POWER_EDITIONS = new Set([
+  "polished",
+  "ultimate",
+  "original",
+]);
 
 const EDITION_SWAP_BOOKS = {
   original: {
