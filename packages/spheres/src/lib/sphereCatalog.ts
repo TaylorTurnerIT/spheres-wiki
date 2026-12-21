@@ -129,6 +129,7 @@ export function buildSphereMetaDescription(
   return `${trimmed} ${sphereName} sphere reference for ${systemLabel}.`;
 }
 
+// Portable fallback when callers omit `resolveTagIds`; `packages/spheres` cannot import site `SPHERES_PLUGIN_REGISTRY`.
 function buildDefaultSphereTagIds(
   entry: TalentEntryLike | SphereFeatLike,
   tagMap: ReadonlyMap<string, CoreTagEntry>,
@@ -356,18 +357,45 @@ function classifyEntryProvenanceWithPolicy(
   );
 }
 
+function isPartnerSphereCompatible(
+  partner: SphereEntryLike,
+  partnerEdition: string | undefined,
+  currentEdition: string | undefined,
+  policy: EntryPolicy,
+  supersededSphereIds?: ReadonlySet<string>,
+): boolean {
+  if (!editionsCompatible(partnerEdition, currentEdition, policy)) {
+    return false;
+  }
+  if (currentEdition === "polished" && supersededSphereIds?.has(partner.id)) {
+    return false;
+  }
+  return true;
+}
+
 function compatibleSystemSpheres(
-  sphereMap: ReadonlyMap<string, SphereEntryLike>,
+  sphereSource: ReadonlyMap<string, SphereEntryLike>,
   system: string,
   currentEdition: string | undefined,
   bookMetaMap: ReadonlyMap<string, CoreBookMeta> | undefined,
   policy: EntryPolicy,
+  supersededSphereIds?: ReadonlySet<string>,
 ): Map<string, SphereEntryLike> {
   const systemSpheres = new Map<string, SphereEntryLike>();
-  for (const s of sphereMap.values()) {
+  for (const s of sphereSource.values()) {
     if (s.system !== system) continue;
     const edition = resolveEntryEdition(s, bookMetaMap, policy);
-    if (!editionsCompatible(edition, currentEdition, policy)) continue;
+    if (
+      !isPartnerSphereCompatible(
+        s,
+        edition,
+        currentEdition,
+        policy,
+        supersededSphereIds,
+      )
+    ) {
+      continue;
+    }
     systemSpheres.set(s.id, s);
   }
   return systemSpheres;
@@ -414,8 +442,17 @@ interface CollectDualSpheresInput {
   feats: readonly SphereFeatLike[];
   sphereMap: ReadonlyMap<string, SphereEntryLike>;
   currentSphere: SphereEntryLike;
+  /** Optional pre-filtered map of spheres for `currentSphere.system`. */
+  systemSpheres?: ReadonlyMap<string, SphereEntryLike>;
   bookMetaMap?: ReadonlyMap<string, CoreBookMeta>;
   entryPolicy?: EntryPolicy;
+  /** Directional compatibility check for dual-sphere entries on the host sphere. */
+  isEntryCompatible?: (
+    entryEdition: string | undefined,
+    sphereEdition: string | undefined,
+  ) => boolean;
+  /** Superseded sphere IDs excluded as partner spheres on Polished sphere pages. */
+  supersededSphereIds?: ReadonlySet<string>;
   isSuperseded?: (
     entry: TalentEntryLike | SphereFeatLike | SphereEntryLike,
   ) => boolean;
@@ -430,8 +467,11 @@ export function collectDualSpheresCore(
     feats,
     sphereMap,
     currentSphere,
+    systemSpheres: prefilteredSpheres,
     bookMetaMap,
     entryPolicy = DEFAULT_ENTRY_POLICY,
+    isEntryCompatible,
+    supersededSphereIds,
     isSuperseded,
   } = input;
   const currentEdition = resolveEntryEdition(
@@ -440,17 +480,21 @@ export function collectDualSpheresCore(
     entryPolicy,
   );
   const systemSpheres = compatibleSystemSpheres(
-    sphereMap,
+    prefilteredSpheres ?? sphereMap,
     currentSphere.system,
     currentEdition,
     bookMetaMap,
     entryPolicy,
+    supersededSphereIds,
   );
   const grouped = new Map<string, Map<string, DualSphereEntryLink>>();
 
   for (const entry of [...talents, ...feats]) {
     const entryEdition = resolveEntryEdition(entry, bookMetaMap, entryPolicy);
-    if (!editionsCompatible(entryEdition, currentEdition, entryPolicy)) {
+    const compatible = isEntryCompatible
+      ? isEntryCompatible(entryEdition, currentEdition)
+      : editionsCompatible(entryEdition, currentEdition, entryPolicy);
+    if (!compatible) {
       continue;
     }
     const provenance = classifyEntryProvenanceWithPolicy(

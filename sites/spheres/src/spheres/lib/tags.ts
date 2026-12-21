@@ -1,3 +1,4 @@
+import { getPluginAutoTags } from "@spheres-wiki/core/content/pluginRegistry";
 import { hasEntryPrerequisites } from "@spheres-wiki/core/lib/entrySummary";
 import {
   buildCoreOrderedTagIds,
@@ -10,6 +11,7 @@ import {
   getMagicItemCategoryTagId,
 } from "@/spheres/lib/magicItemCategories";
 import type { AnyEntry, BookMeta, TagEntry } from "@/spheres/types";
+import { SPHERES_PLUGIN_REGISTRY } from "@/spheres/wikiPlugins";
 
 export { hasEntryPrerequisites, sortTagsByPriority };
 
@@ -20,45 +22,6 @@ type SphereTagOptions = {
   /** Alias for showHidden — show sphere identity tags. */
   includeSphere?: boolean;
 };
-
-/** Static entry-type → auto-tag mapping. Tier tags are 1:1 (tier name = tag id). */
-const ENTRY_TYPE_AUTO_TAGS: Partial<Record<AnyEntry["type"], string>> = {
-  talent: "talent",
-  feat: "feat",
-  sphere: "sphere",
-  "class-trait": "class-trait",
-  "magic-item": "magic-item",
-};
-
-const TALENT_TIER_TAGS = new Set(["base", "basic", "advanced"]);
-
-function hasPrerequisitesFlag(entry: AnyEntry): boolean {
-  return "hasPrerequisites" in entry && entry.hasPrerequisites === true;
-}
-
-/** Entry-type tag + talent tier tag (e.g. "talent" + "basic"). */
-function getEntryTypeAndTierTags(entry: AnyEntry): string[] {
-  const tags: string[] = [];
-  const typeTag = ENTRY_TYPE_AUTO_TAGS[entry.type];
-  if (typeTag) tags.push(typeTag);
-  if (
-    entry.type === "talent" &&
-    entry.tier &&
-    TALENT_TIER_TAGS.has(entry.tier)
-  ) {
-    tags.push(entry.tier);
-  }
-  if (
-    entry.type === "drawback" &&
-    (entry.drawbackKind === "sphere" || entry.drawbackKind === "dual-sphere")
-  ) {
-    tags.push("sphere-specific-drawback");
-  }
-  if (entry.type === "magic-item") {
-    tags.push(getMagicItemCategoryTagId(getCanonicalMagicItemCategory(entry)));
-  }
-  return tags;
-}
 
 function hasDualSphereField(entry: AnyEntry): boolean {
   if (entry.type === "drawback" && entry.drawbackKind === "dual-sphere") {
@@ -109,21 +72,27 @@ function getSphereIdentityTags(
 }
 
 /**
- * Computes the system-derived auto-tags for an entry: entry-type tag, tier tag,
- * prerequisite flag, and dual-sphere identity tags.
+ * Computes the system-derived auto-tags for an entry by delegating intrinsic
+ * tags to `SPHERES_PLUGIN_REGISTRY` `autoTags` hooks and adding site-only
+ * magic-item category and visibility-gated sphere identity tags.
  */
 export function getSystemAutoTags(
   entry: AnyEntry,
   _bookMetaMap: ReadonlyMap<string, BookMeta>,
   options?: SphereTagOptions,
 ): Set<string> {
-  const tags = new Set<string>();
+  const tags = new Set<string>(
+    getPluginAutoTags(
+      SPHERES_PLUGIN_REGISTRY,
+      entry as unknown as { type: string } & Record<string, unknown>,
+    ),
+  );
   const userTags = lowerEntryTags(entry);
   const isDualSphere = hasDualSphereField(entry);
 
-  for (const t of getEntryTypeAndTierTags(entry)) tags.add(t);
-  if (hasPrerequisitesFlag(entry)) tags.add("has-prerequisites");
-  if (isDualSphere) tags.add("dual-sphere");
+  if (entry.type === "magic-item") {
+    tags.add(getMagicItemCategoryTagId(getCanonicalMagicItemCategory(entry)));
+  }
   for (const t of getSphereIdentityTags(
     entry,
     isDualSphere,

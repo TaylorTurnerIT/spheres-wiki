@@ -2,6 +2,12 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PREF_KEYS } from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { getStatusBadgeClass } from "../../sites/spheres/src/spheres/lib/importQueue/filters";
+import { safeWikidotUrl } from "../../sites/spheres/src/spheres/lib/importQueue/safeUrl";
+import {
+  parseImportQueueItemPayload,
+  parseImportQueueManifest,
+} from "../../sites/spheres/src/spheres/lib/importQueue/schema";
 import {
   filterQueueItems,
   type ImportQueueItemPayload,
@@ -15,6 +21,12 @@ import {
   initImportQueueNav,
   resetImportQueueNavCache,
 } from "../../sites/spheres/src/spheres/lib/importQueueNavClient";
+
+function serializeFragment(fragment: DocumentFragment): string {
+  const host = document.createElement("div");
+  host.appendChild(fragment.cloneNode(true));
+  return host.innerHTML;
+}
 
 function makeManifestItem(
   overrides: Partial<ImportQueueManifestItem> = {},
@@ -419,7 +431,9 @@ describe("importQueueClient & importQueueNavClient", () => {
       "<custom-widget>Unwrapped text<script>bad()</script></custom-widget>",
     ].join("");
 
-    const clean = sanitizeQueueHtml(dirty);
+    const cleanFragment = sanitizeQueueHtml(dirty);
+    expect(cleanFragment).toBeInstanceOf(DocumentFragment);
+    const clean = serializeFragment(cleanFragment);
     expect(clean).toContain("<p>Safe paragraph</p>");
     expect(clean).toContain("<p>Aligned text</p>");
     expect(clean).toContain("Unwrapped text");
@@ -600,5 +614,392 @@ describe("importQueueClient & importQueueNavClient", () => {
       document.getElementById("unverified-import-update-banner"),
     ).toBeNull();
     expect(q("[data-unverified-imports-count]").textContent).toBe("1");
+  });
+
+  it("returns DocumentFragment without re-parsing through output.innerHTML or body.innerHTML", async () => {
+    const elementInnerHtmlSetter = vi.spyOn(
+      Element.prototype,
+      "innerHTML",
+      "set",
+    );
+    const elementInnerHtmlGetter = vi.spyOn(
+      Element.prototype,
+      "innerHTML",
+      "get",
+    );
+    const templateInnerHtmlSetter = vi.spyOn(
+      HTMLTemplateElement.prototype,
+      "innerHTML",
+      "set",
+    );
+    const templateInnerHtmlGetter = vi.spyOn(
+      HTMLTemplateElement.prototype,
+      "innerHTML",
+      "get",
+    );
+
+    const frag = sanitizeQueueHtml("<p>Hello <strong>world</strong></p>");
+    expect(frag).toBeInstanceOf(DocumentFragment);
+    expect(templateInnerHtmlSetter).toHaveBeenCalledTimes(1);
+    expect(templateInnerHtmlGetter).not.toHaveBeenCalled();
+    expect(elementInnerHtmlSetter).not.toHaveBeenCalled();
+    expect(elementInnerHtmlGetter).not.toHaveBeenCalled();
+    expect(frag.firstElementChild?.tagName).toBe("P");
+    expect(frag.textContent).toBe("Hello world");
+
+    const emptyFrag = sanitizeQueueHtml("");
+    expect(emptyFrag).toBeInstanceOf(DocumentFragment);
+    expect(emptyFrag.childNodes).toHaveLength(0);
+
+    localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => makeItemPayload(),
+      }),
+    );
+    mountQueuePageDom();
+    elementInnerHtmlSetter.mockClear();
+    elementInnerHtmlGetter.mockClear();
+    templateInnerHtmlSetter.mockClear();
+    templateInnerHtmlGetter.mockClear();
+    window.history.replaceState(null, "", "/import-queue/?slug=braggart");
+    cleanupPage = initImportQueuePage();
+    await vi.waitFor(() => {
+      expect(q("[data-iq-preview-entries]").textContent).toContain(
+        "Braggart class preview.",
+      );
+    });
+    // Exactly one innerHTML write (parsing untrusted input inside <template>); never on preview body div or output template.
+    expect(templateInnerHtmlSetter).toHaveBeenCalledTimes(1);
+    expect(templateInnerHtmlGetter).not.toHaveBeenCalled();
+    expect(elementInnerHtmlSetter).not.toHaveBeenCalled();
+  });
+
+  it("throws when sanitizeQueueHtml is called without a DOM document", () => {
+    vi.stubGlobal("document", undefined);
+    expect(() => sanitizeQueueHtml("<p>test</p>")).toThrow(
+      "sanitizeQueueHtml requires a DOM Document.",
+    );
+  });
+
+  it("pins wikidotUrl strictly to https://spheresofpower.wikidot.com without credentials or custom ports", () => {
+    expect(safeWikidotUrl("https://spheresofpower.wikidot.com/braggart")).toBe(
+      "https://spheresofpower.wikidot.com/braggart",
+    );
+    expect(
+      safeWikidotUrl("https://SPHERESOFPOWER.WIKIDOT.COM/braggart#top"),
+    ).toBe("https://spheresofpower.wikidot.com/braggart#top");
+
+    for (const bad of [
+      null,
+      undefined,
+      "",
+      "http://spheresofpower.wikidot.com/braggart",
+      "https://evil.example/braggart",
+      "https://spheresofpower.wikidot.com.evil.example/braggart",
+      "https://sub.spheresofpower.wikidot.com/braggart",
+      "https://user:pass@spheresofpower.wikidot.com/braggart",
+      "https://user@spheresofpower.wikidot.com/braggart",
+      "https://spheresofpower.wikidot.com:8443/braggart",
+      "https://spheresofpower.wikidot.com/braggart\n",
+      "javascript:alert(1)",
+    ]) {
+      expect(safeWikidotUrl(bad)).toBeNull();
+    }
+  });
+
+  it("whitelists status badge classes and never interpolates untrusted statuses", () => {
+    expect(getStatusBadgeClass("pending")).toBe("iq-badge--pending");
+    expect(getStatusBadgeClass("needs-review")).toBe("iq-badge--needs-review");
+    expect(getStatusBadgeClass("validated")).toBe("iq-badge--validated");
+    expect(getStatusBadgeClass("pending evil-class")).toBe("");
+    expect(getStatusBadgeClass("constructor")).toBe("");
+    expect(getStatusBadgeClass("toString")).toBe("");
+    expect(getStatusBadgeClass("__proto__")).toBe("");
+  });
+
+  it("validates manifest and item payloads strictly and rejects malformed shapes", () => {
+    const validManifest = makeManifest([makeManifestItem()]);
+    expect(parseImportQueueManifest(validManifest)).not.toBeNull();
+
+    const invalidManifests: unknown[] = [
+      null,
+      [],
+      "not-an-object",
+      { ...validManifest, schemaVersion: 2 },
+      { ...validManifest, generatedAt: 123 },
+      { ...validManifest, count: -1 },
+      { ...validManifest, count: 1.5 },
+      { ...validManifest, counts: { pending: 1, needsReview: 0 } },
+      { ...validManifest, items: "bad" },
+      { ...validManifest, items: [makeManifestItem({ slug: "../evil" })] },
+      {
+        ...validManifest,
+        items: [
+          makeManifestItem({
+            status: "pending injected" as ImportQueueManifestItem["status"],
+          }),
+        ],
+      },
+      {
+        ...validManifest,
+        items: [
+          makeManifestItem({
+            changeType: "deleted" as ImportQueueManifestItem["changeType"],
+          }),
+        ],
+      },
+      {
+        ...validManifest,
+        items: [makeManifestItem({ liveHref: "https://evil.example/x" })],
+      },
+      {
+        ...validManifest,
+        items: [makeManifestItem({ liveHref: "//evil.example/x" })],
+      },
+      {
+        ...validManifest,
+        items: [makeManifestItem({ liveHref: "/\\evil.example/x" })],
+      },
+      {
+        ...validManifest,
+        items: [makeManifestItem({ liveHref: "/bad\npath" })],
+      },
+      {
+        ...validManifest,
+        items: [
+          makeManifestItem({
+            metrics: {
+              recall: Number.NaN,
+              changedNumbers: [],
+              changedNegations: [],
+              warnings: [],
+              quarantinedCount: 0,
+            },
+          }),
+        ],
+      },
+      {
+        ...validManifest,
+        items: [makeManifestItem({ entryCount: -2 })],
+      },
+    ];
+    for (const bad of invalidManifests) {
+      expect(parseImportQueueManifest(bad)).toBeNull();
+    }
+
+    const validPayload = makeItemPayload();
+    expect(parseImportQueueItemPayload(validPayload)).not.toBeNull();
+
+    const invalidPayloads: unknown[] = [
+      null,
+      [],
+      { ...validPayload, slug: "INVALID" },
+      { ...validPayload, wikidotUrl: 42 },
+      { ...validPayload, liveHref: "//evil.example/" },
+      { ...validPayload, entries: "nope" },
+      {
+        ...validPayload,
+        entries: [{ ...validPayload.entries[0], tags: [123] }],
+      },
+      {
+        ...validPayload,
+        entries: [{ ...validPayload.entries[0], bodyHtml: null }],
+      },
+      {
+        ...validPayload,
+        metrics: {
+          recall: 0.9,
+          changedNumbers: "not-array",
+          changedNegations: [],
+          warnings: [],
+          quarantinedCount: 0,
+        },
+      },
+    ];
+    for (const bad of invalidPayloads) {
+      expect(parseImportQueueItemPayload(bad)).toBeNull();
+    }
+  });
+
+  it("handles malformed manifest/item payloads and mismatched preview slug gracefully", async () => {
+    localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ schemaVersion: 99, items: "bad" }),
+      }),
+    );
+
+    mountQueuePageDom();
+    window.history.replaceState(null, "", "/import-queue/");
+    cleanupPage = initImportQueuePage();
+    await vi.waitFor(() => {
+      expect(q("[data-iq-status]").textContent).toContain(
+        "Could not load the import queue manifest.",
+      );
+    });
+    expect(document.querySelectorAll(".iq-card")).toHaveLength(0);
+    cleanupPage();
+
+    // Mismatched preview slug must be rejected
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => makeItemPayload({ slug: "other-item" }),
+      }),
+    );
+    window.history.replaceState(null, "", "/import-queue/?slug=braggart");
+    cleanupPage = initImportQueuePage();
+    await vi.waitFor(() => {
+      expect(q("[data-iq-status]").textContent).toContain(
+        'Could not load preview for "braggart".',
+      );
+    });
+    expect(q("[data-iq-preview]").hidden).toBe(true);
+    expect(q("[data-iq-list-view]").hidden).toBe(false);
+    cleanupPage();
+
+    // Unverified HTTPS wikidotUrl host must be hidden in preview mode
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () =>
+          makeItemPayload({
+            wikidotUrl: "https://evil.example/braggart",
+          }),
+      }),
+    );
+    cleanupPage = initImportQueuePage();
+    await vi.waitFor(() => {
+      expect(q("[data-iq-preview-title]").textContent).toBe("Braggart");
+    });
+    expect(q<HTMLAnchorElement>("[data-iq-wikidot-link]").hidden).toBe(true);
+    expect(
+      q<HTMLAnchorElement>("[data-iq-wikidot-link]").hasAttribute("href"),
+    ).toBe(false);
+  });
+
+  it("does not cache failed or malformed manifest fetches in importQueueNavClient and recovers on retry", async () => {
+    localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
+    const goodManifest = makeManifest([
+      makeManifestItem({
+        slug: "braggart",
+        liveHref: "/might/classes/braggart/",
+      }),
+    ]);
+
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        json: async () => null,
+      })
+      .mockRejectedValueOnce(new TypeError("network down"))
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => {
+          throw new SyntaxError("bad json");
+        },
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ schemaVersion: 1, items: "broken" }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => goodManifest,
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    mountHeaderAndContentDom();
+    window.history.replaceState(null, "", "/might/classes/braggart");
+
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      cleanupNav = initImportQueueNav();
+      await vi.waitFor(() => {
+        expect(fetchMock).toHaveBeenCalledTimes(attempt);
+      });
+      await new Promise((r) => setTimeout(r, 10));
+      expect(
+        document.getElementById("unverified-import-update-banner"),
+      ).toBeNull();
+      expect(q("[data-unverified-imports-count]").hidden).toBe(true);
+      cleanupNav();
+      cleanupNav = () => {};
+    }
+
+    // 5th attempt succeeds and caches the valid manifest
+    cleanupNav = initImportQueueNav();
+    await vi.waitFor(() => {
+      expect(
+        document.getElementById("unverified-import-update-banner"),
+      ).not.toBeNull();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(5);
+    expect(q("[data-unverified-imports-count]").textContent).toBe("1");
+
+    // Subsequent init reuses cached valid manifest
+    cleanupNav();
+    cleanupNav = initImportQueueNav();
+    await new Promise((r) => setTimeout(r, 10));
+    expect(fetchMock).toHaveBeenCalledTimes(5);
+  });
+
+  it("ignores stale manifest failures after resetImportQueueNavCache", async () => {
+    localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
+    let rejectFirst!: (reason: unknown) => void;
+    const firstPromise = new Promise((_, reject) => {
+      rejectFirst = reject;
+    });
+    const goodManifest = makeManifest([
+      makeManifestItem({
+        slug: "braggart",
+        liveHref: "/might/classes/braggart/",
+      }),
+    ]);
+
+    const fetchMock = vi
+      .fn()
+      .mockReturnValueOnce(firstPromise)
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => goodManifest,
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    mountHeaderAndContentDom();
+    window.history.replaceState(null, "", "/might/classes/braggart");
+
+    // Start first request (pending)
+    cleanupNav = initImportQueueNav();
+    await vi.waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    cleanupNav();
+
+    // Reset cache and start second request (succeeds & caches)
+    resetImportQueueNavCache();
+    cleanupNav = initImportQueueNav();
+    await vi.waitFor(() => {
+      expect(
+        document.getElementById("unverified-import-update-banner"),
+      ).not.toBeNull();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    // Late rejection from first request must NOT wipe the newer cache
+    rejectFirst(new Error("stale failure"));
+    await new Promise((r) => setTimeout(r, 10));
+
+    cleanupNav();
+    cleanupNav = initImportQueueNav();
+    await new Promise((r) => setTimeout(r, 10));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

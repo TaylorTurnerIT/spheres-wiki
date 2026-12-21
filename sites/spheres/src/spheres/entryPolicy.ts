@@ -8,9 +8,19 @@ import {
   compactProvenance,
   resolveEffectivePowerEdition,
 } from "@/spheres/lib/contentPreferences";
-import { supersededByPolishedChecker } from "@/spheres/lib/editionCounterparts";
-import { editionsMatch } from "@/spheres/lib/magicItemCategories";
+import {
+  arePowerEditionsCompatible,
+  type EditionCompatibilityMode,
+  isPowerEdition,
+  supersededByPolishedChecker,
+} from "@/spheres/lib/editionCounterparts";
 import type { BookMeta, PowerEdition } from "@/spheres/types";
+
+const ENTRY_POLICY_EDITION_MODE: EditionCompatibilityMode = "symmetric";
+
+function toPowerEdition(value: string | undefined): PowerEdition | undefined {
+  return isPowerEdition(value) ? value : undefined;
+}
 
 /**
  * Spheres Wiki `EntryPolicy` adapter over publisher provenance and Spheres of
@@ -22,7 +32,7 @@ export const spheresEntryPolicy: EntryPolicy = {
       compactProvenance(
         classifyEntryProvenance(
           input.sourceBook as BookMeta | undefined,
-          input.entryEdition as PowerEdition | undefined,
+          toPowerEdition(input.entryEdition),
           input.system,
           { supersededByPolished: Boolean(input.superseded) },
         ),
@@ -34,9 +44,9 @@ export const spheresEntryPolicy: EntryPolicy = {
       compactProvenance(
         classifyChildCardProvenance(
           input.sourceBook as BookMeta | undefined,
-          input.entryEdition as PowerEdition | undefined,
+          toPowerEdition(input.entryEdition),
           input.system,
-          input.ownerEdition as PowerEdition | undefined,
+          toPowerEdition(input.ownerEdition),
           Boolean(input.superseded),
         ),
       ) ?? ""
@@ -45,14 +55,15 @@ export const spheresEntryPolicy: EntryPolicy = {
   resolveEntryEdition(input: EntryProvenanceInput): string | undefined {
     return resolveEffectivePowerEdition(
       input.sourceBook as BookMeta | undefined,
-      input.entryEdition as PowerEdition | undefined,
+      toPowerEdition(input.entryEdition),
       input.system,
     );
   },
   areEditionsCompatible(a?: string, b?: string): boolean {
-    return editionsMatch(
-      a as PowerEdition | undefined,
-      b as PowerEdition | undefined,
+    return arePowerEditionsCompatible(
+      toPowerEdition(a),
+      toPowerEdition(b),
+      ENTRY_POLICY_EDITION_MODE,
     );
   },
   buildSupersededChecker(entries, bookMetaMap, scopeOf) {

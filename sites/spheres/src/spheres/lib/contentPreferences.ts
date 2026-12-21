@@ -133,9 +133,15 @@ export function resolveEffectivePowerEdition(
   book?: Pick<BookMeta, "edition"> | null,
   entryEdition?: PowerEdition,
   system?: string | null,
+  options?: { allowSystemless?: boolean },
 ): PowerEdition | undefined {
   const normalizedSystem = normalizeSystemId(system);
-  if (normalizedSystem !== undefined && normalizedSystem !== "power") {
+  if (normalizedSystem === undefined) {
+    return options?.allowSystemless
+      ? (entryEdition ?? book?.edition)
+      : undefined;
+  }
+  if (normalizedSystem !== "power") {
     return undefined;
   }
   return entryEdition ?? book?.edition;
@@ -180,10 +186,7 @@ export function classifyEntryProvenance(
     }
   }
   const normalizedSystem = normalizeSystemId(system);
-  if (
-    options?.supersededByPolished &&
-    (normalizedSystem === undefined || normalizedSystem === "power")
-  ) {
+  if (options?.supersededByPolished && normalizedSystem === "power") {
     tokens.push(SUPERSEDED_POLISHED_TOKEN);
   }
   return tokens.join(" ");
@@ -226,7 +229,8 @@ export function classifyBookProvenance(
     "slug" | "publisher" | "publishedDate" | "edition"
   > | null,
 ): ContentProvenance {
-  return classifyEntryProvenance(book);
+  if (!book) return "core";
+  return classifyEntryProvenance(book, undefined, "power");
 }
 
 /** Build the default content preferences (all publishers visible, Polished Power, 100% scale, full sphere cards, unverified imports off). */

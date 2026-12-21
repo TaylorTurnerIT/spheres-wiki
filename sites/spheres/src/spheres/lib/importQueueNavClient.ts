@@ -1,55 +1,23 @@
 import { readPreferences } from "@/spheres/lib/contentPreferences";
+import { resolveBaseHref } from "@/spheres/lib/importQueue/safeUrl";
+import {
+  type ImportQueueManifest,
+  type ImportQueueManifestItem,
+  isSafeQueueSlug,
+  parseImportQueueManifest,
+  type QueueItemStatus,
+} from "@/spheres/lib/importQueue/schema";
 
-export type QueueItemStatus = "pending" | "needs-review" | "validated";
-export type QueueChangeType = "new" | "updated";
-
-export interface QueueItemMetrics {
-  recall: number;
-  changedNumbers: string[];
-  changedNegations: string[];
-  warnings: string[];
-  quarantinedCount: number;
-}
-
-export interface ImportQueueManifestItem {
-  slug: string;
-  title: string;
-  category: string;
-  system: string | null;
-  edition: string | null;
-  bookSlug: string | null;
-  bookTitle: string | null;
-  changeType: QueueChangeType;
-  status: QueueItemStatus;
-  queuedAt: string | null;
-  archiveSha: string | null;
-  wikidotUrl: string;
-  liveHref: string | null;
-  entryCount: number;
-  summary: string;
-  metrics: QueueItemMetrics;
-  reviewNotes: string | null;
-  reviewedAt: string | null;
-}
-
-export interface ImportQueueManifest {
-  schemaVersion: number;
-  generatedAt: string;
-  queueSha: string | null;
-  count: number;
-  counts: {
-    pending: number;
-    needsReview: number;
-    validated: number;
-  };
-  items: ImportQueueManifestItem[];
-}
+export type {
+  ImportQueueManifest,
+  ImportQueueManifestItem,
+} from "@/spheres/lib/importQueue/schema";
 
 export const UNVERIFIED_IMPORTS_CHANGED_EVENT =
   "spheres:unverified-imports-changed";
 
 const BANNER_ID = "unverified-import-update-banner";
-const ACTIVE_STATUSES = new Set<string>(["pending", "needs-review"]);
+const ACTIVE_STATUSES = new Set<QueueItemStatus>(["pending", "needs-review"]);
 
 let manifestCache: Promise<ImportQueueManifest | null> | null = null;
 let manifestUrlCache: string | null = null;
@@ -82,14 +50,6 @@ function normalizePathname(pathname: string): string {
   return clean || "/";
 }
 
-/** Prepend a non-root base prefix to a root-relative path if not already present. */
-export function resolveBaseHref(href: string, basePrefix: string): string {
-  const cleanBase = basePrefix.replace(/\/+$/, "");
-  if (!cleanBase) return href;
-  if (href === cleanBase || href.startsWith(`${cleanBase}/`)) return href;
-  return `${cleanBase}${href.startsWith("/") ? href : `/${href}`}`;
-}
-
 /** Clear the cached import-queue manifest and invalidate in-flight nav updates (used in tests). */
 export function resetImportQueueNavCache(): void {
   manifestCache = null;
@@ -114,20 +74,27 @@ function fetchManifestCached(
   if (manifestCache && manifestUrlCache === manifestUrl) {
     return manifestCache;
   }
+  const clearIfCurrent = (pending: Promise<ImportQueueManifest | null>) => {
+    if (manifestUrlCache === manifestUrl && manifestCache === pending) {
+      manifestCache = null;
+      manifestUrlCache = null;
+    }
+  };
   manifestUrlCache = manifestUrl;
-  manifestCache = fetch(manifestUrl, { credentials: "same-origin" })
+  const pending: Promise<ImportQueueManifest | null> = fetch(manifestUrl, {
+    credentials: "same-origin",
+  })
     .then(async (res) => {
       if (!res.ok) return null;
-      return (await res.json()) as ImportQueueManifest;
+      return parseImportQueueManifest(await res.json());
     })
-    .catch(() => {
-      if (manifestUrlCache === manifestUrl) {
-        manifestCache = null;
-        manifestUrlCache = null;
-      }
-      return null;
+    .catch(() => null)
+    .then((manifest) => {
+      if (!manifest) clearIfCurrent(pending);
+      return manifest;
     });
-  return manifestCache;
+  manifestCache = pending;
+  return pending;
 }
 
 function findMatchingManifestItem(
@@ -135,9 +102,9 @@ function findMatchingManifestItem(
   currentPath: string,
   basePrefix: string,
 ): ImportQueueManifestItem | undefined {
-  return (manifest.items ?? []).find((item) => {
-    if (!item.liveHref) return false;
-    if (item.status && !ACTIVE_STATUSES.has(item.status)) return false;
+  return manifest.items.find((item) => {
+    if (!item.liveHref || !isSafeQueueSlug(item.slug)) return false;
+    if (!ACTIVE_STATUSES.has(item.status)) return false;
     const itemPath = normalizePathname(
       resolveBaseHref(item.liveHref, basePrefix),
     );

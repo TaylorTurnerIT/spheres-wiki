@@ -6,11 +6,13 @@
 import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
 import { getArticleHref } from "@/spheres/lib/articleRoutes";
 import {
+  arePowerEditionsCompatible,
   buildEditionInfo,
   type EditionInfo,
   powerEntryEdition,
   preferredEditionEntry,
 } from "@/spheres/lib/editionCounterparts";
+import { titleCaseSlug } from "@/spheres/lib/textFormat";
 import type {
   ArticleEntry,
   BookMeta,
@@ -102,11 +104,7 @@ export function getMagicItemCategoryLabel(
 ): string {
   const known = CATEGORY_BY_SLUG.get(slug);
   if (known) return plural ? known.plural : known.singular;
-  return slug
-    .split("-")
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  return titleCaseSlug(slug);
 }
 
 export function getMagicItemCategoryPriority(slug: string): number {
@@ -153,11 +151,7 @@ function rulesArticleId(item: MagicItemEntry): string | undefined {
 
 /** A shared entry matches both editions; Polished reworks pair with Ultimate. */
 export function editionsMatch(a?: PowerEdition, b?: PowerEdition): boolean {
-  if (!a || !b || a === b) return true;
-  return (
-    (a === "polished" && b === "ultimate") ||
-    (a === "ultimate" && b === "polished")
-  );
+  return arePowerEditionsCompatible(a, b, "symmetric");
 }
 
 function addToGroup<T>(groups: Map<string, T[]>, key: string, value: T): void {

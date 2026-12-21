@@ -78,8 +78,12 @@ export interface RawCollectionEntry<TData = Record<string, unknown>> {
   readonly data: TData;
 }
 
-/** Key inside per-type maps: `${system ?? ""}:${id}`. */
-export type ScopedEntryKey = string;
+declare const scopedEntryKeyBrand: unique symbol;
+
+/** Branded key inside per-type maps: `${system ?? ""}:${id}`. */
+export type ScopedEntryKey = string & {
+  readonly [scopedEntryKeyBrand]: true;
+};
 
 /** Key for provenance and raw entries: `${type}:${system ?? "_"}:${id}`. */
 export type GlobalEntryKey = string;

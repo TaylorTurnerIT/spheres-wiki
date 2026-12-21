@@ -24,6 +24,7 @@ export interface PatchApplyResult {
 
 type ErrataViolationCode =
   | "MISSING_TARGET"
+  | "DUPLICATE_KEY"
   | "CHAINED_PATCH_UNSUPPORTED"
   | "CYCLE_DETECTED"
   | "INVALID_PUBLISHED_DATE"
@@ -103,9 +104,13 @@ function parsePublishedTimestamp(value: string): number {
  * `(publishedDate, sourceBook, entry.id, sourceIndex)`.
  * Independent of filesystem readdir order whenever `(publishedDate, sourceBook, id)` is unique.
  */
-function comparePatchRecordsDeterministic(
-  a: PatchRecord,
-  b: PatchRecord,
+export function comparePatchRecords(
+  a: Pick<PatchRecord, "publishedDate" | "sourceBook" | "sourceIndex"> & {
+    readonly entry: Pick<PatchableEntry, "id">;
+  },
+  b: Pick<PatchRecord, "publishedDate" | "sourceBook" | "sourceIndex"> & {
+    readonly entry: Pick<PatchableEntry, "id">;
+  },
 ): number {
   const aTime = parsePublishedTimestamp(a.publishedDate);
   const bTime = parsePublishedTimestamp(b.publishedDate);
@@ -152,7 +157,10 @@ function targetKeyOf(patch: PatchableEntry): string {
   return contentEntryKey(patch.type, patch.system, patch.modifies ?? "");
 }
 
-function partitionRecords(records: readonly PatchRecord[]): {
+function partitionRecords(
+  records: readonly PatchRecord[],
+  violations: ErrataViolation[],
+): {
   bases: Map<string, PatchRecord>;
   patches: PatchRecord[];
   patchByOwnKey: Map<string, PatchRecord>;
@@ -165,9 +173,35 @@ function partitionRecords(records: readonly PatchRecord[]): {
     const key = ownKey(record.entry);
     if (record.entry.modifies) {
       patches.push(record);
-      patchByOwnKey.set(key, record);
+      const existing = patchByOwnKey.get(key);
+      if (existing) {
+        violations.push({
+          code: "DUPLICATE_KEY",
+          key,
+          message: `Duplicate patch key "${key}" from "${existing.sourceBook}" and "${record.sourceBook}".`,
+          details: {
+            firstSourceBook: existing.sourceBook,
+            duplicateSourceBook: record.sourceBook,
+          },
+        });
+      } else {
+        patchByOwnKey.set(key, record);
+      }
     } else {
-      bases.set(key, record);
+      const existing = bases.get(key);
+      if (existing) {
+        violations.push({
+          code: "DUPLICATE_KEY",
+          key,
+          message: `Duplicate base entry key "${key}" from "${existing.sourceBook}" and "${record.sourceBook}".`,
+          details: {
+            firstSourceBook: existing.sourceBook,
+            duplicateSourceBook: record.sourceBook,
+          },
+        });
+      } else {
+        bases.set(key, record);
+      }
     }
   }
   return { bases, patches, patchByOwnKey };
@@ -337,10 +371,8 @@ function verifyTargetPatchSequence(
   applyResult: PatchApplyResult | undefined,
   violations: ErrataViolation[],
 ): void {
-  const ordered = [...groupPatches].sort(comparePatchRecordsDeterministic);
-  const reversedOrdered = [...groupPatches]
-    .reverse()
-    .sort(comparePatchRecordsDeterministic);
+  const ordered = [...groupPatches].sort(comparePatchRecords);
+  const reversedOrdered = [...groupPatches].reverse().sort(comparePatchRecords);
 
   checkSameDateConflicts(rootKey, ordered, violations);
 
@@ -400,8 +432,11 @@ export function verifyErrataDag(
   options: VerifyErrataDagOptions = {},
 ): ErrataVerificationReport {
   const allowChainedPatches = options.allowChainedPatches ?? false;
-  const { bases, patches, patchByOwnKey } = partitionRecords(records);
   const violations: ErrataViolation[] = [];
+  const { bases, patches, patchByOwnKey } = partitionRecords(
+    records,
+    violations,
+  );
   const patchesByRoot = new Map<string, PatchRecord[]>();
 
   for (const patch of patches) {

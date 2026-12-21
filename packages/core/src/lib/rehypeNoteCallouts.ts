@@ -243,23 +243,28 @@ function tryUpgradeBlockquote(node: HastNode): HastNode | null {
   }
   const firstIdx = firstNonEmptyIndex(node.children);
   if (firstIdx === -1) return null;
-  const firstBlock = node.children[firstIdx];
-  const matched = stripParagraphNotePrefix(firstBlock);
+  // Clone before stripping so label-only blockquotes never mutate the input AST.
+  const firstClone = structuredClone(node.children[firstIdx]);
+  const matched = stripParagraphNotePrefix(firstClone);
   if (!matched) return null;
 
-  const bodyNodes = node.children.filter(
-    (child, i) =>
-      !isWhitespaceText(child) &&
-      (i !== firstIdx || hasAnyVisibleContent(child)),
-  );
+  const bodyNodes: HastNode[] = [];
+  for (let i = 0; i < node.children.length; i += 1) {
+    const child = i === firstIdx ? firstClone : node.children[i];
+    if (isWhitespaceText(child)) continue;
+    if (i === firstIdx && !hasAnyVisibleContent(child)) continue;
+    bodyNodes.push(child);
+  }
   if (bodyNodes.length === 0) return null;
   return buildCalloutAside(matched.kind, matched.label, bodyNodes);
 }
 
 function tryUpgradeParagraph(node: HastNode): HastNode | null {
-  const matched = stripParagraphNotePrefix(node);
-  if (!matched || !hasAnyVisibleContent(node)) return null;
-  return buildCalloutAside(matched.kind, matched.label, [node]);
+  // Clone before stripping so label-only paragraphs never mutate into empty <p></p>.
+  const candidate = structuredClone(node);
+  const matched = stripParagraphNotePrefix(candidate);
+  if (!matched || !hasAnyVisibleContent(candidate)) return null;
+  return buildCalloutAside(matched.kind, matched.label, [candidate]);
 }
 
 function hasClass(node: HastNode, className: string): boolean {

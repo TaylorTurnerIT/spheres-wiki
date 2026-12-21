@@ -46,10 +46,10 @@ import type {
 } from "@/spheres/types";
 
 interface BuilderMaps {
-  drawbackMap: Map<string, DrawbackEntry>;
-  boonMap: Map<string, BoonEntry>;
-  traditionMap: Map<string, TraditionEntry>;
-  sphereMap: Map<string, SphereEntry>;
+  drawbackMap: ReadonlyMap<string, DrawbackEntry>;
+  boonMap: ReadonlyMap<string, BoonEntry>;
+  traditionMap: ReadonlyMap<string, TraditionEntry>;
+  sphereMap: ReadonlyMap<string, SphereEntry>;
   bookMetaMap: Map<string, BookMeta>;
 }
 
@@ -184,16 +184,10 @@ async function getRenderedContent(
 export async function getCastingTraditionPageData(): Promise<CastingTraditionPageData> {
   const store = await resolveEntryStore();
   const collEntries = store.rawEntries as Map<string, any>;
-  const drawbackMap = store.of<DrawbackEntry>("drawback") as Map<
-    string,
-    DrawbackEntry
-  >;
-  const boonMap = store.of<BoonEntry>("boon") as Map<string, BoonEntry>;
-  const traditionMap = store.of<TraditionEntry>("tradition") as Map<
-    string,
-    TraditionEntry
-  >;
-  const sphereMap = store.of<SphereEntry>("sphere") as Map<string, SphereEntry>;
+  const drawbackMap = store.of<DrawbackEntry>("drawback");
+  const boonMap = store.of<BoonEntry>("boon");
+  const traditionMap = store.of<TraditionEntry>("tradition");
+  const sphereMap = store.of<SphereEntry>("sphere");
   const bookMetaMap = store.books as Map<string, BookMeta>;
   const tagMap = store.tags as Map<string, TagEntry>;
   const byName = <T extends { name: string }>(a: T, b: T) =>
@@ -562,16 +556,10 @@ function getBuilderArtifactsFromContent(): Promise<BuiltBuilderArtifacts> {
     cachedBuilderArtifacts = (async () => {
       const store = await resolveEntryStore();
       const maps: BuilderMaps = {
-        drawbackMap: store.of<DrawbackEntry>("drawback") as Map<
-          string,
-          DrawbackEntry
-        >,
-        boonMap: store.of<BoonEntry>("boon") as Map<string, BoonEntry>,
-        traditionMap: store.of<TraditionEntry>("tradition") as Map<
-          string,
-          TraditionEntry
-        >,
-        sphereMap: store.of<SphereEntry>("sphere") as Map<string, SphereEntry>,
+        drawbackMap: store.of<DrawbackEntry>("drawback"),
+        boonMap: store.of<BoonEntry>("boon"),
+        traditionMap: store.of<TraditionEntry>("tradition"),
+        sphereMap: store.of<SphereEntry>("sphere"),
         bookMetaMap: store.books as Map<string, BookMeta>,
       };
       return buildCastingTraditionBuilderArtifacts(

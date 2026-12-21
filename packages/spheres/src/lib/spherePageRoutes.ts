@@ -14,7 +14,7 @@ import {
   type EntryPolicy,
 } from "@spheres-wiki/core/contracts/entryPolicy";
 import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
-import { extractEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
+import { resolveEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
 import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
 import type { FragmentHeading } from "@spheres-wiki/core/lib/renderBody";
 import { systemIdKey } from "@spheres-wiki/core/lib/systemKey";
@@ -239,6 +239,110 @@ function buildDualSupersededChecker(
   };
 }
 
+interface IndexedSpherePools<
+  TSphere extends SphereEntryLike,
+  TTalent extends TalentEntryLike,
+  TFeat extends SphereFeatLike,
+> {
+  sphereMap: ReadonlyMap<string, TSphere>;
+  spheresBySystem: Map<string, Map<string, TSphere>>;
+  talentsBySystemSphere: Map<string, TTalent[]>;
+  anyDualTalentsBySystem: Map<string, TTalent[]>;
+  featsBySystemSphere: Map<string, TFeat[]>;
+  anyDualFeatsBySystem: Map<string, TFeat[]>;
+}
+
+function pushBucket<T>(map: Map<string, T[]>, key: string, item: T): void {
+  const bucket = map.get(key);
+  if (bucket) bucket.push(item);
+  else map.set(key, [item]);
+}
+
+function sphereBucketKey(system: string, sphereId: string): string {
+  return `${system}\0${sphereId}`;
+}
+
+function indexSphereScopedEntries<
+  T extends { system: string; sphere?: string; dualSphere?: string },
+>(
+  entries: Iterable<T>,
+): {
+  bySystemSphere: Map<string, T[]>;
+  anyDualBySystem: Map<string, T[]>;
+} {
+  const bySystemSphere = new Map<string, T[]>();
+  const anyDualBySystem = new Map<string, T[]>();
+  for (const entry of entries) {
+    if (entry.sphere) {
+      pushBucket(
+        bySystemSphere,
+        sphereBucketKey(entry.system, entry.sphere),
+        entry,
+      );
+    }
+    if (entry.dualSphere === "any") {
+      pushBucket(anyDualBySystem, entry.system, entry);
+    } else if (entry.dualSphere && entry.dualSphere !== entry.sphere) {
+      pushBucket(
+        bySystemSphere,
+        sphereBucketKey(entry.system, entry.dualSphere),
+        entry,
+      );
+    }
+  }
+  return { bySystemSphere, anyDualBySystem };
+}
+
+function buildSpherePools<
+  TSphere extends SphereEntryLike,
+  TTalent extends TalentEntryLike,
+  TFeat extends SphereFeatLike,
+>(
+  sphereMap: ReadonlyMap<string, TSphere>,
+  talents: Iterable<TTalent>,
+  feats: Iterable<TFeat>,
+): IndexedSpherePools<TSphere, TTalent, TFeat> {
+  const spheresBySystem = new Map<string, Map<string, TSphere>>();
+  for (const sphere of sphereMap.values()) {
+    let bucket = spheresBySystem.get(sphere.system);
+    if (!bucket) {
+      bucket = new Map<string, TSphere>();
+      spheresBySystem.set(sphere.system, bucket);
+    }
+    bucket.set(sphere.id, sphere);
+  }
+  const talentIdx = indexSphereScopedEntries(talents);
+  const featIdx = indexSphereScopedEntries(feats);
+  return {
+    sphereMap,
+    spheresBySystem,
+    talentsBySystemSphere: talentIdx.bySystemSphere,
+    anyDualTalentsBySystem: talentIdx.anyDualBySystem,
+    featsBySystemSphere: featIdx.bySystemSphere,
+    anyDualFeatsBySystem: featIdx.anyDualBySystem,
+  };
+}
+
+function gatherSphereCandidates<T extends { id: string }>(
+  system: string,
+  sphereId: string,
+  bySystemSphere: ReadonlyMap<string, T[]>,
+  anyDualBySystem: ReadonlyMap<string, T[]>,
+): T[] {
+  const direct = bySystemSphere.get(sphereBucketKey(system, sphereId)) ?? [];
+  const anyDual = anyDualBySystem.get(system) ?? [];
+  if (anyDual.length === 0) return direct;
+  const seen = new Set(direct.map((entry) => entry.id));
+  const combined = [...direct];
+  for (const entry of anyDual) {
+    if (!seen.has(entry.id)) {
+      seen.add(entry.id);
+      combined.push(entry);
+    }
+  }
+  return combined;
+}
+
 function buildSphereRouteEntry<
   TSphere extends SphereEntryLike,
   TTalent extends TalentEntryLike,
@@ -249,11 +353,7 @@ function buildSphereRouteEntry<
   system: string,
   sphere: TSphere,
   options: BuildSphereStaticPathsOptions<TSphere, TDrawback, TEdition>,
-  pools: {
-    sphereMap: ReadonlyMap<string, TSphere>;
-    talents: readonly TTalent[];
-    feats: readonly TFeat[];
-  },
+  pools: IndexedSpherePools<TSphere, TTalent, TFeat>,
 ): SphereStaticPath<TSphere, TTalent, TFeat, TDrawback, TEdition> {
   const { store, entryPolicy = DEFAULT_ENTRY_POLICY, editionHooks } = options;
   const bookMetaMap = store.books as ReadonlyMap<string, CoreBookMeta>;
@@ -287,11 +387,21 @@ function buildSphereRouteEntry<
       editionHooks?.isEntryCompatible,
     );
 
-  const allTalents = pools.talents.filter(matchesSphere);
+  const allTalents = gatherSphereCandidates(
+    system,
+    sphere.id,
+    pools.talentsBySystemSphere,
+    pools.anyDualTalentsBySystem,
+  ).filter(matchesSphere);
   const base = allTalents
     .filter((t) => t.tier === "base")
     .sort((a, b) => a.name.localeCompare(b.name));
-  const feats = pools.feats
+  const feats = gatherSphereCandidates(
+    system,
+    sphere.id,
+    pools.featsBySystemSphere,
+    pools.anyDualFeatsBySystem,
+  )
     .filter(matchesSphere)
     .sort((a, b) => a.name.localeCompare(b.name));
   const sections = buildSections(
@@ -308,9 +418,12 @@ function buildSphereRouteEntry<
     talents: allTalents,
     feats,
     sphereMap: pools.sphereMap,
+    systemSpheres: pools.spheresBySystem.get(system),
     currentSphere: sphere,
     bookMetaMap,
     entryPolicy,
+    isEntryCompatible: editionHooks?.isEntryCompatible,
+    supersededSphereIds,
     isSuperseded: buildDualSupersededChecker(supersededSphereIds, superseded),
   });
   const sphereDrawbacks = options.collectDrawbacks
@@ -395,9 +508,11 @@ export function buildSphereStaticPaths<
 ): SphereStaticPath<TSphere, TTalent, TFeat, TDrawback, TEdition>[] {
   const { store, systems } = options;
   const sphereMap = store.of<TSphere>("sphere");
-  const talents = [...store.of<TTalent>("talent").values()];
-  const feats = [...store.of<TFeat>("feat").values()];
-  const pools = { sphereMap, talents, feats };
+  const pools = buildSpherePools(
+    sphereMap,
+    store.of<TTalent>("talent").values(),
+    store.of<TFeat>("feat").values(),
+  );
   const paths: SphereStaticPath<
     TSphere,
     TTalent,
@@ -407,8 +522,9 @@ export function buildSphereStaticPaths<
   >[] = [];
 
   for (const system of systems) {
-    for (const [, sphere] of sphereMap) {
-      if (sphere.system !== system) continue;
+    const sysSpheres = pools.spheresBySystem.get(system);
+    if (!sysSpheres) continue;
+    for (const sphere of sysSpheres.values()) {
       paths.push(buildSphereRouteEntry(system, sphere, options, pools));
     }
   }
@@ -434,8 +550,10 @@ export function buildRenderedSphereDrawbacksCore<
   const policy = input.entryPolicy ?? DEFAULT_ENTRY_POLICY;
   return input.drawbacks.map((drawback) => {
     const entryBook = input.bookMetaMap.get(drawback.sourceBook);
-    const summary =
-      extractEntrySummary(input.drawbackBodyMap?.get(drawback.id)) ?? undefined;
+    const summary = resolveEntrySummary(
+      drawback.summary,
+      input.drawbackBodyMap?.get(drawback.id),
+    );
     const bodyHtml = input.drawbackHtmlMap?.get(drawback.id);
     const href = input.drawbackUrlOf
       ? input.drawbackUrlOf(drawback)

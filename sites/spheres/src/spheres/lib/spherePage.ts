@@ -1,4 +1,3 @@
-import { resolveEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
 import {
   buildSystemIdIndex,
   systemCssKey,
@@ -19,6 +18,7 @@ import {
   type RenderedSphereDrawback,
   type SphereFilterFacets,
 } from "@spheres-wiki/spheres/lib/sphereCatalog";
+import { buildRenderedSphereDrawbacksCore } from "@spheres-wiki/spheres/lib/spherePageRoutes";
 import { SYSTEMS } from "@/config/site";
 import { drawbackDetailPath } from "@/spheres/castingTraditions/routes";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
@@ -27,9 +27,14 @@ import {
   compactProvenance,
   resolveEffectivePowerEdition,
 } from "@/spheres/lib/contentPreferences";
-import { supersededEntryKey } from "@/spheres/lib/editionCounterparts";
+import {
+  arePowerEditionsCompatible,
+  isPowerEdition,
+  supersededEntryKey,
+} from "@/spheres/lib/editionCounterparts";
 import { canonicalClassId } from "@/spheres/lib/entryIdentity";
 import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import { titleCaseSlug } from "@/spheres/lib/textFormat";
 import type {
   ArchetypeEntry,
   BookMeta,
@@ -60,12 +65,7 @@ export function isCompatiblePowerEdition(
   entryEdition: PowerEdition | undefined,
   sphereEdition: PowerEdition | undefined,
 ): boolean {
-  return (
-    sphereEdition === undefined ||
-    entryEdition === undefined ||
-    entryEdition === sphereEdition ||
-    (entryEdition === "polished" && sphereEdition === "ultimate")
-  );
+  return arePowerEditionsCompatible(entryEdition, sphereEdition, "layered");
 }
 
 function entryPowerEdition(
@@ -131,6 +131,12 @@ export function collectDualSpheres(
     currentSphere,
     bookMetaMap,
     entryPolicy: spheresEntryPolicy,
+    isEntryCompatible: (entryEdition, sphereEdition) =>
+      isCompatiblePowerEdition(
+        isPowerEdition(entryEdition) ? entryEdition : undefined,
+        isPowerEdition(sphereEdition) ? sphereEdition : undefined,
+      ),
+    supersededSphereIds: superseded?.sphereIds,
     isSuperseded: (entry) => {
       if (entry.type === "sphere") {
         return Boolean(superseded?.sphereIds?.has(entry.id));
@@ -142,6 +148,68 @@ export function collectDualSpheres(
   });
 }
 
+/** Pre-indexed Power sphere drawbacks keyed by target sphere ID. */
+interface SphereDrawbackIndex {
+  readonly bySphereId: ReadonlyMap<string, readonly DrawbackEntry[]>;
+  readonly bookMetaMap?: ReadonlyMap<string, BookMeta>;
+}
+
+function pushDrawbackBucket(
+  buckets: Map<string, DrawbackEntry[]>,
+  sphereId: string,
+  drawback: DrawbackEntry,
+): void {
+  const existing = buckets.get(sphereId);
+  if (existing) existing.push(drawback);
+  else buckets.set(sphereId, [drawback]);
+}
+
+/** Build a sphere-ID index of Power sphere drawbacks once per `getStaticPaths()`. */
+export function createSphereDrawbackIndex(
+  drawbackMap: ReadonlyMap<string, DrawbackEntry>,
+  bookMetaMap?: ReadonlyMap<string, BookMeta>,
+): SphereDrawbackIndex {
+  const bySphereId = new Map<string, DrawbackEntry[]>();
+  for (const drawback of drawbackMap.values()) {
+    if (drawback.system !== "power") continue;
+    if (
+      drawback.drawbackKind !== "sphere" &&
+      drawback.drawbackKind !== "dual-sphere"
+    ) {
+      continue;
+    }
+    const targets = new Set<string>();
+    if (drawback.sphere) targets.add(drawback.sphere);
+    if (drawback.spheres) {
+      for (const s of drawback.spheres) targets.add(s);
+    }
+    for (const sphereId of targets) {
+      pushDrawbackBucket(bySphereId, sphereId, drawback);
+    }
+  }
+  return { bySphereId, bookMetaMap };
+}
+
+/** Collect Power sphere-specific drawbacks using a pre-built {@link SphereDrawbackIndex}. */
+export function collectSphereDrawbacksFromIndex(
+  index: SphereDrawbackIndex,
+  system: string,
+  sphereId: string,
+  sphereEdition?: PowerEdition,
+): DrawbackEntry[] {
+  if (system !== "power") return [];
+  const candidates = index.bySphereId.get(sphereId);
+  if (!candidates || candidates.length === 0) return [];
+  return candidates
+    .filter((drawback) =>
+      isCompatiblePowerEdition(
+        entryPowerEdition(drawback, index.bookMetaMap),
+        sphereEdition,
+      ),
+    )
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /** Collect Power sphere-specific drawbacks that apply to this sphere. */
 export function collectSphereDrawbacks(
   drawbackMap: ReadonlyMap<string, DrawbackEntry>,
@@ -151,29 +219,12 @@ export function collectSphereDrawbacks(
   bookMetaMap?: ReadonlyMap<string, BookMeta>,
 ): DrawbackEntry[] {
   if (system !== "power") return [];
-  const matches: DrawbackEntry[] = [];
-  for (const drawback of drawbackMap.values()) {
-    if (drawback.system !== "power") continue;
-    if (
-      drawback.drawbackKind !== "sphere" &&
-      drawback.drawbackKind !== "dual-sphere"
-    ) {
-      continue;
-    }
-    if (
-      !isCompatiblePowerEdition(
-        entryPowerEdition(drawback, bookMetaMap),
-        sphereEdition,
-      )
-    ) {
-      continue;
-    }
-    const targetsSphere =
-      drawback.sphere === sphereId ||
-      Boolean(drawback.spheres?.includes(sphereId));
-    if (targetsSphere) matches.push(drawback);
-  }
-  return matches.sort((a, b) => a.name.localeCompare(b.name));
+  return collectSphereDrawbacksFromIndex(
+    createSphereDrawbackIndex(drawbackMap, bookMetaMap),
+    system,
+    sphereId,
+    sphereEdition,
+  );
 }
 
 function buildSphereCanonicalLookup(
@@ -213,51 +264,62 @@ function shouldReplaceArchetypeCandidate(
   return candidate.id.localeCompare(existing.id) < 0;
 }
 
-function fallbackClassLabel(classId: string): string {
-  return classId
-    .split("-")
-    .map((word) => (word ? `${word[0].toUpperCase()}${word.slice(1)}` : ""))
-    .join(" ");
+/** Pre-indexed sphere-linked archetypes keyed by canonical sphere ID. */
+interface SphereArchetypeIndex {
+  readonly byCanonicalSphere: ReadonlyMap<string, readonly ArchetypeEntry[]>;
+  readonly classIndex: ReadonlyMap<string, ClassEntry>;
+  readonly bookMetaMap?: ReadonlyMap<string, BookMeta>;
 }
 
-/**
- * Collect archetypes associated with `currentSphere` (via `spheres` frontmatter),
- * matching across canonical sphere IDs and compatible Power editions while
- * deduplicating same-edition reprints and resolving provenance for preferences.
- */
-export function collectSphereArchetypes(
+/** Build a canonical-sphere index of archetypes once per `getStaticPaths()`. */
+export function createSphereArchetypeIndex(
   archetypes: Iterable<ArchetypeEntry>,
   sphereMap: ReadonlyMap<string, SphereEntry>,
-  currentSphere: SphereEntry,
   classMap: ReadonlyMap<string, ClassEntry>,
   bookMetaMap?: ReadonlyMap<string, BookMeta>,
+): SphereArchetypeIndex {
+  const sphereCanonById = buildSphereCanonicalLookup(sphereMap);
+  const classIndex = buildSystemIdIndex(classMap.values());
+  const byCanonicalSphere = new Map<string, ArchetypeEntry[]>();
+  for (const arc of archetypes) {
+    if (!SYSTEMS[arc.system] || !arc.spheres?.length) continue;
+    const seenSpheres = new Set<string>();
+    for (const rawId of arc.spheres) {
+      const resolved = sphereCanonById.get(rawId) ?? canonicalSphereId(rawId);
+      if (seenSpheres.has(resolved)) continue;
+      seenSpheres.add(resolved);
+      const bucket = byCanonicalSphere.get(resolved);
+      if (bucket) bucket.push(arc);
+      else byCanonicalSphere.set(resolved, [arc]);
+    }
+  }
+  return { byCanonicalSphere, classIndex, bookMetaMap };
+}
+
+/** Collect associated archetypes for `currentSphere` from a pre-built index. */
+export function collectSphereArchetypesFromIndex(
+  index: SphereArchetypeIndex,
+  currentSphere: SphereEntry,
   supersededArchetypeKeys?: ReadonlySet<string>,
 ): AssociatedArchetypeLink[] {
   const targetCanonical = canonicalSphereId(
     currentSphere.id,
     currentSphere.canonicalId,
   );
-  const currentEdition = entryPowerEdition(currentSphere, bookMetaMap);
-  const sphereCanonById = buildSphereCanonicalLookup(sphereMap);
-  const classIndex = buildSystemIdIndex(classMap.values());
+  const candidates = index.byCanonicalSphere.get(targetCanonical);
+  if (!candidates || candidates.length === 0) return [];
+  const currentEdition = entryPowerEdition(currentSphere, index.bookMetaMap);
   const deduped = new Map<
     string,
     { arc: ArchetypeEntry; cls: ClassEntry | undefined }
   >();
 
-  for (const arc of archetypes) {
-    if (!SYSTEMS[arc.system] || !arc.spheres?.length) continue;
-    const targetsSphere = arc.spheres.some((rawId) => {
-      const resolved = sphereCanonById.get(rawId) ?? canonicalSphereId(rawId);
-      return resolved === targetCanonical;
-    });
-    if (!targetsSphere) continue;
-
-    const arcEdition = entryPowerEdition(arc, bookMetaMap);
+  for (const arc of candidates) {
+    const arcEdition = entryPowerEdition(arc, index.bookMetaMap);
     if (!isCompatiblePowerEdition(arcEdition, currentEdition)) continue;
 
-    const cls = resolveArchetypeClass(arc, classIndex);
-    if (classIndex.size > 0) {
+    const cls = resolveArchetypeClass(arc, index.classIndex);
+    if (index.classIndex.size > 0) {
       if (!cls || (!SYSTEMS[cls.system] && cls.system !== "pf1e")) continue;
     }
 
@@ -276,7 +338,7 @@ export function collectSphereArchetypes(
 
   return [...deduped.values()]
     .map(({ arc, cls }) => {
-      const entryBook = bookMetaMap?.get(arc.sourceBook);
+      const entryBook = index.bookMetaMap?.get(arc.sourceBook);
       const superseded = Boolean(
         supersededArchetypeKeys?.has(supersededEntryKey(arc)),
       );
@@ -291,7 +353,7 @@ export function collectSphereArchetypes(
         name: arc.name,
         href: url(archetypeDetailPath(arc)),
         classId: arc.className,
-        className: cls?.name ?? fallbackClassLabel(arc.className),
+        className: cls?.name ?? titleCaseSlug(arc.className),
         system: arc.system,
         systemLabel: sysConfig?.shortLabel ?? sysConfig?.label ?? arc.system,
         systemCssKey: systemCssKey(arc.system),
@@ -307,6 +369,26 @@ export function collectSphereArchetypes(
     );
 }
 
+/**
+ * Collect archetypes associated with `currentSphere` (via `spheres` frontmatter),
+ * matching across canonical sphere IDs and compatible Power editions while
+ * deduplicating same-edition reprints and resolving provenance for preferences.
+ */
+export function collectSphereArchetypes(
+  archetypes: Iterable<ArchetypeEntry>,
+  sphereMap: ReadonlyMap<string, SphereEntry>,
+  currentSphere: SphereEntry,
+  classMap: ReadonlyMap<string, ClassEntry>,
+  bookMetaMap?: ReadonlyMap<string, BookMeta>,
+  supersededArchetypeKeys?: ReadonlySet<string>,
+): AssociatedArchetypeLink[] {
+  return collectSphereArchetypesFromIndex(
+    createSphereArchetypeIndex(archetypes, sphereMap, classMap, bookMetaMap),
+    currentSphere,
+    supersededArchetypeKeys,
+  );
+}
+
 /** Build EntryCard view models for sphere-specific drawbacks. */
 export function buildRenderedSphereDrawbacks(
   drawbacks: DrawbackEntry[],
@@ -317,27 +399,17 @@ export function buildRenderedSphereDrawbacks(
   supersededDrawbacks?: ReadonlySet<string>,
   drawbackHtmlMap?: Map<string, string>,
 ): RenderedSphereDrawback[] {
-  return drawbacks.map((d) => {
-    const entryBook = bookMetaMap.get(d.sourceBook);
-    const summary = resolveEntrySummary(d.summary, drawbackBodyMap?.get(d.id));
-    const bodyHtml = drawbackHtmlMap?.get(d.id);
-    return {
-      id: d.id,
-      anchorId: `drawback-${d.id}`,
-      name: d.name,
-      href: url(drawbackDetailPath(d)),
-      sourceBookTitle: entryBook?.title,
-      tagIds: buildOrderedTagIds(d, bookMetaMap, tagMap),
-      Content: drawbackContentMap.get(d.id),
-      ...(bodyHtml ? { bodyHtml } : {}),
-      provenance: compactProvenance(
-        classifyEntryProvenance(entryBook, d.edition, d.system, {
-          supersededByPolished:
-            supersededDrawbacks?.has(supersededEntryKey(d)) ?? false,
-        }),
-      ),
-      ...(summary ? { summary } : {}),
-    };
+  return buildRenderedSphereDrawbacksCore({
+    drawbacks,
+    drawbackContentMap,
+    drawbackHtmlMap,
+    drawbackBodyMap,
+    bookMetaMap,
+    tagMap,
+    entryPolicy: spheresEntryPolicy,
+    drawbackUrlOf: (d) => url(drawbackDetailPath(d)),
+    resolveTagIds: (d) => buildOrderedTagIds(d, bookMetaMap, tagMap),
+    supersededDrawbacks,
   });
 }
 

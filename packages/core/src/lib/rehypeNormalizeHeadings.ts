@@ -2,10 +2,60 @@ import { visit } from "unist-util-visit";
 
 const HEADING_TAG_RE = /^h([1-6])$/i;
 
+interface HastNode {
+  type: string;
+  tagName?: string;
+  value?: string;
+  properties?: Record<string, unknown>;
+  children?: readonly HastNode[];
+}
+
 interface HastElement {
   type: string;
   tagName?: string;
   properties?: Record<string, unknown>;
+}
+
+export function extractHastText(node: {
+  type?: string;
+  value?: string;
+  children?: readonly {
+    type?: string;
+    value?: string;
+    children?: readonly unknown[];
+  }[];
+}): string {
+  if (node?.type === "text" && typeof node.value === "string") {
+    return node.value;
+  }
+  if (!Array.isArray(node?.children)) return "";
+  let out = "";
+  for (const child of node.children) {
+    out += extractHastText(
+      child as {
+        type?: string;
+        value?: string;
+        children?: readonly {
+          type?: string;
+          value?: string;
+          children?: readonly unknown[];
+        }[];
+      },
+    );
+  }
+  return out;
+}
+
+export function slugifyHeading(text: string): string {
+  const slug = text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/[\s-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || "section";
 }
 
 interface VFileLike {
@@ -118,7 +168,7 @@ export default function rehypeNormalizeHeadings(
   options?: NormalizeHeadingsOptions,
 ) {
   const preserveVisualSize = options?.preserveVisualSize !== false;
-  return (tree: any, file: VFileLike) => {
+  return (tree: HastNode, file?: VFileLike) => {
     const minDepth = resolveTargetMinDepth(options, file);
     if (minDepth === null) return;
 

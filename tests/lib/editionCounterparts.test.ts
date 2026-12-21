@@ -16,6 +16,7 @@ import {
 } from "../../sites/spheres/src/spheres/lib/contentPreferences";
 import {
   ARCHETYPE_PAIRING,
+  arePowerEditionsCompatible,
   buildEditionInfo,
   buildSupersededByPolishedKeys,
   buildTalentEditionIndex,
@@ -27,7 +28,9 @@ import {
   featPairing,
   getEditionInfo,
   indexPowerEditions,
+  isPowerEdition,
   makeEditionInfo,
+  POWER_EDITIONS,
   powerEntryEdition,
   preferredEditionEntry,
   SPHERE_PAIRING,
@@ -1304,5 +1307,43 @@ describe("editionMismatchNotices", () => {
       "polished->polished",
       "ultimate->ultimate",
     ]);
+  });
+});
+
+describe("arePowerEditionsCompatible and isPowerEdition", () => {
+  it("validates runtime Power edition guards", () => {
+    expect(POWER_EDITIONS).toEqual(["polished", "ultimate", "original"]);
+    expect(isPowerEdition("polished")).toBe(true);
+    expect(isPowerEdition("ultimate")).toBe(true);
+    expect(isPowerEdition("original")).toBe(true);
+    expect(isPowerEdition("other")).toBe(false);
+    expect(isPowerEdition(undefined)).toBe(false);
+  });
+
+  it("distinguishes symmetric pairing from layered host-page inclusion", () => {
+    expect(
+      arePowerEditionsCompatible("polished", "ultimate", "symmetric"),
+    ).toBe(true);
+    expect(
+      arePowerEditionsCompatible("ultimate", "polished", "symmetric"),
+    ).toBe(true);
+    expect(arePowerEditionsCompatible("polished", "ultimate", "layered")).toBe(
+      true,
+    );
+    expect(arePowerEditionsCompatible("ultimate", "polished", "layered")).toBe(
+      false,
+    );
+    expect(
+      arePowerEditionsCompatible("original", "ultimate", "symmetric"),
+    ).toBe(false);
+    expect(arePowerEditionsCompatible("original", "polished", "layered")).toBe(
+      false,
+    );
+    expect(arePowerEditionsCompatible(undefined, "original", "layered")).toBe(
+      true,
+    );
+    expect(arePowerEditionsCompatible("ultimate", undefined, "layered")).toBe(
+      true,
+    );
   });
 });
