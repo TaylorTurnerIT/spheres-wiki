@@ -300,11 +300,16 @@ export function createMarkdownRenderer(
     },
   ): Promise<{ Content: any; bodyHtml?: string }> {
     if (!collEntry) return { Content: null };
-    const rendered = await renderEntry(collEntry);
-    if (!hasHeadingHierarchySkip(rendered.headings, options.minHeadingDepth)) {
-      return { Content: rendered.Content };
+    const rawBody = collEntry.body ?? "";
+    const cleanBody = stripBodySource(rawBody);
+    if (cleanBody === rawBody.trimEnd()) {
+      const rendered = await renderEntry(collEntry);
+      if (
+        !hasHeadingHierarchySkip(rendered.headings, options.minHeadingDepth)
+      ) {
+        return { Content: rendered.Content };
+      }
     }
-    const cleanBody = stripBodySource(collEntry.body ?? "");
     if (!cleanBody) return { Content: null };
     const bodyHtml = await renderMarkdownFragment(cleanBody, options);
     return { Content: null, bodyHtml };

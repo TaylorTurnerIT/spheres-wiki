@@ -16,116 +16,138 @@ import {
   getEditionInfo,
   supersededByPolishedChecker,
 } from "@/spheres/lib/editionCounterparts";
+import { SPHERES_CROSS_EDITION_FEATURE_ALIASES } from "@/spheres/lib/featureAliases";
 import type {
   ArchetypeEntry,
   ArchetypeFeatureEntry,
   BookMeta,
   ClassEntry,
   ClassFeatureEntry,
+  ClassTraitEntry,
   TagEntry,
 } from "@/spheres/types";
 
-export interface ClassFeaturePageProps
-  extends Omit<
-    Pf1eClassFeaturePageProps<EditionInfo>,
-    "feature" | "cls" | "sourceBook" | "tagMap" | "bookMetaMap"
-  > {
-  feature: ClassFeatureEntry;
-  cls: ClassEntry;
-  sourceBook: BookMeta | undefined;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-}
+export { SPHERES_CROSS_EDITION_FEATURE_ALIASES };
 
-export interface ArchetypeFeaturePageProps
-  extends Omit<
-    Pf1eArchetypeFeaturePageProps<EditionInfo>,
-    "feature" | "cls" | "archetype" | "sourceBook" | "tagMap" | "bookMetaMap"
-  > {
-  feature: ArchetypeFeatureEntry;
-  cls: ClassEntry;
-  archetype?: ArchetypeEntry;
-  sourceBook: BookMeta | undefined;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-}
+export type ClassFeaturePageProps = Pf1eClassFeaturePageProps<
+  EditionInfo,
+  ClassFeatureEntry,
+  ClassEntry,
+  BookMeta,
+  TagEntry
+>;
 
-const SPHERES_CLASS_FEATURE_EDITION_HOOKS: ClassFeatureEditionHooks<EditionInfo> =
-  {
-    buildClassFeatureEdition(features, bookMetaMap) {
-      const books = bookMetaMap as ReadonlyMap<string, BookMeta>;
-      const editions = buildEditionInfo(
-        features as any,
-        books,
-        CLASS_FEATURE_PAIRING,
-      );
-      const isSuperseded = supersededByPolishedChecker(
-        features as any,
-        books,
-        CLASS_FEATURE_PAIRING.scopeOf,
-      );
-      return {
-        getEdition: (f) => getEditionInfo(editions, f as any),
-        isSuperseded: (f) => isSuperseded(f as any),
-      };
-    },
-    buildArchetypeFeatureEdition(records, bookMetaMap) {
-      const books = bookMetaMap as ReadonlyMap<string, BookMeta>;
-      const editions = buildEditionInfo(
-        records as any,
-        books,
-        ARCHETYPE_FEATURE_PAIRING,
-      );
-      const isSuperseded = supersededByPolishedChecker(
-        records as any,
-        books,
-        ARCHETYPE_FEATURE_PAIRING.scopeOf,
-      );
-      return {
-        getEdition: (r) => getEditionInfo(editions, r as any),
-        isSuperseded: (r) => isSuperseded(r as any),
-      };
-    },
-    cacheKey: (collEntry, edition) =>
-      editionCacheKey(collEntry, edition?.counterparts),
-  };
+export type ArchetypeFeaturePageProps = Pf1eArchetypeFeaturePageProps<
+  EditionInfo,
+  ArchetypeFeatureEntry,
+  ClassEntry,
+  ArchetypeEntry,
+  BookMeta,
+  TagEntry
+>;
+
+const SPHERES_CLASS_FEATURE_EDITION_HOOKS: ClassFeatureEditionHooks<
+  EditionInfo,
+  BookMeta,
+  ClassFeatureEntry,
+  ArchetypeFeatureEntry
+> = {
+  buildClassFeatureEdition(features, bookMetaMap) {
+    const editions = buildEditionInfo(
+      features,
+      bookMetaMap,
+      CLASS_FEATURE_PAIRING,
+    );
+    const isSuperseded = supersededByPolishedChecker(
+      features,
+      bookMetaMap,
+      CLASS_FEATURE_PAIRING.scopeOf,
+    );
+    return {
+      getEdition: (f) => getEditionInfo(editions, f),
+      isSuperseded: (f) => isSuperseded(f),
+    };
+  },
+  buildArchetypeFeatureEdition(records, bookMetaMap) {
+    const editions = buildEditionInfo(
+      records,
+      bookMetaMap,
+      ARCHETYPE_FEATURE_PAIRING,
+    );
+    const isSuperseded = supersededByPolishedChecker(
+      records,
+      bookMetaMap,
+      ARCHETYPE_FEATURE_PAIRING.scopeOf,
+    );
+    return {
+      getEdition: (r) => getEditionInfo(editions, r),
+      isSuperseded: (r) => isSuperseded(r),
+    };
+  },
+  cacheKey: (collEntry, edition) =>
+    editionCacheKey(collEntry, edition?.counterparts),
+};
 
 export function buildClassFeatureStaticPaths(
   sources: Omit<
-    Parameters<typeof buildPf1eClassFeatureStaticPaths<EditionInfo>>[0],
-    "entryPolicy" | "editionHooks"
+    Parameters<
+      typeof buildPf1eClassFeatureStaticPaths<
+        EditionInfo,
+        ClassEntry,
+        ClassFeatureEntry,
+        ClassTraitEntry,
+        BookMeta,
+        TagEntry
+      >
+    >[0],
+    "entryPolicy" | "editionHooks" | "featureAliases"
   >,
 ) {
-  return buildPf1eClassFeatureStaticPaths<EditionInfo>({
+  return buildPf1eClassFeatureStaticPaths<
+    EditionInfo,
+    ClassEntry,
+    ClassFeatureEntry,
+    ClassTraitEntry,
+    BookMeta,
+    TagEntry
+  >({
     ...sources,
     entryPolicy: spheresEntryPolicy,
+    featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
     editionHooks: SPHERES_CLASS_FEATURE_EDITION_HOOKS,
-  }) as Array<{
-    params: { system: string; class: string; feature: string };
-    props: ClassFeaturePageProps;
-  }>;
+  });
 }
 
 export function buildArchetypeFeatureStaticPaths(
   sources: Omit<
-    Parameters<typeof buildPf1eArchetypeFeatureStaticPaths<EditionInfo>>[0],
+    Parameters<
+      typeof buildPf1eArchetypeFeatureStaticPaths<
+        EditionInfo,
+        ClassEntry,
+        ClassFeatureEntry,
+        ArchetypeEntry,
+        ArchetypeFeatureEntry,
+        BookMeta,
+        TagEntry
+      >
+    >[0],
     "editionHooks"
   >,
   systemLabelOf: (system: string) => string,
 ) {
-  return buildPf1eArchetypeFeatureStaticPaths<EditionInfo>(
+  return buildPf1eArchetypeFeatureStaticPaths<
+    EditionInfo,
+    ClassEntry,
+    ClassFeatureEntry,
+    ArchetypeEntry,
+    ArchetypeFeatureEntry,
+    BookMeta,
+    TagEntry
+  >(
     {
       ...sources,
       editionHooks: SPHERES_CLASS_FEATURE_EDITION_HOOKS,
     },
     systemLabelOf,
-  ) as Array<{
-    params: {
-      system: string;
-      class: string;
-      archetype: string;
-      feature: string;
-    };
-    props: ArchetypeFeaturePageProps;
-  }>;
+  );
 }

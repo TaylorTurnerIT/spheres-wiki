@@ -1,3 +1,4 @@
+import type { RawCollectionEntry } from "@spheres-wiki/core/contracts/entryPlugin";
 import {
   buildArchetypeFeatureEntryLists,
   buildArchetypeFeatureMetadata,
@@ -465,7 +466,7 @@ describe("class-feature and archetype-feature route helpers", () => {
     ]);
     const tagMap = new Map<string, TagEntry>();
     const entryPatchSourceBooks = new Map<string, string[]>();
-    const allCollEntries = new Map<string, any>();
+    const allCollEntries = new Map<string, RawCollectionEntry>();
 
     const cfPaths = buildClassFeatureStaticPaths({
       classMap,
@@ -618,7 +619,12 @@ describe("class-feature and archetype-feature route helpers", () => {
           id: "shifter-casting",
           system: "power",
           className: "shifter",
-        } as any,
+        } as {
+          type: string;
+          id: string;
+          system: string;
+          className: string;
+        },
       },
       {
         sourceBook: "ultimate-spheres-of-power",
@@ -631,7 +637,12 @@ describe("class-feature and archetype-feature route helpers", () => {
           id: "apex-shifter",
           system: "power",
           className: "shifter",
-        } as any,
+        } as {
+          type: string;
+          id: string;
+          system: string;
+          className: string;
+        },
       },
       {
         sourceBook: "spheres-of-power",
@@ -644,7 +655,12 @@ describe("class-feature and archetype-feature route helpers", () => {
           id: "apex-shifter",
           system: "power",
           className: "shifter",
-        } as any,
+        } as {
+          type: string;
+          id: string;
+          system: string;
+          className: string;
+        },
       },
       {
         sourceBook: "spheres-of-power",
@@ -657,18 +673,27 @@ describe("class-feature and archetype-feature route helpers", () => {
           id: "apex-form",
           system: "power",
           archetypeId: "apex-shifter",
-        } as any,
+        } as {
+          type: string;
+          id: string;
+          system: string;
+          archetypeId: string;
+        },
       },
     ]);
 
     const origFeature = assigned.find((r) => r.entry.type === "class-feature")
-      ?.entry as any;
+      ?.entry as
+      | { className?: string; canonicalClassName?: string }
+      | undefined;
     expect(origFeature?.className).toBe("shifter-sop");
     expect(origFeature?.canonicalClassName).toBe("shifter");
 
     const origArcFeature = assigned.find(
       (r) => r.entry.type === "archetype-feature",
-    )?.entry as any;
+    )?.entry as
+      | { archetypeId?: string; canonicalArchetypeId?: string }
+      | undefined;
     expect(origArcFeature?.archetypeId).toBe("apex-shifter-sop");
     expect(origArcFeature?.canonicalArchetypeId).toBe("apex-shifter");
   });
@@ -705,6 +730,52 @@ describe("class-feature and archetype-feature route helpers", () => {
 
     const missing = await renderEntryDetailBody(null, fakeRender);
     expect(missing).toEqual({ Content: null, headings: [] });
+  });
+
+  it("resolves ACF owners against pf1e carrier classes when no system class matches", () => {
+    const fighter: ClassEntry = {
+      type: "class",
+      id: "fighter",
+      name: "Fighter",
+      system: "pf1e",
+      sourceBook: "spheres-of-might",
+      tags: [],
+    };
+    const acf: ArchetypeFeatureEntry = {
+      type: "archetype-feature",
+      id: "martial-focus-acf",
+      name: "Martial Focus",
+      system: "might",
+      archetypeId: "fighter-alternate-class-features",
+      level: 1,
+      replaces: ["bonus-feat"],
+      isAlternateClassFeature: true,
+      sourceBook: "spheres-of-might",
+      tags: [],
+    };
+    const routes = buildArchetypeFeatureStaticPaths(
+      {
+        classMap: new Map([["pf1e:fighter", fighter]]),
+        classFeatureMap: new Map(),
+        archetypeMap: new Map(),
+        archetypeFeatureMap: new Map([["might:martial-focus-acf", acf]]),
+        bookMetaMap: books,
+        tagMap: new Map<string, TagEntry>(),
+        entryPatchSourceBooks: new Map(),
+        allCollEntries: new Map(),
+        urlFn: (p) => p,
+      },
+      (sys) => (sys === "might" ? "Spheres of Might" : sys),
+    );
+    expect(routes).toHaveLength(1);
+    expect(routes[0].params).toEqual({
+      system: "might",
+      class: "fighter",
+      archetype: ACF_ROUTE_SEGMENT,
+      feature: "martial-focus-acf",
+    });
+    expect(routes[0].props.cls.id).toBe("fighter");
+    expect(routes[0].props.metadata.Class).toBe("Fighter");
   });
 
   it("resolves real @class-feature and @archetype-feature URLs in entryDatabase", () => {

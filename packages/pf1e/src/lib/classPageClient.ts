@@ -84,21 +84,55 @@ function clearTraitFilter(wrapper: HTMLElement): void {
   applyTraitFilter(input);
 }
 
-function scrollWhenExpanded(wrapper: HTMLElement, target: HTMLElement): void {
-  const scroll = () => target.scrollIntoView?.({ block: "start" });
+function escapeAttrValue(value: string): string {
+  if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
+    return CSS.escape(value);
+  }
+  return value.replace(/([ #;?%&,.+*~':"!^$[\]()=>|/@\\])/g, "\\$1");
+}
+
+function safeDecodeHash(rawHash: string): string {
+  try {
+    return decodeURIComponent(rawHash);
+  } catch {
+    return rawHash;
+  }
+}
+
+function scrollWhenExpanded(
+  wrapper: HTMLElement,
+  target: HTMLElement,
+  signal: AbortSignal,
+): void {
+  if (signal.aborted) return;
+  const scroll = () => {
+    if (!signal.aborted) target.scrollIntoView?.({ block: "start" });
+  };
   const reduced =
     typeof window !== "undefined" &&
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) {
-    requestAnimationFrame(scroll);
+    const rafId = requestAnimationFrame(scroll);
+    signal.addEventListener("abort", () => cancelAnimationFrame(rafId), {
+      once: true,
+    });
     return;
   }
   let done = false;
-  const finish = () => {
-    if (done) return;
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  const cleanup = () => {
     done = true;
+    if (timeoutId !== undefined) {
+      clearTimeout(timeoutId);
+      timeoutId = undefined;
+    }
     wrapper.removeEventListener("transitionend", onEnd);
+    signal.removeEventListener("abort", cleanup);
+  };
+  const finish = () => {
+    if (done || signal.aborted) return;
+    cleanup();
     scroll();
   };
   const onEnd = (event: TransitionEvent) => {
@@ -106,41 +140,53 @@ function scrollWhenExpanded(wrapper: HTMLElement, target: HTMLElement): void {
       finish();
     }
   };
-  wrapper.addEventListener("transitionend", onEnd);
-  setTimeout(finish, 300);
+  wrapper.addEventListener("transitionend", onEnd, { signal });
+  timeoutId = setTimeout(finish, 300);
+  signal.addEventListener("abort", cleanup, { once: true });
+}
+
+function findCatalogToggle(controlsId: string): HTMLButtonElement | null {
+  try {
+    return document.querySelector<HTMLButtonElement>(
+      `.trait-catalog-toggle[aria-controls="${escapeAttrValue(controlsId)}"]`,
+    );
+  } catch {
+    // Fallback for environments whose CSS selector parser rejects `\"` inside quoted attributes.
+    return (
+      Array.from(
+        document.querySelectorAll<HTMLButtonElement>(
+          ".trait-catalog-toggle[aria-controls]",
+        ),
+      ).find((el) => el.getAttribute("aria-controls") === controlsId) ?? null
+    );
+  }
 }
 
 /** Make an anchor target inside a trait catalog visible. */
-function revealTraitAnchor(id: string): void {
+function revealTraitAnchor(id: string, signal: AbortSignal): void {
   const target = id ? document.getElementById(id) : null;
   const wrapper = target?.closest<HTMLElement>(".trait-catalog-wrapper");
   if (!target || !wrapper || target.dataset.prefHidden === "true") return;
   if (target.hidden) clearTraitFilter(wrapper);
-  const btn = document.querySelector<HTMLButtonElement>(
-    `.trait-catalog-toggle[aria-controls="${wrapper.id}"]`,
-  );
+  const btn = findCatalogToggle(wrapper.id);
   if (!btn || btn.hidden || btn.getAttribute("aria-expanded") !== "false") {
     return;
   }
   setCollapsibleState(btn, wrapper, true, btn.dataset.featureId);
-  scrollWhenExpanded(wrapper, target);
+  scrollWhenExpanded(wrapper, target, signal);
 }
 
-function revealCurrentHash(): void {
-  revealTraitAnchor(decodeURIComponent(window.location.hash.slice(1)));
+function revealCurrentHash(signal: AbortSignal): void {
+  revealTraitAnchor(safeDecodeHash(window.location.hash.slice(1)), signal);
 }
 
-function handleClick(event: Event): void {
+function handleClick(event: Event, signal: AbortSignal): void {
   const link = (event.target as Element).closest?.('a[href^="#"]');
   if (!link) return;
   const outline = link.closest<HTMLDetailsElement>("details.sphere-mobile-toc");
   if (outline) outline.open = false;
   const rawHash = link.getAttribute("href")?.slice(1) ?? "";
-  try {
-    revealTraitAnchor(decodeURIComponent(rawHash));
-  } catch {
-    revealTraitAnchor(rawHash);
-  }
+  revealTraitAnchor(safeDecodeHash(rawHash), signal);
 }
 
 function handleInput(event: Event): void {
@@ -162,7 +208,9 @@ export function initializeClassPage(): void {
   const { signal } = controller;
 
   bindTraitCatalogs(signal);
-  document.addEventListener("click", handleClick, { signal });
+  document.addEventListener("click", (event) => handleClick(event, signal), {
+    signal,
+  });
   document.addEventListener("input", handleInput, { signal });
   document.addEventListener(
     CLASS_FEATURES_RESET_EVENT,
@@ -172,8 +220,10 @@ export function initializeClassPage(): void {
     },
     { signal },
   );
-  window.addEventListener("hashchange", revealCurrentHash, { signal });
-  revealCurrentHash();
+  window.addEventListener("hashchange", () => revealCurrentHash(signal), {
+    signal,
+  });
+  revealCurrentHash(signal);
 }
 
 const runtimeKey = "__spheresWikiClassPageRuntime";

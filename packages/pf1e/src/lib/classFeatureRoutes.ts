@@ -1,5 +1,6 @@
 import type {
   CoreBookMeta as BookMeta,
+  RawCollectionEntry,
   CoreTagEntry as TagEntry,
 } from "@spheres-wiki/core/contracts/entryPlugin";
 import type { EntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
@@ -24,42 +25,49 @@ import {
   lookupForClass,
 } from "./archetypeFeatureMeta";
 import {
-  ACF_ROUTE_SEGMENT,
-  acfClassName,
   archetypeDetailPath,
+  buildClassAttachmentIndex,
+  type ClassAttachmentIndex,
   classTraitDetailPath,
+  type FeatureAliasMap,
   resolveClassAttachments,
 } from "./classAttachments";
+import { ACF_ROUTE_SEGMENT, acfClassName } from "./pf1eEntryHelpers";
 
-export interface ClassFeatureEditionHooks<TEdition = unknown> {
+export interface ClassFeatureEditionHooks<
+  TEdition = unknown,
+  TBook extends BookMeta = BookMeta,
+  TClassFeature extends ClassFeatureEntry = ClassFeatureEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+> {
   buildClassFeatureEdition?: (
-    features: readonly ClassFeatureEntry[],
-    bookMetaMap: ReadonlyMap<string, BookMeta>,
+    features: readonly TClassFeature[],
+    bookMetaMap: ReadonlyMap<string, TBook>,
   ) => {
-    getEdition: (feature: ClassFeatureEntry) => TEdition | undefined;
-    isSuperseded: (feature: ClassFeatureEntry) => boolean;
+    getEdition: (feature: TClassFeature) => TEdition | undefined;
+    isSuperseded: (feature: TClassFeature) => boolean;
   };
   buildArchetypeFeatureEdition?: (
     records: ReadonlyArray<
-      ArchetypeFeatureEntry & { className: string; canonicalClassName?: string }
+      TArchetypeFeature & { className: string; canonicalClassName?: string }
     >,
-    bookMetaMap: ReadonlyMap<string, BookMeta>,
+    bookMetaMap: ReadonlyMap<string, TBook>,
   ) => {
     getEdition: (
-      record: ArchetypeFeatureEntry & {
+      record: TArchetypeFeature & {
         className: string;
         canonicalClassName?: string;
       },
     ) => TEdition | undefined;
     isSuperseded: (
-      record: ArchetypeFeatureEntry & {
+      record: TArchetypeFeature & {
         className: string;
         canonicalClassName?: string;
       },
     ) => boolean;
   };
   cacheKey?: (
-    collEntry: any,
+    collEntry: RawCollectionEntry | undefined,
     edition: TEdition | undefined,
   ) => Record<string, unknown>;
 }
@@ -71,28 +79,41 @@ type EntryListSection = {
   items: { name: string; href?: string }[];
 };
 
-export interface Pf1eClassFeaturePageProps<TEdition = unknown> {
-  feature: ClassFeatureEntry;
-  cls: ClassEntry;
-  collEntry: any;
-  sourceBook: BookMeta | undefined;
+export interface Pf1eClassFeaturePageProps<
+  TEdition = unknown,
+  TClassFeature extends ClassFeatureEntry = ClassFeatureEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  feature: TClassFeature;
+  cls: TClass;
+  collEntry: RawCollectionEntry | undefined;
+  sourceBook: TBook | undefined;
   childTraits: { name: string; href: string }[];
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  tagMap: ReadonlyMap<string, TTag>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
   edition?: TEdition;
   supersededByPolished: boolean;
   patchBooks: readonly string[];
   metadata: Record<string, DetailMetaValue>;
 }
 
-export interface Pf1eArchetypeFeaturePageProps<TEdition = unknown> {
-  feature: ArchetypeFeatureEntry;
-  cls: ClassEntry;
-  archetype?: ArchetypeEntry;
-  collEntry: any;
-  sourceBook: BookMeta | undefined;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
+export interface Pf1eArchetypeFeaturePageProps<
+  TEdition = unknown,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  feature: TArchetypeFeature;
+  cls: TClass;
+  archetype?: TArchetype;
+  collEntry: RawCollectionEntry | undefined;
+  sourceBook: TBook | undefined;
+  tagMap: ReadonlyMap<string, TTag>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
   edition?: TEdition;
   supersededByPolished: boolean;
   patchBooks: readonly string[];
@@ -102,59 +123,102 @@ export interface Pf1eArchetypeFeaturePageProps<TEdition = unknown> {
   subtitleLabel: string;
 }
 
-interface ClassFeatureStaticSources<TEdition = unknown> {
-  classMap: ReadonlyMap<string, ClassEntry>;
-  classFeatureMap: ReadonlyMap<string, ClassFeatureEntry>;
-  classTraitMap: ReadonlyMap<string, ClassTraitEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-  tagMap: ReadonlyMap<string, TagEntry>;
+interface ClassFeatureStaticSources<
+  TEdition = unknown,
+  TClass extends ClassEntry = ClassEntry,
+  TClassFeature extends ClassFeatureEntry = ClassFeatureEntry,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  classMap: ReadonlyMap<string, TClass>;
+  classFeatureMap: ReadonlyMap<string, TClassFeature>;
+  classTraitMap: ReadonlyMap<string, TTrait>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
+  tagMap: ReadonlyMap<string, TTag>;
   entryPatchSourceBooks: ReadonlyMap<string, readonly string[]>;
-  allCollEntries: ReadonlyMap<string, any>;
+  allCollEntries: ReadonlyMap<string, RawCollectionEntry>;
   urlFn: (path: string) => string;
   entryPolicy?: EntryPolicy;
-  editionHooks?: ClassFeatureEditionHooks<TEdition>;
+  featureAliases?: FeatureAliasMap;
+  editionHooks?: Pick<
+    ClassFeatureEditionHooks<TEdition, TBook, TClassFeature>,
+    "buildClassFeatureEdition" | "cacheKey"
+  >;
 }
 
-interface ArchetypeFeatureStaticSources<TEdition = unknown> {
-  classMap: ReadonlyMap<string, ClassEntry>;
-  classFeatureMap: ReadonlyMap<string, ClassFeatureEntry>;
-  archetypeMap: ReadonlyMap<string, ArchetypeEntry>;
-  archetypeFeatureMap: ReadonlyMap<string, ArchetypeFeatureEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-  tagMap: ReadonlyMap<string, TagEntry>;
+interface ArchetypeFeatureStaticSources<
+  TEdition = unknown,
+  TClass extends ClassEntry = ClassEntry,
+  TClassFeature extends ClassFeatureEntry = ClassFeatureEntry,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  classMap: ReadonlyMap<string, TClass>;
+  classFeatureMap: ReadonlyMap<string, TClassFeature>;
+  archetypeMap: ReadonlyMap<string, TArchetype>;
+  archetypeFeatureMap: ReadonlyMap<string, TArchetypeFeature>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
+  tagMap: ReadonlyMap<string, TTag>;
   entryPatchSourceBooks: ReadonlyMap<string, readonly string[]>;
-  allCollEntries: ReadonlyMap<string, any>;
+  allCollEntries: ReadonlyMap<string, RawCollectionEntry>;
   urlFn: (path: string) => string;
-  editionHooks?: ClassFeatureEditionHooks<TEdition>;
+  editionHooks?: Pick<
+    ClassFeatureEditionHooks<TEdition, TBook, TClassFeature, TArchetypeFeature>,
+    "buildArchetypeFeatureEdition" | "cacheKey"
+  >;
 }
 
-function collectClassChildTraitsByFeature(
+function collectClassChildTraitsByFeature<
+  TTrait extends ClassTraitEntry,
+  TBook extends BookMeta,
+>(
   cls: ClassEntry,
   features: readonly ClassFeatureEntry[],
-  allClassTraits: readonly ClassTraitEntry[],
-  bookMetaMap: ReadonlyMap<string, BookMeta>,
+  attachmentIndex: ClassAttachmentIndex<TTrait>,
+  bookMetaMap: ReadonlyMap<string, TBook>,
   urlFn: (path: string) => string,
   entryPolicy?: EntryPolicy,
+  featureAliases?: FeatureAliasMap,
 ): Map<string, { name: string; href: string }[]> {
   const { traits } = resolveClassAttachments(cls, features, {
-    classTraits: allClassTraits,
+    classTraits: [],
     archetypes: [],
     archetypeFeatures: [],
     bookMetaMap,
     entryPolicy,
+    featureAliases,
+    index: attachmentIndex,
   });
   const byFeature = new Map<string, { name: string; href: string }[]>();
   for (const trait of traits) {
-    const list = byFeature.get(trait.featureId) ?? [];
-    list.push({ name: trait.name, href: urlFn(classTraitDetailPath(trait)) });
-    byFeature.set(trait.featureId, list);
+    const list = byFeature.get(trait.featureId);
+    const link = { name: trait.name, href: urlFn(classTraitDetailPath(trait)) };
+    if (list) list.push(link);
+    else byFeature.set(trait.featureId, [link]);
   }
   return byFeature;
 }
 
 /** Build static route definitions for all standalone class-feature detail pages. */
-export function buildPf1eClassFeatureStaticPaths<TEdition = unknown>(
-  sources: ClassFeatureStaticSources<TEdition>,
+export function buildPf1eClassFeatureStaticPaths<
+  TEdition = unknown,
+  TClass extends ClassEntry = ClassEntry,
+  TClassFeature extends ClassFeatureEntry = ClassFeatureEntry,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+>(
+  sources: ClassFeatureStaticSources<
+    TEdition,
+    TClass,
+    TClassFeature,
+    TTrait,
+    TBook,
+    TTag
+  >,
 ) {
   const {
     classMap,
@@ -166,24 +230,30 @@ export function buildPf1eClassFeatureStaticPaths<TEdition = unknown>(
     allCollEntries,
     urlFn,
     entryPolicy,
+    featureAliases,
     editionHooks,
   } = sources;
 
   const validSystems = new Set(getSystemPaths().map((p) => p.params.system));
   const classIndex = buildSystemIdIndex(classMap.values());
-  const allClassTraits = [...classTraitMap.values()];
+  const attachmentIndex = buildClassAttachmentIndex({
+    classTraits: [...classTraitMap.values()],
+    archetypes: [],
+    archetypeFeatures: [],
+    featureAliases,
+  });
 
-  const featuresByClass = new Map<string, ClassFeatureEntry[]>();
-  const routable: { feature: ClassFeatureEntry; cls: ClassEntry }[] = [];
+  const featuresByClass = new Map<string, TClassFeature[]>();
+  const routable: { feature: TClassFeature; cls: TClass }[] = [];
   for (const feature of classFeatureMap.values()) {
     if (!validSystems.has(feature.system)) continue;
     const cls = classIndex.get(systemIdKey(feature.system, feature.className));
     if (!cls) continue;
     routable.push({ feature, cls });
     const key = systemIdKey(cls.system, cls.id);
-    const list = featuresByClass.get(key) ?? [];
-    list.push(feature);
-    featuresByClass.set(key, list);
+    const list = featuresByClass.get(key);
+    if (list) list.push(feature);
+    else featuresByClass.set(key, [feature]);
   }
 
   const traitsByClassFeature = new Map<
@@ -198,10 +268,11 @@ export function buildPf1eClassFeatureStaticPaths<TEdition = unknown>(
       collectClassChildTraitsByFeature(
         cls,
         features,
-        allClassTraits,
+        attachmentIndex,
         bookMetaMap,
         urlFn,
         entryPolicy,
+        featureAliases,
       ),
     );
   }
@@ -241,28 +312,44 @@ export function buildPf1eClassFeatureStaticPaths<TEdition = unknown>(
           },
           Level: levelLabel(feature.level),
         },
-      } satisfies Pf1eClassFeaturePageProps<TEdition>,
+      } satisfies Pf1eClassFeaturePageProps<
+        TEdition,
+        TClassFeature,
+        TClass,
+        TBook,
+        TTag
+      >,
       ...(editionHooks?.cacheKey?.(collEntry, edition) ?? {}),
     };
   });
 }
 
-interface ResolvedArchetypeFeatureOwner {
-  feature: ArchetypeFeatureEntry;
-  cls: ClassEntry;
-  archetype?: ArchetypeEntry;
+interface ResolvedArchetypeFeatureOwner<
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+> {
+  feature: TArchetypeFeature;
+  cls: TClass;
+  archetype?: TArchetype;
   routeSegment: string;
 }
 
-function resolveArchetypeFeatureOwner(
-  feature: ArchetypeFeatureEntry,
-  classIndex: ReadonlyMap<string, ClassEntry>,
-  archetypeIndex: ReadonlyMap<string, ArchetypeEntry>,
-): ResolvedArchetypeFeatureOwner | null {
+function resolveArchetypeFeatureOwner<
+  TArchetypeFeature extends ArchetypeFeatureEntry,
+  TClass extends ClassEntry,
+  TArchetype extends ArchetypeEntry,
+>(
+  feature: TArchetypeFeature,
+  classIndex: ReadonlyMap<string, TClass>,
+  archetypeIndex: ReadonlyMap<string, TArchetype>,
+): ResolvedArchetypeFeatureOwner<TArchetypeFeature, TClass, TArchetype> | null {
   if (feature.isAlternateClassFeature) {
     const classId = acfClassName(feature.archetypeId);
     if (!classId) return null;
-    const cls = classIndex.get(systemIdKey(feature.system, classId));
+    const cls =
+      classIndex.get(systemIdKey(feature.system, classId)) ??
+      classIndex.get(systemIdKey("pf1e", classId));
     if (!cls) return null;
     return { feature, cls, routeSegment: ACF_ROUTE_SEGMENT };
   }
@@ -288,8 +375,8 @@ function buildArchetypeFeatureNav(
   archetypeHref?: string;
 } {
   const { feature, cls, archetype } = owner;
-  const isSpheresClass = cls.system === feature.system;
-  const classHref = isSpheresClass
+  const isNativeClass = cls.system === feature.system;
+  const classHref = isNativeClass
     ? urlFn(`/${feature.system}/classes/${cls.id}/`)
     : undefined;
   const baseCrumbs: Crumb[] = [
@@ -324,8 +411,24 @@ function buildArchetypeFeatureNav(
 }
 
 /** Build static route definitions for all standalone archetype-feature and ACF detail pages. */
-export function buildPf1eArchetypeFeatureStaticPaths<TEdition = unknown>(
-  sources: ArchetypeFeatureStaticSources<TEdition>,
+export function buildPf1eArchetypeFeatureStaticPaths<
+  TEdition = unknown,
+  TClass extends ClassEntry = ClassEntry,
+  TClassFeature extends ClassFeatureEntry = ClassFeatureEntry,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+>(
+  sources: ArchetypeFeatureStaticSources<
+    TEdition,
+    TClass,
+    TClassFeature,
+    TArchetype,
+    TArchetypeFeature,
+    TBook,
+    TTag
+  >,
   systemLabelOf: (system: string) => string,
 ) {
   const {
@@ -346,7 +449,11 @@ export function buildPf1eArchetypeFeatureStaticPaths<TEdition = unknown>(
   const archetypeIndex = buildSystemIdIndex(archetypeMap.values());
   const baseFeatureLookups = buildClassFeatureLookups(classFeatureMap.values());
 
-  const resolved: ResolvedArchetypeFeatureOwner[] = [];
+  const resolved: ResolvedArchetypeFeatureOwner<
+    TArchetypeFeature,
+    TClass,
+    TArchetype
+  >[] = [];
   for (const feature of archetypeFeatureMap.values()) {
     if (!validSystems.has(feature.system)) continue;
     const owner = resolveArchetypeFeatureOwner(
@@ -421,7 +528,14 @@ export function buildPf1eArchetypeFeatureStaticPaths<TEdition = unknown>(
         entryLists,
         crumbs,
         subtitleLabel,
-      } satisfies Pf1eArchetypeFeaturePageProps<TEdition>,
+      } satisfies Pf1eArchetypeFeaturePageProps<
+        TEdition,
+        TArchetypeFeature,
+        TClass,
+        TArchetype,
+        TBook,
+        TTag
+      >,
       ...(editionHooks?.cacheKey?.(collEntry, edition) ?? {}),
     };
   });

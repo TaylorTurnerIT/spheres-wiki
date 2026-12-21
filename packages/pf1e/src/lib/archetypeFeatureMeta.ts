@@ -7,8 +7,11 @@ import type {
 } from "../types";
 import { classOverrideLabel } from "./archetypeSwap";
 import { classFeatureDetailPath } from "./classAttachments";
-
-const ABILITY_TYPE_SUFFIX_RE = /-(?:ex|su|sp)$/;
+import {
+  type BaseFeatureIdLookup,
+  matchFeatureInLookup,
+  stripAbilityTypeSuffix,
+} from "./pf1eEntryHelpers";
 
 const LOWERCASE_WORDS = new Set([
   "a",
@@ -44,10 +47,7 @@ interface BaseFeatureTarget {
   name: string;
 }
 
-export interface ClassFeatureLookup {
-  exact: Map<string, BaseFeatureTarget>;
-  stripped: Map<string, BaseFeatureTarget>;
-}
+export type ClassFeatureLookup = BaseFeatureIdLookup<BaseFeatureTarget>;
 
 const EMPTY_LOOKUP: ClassFeatureLookup = {
   exact: new Map(),
@@ -71,15 +71,12 @@ export function buildClassFeatureLookups(
     if (feature.canonicalId && !lookup.exact.has(feature.canonicalId)) {
       lookup.exact.set(feature.canonicalId, target);
     }
-    const strippedId = feature.id.replace(ABILITY_TYPE_SUFFIX_RE, "");
+    const strippedId = stripAbilityTypeSuffix(feature.id);
     if (!lookup.stripped.has(strippedId)) {
       lookup.stripped.set(strippedId, target);
     }
     if (feature.canonicalId) {
-      const strippedCanonical = feature.canonicalId.replace(
-        ABILITY_TYPE_SUFFIX_RE,
-        "",
-      );
+      const strippedCanonical = stripAbilityTypeSuffix(feature.canonicalId);
       if (!lookup.stripped.has(strippedCanonical)) {
         lookup.stripped.set(strippedCanonical, target);
       }
@@ -104,9 +101,7 @@ function fallbackBaseFeatureName(
   const withoutPrefix = id.startsWith(classPrefix)
     ? id.slice(classPrefix.length)
     : id.replace(/^pf1e-/, "");
-  const clean = withoutPrefix
-    .replace(ABILITY_TYPE_SUFFIX_RE, "")
-    .replace(/-/g, " ");
+  const clean = stripAbilityTypeSuffix(withoutPrefix).replace(/-/g, " ");
   return clean
     .split(" ")
     .map((word, idx) =>
@@ -121,10 +116,7 @@ function matchBaseFeature(
   id: string,
   lookup: ClassFeatureLookup,
 ): BaseFeatureTarget | undefined {
-  return (
-    lookup.exact.get(id) ??
-    lookup.stripped.get(id.replace(ABILITY_TYPE_SUFFIX_RE, ""))
-  );
+  return matchFeatureInLookup(id, lookup);
 }
 
 /** Format a base class feature ID as a display label, matching real class features first. */

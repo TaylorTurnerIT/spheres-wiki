@@ -27,21 +27,24 @@ import type {
   TagEntry,
 } from "@/spheres/types";
 
-type Props = Omit<
-  Pf1eClassTraitPageProps<EditionInfo>,
-  "trait" | "cls" | "sourceBook" | "tagMap" | "bookMetaMap"
-> & {
-  trait: ClassTraitEntry;
-  cls: ClassEntry;
-  sourceBook: BookMeta | undefined;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-};
+type Props = Pf1eClassTraitPageProps<
+  EditionInfo,
+  ClassTraitEntry,
+  ClassEntry,
+  BookMeta,
+  TagEntry
+>;
 
 export async function getStaticPaths() {
   const store = await resolveEntryStore();
 
-  return buildPf1eClassTraitStaticPaths<EditionInfo>({
+  return buildPf1eClassTraitStaticPaths<
+    EditionInfo,
+    ClassTraitEntry,
+    ClassEntry,
+    BookMeta,
+    TagEntry
+  >({
     classTraitMap: store.of<ClassTraitEntry>("class-trait"),
     classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
     classMap: store.of<ClassEntry>("class"),
@@ -52,18 +55,18 @@ export async function getStaticPaths() {
     editionHooks: {
       buildEdition(routableTraits, allTraits, bookMetaMap) {
         const editions = buildEditionInfo(
-          routableTraits as readonly ClassTraitEntry[],
-          bookMetaMap as any,
+          routableTraits,
+          bookMetaMap,
           CLASS_TRAIT_PAIRING,
         );
         const isSuperseded = supersededByPolishedChecker(
-          allTraits as readonly ClassTraitEntry[],
-          bookMetaMap as any,
+          allTraits,
+          bookMetaMap,
           CLASS_TRAIT_PAIRING.scopeOf,
         );
         return {
           getEdition: (trait) => getEditionInfo(editions, trait),
-          isSuperseded: (trait) => isSuperseded(trait as ClassTraitEntry),
+          isSuperseded: (trait) => isSuperseded(trait),
         };
       },
       cacheKey: (collEntry, edition) =>
@@ -110,7 +113,7 @@ const featureHref = featureId
       }),
     )
   : undefined;
-const orderedTagIds = buildOrderedTagIds(trait as any, bookMetaMap as any, tagMap as any, {});
+const orderedTagIds = buildOrderedTagIds(trait, bookMetaMap, tagMap, {});
 ---
 
 <EntryDetailPage

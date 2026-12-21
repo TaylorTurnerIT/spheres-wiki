@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { levelLabel } from "@spheres-wiki/core/lib/levelLabel";
 import type { SwapFeature } from "@spheres-wiki/pf1e/lib/archetypeSwap";
 import {
   verifyArchetypeSwapDomInvariants,
@@ -16,6 +17,7 @@ import { Window } from "happy-dom";
 import { describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
+import { SPHERES_CROSS_EDITION_FEATURE_ALIASES } from "../../sites/spheres/src/spheres/lib/classFeatureRoutes";
 import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 import type { AnyEntry, BookMeta } from "../../sites/spheres/src/spheres/types";
 
@@ -143,7 +145,7 @@ function mountDomGlobals(): () => void {
 }
 
 function renderSyntheticClassDom(
-  baseFeatures: Array<{ id: string; name: string; levels: number[] }>,
+  baseFeatures: Array<{ id: string; name: string; level: number | number[] }>,
   progressionRows: Array<{
     levelLabel: string;
     bab: string;
@@ -176,13 +178,13 @@ function renderSyntheticClassDom(
     <main>${baseFeatures
       .map(
         (f) =>
-          `<div class="class-feature" id="${f.id}" data-name="${f.name}" data-level='${JSON.stringify(f.levels)}' data-astro-cid-x><h2 class="class-feature-heading" data-astro-cid-x><span>${f.name} <span>|</span><span class="class-feature-level"> ${Math.min(...f.levels)}</span></span><span class="talent-source">Core</span></h2><div class="entry-description"><p>Base ${f.name} rules.</p></div></div>`,
+          `<div class="class-feature" id="${f.id}" data-name="${f.name}" data-level='${JSON.stringify(f.level)}' data-astro-cid-x><h2 class="class-feature-heading" data-astro-cid-x><span><a class="class-feature-name-link" href="#${f.id}">${f.name}</a> <span class="class-feature-sep">|</span><span class="class-feature-level"> ${levelLabel(f.level)}</span></span><span class="talent-source">Core</span></h2><div class="entry-description"><p>Base ${f.name} rules.</p></div></div>`,
       )
       .join("")}</main>
     <ul class="toc-list">${baseFeatures
       .map(
         (f) =>
-          `<li class="toc-category" data-toc-section="${f.id}"><a href="#${f.id}" class="toc-cat-link"><span>${f.name}</span><span class="toc-cat-level">${Math.min(...f.levels)}th</span></a></li>`,
+          `<li class="toc-category" data-toc-section="${f.id}"><a href="#${f.id}" class="toc-cat-link"><span>${f.name}</span><span class="toc-cat-level">${Math.min(...normalizeLevels(f.level))}th</span></a></li>`,
       )
       .join("")}</ul>
   `;
@@ -390,16 +392,27 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
     expect(report.checkedPairs).toBe(10);
     expect(report.checkedMaximalSets).toBe(2);
     expect(report.checkedSubsets).toBeGreaterThanOrEqual(15);
+    expect(report.truncation).toEqual({
+      upwardClosurePairsTotal: 1,
+      upwardClosurePairsChecked: 1,
+      upwardClosureThirdsTotal: 5,
+      upwardClosureThirdsChecked: 5,
+      upwardClosureTruncated: false,
+      subsetsTruncated: false,
+      maximalSetsTruncated: false,
+      downwardClosureSampledCliques: 0,
+      anyTruncated: false,
+    });
     expect(report.violations).toEqual([]);
 
     const restoreGlobals = mountDomGlobals();
     try {
       const domRoot = renderSyntheticClassDom(
         [
-          { id: "sneak-attack", name: "Sneak Attack", levels: [1, 3, 5] },
-          { id: "bonus-feat", name: "Bonus Feat", levels: [2, 4, 8] },
-          { id: "evasion", name: "Evasion", levels: [2] },
-          { id: "trap-sense", name: "Trap Sense", levels: [3, 6] },
+          { id: "sneak-attack", name: "Sneak Attack", level: [1, 3, 5] },
+          { id: "bonus-feat", name: "Bonus Feat", level: [2, 4, 8] },
+          { id: "evasion", name: "Evasion", level: 2 },
+          { id: "trap-sense", name: "Trap Sense", level: [3, 6] },
         ],
         [
           {
@@ -476,25 +489,18 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
 
   it("enforces referential graph integrity across every live class, archetype, and ACF in src/content/", () => {
     const { store, bookMetaMap } = loadLiveCorpus();
-    const classMap = store.of("class") as Map<string, Pf1eClassEntry>;
-    const classFeatureMap = store.of("class-feature") as Map<
-      string,
-      Pf1eClassFeatureEntry
-    >;
-    const archetypeMap = store.of("archetype") as Map<
-      string,
-      Pf1eArchetypeEntry
-    >;
-    const archetypeFeatureMap = store.of("archetype-feature") as Map<
-      string,
-      Pf1eArchetypeFeatureEntry
-    >;
+    const classMap = store.of<Pf1eClassEntry>("class");
+    const classFeatureMap = store.of<Pf1eClassFeatureEntry>("class-feature");
+    const archetypeMap = store.of<Pf1eArchetypeEntry>("archetype");
+    const archetypeFeatureMap =
+      store.of<Pf1eArchetypeFeatureEntry>("archetype-feature");
 
     const sources = {
       classTraits: [],
       archetypes: [...archetypeMap.values()],
       archetypeFeatures: [...archetypeFeatureMap.values()],
       bookMetaMap,
+      featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
     };
 
     const featuresByClass = new Map<string, Pf1eClassFeatureEntry[]>();
@@ -523,25 +529,18 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
 
   it("proves symmetry, MIS, downward closure, idempotence, associativity, and commutativity across every live Spheres class in src/content/", () => {
     const { store, bookMetaMap, bodyByKey } = loadLiveCorpus();
-    const classMap = store.of("class") as Map<string, Pf1eClassEntry>;
-    const classFeatureMap = store.of("class-feature") as Map<
-      string,
-      Pf1eClassFeatureEntry
-    >;
-    const archetypeMap = store.of("archetype") as Map<
-      string,
-      Pf1eArchetypeEntry
-    >;
-    const archetypeFeatureMap = store.of("archetype-feature") as Map<
-      string,
-      Pf1eArchetypeFeatureEntry
-    >;
+    const classMap = store.of<Pf1eClassEntry>("class");
+    const classFeatureMap = store.of<Pf1eClassFeatureEntry>("class-feature");
+    const archetypeMap = store.of<Pf1eArchetypeEntry>("archetype");
+    const archetypeFeatureMap =
+      store.of<Pf1eArchetypeFeatureEntry>("archetype-feature");
 
     const sources = {
       classTraits: [],
       archetypes: [...archetypeMap.values()],
       archetypeFeatures: [...archetypeFeatureMap.values()],
       bookMetaMap,
+      featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
     };
 
     const featuresByClass = new Map<string, Pf1eClassFeatureEntry[]>();
@@ -594,6 +593,12 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
       totalSphereClasses += 1;
       totalSubsets += report.checkedSubsets;
       totalMaximalSets += report.checkedMaximalSets;
+      expect(report.truncation.upwardClosurePairsChecked).toBeLessThanOrEqual(
+        report.truncation.upwardClosurePairsTotal,
+      );
+      expect(report.truncation.upwardClosureThirdsChecked).toBeLessThanOrEqual(
+        report.truncation.upwardClosureThirdsTotal,
+      );
       allViolations.push(...report.violations);
     }
 
@@ -605,15 +610,10 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
 
   it("proves symmetry, MIS, downward closure, idempotence, associativity, and commutativity across every live PF1e class in src/content/", () => {
     const { store, bodyByKey } = loadLiveCorpus();
-    const classMap = store.of("class") as Map<string, Pf1eClassEntry>;
-    const archetypeMap = store.of("archetype") as Map<
-      string,
-      Pf1eArchetypeEntry
-    >;
-    const archetypeFeatureMap = store.of("archetype-feature") as Map<
-      string,
-      Pf1eArchetypeFeatureEntry
-    >;
+    const classMap = store.of<Pf1eClassEntry>("class");
+    const archetypeMap = store.of<Pf1eArchetypeEntry>("archetype");
+    const archetypeFeatureMap =
+      store.of<Pf1eArchetypeFeatureEntry>("archetype-feature");
 
     let totalPf1eClasses = 0;
     let totalSubsets = 0;
@@ -675,6 +675,12 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
       totalPf1eClasses += 1;
       totalSubsets += report.checkedSubsets;
       totalMaximalSets += report.checkedMaximalSets;
+      expect(report.truncation.upwardClosurePairsChecked).toBeLessThanOrEqual(
+        report.truncation.upwardClosurePairsTotal,
+      );
+      expect(report.truncation.upwardClosureThirdsChecked).toBeLessThanOrEqual(
+        report.truncation.upwardClosureThirdsTotal,
+      );
       allViolations.push(...report.violations);
     }
 
@@ -686,24 +692,17 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
 
   it("verifies DOM invertibility, idempotence, commutativity, and associativity on live classes (Hedgewitch 6-clique, Shifter ACFs, Raveler)", () => {
     const { store, bookMetaMap, bodyByKey } = loadLiveCorpus();
-    const classMap = store.of("class") as Map<string, Pf1eClassEntry>;
-    const classFeatureMap = store.of("class-feature") as Map<
-      string,
-      Pf1eClassFeatureEntry
-    >;
-    const archetypeMap = store.of("archetype") as Map<
-      string,
-      Pf1eArchetypeEntry
-    >;
-    const archetypeFeatureMap = store.of("archetype-feature") as Map<
-      string,
-      Pf1eArchetypeFeatureEntry
-    >;
+    const classMap = store.of<Pf1eClassEntry>("class");
+    const classFeatureMap = store.of<Pf1eClassFeatureEntry>("class-feature");
+    const archetypeMap = store.of<Pf1eArchetypeEntry>("archetype");
+    const archetypeFeatureMap =
+      store.of<Pf1eArchetypeFeatureEntry>("archetype-feature");
     const sources = {
       classTraits: [],
       archetypes: [...archetypeMap.values()],
       archetypeFeatures: [...archetypeFeatureMap.values()],
       bookMetaMap,
+      featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
     };
 
     const targetClasses: Array<{
@@ -748,7 +747,7 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
           baseFeatures.map((f) => ({
             id: f.id,
             name: f.name,
-            levels: normalizeLevels(f.level),
+            level: f.level,
           })),
           [1, 2, 3, 4, 5].map((lvl) => ({
             levelLabel: `${lvl}`,
@@ -780,5 +779,122 @@ describe("PF1e archetype swap formal invariants (#277, #279)", () => {
     } finally {
       restoreGlobals();
     }
+  });
+
+  // Cross-branch regression test: requires swap-client-engineer's archetypeSwapDom.ts
+  // data-level parsing fix so single-level data-level="1" is not treated as level 99.
+  it("places replacements into the lowest single-level ClassFeatureBlock slot (data-level='1' vs '5')", () => {
+    const restoreGlobals = mountDomGlobals();
+    try {
+      const domRoot = renderSyntheticClassDom(
+        [
+          { id: "low-lvl", name: "Low Feature", level: 1 },
+          { id: "high-lvl", name: "High Feature", level: 5 },
+        ],
+        [
+          {
+            levelLabel: "1st",
+            bab: "+1",
+            fort: "+2",
+            specialHtml:
+              '<a href="#low-lvl" class="table-feature-link">Low Feature</a>',
+          },
+          {
+            levelLabel: "5th",
+            bab: "+5",
+            fort: "+4",
+            specialHtml:
+              '<a href="#high-lvl" class="table-feature-link">High Feature</a>',
+          },
+        ],
+      );
+      expect(
+        domRoot.querySelector("#low-lvl")?.getAttribute("data-level"),
+      ).toBe("1");
+      expect(
+        domRoot.querySelector("#high-lvl")?.getAttribute("data-level"),
+      ).toBe("5");
+
+      const features: Array<SwapFeature & { html: string }> = [
+        {
+          featureId: "rep-both",
+          name: "Combined Replacement",
+          archetypeId: "arc-x",
+          level: 1,
+          // Higher level intentionally listed first so tie-at-99 picks the wrong slot.
+          replaces: ["high-lvl", "low-lvl"],
+          alters: [],
+          mutuallyExclusive: true,
+          classOverrides: {},
+          html: "<p>Replaces both low and high features.</p>",
+        },
+      ];
+
+      const violations = verifyArchetypeSwapDomInvariants({
+        classId: "single-level-slot-priority",
+        root: domRoot,
+        features,
+        archetypeName: (id) => id.toUpperCase(),
+        subsets: [["arc-x"]],
+      });
+      expect(violations).toEqual([]);
+    } finally {
+      restoreGlobals();
+    }
+  });
+
+  // Cross-branch regression test: requires swap-client-engineer's archetypeSwap.ts
+  // isExclusiveClaim fix so mutuallyExclusive: false stays non-exclusive even when
+  // nonExclusiveTargets is populated.
+  it("keeps mutuallyExclusive: false non-exclusive even when nonExclusiveTargets is non-empty", () => {
+    const baseIds = new Set(["shared-feature", "other-feature"]);
+    const baseNames = new Map([
+      ["shared-feature", "Shared Feature"],
+      ["other-feature", "Other Feature"],
+    ]);
+    const baseLevels = new Map([
+      ["shared-feature", 1],
+      ["other-feature", 2],
+    ]);
+    const features: Array<SwapFeature & { html: string }> = [
+      {
+        featureId: "arc-1-shared",
+        name: "Arc 1 Shared",
+        archetypeId: "arc-1",
+        level: 1,
+        replaces: [],
+        alters: ["shared-feature"],
+        mutuallyExclusive: false,
+        nonExclusiveTargets: ["other-feature"],
+        classOverrides: {},
+        html: "<p>Non-exclusive alteration.</p>",
+      },
+      {
+        featureId: "arc-2-shared",
+        name: "Arc 2 Shared",
+        archetypeId: "arc-2",
+        level: 1,
+        replaces: [],
+        alters: ["shared-feature"],
+        mutuallyExclusive: true,
+        classOverrides: {},
+        html: "<p>Exclusive alteration.</p>",
+      },
+    ];
+
+    const report = verifyArchetypeSwapInvariants({
+      classId: "non-exclusive-precedence",
+      baseIds,
+      baseNames,
+      baseLevels,
+      grantLevels: () => [1],
+      archetypeIds: ["arc-1", "arc-2"],
+      features,
+      maxSubsetSize: 2,
+    });
+
+    expect(report.violations).toEqual([]);
+    expect(report.checkedMaximalSets).toBe(1);
+    expect(report.truncation.anyTruncated).toBe(false);
   });
 });

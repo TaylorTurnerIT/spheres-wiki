@@ -1,5 +1,6 @@
 import type {
   CoreBookMeta as BookMeta,
+  RawCollectionEntry,
   CoreTagEntry as TagEntry,
 } from "@spheres-wiki/core/contracts/entryPlugin";
 import { contentEntryKey } from "@spheres-wiki/core/lib/entryKey";
@@ -17,50 +18,70 @@ import type {
 } from "../types";
 import { getCanonicalFeatCategory } from "./featCategories";
 
-interface EntryDetailEditionHooks<TEntry, TEdition = unknown> {
+interface EntryDetailEditionHooks<
+  TEntry,
+  TEdition = unknown,
+  TBook extends BookMeta = BookMeta,
+> {
   buildEdition?: (
     entries: readonly TEntry[],
     allEntries: readonly TEntry[],
-    bookMetaMap: ReadonlyMap<string, BookMeta>,
+    bookMetaMap: ReadonlyMap<string, TBook>,
   ) => {
     getEdition: (entry: TEntry) => TEdition | undefined;
     isSuperseded: (entry: TEntry) => boolean;
   };
   cacheKey?: (
-    collEntry: any,
+    collEntry: RawCollectionEntry | undefined,
     edition: TEdition | undefined,
   ) => Record<string, unknown>;
 }
 
-export interface Pf1eClassTraitPageProps<TEdition = unknown> {
-  trait: ClassTraitEntry;
-  cls: ClassEntry;
+export interface Pf1eClassTraitPageProps<
+  TEdition = unknown,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  trait: TTrait;
+  cls: TClass;
   featureId?: string;
   featureName?: string;
-  collEntry: any;
-  sourceBook: BookMeta | undefined;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  collEntry: RawCollectionEntry | undefined;
+  sourceBook: TBook | undefined;
+  tagMap: ReadonlyMap<string, TTag>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
   edition?: TEdition;
   supersededByPolished: boolean;
   patchBooks: readonly string[];
 }
 
-interface ClassTraitStaticSources<TEdition = unknown> {
-  classTraitMap: ReadonlyMap<string, ClassTraitEntry>;
+interface ClassTraitStaticSources<
+  TEdition = unknown,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  classTraitMap: ReadonlyMap<string, TTrait>;
   classFeatureMap: ReadonlyMap<string, ClassFeatureEntry>;
-  classMap: ReadonlyMap<string, ClassEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-  tagMap: ReadonlyMap<string, TagEntry>;
+  classMap: ReadonlyMap<string, TClass>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
+  tagMap: ReadonlyMap<string, TTag>;
   entryPatchSourceBooks: ReadonlyMap<string, readonly string[]>;
-  allCollEntries: ReadonlyMap<string, any>;
-  editionHooks?: EntryDetailEditionHooks<ClassTraitEntry, TEdition>;
+  allCollEntries: ReadonlyMap<string, RawCollectionEntry>;
+  editionHooks?: EntryDetailEditionHooks<TTrait, TEdition, TBook>;
 }
 
 /** Build static route definitions for all standalone class-trait detail pages. */
-export function buildPf1eClassTraitStaticPaths<TEdition = unknown>(
-  sources: ClassTraitStaticSources<TEdition>,
-) {
+export function buildPf1eClassTraitStaticPaths<
+  TEdition = unknown,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+>(sources: ClassTraitStaticSources<TEdition, TTrait, TClass, TBook, TTag>) {
   const {
     classTraitMap,
     classFeatureMap,
@@ -74,15 +95,24 @@ export function buildPf1eClassTraitStaticPaths<TEdition = unknown>(
 
   const classIndex = buildSystemIdIndex(classMap.values());
   const featureIndex = buildSystemIdIndex(classFeatureMap.values());
+  const validSystems = new Set(getSystemPaths().map((p) => p.params.system));
   const allTraits = [...classTraitMap.values()];
-  const routable = getSystemPaths().flatMap(({ params: { system } }) =>
-    allTraits
-      .filter((trait) => trait.system === system)
-      .flatMap((trait) => {
-        const cls = classIndex.get(systemIdKey(system, trait.className ?? ""));
-        return cls ? [{ trait, cls }] : [];
-      }),
-  );
+
+  const traitsBySystem = new Map<string, TTrait[]>();
+  for (const trait of allTraits) {
+    if (!validSystems.has(trait.system)) continue;
+    const list = traitsBySystem.get(trait.system);
+    if (list) list.push(trait);
+    else traitsBySystem.set(trait.system, [trait]);
+  }
+
+  const routable: { trait: TTrait; cls: TClass }[] = [];
+  for (const system of validSystems) {
+    for (const trait of traitsBySystem.get(system) ?? []) {
+      const cls = classIndex.get(systemIdKey(system, trait.className ?? ""));
+      if (cls) routable.push({ trait, cls });
+    }
+  }
 
   const editionApi = editionHooks?.buildEdition?.(
     routable.map(({ trait }) => trait),
@@ -91,8 +121,8 @@ export function buildPf1eClassTraitStaticPaths<TEdition = unknown>(
   );
 
   const resolveParentFeature = (
-    trait: ClassTraitEntry,
-    cls: ClassEntry,
+    trait: TTrait,
+    cls: TClass,
   ): { featureId?: string; featureName?: string } => {
     const matched = featureIndex.get(
       systemIdKey(trait.system, trait.featureId),
@@ -118,39 +148,61 @@ export function buildPf1eClassTraitStaticPaths<TEdition = unknown>(
         edition,
         supersededByPolished: editionApi?.isSuperseded(trait) ?? false,
         patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
-      } satisfies Pf1eClassTraitPageProps<TEdition>,
+      } satisfies Pf1eClassTraitPageProps<
+        TEdition,
+        TTrait,
+        TClass,
+        TBook,
+        TTag
+      >,
       ...(editionHooks?.cacheKey?.(collEntry, edition) ?? {}),
     };
   });
 }
 
-export interface Pf1eFeatPageProps<TEdition = unknown, TGroup = unknown> {
-  feat: FeatEntry;
+export interface Pf1eFeatPageProps<
+  TEdition = unknown,
+  TGroup = unknown,
+  TFeat extends FeatEntry = FeatEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  feat: TFeat;
   category: string;
   group?: TGroup;
-  collEntry: any;
-  sourceBook: BookMeta | undefined;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  collEntry: RawCollectionEntry | undefined;
+  sourceBook: TBook | undefined;
+  tagMap: ReadonlyMap<string, TTag>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
   edition?: TEdition;
   supersededByPolished: boolean;
   patchBooks: readonly string[];
 }
 
-interface FeatStaticSources<TEdition = unknown, TGroup = unknown> {
-  featMap: ReadonlyMap<string, FeatEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-  tagMap: ReadonlyMap<string, TagEntry>;
+interface FeatStaticSources<
+  TEdition = unknown,
+  TGroup = unknown,
+  TFeat extends FeatEntry = FeatEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  featMap: ReadonlyMap<string, TFeat>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
+  tagMap: ReadonlyMap<string, TTag>;
   entryPatchSourceBooks: ReadonlyMap<string, readonly string[]>;
-  allCollEntries: ReadonlyMap<string, any>;
-  resolveGroup?: (feat: FeatEntry) => TGroup | undefined;
-  editionHooks?: EntryDetailEditionHooks<FeatEntry, TEdition>;
+  allCollEntries: ReadonlyMap<string, RawCollectionEntry>;
+  resolveGroup?: (feat: TFeat) => TGroup | undefined;
+  editionHooks?: EntryDetailEditionHooks<TFeat, TEdition, TBook>;
 }
 
 /** Build static route definitions for all PF1e/Spheres feat detail pages. */
-export function buildPf1eFeatStaticPaths<TEdition = unknown, TGroup = unknown>(
-  sources: FeatStaticSources<TEdition, TGroup>,
-) {
+export function buildPf1eFeatStaticPaths<
+  TEdition = unknown,
+  TGroup = unknown,
+  TFeat extends FeatEntry = FeatEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+>(sources: FeatStaticSources<TEdition, TGroup, TFeat, TBook, TTag>) {
   const {
     featMap,
     bookMetaMap,
@@ -163,12 +215,12 @@ export function buildPf1eFeatStaticPaths<TEdition = unknown, TGroup = unknown>(
 
   const allFeats = [...featMap.values()];
   const validSystems = new Set(getSystemPaths().map((p) => p.params.system));
-  const featsBySystem = new Map<string, FeatEntry[]>();
+  const featsBySystem = new Map<string, TFeat[]>();
   for (const feat of allFeats) {
     if (!validSystems.has(feat.system)) continue;
-    const list = featsBySystem.get(feat.system) ?? [];
-    list.push(feat);
-    featsBySystem.set(feat.system, list);
+    const list = featsBySystem.get(feat.system);
+    if (list) list.push(feat);
+    else featsBySystem.set(feat.system, [feat]);
   }
 
   const editionApi = editionHooks?.buildEdition?.(
@@ -197,7 +249,7 @@ export function buildPf1eFeatStaticPaths<TEdition = unknown, TGroup = unknown>(
           edition,
           supersededByPolished: editionApi?.isSuperseded(feat) ?? false,
           patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
-        } satisfies Pf1eFeatPageProps<TEdition, TGroup>,
+        } satisfies Pf1eFeatPageProps<TEdition, TGroup, TFeat, TBook, TTag>,
         ...(editionHooks?.cacheKey?.(collEntry, edition) ?? {}),
       });
     }
@@ -205,32 +257,45 @@ export function buildPf1eFeatStaticPaths<TEdition = unknown, TGroup = unknown>(
   return paths;
 }
 
-export interface Pf1eMagicItemPageProps<TEdition = unknown> {
-  item: MagicItemEntry;
+export interface Pf1eMagicItemPageProps<
+  TEdition = unknown,
+  TItem extends MagicItemEntry = MagicItemEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  item: TItem;
   edition?: TEdition;
   supersededByPolished: boolean;
   rulesHref?: string;
-  collEntry: any;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  collEntry: RawCollectionEntry | undefined;
+  tagMap: ReadonlyMap<string, TTag>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
   patchBooks: readonly string[];
 }
 
-interface MagicItemStaticSources<TEdition = unknown> {
-  magicItemMap: ReadonlyMap<string, MagicItemEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-  tagMap: ReadonlyMap<string, TagEntry>;
+interface MagicItemStaticSources<
+  TEdition = unknown,
+  TItem extends MagicItemEntry = MagicItemEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  magicItemMap: ReadonlyMap<string, TItem>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
+  tagMap: ReadonlyMap<string, TTag>;
   entryPatchSourceBooks: ReadonlyMap<string, readonly string[]>;
-  allCollEntries: ReadonlyMap<string, any>;
-  getCategory?: (item: MagicItemEntry) => string;
-  resolveRulesHref?: (item: MagicItemEntry) => string | undefined;
-  editionHooks?: EntryDetailEditionHooks<MagicItemEntry, TEdition>;
+  allCollEntries: ReadonlyMap<string, RawCollectionEntry>;
+  getCategory?: (item: TItem) => string;
+  resolveRulesHref?: (item: TItem) => string | undefined;
+  editionHooks?: EntryDetailEditionHooks<TItem, TEdition, TBook>;
 }
 
 /** Build static route definitions for all PF1e/Spheres magic item detail pages. */
-export function buildPf1eMagicItemStaticPaths<TEdition = unknown>(
-  sources: MagicItemStaticSources<TEdition>,
-) {
+export function buildPf1eMagicItemStaticPaths<
+  TEdition = unknown,
+  TItem extends MagicItemEntry = MagicItemEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+>(sources: MagicItemStaticSources<TEdition, TItem, TBook, TTag>) {
   const {
     magicItemMap,
     bookMetaMap,
@@ -267,7 +332,7 @@ export function buildPf1eMagicItemStaticPaths<TEdition = unknown>(
           tagMap,
           bookMetaMap,
           patchBooks: entryPatchSourceBooks.get(entryKey) ?? [],
-        } satisfies Pf1eMagicItemPageProps<TEdition>,
+        } satisfies Pf1eMagicItemPageProps<TEdition, TItem, TBook, TTag>,
         ...(editionHooks?.cacheKey?.(collEntry, edition) ?? {}),
       };
     });

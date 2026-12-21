@@ -10,12 +10,12 @@ import { compactProvenance } from "@spheres-wiki/core/lib/preferencesUi";
 import { url } from "@spheres-wiki/core/lib/url";
 import type { Pf1eClassEntry } from "../types";
 
-interface Props {
+interface Props<TClass extends Pf1eClassEntry = Pf1eClassEntry> {
   system: string;
-  classes: readonly Pf1eClassEntry[];
+  classes: readonly TClass[];
   bookMetaMap?: ReadonlyMap<string, CoreBookMeta>;
   /** Optional site-supplied provenance classifier for client preference filtering */
-  provenanceOf?: (cls: any) => string | undefined;
+  provenanceOf?: (cls: TClass) => string | undefined;
 }
 
 const { system, classes, bookMetaMap, provenanceOf } = Astro.props;

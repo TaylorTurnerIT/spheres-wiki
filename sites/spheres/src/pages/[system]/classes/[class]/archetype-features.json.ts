@@ -3,14 +3,37 @@ import { buildSwapFeaturePayload } from "@spheres-wiki/pf1e/lib/archetypeSwapFea
 import {
   buildArchetypeFeatureHrefs,
   type Pf1eClassPageProps,
+  type StandardArchetype,
 } from "@spheres-wiki/pf1e/lib/classPageRoutes";
+import { resolveEntryEdition } from "@spheres-wiki/pf1e/lib/pf1eEntryHelpers";
 import type { APIRoute } from "astro";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import { buildSpheresClassStaticPaths } from "@/spheres/lib/classStaticPaths";
 import type { EditionInfo } from "@/spheres/lib/editionCounterparts";
-import { renderMarkdownFragment } from "@/spheres/lib/renderBody";
+import {
+  renderMarkdownFragment,
+  stripBodySource,
+} from "@/spheres/lib/renderBody";
+import type {
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  BookMeta,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  TagEntry,
+} from "@/spheres/types";
 
-type Props = Pf1eClassPageProps<EditionInfo>;
+type Props = Pf1eClassPageProps<
+  EditionInfo,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  BookMeta,
+  TagEntry
+>;
 
 export async function getStaticPaths() {
   const paths = await buildSpheresClassStaticPaths();
@@ -20,40 +43,52 @@ export async function getStaticPaths() {
 export const GET: APIRoute = async ({ props }) => {
   const {
     cls,
-    sourceBook,
     bookMetaMap,
     archetypes = [],
     archetypeFeatures = [],
     archetypeFeatureCollEntries = new Map(),
   } = props as Props;
 
-  const classEdition = spheresEntryPolicy.resolveEntryEdition?.({
-    sourceBook,
-    entryEdition: cls.edition,
-    system: cls.system,
-  });
+  const classEdition = resolveEntryEdition(
+    cls,
+    bookMetaMap,
+    spheresEntryPolicy,
+  );
 
   const renderedEntries = await Promise.all(
     archetypeFeatures.map(async (feature): Promise<[string, string]> => {
       const collEntry = archetypeFeatureCollEntries.get(feature.id);
-      if (!collEntry?.body) return [feature.id, ""];
+      const cleanBody = collEntry?.body ? stripBodySource(collEntry.body) : "";
+      if (!cleanBody) return [feature.id, ""];
       const featureBook = bookMetaMap.get(feature.sourceBook);
       const edition = feature.edition ?? featureBook?.edition ?? classEdition;
-      const html = await renderMarkdownFragment(collEntry.body, { edition });
+      const html = await renderMarkdownFragment(cleanBody, {
+        edition,
+        system: feature.system,
+        minHeadingDepth: 3,
+        headingIdPrefix: feature.id,
+      });
       return [feature.id, html];
     }),
   );
 
+  const standardArchetypes = archetypes
+    .filter(
+      (opt): opt is StandardArchetype<ArchetypeEntry> =>
+        opt.kind === "archetype",
+    )
+    .map((opt) => opt.entry);
+
   const renderedHtmlById = new Map(renderedEntries);
   const hrefs = buildArchetypeFeatureHrefs(
     cls,
-    archetypes,
+    standardArchetypes,
     archetypeFeatures,
     url,
   );
   const payload = buildSwapFeaturePayload(
     archetypeFeatures,
-    archetypes,
+    standardArchetypes,
     hrefs,
     renderedHtmlById,
   );

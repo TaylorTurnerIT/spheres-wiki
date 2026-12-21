@@ -13,11 +13,15 @@ import { resolveClassAttachments } from "@spheres-wiki/pf1e/lib/classAttachments
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
+import { SPHERES_CROSS_EDITION_FEATURE_ALIASES } from "../../sites/spheres/src/spheres/lib/classFeatureRoutes";
 import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
+  ArchetypeEntry,
   ArchetypeFeatureEntry,
   BookMeta,
+  ClassEntry,
+  ClassFeatureEntry,
 } from "../../sites/spheres/src/spheres/types";
 
 function feature(
@@ -119,6 +123,34 @@ describe("archetype conflicts", () => {
     ).toMatchObject({ kind: "replace", target: "lingering" });
   });
 
+  it("treats mutuallyExclusive: false as non-exclusive for all targets even when nonExclusiveTargets is set", () => {
+    const nonExclusive = feature("a", "one", {
+      replaces: ["lingering"],
+      alters: ["extended"],
+      mutuallyExclusive: false,
+      nonExclusiveTargets: ["extended"],
+    });
+    expect(
+      findArchetypeConflict([
+        nonExclusive,
+        feature("b", "two", { replaces: ["lingering"] }),
+      ]),
+    ).toBeNull();
+    expect(
+      findArchetypeConflict([
+        nonExclusive,
+        feature("c", "two", { replaces: ["extended"] }),
+      ]),
+    ).toBeNull();
+    expect(
+      isArchetypeCompatible(
+        "two",
+        ["one"],
+        [nonExclusive, feature("b", "two", { replaces: ["lingering"] })],
+      ),
+    ).toBe(true);
+  });
+
   it("allows two archetypes replacing disjoint bound levels of one base feature", () => {
     const baseNames = new Map([["inventions", "Inventions"]]);
     const a = feature("moldable", "innovator", {
@@ -155,6 +187,21 @@ describe("archetype conflicts", () => {
     expect(isArchetypeCompatible("one", [], features)).toBe(true);
     expect(isArchetypeCompatible("one", ["one"], features)).toBe(true);
     expect(isArchetypeCompatible("two", ["one"], features)).toBe(false);
+  });
+
+  it("reports symmetric conflict detection without duplicating unordered pairs", () => {
+    const features = [
+      feature("a", "one", { replaces: ["bond"], alters: ["training"] }),
+      feature("b", "two", { alters: ["bond"], replaces: ["training"] }),
+    ];
+    expect(findArchetypeConflict(features)).toEqual({
+      kind: "replace-alter",
+      target: "bond",
+      first: "one",
+      second: "two",
+    });
+    expect(isArchetypeCompatible("two", ["one"], features)).toBe(false);
+    expect(isArchetypeCompatible("one", ["two"], features)).toBe(false);
   });
 });
 
@@ -275,15 +322,21 @@ function loadClassArchetypes() {
   const store = buildSpheresEntryStore(books);
   const sources = {
     classTraits: [],
-    archetypes: [...store.values<any>("archetype")],
-    archetypeFeatures: [...store.values<any>("archetype-feature")],
+    archetypes: [...store.values<ArchetypeEntry>("archetype")],
+    archetypeFeatures: [
+      ...store.values<ArchetypeFeatureEntry>("archetype-feature"),
+    ],
     bookMetaMap,
+    featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
   };
   const systems = new Set(["power", "might", "guile", "champions"]);
-  return [...store.values<any>("class")]
+  const allClassFeatures = [
+    ...store.values<ClassFeatureEntry>("class-feature"),
+  ];
+  return [...store.values<ClassEntry>("class")]
     .filter((cls) => systems.has(cls.system))
     .flatMap((cls) => {
-      const classFeatures = [...store.values<any>("class-feature")].filter(
+      const classFeatures = allClassFeatures.filter(
         (f) => f.system === cls.system && f.className === cls.id,
       );
       const attached = resolveClassAttachments(cls, classFeatures, sources);
@@ -469,6 +522,19 @@ describe("boundLevels", () => {
     ],
   ])("reads the levels of %s", (baseName, rules, levels) => {
     expect(boundLevels(`<p>${rules}</p>`, baseName)).toEqual(levels);
+  });
+
+  it("returns identical results across repeated memoized calls for the same baseName", () => {
+    const html =
+      "<p>This replaces the bonus feat gained at 4th and 8th levels.</p>";
+    expect(boundLevels(html, "Bonus Feats")).toEqual([4, 8]);
+    expect(boundLevels(html, "Bonus Feats")).toEqual([4, 8]);
+    expect(
+      boundLevels(
+        "<p>This replaces the bonus feat gained at 2nd level.</p>",
+        "Bonus Feats",
+      ),
+    ).toEqual([2]);
   });
 
   it("allows explicitly compatible archetype pairs while blocking unrelated conflicts", () => {

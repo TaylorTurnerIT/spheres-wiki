@@ -103,7 +103,7 @@ const ArchetypeContent = renderData.ArchetypeContent;
 
     {renderData.traitCards.length > 0 && (
       <div class="section-group">
-        <h2 class="section-title" id="associated-traits">Associated Bestial Traits</h2>
+        <h2 class="section-title" id="associated-traits">{renderData.associatedTraitsLabel}</h2>
         <div class="associated-section">
           {renderData.traitCards.map((card) => (
             <EntryCard

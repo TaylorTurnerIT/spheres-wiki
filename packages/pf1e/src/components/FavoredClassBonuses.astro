@@ -8,10 +8,10 @@ import {
   DEFAULT_ENTRY_POLICY,
   type EntryPolicy,
 } from '@spheres-wiki/core/contracts/entryPolicy';
-import { compactProvenance } from '@spheres-wiki/core/lib/preferencesUi';
 import { url } from '@spheres-wiki/core/lib/url';
 import type { CoreArticleEntry as ArticleEntry } from '@spheres-wiki/core/types';
 import { FCB_SECTION_ID, FCB_SECTION_LABEL, type FcbSource } from '../lib/favoredClassBonuses';
+import { classifyChildProvenance, resolveEntryEdition } from '../lib/pf1eEntryHelpers';
 import type { Pf1eClassEntry as ClassEntry } from '../types';
 
 interface Props {
@@ -33,30 +33,22 @@ const {
   entryPolicy = DEFAULT_ENTRY_POLICY,
 } = Astro.props;
 
-const classEdition = entryPolicy.resolveEntryEdition
-  ? entryPolicy.resolveEntryEdition({
-      sourceBook: bookMetaMap.get(cls.sourceBook),
-      entryEdition: cls.edition,
-      system: cls.system,
-    })
-  : (cls.edition ?? bookMetaMap.get(cls.sourceBook)?.edition);
+const classEdition = resolveEntryEdition(cls, bookMetaMap, entryPolicy);
 
 // Rows from another book follow the reader's publisher and edition filters.
 function rowProvenance({ article }: FcbSource): string | undefined {
   if (article.sourceBook === cls.sourceBook) return undefined;
-  const raw = entryPolicy.classifyChildProvenance
-    ? entryPolicy.classifyChildProvenance({
-        sourceBook: bookMetaMap.get(article.sourceBook),
-        entryEdition: article.edition,
-        system: article.system,
-        ownerEdition: classEdition,
-      })
-    : entryPolicy.classifyProvenance({
-        sourceBook: bookMetaMap.get(article.sourceBook),
-        entryEdition: article.edition,
-        system: article.system,
-      });
-  return compactProvenance(raw);
+  return classifyChildProvenance(
+    {
+      id: article.id,
+      system: article.system ?? '',
+      sourceBook: article.sourceBook,
+      edition: article.edition,
+    },
+    classEdition,
+    bookMetaMap,
+    entryPolicy,
+  );
 }
 
 const groups = await Promise.all(

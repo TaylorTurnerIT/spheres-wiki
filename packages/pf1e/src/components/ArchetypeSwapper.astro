@@ -1,8 +1,14 @@
 ---
-import { render } from 'astro:content';
 import "@spheres-wiki/core/styles/tomSelect.css";
-import { buildCompatibleByArchetype } from '../lib/archetypeSwapFeatures';
-import type { Pf1eArchetypeFeatureEntry as ArchetypeFeatureEntry } from '../types';
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import { buildCompatibleByArchetype } from "../lib/archetypeSwapFeatures";
+import type { Pf1eArchetypeFeatureEntry as ArchetypeFeatureEntry } from "../types";
+
+interface RenderedArchetypeFeature {
+  readonly feature: ArchetypeFeatureEntry;
+  readonly Content: AstroComponentFactory | null;
+  readonly bodyHtml?: string;
+}
 
 interface ArchetypeOption {
   id: string;
@@ -15,11 +21,10 @@ interface ArchetypeOption {
 }
 
 interface Props {
-  /** Pre-computed selector options (name + desc) to avoid needing raw collEntries */
+  /** Pre-computed selector options (name + desc) */
   options: ArchetypeOption[];
-  /** Archetype features rendered as hidden <template> elements when no JSON endpoint is provided */
-  archetypeFeatures: ArchetypeFeatureEntry[];
-  archetypeFeatureCollEntries: Map<string, any>;
+  /** Pre-rendered archetype features compiled via `renderEmbeddedBody` (used when no JSON endpoint is provided) */
+  renderedArchetypeFeatures?: readonly RenderedArchetypeFeature[];
   /** Standalone detail URLs keyed by archetype feature ID */
   archetypeFeatureHrefs?: Map<string, string>;
   /** Static JSON endpoint carrying pre-rendered swap features (avoids inline <template> bloat). */
@@ -28,20 +33,26 @@ interface Props {
 
 const {
   options,
-  archetypeFeatures,
-  archetypeFeatureCollEntries,
+  renderedArchetypeFeatures = [],
   archetypeFeatureHrefs,
   featuresSrc,
 } = Astro.props;
 
-async function renderFeatureContent(collEntry: any) {
-  return collEntry ? (await render(collEntry)).Content : null;
-}
-
 const compatibleByArchetype = buildCompatibleByArchetype(options);
 
+function optionalJson(value: readonly string[] | undefined): string | undefined {
+  return value && value.length > 0 ? JSON.stringify(value) : undefined;
+}
+
+function optionalObjectJson(
+  value: Record<string, string> | undefined,
+): string | undefined {
+  return value && Object.keys(value).length > 0
+    ? JSON.stringify(value)
+    : undefined;
+}
+
 function serializeFeature(feature: ArchetypeFeatureEntry) {
-  const toJson = (value: unknown, fallback: unknown) => JSON.stringify(value ?? fallback);
   const archetypeId = feature.isAlternateClassFeature
     ? feature.id
     : feature.archetypeId;
@@ -51,23 +62,22 @@ function serializeFeature(feature: ArchetypeFeatureEntry) {
     href: archetypeFeatureHrefs?.get(feature.id),
     archetypeId,
     level: JSON.stringify(feature.level),
-    replaces: toJson(feature.replaces, []),
-    alters: toJson(feature.alters, []),
-    mutuallyExclusive: JSON.stringify(feature.mutuallyExclusive !== false),
-    nonExclusiveTargets: toJson(feature.nonExclusiveTargets, []),
-    compatibleWith: toJson(compatibleByArchetype.get(archetypeId), []),
-    classOverrides: toJson(feature.classOverrides, {}),
+    replaces: optionalJson(feature.replaces),
+    alters: optionalJson(feature.alters),
+    mutuallyExclusive: feature.mutuallyExclusive === false ? "false" : undefined,
+    nonExclusiveTargets: optionalJson(feature.nonExclusiveTargets),
+    compatibleWith: optionalJson(compatibleByArchetype.get(archetypeId)),
+    classOverrides: optionalObjectJson(feature.classOverrides),
   };
 }
 
-const renderedFeatures = featuresSrc
+const serializedFeatures = featuresSrc
   ? []
-  : await Promise.all(
-      archetypeFeatures.map(async (feature) => ({
-        ...serializeFeature(feature),
-        Content: await renderFeatureContent(archetypeFeatureCollEntries.get(feature.id)),
-      })),
-    );
+  : renderedArchetypeFeatures.map(({ feature, Content, bodyHtml }) => ({
+      ...serializeFeature(feature),
+      Content,
+      bodyHtml,
+    }));
 ---
 
 {options.length > 0 && (
@@ -100,7 +110,7 @@ const renderedFeatures = featuresSrc
 
 <div class="archetype-warning-banner" role="alert" aria-live="assertive" hidden></div>
 
-{renderedFeatures.map(({ Content, ...feature }) => (
+{serializedFeatures.map(({ Content, bodyHtml, ...feature }) => (
   <template
     class="archetype-feature-template"
     data-feature-id={feature.id}
@@ -115,9 +125,7 @@ const renderedFeatures = featuresSrc
     data-compatible-with={feature.compatibleWith}
     data-class-overrides={feature.classOverrides}
   >
-    <div class="archetype-feature-rendered-content">
-      {Content ? <Content /> : null}
-    </div>
+    {Content ? <Content /> : bodyHtml ? <Fragment set:html={bodyHtml} /> : null}
   </template>
 ))}
 
@@ -148,8 +156,8 @@ const renderedFeatures = featuresSrc
 
   document.addEventListener('astro:page-load', () => {
     teardownArchetypeBoot();
-    const selectEl = document.getElementById('archetype-select') as HTMLSelectElement | null;
-    if (!selectEl) return;
+    const selectEl = document.getElementById('archetype-select');
+    if (!(selectEl instanceof HTMLSelectElement)) return;
 
     const controller = new AbortController();
     const { signal } = controller;

@@ -51,6 +51,33 @@ describe("class progression", () => {
       ),
     ).toEqual({ extraHeaders: [], specialSource: {}, extraRowData: {} });
     expect(parseClassTable("not json")).toBeNull();
+    expect(
+      parseClassTable({
+        extraHeaders: ["Pool"],
+        specialSource: { 1: "Ability" },
+        extraRowData: { 1: ["1"] },
+        customSaveHeaders: ["Good"],
+        customSaveRows: { 1: ["+1"] },
+      }),
+    ).toEqual({
+      extraHeaders: ["Pool"],
+      specialSource: { 1: "Ability" },
+      extraRowData: { 1: ["1"] },
+      customSaveHeaders: ["Good"],
+      customSaveRows: { 1: ["+1"] },
+    });
+    expect(parseClassTable('{"extraHeaders":"bad"}')).toBeNull();
+    expect(
+      parseClassTable(
+        JSON.stringify(
+          JSON.stringify({
+            extraHeaders: [],
+            specialSource: {},
+            extraRowData: {},
+          }),
+        ),
+      ),
+    ).toEqual({ extraHeaders: [], specialSource: {}, extraRowData: {} });
 
     const feature = (
       id: string,

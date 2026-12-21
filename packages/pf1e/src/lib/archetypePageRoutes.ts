@@ -1,5 +1,6 @@
 import type {
   CoreBookMeta as BookMeta,
+  RawCollectionEntry,
   CoreTagEntry as TagEntry,
 } from "@spheres-wiki/core/contracts/entryPlugin";
 import {
@@ -29,6 +30,7 @@ import type {
   Pf1eClassFeatureEntry as ClassFeatureEntry,
   Pf1eClassTraitEntry as ClassTraitEntry,
   Pf1eFeatEntry as FeatEntry,
+  Pf1eContentComponent,
 } from "../types";
 import {
   buildArchetypeFeatureMetadata,
@@ -41,23 +43,36 @@ import {
   classTraitDetailPath,
 } from "./classAttachments";
 import { getFeatUrl } from "./featCategories";
+import {
+  classifyChildProvenance,
+  collectCollEntriesById,
+  resolveEntryEdition,
+} from "./pf1eEntryHelpers";
 
-interface ArchetypePageEditionHooks<TEdition = unknown> {
+const DEFAULT_ASSOCIATED_TRAITS_LABEL = "Associated Traits";
+
+interface ArchetypePageEditionHooks<
+  TEdition = unknown,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TFeat extends FeatEntry = FeatEntry,
+  TBook extends BookMeta = BookMeta,
+> {
   buildArchetypeEdition?: (
-    routableArchetypes: readonly ArchetypeEntry[],
-    allArchetypes: Iterable<ArchetypeEntry>,
-    bookMetaMap: ReadonlyMap<string, BookMeta>,
+    routableArchetypes: readonly TArchetype[],
+    allArchetypes: Iterable<TArchetype>,
+    bookMetaMap: ReadonlyMap<string, TBook>,
   ) => {
-    getEdition: (archetype: ArchetypeEntry) => TEdition | undefined;
-    isSuperseded: (archetype: ArchetypeEntry) => boolean;
+    getEdition: (archetype: TArchetype) => TEdition | undefined;
+    isSuperseded: (archetype: TArchetype) => boolean;
   };
   getSupersededTraitIds?: (
-    traits: Iterable<ClassTraitEntry>,
-    bookMetaMap: ReadonlyMap<string, BookMeta>,
+    traits: Iterable<TTrait>,
+    bookMetaMap: ReadonlyMap<string, TBook>,
   ) => Set<string>;
   getSupersededFeatIds?: (
-    feats: Iterable<FeatEntry>,
-    bookMetaMap: ReadonlyMap<string, BookMeta>,
+    feats: Iterable<TFeat>,
+    bookMetaMap: ReadonlyMap<string, TBook>,
   ) => Set<string>;
   cacheKey?: (
     collEntry: { digest?: string } | undefined,
@@ -65,70 +80,104 @@ interface ArchetypePageEditionHooks<TEdition = unknown> {
   ) => Record<string, unknown>;
 }
 
-export interface Pf1eArchetypePageProps<TEdition = unknown> {
-  archetype: ArchetypeEntry;
-  archetypeCollEntry: any;
-  cls: ClassEntry;
+export interface Pf1eArchetypePageProps<
+  TEdition = unknown,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TFeat extends FeatEntry = FeatEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  archetype: TArchetype;
+  archetypeCollEntry: RawCollectionEntry | undefined;
+  cls: TClass;
   baseFeatureLookup: ClassFeatureLookup;
   compatiblePartners: { id: string; name: string; href: string }[];
-  features: ArchetypeFeatureEntry[];
-  featureCollEntries: Map<string, any>;
-  associatedTraits: ClassTraitEntry[];
-  associatedTraitsColl: Map<string, any>;
-  associatedFeats: FeatEntry[];
-  associatedFeatsColl: Map<string, any>;
-  sourceBook: BookMeta | undefined;
-  tagMap: ReadonlyMap<string, TagEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
+  features: TArchetypeFeature[];
+  featureCollEntries: Map<string, RawCollectionEntry>;
+  associatedTraits: TTrait[];
+  associatedTraitsColl: Map<string, RawCollectionEntry>;
+  associatedFeats: TFeat[];
+  associatedFeatsColl: Map<string, RawCollectionEntry>;
+  sourceBook: TBook | undefined;
+  tagMap: ReadonlyMap<string, TTag>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
   patchBooks: readonly string[];
   edition?: TEdition;
   /** Polished reworks replace this archetype, its traits, or its feats */
   superseded: { archetype: boolean; traits: Set<string>; feats: Set<string> };
 }
 
-interface ArchetypeStaticSources<TEdition = unknown> {
-  classMap: ReadonlyMap<string, ClassEntry>;
+interface ArchetypeStaticSources<
+  TEdition = unknown,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TFeat extends FeatEntry = FeatEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  classMap: ReadonlyMap<string, TClass>;
   classFeatureMap: ReadonlyMap<string, ClassFeatureEntry>;
-  archetypeMap: ReadonlyMap<string, ArchetypeEntry>;
-  archetypeFeatureMap: ReadonlyMap<string, ArchetypeFeatureEntry>;
-  classTraitMap: ReadonlyMap<string, ClassTraitEntry>;
-  featMap: ReadonlyMap<string, FeatEntry>;
-  bookMetaMap: ReadonlyMap<string, BookMeta>;
-  tagMap: ReadonlyMap<string, TagEntry>;
+  archetypeMap: ReadonlyMap<string, TArchetype>;
+  archetypeFeatureMap: ReadonlyMap<string, TArchetypeFeature>;
+  classTraitMap: ReadonlyMap<string, TTrait>;
+  featMap: ReadonlyMap<string, TFeat>;
+  bookMetaMap: ReadonlyMap<string, TBook>;
+  tagMap: ReadonlyMap<string, TTag>;
   entryPatchSourceBooks: ReadonlyMap<string, readonly string[]>;
-  allCollEntries: ReadonlyMap<string, any>;
+  allCollEntries: ReadonlyMap<string, RawCollectionEntry>;
   urlFn?: (path: string) => string;
   entryPolicy?: EntryPolicy;
-  editionHooks?: ArchetypePageEditionHooks<TEdition>;
+  editionHooks?: ArchetypePageEditionHooks<
+    TEdition,
+    TArchetype,
+    TTrait,
+    TFeat,
+    TBook
+  >;
 }
 
-interface ArchetypeRenderHooks {
-  renderEntryContent: (collEntry: any) => Promise<any>;
+interface ArchetypeRenderHooks<
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TFeat extends FeatEntry = FeatEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+> {
+  renderEntryContent: (
+    collEntry: RawCollectionEntry | undefined,
+  ) => Promise<Pf1eContentComponent>;
   renderEmbeddedBody: (
-    collEntry: any,
+    collEntry: RawCollectionEntry | undefined,
     options: {
       edition?: string;
       system?: string;
       minHeadingDepth: number;
       headingIdPrefix?: string;
     },
-  ) => Promise<{ Content: any; bodyHtml?: string }>;
+  ) => Promise<{ Content: Pf1eContentComponent; bodyHtml?: string }>;
   entryPolicy?: EntryPolicy;
   canonicalClassIdOf?: (
     className: string,
     canonicalClassName?: string,
   ) => string;
   buildTagIds?: (
-    entry: ArchetypeFeatureEntry | ClassTraitEntry | FeatEntry,
-    bookMetaMap: ReadonlyMap<string, BookMeta>,
-    tagMap: ReadonlyMap<string, TagEntry>,
+    entry: TArchetypeFeature | TTrait | TFeat,
+    bookMetaMap: ReadonlyMap<string, TBook>,
+    tagMap: ReadonlyMap<string, TTag>,
   ) => string[];
+  /** Override the associated-traits section heading (defaults to "Associated Traits"). */
+  associatedTraitsLabel?: string;
   urlFn?: (path: string) => string;
 }
 
 interface RenderedArchetypeFeatureCard {
   feature: ArchetypeFeatureEntry;
-  Content: any;
+  Content: Pf1eContentComponent;
   bodyHtml?: string;
   href: string;
   sourceBookTitle: string | undefined;
@@ -138,7 +187,7 @@ interface RenderedArchetypeFeatureCard {
 
 interface RenderedAssociatedTraitCard {
   trait: ClassTraitEntry;
-  Content: any;
+  Content: Pf1eContentComponent;
   bodyHtml?: string;
   href: string;
   sourceBookTitle: string | undefined;
@@ -149,7 +198,7 @@ interface RenderedAssociatedTraitCard {
 
 interface RenderedAssociatedFeatCard {
   feat: FeatEntry;
-  Content: any;
+  Content: Pf1eContentComponent;
   bodyHtml?: string;
   href: string;
   sourceBookTitle: string | undefined;
@@ -163,10 +212,11 @@ export interface Pf1eArchetypeRenderData {
   pageTitle: string;
   pageDescription: string;
   crumbs: { label: string; href?: string }[];
-  ArchetypeContent: any;
+  ArchetypeContent: Pf1eContentComponent;
   archetypeProvenance: string | undefined;
   patchBookTitles: string[];
   browseClassArchetypesHref: string | undefined;
+  associatedTraitsLabel: string;
   featureCards: RenderedArchetypeFeatureCard[];
   traitCards: RenderedAssociatedTraitCard[];
   featCards: RenderedAssociatedFeatCard[];
@@ -178,59 +228,55 @@ export interface Pf1eArchetypeRenderData {
   hasOutline: boolean;
 }
 
-function resolveEdition(
-  entry: { sourceBook: string; edition?: string; system: string },
-  bookMetaMap: ReadonlyMap<string, BookMeta>,
-  entryPolicy: EntryPolicy,
-): string | undefined {
-  const book = bookMetaMap.get(entry.sourceBook);
-  if (entryPolicy.resolveEntryEdition) {
-    return entryPolicy.resolveEntryEdition({
-      sourceBook: book,
-      entryEdition: entry.edition,
-      system: entry.system,
-    });
+function indexEntriesByCanonicalKey<
+  T extends { id: string; canonicalId?: string; system: string },
+>(entries: Iterable<T>): Map<string, T[]> {
+  const index = new Map<string, T[]>();
+  for (const entry of entries) {
+    const key = systemIdKey(entry.system, entry.canonicalId ?? entry.id);
+    const list = index.get(key);
+    if (list) list.push(entry);
+    else index.set(key, [entry]);
   }
-  return entry.edition ?? book?.edition;
+  return index;
 }
 
-function matchesAssociatedEntry(
-  entry: {
+function collectAssociatedEntries<
+  T extends {
     id: string;
     canonicalId?: string;
+    name: string;
     system: string;
     sourceBook: string;
     edition?: string;
   },
-  allowedIds: ReadonlySet<string>,
+>(
+  requestedIds: readonly string[] | undefined,
+  byCanonicalKey: ReadonlyMap<string, T[]>,
   system: string,
   archetypeEdition: string | undefined,
   bookMetaMap: ReadonlyMap<string, BookMeta>,
   entryPolicy: EntryPolicy,
-): boolean {
-  const canonicalId = entry.canonicalId ?? entry.id;
-  if (entry.system !== system || !allowedIds.has(canonicalId)) return false;
-  const entryEdition = resolveEdition(entry, bookMetaMap, entryPolicy);
-  return (
-    entryEdition === archetypeEdition ||
-    entryEdition === undefined ||
-    archetypeEdition === undefined
-  );
-}
-
-function collectCollEntriesById(
-  entries: ReadonlyArray<{ id: string; system: string }>,
-  type: string,
-  allCollEntries: ReadonlyMap<string, any>,
-): Map<string, any> {
-  const map = new Map<string, any>();
-  for (const entry of entries) {
-    const coll = allCollEntries.get(
-      contentEntryKey(type, entry.system, entry.id),
-    );
-    if (coll) map.set(entry.id, coll);
+): T[] {
+  if (!requestedIds || requestedIds.length === 0) return [];
+  const seen = new Set<string>();
+  const matches: T[] = [];
+  for (const requestedId of requestedIds) {
+    const bucket = byCanonicalKey.get(systemIdKey(system, requestedId));
+    if (!bucket) continue;
+    for (const entry of bucket) {
+      if (seen.has(entry.id)) continue;
+      const entryEdition = resolveEntryEdition(entry, bookMetaMap, entryPolicy);
+      const compatible =
+        entryEdition === archetypeEdition ||
+        entryEdition === undefined ||
+        archetypeEdition === undefined;
+      if (!compatible) continue;
+      seen.add(entry.id);
+      matches.push(entry);
+    }
   }
-  return map;
+  return matches.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function resolveCompatiblePartners(
@@ -260,30 +306,45 @@ function resolveCompatiblePartners(
     .filter((p): p is { id: string; name: string; href: string } => Boolean(p));
 }
 
-function buildSingleArchetypePath<TEdition>(
-  archetype: ArchetypeEntry,
-  cls: ClassEntry,
+function buildSingleArchetypePath<
+  TEdition,
+  TArchetype extends ArchetypeEntry,
+  TClass extends ClassEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry,
+  TTrait extends ClassTraitEntry,
+  TFeat extends FeatEntry,
+  TBook extends BookMeta,
+  TTag extends TagEntry,
+>(
+  archetype: TArchetype,
+  cls: TClass,
   context: {
-    featuresByArchetypeKey: ReadonlyMap<string, ArchetypeFeatureEntry[]>;
-    allTraits: readonly ClassTraitEntry[];
-    allFeats: readonly FeatEntry[];
-    archetypesByClass: ReadonlyMap<string, ArchetypeEntry[]>;
+    featuresByArchetypeKey: ReadonlyMap<string, TArchetypeFeature[]>;
+    traitsByCanonicalKey: ReadonlyMap<string, TTrait[]>;
+    featsByCanonicalKey: ReadonlyMap<string, TFeat[]>;
+    archetypesByClass: ReadonlyMap<string, TArchetype[]>;
     baseFeatureLookups: ReturnType<typeof buildClassFeatureLookups>;
-    bookMetaMap: ReadonlyMap<string, BookMeta>;
-    tagMap: ReadonlyMap<string, TagEntry>;
+    bookMetaMap: ReadonlyMap<string, TBook>;
+    tagMap: ReadonlyMap<string, TTag>;
     entryPatchSourceBooks: ReadonlyMap<string, readonly string[]>;
-    allCollEntries: ReadonlyMap<string, any>;
+    allCollEntries: ReadonlyMap<string, RawCollectionEntry>;
     urlFn: (path: string) => string;
     entryPolicy: EntryPolicy;
     editionApi:
       | {
-          getEdition: (archetype: ArchetypeEntry) => TEdition | undefined;
-          isSuperseded: (archetype: ArchetypeEntry) => boolean;
+          getEdition: (archetype: TArchetype) => TEdition | undefined;
+          isSuperseded: (archetype: TArchetype) => boolean;
         }
       | undefined;
     supersededTraitIds: Set<string>;
     supersededFeatIds: Set<string>;
-    cacheKeyFn?: ArchetypePageEditionHooks<TEdition>["cacheKey"];
+    cacheKeyFn?: ArchetypePageEditionHooks<
+      TEdition,
+      TArchetype,
+      TTrait,
+      TFeat,
+      TBook
+    >["cacheKey"];
   },
 ) {
   const { system } = archetype;
@@ -297,50 +358,34 @@ function buildSingleArchetypePath<TEdition>(
     context.allCollEntries,
   );
 
-  const archetypeEdition = resolveEdition(
+  const archetypeEdition = resolveEntryEdition(
     archetype,
     context.bookMetaMap,
     context.entryPolicy,
   );
 
-  const associatedTraitIds = new Set(archetype.associatedTraits ?? []);
-  const associatedTraits =
-    associatedTraitIds.size > 0
-      ? context.allTraits
-          .filter((t) =>
-            matchesAssociatedEntry(
-              t,
-              associatedTraitIds,
-              system,
-              archetypeEdition,
-              context.bookMetaMap,
-              context.entryPolicy,
-            ),
-          )
-          .sort((a, b) => a.name.localeCompare(b.name))
-      : [];
+  const associatedTraits = collectAssociatedEntries(
+    archetype.associatedTraits,
+    context.traitsByCanonicalKey,
+    system,
+    archetypeEdition,
+    context.bookMetaMap,
+    context.entryPolicy,
+  );
   const associatedTraitsColl = collectCollEntriesById(
     associatedTraits,
     "class-trait",
     context.allCollEntries,
   );
 
-  const associatedFeatIds = new Set(archetype.associatedFeats ?? []);
-  const associatedFeats =
-    associatedFeatIds.size > 0
-      ? context.allFeats
-          .filter((f) =>
-            matchesAssociatedEntry(
-              f,
-              associatedFeatIds,
-              system,
-              archetypeEdition,
-              context.bookMetaMap,
-              context.entryPolicy,
-            ),
-          )
-          .sort((a, b) => a.name.localeCompare(b.name))
-      : [];
+  const associatedFeats = collectAssociatedEntries(
+    archetype.associatedFeats,
+    context.featsByCanonicalKey,
+    system,
+    archetypeEdition,
+    context.bookMetaMap,
+    context.entryPolicy,
+  );
   const associatedFeatsColl = collectCollEntriesById(
     associatedFeats,
     "feat",
@@ -391,28 +436,37 @@ function buildSingleArchetypePath<TEdition>(
         traits: context.supersededTraitIds,
         feats: context.supersededFeatIds,
       },
-    } satisfies Pf1eArchetypePageProps<TEdition>,
+    } satisfies Pf1eArchetypePageProps<
+      TEdition,
+      TArchetype,
+      TClass,
+      TArchetypeFeature,
+      TTrait,
+      TFeat,
+      TBook,
+      TTag
+    >,
     ...(cacheEntry ?? {}),
   };
 }
 
-function indexArchetypesForStaticPaths(
-  archetypes: Iterable<ArchetypeEntry>,
+function indexArchetypesForStaticPaths<TArchetype extends ArchetypeEntry>(
+  archetypes: Iterable<TArchetype>,
   classIndex: ReadonlyMap<string, ClassEntry>,
   validSystems: ReadonlySet<string>,
 ) {
-  const archetypesByClass = new Map<string, ArchetypeEntry[]>();
-  const routableArchetypes: ArchetypeEntry[] = [];
-  const archetypesBySystem = new Map<string, ArchetypeEntry[]>();
+  const archetypesByClass = new Map<string, TArchetype[]>();
+  const routableArchetypes: TArchetype[] = [];
+  const archetypesBySystem = new Map<string, TArchetype[]>();
 
   for (const arc of archetypes) {
     const clsKey = systemIdKey(
       arc.system,
       arc.canonicalClassName ?? arc.className,
     );
-    const byClass = archetypesByClass.get(clsKey) ?? [];
-    byClass.push(arc);
-    archetypesByClass.set(clsKey, byClass);
+    const byClass = archetypesByClass.get(clsKey);
+    if (byClass) byClass.push(arc);
+    else archetypesByClass.set(clsKey, [arc]);
 
     if (
       classIndex.has(systemIdKey(arc.system, arc.className)) ||
@@ -422,31 +476,49 @@ function indexArchetypesForStaticPaths(
     }
 
     if (validSystems.has(arc.system)) {
-      const bySystem = archetypesBySystem.get(arc.system) ?? [];
-      bySystem.push(arc);
-      archetypesBySystem.set(arc.system, bySystem);
+      const bySystem = archetypesBySystem.get(arc.system);
+      if (bySystem) bySystem.push(arc);
+      else archetypesBySystem.set(arc.system, [arc]);
     }
   }
 
   return { archetypesByClass, routableArchetypes, archetypesBySystem };
 }
 
-function groupFeaturesByArchetype(
-  features: Iterable<ArchetypeFeatureEntry>,
-): Map<string, ArchetypeFeatureEntry[]> {
-  const grouped = new Map<string, ArchetypeFeatureEntry[]>();
+function groupFeaturesByArchetype<TFeature extends ArchetypeFeatureEntry>(
+  features: Iterable<TFeature>,
+): Map<string, TFeature[]> {
+  const grouped = new Map<string, TFeature[]>();
   for (const feature of features) {
     const key = systemIdKey(feature.system, feature.archetypeId);
-    const list = grouped.get(key) ?? [];
-    list.push(feature);
-    grouped.set(key, list);
+    const list = grouped.get(key);
+    if (list) list.push(feature);
+    else grouped.set(key, [feature]);
   }
   return grouped;
 }
 
 /** Build static route definitions for all PF1e/Spheres archetype pages. */
-export function buildPf1eArchetypeStaticPaths<TEdition = unknown>(
-  sources: ArchetypeStaticSources<TEdition>,
+export function buildPf1eArchetypeStaticPaths<
+  TEdition = unknown,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TFeat extends FeatEntry = FeatEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+>(
+  sources: ArchetypeStaticSources<
+    TEdition,
+    TArchetype,
+    TClass,
+    TArchetypeFeature,
+    TTrait,
+    TFeat,
+    TBook,
+    TTag
+  >,
 ) {
   const urlFn = sources.urlFn ?? defaultUrl;
   const entryPolicy = sources.entryPolicy ?? DEFAULT_ENTRY_POLICY;
@@ -463,6 +535,12 @@ export function buildPf1eArchetypeStaticPaths<TEdition = unknown>(
     );
   const featuresByArchetypeKey = groupFeaturesByArchetype(
     sources.archetypeFeatureMap.values(),
+  );
+  const traitsByCanonicalKey = indexEntriesByCanonicalKey(
+    sources.classTraitMap.values(),
+  );
+  const featsByCanonicalKey = indexEntriesByCanonicalKey(
+    sources.featMap.values(),
   );
 
   const editionApi = sources.editionHooks?.buildArchetypeEdition?.(
@@ -483,8 +561,8 @@ export function buildPf1eArchetypeStaticPaths<TEdition = unknown>(
 
   const context = {
     featuresByArchetypeKey,
-    allTraits: [...sources.classTraitMap.values()],
-    allFeats: [...sources.featMap.values()],
+    traitsByCanonicalKey,
+    featsByCanonicalKey,
     archetypesByClass,
     baseFeatureLookups,
     bookMetaMap: sources.bookMetaMap,
@@ -513,6 +591,7 @@ function buildArchetypeTocData(
   features: readonly ArchetypeFeatureEntry[],
   traits: readonly ClassTraitEntry[],
   feats: readonly FeatEntry[],
+  associatedTraitsLabel: string,
 ) {
   const tocOverview: TocItem = { id: "overview", label: "Overview" };
   const tocGroups: TocGroup[] = [];
@@ -534,7 +613,7 @@ function buildArchetypeTocData(
   }
   if (traits.length > 0) {
     tocGroups.push({
-      label: "Associated Traits",
+      label: associatedTraitsLabel,
       categories: traits.map((trait) => ({ id: trait.id, label: trait.name })),
     });
   }
@@ -548,7 +627,7 @@ function buildArchetypeTocData(
   const associatedSections = [
     {
       id: "associated-traits",
-      label: "Associated Bestial Traits",
+      label: associatedTraitsLabel,
       children: traits.map((trait) => ({ id: trait.id, label: trait.name })),
     },
     {
@@ -583,9 +662,27 @@ function defaultBuildTagIds(
  * Prepare rendered feature/trait/feat cards, TOC, breadcrumbs, and metadata
  * for a PF1e/Spheres archetype page.
  */
-export async function preparePf1eArchetypeRenderData(
-  props: Pf1eArchetypePageProps & { system: string },
-  hooks: ArchetypeRenderHooks,
+export async function preparePf1eArchetypeRenderData<
+  TEdition = unknown,
+  TArchetype extends ArchetypeEntry = ArchetypeEntry,
+  TClass extends ClassEntry = ClassEntry,
+  TArchetypeFeature extends ArchetypeFeatureEntry = ArchetypeFeatureEntry,
+  TTrait extends ClassTraitEntry = ClassTraitEntry,
+  TFeat extends FeatEntry = FeatEntry,
+  TBook extends BookMeta = BookMeta,
+  TTag extends TagEntry = TagEntry,
+>(
+  props: Pf1eArchetypePageProps<
+    TEdition,
+    TArchetype,
+    TClass,
+    TArchetypeFeature,
+    TTrait,
+    TFeat,
+    TBook,
+    TTag
+  > & { system: string },
+  hooks: ArchetypeRenderHooks<TArchetypeFeature, TTrait, TFeat, TBook, TTag>,
 ): Promise<Pf1eArchetypeRenderData> {
   const {
     system,
@@ -610,19 +707,25 @@ export async function preparePf1eArchetypeRenderData(
   const canonicalClassIdOf =
     hooks.canonicalClassIdOf ?? ((name, canonical) => canonical ?? name);
   const buildTagIds = hooks.buildTagIds ?? defaultBuildTagIds;
+  const associatedTraitsLabel =
+    hooks.associatedTraitsLabel ?? DEFAULT_ASSOCIATED_TRAITS_LABEL;
 
   const sysConfig = resolveSystem(system);
   if (!sysConfig) {
     throw new Error(`Unknown system "${system}"`);
   }
   const searchFilter = getSystemSearchFilter(system);
-  const archetypeEdition = resolveEdition(archetype, bookMetaMap, entryPolicy);
+  const archetypeEdition = resolveEntryEdition(
+    archetype,
+    bookMetaMap,
+    entryPolicy,
+  );
 
   const renderEmbeddedList = <
     T extends { id: string; system: string; edition?: string },
   >(
     items: readonly T[],
-    collMap: ReadonlyMap<string, any>,
+    collMap: ReadonlyMap<string, RawCollectionEntry>,
   ) =>
     Promise.all(
       items.map(async (item) => {
@@ -661,37 +764,22 @@ export async function preparePf1eArchetypeRenderData(
   );
 
   const traitCards: RenderedAssociatedTraitCard[] = traitsRendered.map(
-    ({ item: trait, Content, bodyHtml }) => {
-      const traitSuperseded = superseded.traits.has(
-        systemIdKey(trait.system, trait.id),
-      );
-      const rawProvenance = entryPolicy.classifyChildProvenance
-        ? entryPolicy.classifyChildProvenance({
-            sourceBook: bookMetaMap.get(trait.sourceBook),
-            entryEdition: trait.edition,
-            system: trait.system,
-            ownerEdition: archetypeEdition,
-            superseded: traitSuperseded,
-          })
-        : entryPolicy.classifyProvenance({
-            sourceBook: bookMetaMap.get(trait.sourceBook),
-            entryEdition: trait.edition,
-            system: trait.system,
-            superseded: traitSuperseded,
-          });
-      return {
+    ({ item: trait, Content, bodyHtml }) => ({
+      trait,
+      Content,
+      bodyHtml,
+      href: urlFn(classTraitDetailPath(trait)),
+      sourceBookTitle: bookMetaMap.get(trait.sourceBook)?.title,
+      tagIds: buildTagIds(trait, bookMetaMap, tagMap),
+      metadata: trait.requires ? { Prerequisites: trait.requires } : undefined,
+      provenance: classifyChildProvenance(
         trait,
-        Content,
-        bodyHtml,
-        href: urlFn(classTraitDetailPath(trait)),
-        sourceBookTitle: bookMetaMap.get(trait.sourceBook)?.title,
-        tagIds: buildTagIds(trait, bookMetaMap, tagMap),
-        metadata: trait.requires
-          ? { Prerequisites: trait.requires }
-          : undefined,
-        provenance: compactProvenance(rawProvenance),
-      };
-    },
+        archetypeEdition,
+        bookMetaMap,
+        entryPolicy,
+        superseded.traits,
+      ),
+    }),
   );
 
   const featCards: RenderedAssociatedFeatCard[] = featsRendered.map(
@@ -717,6 +805,7 @@ export async function preparePf1eArchetypeRenderData(
     features,
     associatedTraits,
     associatedFeats,
+    associatedTraitsLabel,
   );
   const archetypeProvenance = compactProvenance(
     entryPolicy.classifyProvenance({
@@ -758,6 +847,7 @@ export async function preparePf1eArchetypeRenderData(
     archetypeProvenance,
     patchBookTitles,
     browseClassArchetypesHref,
+    associatedTraitsLabel,
     featureCards,
     traitCards,
     featCards,

@@ -1,12 +1,16 @@
 // Shared Pathfinder 1e entry types for @spheres-wiki/pf1e.
 // Free of Spheres-specific edition enums or sphere/talent concepts.
 import type { CoreBaseEntry } from "@spheres-wiki/core/contracts/entryPlugin";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+
+/** Rendered Astro component returned by `render(entry)` or `renderEmbeddedBody`, or `null` when absent. */
+export type Pf1eContentComponent = AstroComponentFactory | null;
 
 type Pf1eBaseEntry = Omit<CoreBaseEntry, "tags"> & {
   tags: string[];
 };
 
-type ClassTableData = {
+export type ClassTableData = {
   /** Column headers for class-specific (non-standard) columns */
   extraHeaders: string[];
   /** Source "Special" column text per level (1-20), for dynamic table rendering */

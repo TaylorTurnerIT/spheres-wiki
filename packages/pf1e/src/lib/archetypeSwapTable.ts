@@ -15,6 +15,8 @@ import {
   computeSave,
   formatBAB,
   formatSave,
+  VALID_BAB_PROGRESSIONS,
+  VALID_SAVE_PROGRESSIONS,
 } from "./classProgression";
 
 interface CellNames {
@@ -245,32 +247,48 @@ function swapCell<F extends RulesFeature>(
   );
 }
 
-function tableColumnCells(
-  root: ParentNode,
+interface ProgressionTable {
+  table: HTMLElement;
+  headers: string[];
+  rows: Element[];
+}
+
+function readProgressionTable(root: ParentNode): ProgressionTable | null {
+  const table = root.querySelector<HTMLElement>(".class-progression-table");
+  if (!table) return null;
+  const headers = Array.from(table.querySelectorAll("thead th"), (th) =>
+    (th.textContent ?? "").trim(),
+  );
+  const rows = Array.from(table.querySelectorAll("tbody tr"));
+  return { table, headers, rows };
+}
+
+function columnCellsFromIndex(
+  rows: readonly Element[],
+  colIndex: number,
+): { level: number; cell: Element }[] {
+  if (colIndex < 0) return [];
+  return rows.flatMap((row, index) => {
+    const cell = row.children[colIndex];
+    return cell ? [{ level: index + 1, cell }] : [];
+  });
+}
+
+function columnCellsMatching(
+  table: ProgressionTable,
   headerPattern: RegExp,
 ): { level: number; cell: Element }[] {
-  const table = root.querySelector(".class-progression-table");
-  if (!table) return [];
-  const headers = Array.from(table.querySelectorAll("thead th"));
-  const column = headers.findIndex((th) =>
-    headerPattern.test(th.textContent ?? ""),
-  );
-  if (column < 0) return [];
-  return Array.from(table.querySelectorAll("tbody tr")).flatMap(
-    (row, index) => {
-      const cell = row.children[column];
-      return cell ? [{ level: index + 1, cell }] : [];
-    },
-  );
+  const colIndex = table.headers.findIndex((text) => headerPattern.test(text));
+  return columnCellsFromIndex(table.rows, colIndex);
 }
 
 /** The Special cell of each level; row N of the table body is level N. */
-function specialCells(root: ParentNode): { level: number; cell: Element }[] {
-  return tableColumnCells(root, /special/i);
+function specialCells(
+  table: ProgressionTable,
+): { level: number; cell: Element }[] {
+  return columnCellsMatching(table, /special/i);
 }
 
-const VALID_BAB_PROGRESSIONS = new Set(["full", "3/4", "half"]);
-const VALID_SAVE_PROGRESSIONS = new Set(["good", "poor"]);
 const SAVE_HEADER_PATTERNS: Record<string, RegExp> = {
   fortSaveProgression: /fort\s*save/i,
   refSaveProgression: /ref\s*save/i,
@@ -296,8 +314,10 @@ export function applyBabOverride(
   archetypeName: string,
 ): void {
   if (!VALID_BAB_PROGRESSIONS.has(progression)) return;
-  for (const { level, cell } of tableColumnCells(
-    root,
+  const table = readProgressionTable(root);
+  if (!table) return;
+  for (const { level, cell } of columnCellsMatching(
+    table,
     /^(?:base attack bonus|bab)$/i,
   )) {
     setOverrideCellText(
@@ -317,9 +337,10 @@ export function applySaveOverride(
 ): void {
   const headerPattern = SAVE_HEADER_PATTERNS[overrideKey];
   if (!headerPattern || !VALID_SAVE_PROGRESSIONS.has(progression)) return;
-  const table = root.querySelector<HTMLElement>(".class-progression-table");
-  const isPrestige = table?.dataset.isPrestige === "true";
-  for (const { level, cell } of tableColumnCells(root, headerPattern)) {
+  const table = readProgressionTable(root);
+  if (!table) return;
+  const isPrestige = table.table.dataset.isPrestige === "true";
+  for (const { level, cell } of columnCellsMatching(table, headerPattern)) {
     setOverrideCellText(
       cell,
       formatSave(computeSave(level, progression, isPrestige)),
@@ -347,27 +368,19 @@ function progressionColumnLevels(
 }
 
 function addDedicatedColumnLevels(
-  root: ParentNode,
+  table: ProgressionTable,
   baseNames: ReadonlyMap<string, string>,
   levels: Map<string, number[]>,
 ): void {
-  const table = root.querySelector(".class-progression-table");
-  if (!table) return;
-  const headers = Array.from(table.querySelectorAll("thead th")).map((th) =>
-    normalizeFeatureText((th.textContent ?? "").trim()),
-  );
+  const headers = table.headers.map(normalizeFeatureText);
   for (const [id, baseName] of baseNames) {
     if ((levels.get(id)?.length ?? 0) > 1) continue;
     const clean = normalizeFeatureText(baseName.replace(ABILITY_TYPE_RE, ""));
     const colIndex = headers.indexOf(clean);
     if (colIndex < 0) continue;
-    const rows = Array.from(table.querySelectorAll("tbody tr")).flatMap(
-      (row, index) => {
-        const cell = row.children[colIndex];
-        return cell ? [{ level: index + 1, cell }] : [];
-      },
+    const granted = progressionColumnLevels(
+      columnCellsFromIndex(table.rows, colIndex),
     );
-    const granted = progressionColumnLevels(rows);
     if (granted.length > 0) levels.set(id, granted);
   }
 }
@@ -378,12 +391,14 @@ export function tableLevels(
   baseNames: ReadonlyMap<string, string>,
 ): Map<string, number[]> {
   const levels = new Map<string, number[]>();
-  for (const { level, cell } of specialCells(root)) {
+  const table = readProgressionTable(root);
+  if (!table) return levels;
+  for (const { level, cell } of specialCells(table)) {
     for (const { baseId = "" } of cellEntries(cell, baseNames)) {
       levels.set(baseId, [...(levels.get(baseId) ?? []), level]);
     }
   }
-  addDedicatedColumnLevels(root, baseNames, levels);
+  addDedicatedColumnLevels(table, baseNames, levels);
   return levels;
 }
 
@@ -394,7 +409,9 @@ export function applyTableSwap<F extends RulesFeature>(
   names: CellNames,
   baseNames: ReadonlyMap<string, string>,
 ): void {
-  for (const { level, cell } of specialCells(root)) {
+  const table = readProgressionTable(root);
+  if (!table) return;
+  for (const { level, cell } of specialCells(table)) {
     swapCell(cell, level, plan, names, baseNames);
   }
 }
