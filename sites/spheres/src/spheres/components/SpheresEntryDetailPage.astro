@@ -8,7 +8,10 @@ import SiteHeader from "@/spheres/components/SiteHeader.astro";
 import SpheresHeadStyle from "@/spheres/components/SpheresHeadStyle.astro";
 import { SPHERES_EARLY_BOOT_SCRIPT } from "@/spheres/earlyBoot";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
-import type { EditionInfo } from "@/spheres/lib/editionCounterparts";
+import {
+  type EditionInfo,
+  isNoindexPowerEdition,
+} from "@/spheres/lib/editionCounterparts";
 import { renderPrerequisitesHtml } from "@/spheres/lib/renderBody";
 import type { BookMeta, PowerEdition, TagEntry } from "@/spheres/types";
 
@@ -36,6 +39,7 @@ interface Props {
   prerequisites?: string;
   metadata?: Record<string, DetailMetaValue>;
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
+  noindex?: boolean;
   pagefindIgnore?: boolean;
 }
 
@@ -44,9 +48,17 @@ const {
   supersededByPolished = false,
   prerequisites,
   entryEdition,
+  sourceBook,
   system,
+  noindex = false,
   ...rest
 } = Astro.props;
+
+const isOriginalEdition = isNoindexPowerEdition(
+  sourceBook,
+  entryEdition ?? edition?.currentEdition,
+  system,
+);
 
 const prerequisitesHtml = prerequisites
   ? await renderPrerequisitesHtml(prerequisites, { edition: entryEdition, system })
@@ -55,8 +67,10 @@ const prerequisitesHtml = prerequisites
 <CoreEntryDetailPage
   {...rest}
   system={system}
+  sourceBook={sourceBook}
   entryEdition={entryEdition}
   superseded={supersededByPolished}
+  noindex={noindex || isOriginalEdition}
   prerequisitesHtml={prerequisitesHtml}
   entryPolicy={spheresEntryPolicy}
   extraEarlyBootScripts={[SPHERES_EARLY_BOOT_SCRIPT]}

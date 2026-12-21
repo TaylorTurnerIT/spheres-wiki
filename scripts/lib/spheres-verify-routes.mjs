@@ -106,8 +106,11 @@ function resolveCanonicalRoute(entry, resolved) {
 
 const canonicalAliasPaths = Object.keys(SPHERES_CANONICAL_ARTICLE_ROUTES).map(
   (key) => {
-    const [system, id] = key.split("/");
-    return `/${system}/articles/${id}/`;
+    if (key.includes("/")) {
+      const [system, id] = key.split("/");
+      return `/${system}/articles/${id}/`;
+    }
+    return `/articles/${key}/`;
   },
 );
 
@@ -124,6 +127,34 @@ const SPHERES_SEO_ASSERTIONS = [
         new RegExp(`<meta property="og:url" content="${SITE_ORIGIN}/"`),
       ],
       ["meta description", /<meta name="description" content="[^"]+"/],
+    ],
+  },
+  {
+    relPath: "articles/about/index.html",
+    patterns: [
+      [
+        "redirect to /about/",
+        /<meta http-equiv="refresh" content="0;url=\/about\/"/,
+      ],
+      [
+        "canonical points to /about/",
+        new RegExp(`<link rel="canonical" href="${SITE_ORIGIN}/about/"`),
+      ],
+      ["noindex on redirect", /<meta name="robots" content="noindex"/],
+    ],
+  },
+  {
+    relPath: "articles/legal/index.html",
+    patterns: [
+      [
+        "redirect to /legal/",
+        /<meta http-equiv="refresh" content="0;url=\/legal\/"/,
+      ],
+      [
+        "canonical points to /legal/",
+        new RegExp(`<link rel="canonical" href="${SITE_ORIGIN}/legal/"`),
+      ],
+      ["noindex on redirect", /<meta name="robots" content="noindex"/],
     ],
   },
   {
@@ -155,6 +186,35 @@ const SPHERES_SEO_ASSERTIONS = [
         ),
       ],
       ["data-tab-fragment container", /data-tab-fragment/],
+    ],
+  },
+  {
+    relPath: "power/alteration-sop/index.html",
+    patterns: [
+      [
+        "noindex, follow on Original sphere page",
+        /<meta name="robots" content="noindex, follow"/,
+      ],
+      ["keeps Pagefind body for in-site Original search", /data-pagefind-body/],
+    ],
+  },
+  {
+    relPath: "power/articles/using-spheres-of-power-sop/index.html",
+    patterns: [
+      [
+        "noindex, follow on Original article page",
+        /<meta name="robots" content="noindex, follow"/,
+      ],
+      ["keeps Pagefind body for in-site Original search", /data-pagefind-body/],
+    ],
+  },
+  {
+    relPath: "power/alteration/index.html",
+    patterns: [
+      [
+        "Ultimate sphere page remains indexable",
+        /^(?![\s\S]*<meta name="robots" content="[^"]*noindex)/,
+      ],
     ],
   },
   {
@@ -196,6 +256,8 @@ export function createSpheresRouteCheckConfig() {
     sitemapExclusions: [
       "/casting-traditions/tabs/",
       "/casting-traditions/share/",
+      "/power/alteration-sop/",
+      "/power/articles/using-spheres-of-power-sop/",
       ...canonicalAliasPaths,
       "/404",
     ],

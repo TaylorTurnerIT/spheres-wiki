@@ -103,6 +103,20 @@ export function powerEntryEdition(
   );
 }
 
+/**
+ * Whether a Power page should emit `<meta name="robots" content="noindex, follow">`
+ * and be excluded from `sitemap-*.xml` so search engines default to Ultimate/Polished.
+ */
+export function isNoindexPowerEdition(
+  book?: Pick<BookMeta, "edition"> | null,
+  entryEdition?: PowerEdition,
+  system?: string | null,
+): boolean {
+  return (
+    resolveEffectivePowerEdition(book, entryEdition, system) === "original"
+  );
+}
+
 /** The edition-independent pairing key: parent scope plus canonical id. */
 function pairingKey<T extends EditionEntry>(
   entry: T,

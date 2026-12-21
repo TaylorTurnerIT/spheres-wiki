@@ -295,7 +295,7 @@ describe("buildArticlePaths edition counterparts", () => {
 });
 
 describe("getCanonicalArticleHref", () => {
-  it("returns canonical overrides for aliased Power articles", () => {
+  it("returns canonical overrides for aliased Power and systemless built-in articles", () => {
     expect(getCanonicalArticleHref("power", "using-spheres-of-power")).toBe(
       "/power/using-spheres-of-power/",
     );
@@ -305,13 +305,21 @@ describe("getCanonicalArticleHref", () => {
     expect(getCanonicalArticleHref("power", "casting-traditions")).toBe(
       "/power/casting-traditions/",
     );
+    expect(getCanonicalArticleHref(undefined, "about")).toBe("/about/");
+    expect(getCanonicalArticleHref(undefined, "community-resources")).toBe(
+      "/community-resources/",
+    );
+    expect(getCanonicalArticleHref(undefined, "legal")).toBe("/legal/");
+    expect(getCanonicalArticleHref(undefined, "privacy")).toBe("/privacy/");
   });
 
-  it("returns undefined for regular or systemless articles", () => {
+  it("returns undefined for regular or unaliased systemless articles", () => {
     expect(getCanonicalArticleHref("power", "spellcrafting")).toBeUndefined();
     expect(
       getCanonicalArticleHref("might", "using-spheres-of-might"),
     ).toBeUndefined();
-    expect(getCanonicalArticleHref(undefined, "about")).toBeUndefined();
+    expect(
+      getCanonicalArticleHref(undefined, "unmapped-guide"),
+    ).toBeUndefined();
   });
 });

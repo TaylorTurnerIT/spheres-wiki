@@ -28,13 +28,15 @@ interface SphereShellLinks {
 interface Props {
   system: string;
   page: SpherePageProps;
+  noindex?: boolean;
   policy?: SphereShellPolicy;
   markdownRenderer?: SphereMarkdownRendererHooks;
   links?: SphereShellLinks;
   site?: SphereShellSiteConfig;
 }
 
-const { system, page, policy, markdownRenderer, links, site } = Astro.props;
+const { system, page, noindex = false, policy, markdownRenderer, links, site } =
+  Astro.props;
 const {
   sphere,
   dualSpheres,
@@ -76,6 +78,7 @@ const extraEarlyBootScripts = site?.extraEarlyBootScripts;
 <WikiPage
   title={`${sphere.name} — ${systemLabel} Wiki`}
   description={metaDescription}
+  noindex={noindex}
   activeNamespace={system}
   mobileFlush={true}
   extraEarlyBootScripts={extraEarlyBootScripts}

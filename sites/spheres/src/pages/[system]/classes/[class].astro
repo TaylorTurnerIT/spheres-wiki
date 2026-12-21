@@ -13,7 +13,10 @@ import { spheresEntryPolicy } from "@/spheres/entryPolicy";
 import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
 import { getArticleHref } from "@/spheres/lib/articleRoutes";
 import { buildSpheresClassStaticPaths } from "@/spheres/lib/classStaticPaths";
-import type { EditionInfo } from "@/spheres/lib/editionCounterparts";
+import {
+  type EditionInfo,
+  isNoindexPowerEdition,
+} from "@/spheres/lib/editionCounterparts";
 import {
   renderEmbeddedMarkdownBody,
   renderMarkdownFragment,
@@ -78,11 +81,17 @@ const renderData = await preparePf1eClassRenderData(
     skipArchetypeFeatureRender: Boolean(archetypeFeaturesSrc),
   },
 );
+const isOriginalEdition = isNoindexPowerEdition(
+  sourceBook,
+  edition?.currentEdition ?? cls.edition,
+  system,
+);
 ---
 
 <WikiPage
   title={renderData.pageTitle}
   description={renderData.pageDescription}
+  noindex={isOriginalEdition}
   activeNamespace={system}
 >
   <ClassDetailContent

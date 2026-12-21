@@ -18,6 +18,7 @@ import {
   type EditionInfo,
   editionCacheKey,
   getEditionInfo,
+  isNoindexPowerEdition,
   supersededByPolishedChecker,
   supersededKeysByPolished,
 } from "@/spheres/lib/editionCounterparts";
@@ -131,11 +132,17 @@ const renderData = await preparePf1eArchetypeRenderData(
     urlFn: url,
   },
 );
+const isOriginalEdition = isNoindexPowerEdition(
+  sourceBook,
+  edition?.currentEdition ?? archetype.edition,
+  system,
+);
 ---
 
 <WikiPage
   title={renderData.pageTitle}
   description={renderData.pageDescription}
+  noindex={isOriginalEdition}
   activeNamespace={system}
 >
   <ArchetypeDetailContent

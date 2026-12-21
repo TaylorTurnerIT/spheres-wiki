@@ -65,6 +65,8 @@ interface Props {
   metadata?: Record<string, DetailMetaValue>;
   /** Linked entry lists inside the unified top summary card */
   entryLists?: { label: string; items: { name: string; href?: string }[] }[];
+  /** Exclude this detail page from search engine indexing */
+  noindex?: boolean;
   /** Exclude this detail page from Pagefind search indexing */
   pagefindIgnore?: boolean;
   /** Optional site provenance/edition policy; defaults to DEFAULT_ENTRY_POLICY */
@@ -95,6 +97,7 @@ const {
   pagefindMeta = {},
   metadata,
   entryLists = [],
+  noindex = false,
   pagefindIgnore = false,
   entryPolicy = DEFAULT_ENTRY_POLICY,
   extraEarlyBootScripts,
@@ -142,6 +145,7 @@ const coreSpriteVariant = hasNoteCallout
 <WikiPage
   title={title}
   description={pageDescription}
+  noindex={noindex}
   activeNamespace={system}
   pagefindIgnore={pagefindIgnore}
   extraEarlyBootScripts={extraEarlyBootScripts}

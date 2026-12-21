@@ -2,7 +2,10 @@
 import { render } from "astro:content";
 import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
 import { resolveEntryStore } from "@/spheres/entryStore";
-import { buildArticlePaths } from "@/spheres/lib/articleRoutes";
+import {
+  buildArticlePaths,
+  getCanonicalArticleHref,
+} from "@/spheres/lib/articleRoutes";
 import type { ArticleEntry } from "@/spheres/types";
 
 interface Props {
@@ -19,7 +22,11 @@ export async function getStaticPaths() {
     store.rawEntries,
     store.books,
     store.patchBooksOf.bind(store),
-  ).filter((path) => !path.params.system);
+  ).filter(
+    (path) =>
+      !path.params.system &&
+      !getCanonicalArticleHref(undefined, path.props.article.id),
+  );
 }
 
 const { article, collEntry, book, patchBookTitles } = Astro.props as Props;

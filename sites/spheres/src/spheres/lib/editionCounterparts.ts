@@ -15,6 +15,7 @@ export {
   editionCacheKey,
   getEditionInfo,
   indexPowerEditions,
+  isNoindexPowerEdition,
   isPowerEdition,
   POWER_EDITIONS,
   powerEntryEdition,

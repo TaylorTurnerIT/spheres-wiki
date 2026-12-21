@@ -22,6 +22,51 @@ function checkHtmlAssertion(distDir, assertion, seoFailures) {
   }
 }
 
+const NOINDEX_META_RE =
+  /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i;
+const HEAD_PEEK_BYTES = 8192;
+
+function hasNoindexMeta(htmlPath, peekBuffer) {
+  let fd;
+  try {
+    fd = fs.openSync(htmlPath, "r");
+    const bytesRead = fs.readSync(fd, peekBuffer, 0, HEAD_PEEK_BYTES, 0);
+    return NOINDEX_META_RE.test(peekBuffer.toString("utf8", 0, bytesRead));
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
+  }
+}
+
+function checkSitemapNoindexLeaks(distDir, combinedXml, seoFailures) {
+  const peekBuffer = Buffer.alloc(HEAD_PEEK_BYTES);
+  const locRe = /<loc>([^<]+)<\/loc>/g;
+  const leaks = [];
+  let match;
+  while ((match = locRe.exec(combinedXml)) !== null) {
+    let pathname;
+    try {
+      pathname = new URL(match[1]).pathname;
+    } catch {
+      continue;
+    }
+    const relative = decodeURIComponent(pathname.replace(/^\/+/, ""));
+    const htmlPath = relative
+      ? path.join(distDir, relative, "index.html")
+      : path.join(distDir, "index.html");
+    if (hasNoindexMeta(htmlPath, peekBuffer)) {
+      leaks.push(pathname);
+    }
+  }
+  if (leaks.length > 0) {
+    const sample = leaks.slice(0, 5).join(", ");
+    seoFailures.push(
+      `Sitemap must exclude noindex URLs (${leaks.length} found, e.g. ${sample})`,
+    );
+  }
+}
+
 function checkSitemap(distDir, forbiddenPaths, requireSitemap, seoFailures) {
   if (!requireSitemap && forbiddenPaths.length === 0) return;
   const sitemapFiles = fs
@@ -43,6 +88,7 @@ function checkSitemap(distDir, forbiddenPaths, requireSitemap, seoFailures) {
       );
     }
   }
+  checkSitemapNoindexLeaks(distDir, combined, seoFailures);
 }
 
 /**

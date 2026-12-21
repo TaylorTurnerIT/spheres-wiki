@@ -39,23 +39,15 @@ function isExternal(href) {
   return /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href);
 }
 
-function targetCandidates(pathname, distDir, basePath) {
-  let relative = decodeURIComponent(pathname.slice(basePath.length));
-  if (!relative) relative = "index.html";
-  if (relative.endsWith("/")) {
-    return [path.join(distDir, relative, "index.html")];
-  }
-  return [
-    path.join(distDir, relative),
-    path.join(distDir, relative, "index.html"),
-    path.join(distDir, `${relative}.html`),
-  ];
-}
-
 function targetExists(candidate, knownFiles, existsCache) {
   if (candidate.endsWith(".html")) return knownFiles.has(candidate);
   if (existsCache.has(candidate)) return existsCache.get(candidate);
-  const exists = fs.existsSync(candidate);
+  let exists = false;
+  try {
+    exists = fs.statSync(candidate).isFile();
+  } catch {
+    exists = false;
+  }
   existsCache.set(candidate, exists);
   return exists;
 }
@@ -64,11 +56,32 @@ function findTarget(pathname, ctx) {
   if (!pathname.startsWith(ctx.basePath)) {
     return { error: `missing ${ctx.basePath} base path` };
   }
-  const candidates = targetCandidates(pathname, ctx.distDir, ctx.basePath);
-  const filePath = candidates.find((candidate) =>
+  const relative = decodeURIComponent(pathname.slice(ctx.basePath.length));
+  if (!relative) {
+    const filePath = path.join(ctx.distDir, "index.html");
+    return targetExists(filePath, ctx.knownFiles, ctx.existsCache)
+      ? { filePath }
+      : { error: "no generated target" };
+  }
+  if (relative.endsWith("/")) {
+    const filePath = path.join(ctx.distDir, relative, "index.html");
+    return targetExists(filePath, ctx.knownFiles, ctx.existsCache)
+      ? { filePath }
+      : { error: "no generated target" };
+  }
+  const directCandidates = [
+    path.join(ctx.distDir, relative),
+    path.join(ctx.distDir, `${relative}.html`),
+  ];
+  const filePath = directCandidates.find((candidate) =>
     targetExists(candidate, ctx.knownFiles, ctx.existsCache),
   );
-  return filePath ? { filePath } : { error: "no generated target" };
+  if (filePath) return { filePath };
+  const dirIndex = path.join(ctx.distDir, relative, "index.html");
+  if (targetExists(dirIndex, ctx.knownFiles, ctx.existsCache)) {
+    return { error: "missing trailing slash" };
+  }
+  return { error: "no generated target" };
 }
 
 function parseInternalUrl(href, sourceUrl, origin) {
