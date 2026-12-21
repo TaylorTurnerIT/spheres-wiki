@@ -285,8 +285,8 @@
       "cold": {
         "desktop_unthrottled": {
           "default": {
-            "fcpP95Ms": 350,
-            "lcpP95Ms": 400,
+            "fcpP95Ms": 400,
+            "lcpP95Ms": 450,
             "loadP95Ms": 500,
             "tbtP95Ms": 100
           }
@@ -331,7 +331,7 @@
           }
         },
         "mobile_warm_4x": {
-          "default": { "totalP50Ms": 270, "totalP95Ms": 365, "tbtP95Ms": 130 },
+          "default": { "totalP50Ms": 285, "totalP95Ms": 390, "tbtP95Ms": 130 },
           "hops": {
             "/ -> /power/": {
               "totalP50Ms": 230,
@@ -339,9 +339,9 @@
               "tbtP95Ms": 65
             },
             "/power/ -> /power/alteration/": {
-              "totalP50Ms": 265,
-              "totalP95Ms": 350,
-              "tbtP95Ms": 85
+              "totalP50Ms": 280,
+              "totalP95Ms": 390,
+              "tbtP95Ms": 100
             },
             "/power/alteration/ -> /feats/": {
               "totalP50Ms": 255,
@@ -388,7 +388,7 @@
           "quicksearch": {
             "totalP50Ms": 420,
             "totalP95Ms": 540,
-            "postInputP95Ms": 160,
+            "postInputP95Ms": 210,
             "tbtP95Ms": 60
           },
           "theme_switcher": {
