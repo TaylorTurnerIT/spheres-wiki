@@ -8,7 +8,10 @@ import SpheresHeadStyle from "@/spheres/components/SpheresHeadStyle.astro";
 import SpheresSvgSprite from "@spheres-wiki/spheres/components/SpheresSvgSprite.astro";
 import { SPHERES_EARLY_BOOT_SCRIPT } from "@/spheres/earlyBoot";
 import { spheresEntryPolicy } from "@/spheres/entryPolicy";
-import type { EditionInfo } from "@/spheres/lib/editionCounterparts";
+import {
+  type EditionInfo,
+  isNoindexPowerEdition,
+} from "@/spheres/lib/editionCounterparts";
 import type { ArticleEntry, BookMeta } from "@/spheres/types";
 
 interface Props {
@@ -20,6 +23,7 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   noindex?: boolean;
+  pagefindIgnore?: boolean;
   headings?: RenderedHeading[];
   showToc?: boolean;
   patchBookTitles?: readonly string[];
@@ -33,10 +37,17 @@ const {
   description,
   canonicalPath,
   noindex = false,
+  pagefindIgnore = false,
   headings = [],
   showToc = true,
   patchBookTitles = [],
 } = Astro.props;
+
+const isOriginalEdition = isNoindexPowerEdition(
+  book,
+  edition?.currentEdition ?? article.edition,
+  article.system,
+);
 ---
 <CoreArticlePage
   article={article}
@@ -45,7 +56,8 @@ const {
   entryPolicy={spheresEntryPolicy}
   description={description}
   canonicalPath={canonicalPath}
-  noindex={noindex}
+  noindex={noindex || isOriginalEdition}
+  pagefindIgnore={pagefindIgnore}
   headings={headings}
   showToc={showToc}
   patchBookTitles={patchBookTitles}

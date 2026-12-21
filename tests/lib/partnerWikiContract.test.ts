@@ -536,4 +536,31 @@ describe("Partner wiki portable contract suite (Gate C5, zero Spheres imports)",
       ),
     ).toBe("https://spheres.wiki/search/?q=size%20change%20%26%20fire");
   });
+
+  it("fails verifyContentRoutes when sitemap-0.xml includes a noindex HTML page", () => {
+    const distDir = makeTempDir("partner-noindex-sitemap-");
+    fs.mkdirSync(path.join(distDir, "ok"), { recursive: true });
+    fs.mkdirSync(path.join(distDir, "old"), { recursive: true });
+    fs.writeFileSync(
+      path.join(distDir, "ok/index.html"),
+      '<!doctype html><html><head><link rel="canonical" href="https://example.test/ok/"></head><body>Ok</body></html>',
+    );
+    fs.writeFileSync(
+      path.join(distDir, "old/index.html"),
+      '<!doctype html><html><head><meta name="robots" content="noindex, follow"></head><body>Old</body></html>',
+    );
+    fs.writeFileSync(
+      path.join(distDir, "sitemap-0.xml"),
+      '<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://example.test/ok/</loc></url><url><loc>https://example.test/old/</loc></url></urlset>',
+    );
+
+    const res = verifyContentRoutes(distDir, [], {
+      routeFor: () => null,
+      requireSitemap: true,
+    });
+    expect(res.passed).toBe(false);
+    expect(res.seoFailures).toEqual([
+      "Sitemap must exclude noindex URLs (1 found, e.g. /old/)",
+    ]);
+  });
 });

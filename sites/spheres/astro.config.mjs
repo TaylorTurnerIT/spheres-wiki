@@ -1,7 +1,9 @@
 // astro.config.mjs
 
 import { EventEmitter } from "node:events";
+import fs from "node:fs";
 import os from "node:os";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
@@ -74,6 +76,35 @@ const SITEMAP_EXCLUDED_PATTERNS = [
   }),
 ];
 
+const NOINDEX_META_RE =
+  /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i;
+const DIST_DIR_PATH = fileURLToPath(new URL("../../dist", import.meta.url));
+const HEAD_PEEK_BYTES = 8192;
+const headPeekBuffer = Buffer.alloc(HEAD_PEEK_BYTES);
+
+function isNoindexBuiltPage(pageUrl) {
+  let pathname;
+  try {
+    pathname = new URL(pageUrl).pathname;
+  } catch {
+    return false;
+  }
+  const relative = decodeURIComponent(pathname.replace(/^\/+/, ""));
+  const htmlPath = relative
+    ? path.join(DIST_DIR_PATH, relative, "index.html")
+    : path.join(DIST_DIR_PATH, "index.html");
+  let fd;
+  try {
+    fd = fs.openSync(htmlPath, "r");
+    const bytesRead = fs.readSync(fd, headPeekBuffer, 0, HEAD_PEEK_BYTES, 0);
+    return NOINDEX_META_RE.test(headPeekBuffer.toString("utf8", 0, bytesRead));
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
+  }
+}
+
 const SYSTEMLESS_ARTICLE_REDIRECTS = Object.fromEntries(
   Object.entries(CANONICAL_ARTICLE_ROUTES)
     .filter(([key]) => !key.includes("/"))
@@ -133,7 +164,8 @@ export default defineConfig({
     }),
     sitemap({
       filter: (page) =>
-        !SITEMAP_EXCLUDED_PATTERNS.some((pattern) => pattern.test(page)),
+        !SITEMAP_EXCLUDED_PATTERNS.some((pattern) => pattern.test(page)) &&
+        !isNoindexBuiltPage(page),
     }),
   ],
   // CONCURRENCY NOTE: parallel page rendering scales with available cores (clamped 6..12)

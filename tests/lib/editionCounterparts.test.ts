@@ -28,6 +28,7 @@ import {
   featPairing,
   getEditionInfo,
   indexPowerEditions,
+  isNoindexPowerEdition,
   isPowerEdition,
   makeEditionInfo,
   POWER_EDITIONS,
@@ -1345,5 +1346,25 @@ describe("arePowerEditionsCompatible and isPowerEdition", () => {
     expect(arePowerEditionsCompatible("ultimate", undefined, "layered")).toBe(
       true,
     );
+  });
+
+  it("marks only Original Power edition pages as noindex", () => {
+    expect(
+      isNoindexPowerEdition({ edition: "original" }, undefined, "power"),
+    ).toBe(true);
+    expect(isNoindexPowerEdition(undefined, "original", "power")).toBe(true);
+    expect(
+      isNoindexPowerEdition({ edition: "ultimate" }, undefined, "power"),
+    ).toBe(false);
+    expect(
+      isNoindexPowerEdition({ edition: "polished" }, undefined, "power"),
+    ).toBe(false);
+    expect(
+      isNoindexPowerEdition({ edition: "original" }, "ultimate", "power"),
+    ).toBe(false);
+    expect(
+      isNoindexPowerEdition({ edition: "original" }, undefined, "might"),
+    ).toBe(false);
+    expect(isNoindexPowerEdition(undefined, undefined, "power")).toBe(false);
   });
 });

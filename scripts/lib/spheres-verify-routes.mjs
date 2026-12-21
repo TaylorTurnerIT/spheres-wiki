@@ -189,6 +189,35 @@ const SPHERES_SEO_ASSERTIONS = [
     ],
   },
   {
+    relPath: "power/alteration-sop/index.html",
+    patterns: [
+      [
+        "noindex, follow on Original sphere page",
+        /<meta name="robots" content="noindex, follow"/,
+      ],
+      ["keeps Pagefind body for in-site Original search", /data-pagefind-body/],
+    ],
+  },
+  {
+    relPath: "power/articles/using-spheres-of-power-sop/index.html",
+    patterns: [
+      [
+        "noindex, follow on Original article page",
+        /<meta name="robots" content="noindex, follow"/,
+      ],
+      ["keeps Pagefind body for in-site Original search", /data-pagefind-body/],
+    ],
+  },
+  {
+    relPath: "power/alteration/index.html",
+    patterns: [
+      [
+        "Ultimate sphere page remains indexable",
+        /^(?![\s\S]*<meta name="robots" content="[^"]*noindex)/,
+      ],
+    ],
+  },
+  {
     relPath: "power/casting-traditions/share/index.html",
     patterns: [
       [
@@ -227,6 +256,8 @@ export function createSpheresRouteCheckConfig() {
     sitemapExclusions: [
       "/casting-traditions/tabs/",
       "/casting-traditions/share/",
+      "/power/alteration-sop/",
+      "/power/articles/using-spheres-of-power-sop/",
       ...canonicalAliasPaths,
       "/404",
     ],

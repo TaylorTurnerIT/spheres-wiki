@@ -19,6 +19,7 @@ import {
   editionCacheKey,
   type EditionInfo,
   getEditionInfo,
+  isNoindexPowerEdition,
   SPHERE_PAIRING,
   supersededByPolishedChecker,
   supersededKeysByPolished,
@@ -162,11 +163,17 @@ export async function getStaticPaths() {
 }
 
 const { system } = Astro.params;
-const { edition } = Astro.props;
+const { edition, sphere, sourceBook } = Astro.props;
+const isOriginalEdition = isNoindexPowerEdition(
+  sourceBook as BookMeta | undefined,
+  edition?.currentEdition ?? sphere.edition,
+  system,
+);
 ---
 <SpherePageShell
   system={system!}
   page={Astro.props}
+  noindex={isOriginalEdition}
   policy={{
     entryPolicy: spheresEntryPolicy,
     resolveTagIds: (entry, sphereId) =>

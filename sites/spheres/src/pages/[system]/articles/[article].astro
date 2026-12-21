@@ -113,6 +113,7 @@ const canonicalAlias = getCanonicalArticleHref(article.system, article.id);
   headings={tocHeadings}
   canonicalPath={canonicalAlias}
   noindex={Boolean(canonicalAlias)}
+  pagefindIgnore={Boolean(canonicalAlias)}
 >
   <Content />
   {magicItems.length > 0 && (
