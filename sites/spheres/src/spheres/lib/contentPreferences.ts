@@ -13,6 +13,7 @@ import {
   readStoredContentScale,
   readStoredShowRecentHistory,
   syncSharedUiCookie,
+  UI_PREF_KEYS,
 } from "@spheres-wiki/core/lib/preferencesUi";
 import {
   SHARED_UI_COOKIE_DOMAIN,
@@ -55,9 +56,9 @@ export const PREF_KEYS = {
   hiddenPublishers: `${PREF_STORAGE_PREFIX}hidden-publishers`,
   showAprilFools: `${PREF_STORAGE_PREFIX}show-april-fools`,
   powerEdition: `${PREF_STORAGE_PREFIX}power-edition`,
-  contentScale: `${PREF_STORAGE_PREFIX}content-scale`,
-  sphereCardView: `${PREF_STORAGE_PREFIX}sphere-card-view`,
-  showRecentHistory: `${PREF_STORAGE_PREFIX}show-recent-history`,
+  contentScale: UI_PREF_KEYS.contentScale,
+  sphereCardView: UI_PREF_KEYS.cardView,
+  showRecentHistory: UI_PREF_KEYS.showRecentHistory,
   showUnverifiedImports: `${PREF_STORAGE_PREFIX}show-unverified-imports`,
 } as const;
 
@@ -91,7 +92,6 @@ const LEGACY_POWER_KEYS = [
 const LEGACY_PATTERN = /^pref:.*-(polished|third-party|april-fools)$/;
 /** Publisher of the Diamond-Polished reworks; hiding it restores Ultimate entries. */
 export const DRS_PUBLISHER_SLUG = "diamond-recreational-studios";
-const LEGACY_DRS_SLUG = DRS_PUBLISHER_SLUG;
 const LEGACY_THIRD_PARTY_SLUGS = [
   "studio-m",
   "lost-spheres-publishing",
@@ -100,14 +100,6 @@ const LEGACY_THIRD_PARTY_SLUGS = [
 
 type ReadableStorage = Pick<Storage, "getItem"> &
   Partial<Pick<Storage, "setItem" | "removeItem" | "length" | "key">>;
-
-interface LegacyPreferenceSummary {
-  hasLegacy: boolean;
-  hideAprilFools: boolean;
-  hideDrs: boolean;
-  hideThirdParty: boolean;
-  powerOriginal: boolean;
-}
 
 const NON_POWER_SYSTEMS = new Set(["might", "guile", "champions", "pf1e"]);
 
@@ -261,93 +253,54 @@ function resolveStorage<T extends object>(storage?: T | null): T | null {
   }
 }
 
-function applyLegacyKind(
-  summary: LegacyPreferenceSummary,
-  kind: (typeof LEGACY_PREF_KINDS)[number],
-  val: string,
-): void {
-  if (val !== "false") return;
-  if (kind === "april-fools") summary.hideAprilFools = true;
-  else if (kind === "polished") summary.hideDrs = true;
-  else summary.hideThirdParty = true;
-}
-
-function readLegacyPreferences(
-  store: ReadableStorage,
-): LegacyPreferenceSummary {
-  const summary: LegacyPreferenceSummary = {
-    hasLegacy: false,
-    hideAprilFools: false,
-    hideDrs: false,
-    hideThirdParty: false,
-    powerOriginal: false,
-  };
-  const orig = store.getItem(LEGACY_POWER_KEYS[0]);
-  const ult = store.getItem(LEGACY_POWER_KEYS[1]);
-  if (orig !== null || ult !== null) summary.hasLegacy = true;
-  if (orig === "true") summary.powerOriginal = true;
-
-  for (const entry of LEGACY_SYSTEM_ENTRIES) {
-    const val = store.getItem(entry.key);
+function scanLegacyFlags(store: ReadableStorage): number {
+  let mask =
+    store.getItem(LEGACY_POWER_KEYS[0]) !== null ||
+    store.getItem(LEGACY_POWER_KEYS[1]) !== null
+      ? 1
+      : 0;
+  for (const { key, kind } of LEGACY_SYSTEM_ENTRIES) {
+    const val = store.getItem(key);
     if (val === null) continue;
-    summary.hasLegacy = true;
-    applyLegacyKind(summary, entry.kind, val);
+    mask |= 1;
+    if (val === "false") {
+      mask |= kind === "april-fools" ? 2 : kind === "polished" ? 4 : 8;
+    }
   }
-  return summary;
-}
-
-function buildLegacyHiddenPublishers(
-  legacy: LegacyPreferenceSummary,
-): string[] {
-  const hidden: string[] = [];
-  if (legacy.hideDrs) hidden.push(LEGACY_DRS_SLUG);
-  if (legacy.hideThirdParty) hidden.push(...LEGACY_THIRD_PARTY_SLUGS);
-  return hidden;
-}
-
-function applyLegacyFields(
-  store: ReadableStorage,
-  prefs: ContentPreferences,
-  legacy: LegacyPreferenceSummary,
-): void {
-  if (store.getItem(PREF_KEYS.hiddenPublishers) === null) {
-    prefs.hiddenPublishers = buildLegacyHiddenPublishers(legacy);
-  }
-  if (
-    store.getItem(PREF_KEYS.showAprilFools) === null &&
-    legacy.hideAprilFools
-  ) {
-    prefs.showAprilFools = false;
-  }
-  if (store.getItem(PREF_KEYS.powerEdition) === null && legacy.powerOriginal) {
-    prefs.powerEdition = "original";
-  }
-}
-
-function persistMigratedPreferences(
-  store: ReadableStorage,
-  prefs: ContentPreferences,
-): void {
-  if (
-    typeof store.setItem !== "function" ||
-    typeof store.removeItem !== "function"
-  ) {
-    return;
-  }
-  const rwStore = store as Pick<Storage, "setItem" | "removeItem"> &
-    Partial<Pick<Storage, "length" | "key">>;
-  savePreferences(prefs, rwStore);
-  removeLegacyPreferenceKeys(rwStore);
+  return mask;
 }
 
 function migrateLegacyPreferences(
   store: ReadableStorage,
   prefs: ContentPreferences,
 ): void {
-  const legacy = readLegacyPreferences(store);
-  if (!legacy.hasLegacy) return;
-  applyLegacyFields(store, prefs, legacy);
-  persistMigratedPreferences(store, prefs);
+  const mask = scanLegacyFlags(store);
+  if (!mask) return;
+
+  if (store.getItem(PREF_KEYS.hiddenPublishers) === null) {
+    prefs.hiddenPublishers = [
+      ...(mask & 4 ? [DRS_PUBLISHER_SLUG] : []),
+      ...(mask & 8 ? LEGACY_THIRD_PARTY_SLUGS : []),
+    ];
+  }
+  if (store.getItem(PREF_KEYS.showAprilFools) === null && mask & 2) {
+    prefs.showAprilFools = false;
+  }
+  if (
+    store.getItem(PREF_KEYS.powerEdition) === null &&
+    store.getItem(LEGACY_POWER_KEYS[0]) === "true"
+  ) {
+    prefs.powerEdition = "original";
+  }
+  if (
+    typeof store.setItem === "function" &&
+    typeof store.removeItem === "function"
+  ) {
+    const rwStore = store as Pick<Storage, "setItem" | "removeItem"> &
+      Partial<Pick<Storage, "length" | "key">>;
+    savePreferences(prefs, rwStore);
+    removeLegacyPreferenceKeys(rwStore);
+  }
 }
 
 function parseHiddenPublishers(raw: string | null): string[] {
@@ -520,6 +473,15 @@ export function readPreferences(
   return readPreferencesFromStore(store, includeUiPrefs, false, true);
 }
 
+function writePrefKey(
+  store: Pick<Storage, "setItem" | "removeItem">,
+  key: string,
+  value: string | null,
+): void {
+  if (value === null) store.removeItem(key);
+  else store.setItem(key, value);
+}
+
 /** Persist non-default preferences and remove keys that match defaults. */
 export function savePreferences(
   prefs: ContentPreferences,
@@ -530,52 +492,45 @@ export function savePreferences(
   if (!store) return;
 
   try {
-    if (prefs.hiddenPublishers.length === 0) {
-      store.removeItem(PREF_KEYS.hiddenPublishers);
-    } else {
-      store.setItem(
-        PREF_KEYS.hiddenPublishers,
-        JSON.stringify(prefs.hiddenPublishers),
-      );
-    }
-
-    if (prefs.showAprilFools) {
-      store.removeItem(PREF_KEYS.showAprilFools);
-    } else {
-      store.setItem(PREF_KEYS.showAprilFools, "false");
-    }
-
-    if (prefs.powerEdition === DEFAULT_POWER_EDITION) {
-      store.removeItem(PREF_KEYS.powerEdition);
-    } else {
-      store.setItem(PREF_KEYS.powerEdition, prefs.powerEdition);
-    }
-
     const scale = normalizeContentScale(prefs.contentScale);
-    if (scale === DEFAULT_CONTENT_SCALE) {
-      store.removeItem(PREF_KEYS.contentScale);
-    } else {
-      store.setItem(PREF_KEYS.contentScale, String(scale));
-    }
-
     const sphereCardView = normalizeSphereCardView(prefs.sphereCardView);
-    if (sphereCardView === DEFAULT_SPHERE_CARD_VIEW) {
-      store.removeItem(PREF_KEYS.sphereCardView);
-    } else {
-      store.setItem(PREF_KEYS.sphereCardView, sphereCardView);
-    }
-
-    if (prefs.showRecentHistory) {
-      store.removeItem(PREF_KEYS.showRecentHistory);
-    } else {
-      store.setItem(PREF_KEYS.showRecentHistory, "false");
-    }
-
-    if (prefs.showUnverifiedImports) {
-      store.setItem(PREF_KEYS.showUnverifiedImports, "true");
-    } else {
-      store.removeItem(PREF_KEYS.showUnverifiedImports);
-    }
+    writePrefKey(
+      store,
+      PREF_KEYS.hiddenPublishers,
+      prefs.hiddenPublishers.length
+        ? JSON.stringify(prefs.hiddenPublishers)
+        : null,
+    );
+    writePrefKey(
+      store,
+      PREF_KEYS.showAprilFools,
+      prefs.showAprilFools ? null : "false",
+    );
+    writePrefKey(
+      store,
+      PREF_KEYS.powerEdition,
+      prefs.powerEdition === DEFAULT_POWER_EDITION ? null : prefs.powerEdition,
+    );
+    writePrefKey(
+      store,
+      PREF_KEYS.contentScale,
+      scale === DEFAULT_CONTENT_SCALE ? null : String(scale),
+    );
+    writePrefKey(
+      store,
+      PREF_KEYS.sphereCardView,
+      sphereCardView === DEFAULT_SPHERE_CARD_VIEW ? null : sphereCardView,
+    );
+    writePrefKey(
+      store,
+      PREF_KEYS.showRecentHistory,
+      prefs.showRecentHistory ? null : "false",
+    );
+    writePrefKey(
+      store,
+      PREF_KEYS.showUnverifiedImports,
+      prefs.showUnverifiedImports ? "true" : null,
+    );
 
     if (storage === undefined) {
       syncSharedUiCookie(
