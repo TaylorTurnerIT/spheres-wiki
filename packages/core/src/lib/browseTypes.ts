@@ -125,6 +125,11 @@ export type SingleFlightHandle<T> = ReturnType<
   typeof createSingleFlightLoader<T>
 >;
 
+export interface BrowseTailRendererApi {
+  mountTailRows(ctx: BrowseContext, table: HTMLElement, rows: TailRow[]): void;
+  tailRowSearchText(ctx: BrowseContext, row: TailRow): string;
+}
+
 export interface BrowseContext {
   els: BrowseEls;
   noun: string;
@@ -140,6 +145,7 @@ export interface BrowseContext {
   searchCache: WeakMap<HTMLElement, string>;
   tailSearchCache: WeakMap<TailRow, string>;
   unmountedTail: TailRow[];
+  tailRenderer: BrowseTailRendererApi | null;
   tailLabels: Record<string, string>;
   tailTooltips: Record<string, TailTooltip>;
   instances: Map<string, Selectable>;

@@ -4,11 +4,13 @@ import {
   fetchSameOriginText,
   isSafeHref,
   isSameOriginUrl,
-  renderPagefindExcerpt,
   sanitizeHref,
-  sanitizeHtmlFragment,
-  sanitizePagefindExcerptHtml,
 } from "@spheres-wiki/core/lib/safeDom";
+import {
+  renderPagefindExcerpt,
+  sanitizePagefindExcerptHtml,
+} from "@spheres-wiki/core/lib/safeExcerpt";
+import { sanitizeHtmlFragment } from "@spheres-wiki/core/lib/safeHtml";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 afterEach(() => {

@@ -164,6 +164,14 @@ export default defineConfig({
                 name: "core-runtime",
                 test: /packages\/core\/src\/(?:lib\/pageLifecycle|contracts\/entryPolicy)\.ts$/,
               },
+              {
+                name: "client-utils",
+                test: /packages\/core\/src\/lib\/(?:safeDom|urlSync|asyncState|url)\.ts$/,
+              },
+              {
+                name: "browse-catalog-utils",
+                test: /packages\/core\/src\/lib\/(?:searchShortcuts|anchorScroll)\.ts$/,
+              },
             ],
           },
         },

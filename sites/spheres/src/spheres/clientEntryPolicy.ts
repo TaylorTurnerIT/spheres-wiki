@@ -23,9 +23,20 @@ function invalidatePreferencesCache(): void {
   cachedPreferences = null;
 }
 
+function getBrowserStorage(): Storage | undefined {
+  try {
+    return typeof window !== "undefined" ? window.localStorage : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function getCachedPreferences(): ContentPreferences {
   if (cachedPreferences === null) {
-    cachedPreferences = readPreferences(undefined, CONTENT_ONLY_PREF_OPTIONS);
+    cachedPreferences = readPreferences(
+      getBrowserStorage(),
+      CONTENT_ONLY_PREF_OPTIONS,
+    );
   }
   return cachedPreferences;
 }
@@ -40,6 +51,11 @@ function bindCacheInvalidationListeners(): void {
       "spheres:preferences-applied",
       invalidatePreferencesCache,
     );
+    document.addEventListener(
+      "spheres:unverified-imports-changed",
+      invalidatePreferencesCache,
+    );
+    document.addEventListener("astro:before-swap", invalidatePreferencesCache);
     document.addEventListener("astro:page-load", invalidatePreferencesCache);
   }
   if (typeof window !== "undefined") {

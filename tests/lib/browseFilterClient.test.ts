@@ -1313,9 +1313,10 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
 
     // Clicking the error status retries cleanly.
     status.click();
-    await flush();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(status.dataset.state).toBe("done");
+    await vi.waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(status.dataset.state).toBe("done");
+    });
   });
 
   it("shows live visible counts and resets sort back to asc on resetFilters", async () => {

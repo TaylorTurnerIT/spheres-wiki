@@ -4,9 +4,9 @@
 // and CSS with zero layout shift.
 
 import { ownGet } from "./asyncState";
-import { escapeHtml } from "./html";
-import { sanitizeHref, sanitizePagefindExcerptHtml } from "./safeDom";
-import { slugifyManifestTitle } from "./searchManifestDecoder";
+import { escapeHtml, slugifyManifestTitle } from "./html";
+import { sanitizeHref } from "./safeDom";
+import { sanitizePagefindExcerptHtml } from "./safeExcerpt";
 
 export interface SearchCardSystemMeta {
   readonly key: string;

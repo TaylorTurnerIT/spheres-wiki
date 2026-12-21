@@ -47,16 +47,14 @@ import {
   setDescStatus,
   type TailLoadCallbacks,
 } from "./browseLoaders";
-import { applySort, changeSort, syncSortHeaders } from "./browseSort";
 import {
   findLetterGroup,
   getCachedRowData,
-  mountTailRows,
   resolveSafeHref,
   rowHref,
   rowSearchText,
-  tailRowSearchText,
-} from "./browseTailRenderer";
+} from "./browseRowDom";
+import { applySort, changeSort, syncSortHeaders } from "./browseSort";
 import {
   type BrowseContext,
   type BrowseEls,
@@ -301,7 +299,7 @@ function evalTailRow(
     name,
     state,
     descText,
-    () => tailRowSearchText(ctx, row),
+    () => ctx.tailRenderer?.tailRowSearchText(ctx, row) ?? row.q ?? "",
     () => resolveSafeHref(row.u) ?? "",
   );
   return { allowed: true, matches };
@@ -313,7 +311,7 @@ function materializeMatchingTail(
   policy: ClientEntryPolicy,
   visCache: Map<string, boolean>,
 ): { mountedCount: number; unmountedEligible: number; unmountedTotal: number } {
-  if (ctx.unmountedTail.length === 0) {
+  if (ctx.unmountedTail.length === 0 || !ctx.tailRenderer) {
     return { mountedCount: 0, unmountedEligible: 0, unmountedTotal: 0 };
   }
   const toMount: TailRow[] = [];
@@ -332,7 +330,7 @@ function materializeMatchingTail(
   ctx.unmountedTail = remaining;
   const table =
     toMount.length > 0 ? ctx.els.table.querySelector("table") : null;
-  if (table) mountTailRows(ctx, table, toMount);
+  if (table) ctx.tailRenderer.mountTailRows(ctx, table, toMount);
   return {
     mountedCount: toMount.length,
     unmountedEligible,
@@ -522,7 +520,10 @@ function tailCallbacks(ctx: BrowseContext): TailLoadCallbacks {
   };
 }
 
-function apply(ctx: BrowseContext, options: { forceSort?: boolean } = {}): void {
+function apply(
+  ctx: BrowseContext,
+  options: { forceSort?: boolean } = {},
+): void {
   if (ctx.destroyed) return;
   const state = currentState(ctx.els);
   if (isTailPending(ctx) && hasActiveBrowseFilters(state)) {
@@ -758,10 +759,14 @@ function resetFilters(ctx: BrowseContext): void {
   apply(ctx);
 }
 
-function scrollToLetter(ctx: BrowseContext, letter: string): HTMLElement | null {
-  const row = findLetterGroup(ctx.els.table, letter)?.querySelector<HTMLElement>(
-    ".browse-row:not([hidden])",
-  );
+function scrollToLetter(
+  ctx: BrowseContext,
+  letter: string,
+): HTMLElement | null {
+  const row = findLetterGroup(
+    ctx.els.table,
+    letter,
+  )?.querySelector<HTMLElement>(".browse-row:not([hidden])");
   if (!row) return null;
   scrollToAnchor(row);
   return row;
@@ -906,6 +911,7 @@ function createBrowseContext(els: BrowseEls): BrowseContext {
     searchCache: new WeakMap(),
     tailSearchCache: new WeakMap(),
     unmountedTail: [],
+    tailRenderer: null,
     tailLabels: Object.create(null),
     tailTooltips: Object.create(null),
     instances: new Map(),

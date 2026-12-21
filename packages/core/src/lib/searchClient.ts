@@ -21,11 +21,10 @@ import {
   setCollapsibleCardOpen,
 } from "./entryCardClient";
 import { escapeHtml } from "./html";
-import {
-  loadPagefind,
-  type PagefindFilterValue,
-  type PagefindResultHandle,
-  type SearchResult,
+import type {
+  PagefindFilterValue,
+  PagefindResultHandle,
+  SearchResult,
 } from "./pagefindClient";
 import { sanitizeHref } from "./safeDom";
 import {
@@ -59,10 +58,17 @@ import { syncQueryAndHash } from "./urlSync";
 
 type TomSelectModule = typeof import("./tomSelectInit");
 let tomSelectModulePromise: Promise<TomSelectModule> | null = null;
+type PagefindModule = typeof import("./pagefindClient");
+let pagefindModulePromise: Promise<PagefindModule> | null = null;
 
 function loadTomSelectModule(): Promise<TomSelectModule> {
   tomSelectModulePromise ??= import("./tomSelectInit");
   return tomSelectModulePromise;
+}
+
+function loadPagefindModule(): Promise<PagefindModule> {
+  pagefindModulePromise ??= import("./pagefindClient");
+  return pagefindModulePromise;
 }
 
 const PAGE_SIZE = 40;
@@ -898,6 +904,7 @@ async function search(query: string | null, signal: AbortSignal) {
 
   const filters = nativeFilters();
   try {
+    const { loadPagefind } = await loadPagefindModule();
     const pagefind = await loadPagefind();
     if (!isCurrentSearch(requestSerial, signal)) return;
     const result = await pagefind.search(query, { filters });
@@ -987,6 +994,71 @@ function handleResultsClick(e: MouseEvent): void {
   }
 }
 
+function restoreInitialSearchParams(
+  facetOptions: Record<FacetKey, FacetOption[]>,
+): { q: string; effectiveInitialQuery: string | null } {
+  const validValues = {
+    system: new Set(facetOptions.system.map((o) => o.value)),
+    type: new Set(facetOptions.type.map((o) => o.value)),
+    sphere: new Set(facetOptions.sphere.map((o) => o.value)),
+    tag: new Set(facetOptions.tag.map((o) => o.value)),
+  };
+  const { q, system, type, sphere, tag, sort } = parseSearchParams(
+    window.location.search,
+  );
+  let hadInvalidParam = false;
+  const restoreFilter = (key: FacetKey, val: string): string | null => {
+    if (!val) return null;
+    if (validValues[key].size > 0 && !validValues[key].has(val)) {
+      hadInvalidParam = true;
+      return null;
+    }
+    return val;
+  };
+  activeSystem = restoreFilter("system", system);
+  activeType = restoreFilter("type", type);
+  activeSphere = restoreFilter("sphere", sphere);
+  activeTag = restoreFilter("tag", tag);
+  activeSort = sort;
+
+  const effectiveInitialQuery = toEffectiveQuery(q);
+  if (q && !effectiveInitialQuery) {
+    hadInvalidParam = true;
+  }
+  if (hadInvalidParam) {
+    pushParams(effectiveInitialQuery ?? "");
+  }
+  return { q, effectiveInitialQuery };
+}
+
+function scheduleDeferredInitialBrowse(
+  input: HTMLInputElement,
+  signal: AbortSignal,
+): () => void {
+  // Defer the browse-all render past the load window: the six
+  // server-rendered cards hold the page stable, and rendering the full
+  // list during load dominated TBT (measured 549ms vs 300 budget).
+  const initialSerial = serialRunner.next();
+  const initialBrowse = () => {
+    if (
+      signal.aborted ||
+      !serialRunner.isLatest(initialSerial) ||
+      toEffectiveQuery(input.value) !== null
+    ) {
+      return;
+    }
+    void search(null, signal);
+  };
+  if ("requestIdleCallback" in window) {
+    const handle = window.requestIdleCallback(initialBrowse, {
+      timeout: 2000,
+    });
+    return () => window.cancelIdleCallback(handle);
+  }
+  const handle = setTimeout(initialBrowse, 200);
+  return () => clearTimeout(handle);
+}
+
 document.addEventListener("astro:page-load", () => {
   cleanupSearchPage();
   const input = document.getElementById("sp-input") as HTMLInputElement;
@@ -1048,32 +1120,7 @@ document.addEventListener("astro:page-load", () => {
   tagTemplatesLoaded = false;
 
   const facetOptions = buildFacetOptions(staticSpheres, staticTags);
-  const validValues = {
-    system: new Set(facetOptions.system.map((o) => o.value)),
-    type: new Set(facetOptions.type.map((o) => o.value)),
-    sphere: new Set(facetOptions.sphere.map((o) => o.value)),
-    tag: new Set(facetOptions.tag.map((o) => o.value)),
-  };
-
-  // Restore from URL params, rejecting unknown filter keys so TomSelect and
-  // query state never diverge.
-  const { q, system, type, sphere, tag, sort } = parseSearchParams(
-    window.location.search,
-  );
-  let hadInvalidParam = false;
-  const restoreFilter = (key: FacetKey, val: string): string | null => {
-    if (!val) return null;
-    if (validValues[key].size > 0 && !validValues[key].has(val)) {
-      hadInvalidParam = true;
-      return null;
-    }
-    return val;
-  };
-  activeSystem = restoreFilter("system", system);
-  activeType = restoreFilter("type", type);
-  activeSphere = restoreFilter("sphere", sphere);
-  activeTag = restoreFilter("tag", tag);
-  activeSort = sort;
+  const { q, effectiveInitialQuery } = restoreInitialSearchParams(facetOptions);
   bindLazyTomSelects(
     facetOptions,
     Boolean(activeSystem || activeType || activeSphere || activeTag),
@@ -1081,14 +1128,6 @@ document.addEventListener("astro:page-load", () => {
   );
   bindSortControl(input, signal);
   bindClearControl(input, signal);
-
-  const effectiveInitialQuery = toEffectiveQuery(q);
-  if (q && !effectiveInitialQuery) {
-    hadInvalidParam = true;
-  }
-  if (hadInvalidParam) {
-    pushParams(effectiveInitialQuery ?? "");
-  }
 
   const unsubscribePrefs = getClientEntryPolicy().onPreferencesApplied(() => {
     if (signal.aborted) return;
@@ -1103,29 +1142,7 @@ document.addEventListener("astro:page-load", () => {
   } else {
     if (q) input.value = "";
     syncActiveFilterBar();
-    // Defer the browse-all render past the load window: the six
-    // server-rendered cards hold the page stable, and rendering the full
-    // list during load dominated TBT (measured 549ms vs 300 budget).
-    const initialSerial = serialRunner.next();
-    const initialBrowse = () => {
-      if (
-        signal.aborted ||
-        !serialRunner.isLatest(initialSerial) ||
-        toEffectiveQuery(input.value) !== null
-      ) {
-        return;
-      }
-      void search(null, signal);
-    };
-    if ("requestIdleCallback" in window) {
-      const handle = window.requestIdleCallback(initialBrowse, {
-        timeout: 2000,
-      });
-      cancelInitialBrowse = () => window.cancelIdleCallback(handle);
-    } else {
-      const handle = setTimeout(initialBrowse, 200);
-      cancelInitialBrowse = () => clearTimeout(handle);
-    }
+    cancelInitialBrowse = scheduleDeferredInitialBrowse(input, signal);
   }
 
   input.addEventListener(

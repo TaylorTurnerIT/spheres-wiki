@@ -169,14 +169,14 @@ const quickManifestLoader = createSingleFlightLoader<LoadedQuickManifest>(
     const warmedPromise = consumeWindowManifestPromise();
     const payload: unknown = warmedPromise
       ? await warmedPromise
-      : await fetch(`${import.meta.env.BASE_URL}search/quick-manifest.json`).then(
-          (res) => {
-            if (!res.ok) {
-              throw new Error(`Search manifest request failed: ${res.status}`);
-            }
-            return res.json();
-          },
-        );
+      : await fetch(
+          `${import.meta.env.BASE_URL}search/quick-manifest.json`,
+        ).then((res) => {
+          if (!res.ok) {
+            throw new Error(`Search manifest request failed: ${res.status}`);
+          }
+          return res.json();
+        });
     return parseQuickManifestPayload(payload);
   },
 );

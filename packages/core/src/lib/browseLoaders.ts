@@ -14,20 +14,24 @@ import {
   hasActiveBrowseFilters,
   isDefaultSort,
 } from "./browseFilter";
-import {
-  ingestTailDictionaries,
-  mountTailRows,
-  normalizeTailRow,
-} from "./browseTailRenderer";
 import type {
   BrowseContext,
   BrowseTailPayload,
+  BrowseTailRendererApi,
   TailRow,
 } from "./browseTypes";
 import { fetchSameOriginText } from "./safeDom";
 
 const UNFILTERED_MOUNT_CHUNK = 300;
 const yieldToMain = () => new Promise<void>((r) => setTimeout(r, 0));
+
+let tailRendererPromise: Promise<typeof import("./browseTailRenderer")> | null =
+  null;
+
+function loadTailRenderer(): Promise<typeof import("./browseTailRenderer")> {
+  tailRendererPromise ??= import("./browseTailRenderer");
+  return tailRendererPromise;
+}
 
 export function isTailLoaded(ctx: BrowseContext): boolean {
   return (
@@ -164,6 +168,7 @@ async function mountUnfilteredTailInChunks(
   ctx: BrowseContext,
   table: HTMLElement,
   callbacks: TailLoadCallbacks,
+  renderer: BrowseTailRendererApi,
 ): Promise<void> {
   const keptUnmounted: TailRow[] = [];
   const policy = getClientEntryPolicy();
@@ -184,7 +189,7 @@ async function mountUnfilteredTailInChunks(
       callbacks.isEntryAllowed,
     );
     offset = end;
-    mountTailRows(ctx, table, toMount);
+    renderer.mountTailRows(ctx, table, toMount);
     if (offset < all.length) await yieldToMain();
   }
   if (ctx.destroyed) return;
@@ -223,18 +228,22 @@ export async function runTailLoad(
   const table = ctx.els.table.querySelector("table");
   if (!table || ctx.destroyed) return;
 
-  const { labels, dicts } = ingestTailDictionaries(ctx, data);
+  const tailRenderer = await loadTailRenderer();
+  if (ctx.destroyed) return;
+
+  ctx.tailRenderer = tailRenderer;
+  const { labels, dicts } = tailRenderer.ingestTailDictionaries(ctx, data);
   ctx.tailLabels = labels;
   ctx.tailTooltips = copyRecordNullProto(data.tooltips);
   ctx.unmountedTail = data.tail.map((raw) =>
-    normalizeTailRow(raw, dicts, ctx.systems),
+    tailRenderer.normalizeTailRow(raw, dicts, ctx.systems),
   );
 
   if (
     !hasActiveBrowseFilters(callbacks.getState()) &&
     ctx.unmountedTail.length > UNFILTERED_MOUNT_CHUNK
   ) {
-    await mountUnfilteredTailInChunks(ctx, table, callbacks);
+    await mountUnfilteredTailInChunks(ctx, table, callbacks, tailRenderer);
     if (ctx.destroyed) return;
   }
 

@@ -17,7 +17,7 @@ import {
   nextSortState,
   parseNumericSortValue,
 } from "./browseFilter";
-import { ensureLetterGroup } from "./browseTailRenderer";
+import { ensureLetterGroup } from "./browseRowDom";
 import type { BrowseContext } from "./browseTypes";
 
 function ds(row: HTMLElement, key: string): string {

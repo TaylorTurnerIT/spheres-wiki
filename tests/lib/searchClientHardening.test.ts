@@ -18,6 +18,9 @@ let idle: IdleRequestCallback;
 let intersect: IntersectionObserverCallback;
 const nativeSearch = vi.fn();
 const flush = async () => {
+  for (let i = 0; i < 4; i++) {
+    await new Promise<void>((resolve) => setImmediate(resolve));
+  }
   for (let i = 0; i < 24; i++) await Promise.resolve();
 };
 
@@ -38,6 +41,8 @@ async function loadFreshSearchClient(): Promise<void> {
   );
   initFreshPolicy();
   registerFreshConfig(SPHERES_SEARCH_CLIENT_CONFIG);
+  await import("@spheres-wiki/core/lib/safeHtml");
+  await import("@spheres-wiki/core/lib/searchManifestDecoder");
   await import("@spheres-wiki/core/lib/searchClient");
 }
 
@@ -63,7 +68,9 @@ function mountSearchDom(summaryShards = 1): void {
 beforeEach(() => {
   initSpheresClientEntryPolicy();
   registerSearchClientConfig(SPHERES_SEARCH_CLIENT_CONFIG);
-  vi.useFakeTimers();
+  vi.useFakeTimers({
+    toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
+  });
   vi.spyOn(document, "addEventListener").mockImplementation(
     (type, listener, options) => {
       addedDocListeners.push({ type, listener, options });

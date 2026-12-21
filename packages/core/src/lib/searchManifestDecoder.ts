@@ -1,6 +1,10 @@
 // Client-safe decoder for the compact /search/data.json payload.
 // Kept separate from `searchManifest.ts` so client scripts never pull build-time code.
 
+import { slugifyManifestTitle } from "./html";
+
+export { slugifyManifestTitle };
+
 export const SEARCH_SUMMARY_SHARD_SIZE = 1000;
 
 export interface CompactSearchManifestEntry {
@@ -39,16 +43,6 @@ export interface CompactSearchManifest {
     readonly title: readonly string[];
     readonly slug: readonly (string | number)[];
   };
-}
-
-/** Canonical slug derived from an entry title for URL elision. */
-export function slugifyManifestTitle(title: string): string {
-  return title
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }
 
 function hasCompactDicts(p: Record<string, unknown>): boolean {

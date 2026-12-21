@@ -7,10 +7,9 @@ import {
   type SearchClientConfig,
 } from "../contracts/searchRegistry";
 import { hasOwnKey, ownGet } from "./asyncState";
-import { escapeHtml } from "./html";
+import { escapeHtml, slugifyManifestTitle } from "./html";
 import { formatRecentKindLabel, type RecentPageItem } from "./recentPages";
 import { sanitizeHref } from "./safeDom";
-import { slugifyManifestTitle } from "./searchManifestDecoder";
 import { url } from "./url";
 
 export interface HeaderSearchItem {

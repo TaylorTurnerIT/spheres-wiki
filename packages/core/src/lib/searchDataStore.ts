@@ -6,19 +6,11 @@
  */
 
 import { createSingleFlightLoader } from "./asyncState";
-import {
-  fetchSameOriginText,
-  isSameOriginUrl,
-  sanitizeHtmlFragment,
-} from "./safeDom";
-import {
-  type CompactSearchManifestEntry,
-  decodeCompactSearchManifestChunked,
-  isCompactSearchManifest,
-  SEARCH_SUMMARY_SHARD_SIZE,
-} from "./searchManifestDecoder";
+import { fetchSameOriginText, isSameOriginUrl } from "./safeDom";
+import type { CompactSearchManifestEntry } from "./searchManifestDecoder";
 import type { IndexedSearchResult } from "./searchQueryState";
 
+const SEARCH_SUMMARY_SHARD_SIZE = 1000;
 const MANIFEST_CHUNK_SIZE = 2000;
 const MAX_EXPANDED_BODY_CACHE = 40;
 
@@ -61,6 +53,23 @@ async function normalizeManifestEntries(
   return out;
 }
 
+let manifestDecoderPromise: Promise<
+  typeof import("./searchManifestDecoder")
+> | null = null;
+let safeHtmlPromise: Promise<typeof import("./safeHtml")> | null = null;
+
+function loadManifestDecoder(): Promise<
+  typeof import("./searchManifestDecoder")
+> {
+  manifestDecoderPromise ??= import("./searchManifestDecoder");
+  return manifestDecoderPromise;
+}
+
+function loadSafeHtml(): Promise<typeof import("./safeHtml")> {
+  safeHtmlPromise ??= import("./safeHtml");
+  return safeHtmlPromise;
+}
+
 const manifestLoader = createSingleFlightLoader<IndexedSearchResult[]>(
   async () => {
     const res = await fetch(`${import.meta.env.BASE_URL}search/data.json`);
@@ -71,12 +80,22 @@ const manifestLoader = createSingleFlightLoader<IndexedSearchResult[]>(
     if (Array.isArray(payload)) {
       return normalizeManifestEntries(payload as CompactSearchManifestEntry[]);
     }
-    if (isCompactSearchManifest(payload)) {
-      const decoded = await decodeCompactSearchManifestChunked(payload, {
-        chunkSize: MANIFEST_CHUNK_SIZE,
-        yieldFn: yieldToMain,
-      });
-      return normalizeManifestEntries(decoded);
+    if (
+      payload &&
+      typeof payload === "object" &&
+      (payload as { v?: unknown }).v === 2
+    ) {
+      const decoder = await loadManifestDecoder();
+      if (decoder.isCompactSearchManifest(payload)) {
+        const decoded = await decoder.decodeCompactSearchManifestChunked(
+          payload,
+          {
+            chunkSize: MANIFEST_CHUNK_SIZE,
+            yieldFn: yieldToMain,
+          },
+        );
+        return normalizeManifestEntries(decoded);
+      }
     }
     throw new Error("Invalid search manifest payload");
   },
@@ -215,7 +234,12 @@ const expandedBodyCache = new LruAsyncCache<DocumentFragment>(
   MAX_EXPANDED_BODY_CACHE,
 );
 
-function extractSanitizedEntryBody(doc: Document): DocumentFragment {
+function extractSanitizedEntryBody(
+  doc: Document,
+  sanitizeHtmlFragment: (
+    input: Element | DocumentFragment | string,
+  ) => DocumentFragment,
+): DocumentFragment {
   const output = document.createDocumentFragment();
   const main = doc.querySelector(".content-main");
   if (main) {
@@ -268,8 +292,9 @@ export async function loadExpandedCardBody(
   if (!promise) {
     const created = (async () => {
       const html = await fetchSameOriginText(href);
+      const { sanitizeHtmlFragment } = await loadSafeHtml();
       const doc = new DOMParser().parseFromString(html, "text/html");
-      return extractSanitizedEntryBody(doc);
+      return extractSanitizedEntryBody(doc, sanitizeHtmlFragment);
     })();
     promise = created;
     expandedBodyCache.set(href, created);
