@@ -10,7 +10,12 @@ import {
   getCanonicalMagicItemCategory,
   getMagicItemCategoryTagId,
 } from "@/spheres/lib/magicItemCategories";
-import type { AnyEntry, BookMeta, TagEntry } from "@/spheres/types";
+import type {
+  AnyEntry,
+  BookMeta,
+  DrawbackEntry,
+  TagEntry,
+} from "@/spheres/types";
 import { SPHERES_PLUGIN_REGISTRY } from "@/spheres/wikiPlugins";
 
 export { hasEntryPrerequisites, sortTagsByPriority };
@@ -32,13 +37,19 @@ function hasDualSphereField(entry: AnyEntry): boolean {
   );
 }
 
+const WILDCARD_SPHERE_IDS = new Set(["any", "universal"]);
+
+function isConcreteSphereId(id: string | undefined): id is string {
+  return Boolean(id && !WILDCARD_SPHERE_IDS.has(id));
+}
+
 function getPrimarySphereTag(
   entry: AnyEntry & { sphere?: string; canonicalSphere?: string },
   isDualSphere: boolean,
   userTags: string[],
   options?: SphereTagOptions,
 ): string | undefined {
-  if (!entry.sphere) return undefined;
+  if (!isConcreteSphereId(entry.sphere)) return undefined;
   const showHidden = !!(options?.showHidden || options?.includeSphere);
   const isMultiSphere =
     isDualSphere || userTags.some((id) => id.endsWith("-sphere"));
@@ -50,10 +61,34 @@ function getDualSphereIdentityTag(
   entry: AnyEntry & { dualSphere?: string; canonicalDualSphere?: string },
   isDualSphere: boolean,
 ): string | undefined {
-  if (!isDualSphere || !entry.dualSphere || entry.dualSphere === "any") {
+  if (!isDualSphere || !isConcreteSphereId(entry.dualSphere)) {
     return undefined;
   }
   return `${canonicalSphereId(entry.dualSphere, entry.canonicalDualSphere)}-sphere`;
+}
+
+function getDrawbackSphereIdentityTags(
+  entry: DrawbackEntry,
+  options?: SphereTagOptions,
+): string[] {
+  const showHidden = !!(options?.showHidden || options?.includeSphere);
+  if (!showHidden) return [];
+  const tags: string[] = [];
+  if (isConcreteSphereId(entry.sphere)) {
+    tags.push(
+      `${canonicalSphereId(entry.sphere, entry.canonicalSphere)}-sphere`,
+    );
+  }
+  if (Array.isArray(entry.spheres)) {
+    for (let i = 0; i < entry.spheres.length; i += 1) {
+      const raw = entry.spheres[i];
+      if (!isConcreteSphereId(raw)) continue;
+      tags.push(
+        `${canonicalSphereId(raw, entry.canonicalSpheres?.[i])}-sphere`,
+      );
+    }
+  }
+  return tags;
 }
 
 function getSphereIdentityTags(
@@ -62,6 +97,9 @@ function getSphereIdentityTags(
   userTags: string[],
   options?: SphereTagOptions,
 ): string[] {
+  if (entry.type === "drawback") {
+    return getDrawbackSphereIdentityTags(entry, options);
+  }
   if (entry.type !== "talent" && entry.type !== "feat") return [];
   const tags: string[] = [];
   const primary = getPrimarySphereTag(entry, isDualSphere, userTags, options);

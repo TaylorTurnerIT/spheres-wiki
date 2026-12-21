@@ -54,6 +54,8 @@ export function buildTagBrowseRows(maps: TagBrowseMaps): BrowseRow[] {
     groupEntries: maps.sphereMap.values(),
     kinds: SPHERES_ENTRY_KINDS,
     getEntryTags: (entry) =>
-      buildOrderedTagIds(entry, maps.bookMetaMap, maps.tagMap),
+      buildOrderedTagIds(entry, maps.bookMetaMap, maps.tagMap, {
+        includeSphere: true,
+      }),
   });
 }

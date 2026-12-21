@@ -492,4 +492,40 @@ describe("tagDetail browse builder", () => {
     expect(details.get("missing-sphere-tag")?.sphereLink).toBeUndefined();
     expect(details.get("combat")?.sphereLink).toBeUndefined();
   });
+
+  it("includes sphere-specific drawbacks on sphere identity tag detail pages and links to the sphere", () => {
+    const maps = makeFixtureMaps();
+    maps.tagMap.set("destruction-sphere", {
+      type: "tag",
+      id: "destruction-sphere",
+      label: "Destruction",
+      priority: -7,
+      description: "Associated with the Destruction sphere.",
+      sourceBook: "__built-in__",
+      system: "power",
+      sphere: "destruction",
+    });
+    maps.drawbackMap.set("power:energy-focus", {
+      type: "drawback",
+      id: "energy-focus",
+      system: "power",
+      name: "Energy Focus",
+      sourceBook: "usop",
+      tags: [],
+      drawbackKind: "sphere",
+      drawbackValue: 1,
+      sphere: "destruction",
+    });
+
+    const details = buildTagDetailsFromMaps(maps, new Map());
+    const destructionTag = details.get("destruction-sphere");
+    expect(destructionTag?.sphereLink).toEqual({
+      name: "Destruction",
+      href: "/power/destruction/",
+    });
+    expect(destructionTag?.rows.map((r) => r.id)).toEqual([
+      "energy-focus",
+      "flame-blast",
+    ]);
+  });
 });

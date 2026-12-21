@@ -1290,4 +1290,30 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     expect(base).toContain("spheres-collage-shuffle");
     expect(systemIndex).toContain('name="spheres-collage-shuffle"');
   });
+
+  it("shows sphere identity tags on sphere-associated detail pages while omitting them on sphere index pages", () => {
+    const talentDetail = readSrc(
+      "sites/spheres/src/pages/[system]/[sphere]/[talent].astro",
+    );
+    const featDetail = readSrc(
+      "sites/spheres/src/pages/[system]/feats/[category]/[feat].astro",
+    );
+    const drawbackDetail = readSrc(
+      "sites/spheres/src/pages/power/casting-traditions/drawbacks/[drawback].astro",
+    );
+    const sphereIndex = readSrc(
+      "sites/spheres/src/pages/[system]/[sphere]/index.astro",
+    );
+    const spherePageLib = readSrc(
+      "sites/spheres/src/spheres/lib/spherePage.ts",
+    );
+
+    expect(talentDetail).toContain("includeSphere: true");
+    expect(featDetail).toContain("includeSphere: true");
+    expect(drawbackDetail).toContain("includeSphere: true");
+    expect(sphereIndex).not.toContain("includeSphere: true");
+    expect(sphereIndex).not.toContain("showHidden: true");
+    expect(spherePageLib).not.toContain("includeSphere: true");
+    expect(spherePageLib).not.toContain("showHidden: true");
+  });
 });
