@@ -804,13 +804,52 @@ export function initializeArchetypeSwapper(
   return state;
 }
 
+function applyMountFocus(
+  adapter: SwapperSelectAdapter,
+  mountOpts: MountArchetypeSwapperOptions,
+): void {
+  if (mountOpts.focus) adapter.focus?.();
+  if (mountOpts.open) adapter.open?.();
+}
+
+async function hydrateLazyFeatures(
+  activeCtx: ActiveSwapperContext,
+  featuresPromise: Promise<RenderedSwapFeature[]>,
+): Promise<void> {
+  try {
+    const loaded = await featuresPromise;
+    if (activeCtx.controller.signal.aborted) return;
+    activeCtx.features = loaded;
+    activeCtx.featuresReady = true;
+    const activeIds =
+      activeCtx.pendingSelectedIds ?? activeCtx.adapter.getSelected();
+    activeCtx.pendingSelectedIds = null;
+    if (activeIds.length > 0) {
+      applySelection(activeCtx, activeIds);
+    } else {
+      activeCtx.adapter.syncCompatibility(
+        [],
+        activeCtx.features,
+        activeCtx.baseNames,
+      );
+    }
+  } catch {
+    if (activeCtx.controller.signal.aborted) return;
+    showWarning(
+      activeCtx.doc,
+      activeCtx.banner,
+      "Unable to load archetype feature data. Reload the page to retry.",
+      "Archetype load failed",
+    );
+  }
+}
+
 export async function mountArchetypeSwapper(
   selectEl: HTMLSelectElement,
   mountOpts: MountArchetypeSwapperOptions = {},
 ): Promise<SwapperLifecycleState> {
   if (state.phase === "active" && state.ctx.selectEl === selectEl) {
-    if (mountOpts.focus) state.ctx.adapter.focus?.();
-    if (mountOpts.open) state.ctx.adapter.open?.();
+    applyMountFocus(state.ctx.adapter, mountOpts);
     return state;
   }
 
@@ -829,37 +868,10 @@ export async function mountArchetypeSwapper(
     !featuresSrc,
     mountOpts.createAdapter,
   );
-
-  if (mountOpts.focus) activeCtx.adapter.focus?.();
-  if (mountOpts.open) activeCtx.adapter.open?.();
+  applyMountFocus(activeCtx.adapter, mountOpts);
 
   if (featuresPromise) {
-    try {
-      const loaded = await featuresPromise;
-      if (activeCtx.controller.signal.aborted) return state;
-      activeCtx.features = loaded;
-      activeCtx.featuresReady = true;
-      const activeIds =
-        activeCtx.pendingSelectedIds ?? activeCtx.adapter.getSelected();
-      activeCtx.pendingSelectedIds = null;
-      if (activeIds.length > 0) {
-        applySelection(activeCtx, activeIds);
-      } else {
-        activeCtx.adapter.syncCompatibility(
-          [],
-          activeCtx.features,
-          activeCtx.baseNames,
-        );
-      }
-    } catch {
-      if (activeCtx.controller.signal.aborted) return state;
-      showWarning(
-        activeCtx.doc,
-        activeCtx.banner,
-        "Unable to load archetype feature data. Reload the page to retry.",
-        "Archetype load failed",
-      );
-    }
+    await hydrateLazyFeatures(activeCtx, featuresPromise);
   }
 
   return state;

@@ -20,7 +20,7 @@ export interface SwapFeature {
   html?: string;
 }
 
-const CLASS_OVERRIDE_LABELS: Record<string, string> = {
+export const CLASS_OVERRIDE_LABELS: Readonly<Record<string, string>> = {
   alignment: "alignment",
   hitDie: "hit die",
   startingWealth: "starting wealth",

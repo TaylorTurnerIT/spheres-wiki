@@ -15,6 +15,8 @@ import {
   computeSave,
   formatBAB,
   formatSave,
+  VALID_BAB_PROGRESSIONS,
+  VALID_SAVE_PROGRESSIONS,
 } from "./classProgression";
 
 interface CellNames {
@@ -287,8 +289,6 @@ function specialCells(
   return columnCellsMatching(table, /special/i);
 }
 
-const VALID_BAB_PROGRESSIONS = new Set(["full", "3/4", "half"]);
-const VALID_SAVE_PROGRESSIONS = new Set(["good", "poor"]);
 const SAVE_HEADER_PATTERNS: Record<string, RegExp> = {
   fortSaveProgression: /fort\s*save/i,
   refSaveProgression: /ref\s*save/i,

@@ -5,6 +5,17 @@ import type {
   Pf1eClassFeatureEntry,
 } from "../types";
 
+export const VALID_BAB_PROGRESSIONS: ReadonlySet<string> = new Set([
+  "full",
+  "3/4",
+  "half",
+]);
+
+export const VALID_SAVE_PROGRESSIONS: ReadonlySet<string> = new Set([
+  "good",
+  "poor",
+]);
+
 export function isPrestigeClass(
   cls: Pick<Pf1eClassEntry, "isPrestige" | "tags">,
 ): boolean {

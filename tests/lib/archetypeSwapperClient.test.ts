@@ -421,7 +421,9 @@ describe("archetypeSwapperClient", () => {
     try {
       const mounted = await mountArchetypeSwapper(selectEl);
       expect(mounted.phase).toBe("active");
-      expect(document.getElementById("archetype-select-placeholder")).toBeNull();
+      expect(
+        document.getElementById("archetype-select-placeholder"),
+      ).toBeNull();
       expect(fetchSpy).toHaveBeenCalledWith(
         "/power/classes/shifter/archetype-features.json",
       );
