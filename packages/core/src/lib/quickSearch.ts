@@ -36,7 +36,11 @@ import {
   togglePinInStorage,
 } from "./recentPages";
 import { isSafeHref, sanitizeHref } from "./safeDom";
-import { bindGlobalSearchShortcut, bindTypeToSearch } from "./searchShortcuts";
+import {
+  bindGlobalSearchShortcut,
+  isEditableBlocked,
+  isModalOpen,
+} from "./searchShortcuts";
 
 interface QuickSphereIconEntry {
   src: string;
@@ -1006,8 +1010,44 @@ function getActiveSearchInput(): HTMLInputElement | null {
   );
 }
 
+function isPrintableSearchKey(event: KeyboardEvent): boolean {
+  return (
+    event.key.length === 1 &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.altKey &&
+    !event.isComposing &&
+    event.key !== " " &&
+    event.key !== "/"
+  );
+}
+
 export function attachHomeTypeToSearch(signal: AbortSignal): void {
-  bindTypeToSearch({ signal, getTargetInput: getActiveSearchInput });
+  if (typeof window === "undefined") return;
+  window.addEventListener(
+    "keydown",
+    (rawEvent) => {
+      const event = rawEvent as KeyboardEvent;
+      if (
+        event.defaultPrevented ||
+        isModalOpen() ||
+        !isPrintableSearchKey(event) ||
+        isEditableBlocked(event)
+      ) {
+        return;
+      }
+      const targetInput = getActiveSearchInput();
+      if (!targetInput) return;
+
+      event.preventDefault();
+      targetInput.focus();
+      const nextValue = targetInput.value + event.key;
+      targetInput.value = nextValue;
+      targetInput.setSelectionRange?.(nextValue.length, nextValue.length);
+      targetInput.dispatchEvent(new Event("input", { bubbles: true }));
+    },
+    { signal },
+  );
 }
 
 export function attachGlobalSearchShortcut(signal: AbortSignal): void {

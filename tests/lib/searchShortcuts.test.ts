@@ -1,9 +1,7 @@
 // @vitest-environment happy-dom
 
-import {
-  bindGlobalSearchShortcut,
-  bindTypeToSearch,
-} from "@spheres-wiki/core/lib/searchShortcuts";
+import { attachHomeTypeToSearch } from "@spheres-wiki/core/lib/quickSearch";
+import { bindGlobalSearchShortcut } from "@spheres-wiki/core/lib/searchShortcuts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
@@ -82,8 +80,13 @@ describe("searchShortcuts", () => {
     expect(afterAbort.defaultPrevented).toBe(false);
   });
 
-  it("supports stopPropagation on document targets and bindTypeToSearch", () => {
+  it("supports stopPropagation on document targets and attachHomeTypeToSearch", () => {
     const input = document.createElement("input");
+    input.id = "hero-search-input";
+    Object.defineProperty(input, "offsetParent", {
+      value: document.body,
+      configurable: true,
+    });
     document.body.appendChild(input);
     const controller = new AbortController();
 
@@ -109,10 +112,7 @@ describe("searchShortcuts", () => {
     expect(document.activeElement).toBe(input);
     expect(windowListener).not.toHaveBeenCalled();
 
-    bindTypeToSearch({
-      signal: controller.signal,
-      getTargetInput: () => input,
-    });
+    attachHomeTypeToSearch(controller.signal);
     const inputSpy = vi.fn();
     input.addEventListener("input", inputSpy);
     input.blur();

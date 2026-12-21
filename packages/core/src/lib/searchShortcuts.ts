@@ -1,6 +1,6 @@
 /**
- * Unified global `/` and `Cmd/Ctrl+K` search shortcut router and printable
- * type-to-search handler with `AbortSignal` cleanup for View Transitions.
+ * Unified global `/` and `Cmd/Ctrl+K` search shortcut router with
+ * `AbortSignal` cleanup for View Transitions.
  */
 
 function isEditableElement(el: EventTarget | Element | null): boolean {
@@ -28,26 +28,16 @@ function isSearchPaletteShortcut(event: KeyboardEvent): boolean {
   );
 }
 
-function isPrintableSearchKey(event: KeyboardEvent): boolean {
-  return (
-    event.key.length === 1 &&
-    !event.ctrlKey &&
-    !event.metaKey &&
-    !event.altKey &&
-    !event.isComposing &&
-    event.key !== " " &&
-    event.key !== "/"
-  );
-}
-
-function isModalOpen(): boolean {
+/** Return true when a modal dialog (`aria-modal="true"`) is currently open. */
+export function isModalOpen(): boolean {
   return (
     typeof document !== "undefined" &&
     document.querySelector('[aria-modal="true"]') !== null
   );
 }
 
-function isEditableBlocked(event: KeyboardEvent): boolean {
+/** Return true when keyboard focus or event target is inside an editable element. */
+export function isEditableBlocked(event: KeyboardEvent): boolean {
   return (
     isEditableElement(event.target) ||
     isEditableElement(
@@ -93,44 +83,6 @@ export function bindGlobalSearchShortcut(
       targetInput.focus();
       targetInput.select();
       options.onFocus?.(targetInput, isSlash ? "slash" : "palette");
-    },
-    { signal: options.signal },
-  );
-}
-
-interface TypeToSearchOptions {
-  signal: AbortSignal;
-  getTargetInput: () => HTMLInputElement | null;
-  target?: EventTarget;
-}
-
-/** Bind printable character type-to-search focusing and appending into the active input. */
-export function bindTypeToSearch(options: TypeToSearchOptions): void {
-  const listenTarget =
-    options.target ?? (typeof window !== "undefined" ? window : null);
-  if (!listenTarget) return;
-
-  listenTarget.addEventListener(
-    "keydown",
-    (rawEvent) => {
-      const event = rawEvent as KeyboardEvent;
-      if (
-        event.defaultPrevented ||
-        isModalOpen() ||
-        !isPrintableSearchKey(event) ||
-        isEditableBlocked(event)
-      ) {
-        return;
-      }
-      const targetInput = options.getTargetInput();
-      if (!targetInput) return;
-
-      event.preventDefault();
-      targetInput.focus();
-      const nextValue = targetInput.value + event.key;
-      targetInput.value = nextValue;
-      targetInput.setSelectionRange?.(nextValue.length, nextValue.length);
-      targetInput.dispatchEvent(new Event("input", { bubbles: true }));
     },
     { signal: options.signal },
   );
