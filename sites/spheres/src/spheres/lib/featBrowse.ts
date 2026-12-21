@@ -11,6 +11,7 @@
  * `browseRow.ts`.
  */
 
+import { hasOwnKey } from "@spheres-wiki/core/lib/asyncState";
 import {
   type BrowseOption,
   type BrowseRow,
@@ -84,7 +85,7 @@ function collEntryFor(
 
 function browsableFeats(maps: BrowseMaps): FeatEntry[] {
   return [...maps.featMap.values()]
-    .filter((feat) => SYSTEMS[feat.system])
+    .filter((feat) => hasOwnKey(SYSTEMS, feat.system))
     .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
 }
 

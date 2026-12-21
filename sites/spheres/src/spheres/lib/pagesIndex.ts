@@ -1,3 +1,4 @@
+import { hasOwnKey, ownGet } from "@spheres-wiki/core/lib/asyncState";
 import { systemCssKey } from "@spheres-wiki/core/lib/systems";
 import { isPrestigeClass } from "@spheres-wiki/pf1e/lib/classProgression";
 import { SYSTEMS } from "@/config/site";
@@ -142,7 +143,7 @@ export function classifyArticleTopic(id: string, _name = ""): PageTopicId {
 }
 
 function isLiveSystem(system: string | undefined): system is string {
-  return Boolean(system && system in SYSTEMS);
+  return Boolean(system && hasOwnKey(SYSTEMS, system));
 }
 
 function isIncludedArticle(article: ArticleEntry): boolean {
@@ -174,7 +175,7 @@ function buildSearchText(
   system: string,
   kind: PageIndexKind,
 ): string {
-  const systemLabel = SYSTEMS[system]?.label ?? system;
+  const systemLabel = ownGet(SYSTEMS, system)?.label ?? system;
   const kindLabel = kind === "prestige-class" ? "prestige class" : "article";
   return [name, bookTitle, topicLabel, systemLabel, kind, kindLabel]
     .join(" ")
@@ -289,7 +290,7 @@ function buildSystemSection(
   return {
     id: system,
     system,
-    label: SYSTEMS[system].label,
+    label: ownGet(SYSTEMS, system)?.label ?? system,
     cssKey: systemCssKey(system),
     topics: groupEntriesByTopic(systemEntries),
   };

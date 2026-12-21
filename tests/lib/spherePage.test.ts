@@ -1066,6 +1066,7 @@ describe("spherePageClient interactions", () => {
     delete document.documentElement.dataset.sphereCardView;
     document.body.innerHTML = "";
     vi.restoreAllMocks();
+    vi.useRealTimers();
   });
 
   it("parses URL filter parameters safely against valid facet sets", () => {
@@ -1158,8 +1159,12 @@ describe("spherePageClient interactions", () => {
     const search = document.getElementById(
       "sphere-filter-search",
     ) as HTMLInputElement;
+    vi.useFakeTimers();
     search.value = "acid";
     search.dispatchEvent(new Event("input"));
+    expect(window.location.search).toBe("");
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
     expect(window.location.search).toBe("?q=acid");
 
     // Overriding saved compact preference via ?view=full expands all cards and keeps ?view=full
@@ -1250,8 +1255,11 @@ describe("spherePageClient interactions", () => {
     expect(activeBar.hidden).toBe(true);
     expect(status.textContent).toBe("");
 
+    vi.useFakeTimers();
     search.value = "acid";
     search.dispatchEvent(new Event("input"));
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
 
     expect(activeBar.hidden).toBe(false);
     expect(
@@ -1302,8 +1310,11 @@ describe("spherePageClient interactions", () => {
     ) as HTMLButtonElement;
     const empty = document.getElementById("sphere-filter-empty") as HTMLElement;
 
+    vi.useFakeTimers();
     search.value = "nonexistent-xyz";
     search.dispatchEvent(new Event("input"));
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
     expect(empty.hidden).toBe(false);
     expect(
       (document.getElementById("sphere-filter-status") as HTMLElement)
@@ -1465,8 +1476,11 @@ describe("spherePageClient interactions", () => {
     const search = document.getElementById(
       "sphere-filter-search",
     ) as HTMLInputElement;
+    vi.useFakeTimers();
     search.value = "acid";
     search.dispatchEvent(new Event("input"));
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
     expect(
       (document.getElementById("sphere-filter-status") as HTMLElement)
         .textContent,
@@ -1832,8 +1846,11 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
     const search = document.getElementById(
       "sphere-filter-search",
     ) as HTMLInputElement;
+    vi.useFakeTimers();
     search.value = "starlight";
     search.dispatchEvent(new Event("input"));
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
     expect(baseCard.hidden).toBe(false);
 
     // Switching back to Full text expands overview and catalog cards while keeping drawbacks collapsed.

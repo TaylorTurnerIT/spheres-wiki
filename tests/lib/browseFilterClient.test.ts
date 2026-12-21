@@ -24,6 +24,14 @@ const flush = async () => {
   for (let i = 0; i < 12; i++) await Promise.resolve();
 };
 
+function jsonRes(body: unknown) {
+  return {
+    ok: true,
+    text: async () => JSON.stringify(body),
+    json: async () => body,
+  };
+}
+
 let idleCallback: IdleRequestCallback = () => {};
 
 beforeAll(async () => {
@@ -79,9 +87,8 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({ ok: false, status: 502 })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
+      .mockResolvedValueOnce(
+        jsonRes({
           cap: 1,
           total: 2,
           labels: {},
@@ -101,7 +108,7 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
             },
           ],
         }),
-      });
+      );
     vi.stubGlobal("fetch", fetchMock);
 
     document.dispatchEvent(new Event("astro:page-load"));
@@ -130,12 +137,11 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({ ok: false, status: 500 })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
+      .mockResolvedValueOnce(
+        jsonRes({
           "/power/feats/general/alpha/": "special fire keyword",
         }),
-      });
+      );
     vi.stubGlobal("fetch", fetchMock);
 
     document.dispatchEvent(new Event("astro:page-load"));
@@ -163,9 +169,8 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     localStorage.setItem("pref:show-april-fools", "false");
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({
+      vi.fn().mockResolvedValue(
+        jsonRes({
           cap: 1,
           total: 3,
           labels: {},
@@ -200,7 +205,7 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
             },
           ],
         }),
-      }),
+      ),
     );
 
     document.dispatchEvent(new Event("astro:page-load"));
@@ -256,9 +261,8 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
   it("re-applies active sort order after lazy-loaded tail rows are appended", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({
+      vi.fn().mockResolvedValue(
+        jsonRes({
           cap: 1,
           total: 3,
           labels: {},
@@ -291,7 +295,7 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
             },
           ],
         }),
-      }),
+      ),
     );
 
     document.dispatchEvent(new Event("astro:page-load"));
@@ -356,15 +360,14 @@ describe("browseFilterClient continuous table, jump strip, and reset bar", () =>
     });
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({
+      vi.fn().mockResolvedValue(
+        jsonRes({
           cap: 1,
           total: 3,
           labels: {},
           tail: [row("Beta One"), row("Beta Two")],
         }),
-      }),
+      ),
     );
   }
 
@@ -514,15 +517,12 @@ describe("browseFilterClient mobile A–Z scrubbing", () => {
       m: "Summary",
       q: name.toLowerCase(),
     });
-    return {
-      ok: true,
-      json: async () => ({
-        cap: 1,
-        total: 3,
-        labels: {},
-        tail: [row("Beta"), row("Mu")],
-      }),
-    };
+    return jsonRes({
+      cap: 1,
+      total: 3,
+      labels: {},
+      tail: [row("Beta"), row("Mu")],
+    });
   }
 
   const rail = () => document.getElementById("feats-jump") as HTMLElement;
@@ -784,9 +784,8 @@ describe("browseFilterClient catalog endpoints and column sort", () => {
         "beforebegin",
         '<nav id="feats-jump"><button type="button" data-letter-jump="A">A</button></nav>',
       );
-    fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
+    fetchMock = vi.fn().mockResolvedValue(
+      jsonRes({
         cap: 1,
         total: 4,
         labels: {},
@@ -796,7 +795,7 @@ describe("browseFilterClient catalog endpoints and column sort", () => {
           tailRow("Dice", 100, { slot: "Neck <tag>", cl: "3rd" }),
         ],
       }),
-    });
+    );
     vi.stubGlobal("fetch", fetchMock);
     document.dispatchEvent(new Event("astro:page-load"));
     await flush();
@@ -1022,9 +1021,8 @@ describe("browseFilterClient catalog endpoints and column sort", () => {
   });
 
   it("renders tail cellTooltips buttons with escaped multiline data-tooltip", async () => {
-    fetchMock.mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({
+    fetchMock.mockResolvedValueOnce(
+      jsonRes({
         cap: 1,
         total: 3,
         labels: {},
@@ -1048,7 +1046,7 @@ describe("browseFilterClient catalog endpoints and column sort", () => {
           tailRow("Dice", 100),
         ],
       }),
-    });
+    );
     document.dispatchEvent(new Event("astro:before-swap"));
     document.dispatchEvent(new Event("astro:page-load"));
     await flush();
@@ -1244,9 +1242,8 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     expect(empty.hidden).toBe(false);
     expect(emptyMsg.textContent).toBe("Loading remaining feats…");
 
-    resolveFetch({
-      ok: true,
-      json: async () => ({
+    resolveFetch(
+      jsonRes({
         cap: 1,
         total: 2,
         labels: {},
@@ -1266,7 +1263,7 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
           },
         ],
       }),
-    });
+    );
     await new Promise((resolve) => setTimeout(resolve, 30));
     expect(empty.hidden).toBe(true);
     expect(
@@ -1279,10 +1276,9 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({ ok: false, status: 500 })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({ cap: 1, total: 1, labels: {}, tail: [] }),
-      });
+      .mockResolvedValueOnce(
+        jsonRes({ cap: 1, total: 1, labels: {}, tail: [] }),
+      );
     vi.stubGlobal("fetch", fetchMock);
 
     const status = document.querySelector<HTMLElement>(
@@ -1317,9 +1313,10 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
 
     // Clicking the error status retries cleanly.
     status.click();
-    await flush();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(status.dataset.state).toBe("done");
+    await vi.waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(status.dataset.state).toBe("done");
+    });
   });
 
   it("shows live visible counts and resets sort back to asc on resetFilters", async () => {
@@ -1421,9 +1418,8 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
   it("defers eager idle tail fetch when data-tail-defer is set and loads on demand", async () => {
     const root = document.querySelector<HTMLElement>("[data-browse-root]");
     root?.setAttribute("data-tail-defer", "true");
-    const fetchMock = vi.fn().mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      jsonRes({
         cap: 1,
         total: 2,
         labels: {},
@@ -1443,7 +1439,7 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
           },
         ],
       }),
-    });
+    );
     vi.stubGlobal("fetch", fetchMock);
 
     document.dispatchEvent(new Event("astro:page-load"));
@@ -1484,9 +1480,8 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     hashGroup.dataset.letter = "#";
     hashGroup.innerHTML = `<tr class="browse-row might" data-name="100,000 arrows" data-search="100,000 arrows" data-system="might" data-category="talent" data-tags="" data-href="/might/barrage/100-000-arrows/"><td>100,000 Arrows</td></tr>`;
     table.appendChild(hashGroup);
-    const fetchMock = vi.fn().mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      jsonRes({
         cap: 2,
         total: 4,
         labels: {},
@@ -1519,7 +1514,7 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
           },
         ],
       }),
-    });
+    );
     vi.stubGlobal("fetch", fetchMock);
 
     document.dispatchEvent(new Event("astro:page-load"));
@@ -1547,12 +1542,11 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({ ok: false, status: 503 })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
+      .mockResolvedValueOnce(
+        jsonRes({
           "/power/feats/general/alpha/": "special keyword",
         }),
-      });
+      );
     vi.stubGlobal("fetch", fetchMock);
 
     document.dispatchEvent(new Event("astro:page-load"));
@@ -1595,9 +1589,8 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     );
     localStorage.setItem("pref:hidden-publishers", '["studio-m"]');
 
-    const fetchMock = vi.fn().mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      jsonRes({
         cap: 1,
         total: 6,
         labels: {},
@@ -1670,7 +1663,7 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
           },
         ],
       }),
-    });
+    );
     vi.stubGlobal("fetch", fetchMock);
 
     document.dispatchEvent(new Event("astro:page-load"));
@@ -1760,10 +1753,9 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
   it("skips redundant DOM hidden mutations on default unfiltered initial load while still applying URL filters and preferences", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ cap: 2, total: 2, labels: {}, tail: [] }),
-      }),
+      vi
+        .fn()
+        .mockResolvedValue(jsonRes({ cap: 2, total: 2, labels: {}, tail: [] })),
     );
     const root = document.querySelector<HTMLElement>("[data-browse-root]");
     root?.setAttribute("data-tail-defer", "true");
@@ -1970,10 +1962,7 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     expect(tailJson.v).toBe(2);
     expect(tailJson.books).toContain("Arcforge Compendium");
 
-    const fetchMock = vi.fn().mockResolvedValueOnce({
-      ok: true,
-      json: async () => tailJson,
-    });
+    const fetchMock = vi.fn().mockResolvedValueOnce(jsonRes(tailJson));
     vi.stubGlobal("fetch", fetchMock);
 
     document.dispatchEvent(new Event("astro:page-load"));
@@ -2053,5 +2042,340 @@ describe("browseFilterClient generalized catalogs (optional controls, hashMode, 
     expect(spy).toHaveBeenCalled();
     expect(document.getElementById("feats-system-placeholder")).toBeNull();
     spy.mockRestore();
+  });
+});
+
+describe("browseFilterClient hardening (perf, single-flight, URL, V96, zero-XSS, SSR parity)", () => {
+  it("reads localStorage zero times per row during filtering passes", async () => {
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.removeAttribute("data-tail-url");
+    const tbody = document.querySelector(".browse-letter-group");
+    if (!tbody) throw new Error("Missing tbody");
+    tbody.innerHTML = Array.from(
+      { length: 25 },
+      (_, i) =>
+        `<tr class="browse-row power" data-name="feat ${i}" data-search="feat ${i}" data-system="power" data-provenance="pub:drop-dead-studios" data-category="general" data-tags="" data-href="/power/feats/general/f-${i}/"><td>Feat ${i}</td></tr>`,
+    ).join("");
+
+    localStorage.setItem("pref:power-edition", "ultimate");
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const getItemSpy = vi.spyOn(Storage.prototype, "getItem");
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    search.value = "feat 1";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    search.value = "feat 2";
+    search.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 260));
+
+    expect(getItemSpy).not.toHaveBeenCalled();
+    getItemSpy.mockRestore();
+  });
+
+  it("renders tail rows safely without XSS, matches SSR nameTagId/summaryHtml, and uses #ui-info", async () => {
+    const tableWrap = document.getElementById("feats-table");
+    if (!tableWrap) throw new Error("Missing table wrap");
+    tableWrap.dataset.columns = JSON.stringify([
+      { key: "name", label: "Name", kind: "name" },
+      { key: "tags", label: "Tags", kind: "tags" },
+      { key: "detail", label: "Detail", kind: "text" },
+      { key: "summary", label: "Summary", kind: "summary" },
+    ]);
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      jsonRes({
+        cap: 1,
+        total: 3,
+        labels: { fire: "Fire Tag" },
+        tooltips: {
+          tip1: { title: "Info", text: "Tooltip text" },
+        },
+        tail: [
+          {
+            n: "Bad Link Row",
+            u: "javascript:alert(1)",
+            sys: "power",
+            k: "power",
+            sl: "Power",
+            cat: "general",
+            cl: "General",
+            t: ["fire"],
+            c: { detail: "Details" },
+            ck: { detail: "javascript:alert(2)" },
+            ct: { detail: "tip1" },
+            p: "Details",
+            m: "<img src=x onerror=alert(3)>",
+            mh: 'See <a href="javascript:alert(4)">evil</a> and <a href="/power/destruction/">Destruction</a><script>alert(5)</script>',
+            q: "bad link row",
+          },
+          {
+            n: "Fire",
+            u: "/tags/fire/",
+            sys: "power",
+            k: "power",
+            sl: "Power",
+            cat: "general",
+            cl: "General",
+            t: [],
+            nt: "fire",
+            p: "",
+            m: "Fire summary",
+            q: "fire",
+          },
+        ],
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    idleCallback({ didTimeout: false, timeRemaining: () => 50 });
+    await new Promise((resolve) => setTimeout(resolve, 30));
+
+    const badRow = document.querySelector<HTMLElement>(
+      '[data-name="bad link row"]',
+    );
+    expect(badRow).not.toBeNull();
+    expect(badRow?.querySelector("a.browse-name-link")).toBeNull();
+    expect(badRow?.querySelector("a.browse-cell-link")).toBeNull();
+    expect(badRow?.querySelector("script")).toBeNull();
+    expect(badRow?.querySelector("img")).toBeNull();
+    expect(badRow?.querySelector('a[href^="javascript:"]')).toBeNull();
+    const safeLink = badRow?.querySelector<HTMLAnchorElement>(
+      'a[href="/power/destruction/"]',
+    );
+    expect(safeLink?.textContent).toBe("Destruction");
+    const useEl = badRow?.querySelector("svg.info-icon use");
+    expect(useEl?.getAttribute("href")).toBe("#ui-info");
+    expect(
+      badRow?.querySelectorAll(
+        "svg.info-icon path, svg.info-icon circle, svg.info-icon rect",
+      ),
+    ).toHaveLength(0);
+
+    const tagRow = document.querySelector<HTMLElement>('[data-name="fire"]');
+    const badge = tagRow?.querySelector<HTMLAnchorElement>(
+      'a.tag-wrapper.talent-tag[data-tag="fire"]',
+    );
+    expect(badge?.textContent).toBe("Fire Tag");
+    expect(badge?.getAttribute("href")).toBe("/tags/fire/");
+  });
+
+  it("emits nameTagId (nt), summaryHtml (mh), and nameTagId labels in browseTailResponse", async () => {
+    const rows: BrowseRow[] = Array.from(
+      { length: BROWSE_SSR_CAP + 1 },
+      (_, i) => ({
+        key: `/tags/tag-${i}/`,
+        id: `tag-${i}`,
+        name: `Tag ${i}`,
+        nameTagId: i === BROWSE_SSR_CAP ? "fire" : undefined,
+        system: "power",
+        cssKey: "power",
+        category: "general",
+        categoryLabel: "General",
+        sourceBook: "core",
+        sourceBookTitle: "Core",
+        provenance: "",
+        tags: [],
+        summary: "See Destruction.",
+        summaryHtml:
+          i === BROWSE_SSR_CAP
+            ? 'See <a href="/power/destruction/">Destruction</a>.'
+            : undefined,
+        href: `/tags/tag-${i}/`,
+      }),
+    );
+    const json = await browseTailResponse(
+      rows,
+      new Map([["fire", { label: "Fire Descriptor" }]]),
+    ).json();
+    expect(json.tail[0].nt).toBe("fire");
+    expect(json.tail[0].mh).toBe(
+      'See <a href="/power/destruction/">Destruction</a>.',
+    );
+    expect(json.labels.fire).toBe("Fire Descriptor");
+  });
+
+  it("deduplicates concurrent description-text fetches with single-flight loading", async () => {
+    let resolveDesc: (v: unknown) => void = () => {};
+    const fetchMock = vi.fn().mockReturnValueOnce(
+      new Promise((resolve) => {
+        resolveDesc = resolve;
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const desc = document.getElementById("feats-desc") as HTMLInputElement;
+    desc.checked = true;
+    desc.dispatchEvent(new Event("change"));
+    desc.dispatchEvent(new Event("change"));
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    resolveDesc(jsonRes({ "/power/feats/general/alpha/": "arcane" }));
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("ignores prototype keys in tail cell, tooltip, and label records", async () => {
+    const tableWrap = document.getElementById("feats-table");
+    if (!tableWrap) throw new Error("Missing table wrap");
+    tableWrap.dataset.columns = JSON.stringify([
+      { key: "name", label: "Name", kind: "name" },
+      { key: "tags", label: "Tags", kind: "tags" },
+      { key: "toString", label: "ToString", kind: "text" },
+    ]);
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      jsonRes({
+        cap: 1,
+        total: 2,
+        labels: {},
+        tooltips: {},
+        tail: [
+          {
+            n: "Proto Safe",
+            u: "/power/feats/general/proto-safe/",
+            sys: "constructor",
+            k: "power",
+            sl: "Fallback",
+            cat: "general",
+            cl: "General",
+            t: ["toString"],
+            c: {},
+            ct: { toString: "constructor" },
+            p: "",
+            m: "",
+            q: "proto safe",
+          },
+        ],
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    idleCallback({ didTimeout: false, timeRemaining: () => 50 });
+    await new Promise((resolve) => setTimeout(resolve, 30));
+
+    const row = document.querySelector<HTMLElement>('[data-name="proto safe"]');
+    expect(
+      row?.querySelector(".browse-cell-toString .browse-blank"),
+    ).not.toBeNull();
+    expect(row?.querySelector(".browse-detail-tip")).toBeNull();
+    expect(row?.querySelector('[data-tag="toString"]')?.textContent).toBe(
+      "toString",
+    );
+  });
+
+  it("clears consumed legacy /pages/ hash while preserving history.state and unrelated anchors", async () => {
+    history.replaceState({ astroIndex: 42 }, "", "/pages/#pages-power-rules");
+    document.body.innerHTML = `
+      <div data-browse-root="pages" data-hash-mode="pages">
+        <h1 id="pages-heading" data-browse-noun="Pages">Browse All Pages</h1>
+        <input id="pages-search" />
+        <select id="pages-system"><option value="power">Spheres of Power</option></select>
+        <select id="pages-category"><option value="rules">Rules</option></select>
+        <button id="pages-reset" type="button">Reset</button>
+        <div id="pages-empty" hidden><span class="browse-empty-msg"></span></div>
+        <div id="pages-table">
+          <table>
+            <tbody class="browse-letter-group" data-letter="S">
+              <tr class="browse-row power" data-name="spellcrafting" data-search="spellcrafting" data-system="power" data-category="rules" data-tags="" data-href="/power/articles/spellcrafting/"><td>Spellcrafting</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    expect(window.location.search).toBe("?system=power&category=rules");
+    expect(window.location.hash).toBe("");
+    expect(history.state).toEqual({ astroIndex: 42 });
+
+    document.getElementById("pages-reset")?.click();
+    expect(window.location.search).toBe("");
+    expect(window.location.hash).toBe("");
+    expect(history.state).toEqual({ astroIndex: 42 });
+  });
+
+  it("cancels scheduled idle tail callback on astro:before-swap", async () => {
+    const cancelSpy = vi.fn();
+    window.requestIdleCallback = vi.fn((cb) => {
+      idleCallback = cb;
+      return 77;
+    });
+    window.cancelIdleCallback = cancelSpy;
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+    document.dispatchEvent(new Event("astro:before-swap"));
+
+    expect(cancelSpy).toHaveBeenCalledWith(77);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("sorts once (not twice) when clicking a sort header before the tail loads", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      jsonRes({
+        cap: 1,
+        total: 2,
+        labels: {},
+        tail: [
+          {
+            n: "Beta",
+            u: "/power/feats/general/beta/",
+            sys: "power",
+            k: "power",
+            sl: "Power",
+            cat: "general",
+            cl: "General",
+            t: [],
+            p: "",
+            m: "",
+            q: "beta",
+          },
+        ],
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const table = document.querySelector("#feats-table table") as HTMLElement;
+    const appendSpy = vi.spyOn(table, "appendChild");
+    const nameSort = document.querySelector<HTMLButtonElement>(
+      '[data-sort-trigger="name"]',
+    ) as HTMLButtonElement;
+    nameSort.click();
+    await new Promise((resolve) => setTimeout(resolve, 40));
+
+    // Only one group-fragment commit from applySort (plus at most one initial letter group creation).
+    const fragmentCommits = appendSpy.mock.calls.filter(
+      ([node]) => node instanceof DocumentFragment,
+    );
+    expect(fragmentCommits).toHaveLength(1);
+    appendSpy.mockRestore();
+  });
+
+  it("focuses the browse search input on global / shortcut", async () => {
+    const root = document.querySelector<HTMLElement>("[data-browse-root]");
+    root?.removeAttribute("data-tail-url");
+    document.dispatchEvent(new Event("astro:page-load"));
+    await flush();
+
+    const search = document.getElementById("feats-search") as HTMLInputElement;
+    const event = new KeyboardEvent("keydown", { key: "/", cancelable: true });
+    window.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(search);
   });
 });

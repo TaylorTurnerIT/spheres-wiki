@@ -426,4 +426,88 @@ describe("buildPagesIndex", () => {
       );
     }
   });
+
+  it("rejects prototype-collision system ids and handles missing/non-displayable books cleanly", () => {
+    const bookMetaMap = new Map<string, BookMeta>([
+      [
+        "hidden-system-book",
+        {
+          slug: "hidden-system-book",
+          title: "Hidden System Book",
+          publisher: "__system__",
+          publishedDate: "2020-01-01",
+        },
+      ],
+    ]);
+
+    const articleMap = new Map<string, ArticleEntry>([
+      [
+        "constructor:sneaky",
+        makeArticle("sneaky", "constructor", "Sneaky Constructor", "raw-slug"),
+      ],
+      [
+        "toString:sneaky",
+        makeArticle("sneaky", "toString", "Sneaky ToString", "raw-slug"),
+      ],
+      [
+        "__proto__:sneaky",
+        makeArticle("sneaky", "__proto__", "Sneaky Proto", "raw-slug"),
+      ],
+      [
+        "power:missing-book-art",
+        makeArticle(
+          "missing-book-art",
+          "power",
+          "Missing Book Art",
+          "raw-slug",
+        ),
+      ],
+      [
+        "might:rules",
+        makeArticle("rules", "might", "Might Rules", "hidden-system-book"),
+      ],
+    ]);
+
+    const classMap = new Map<string, ClassEntry>([
+      [
+        "constructor:prestige",
+        makeClass(
+          "prestige",
+          "constructor",
+          "Proto Prestige",
+          true,
+          "raw-slug",
+        ),
+      ],
+    ]);
+
+    const result = buildPagesIndex({ articleMap, classMap, bookMetaMap });
+    expect(result.entries.map((e) => `${e.system}/${e.id}`)).toEqual([
+      "might/rules",
+      "power/missing-book-art",
+    ]);
+
+    const missing = result.entries.find((e) => e.id === "missing-book-art");
+    expect(missing?.bookTitle).toBe("raw-slug");
+    expect(missing?.href).toBe("/power/articles/missing-book-art/");
+
+    const mightRules = result.entries.find((e) => e.id === "rules");
+    expect(mightRules?.bookTitle).toBe("");
+    expect(mightRules?.topicId).toBe("rules");
+  });
+
+  it("handles empty maps and preserves topic ordering priority", () => {
+    const empty = buildPagesIndex({
+      articleMap: new Map(),
+      classMap: new Map(),
+      bookMetaMap: new Map(),
+    });
+    expect(empty.entries).toEqual([]);
+    expect(empty.activeTopics).toEqual([]);
+    expect(empty.sections.every((s) => s.topics.length === 0)).toBe(true);
+
+    // Wild magic takes precedence over rules; getting-started over rules.
+    expect(classifyArticleTopic("wild-magic-rules")).toBe("wild-magic");
+    expect(classifyArticleTopic("using-tinker-sphere")).toBe("getting-started");
+  });
 });

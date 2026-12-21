@@ -7,6 +7,7 @@ import {
 } from "@spheres-wiki/core/contracts/entryPolicy";
 import {
   buildPagefindPreferenceFilters,
+  type ContentPreferences,
   hasActivePreferenceExclusions,
   isEntryVisibleForPreferences,
   readPreferences,
@@ -15,26 +16,74 @@ import { applyDomPreferenceFilters } from "@/spheres/lib/preferencesDomClient";
 
 const CONTENT_ONLY_PREF_OPTIONS = { includeUiCookie: false } as const;
 
+let cachedPreferences: ContentPreferences | null = null;
+let listenersBound = false;
+
+function invalidatePreferencesCache(): void {
+  cachedPreferences = null;
+}
+
+function getBrowserStorage(): Storage | undefined {
+  try {
+    return typeof window !== "undefined" ? window.localStorage : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function getCachedPreferences(): ContentPreferences {
+  if (cachedPreferences === null) {
+    cachedPreferences = readPreferences(
+      getBrowserStorage(),
+      CONTENT_ONLY_PREF_OPTIONS,
+    );
+  }
+  return cachedPreferences;
+}
+
+function bindCacheInvalidationListeners(): void {
+  if (listenersBound) return;
+  if (typeof document === "undefined" && typeof window === "undefined") return;
+  listenersBound = true;
+
+  if (typeof document !== "undefined") {
+    document.addEventListener(
+      "spheres:preferences-applied",
+      invalidatePreferencesCache,
+    );
+    document.addEventListener(
+      "spheres:unverified-imports-changed",
+      invalidatePreferencesCache,
+    );
+    document.addEventListener("astro:before-swap", invalidatePreferencesCache);
+    document.addEventListener("astro:page-load", invalidatePreferencesCache);
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", (event: StorageEvent) => {
+      if (event.key === null || event.key.startsWith("pref:")) {
+        invalidatePreferencesCache();
+      }
+    });
+  }
+}
+
 const spheresClientEntryPolicy: ClientEntryPolicy = {
   isEntryVisible(system?: string, provenance?: string): boolean {
     return isEntryVisibleForPreferences(
       system,
       provenance,
-      readPreferences(undefined, CONTENT_ONLY_PREF_OPTIONS),
+      getCachedPreferences(),
     );
   },
   hasActiveContentFilters(): boolean {
-    return hasActivePreferenceExclusions(
-      readPreferences(undefined, CONTENT_ONLY_PREF_OPTIONS),
-    );
+    return hasActivePreferenceExclusions(getCachedPreferences());
   },
   buildSearchFilters(): Record<string, unknown> {
-    return buildPagefindPreferenceFilters(
-      readPreferences(undefined, CONTENT_ONLY_PREF_OPTIONS),
-    );
+    return buildPagefindPreferenceFilters(getCachedPreferences());
   },
   applyDomFilters(_root?: ParentNode, options?: { notify?: boolean }): void {
-    applyDomPreferenceFilters(undefined, options);
+    invalidatePreferencesCache();
+    applyDomPreferenceFilters(getCachedPreferences(), options);
   },
   onPreferencesApplied(listener: () => void): () => void {
     if (typeof document === "undefined") return () => {};
@@ -46,5 +95,7 @@ const spheresClientEntryPolicy: ClientEntryPolicy = {
 };
 
 export function initSpheresClientEntryPolicy(): void {
+  invalidatePreferencesCache();
+  bindCacheInvalidationListeners();
   registerClientEntryPolicy(spheresClientEntryPolicy);
 }

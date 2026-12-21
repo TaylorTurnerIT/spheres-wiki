@@ -262,7 +262,210 @@ const extraEarlyBootScripts = site?.extraEarlyBootScripts;
 </WikiPage>
 
 <script>
-  import "@spheres-wiki/core/lib/catalogHubClient";
+  const stubKey = "__spheresWikiSphereShellStub";
+  type CatalogHubModule = typeof import("@spheres-wiki/core/lib/catalogHubClient");
+  const win = window as typeof window & { [stubKey]?: boolean };
+
+  if (!win[stubKey]) {
+    win[stubKey] = true;
+    const ROOT_SEL = "[data-catalog-page], [data-sphere-page]";
+    const WARM_SEL =
+      ".sphere-workbench, .entry-card-toggle, .entry-copy-btn, .section-heading-toggle, .sphere-mobile-toc, [data-sphere-page] a[href^=\"#\"], [data-catalog-page] a[href^=\"#\"]";
+    const REPLAY_CLICK_SEL =
+      "button.entry-card-toggle, button.section-heading-toggle, button.entry-copy-btn, #sphere-filter-reset, #sphere-empty-reset, #sphere-filter-clear-search";
+    const FILTER_CONTROL_SEL =
+      "#sphere-filter-search, [name=\"sphere-tier\"], [name=\"sphere-view\"], #sphere-filter-tag, #sphere-filter-book";
+
+    let modPromise: Promise<CatalogHubModule> | null = null;
+    let runtimeLoaded = false;
+
+    const getRoot = (): HTMLElement | null =>
+      document.querySelector<HTMLElement>(ROOT_SEL);
+
+    const loadCatalogHub = (): Promise<CatalogHubModule> => {
+      if (!modPromise) {
+        modPromise = import("@spheres-wiki/core/lib/catalogHubClient").catch(
+          (err) => {
+            modPromise = null;
+            throw err;
+          },
+        );
+      }
+      return modPromise;
+    };
+
+    const ensureCatalogReady = async (): Promise<boolean> => {
+      try {
+        const mod = await loadCatalogHub();
+        runtimeLoaded = true;
+        const root = getRoot();
+        if (root && root.dataset.sphereReady !== "true") {
+          mod.initializeSpherePage();
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    const hasStoredCompactView = (): boolean => {
+      try {
+        return localStorage.getItem("pref:sphere-card-view") === "compact";
+      } catch {
+        return false;
+      }
+    };
+
+    const maybeHydrateNow = (): void => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (!root || root.dataset.sphereReady === "true") return;
+      if (
+        window.location.search.length > 1 ||
+        window.location.hash.length > 1 ||
+        hasStoredCompactView() ||
+        root.querySelector('[data-pref-hidden="true"]') !== null
+      ) {
+        void ensureCatalogReady();
+      }
+    };
+
+    const isEditableTarget = (el: EventTarget | null): boolean => {
+      if (!(el instanceof HTMLElement)) return false;
+      return (
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement ||
+        el.isContentEditable
+      );
+    };
+
+    document.addEventListener("astro:page-load", maybeHydrateNow);
+    document.addEventListener("spheres:preferences-applied", () => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (root?.querySelector('[data-pref-hidden="true"]')) {
+        void ensureCatalogReady();
+      }
+    });
+
+    document.addEventListener(
+      "pointerenter",
+      (event) => {
+        if (runtimeLoaded || !getRoot()) return;
+        if (event.target instanceof Element && event.target.closest(WARM_SEL)) {
+          void ensureCatalogReady();
+        }
+      },
+      true,
+    );
+
+    document.addEventListener("focusin", (event) => {
+      if (runtimeLoaded || !getRoot()) return;
+      if (event.target instanceof Element && event.target.closest(WARM_SEL)) {
+        void ensureCatalogReady();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (!root || root.dataset.sphereReady === "true") return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+
+      const replayBtn = target.closest<HTMLButtonElement>(REPLAY_CLICK_SEL);
+      if (replayBtn && root.contains(replayBtn)) {
+        event.preventDefault();
+        void ensureCatalogReady().then((ready) => {
+          if (ready && replayBtn.isConnected) replayBtn.click();
+        });
+        return;
+      }
+
+      const mobileTocLink = target.closest<HTMLAnchorElement>(
+        ".sphere-mobile-toc a",
+      );
+      if (mobileTocLink) {
+        const toc = mobileTocLink.closest<HTMLDetailsElement>(
+          ".sphere-mobile-toc",
+        );
+        if (toc) toc.open = false;
+      }
+
+      const anchor = target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (anchor) {
+        void ensureCatalogReady();
+      }
+    });
+
+    const handleControlEvent = (event: Event) => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (!root || root.dataset.sphereReady === "true") return;
+      const el =
+        event.target instanceof Element
+          ? event.target.closest<HTMLElement>(FILTER_CONTROL_SEL)
+          : null;
+      if (!el) return;
+      const eventType = event.type;
+      void ensureCatalogReady().then((ready) => {
+        if (ready && el.isConnected) {
+          el.dispatchEvent(new Event(eventType, { bubbles: true }));
+        }
+      });
+    };
+    document.addEventListener("input", handleControlEvent);
+    document.addEventListener("change", handleControlEvent);
+
+    document.addEventListener("keydown", (event) => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (!root || root.dataset.sphereReady === "true") return;
+      if (
+        event.defaultPrevented ||
+        event.key !== "/" ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        document.querySelector('[aria-modal="true"]') !== null ||
+        isEditableTarget(event.target) ||
+        isEditableTarget(document.activeElement)
+      ) {
+        return;
+      }
+      const searchInput = root.querySelector<HTMLInputElement>(
+        "#sphere-filter-search",
+      );
+      if (!searchInput) return;
+      event.preventDefault();
+      event.stopPropagation();
+      searchInput.focus();
+      searchInput.select();
+      void ensureCatalogReady();
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (!runtimeLoaded && getRoot()) void ensureCatalogReady();
+    });
+    window.addEventListener("beforeprint", () => {
+      if (!runtimeLoaded && getRoot()) void ensureCatalogReady();
+    });
+    document.addEventListener(
+      "beforematch",
+      () => {
+        if (!runtimeLoaded && getRoot()) void ensureCatalogReady();
+      },
+      true,
+    );
+
+    const hasClientRouter =
+      document.querySelector('meta[name="astro-view-transitions-enabled"]') !==
+      null;
+    if (!hasClientRouter && document.readyState !== "loading") {
+      maybeHydrateNow();
+    }
+  }
 </script>
 
 <style>

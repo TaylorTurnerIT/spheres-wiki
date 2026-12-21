@@ -6,9 +6,10 @@ import {
   resolveSystemGroupLabel,
   type SearchClientConfig,
 } from "../contracts/searchRegistry";
-import { escapeHtml } from "./html";
+import { hasOwnKey, ownGet } from "./asyncState";
+import { escapeHtml, slugifyManifestTitle } from "./html";
 import { formatRecentKindLabel, type RecentPageItem } from "./recentPages";
-import { slugifyManifestTitle } from "./searchManifestDecoder";
+import { sanitizeHref } from "./safeDom";
 import { url } from "./url";
 
 export interface HeaderSearchItem {
@@ -46,11 +47,15 @@ function quickCategoriesFor(
   config: SearchClientConfig,
 ): readonly QuickCategory[] {
   const configured = config.kinds
-    .filter((k) => k.quickMax && k.quickMax > 0)
+    .filter(
+      (k) =>
+        (k.quickMax !== undefined && k.quickMax > 0) ||
+        k.indexMode === "manifest-only",
+    )
     .map((k) => ({
       key: k.id,
       label: k.quickLabel ?? (k.pluralLabel ?? k.label).toUpperCase(),
-      max: k.quickMax ?? 2,
+      max: k.quickMax && k.quickMax > 0 ? k.quickMax : 2,
     }));
   if (configured.length === 0) return DEFAULT_QUICK_CATEGORIES;
   return [...configured, { key: "other", label: "OTHER", max: 2 }];
@@ -64,7 +69,7 @@ const TIER_LABELS: Record<string, string> = {
 
 function formatTierLabel(tier: string): string {
   const lower = tier.trim().toLowerCase();
-  return TIER_LABELS[lower] ?? tier;
+  return ownGet(TIER_LABELS, lower) ?? tier;
 }
 
 function relativeUrlSegments(itemUrl: string): string[] {
@@ -81,7 +86,7 @@ function isKnownSystem(
   seg: string | undefined,
   config: SearchClientConfig,
 ): boolean {
-  return Boolean(seg && Object.hasOwn(config.systems, seg));
+  return Boolean(seg && hasOwnKey(config.systems, seg));
 }
 
 function extractSlug(itemUrl: string): string {
@@ -186,8 +191,13 @@ export function formatSubtitle(
       return item.system ? `Article · ${item.system}` : "Article";
     case "magic-item":
       return formatMagicItemSubtitle(item);
-    default:
-      return item.system ? `${item.system} · ${item.type}` : item.type;
+    default: {
+      const kindLabel = ownGet(config.kindLabels, item.type) ?? item.type;
+      if (item.subtitle) {
+        return [item.subtitle, item.system].filter(Boolean).join(" · ");
+      }
+      return item.system ? `${item.system} · ${kindLabel}` : kindLabel;
+    }
   }
 }
 
@@ -309,9 +319,9 @@ function lookupSphereTemplate(
   templates: Record<string, string>,
 ): string | null {
   if (!rawKey) return null;
-  if (Object.hasOwn(templates, rawKey)) return rawKey;
+  if (hasOwnKey(templates, rawKey)) return rawKey;
   const canonical = rawKey.replace(/-sop(?:-\d+)?$/, "");
-  return Object.hasOwn(templates, canonical) ? canonical : null;
+  return hasOwnKey(templates, canonical) ? canonical : null;
 }
 
 function resolveSphereIcon(
@@ -367,13 +377,17 @@ function renderItemIcon(
   config: SearchClientConfig,
 ): string {
   const sphereIcon = resolveSphereIcon(item, sphereIconTemplates, config);
-  if (sphereIcon) {
-    return `<span class="search-panel-icon-wrap">${sphereIconTemplates[sphereIcon]}</span>`;
+  const sphereTemplate = sphereIcon
+    ? ownGet(sphereIconTemplates, sphereIcon)
+    : undefined;
+  if (sphereTemplate) {
+    return `<span class="search-panel-icon-wrap">${sphereTemplate}</span>`;
   }
 
   const slug = extractSlug(item.url);
   if (item.type === "class") {
-    const imgSrc = classImageMap[slug];
+    const rawImgSrc = ownGet(classImageMap, slug);
+    const imgSrc = rawImgSrc ? sanitizeHref(rawImgSrc, "") : "";
     if (imgSrc) {
       return `<span class="search-panel-icon-wrap"><img src="${escapeHtml(imgSrc)}" class="search-panel-class-img" alt="" width="32" height="32" loading="lazy" /></span>`;
     }
@@ -458,7 +472,7 @@ export function renderResultsPanel(
       const badges = renderBadges(item);
 
       html += `
-        <a id="${escapeHtml(optionId)}" href="${escapeHtml(item.url)}" class="search-panel-item ${isFirst ? "is-selected" : ""}" role="option" data-idx="${idx}" aria-selected="${isFirst ? "true" : "false"}"${dataSys}>
+        <a id="${escapeHtml(optionId)}" href="${escapeHtml(sanitizeHref(item.url))}" class="search-panel-item ${isFirst ? "is-selected" : ""}" role="option" data-idx="${idx}" aria-selected="${isFirst ? "true" : "false"}"${dataSys}>
           ${iconHtml}
           <div class="search-panel-item-text">
             <span class="search-panel-item-title">${escapeHtml(item.title)}</span>
@@ -512,7 +526,9 @@ function toRecentSearchItem(
   item: RecentPageItem,
   config: SearchClientConfig,
 ): HeaderSearchItem {
-  const sysLabel = item.system ? config.systems[item.system]?.label : undefined;
+  const sysLabel = item.system
+    ? ownGet(config.systems, item.system)?.label
+    : undefined;
   return {
     url: item.path,
     title: item.title,
@@ -527,7 +543,9 @@ function formatRecentSubtitle(
   config: SearchClientConfig,
 ): string {
   if (item.kind === "system") {
-    return (item.system && config.systems[item.system]?.label) || "System";
+    return (
+      (item.system && ownGet(config.systems, item.system)?.label) || "System"
+    );
   }
   if (item.kind === "hub") return "Index";
   if (item.kind === "tag") return "Tag";
@@ -545,7 +563,7 @@ function formatRecentSubtitle(
     ].includes(item.kind)
   ) {
     const label = formatRecentKindLabel(item.kind, config);
-    const sysLabel = item.system && config.systems[item.system]?.label;
+    const sysLabel = item.system && ownGet(config.systems, item.system)?.label;
     return sysLabel ? `${sysLabel} · ${label}` : label;
   }
   return formatSubtitle(searchItem, config);
@@ -589,9 +607,10 @@ export function renderRecentResultsPanel(
       ? `<span class="search-badge search-badge--pinned">Pinned</span>`
       : "";
 
+    const safePath = escapeHtml(sanitizeHref(item.path));
     html += `
       <div class="search-panel-recent-row"${dataSys}>
-        <a id="${escapeHtml(optionId)}" href="${escapeHtml(item.path)}" class="search-panel-item search-panel-recent-link" role="option" data-idx="${idx}" aria-selected="false"${dataSys}>
+        <a id="${escapeHtml(optionId)}" href="${safePath}" class="search-panel-item search-panel-recent-link" role="option" data-idx="${idx}" aria-selected="false"${dataSys}>
           ${iconHtml}
           <div class="search-panel-item-text">
             <span class="search-panel-item-title">${escapeHtml(item.title)}</span>

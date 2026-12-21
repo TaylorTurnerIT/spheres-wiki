@@ -3,6 +3,7 @@
  * description text behind `/archetypes/`.
  */
 
+import { hasOwnKey } from "@spheres-wiki/core/lib/asyncState";
 import {
   type BrowseColumn,
   type BrowseOption,
@@ -78,8 +79,8 @@ function isBrowsableArchetype(
   arc: ArchetypeEntry,
   cls: ClassEntry | undefined,
 ): boolean {
-  if (!SYSTEMS[arc.system]) return false;
-  return !cls || Boolean(SYSTEMS[cls.system]) || cls.system === "pf1e";
+  if (!hasOwnKey(SYSTEMS, arc.system)) return false;
+  return !cls || hasOwnKey(SYSTEMS, cls.system) || cls.system === "pf1e";
 }
 
 function browsableArchetypes(
@@ -117,7 +118,7 @@ function sphereSearchExtras(
 }
 
 function originLabelFor(cls: ClassEntry | undefined): string {
-  return cls && SYSTEMS[cls.system] ? "Spheres Class" : "PF1e Base";
+  return cls && hasOwnKey(SYSTEMS, cls.system) ? "Spheres Class" : "PF1e Base";
 }
 
 function resolveBookTitle(

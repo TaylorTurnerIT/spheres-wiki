@@ -36,6 +36,9 @@ vi.mock("@spheres-wiki/core/lib/tomSelectInit", () => ({
 let idle: IdleRequestCallback;
 const nativeSearch = vi.fn();
 const flush = async () => {
+  for (let i = 0; i < 4; i++) {
+    await new Promise<void>((resolve) => setImmediate(resolve));
+  }
   for (let i = 0; i < 24; i++) await Promise.resolve();
 };
 
@@ -53,11 +56,15 @@ function changeFilter(key: string, value: string) {
 }
 
 beforeAll(async () => {
+  await import("@spheres-wiki/core/lib/safeHtml");
+  await import("@spheres-wiki/core/lib/searchManifestDecoder");
   await import("@spheres-wiki/core/lib/searchClient");
 });
 
 beforeEach(() => {
-  vi.useFakeTimers();
+  vi.useFakeTimers({
+    toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
+  });
   widgets.clear();
   nativeSearch.mockReset();
   vi.mocked(loadPagefind).mockResolvedValue({

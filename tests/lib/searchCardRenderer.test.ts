@@ -144,4 +144,27 @@ describe("renderSearchCard (canonical collapsible EntryCard)", () => {
     expect(footer).toContain('data-sp-copy-text=""');
     expect(footer).not.toContain('<"Veil">');
   });
+
+  it("sanitizes unsafe hrefs and strips non-mark markup from excerptHtml", () => {
+    const html = renderSearchCard(
+      {
+        url: "javascript:alert(1)",
+        title: "Unsafe Card",
+        system: "Spheres of Power",
+        type: "talent",
+        excerptHtml:
+          'Safe <mark>hit</mark> <script>alert(2)</script><img src=x onerror=alert(3)><mark onclick="evil()">bad</mark></mark>',
+      },
+      ctx,
+    );
+    expect(html).not.toContain("javascript:");
+    expect(html).not.toContain("<script>");
+    expect(html).not.toContain("<img");
+    expect(html).not.toContain("<mark onclick");
+    expect(html).toContain("<mark>hit</mark>");
+
+    const footer = renderExpandedCardFooter("data:text/html,<script>", "Evil");
+    expect(footer).not.toContain("data:text/html");
+    expect(footer).toContain('href="#"');
+  });
 });

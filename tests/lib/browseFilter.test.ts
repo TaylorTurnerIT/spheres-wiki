@@ -8,7 +8,10 @@ import {
   compareRowsByText,
   DEFAULT_SORT,
   EMPTY_STATE,
+  formatCategoryHeading,
   hasActiveBrowseFilters,
+  isDefaultSort,
+  isFlatSort,
   letterOf,
   nextSortState,
   parseBrowseParams,
@@ -126,6 +129,49 @@ describe("rowPassesQuery", () => {
     expect(rowPassesQuery(row, state({ q: "keyword", desc: true }), desc)).toBe(
       true,
     );
+  });
+  it("guards prototype-property href lookups against Object.prototype collisions", () => {
+    const desc = { "/power/feats/counterspell/x/": "body text" };
+    for (const protoKey of [
+      "toString",
+      "constructor",
+      "__proto__",
+      "valueOf",
+    ]) {
+      expect(
+        rowPassesQuery(
+          { ...row, name: "item", search: "item", href: protoKey },
+          state({ q: "function", desc: true }),
+          desc,
+        ),
+      ).toBe(false);
+    }
+  });
+});
+
+describe("sort predicates and category headings", () => {
+  it("distinguishes default, name, and flat column sorts", () => {
+    expect(isDefaultSort(DEFAULT_SORT)).toBe(true);
+    expect(isFlatSort(DEFAULT_SORT)).toBe(false);
+    expect(isDefaultSort({ column: "name", direction: "asc" })).toBe(false);
+    expect(isFlatSort({ column: "name", direction: "asc" })).toBe(false);
+    expect(isFlatSort({ column: "price", direction: "asc" })).toBe(true);
+  });
+
+  it("formats category headings without duplicating nouns", () => {
+    expect(formatCategoryHeading("Combat", "Feats")).toBe(
+      "Browse Combat Feats",
+    );
+    expect(formatCategoryHeading("Combat Feats", "Feats")).toBe(
+      "Browse Combat Feats",
+    );
+    expect(formatCategoryHeading("Prestige Classes", "Pages")).toBe(
+      "Browse Prestige Classes",
+    );
+    expect(formatCategoryHeading("Core Articles", "Pages")).toBe(
+      "Browse Core Articles",
+    );
+    expect(formatCategoryHeading("Rules", "Pages")).toBe("Browse Rules Pages");
   });
 });
 
