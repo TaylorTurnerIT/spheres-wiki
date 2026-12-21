@@ -795,7 +795,11 @@ describe("buildCoreTagMap — negative priorities", () => {
     injectSphereTags(sphereMap, tagMap);
 
     expect(tagMap.get("alteration-sphere")?.label).toBe("Alteration");
+    expect(tagMap.get("alteration-sphere")?.priority).toBe(-7);
+    expect(tagMap.get("alteration-sphere")?.system).toBe("power");
+    expect(tagMap.get("alteration-sphere")?.sphere).toBe("alteration");
     expect(tagMap.get("light-sphere")?.label).toBe("Light (Sphere)");
+    expect(tagMap.get("light-sphere")?.sphere).toBe("light");
   });
 
   it("maps suffixed Original spheres to canonical sphere tags without creating duplicate -sop-sphere tags", () => {

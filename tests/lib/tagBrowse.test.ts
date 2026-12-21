@@ -183,4 +183,26 @@ describe("tagBrowse", () => {
       "might",
     ]);
   });
+
+  it("resolves owning systems for sphere identity tags from single-sphere entries", () => {
+    const withSphereTag = new Map(tagMap);
+    withSphereTag.set("destruction-sphere", {
+      type: "tag",
+      id: "destruction-sphere",
+      label: "Destruction",
+      priority: -7,
+      description: "Associated with the Destruction sphere.",
+      sourceBook: "__built-in__",
+      system: "power",
+      sphere: "destruction",
+    });
+    const rows = buildTagBrowseRows({ ...maps, tagMap: withSphereTag });
+    const destructionRow = rows.find((r) => r.id === "destruction-sphere");
+    expect(destructionRow).toMatchObject({
+      nameTagId: "destruction-sphere",
+      systems: ["power"],
+      category: "system-tags",
+      cells: { group: "System Tag" },
+    });
+  });
 });

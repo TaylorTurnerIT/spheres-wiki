@@ -106,6 +106,7 @@ export type DrawbackRuleData = EntryBodyFields & {
   sphere?: string;
   canonicalSphere?: string;
   spheres?: string[];
+  canonicalSpheres?: string[];
   grants?: EntryRef[];
   buyoff?: DrawbackBuyoff;
   repeat?: RepeatRule;

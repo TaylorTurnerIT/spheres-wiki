@@ -157,7 +157,9 @@ const {
   system: drawback.system,
   minHeadingDepth: 2,
 });
-const orderedTagIds = buildOrderedTagIds(drawback, bookMetaMap, tagMap);
+const orderedTagIds = buildOrderedTagIds(drawback, bookMetaMap, tagMap, {
+  includeSphere: true,
+});
 const tabHref = url(`/power/casting-traditions/#${drawbackTabAnchor(drawback)}`);
 const tabLabel =
   drawback.drawbackKind === "general"

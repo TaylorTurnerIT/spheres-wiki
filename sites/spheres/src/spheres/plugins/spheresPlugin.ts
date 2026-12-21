@@ -484,16 +484,22 @@ export function injectSphereTags(
     spheresBySystemAndName.set(key, list);
   }
   for (const sphere of sphereMap.values()) {
-    const sphereTagId = `${resolveCanonicalSphereId(sphere, spheresBySystemAndName)}-sphere`;
+    const canonicalId = resolveCanonicalSphereId(
+      sphere,
+      spheresBySystemAndName,
+    );
+    const sphereTagId = `${canonicalId}-sphere`;
     if (!tagMap.has(sphereTagId)) {
       const collides = existingLabels.has(sphere.name.toLowerCase());
       tagMap.set(sphereTagId, {
         type: "tag",
         id: sphereTagId,
         label: collides ? `${sphere.name} (Sphere)` : sphere.name,
-        priority: 50,
+        priority: -7,
         description: `Associated with the ${sphere.name} sphere.`,
         sourceBook: "__built-in__",
+        system: sphere.system,
+        sphere: canonicalId,
       });
     }
   }

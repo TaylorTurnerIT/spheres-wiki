@@ -108,7 +108,7 @@ const {
   minHeadingDepth: 2,
 });
 const orderedTagIds = buildOrderedTagIds(feat as any, bookMetaMap as any, tagMap as any, {
-  showHidden: !!(feat.dualSphere && feat.dualSphere !== "any"),
+  includeSphere: true,
   currentSphereId: sphere?.id,
 });
 ---
