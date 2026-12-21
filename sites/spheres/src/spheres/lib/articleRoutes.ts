@@ -18,8 +18,7 @@ export function getCanonicalArticleHref(
   system: string | undefined,
   id: string,
 ): string | undefined {
-  if (!system) return undefined;
-  return CANONICAL_ARTICLE_ROUTES[`${system}/${id}`];
+  return CANONICAL_ARTICLE_ROUTES[system ? `${system}/${id}` : id];
 }
 
 /** Edition data of an article page that needs a switcher or Polished callout. */
@@ -64,13 +63,15 @@ function articleParams(article: ArticleEntry): {
     : { article: article.id };
 }
 
-/** Root-relative route of a system article; pass through `url()`. */
+/** Root-relative route of an article; pass through `url()`. */
 export function getArticleHref(
   article: Pick<ArticleEntry, "id" | "system">,
 ): string {
   return (
     getCanonicalArticleHref(article.system, article.id) ??
-    `/${article.system}/articles/${article.id}/`
+    (article.system
+      ? `/${article.system}/articles/${article.id}/`
+      : `/articles/${article.id}/`)
   );
 }
 

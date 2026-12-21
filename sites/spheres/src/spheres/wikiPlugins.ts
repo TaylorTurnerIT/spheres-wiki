@@ -35,10 +35,14 @@ export const SPHERES_ROUTABLE_SYSTEMS: ReadonlySet<string> = new Set(
   Object.keys(SYSTEMS),
 );
 
-/** Canonical article route overrides that bypass `/{system}/articles/{id}/`. */
+/** Canonical article route overrides that bypass `/{system}/articles/{id}/` or `/articles/{id}/`. */
 export const SPHERES_CANONICAL_ARTICLE_ROUTES: Readonly<
   Record<string, string>
 > = {
+  about: "/about/",
+  "community-resources": "/community-resources/",
+  legal: "/legal/",
+  privacy: "/privacy/",
   "power/using-spheres-of-power": "/power/using-spheres-of-power/",
   "power/how-to-build-spherecaster": "/power/how-to-build-spherecaster/",
   "power/casting-traditions": "/power/casting-traditions/",

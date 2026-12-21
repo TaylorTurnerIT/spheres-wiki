@@ -106,8 +106,11 @@ function resolveCanonicalRoute(entry, resolved) {
 
 const canonicalAliasPaths = Object.keys(SPHERES_CANONICAL_ARTICLE_ROUTES).map(
   (key) => {
-    const [system, id] = key.split("/");
-    return `/${system}/articles/${id}/`;
+    if (key.includes("/")) {
+      const [system, id] = key.split("/");
+      return `/${system}/articles/${id}/`;
+    }
+    return `/articles/${key}/`;
   },
 );
 
@@ -124,6 +127,34 @@ const SPHERES_SEO_ASSERTIONS = [
         new RegExp(`<meta property="og:url" content="${SITE_ORIGIN}/"`),
       ],
       ["meta description", /<meta name="description" content="[^"]+"/],
+    ],
+  },
+  {
+    relPath: "articles/about/index.html",
+    patterns: [
+      [
+        "redirect to /about/",
+        /<meta http-equiv="refresh" content="0;url=\/about\/"/,
+      ],
+      [
+        "canonical points to /about/",
+        new RegExp(`<link rel="canonical" href="${SITE_ORIGIN}/about/"`),
+      ],
+      ["noindex on redirect", /<meta name="robots" content="noindex"/],
+    ],
+  },
+  {
+    relPath: "articles/legal/index.html",
+    patterns: [
+      [
+        "redirect to /legal/",
+        /<meta http-equiv="refresh" content="0;url=\/legal\/"/,
+      ],
+      [
+        "canonical points to /legal/",
+        new RegExp(`<link rel="canonical" href="${SITE_ORIGIN}/legal/"`),
+      ],
+      ["noindex on redirect", /<meta name="robots" content="noindex"/],
     ],
   },
   {

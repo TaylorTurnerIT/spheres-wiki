@@ -5,7 +5,7 @@ import {
 } from "../contracts/entryPlugin";
 
 interface CorePluginOptions {
-  /** Optional map of `${system}/${id}` -> canonical root-relative article href. */
+  /** Optional map of `${system}/${id}` (or `${id}` for systemless articles) -> canonical root-relative article href. */
   readonly canonicalArticleRoutes?: Readonly<Record<string, string>>;
 }
 
@@ -72,12 +72,12 @@ export function createCorePlugin(options: CorePluginOptions = {}): WikiPlugin {
             typeof entry.system === "string" && entry.system
               ? entry.system
               : undefined;
-          if (system) {
-            const canonical = canonicalRoutes[`${system}/${entry.id}`];
-            if (canonical) return canonical;
-            return `/${system}/articles/${entry.id}/`;
-          }
-          return `/articles/${entry.id}/`;
+          const key = system ? `${system}/${entry.id}` : entry.id;
+          const canonical = canonicalRoutes[key];
+          if (canonical) return canonical;
+          return system
+            ? `/${system}/articles/${entry.id}/`
+            : `/articles/${entry.id}/`;
         },
       },
     ],

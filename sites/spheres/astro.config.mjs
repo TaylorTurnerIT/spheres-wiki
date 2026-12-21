@@ -66,15 +66,28 @@ const SITEMAP_EXCLUDED_PATTERNS = [
   /\/import-queue(?:\/|$)/,
   /\/404(?:\.html|\/)?$/,
   ...Object.keys(CANONICAL_ARTICLE_ROUTES).map((key) => {
-    const [system, id] = key.split("/");
-    return new RegExp(`/${system}/articles/${id}/?$`);
+    if (key.includes("/")) {
+      const [system, id] = key.split("/");
+      return new RegExp(`/${system}/articles/${id}/?$`);
+    }
+    return new RegExp(`/articles/${key}/?$`);
   }),
 ];
+
+const SYSTEMLESS_ARTICLE_REDIRECTS = Object.fromEntries(
+  Object.entries(CANONICAL_ARTICLE_ROUTES)
+    .filter(([key]) => !key.includes("/"))
+    .map(([id, target]) => [
+      `/articles/${id}/`,
+      `${siteBase}${target.replace(/^\/+/, "")}`,
+    ]),
+);
 
 export default defineConfig({
   site: "https://spheres.wiki",
   base: siteBase,
   redirects: {
+    ...SYSTEMLESS_ARTICLE_REDIRECTS,
     "/power/death/curse/": `${siteBase}power/death/curse-death/`,
     "/power/mana/bulwark/": `${siteBase}power/mana/bulwark-mana/`,
   },

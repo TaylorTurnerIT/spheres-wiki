@@ -737,4 +737,22 @@ describe("CoreEntryStore & WikiPlugin engine (Gate 4B)", () => {
     expect(lateDrawback.canonicalSpheres).toEqual(["dark"]);
     expect(lateDrawback.grants).toEqual([{ id: "strike-lb", kind: "feat" }]);
   });
+
+  it("resolves canonical article overrides for both system-scoped and systemless articles", () => {
+    const plugin = createCorePlugin({
+      canonicalArticleRoutes: {
+        about: "/about/",
+        "power/casting-traditions": "/power/casting-traditions/",
+      },
+    });
+    const articleType = plugin.entryTypes.find((t) => t.type === "article");
+    expect(articleType?.urlOf({ id: "about" })).toBe("/about/");
+    expect(articleType?.urlOf({ id: "unmapped" })).toBe("/articles/unmapped/");
+    expect(
+      articleType?.urlOf({ system: "power", id: "casting-traditions" }),
+    ).toBe("/power/casting-traditions/");
+    expect(articleType?.urlOf({ system: "power", id: "wild-magic" })).toBe(
+      "/power/articles/wild-magic/",
+    );
+  });
 });

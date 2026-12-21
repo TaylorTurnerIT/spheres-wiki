@@ -70,4 +70,25 @@ describe("link-checker malformed external URL guard", () => {
       "b/index.html: no generated target: /missing-root/",
     ]);
   });
+
+  it("rejects internal directory links missing a trailing slash while allowing direct files", () => {
+    const distDir = makeTempDist({
+      "index.html": `<!doctype html><html><body>
+        <a href="/power/">ok-dir</a>
+        <a href="/power">missing-slash</a>
+        <a href="/rss.xml">ok-file</a>
+      </body></html>`,
+      "power/index.html": `<!doctype html><html><body>Power</body></html>`,
+      "rss.xml": `<rss />`,
+    });
+
+    const result = runLinkCheck({
+      distDir,
+      checkIntegrity: () => [],
+    });
+
+    expect(result.errors).toEqual([
+      "index.html: missing trailing slash: /power",
+    ]);
+  });
 });
