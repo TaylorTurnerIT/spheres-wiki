@@ -1,16 +1,18 @@
 import type {
   AbilityScore,
-  DrawbackEntry,
+  AllowedCam,
+  DrawbackRuleData,
   EntryRef,
   ResolvedTraditionState,
   TraditionChoice,
   TraditionChoiceOption,
-  TraditionData,
   TraditionDiagnostic,
-  TraditionEntry,
   TraditionPredicate,
   TraditionRule,
+  TraditionRuleData,
+  TraditionRuleStore,
   TraditionSelection,
+  TraditionSummary,
 } from "./types";
 
 export interface TraditionRulesConfig {
@@ -18,6 +20,8 @@ export interface TraditionRulesConfig {
   readonly bonusSpellPointFormulas?: Readonly<Record<number, string>>;
   readonly maxBonusSpellPointTier?: number;
 }
+
+export const MAX_MANUAL_ADJUSTMENT = 99;
 
 const DEFAULT_CAM_OPTIONS: readonly AbilityScore[] = ["int", "wis", "cha"];
 
@@ -29,17 +33,18 @@ const DEFAULT_BONUS_SPELL_POINT_FORMULAS: Readonly<Record<number, string>> = {
   5: "+1 per level in a casting class",
 };
 
-type AllowedCam = {
-  ability: AbilityScore;
-  mode: "always" | "if-higher-than-base" | "fixed";
-};
+export function clampManualAdjustment(raw: unknown): number {
+  if (typeof raw !== "number" || !Number.isFinite(raw)) return 0;
+  return Math.min(MAX_MANUAL_ADJUSTMENT, Math.max(0, Math.trunc(raw)));
+}
 
-function byId<T extends { id: string }>(entries: T[]): Map<string, T> {
+function byId<T extends { id: string }>(entries: readonly T[]): Map<string, T> {
   return new Map(entries.map((entry) => [entry.id, entry]));
 }
 
 function refCount(ref: EntryRef): number {
-  return ref.count ?? 1;
+  if (typeof ref.count !== "number" || !Number.isFinite(ref.count)) return 1;
+  return Math.max(1, Math.trunc(ref.count));
 }
 
 function refKey(ref: EntryRef): string {
@@ -64,6 +69,20 @@ function appendUniqueRefs(refs: EntryRef[], additions: EntryRef[]): EntryRef[] {
   return result;
 }
 
+function cloneEntryRef(ref: EntryRef): EntryRef {
+  return { ...ref };
+}
+
+function cloneChoiceSelections(
+  choices: Record<string, string[]> | undefined,
+): Record<string, string[]> | undefined {
+  if (!choices) return undefined;
+  const entries = Object.entries(choices).map(
+    ([k, v]) => [k, [...v]] as [string, string[]],
+  );
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+}
+
 function choiceOptionsById(
   choices: TraditionChoice[],
 ): Map<string, TraditionChoiceOption> {
@@ -77,9 +96,9 @@ function choiceOptionsById(
 }
 
 function collectChoiceDefinitions(
-  selection: TraditionSelection,
-  data: TraditionData,
-): { tradition?: TraditionEntry; choices: TraditionChoice[] } {
+  selection: Omit<TraditionSelection, "choices">,
+  data: TraditionRuleStore,
+): { tradition?: TraditionRuleData; choices: TraditionChoice[] } {
   const drawbackMap = byId(data.drawbacks);
   const boonMap = byId(data.boons);
   const tradition = selection.traditionId
@@ -100,15 +119,24 @@ function collectChoiceDefinitions(
 
 function applyPresetChoiceSelections(
   selection: TraditionSelection,
-  tradition: TraditionEntry | undefined,
+  tradition: TraditionRuleData | undefined,
+  activeChoices: TraditionChoice[],
 ): TraditionSelection {
   if (!tradition?.choiceSelections) return selection;
+  const activeIds = new Set(activeChoices.map((choice) => choice.id));
+  const presetChoices: Record<string, string[]> = {};
+  for (const [choiceId, optionIds] of Object.entries(
+    tradition.choiceSelections,
+  )) {
+    if (activeIds.has(choiceId)) presetChoices[choiceId] = optionIds;
+  }
+  const merged = {
+    ...presetChoices,
+    ...(selection.choices ?? {}),
+  };
   return {
     ...selection,
-    choices: {
-      ...tradition.choiceSelections,
-      ...(selection.choices ?? {}),
-    },
+    choices: Object.keys(merged).length > 0 ? merged : undefined,
   };
 }
 
@@ -169,7 +197,7 @@ function selectedIds(state: ResolvedTraditionState): Set<string> {
 
 export function buildTraditionState(
   selection: TraditionSelection,
-  data: TraditionData,
+  data: TraditionRuleStore,
 ): ResolvedTraditionState {
   const drawbackMap = byId(data.drawbacks);
   const boonMap = byId(data.boons);
@@ -177,6 +205,7 @@ export function buildTraditionState(
   const selectionWithPresetChoices = applyPresetChoiceSelections(
     selection,
     initial.tradition,
+    initial.choices,
   );
   const expandedSelection = applyChoiceGrants(
     selectionWithPresetChoices,
@@ -206,25 +235,57 @@ export function buildTraditionState(
 }
 
 /**
- * Build a TraditionSelection pre-populated from a preset TraditionEntry.
- * Callers can pass the result directly to validateTradition or buildTraditionState.
+ * Drop choice keys whose owning tradition/drawback/boon is no longer selected,
+ * and drop option IDs that are not valid for the owning choice definition.
+ */
+export function pruneChoicesForSelection(
+  choices: Record<string, string[]> | undefined,
+  selection: Omit<TraditionSelection, "choices">,
+  data: TraditionRuleStore,
+): Record<string, string[]> | undefined {
+  if (!choices) return undefined;
+  const active = collectChoiceDefinitions(selection, data).choices;
+  const byChoiceId = new Map(active.map((choice) => [choice.id, choice]));
+  const pruned: Record<string, string[]> = {};
+
+  for (const [choiceId, optionIds] of Object.entries(choices)) {
+    const def = byChoiceId.get(choiceId);
+    if (!def) continue;
+    const validOptionIds =
+      def.options.length > 0 ? new Set(def.options.map((opt) => opt.id)) : null;
+    const kept: string[] = [];
+    const seen = new Set<string>();
+    for (const optionId of optionIds) {
+      if (seen.has(optionId)) continue;
+      if (validOptionIds && !validOptionIds.has(optionId)) continue;
+      seen.add(optionId);
+      kept.push(optionId);
+    }
+    if (kept.length > 0) pruned[choiceId] = kept;
+  }
+
+  return Object.keys(pruned).length > 0 ? pruned : undefined;
+}
+
+/**
+ * Build a TraditionSelection pre-populated from a preset tradition entry.
+ * Clones EntryRef arrays and choiceSelections so caller edits never mutate catalog data.
  */
 export function selectionFromTradition(
-  entry: TraditionEntry,
-  _data: TraditionData,
+  entry: TraditionRuleData,
+  _data: TraditionRuleStore,
 ): TraditionSelection {
   return {
     traditionId: entry.id,
     name: entry.name,
-    // Pre-set CAM only for fixed-mode traditions with exactly one ability
     cam:
       entry.cam.mode === "fixed" && entry.cam.abilities.length === 1
         ? entry.cam.abilities[0]
         : undefined,
-    drawbacks: entry.drawbacks ?? [],
-    sphereDrawbacks: entry.sphereDrawbacks ?? [],
-    boons: entry.boons ?? [],
-    choices: entry.choiceSelections,
+    drawbacks: (entry.drawbacks ?? []).map(cloneEntryRef),
+    sphereDrawbacks: (entry.sphereDrawbacks ?? []).map(cloneEntryRef),
+    boons: (entry.boons ?? []).map(cloneEntryRef),
+    choices: cloneChoiceSelections(entry.choiceSelections),
   };
 }
 
@@ -261,7 +322,7 @@ function ruleAddsDrawbackValue(
 
 function drawbackValue(
   ref: EntryRef,
-  entry: DrawbackEntry,
+  entry: DrawbackRuleData,
   state: ResolvedTraditionState,
 ): number {
   const extra = (entry.rules ?? []).reduce(
@@ -271,6 +332,7 @@ function drawbackValue(
   return (entry.drawbackValue + extra) * refCount(ref);
 }
 
+/** Raw general drawback value before GM manual adjustments. */
 export function calculateGeneralDrawbackValue(
   state: ResolvedTraditionState,
 ): number {
@@ -278,7 +340,6 @@ export function calculateGeneralDrawbackValue(
     if (entry.drawbackKind !== "general") return sum;
     return sum + drawbackValue(ref, entry, state);
   }, 0);
-  // Only sum addsDrawbackValue from choices on general drawbacks (B21)
   const generalChoices = state.drawbacks
     .filter(({ entry }) => entry.drawbackKind === "general")
     .flatMap(({ entry }) => entry.choices ?? []);
@@ -296,12 +357,14 @@ function calculateBoonCost(state: ResolvedTraditionState): number {
   );
 }
 
+/** Raw boon slots before GM manual adjustments. */
 export function calculateAvailableBoonSlots(
   state: ResolvedTraditionState,
 ): number {
   return Math.max(0, Math.floor(calculateGeneralDrawbackValue(state) / 2));
 }
 
+/** Raw unspent general drawback value before GM manual adjustments. */
 export function calculateUnspentDrawbackValue(
   state: ResolvedTraditionState,
 ): number {
@@ -344,7 +407,7 @@ function applyCamRuleToMap(
 }
 
 function traditionCamMode(
-  mode: TraditionEntry["cam"]["mode"],
+  mode: TraditionRuleData["cam"]["mode"],
 ): AllowedCam["mode"] {
   if (mode === "fixed") return "fixed";
   if (mode === "highest") return "if-higher-than-base";
@@ -352,7 +415,7 @@ function traditionCamMode(
 }
 
 function initialAllowedCams(
-  tradition: TraditionEntry | undefined,
+  tradition: TraditionRuleData | undefined,
   defaultCamOptions: readonly AbilityScore[] = DEFAULT_CAM_OPTIONS,
 ): Map<AbilityScore, AllowedCam["mode"]> {
   if (!tradition) {
@@ -410,7 +473,7 @@ export function getAllowedCastingAbilities(
 
 function missingRefDiagnostics(
   selection: TraditionSelection,
-  data: TraditionData,
+  data: TraditionRuleStore,
 ): TraditionDiagnostic[] {
   const knownDrawbacks = new Set(data.drawbacks.map((entry) => entry.id));
   const knownBoons = new Set(data.boons.map((entry) => entry.id));
@@ -597,35 +660,29 @@ function choiceDiagnostics(
   ];
 }
 
-export function validateTradition(
+function computeBudgetDiagnostics(
   selection: TraditionSelection,
-  data: TraditionData,
-  config?: TraditionRulesConfig,
+  state: ResolvedTraditionState,
+  usedBoonSlots: number,
+  totalBoonSlots: number,
+  allowedCams: AllowedCam[],
+  camOverride: boolean,
 ): TraditionDiagnostic[] {
-  const state = buildTraditionState(selection, data);
-  const diagnostics = [
-    ...missingRefDiagnostics(state.selection, data),
-    ...prerequisiteDiagnostics(state),
-    ...incompatibilityDiagnostics(state),
-    ...choiceDiagnostics(state),
-  ];
+  const diagnostics: TraditionDiagnostic[] = [];
 
-  const boonSlots = calculateAvailableBoonSlots(state);
-  const boonCost = calculateBoonCost(state);
-  if (boonCost > boonSlots) {
+  if (usedBoonSlots > totalBoonSlots) {
     diagnostics.push({
       severity: "error",
       code: "insufficient-drawbacks",
-      message: `Selected boons cost ${boonCost}, but only ${boonSlots} boon slots are available.`,
+      message: `Selected boons cost ${usedBoonSlots}, but only ${totalBoonSlots} boon slots are available.`,
       sourceIds: state.boons.map(({ entry }) => entry.id),
     });
   }
 
   if (
     selection.cam &&
-    !getAllowedCastingAbilities(state, config).some(
-      (c) => c.ability === selection.cam,
-    )
+    !camOverride &&
+    !allowedCams.some((c) => c.ability === selection.cam)
   ) {
     diagnostics.push({
       severity: "error",
@@ -636,4 +693,83 @@ export function validateTradition(
   }
 
   return diagnostics;
+}
+
+/**
+ * Single pure source of truth for Casting Tradition currency, boon slots,
+ * unspent GDV, bonus spell points, allowed CAMs, and validation diagnostics.
+ * Applies GM overrides consistently without mutating or dropping invalid CAM values.
+ */
+export function summarizeTradition(
+  selection: TraditionSelection,
+  data: TraditionRuleStore,
+  config?: TraditionRulesConfig,
+): TraditionSummary {
+  const state = buildTraditionState(selection, data);
+  const rawGeneralDrawbackValue = calculateGeneralDrawbackValue(state);
+  const manualGeneralDrawbackValue = clampManualAdjustment(
+    selection.manualGeneralDrawbackValue,
+  );
+  const totalGeneralDrawbackValue =
+    rawGeneralDrawbackValue + manualGeneralDrawbackValue;
+
+  const rawBoonSlots = Math.max(0, Math.floor(rawGeneralDrawbackValue / 2));
+  const boonSlotsFromGdv = Math.max(
+    0,
+    Math.floor(totalGeneralDrawbackValue / 2),
+  );
+  const manualBoonSlots = clampManualAdjustment(selection.manualBoonSlots);
+  const totalBoonSlots = Math.max(0, boonSlotsFromGdv + manualBoonSlots);
+
+  const usedBoonSlots = calculateBoonCost(state);
+  const chargedBoonSlots = Math.max(0, usedBoonSlots - manualBoonSlots);
+  const unspentGeneralDrawbackValue =
+    totalGeneralDrawbackValue - chargedBoonSlots * 2;
+  const bonusSpellPoints =
+    unspentGeneralDrawbackValue > 0
+      ? bonusSpellPointFormula(unspentGeneralDrawbackValue, config)
+      : null;
+
+  const allowedCams = getAllowedCastingAbilities(state, config);
+  const camOverride = selection.camOverride === true;
+
+  const diagnostics = [
+    ...missingRefDiagnostics(state.selection, data),
+    ...prerequisiteDiagnostics(state),
+    ...incompatibilityDiagnostics(state),
+    ...choiceDiagnostics(state),
+    ...computeBudgetDiagnostics(
+      selection,
+      state,
+      usedBoonSlots,
+      totalBoonSlots,
+      allowedCams,
+      camOverride,
+    ),
+  ];
+
+  return {
+    state,
+    rawGeneralDrawbackValue,
+    manualGeneralDrawbackValue,
+    totalGeneralDrawbackValue,
+    rawBoonSlots,
+    boonSlotsFromGdv,
+    manualBoonSlots,
+    totalBoonSlots,
+    usedBoonSlots,
+    unspentGeneralDrawbackValue,
+    bonusSpellPoints,
+    allowedCams,
+    camOverride,
+    diagnostics,
+  };
+}
+
+export function validateTradition(
+  selection: TraditionSelection,
+  data: TraditionRuleStore,
+  config?: TraditionRulesConfig,
+): TraditionDiagnostic[] {
+  return summarizeTradition(selection, data, config).diagnostics;
 }

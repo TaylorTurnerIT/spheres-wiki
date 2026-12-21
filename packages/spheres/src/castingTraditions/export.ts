@@ -1,52 +1,38 @@
-import { stripHtml } from "./builderCoreHelpers";
-import {
-  bonusSpellPointFormula,
-  buildTraditionState,
-  calculateUnspentDrawbackValue,
-  type TraditionRulesConfig,
-} from "./rules";
-import type { TraditionData, TraditionSelection } from "./types";
+import { getEntryPlainText } from "./builderCoreHelpers";
+import { summarizeTradition, type TraditionRulesConfig } from "./rules";
+import type {
+  EntryBodyFields,
+  EntryRef,
+  TraditionRuleStore,
+  TraditionSelection,
+} from "./types";
 
-type EntryWithBody = {
-  entry: { name: string };
-  ref: { count?: number; option?: string };
+type ExportItem = {
+  ref: EntryRef;
+  entry: EntryBodyFields & { id: string; name: string; sphere?: string };
 };
-
-function resolveEntryPlainText(entry: {
-  bodyPlain?: string;
-  bodyHtml?: string;
-}): string {
-  if (entry.bodyPlain) return entry.bodyPlain;
-  if (entry.bodyHtml) return stripHtml(entry.bodyHtml);
-  return "";
-}
 
 function appendDetailSection(
   lines: string[],
   heading: string,
-  items: Array<EntryWithBody>,
+  items: ExportItem[],
 ): void {
   if (items.length === 0) return;
   lines.push(`\n## ${heading}`);
   for (const { entry } of items) {
-    const body = resolveEntryPlainText(entry as any);
+    const body = getEntryPlainText(entry);
     if (!body) continue;
     lines.push(`\n> ### ${entry.name}`);
     lines.push(
       body
         .split("\n")
-        .map((l: string) => `> ${l}`)
+        .map((l) => `> ${l}`)
         .join("\n"),
     );
   }
 }
 
-function formatRefs(
-  refs: Array<{
-    ref: { count?: number; option?: string };
-    entry: { name: string; bodyPlain?: string };
-  }>,
-): string {
+function formatRefs(refs: ExportItem[]): string {
   if (refs.length === 0) return "None";
   return refs
     .map(({ ref, entry }) => {
@@ -57,13 +43,26 @@ function formatRefs(
     .join(", ");
 }
 
+function serializeExportItem({ ref, entry }: ExportItem) {
+  return {
+    id: entry.id,
+    name: entry.name,
+    ...(entry.sphere ? { sphere: entry.sphere } : {}),
+    count: ref.count ?? 1,
+    ...(ref.option ? { option: ref.option } : {}),
+    bodyHtml: entry.bodyHtml ?? "",
+    bodyPlain: getEntryPlainText(entry),
+  };
+}
+
 export function exportTraditionMarkdown(
   selection: TraditionSelection,
-  data: TraditionData,
+  data: TraditionRuleStore,
   detailed = false,
   rulesConfig?: TraditionRulesConfig,
 ): string {
-  const state = buildTraditionState(selection, data);
+  const summary = summarizeTradition(selection, data, rulesConfig);
+  const { state } = summary;
   const notes = selection.notes?.trim();
   const lines = [
     `# ${selection.name || "Custom Tradition"}`,
@@ -78,15 +77,21 @@ export function exportTraditionMarkdown(
     );
   }
 
-  const unspent = calculateUnspentDrawbackValue(state);
-  const spellPointBoon = bonusSpellPointFormula(unspent, rulesConfig);
   const boonDisplay = state.boons.length > 0 ? formatRefs(state.boons) : null;
   lines.push(
-    `**Boons:** ${[boonDisplay, spellPointBoon].filter(Boolean).join("; ") || "None"}`,
+    `**Boons:** ${[boonDisplay, summary.bonusSpellPoints].filter(Boolean).join("; ") || "None"}`,
   );
 
-  if (selection.camOverride) {
-    lines.push(`**CAM Override:** Yes (GM)`);
+  if (summary.manualGeneralDrawbackValue > 0) {
+    lines.push(
+      `**GM Drawback Adjustment:** +${summary.manualGeneralDrawbackValue}`,
+    );
+  }
+  if (summary.manualBoonSlots > 0) {
+    lines.push(`**GM Boon Slots Adjustment:** +${summary.manualBoonSlots}`);
+  }
+  if (summary.camOverride) {
+    lines.push("**CAM Override:** Yes (GM)");
   }
 
   if (detailed) {
@@ -104,43 +109,23 @@ export function exportTraditionMarkdown(
 
 export function exportTraditionJson(
   selection: TraditionSelection,
-  data: TraditionData,
+  data: TraditionRuleStore,
+  rulesConfig?: TraditionRulesConfig,
 ): string {
-  const state = buildTraditionState(selection, data);
+  const summary = summarizeTradition(selection, data, rulesConfig);
+  const { state } = summary;
   const notes = selection.notes?.trim();
   return JSON.stringify(
     {
       name: selection.name ?? "Custom Tradition",
       ...(notes ? { notes } : {}),
       cam: selection.cam,
-      camOverride: selection.camOverride ?? false,
-      manualDrawbackOverride: selection.manualGeneralDrawbackValue ?? 0,
-      manualBoonSlots: selection.manualBoonSlots ?? 0,
-      drawbacks: state.drawbacks.map(({ ref, entry }) => ({
-        id: entry.id,
-        name: entry.name,
-        count: ref.count ?? 1,
-        option: ref.option,
-        bodyHtml: (entry as any).bodyHtml ?? "",
-        bodyPlain: resolveEntryPlainText(entry as any),
-      })),
-      sphereDrawbacks: state.sphereDrawbacks.map(({ ref, entry }) => ({
-        id: entry.id,
-        name: entry.name,
-        sphere: entry.sphere,
-        count: ref.count ?? 1,
-        option: ref.option,
-        bodyHtml: (entry as any).bodyHtml ?? "",
-        bodyPlain: resolveEntryPlainText(entry as any),
-      })),
-      boons: state.boons.map(({ ref, entry }) => ({
-        id: entry.id,
-        name: entry.name,
-        count: ref.count ?? 1,
-        option: ref.option,
-        bodyHtml: (entry as any).bodyHtml ?? "",
-        bodyPlain: resolveEntryPlainText(entry as any),
-      })),
+      camOverride: summary.camOverride,
+      manualDrawbackOverride: summary.manualGeneralDrawbackValue,
+      manualBoonSlots: summary.manualBoonSlots,
+      drawbacks: state.drawbacks.map(serializeExportItem),
+      sphereDrawbacks: state.sphereDrawbacks.map(serializeExportItem),
+      boons: state.boons.map(serializeExportItem),
       choices: selection.choices,
     },
     null,

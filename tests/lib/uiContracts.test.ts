@@ -1214,7 +1214,7 @@ describe("SEO social metadata, ARIA, navigation, and print CSS contracts", () =>
     );
     expect(spherePage).toContain('headingTag="h2"');
     expect(ctBuilder).toContain(
-      '<h4 id="tb-summary-name" class="builder-summary-name">',
+      '<h4 id="tb-summary-name" class="builder-summary-name" data-tb-summary-name>',
     );
   });
 

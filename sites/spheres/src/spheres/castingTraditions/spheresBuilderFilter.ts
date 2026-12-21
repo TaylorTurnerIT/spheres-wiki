@@ -4,7 +4,7 @@
 
 import type { BuilderStore } from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
 import type { BuilderStoreFilter } from "@spheres-wiki/spheres/castingTraditions/traditionBuilderClient";
-import { filterBuilderStoreForPreferences } from "@/spheres/castingTraditions/builderHelpers";
+import { filterBuilderStoreForPreferences } from "@/spheres/castingTraditions/builderFilter";
 import {
   type ContentPreferences,
   readPreferences,

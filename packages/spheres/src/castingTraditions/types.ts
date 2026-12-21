@@ -1,5 +1,27 @@
 export type AbilityScore = "str" | "dex" | "con" | "int" | "wis" | "cha";
 
+export type DrawbackKind = "general" | "sphere" | "dual-sphere";
+export type DrawbackBuyoff = "talent" | "feat" | "none" | "custom";
+export type TraditionKind = "standard" | "custom" | "card" | "variant";
+export type TraditionMagicType =
+  "arcane" | "divine" | "psychic" | "other" | "none" | "custom";
+
+export type TraditionCam = {
+  mode: "fixed" | "choose-one" | "highest";
+  abilities: AbilityScore[];
+};
+
+export type AllowedCam = {
+  ability: AbilityScore;
+  mode: "always" | "if-higher-than-base" | "fixed";
+};
+
+export type EntryBodyFields = {
+  snippet?: string;
+  bodyHtml?: string;
+  bodyPlain?: string;
+};
+
 export type EntryRef = {
   id: string;
   label?: string;
@@ -76,6 +98,54 @@ export type RepeatRule = {
   valueMode?: "flat" | "per-selection" | "scaling";
 };
 
+export type DrawbackRuleData = EntryBodyFields & {
+  id: string;
+  name: string;
+  drawbackKind: DrawbackKind;
+  drawbackValue: number;
+  sphere?: string;
+  canonicalSphere?: string;
+  spheres?: string[];
+  grants?: EntryRef[];
+  buyoff?: DrawbackBuyoff;
+  repeat?: RepeatRule;
+  choices?: TraditionChoice[];
+  requires?: TraditionPredicate;
+  incompatible?: string[];
+  rules?: TraditionRule[];
+};
+
+export type BoonRuleData = EntryBodyFields & {
+  id: string;
+  name: string;
+  boonCost: number;
+  repeat?: RepeatRule;
+  choices?: TraditionChoice[];
+  requires?: TraditionPredicate;
+  incompatible?: string[];
+  rules?: TraditionRule[];
+};
+
+export type TraditionRuleData = {
+  id: string;
+  name: string;
+  traditionKind: TraditionKind;
+  magicType?: TraditionMagicType;
+  cam: TraditionCam;
+  drawbacks: EntryRef[];
+  sphereDrawbacks?: EntryRef[];
+  boons: EntryRef[];
+  choices?: TraditionChoice[];
+  choiceSelections?: Record<string, string[]>;
+  rules?: TraditionRule[];
+};
+
+export type TraditionRuleStore = {
+  drawbacks: readonly DrawbackRuleData[];
+  boons: readonly BoonRuleData[];
+  traditions?: readonly TraditionRuleData[];
+};
+
 export type SpheresBaseEntry = {
   id: string;
   canonicalId?: string;
@@ -87,53 +157,26 @@ export type SpheresBaseEntry = {
   summary?: string;
 };
 
-export type DrawbackEntry = SpheresBaseEntry & {
-  type: "drawback";
-  system: string;
-  drawbackKind: "general" | "sphere" | "dual-sphere";
-  drawbackValue: number;
-  sphere?: string;
-  canonicalSphere?: string;
-  spheres?: string[];
-  grants?: EntryRef[];
-  buyoff?: "talent" | "feat" | "none" | "custom";
-  repeat?: RepeatRule;
-  choices?: TraditionChoice[];
-  requires?: TraditionPredicate;
-  incompatible?: string[];
-  rules?: TraditionRule[];
-};
-
-export type BoonEntry = SpheresBaseEntry & {
-  type: "boon";
-  system: string;
-  boonCost: number;
-  repeat?: RepeatRule;
-  choices?: TraditionChoice[];
-  requires?: TraditionPredicate;
-  incompatible?: string[];
-  rules?: TraditionRule[];
-};
-
-export type TraditionEntry = SpheresBaseEntry & {
-  type: "tradition";
-  system: string;
-  traditionKind: "standard" | "custom" | "card" | "variant";
-  magicType?: "arcane" | "divine" | "psychic" | "other" | "none" | "custom";
-  cam: {
-    mode: "fixed" | "choose-one" | "highest";
-    abilities: AbilityScore[];
+export type DrawbackEntry = SpheresBaseEntry &
+  DrawbackRuleData & {
+    type: "drawback";
+    system: string;
   };
-  drawbacks: EntryRef[];
-  sphereDrawbacks?: EntryRef[];
-  boons: EntryRef[];
-  choices?: TraditionChoice[];
-  choiceSelections?: Record<string, string[]>;
-  classes?: string[];
-  parentTradition?: string;
-  notes?: string[];
-  rules?: TraditionRule[];
-};
+
+export type BoonEntry = SpheresBaseEntry &
+  BoonRuleData & {
+    type: "boon";
+    system: string;
+  };
+
+export type TraditionEntry = SpheresBaseEntry &
+  TraditionRuleData & {
+    type: "tradition";
+    system: string;
+    classes?: string[];
+    parentTradition?: string;
+    notes?: string[];
+  };
 
 export type TraditionSelection = {
   traditionId?: string;
@@ -149,6 +192,20 @@ export type TraditionSelection = {
   choices?: Record<string, string[]>;
 };
 
+export type TraditionDraft = {
+  traditionId?: string;
+  name?: string;
+  notes?: string;
+  cam?: AbilityScore;
+  camOverride: boolean;
+  manualGeneralDrawbackValue: number;
+  manualBoonSlots: number;
+  drawbacks: EntryRef[];
+  sphereDrawbacks: EntryRef[];
+  boons: EntryRef[];
+  choices?: Record<string, string[]>;
+};
+
 export type TraditionData = {
   drawbacks: DrawbackEntry[];
   boons: BoonEntry[];
@@ -157,11 +214,11 @@ export type TraditionData = {
 
 export type ResolvedTraditionState = {
   selection: TraditionSelection;
-  tradition?: TraditionEntry;
+  tradition?: TraditionRuleData;
   choices: TraditionChoice[];
-  drawbacks: Array<{ ref: EntryRef; entry: DrawbackEntry }>;
-  sphereDrawbacks: Array<{ ref: EntryRef; entry: DrawbackEntry }>;
-  boons: Array<{ ref: EntryRef; entry: BoonEntry }>;
+  drawbacks: Array<{ ref: EntryRef; entry: DrawbackRuleData }>;
+  sphereDrawbacks: Array<{ ref: EntryRef; entry: DrawbackRuleData }>;
+  boons: Array<{ ref: EntryRef; entry: BoonRuleData }>;
 };
 
 export type TraditionDiagnostic = {
@@ -170,3 +227,32 @@ export type TraditionDiagnostic = {
   message: string;
   sourceIds: string[];
 };
+
+export type TraditionSummary = {
+  state: ResolvedTraditionState;
+  rawGeneralDrawbackValue: number;
+  manualGeneralDrawbackValue: number;
+  totalGeneralDrawbackValue: number;
+  rawBoonSlots: number;
+  boonSlotsFromGdv: number;
+  manualBoonSlots: number;
+  totalBoonSlots: number;
+  usedBoonSlots: number;
+  unspentGeneralDrawbackValue: number;
+  bonusSpellPoints: string | null;
+  allowedCams: AllowedCam[];
+  camOverride: boolean;
+  diagnostics: TraditionDiagnostic[];
+};
+
+export type SaveStatus =
+  | { kind: "idle" }
+  | { kind: "dirty" }
+  | { kind: "saved"; label: "Saved" | "Imported" }
+  | { kind: "error"; message: string };
+
+export type ResetConfirmationState =
+  { kind: "idle" } | { kind: "confirming"; expiresAt: number };
+
+export type UrlSyncState =
+  { kind: "hydrating" } | { kind: "clean" } | { kind: "dirty"; dueAt: number };

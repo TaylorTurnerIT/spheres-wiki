@@ -1,24 +1,28 @@
 import {
+  type BuilderStore,
+  SAVED_TRADITIONS_STORAGE_KEY,
+  sanitizeSavedTraditionRecord,
+} from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
+import {
   exportTraditionJson,
   exportTraditionMarkdown,
 } from "@spheres-wiki/spheres/castingTraditions/export";
 import {
   buildBuilderShareUrl,
   buildTraditionShareUrl,
+  decodeLegacyUrlParams,
   decodeTraditionShareToken,
+  draftToSharePayload,
   encodeTraditionShareToken,
   extractShareTokenFromLocation,
   isSameSavedTraditionContent,
   type SharedTraditionPayload,
+  sharedTraditionToDraft,
   sharedTraditionToSavedRecord,
   sharedTraditionToSelection,
 } from "@spheres-wiki/spheres/castingTraditions/shareLink";
+import type { TraditionDraft } from "@spheres-wiki/spheres/castingTraditions/types";
 import { describe, expect, it, vi } from "vitest";
-import {
-  type BuilderStore,
-  SAVED_TRADITIONS_STORAGE_KEY,
-  sanitizeSavedTraditionRecord,
-} from "../../sites/spheres/src/spheres/castingTraditions/builderHelpers";
 import {
   buildSharedTraditionModel,
   saveSharedTraditionToStorage,
@@ -48,8 +52,6 @@ function makeTestStore(): BuilderStore {
         name: "Somatic Casting",
         drawbackKind: "general",
         drawbackValue: 1,
-        sphere: null,
-        spheres: null,
         sourceBookTitle: "Ultimate Spheres of Power",
         tags: [],
         bodyHtml: "<p>You must gesture to cast.</p>",
@@ -60,8 +62,6 @@ function makeTestStore(): BuilderStore {
         name: "Verbal Casting",
         drawbackKind: "general",
         drawbackValue: 1,
-        sphere: null,
-        spheres: null,
         sourceBookTitle: "Ultimate Spheres of Power",
         tags: [],
         bodyHtml: "<p>You must speak to cast.</p>",
@@ -72,8 +72,6 @@ function makeTestStore(): BuilderStore {
         name: "Focus Casting (Original)",
         drawbackKind: "general",
         drawbackValue: 1,
-        sphere: null,
-        spheres: null,
         sourceBookTitle: "Spheres of Power",
         provenance: "edition:original",
         tags: [],
@@ -86,7 +84,6 @@ function makeTestStore(): BuilderStore {
         drawbackKind: "sphere",
         drawbackValue: 0,
         sphere: "destruction",
-        spheres: null,
         sourceBookTitle: "Ultimate Spheres of Power",
         tags: [],
         bodyHtml: "<p>You are limited to one blast type.</p>",
@@ -109,7 +106,7 @@ function makeTestStore(): BuilderStore {
         id: "traditional-magic",
         name: "Traditional Magic",
         traditionKind: "standard",
-        cam: { mode: "choice", abilities: ["int", "wis", "cha"] },
+        cam: { mode: "choose-one", abilities: ["int", "wis", "cha"] },
         drawbacks: [{ id: "somatic-casting" }, { id: "verbal-casting" }],
         sphereDrawbacks: [],
         boons: [{ id: "easy-focus" }],
@@ -306,8 +303,93 @@ describe("casting traditions share link codec", () => {
       buildTraditionShareUrl("v1.tok", "https://example.com/", "/wiki"),
     ).toBe("https://example.com/wiki/power/casting-traditions/share/#v1.tok");
     expect(buildBuilderShareUrl("v1.tok", "/")).toBe(
-      "/power/casting-traditions/?share=v1.tok#builder",
+      "/power/casting-traditions/#share=v1.tok",
     );
+    expect(
+      extractShareTokenFromLocation({ hash: "#builder&share=v1.combo" }),
+    ).toBe("v1.combo");
+    expect(decodeLegacyUrlParams("?d=somatic-casting&cam=wis")).toEqual({
+      cam: "wis",
+      camOverride: false,
+      manualGeneralDrawbackValue: 0,
+      manualBoonSlots: 0,
+      drawbacks: [{ id: "somatic-casting" }],
+      sphereDrawbacks: [],
+      boons: [],
+    });
+    expect(decodeLegacyUrlParams("?cam=invalid")).toEqual({
+      camOverride: false,
+      manualGeneralDrawbackValue: 0,
+      manualBoonSlots: 0,
+      drawbacks: [],
+      sphereDrawbacks: [],
+      boons: [],
+    });
+  });
+
+  it("round-trips full EntryRef metadata, choices, notes, and GM overrides losslessly", async () => {
+    const draft: TraditionDraft = {
+      traditionId: "traditional-magic",
+      name: "Lossless Tradition",
+      notes: "Line 1\nLine 2",
+      cam: "con",
+      camOverride: true,
+      manualGeneralDrawbackValue: 3,
+      manualBoonSlots: 2,
+      drawbacks: [
+        { id: "somatic-casting", count: 2 },
+        { id: "focus-casting", option: "wand" },
+        { id: "focus-casting", option: "amulet" },
+      ],
+      sphereDrawbacks: [
+        { id: "energy-focus", sphere: "destruction", option: "fire" },
+      ],
+      boons: [{ id: "easy-focus", count: 2 }],
+      choices: { "energy-focus": ["fire"] },
+    };
+
+    const payload = draftToSharePayload(draft);
+    const token = await encodeTraditionShareToken(payload);
+    const decoded = await decodeTraditionShareToken(token);
+    expect(decoded).not.toBeNull();
+    if (!decoded) return;
+
+    const roundTripped = sharedTraditionToDraft(decoded);
+    expect(roundTripped).toEqual(draft);
+
+    const selection = sharedTraditionToSelection(decoded);
+    expect(selection.drawbacks).toEqual(draft.drawbacks);
+    expect(selection.sphereDrawbacks).toEqual(draft.sphereDrawbacks);
+    expect(selection.boons).toEqual(draft.boons);
+
+    // Records differing only in EntryRef metadata must not be deduplicated as identical.
+    const recA = sharedTraditionToSavedRecord(decoded, "a", 1);
+    const recB = sharedTraditionToSavedRecord(
+      { ...decoded, drawbackRefs: undefined },
+      "b",
+      2,
+    );
+    expect(isSameSavedTraditionContent(recA, recB)).toBe(false);
+  });
+
+  it("sanitizes malicious dr/sdr/br wire ref arrays and ignores orphan refs", async () => {
+    const malicious = {
+      d: ["somatic-casting"],
+      dr: [
+        { i: "somatic-casting", k: 500, o: "x".repeat(250), sp: "__proto__" },
+        { i: "not-in-d", k: 2 },
+        { i: "__proto__", k: 2 },
+        "bad-item",
+      ],
+    };
+    const encoded = btoa(JSON.stringify(malicious))
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+    const decoded = await decodeTraditionShareToken(`v1u.${encoded}`);
+    expect(decoded?.drawbackRefs).toEqual([
+      { id: "somatic-casting", count: 99, option: "x".repeat(160) },
+    ]);
   });
 });
 
@@ -339,22 +421,16 @@ describe("notes support and shared preview helpers", () => {
       sphereDrawbacks: [],
       boons: ["easy-focus"],
     });
-    const data = {
-      drawbacks: store.drawbacks as any[],
-      boons: store.boons as any[],
-      traditions: store.traditions as any[],
-    };
-
-    const md = exportTraditionMarkdown(selection, data, false);
+    const md = exportTraditionMarkdown(selection, store, false);
     expect(md).toContain(
       "# Ash Tradition\n\nHouse rule: free obsidian focus.\n",
     );
 
-    const parsedJson = JSON.parse(exportTraditionJson(selection, data));
+    const parsedJson = JSON.parse(exportTraditionJson(selection, store));
     expect(parsedJson.notes).toBe("House rule: free obsidian focus.");
 
     const withoutNotes = JSON.parse(
-      exportTraditionJson({ ...selection, notes: undefined }, data),
+      exportTraditionJson({ ...selection, notes: undefined }, store),
     );
     expect("notes" in withoutNotes).toBe(false);
   });

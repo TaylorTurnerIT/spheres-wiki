@@ -4,44 +4,64 @@
 import { getClientEntryPolicy } from "@spheres-wiki/core/contracts/entryPolicy";
 import { escapeHtml } from "@spheres-wiki/core/lib/html";
 import {
-  addDrawbackIdToSelection,
-  type BuilderBodiesPayload,
+  bindDelegatedChecklists,
+  bindDelegatedDiagnostics,
+  type ChecklistBucket,
+  renderBoons,
+  renderDiagnosticsPanel,
+  renderGeneralDrawbacks,
+  renderSphereDrawbacks,
+  syncChecklistSelections,
+} from "./builderChecklists";
+import {
   type BuilderStore,
-  type ClientDrawback,
-  collectRequiredIds,
-  filterByText,
-  formatIncompatibleName,
-  groupBySphere,
+  draftToSelection,
+  findSafePrerequisiteFix,
   hydrateBuilderStoreBodies,
-  isSafeFix,
-  loadSavedTraditionsFromStorage,
   parseValidCam,
-  prerequisiteExcerpt,
-  pruneSelectionForStore,
-  resolveEntrySnippet,
-  SAVED_TRADITIONS_SCHEMA_VERSION,
-  type SavedTraditionRecord,
-  type SelectedIds,
-  sanitizeSavedTraditionRecord,
   sanitizeTraditionNotes,
-  saveSavedTraditionsToStorage,
+  selectionToDraft,
 } from "./builderCoreHelpers";
 import {
-  bonusSpellPointFormula,
-  buildTraditionState,
-  calculateAvailableBoonSlots,
-  calculateGeneralDrawbackValue,
-  calculateUnspentDrawbackValue,
-  getAllowedCastingAbilities,
+  type BuilderDom,
+  createRootMountGuard,
+  createScheduler,
+  queryBuilderDom,
+  setSelectOptions,
+} from "./builderDom";
+import {
+  bindExportFormatControls,
+  copyTextWithFeedback,
+  hasBuilderActivationIntent,
+  hasShareTokenInLocation,
+  hydrateFromLocation,
+  type LocationLike,
+} from "./builderSharedUi";
+import {
+  deleteSelectedSavedTradition,
+  exportBackupCatalog,
+  importBackupCatalog,
+  loadSavedTraditionDraft,
+  manualSaveTradition,
+  populateSavedDropdown,
+} from "./builderStorage";
+import { fetchBuilderBodies, fetchBuilderStore } from "./builderStore";
+import { type BuilderUrlSync, createBuilderUrlSync } from "./builderUrlSync";
+import {
+  pruneChoicesForSelection,
   selectionFromTradition,
+  summarizeTradition,
   type TraditionRulesConfig,
-  validateTradition,
 } from "./rules";
 import type { SharedTraditionPayload } from "./shareLink";
 import type {
   AbilityScore,
-  TraditionPredicate,
-  TraditionSelection,
+  EntryRef,
+  ResetConfirmationState,
+  SaveStatus,
+  TraditionDraft,
+  TraditionSummary,
+  UrlSyncState,
 } from "./types";
 
 type ExportModule = typeof import("./export");
@@ -70,39 +90,37 @@ function loadShareLinkModule(): Promise<ShareLinkModule> {
   return shareLinkModulePromise;
 }
 
-interface TraditionBuilderApi {
-  toggleEntry: (id: string, kind: string) => void;
-  syncActionButtons: () => void;
-}
-
 export interface BuilderStoreFilter {
   getSignature(): string;
   filterStore(rawStore: BuilderStore): BuilderStore;
   subscribe(onChange: () => void, signal: AbortSignal): void;
 }
 
-interface TraditionBuilderOptions {
+export type PendingAddAction = {
+  id: string;
+  kind: string;
+};
+
+export interface TraditionBuilderOptions {
   rulesConfig?: TraditionRulesConfig;
   storeFilter?: BuilderStoreFilter;
 }
 
-interface BuilderState {
-  traditionId?: string;
-  choices?: Record<string, string[]>;
-  drawbacks: string[];
-  sphereDrawbacks: string[];
-  boons: string[];
-  cam?: string;
-  camOverride: boolean;
-  manualGDV: number;
-  manualBoonSlots: number;
-  exportMode: "md" | "json";
-  detailedExport: boolean;
-  saveStatus: string;
+export interface ActivateTraditionBuilderOptions
+  extends TraditionBuilderOptions {
+  initialLocation?: LocationLike;
+  pendingAddAction?: PendingAddAction;
+}
+
+interface BuilderControllerHandle {
+  applyLocation: (loc: LocationLike) => Promise<void>;
+  toggleEntry: (id: string, kind: string) => void;
+  flushUrl: () => void;
+  syncActionButtons: () => void;
 }
 
 interface BuilderCtx {
-  root: HTMLElement;
+  dom: BuilderDom;
   signal: AbortSignal;
   rulesConfig?: TraditionRulesConfig;
   storeFilter: BuilderStoreFilter;
@@ -114,9 +132,20 @@ interface BuilderCtx {
   rawStore: BuilderStore;
   store: BuilderStore;
   prefsSig: string;
-  state: BuilderState;
+  draft: TraditionDraft;
+  lastSummary: TraditionSummary | null;
+  exportMode: "md" | "json";
+  detailedExport: boolean;
+  saveStatus: SaveStatus;
+  resetState: ResetConfirmationState;
+  urlSyncState: UrlSyncState;
+  urlSync: BuilderUrlSync;
   schedule: (cb: () => void, ms: number) => void;
-  onUpdate: (fullRender?: boolean, syncUrl?: boolean) => void;
+  onUpdate: (opts?: {
+    fullRender?: boolean;
+    syncUrl?: boolean;
+    markDirty?: boolean;
+  }) => void;
 }
 
 const ABILITY_NAMES: Readonly<Record<AbilityScore, string>> = {
@@ -132,9 +161,18 @@ const DEFAULT_PF1E_CAM_TOOLTIP =
   "Unless a particular boon or magic trait is being used, this choice must be made from Intelligence, Wisdom, or Charisma. With GM permission, this can be overwritten by clicking the lock icon.";
 
 const DEFAULT_SHARE_PATH = "power/casting-traditions/share/";
+const RESET_CONFIRM_WINDOW_MS = 4000;
 
-const ANCHOR_ICON_SVG =
-  '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></svg>';
+function emptyDraft(): TraditionDraft {
+  return {
+    camOverride: false,
+    manualGeneralDrawbackValue: 0,
+    manualBoonSlots: 0,
+    drawbacks: [],
+    sphereDrawbacks: [],
+    boons: [],
+  };
+}
 
 function joinAbilityList(abilities: readonly AbilityScore[]): string {
   const labels = abilities.map((a) => ABILITY_NAMES[a] ?? a.toUpperCase());
@@ -269,7 +307,7 @@ function createDefaultStoreFilter(): BuilderStoreFilter {
         (t) =>
           visible(t) &&
           t.drawbacks.every((r) => isAllowed(r.id, rawD, visD)) &&
-          t.sphereDrawbacks.every((r) => isAllowed(r.id, rawD, visD)) &&
+          (t.sphereDrawbacks ?? []).every((r) => isAllowed(r.id, rawD, visD)) &&
           t.boons.every((r) => isAllowed(r.id, rawB, visB)),
       );
       return { drawbacks, boons, traditions };
@@ -281,202 +319,136 @@ function createDefaultStoreFilter(): BuilderStoreFilter {
   };
 }
 
-function getInputValue(id: string): string {
-  return (document.getElementById(id) as HTMLInputElement | null)?.value ?? "";
+function renderSaveStatus(dom: BuilderDom, status: SaveStatus): void {
+  const el = dom.saveStatus;
+  if (!el) return;
+  switch (status.kind) {
+    case "idle":
+      el.textContent = "";
+      return;
+    case "dirty":
+      el.textContent = "Unsaved changes";
+      return;
+    case "saved":
+      el.textContent = status.label;
+      return;
+    case "error":
+      el.textContent = status.message;
+      return;
+  }
 }
 
-function setInputValue(id: string, value: string): void {
-  const el = document.getElementById(id) as
-    | HTMLInputElement
-    | HTMLTextAreaElement
-    | HTMLSelectElement
-    | null;
-  if (el) el.value = value;
+function renderResetButton(
+  dom: BuilderDom,
+  state: ResetConfirmationState,
+): void {
+  const btn = dom.resetBtn;
+  if (!btn) return;
+  const confirming = state.kind === "confirming";
+  btn.textContent = confirming ? "Confirm Reset?" : "Reset to Defaults";
+  btn.classList.toggle("is-confirming", confirming);
 }
 
-function setElementText(id: string, text: string): void {
-  const el = document.getElementById(id);
-  if (el) el.textContent = text;
-}
-
-function showShareStatus(message: string): void {
-  const el = document.getElementById("tb-share-status");
+function showShareStatus(dom: BuilderDom, message: string): void {
+  const el = dom.shareStatus;
   if (!el) return;
   el.textContent = message;
   el.hidden = !message;
 }
 
-function getSelectedIds(state: BuilderState): SelectedIds {
-  return {
-    drawbacks: state.drawbacks,
-    sphereDrawbacks: state.sphereDrawbacks,
-    boons: state.boons,
-  };
+function setInputValue(
+  el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null,
+  value: string,
+): void {
+  if (el) el.value = value;
 }
 
-function toTraditionData(store: BuilderStore) {
-  return {
-    drawbacks: store.drawbacks as any[],
-    boons: store.boons as any[],
-    traditions: store.traditions as any[],
-  };
+function syncDraftToInputs(dom: BuilderDom, draft: TraditionDraft): void {
+  setInputValue(dom.name, draft.name ?? "");
+  setInputValue(dom.notes, draft.notes ?? "");
+  setInputValue(dom.loadTradition, draft.traditionId ?? "");
+  dom.root
+    .querySelectorAll<HTMLInputElement>('input[name="tb-cam"]')
+    .forEach((radio) => {
+      radio.checked = radio.value === draft.cam;
+    });
 }
 
-function getSelection(state: BuilderState): TraditionSelection {
-  return {
-    traditionId: state.traditionId,
-    name: getInputValue("tb-name") || undefined,
-    notes: sanitizeTraditionNotes(getInputValue("tb-notes")),
-    cam: state.cam as AbilityScore | undefined,
-    camOverride: state.camOverride || undefined,
-    manualGeneralDrawbackValue: state.manualGDV || undefined,
-    manualBoonSlots: state.manualBoonSlots || undefined,
-    drawbacks: state.drawbacks.map((id) => ({ id })),
-    sphereDrawbacks: state.sphereDrawbacks.map((id) => ({ id })),
-    boons: state.boons.map((id) => ({ id })),
-    choices: state.choices,
-  };
-}
-
-function getSharePayload(state: BuilderState): SharedTraditionPayload {
-  const name = getInputValue("tb-name").trim() || undefined;
-  const notes = sanitizeTraditionNotes(getInputValue("tb-notes"));
-  return {
-    ...(name ? { name } : {}),
-    ...(notes ? { notes } : {}),
-    ...(state.cam ? { cam: parseValidCam(state.cam) } : {}),
-    camOverride: state.camOverride,
-    manualGDV: state.manualGDV,
-    manualBoonSlots: state.manualBoonSlots,
-    ...(state.traditionId ? { traditionId: state.traditionId } : {}),
-    ...(state.choices ? { choices: state.choices } : {}),
-    drawbacks: [...state.drawbacks],
-    sphereDrawbacks: [...state.sphereDrawbacks],
-    boons: [...state.boons],
-  };
-}
-
-function cssEscapeSelectorValue(value: string): string {
-  return typeof CSS !== "undefined" && typeof CSS.escape === "function"
-    ? CSS.escape(value)
-    : value.replace(/["\\]/g, "\\$&");
-}
-
-function findFocusSelector(container: HTMLElement): string | null {
-  const active = document.activeElement as HTMLElement | null;
-  if (!active || !container.contains(active)) return null;
-  const checkbox = active.closest<HTMLInputElement>(
-    "input[data-drawback], input[data-sphere-drawback], input[data-boon]",
+function pruneDraftRefs(
+  draft: TraditionDraft,
+  store: BuilderStore,
+): { draft: TraditionDraft; pruned: boolean } {
+  const drawbackIds = new Set(store.drawbacks.map((d) => d.id));
+  const boonIds = new Set(store.boons.map((b) => b.id));
+  const drawbacks = draft.drawbacks.filter((ref) => drawbackIds.has(ref.id));
+  const sphereDrawbacks = draft.sphereDrawbacks.filter((ref) =>
+    drawbackIds.has(ref.id),
   );
-  if (checkbox?.dataset.drawback) {
-    return `input[data-drawback="${cssEscapeSelectorValue(checkbox.dataset.drawback)}"]`;
-  }
-  if (checkbox?.dataset.sphereDrawback) {
-    return `input[data-sphere-drawback="${cssEscapeSelectorValue(checkbox.dataset.sphereDrawback)}"]`;
-  }
-  if (checkbox?.dataset.boon) {
-    return `input[data-boon="${cssEscapeSelectorValue(checkbox.dataset.boon)}"]`;
-  }
-  if (active instanceof HTMLAnchorElement && active.dataset.anchorId) {
-    return `a[data-anchor-id="${cssEscapeSelectorValue(active.dataset.anchorId)}"]`;
-  }
-  return null;
+  const boons = draft.boons.filter((ref) => boonIds.has(ref.id));
+  const traditionId =
+    draft.traditionId &&
+    store.traditions.some((t) => t.id === draft.traditionId)
+      ? draft.traditionId
+      : undefined;
+  const pruned =
+    drawbacks.length !== draft.drawbacks.length ||
+    sphereDrawbacks.length !== draft.sphereDrawbacks.length ||
+    boons.length !== draft.boons.length;
+  const choices = pruneChoicesForSelection(
+    draft.choices,
+    { traditionId, drawbacks, sphereDrawbacks, boons },
+    store,
+  );
+  return {
+    draft: {
+      ...draft,
+      traditionId,
+      drawbacks,
+      sphereDrawbacks,
+      boons,
+      choices,
+    },
+    pruned,
+  };
 }
 
-function withPreservedFocusAndScroll(
-  container: HTMLElement,
-  renderFn: () => void,
-): void {
-  const scrollTop = container.scrollTop;
-  const focusSelector = findFocusSelector(container);
-  renderFn();
-  container.scrollTop = scrollTop;
-  if (focusSelector) {
-    container
-      .querySelector<HTMLElement>(focusSelector)
-      ?.focus({ preventScroll: true });
-  }
-}
-
-function setSelectOptions(
-  sel: HTMLSelectElement | null,
-  emptyLabel: string,
-  options: Array<{ value: string; label: string }>,
-): void {
-  if (!sel) return;
-  const nodes: HTMLOptionElement[] = [];
-  const defaultOpt = document.createElement("option");
-  defaultOpt.value = "";
-  defaultOpt.textContent = emptyLabel;
-  nodes.push(defaultOpt);
-  for (const optData of options) {
-    const opt = document.createElement("option");
-    opt.value = optData.value;
-    opt.textContent = optData.label;
-    nodes.push(opt);
-  }
-  sel.replaceChildren(...nodes);
-}
-
-function renderChecklistAnchor(
-  safeId: string,
-  safeName: string,
-  tab: string,
-): string {
-  return `<a href="#${safeId}" class="bcl-anchor" data-anchor-tab="${tab}" data-anchor-id="${safeId}" aria-label="View ${safeName} details" title="View entry details">${ANCHOR_ICON_SVG}</a>`;
-}
-
-function bindChecklistToggles(
-  container: HTMLElement,
-  selector: string,
-  dataKey: "drawback" | "sphereDrawback" | "boon",
-  onToggle: (id: string, checked: boolean) => void,
-  signal: AbortSignal,
-): void {
-  container.querySelectorAll<HTMLInputElement>(selector).forEach((cb) => {
-    cb.addEventListener(
-      "change",
-      () => {
-        const id = cb.dataset[dataKey];
-        if (id) onToggle(id, cb.checked);
-      },
-      { signal },
-    );
-  });
-}
-
-function toggleIdInList(
-  list: string[],
+function toggleRefInBucket(
+  ctx: BuilderCtx,
+  bucket: ChecklistBucket,
   id: string,
   checked: boolean,
-): string[] {
-  if (checked) return list.includes(id) ? list : [...list, id];
-  return list.filter((item) => item !== id);
+): void {
+  const current = ctx.draft[bucket];
+  const next: EntryRef[] = checked
+    ? current.some((ref) => ref.id === id)
+      ? current
+      : [...current, { id }]
+    : current.filter((ref) => ref.id !== id);
+  ctx.draft[bucket] = next;
+  if (!checked) {
+    ctx.draft.choices = pruneChoicesForSelection(
+      ctx.draft.choices,
+      draftToSelection(ctx.draft),
+      ctx.store,
+    );
+  }
 }
 
-function renderCamOptions(ctx: BuilderCtx): void {
-  const lockBtn = document.getElementById("tb-cam-lock");
-  if (lockBtn) {
-    lockBtn.classList.toggle("is-unlocked", ctx.state.camOverride);
-    lockBtn.title = ctx.state.camOverride
+function renderCamOptions(ctx: BuilderCtx, summary: TraditionSummary): void {
+  const { dom } = ctx;
+  if (dom.camLock) {
+    dom.camLock.classList.toggle("is-unlocked", ctx.draft.camOverride);
+    dom.camLock.title = ctx.draft.camOverride
       ? "Unlocked (GM override): any ability score is selectable. Click to lock."
       : "Locked: only rules-allowed abilities are selectable. Click to unlock (GM override).";
   }
 
   const disabledTooltip = buildCamDisabledTooltip(ctx.rulesConfig);
-  const allowedIds = ctx.state.camOverride
+  const allowedIds = ctx.draft.camOverride
     ? null
-    : new Set(
-        getAllowedCastingAbilities(
-          buildTraditionState(
-            getSelection(ctx.state),
-            toTraditionData(ctx.store),
-          ),
-          ctx.rulesConfig,
-        ).map((a) => a.ability),
-      );
+    : new Set(summary.allowedCams.map((cam) => cam.ability));
 
-  ctx.root
+  dom.root
     .querySelectorAll<HTMLInputElement>('input[name="tb-cam"]')
     .forEach((radio) => {
       const label = radio.closest("label");
@@ -492,108 +464,6 @@ function renderCamOptions(ctx: BuilderCtx): void {
         label.classList.toggle("cam-disabled", !isAllowed);
         label.title = isAllowed ? "" : disabledTooltip;
       }
-      if (!isAllowed && radio.checked) {
-        radio.checked = false;
-        ctx.state.cam = undefined;
-      }
-    });
-}
-
-function formatDiagnosticMessage(
-  d: { code: string; message: string; sourceIds: string[] },
-  store: BuilderStore,
-): string {
-  if (d.code === "incompatible-selection" && d.sourceIds[1]) {
-    const second = formatIncompatibleName(d.sourceIds[1], store);
-    const first =
-      store.drawbacks.find((dd) => dd.id === d.sourceIds[0])?.name ??
-      store.boons.find((bb) => bb.id === d.sourceIds[0])?.name ??
-      d.sourceIds[0];
-    return `${first} is incompatible with ${second}.`;
-  }
-  if (d.code === "missing-prerequisite" && d.sourceIds[0]) {
-    const entryId = d.sourceIds[0];
-    const entry =
-      store.drawbacks.find((dd) => dd.id === entryId) ??
-      store.boons.find((bb) => bb.id === entryId);
-    if (entry) {
-      return `${entry.name} requires ${prerequisiteExcerpt(entry as { requires?: TraditionPredicate }, store)}.`;
-    }
-  }
-  return d.message;
-}
-
-function applyDiagnosticFix(ctx: BuilderCtx, sourceIds: string[]): void {
-  const entry =
-    ctx.store.drawbacks.find((d) => d.id === sourceIds[0]) ??
-    ctx.store.boons.find((b) => b.id === sourceIds[0]);
-  if (!entry?.requires) return;
-  const requiredIds = collectRequiredIds(entry.requires as TraditionPredicate);
-  const nextIds = {
-    drawbacks: [...ctx.state.drawbacks],
-    sphereDrawbacks: [...ctx.state.sphereDrawbacks],
-    boons: [...ctx.state.boons],
-  };
-  for (const id of requiredIds) {
-    const drawback = ctx.store.drawbacks.find((d) => d.id === id);
-    if (drawback) {
-      addDrawbackIdToSelection(nextIds, drawback);
-      continue;
-    }
-    if (
-      ctx.store.boons.some((b) => b.id === id) &&
-      !nextIds.boons.includes(id)
-    ) {
-      nextIds.boons.push(id);
-    }
-  }
-  ctx.state.drawbacks = nextIds.drawbacks;
-  ctx.state.sphereDrawbacks = nextIds.sphereDrawbacks;
-  ctx.state.boons = nextIds.boons;
-  ctx.onUpdate(true);
-}
-
-function renderDiagnosticsPanel(
-  ctx: BuilderCtx,
-  diags: Array<{
-    severity: string;
-    code: string;
-    message: string;
-    sourceIds: string[];
-  }>,
-): void {
-  const diagEl = document.getElementById("tb-diagnostics");
-  if (!diagEl) return;
-  if (diags.length === 0) {
-    diagEl.hidden = true;
-    diagEl.innerHTML = "";
-    return;
-  }
-  diagEl.hidden = false;
-  const selectedIds = getSelectedIds(ctx.state);
-  diagEl.innerHTML = diags
-    .map((d) => {
-      const message = formatDiagnosticMessage(d, ctx.store);
-      const safeFix = isSafeFix(
-        d as any,
-        ctx.store,
-        selectedIds,
-        ctx.rulesConfig,
-      );
-      const fixBtn = safeFix
-        ? `<button type="button" class="builder-diag-fix" data-diag-code="${escapeHtml(d.code)}" data-diag-source="${escapeHtml(d.sourceIds.join(","))}">Fix</button>`
-        : "";
-      return `<div class="builder-diag builder-diag--${escapeHtml(d.severity)}">${escapeHtml(message)} ${fixBtn}</div>`;
-    })
-    .join("");
-  diagEl
-    .querySelectorAll<HTMLButtonElement>(".builder-diag-fix")
-    .forEach((btn) => {
-      btn.addEventListener(
-        "click",
-        () => applyDiagnosticFix(ctx, btn.dataset.diagSource?.split(",") ?? []),
-        { signal: ctx.signal },
-      );
     });
 }
 
@@ -606,7 +476,7 @@ function ensureBuilderBodies(ctx: BuilderCtx): Promise<void> {
       hydrateBuilderStoreBodies(ctx.rawStore, bodies);
       hydrateBuilderStoreBodies(ctx.store, bodies);
       ctx.bodiesLoaded = true;
-      updateExportOutput(ctx, getSelection(ctx.state));
+      renderExportOutput(ctx);
     })
     .catch(() => {
       ctx.bodiesRequest = null;
@@ -614,231 +484,79 @@ function ensureBuilderBodies(ctx: BuilderCtx): Promise<void> {
   return ctx.bodiesRequest;
 }
 
-function updateExportOutput(
-  ctx: BuilderCtx,
-  selection: TraditionSelection,
-): void {
-  const output = document.getElementById(
-    "tb-export-output",
-  ) as HTMLTextAreaElement | null;
+function renderExportOutput(ctx: BuilderCtx): void {
+  const output = ctx.dom.exportOutput;
   if (!output) return;
-  const needsBodies =
-    ctx.state.exportMode === "json" || ctx.state.detailedExport;
+  const needsBodies = ctx.exportMode === "json" || ctx.detailedExport;
   if (needsBodies && !ctx.bodiesLoaded && ctx.bodiesUrl) {
     void ensureBuilderBodies(ctx);
   }
-  const data = toTraditionData(ctx.store);
+  const selection = draftToSelection(ctx.draft);
   output.value =
-    ctx.state.exportMode === "md"
+    ctx.exportMode === "md"
       ? ctx.exportMod.exportTraditionMarkdown(
           selection,
-          data,
-          ctx.state.detailedExport,
+          ctx.store,
+          ctx.detailedExport,
           ctx.rulesConfig,
         )
-      : ctx.exportMod.exportTraditionJson(selection, data);
+      : ctx.exportMod.exportTraditionJson(
+          selection,
+          ctx.store,
+          ctx.rulesConfig,
+        );
 }
 
-function renderSummary(ctx: BuilderCtx): void {
-  const selection = getSelection(ctx.state);
-  const data = toTraditionData(ctx.store);
-  const built = buildTraditionState(selection, data);
-  const rawGdv = calculateGeneralDrawbackValue(built);
-  const gdv = rawGdv + ctx.state.manualGDV;
-  const rawSlots = calculateAvailableBoonSlots(built);
-  const slots = Math.max(0, rawSlots + ctx.state.manualBoonSlots);
-  const boonCost = built.boons.reduce((sum, { ref }) => {
-    const b = ctx.store.boons.find((bb) => bb.id === ref.id);
-    return sum + (b?.boonCost ?? 0);
-  }, 0);
-  const unspent = calculateUnspentDrawbackValue(built);
-  const spBonus = bonusSpellPointFormula(unspent, ctx.rulesConfig);
-
-  setElementText("tb-gdv-display", `${gdv} Drawbacks`);
-  setElementText("tb-boon-currency", `${boonCost} / ${slots} slots`);
-  setElementText(
-    "tb-summary-name",
-    selection.name?.trim() || "Unnamed Tradition",
-  );
-
-  const body = document.getElementById("tb-summary-content");
-  if (body) {
+function renderSummary(ctx: BuilderCtx, summary: TraditionSummary): void {
+  const { dom } = ctx;
+  if (dom.gdvDisplay) {
+    dom.gdvDisplay.textContent = `${summary.totalGeneralDrawbackValue} Drawbacks`;
+  }
+  if (dom.boonCurrency) {
+    dom.boonCurrency.textContent = `${summary.usedBoonSlots} / ${summary.totalBoonSlots} slots`;
+  }
+  if (dom.summaryName) {
+    dom.summaryName.textContent = ctx.draft.name?.trim() || "Unnamed Tradition";
+  }
+  if (dom.summaryContent) {
     const rows = buildTraditionSummaryRows({
-      gdv,
-      rawGdv,
-      manualGDV: ctx.state.manualGDV,
-      slots,
-      rawSlots,
-      manualBoonSlots: ctx.state.manualBoonSlots,
-      unspent,
-      spBonus,
-      selCam: ctx.state.cam,
-      camOverride: ctx.state.camOverride,
+      gdv: summary.totalGeneralDrawbackValue,
+      rawGdv: summary.rawGeneralDrawbackValue,
+      manualGDV: summary.manualGeneralDrawbackValue,
+      slots: summary.totalBoonSlots,
+      rawSlots: summary.boonSlotsFromGdv,
+      manualBoonSlots: summary.manualBoonSlots,
+      unspent: summary.unspentGeneralDrawbackValue,
+      spBonus: summary.bonusSpellPoints,
+      selCam: ctx.draft.cam,
+      camOverride: summary.camOverride,
     });
-    body.innerHTML = rows
-      .map((r) => `<p class="builder-summary-row">${r}</p>`)
+    dom.summaryContent.innerHTML = rows
+      .map((row) => `<p class="builder-summary-row">${row}</p>`)
       .join("");
-    setElementText("tb-manual-gdv", String(ctx.state.manualGDV));
-    setElementText("tb-manual-bslots", String(ctx.state.manualBoonSlots));
+  }
+  if (dom.manualGdv) {
+    dom.manualGdv.textContent = String(summary.manualGeneralDrawbackValue);
+  }
+  if (dom.manualBslots) {
+    dom.manualBslots.textContent = String(summary.manualBoonSlots);
   }
 
   renderDiagnosticsPanel(
-    ctx,
-    validateTradition(selection, data, ctx.rulesConfig),
+    dom,
+    summary,
+    draftToSelection(ctx.draft),
+    ctx.store,
+    ctx.rulesConfig,
   );
-  updateExportOutput(ctx, selection);
+  renderExportOutput(ctx);
 }
 
-function renderGeneralDrawbacks(ctx: BuilderCtx): void {
-  const container = document.getElementById("tb-general-drawbacks");
-  if (!container) return;
-  withPreservedFocusAndScroll(container, () => {
-    const search = getInputValue("tb-drawback-search").toLowerCase();
-    const generals = ctx.store.drawbacks.filter(
-      (d) => d.drawbackKind === "general",
-    );
-    const visible = filterByText(generals, search);
-    container.innerHTML = visible
-      .map((d) => {
-        const checked = ctx.state.drawbacks.includes(d.id) ? "checked" : "";
-        const safeId = escapeHtml(d.id);
-        const safeName = escapeHtml(d.name);
-        return `<div class="builder-check-item" title="${escapeHtml(resolveEntrySnippet(d))}">
-            <label class="builder-check-label">
-              <input type="checkbox" data-drawback="${safeId}" ${checked} />
-              <span class="bcl-name">${safeName}</span>
-            </label>
-            ${renderChecklistAnchor(safeId, safeName, "general-drawbacks")}
-            <span class="bcl-badge">${escapeHtml(d.drawbackValue)} Drawbacks</span>
-          </div>`;
-      })
-      .join("");
-    bindChecklistToggles(
-      container,
-      "input[type=checkbox][data-drawback]",
-      "drawback",
-      (id, checked) => {
-        ctx.state.drawbacks = toggleIdInList(ctx.state.drawbacks, id, checked);
-        ctx.onUpdate();
-      },
-      ctx.signal,
-    );
-  });
-}
-
-function renderSphereDrawbacks(ctx: BuilderCtx): void {
-  const container = document.getElementById("tb-sphere-drawbacks");
-  if (!container) return;
-  withPreservedFocusAndScroll(container, () => {
-    const sphereFilter = getInputValue("tb-sphere-filter");
-    const search = getInputValue("tb-sphere-drawback-search").toLowerCase();
-    const sphere = ctx.store.drawbacks.filter(
-      (d) => d.drawbackKind === "sphere" || d.drawbackKind === "dual-sphere",
-    );
-    let filtered = filterByText(sphere, search);
-    if (sphereFilter) {
-      filtered = filtered.filter(
-        (d) =>
-          d.sphere === sphereFilter || (d.spheres ?? []).includes(sphereFilter),
-      );
-    }
-    const grouped = groupBySphere(filtered as ClientDrawback[]);
-    let html = "";
-    for (const [sphereName, items] of grouped) {
-      html += `<div class="bcl-group-header eyebrow">${escapeHtml(sphereName)}</div>`;
-      for (const d of items) {
-        const checked = ctx.state.sphereDrawbacks.includes(d.id)
-          ? "checked"
-          : "";
-        const safeId = escapeHtml(d.id);
-        const safeName = escapeHtml(d.name);
-        html += `<div class="builder-check-item" title="${escapeHtml(resolveEntrySnippet(d))}">
-            <label class="builder-check-label">
-              <input type="checkbox" data-sphere-drawback="${safeId}" ${checked} />
-              <span class="bcl-name">${safeName}</span>
-            </label>
-            ${renderChecklistAnchor(safeId, safeName, "sphere-drawbacks")}
-          </div>`;
-      }
-    }
-    container.innerHTML = html;
-    bindChecklistToggles(
-      container,
-      "input[type=checkbox][data-sphere-drawback]",
-      "sphereDrawback",
-      (id, checked) => {
-        ctx.state.sphereDrawbacks = toggleIdInList(
-          ctx.state.sphereDrawbacks,
-          id,
-          checked,
-        );
-        ctx.onUpdate();
-      },
-      ctx.signal,
-    );
-  });
-}
-
-function renderBoons(ctx: BuilderCtx): void {
-  const container = document.getElementById("tb-boons");
-  if (!container) return;
-  withPreservedFocusAndScroll(container, () => {
-    const search = getInputValue("tb-boon-search").toLowerCase();
-    const visible = filterByText(ctx.store.boons, search);
-    container.innerHTML = visible
-      .map((b) => {
-        const checked = ctx.state.boons.includes(b.id) ? "checked" : "";
-        const safeId = escapeHtml(b.id);
-        const safeName = escapeHtml(b.name);
-        const slotLabel = `${escapeHtml(b.boonCost)} slot${b.boonCost !== 1 ? "s" : ""}`;
-        return `<div class="builder-check-item" title="${escapeHtml(resolveEntrySnippet(b))}">
-            <label class="builder-check-label">
-              <input type="checkbox" data-boon="${safeId}" ${checked} />
-              <span class="bcl-name">${safeName}</span>
-            </label>
-            ${renderChecklistAnchor(safeId, safeName, "boons")}
-            <span class="bcl-badge bcl-boon">${slotLabel}</span>
-          </div>`;
-      })
-      .join("");
-    bindChecklistToggles(
-      container,
-      "input[type=checkbox][data-boon]",
-      "boon",
-      (id, checked) => {
-        ctx.state.boons = toggleIdInList(ctx.state.boons, id, checked);
-        ctx.onUpdate();
-      },
-      ctx.signal,
-    );
-  });
-}
-
-function syncChecklistSelections(ctx: BuilderCtx): void {
-  ctx.root
-    .querySelectorAll<HTMLInputElement>("input[data-drawback]")
-    .forEach((cb) => {
-      cb.checked = ctx.state.drawbacks.includes(cb.dataset.drawback ?? "");
-    });
-  ctx.root
-    .querySelectorAll<HTMLInputElement>("input[data-sphere-drawback]")
-    .forEach((cb) => {
-      cb.checked = ctx.state.sphereDrawbacks.includes(
-        cb.dataset.sphereDrawback ?? "",
-      );
-    });
-  ctx.root
-    .querySelectorAll<HTMLInputElement>("input[data-boon]")
-    .forEach((cb) => {
-      cb.checked = ctx.state.boons.includes(cb.dataset.boon ?? "");
-    });
-}
-
-function syncActionButtons(state: BuilderState): void {
+function syncActionButtons(draft: TraditionDraft): void {
   const selected = new Set([
-    ...state.drawbacks,
-    ...state.sphereDrawbacks,
-    ...state.boons,
+    ...draft.drawbacks.map((r) => r.id),
+    ...draft.sphereDrawbacks.map((r) => r.id),
+    ...draft.boons.map((r) => r.id),
   ]);
   document.querySelectorAll("[data-action-add]").forEach((btn) => {
     const id = (btn as HTMLElement).dataset.actionAdd;
@@ -848,29 +566,8 @@ function syncActionButtons(state: BuilderState): void {
   });
 }
 
-function encodeUrlState(ctx: BuilderCtx): void {
-  const params = new URLSearchParams();
-  if (ctx.state.drawbacks.length)
-    params.set("d", ctx.state.drawbacks.join(","));
-  if (ctx.state.sphereDrawbacks.length) {
-    params.set("sd", ctx.state.sphereDrawbacks.join(","));
-  }
-  if (ctx.state.boons.length) params.set("b", ctx.state.boons.join(","));
-  if (ctx.state.cam) params.set("cam", ctx.state.cam);
-  const nextUrl = new URL(window.location.href);
-  for (const key of ["d", "sd", "b", "cam", "share", "t"]) {
-    nextUrl.searchParams.delete(key);
-  }
-  for (const [k, v] of params) nextUrl.searchParams.set(k, v);
-  const builderPanel = ctx.root.closest<HTMLElement>(".tab-panel");
-  if (builderPanel && !builderPanel.hidden) nextUrl.hash = "builder";
-  window.history.replaceState(window.history.state, "", nextUrl);
-}
-
-function populateSphereFilter(store: BuilderStore): void {
-  const sel = document.getElementById(
-    "tb-sphere-filter",
-  ) as HTMLSelectElement | null;
+function populateSphereFilter(dom: BuilderDom, store: BuilderStore): void {
+  const sel = dom.sphereFilter;
   if (!sel) return;
   const previous = sel.value;
   const sphereNames = new Set(
@@ -889,12 +586,11 @@ function populateSphereFilter(store: BuilderStore): void {
 }
 
 function populateTraditionDropdown(
+  dom: BuilderDom,
   store: BuilderStore,
   traditionId: string | undefined,
 ): void {
-  const sel = document.getElementById(
-    "tb-load-tradition",
-  ) as HTMLSelectElement | null;
+  const sel = dom.loadTradition;
   if (!sel) return;
   const previous = traditionId ?? sel.value;
   setSelectOptions(
@@ -905,68 +601,48 @@ function populateTraditionDropdown(
   sel.value = store.traditions.some((t) => t.id === previous) ? previous : "";
 }
 
-function populateSavedDropdown(selectId?: string): void {
-  const sel = document.getElementById(
-    "tb-saved-traditions",
-  ) as HTMLSelectElement | null;
-  if (!sel) return;
-  const saved = loadSavedTraditionsFromStorage();
-  setSelectOptions(
-    sel,
-    "— Load saved tradition —",
-    saved.map((s) => ({
-      value: s.id,
-      label: `${s.name} (${new Date(s.ts).toLocaleDateString()})`,
-    })),
-  );
-  if (selectId) sel.value = selectId;
-}
-
 function applySelectedTradition(ctx: BuilderCtx, tid: string): void {
   if (!tid) {
-    ctx.state.traditionId = undefined;
-    ctx.state.choices = undefined;
+    ctx.draft.traditionId = undefined;
+    ctx.draft.choices = pruneChoicesForSelection(
+      ctx.draft.choices,
+      draftToSelection(ctx.draft),
+      ctx.store,
+    );
     ctx.onUpdate();
     return;
   }
-  const t = ctx.store.traditions.find((item) => item.id === tid);
-  if (!t) return;
-  const synthEntry = {
-    ...t,
-    type: "tradition" as const,
-    system: "",
-    sourceBook: "",
-    tags: [],
-    traditionKind: t.traditionKind as any,
-    cam: t.cam as any,
-  };
-  const loaded = selectionFromTradition(
-    synthEntry as any,
-    toTraditionData(ctx.store),
-  );
-  const pruned = pruneSelectionForStore(
+  const tradition = ctx.store.traditions.find((item) => item.id === tid);
+  if (!tradition) return;
+  const loaded = selectionFromTradition(tradition, ctx.store);
+  const { draft } = pruneDraftRefs(
     {
-      drawbacks: loaded.drawbacks.map((r) => r.id),
-      sphereDrawbacks: (loaded.sphereDrawbacks ?? []).map((r) => r.id),
-      boons: loaded.boons.map((r) => r.id),
+      ...selectionToDraft(loaded),
+      notes: ctx.draft.notes,
+      camOverride: false,
+      manualGeneralDrawbackValue: 0,
+      manualBoonSlots: 0,
     },
     ctx.store,
   );
-  ctx.state.traditionId = loaded.traditionId;
-  ctx.state.choices = loaded.choices
-    ? Object.fromEntries(
-        Object.entries(loaded.choices).map(([k, v]) => [k, [...v]]),
-      )
-    : undefined;
-  ctx.state.drawbacks = pruned.drawbacks;
-  ctx.state.sphereDrawbacks = pruned.sphereDrawbacks;
-  ctx.state.boons = pruned.boons;
-  ctx.state.cam = loaded.cam;
-  ctx.state.camOverride = false;
-  ctx.state.manualGDV = 0;
-  ctx.state.manualBoonSlots = 0;
-  if (loaded.name) setInputValue("tb-name", loaded.name);
-  ctx.onUpdate(true);
+  ctx.draft = draft;
+  syncDraftToInputs(ctx.dom, ctx.draft);
+  ctx.onUpdate({ fullRender: true });
+}
+
+function applyDiagnosticFix(ctx: BuilderCtx, index: number): void {
+  const diag = ctx.lastSummary?.diagnostics[index];
+  if (!diag) return;
+  const selection = draftToSelection(ctx.draft);
+  const result = findSafePrerequisiteFix(
+    diag,
+    selection,
+    ctx.store,
+    ctx.rulesConfig,
+  );
+  if (!result.safe) return;
+  ctx.draft = selectionToDraft(result.nextSelection);
+  ctx.onUpdate({ fullRender: true });
 }
 
 function applyPreferencesChange(ctx: BuilderCtx): void {
@@ -974,484 +650,251 @@ function applyPreferencesChange(ctx: BuilderCtx): void {
   if (nextSig && nextSig === ctx.prefsSig) return;
   ctx.prefsSig = nextSig;
   ctx.store = ctx.storeFilter.filterStore(ctx.rawStore);
-  if (
-    ctx.state.traditionId &&
-    !ctx.store.traditions.some((t) => t.id === ctx.state.traditionId)
-  ) {
-    ctx.state.traditionId = undefined;
-  }
-  const pruned = pruneSelectionForStore(getSelectedIds(ctx.state), ctx.store);
-  ctx.state.drawbacks = pruned.drawbacks;
-  ctx.state.sphereDrawbacks = pruned.sphereDrawbacks;
-  ctx.state.boons = pruned.boons;
-  populateTraditionDropdown(ctx.store, ctx.state.traditionId);
-  populateSphereFilter(ctx.store);
-  const isBuilderActive = !ctx.root.closest<HTMLElement>(".tab-panel")?.hidden;
-  ctx.onUpdate(true, isBuilderActive);
+  ctx.draft = pruneDraftRefs(ctx.draft, ctx.store).draft;
+  populateTraditionDropdown(ctx.dom, ctx.store, ctx.draft.traditionId);
+  populateSphereFilter(ctx.dom, ctx.store);
+  const panel = ctx.dom.root.closest<HTMLElement>(".tab-panel");
+  ctx.onUpdate({ fullRender: true, syncUrl: !panel?.hidden });
 }
 
-function buildSavedTraditionRecord(
-  state: BuilderState,
-  id: string,
-  name: string,
-): SavedTraditionRecord {
-  const notes = sanitizeTraditionNotes(getInputValue("tb-notes"));
-  return {
-    id,
-    name,
-    ...(notes ? { notes } : {}),
-    v: SAVED_TRADITIONS_SCHEMA_VERSION,
-    ts: Date.now(),
-    ...(state.traditionId ? { traditionId: state.traditionId } : {}),
-    ...(state.choices ? { choices: state.choices } : {}),
-    drawbacks: state.drawbacks,
-    sphereDrawbacks: state.sphereDrawbacks,
-    boons: state.boons,
-    cam: parseValidCam(state.cam),
-    camOverride: state.camOverride,
-    manualGDV: state.manualGDV,
-    manualBoonSlots: state.manualBoonSlots,
-  };
-}
-
-function manualSaveTradition(ctx: BuilderCtx): void {
-  const name = getInputValue("tb-name").trim() || "Unnamed Tradition";
-  const saved = loadSavedTraditionsFromStorage();
-  const selectedId = getInputValue("tb-saved-traditions");
-  let activeId: string;
-
-  if (selectedId && saved.some((s) => s.id === selectedId)) {
-    const update = confirm(
-      `"${name}" is already selected.\n\nOK = Update existing\nCancel = Save as new`,
-    );
-    if (update) {
-      const idx = saved.findIndex((s) => s.id === selectedId);
-      if (idx !== -1) {
-        saved[idx] = buildSavedTraditionRecord(ctx.state, saved[idx].id, name);
-      }
-      activeId = selectedId;
-    } else {
-      activeId = crypto.randomUUID();
-      saved.push(buildSavedTraditionRecord(ctx.state, activeId, name));
-    }
-  } else {
-    activeId = crypto.randomUUID();
-    saved.push(buildSavedTraditionRecord(ctx.state, activeId, name));
-  }
-
-  ctx.state.saveStatus = saveSavedTraditionsToStorage(saved)
-    ? "Saved"
-    : "Save failed";
-  setElementText("tb-save-status", ctx.state.saveStatus);
-  populateSavedDropdown(activeId);
-}
-
-function loadSavedTradition(ctx: BuilderCtx, id: string): void {
-  const record = loadSavedTraditionsFromStorage().find((s) => s.id === id);
-  if (!record) return;
-  const pruned = pruneSelectionForStore(
-    {
-      drawbacks: record.drawbacks,
-      sphereDrawbacks: record.sphereDrawbacks,
-      boons: record.boons,
-    },
-    ctx.store,
-  );
-  ctx.state.traditionId =
-    record.traditionId &&
-    ctx.store.traditions.some((t) => t.id === record.traditionId)
-      ? record.traditionId
-      : undefined;
-  ctx.state.choices = record.choices
-    ? Object.fromEntries(
-        Object.entries(record.choices).map(([k, v]) => [k, [...v]]),
-      )
-    : undefined;
-  ctx.state.drawbacks = pruned.drawbacks;
-  ctx.state.sphereDrawbacks = pruned.sphereDrawbacks;
-  ctx.state.boons = pruned.boons;
-  ctx.state.cam = parseValidCam(record.cam);
-  ctx.state.camOverride = record.camOverride;
-  ctx.state.manualGDV = record.manualGDV;
-  ctx.state.manualBoonSlots = record.manualBoonSlots;
-  setInputValue("tb-load-tradition", ctx.state.traditionId ?? "");
-  setInputValue("tb-name", record.name);
-  setInputValue("tb-notes", record.notes ?? "");
-  ctx.onUpdate(true);
-}
-
-function resetBuilderDefaults(ctx: BuilderCtx): void {
+function handleResetClick(ctx: BuilderCtx): void {
   const hasSelections =
-    ctx.state.drawbacks.length > 0 ||
-    ctx.state.sphereDrawbacks.length > 0 ||
-    ctx.state.boons.length > 0;
+    ctx.draft.drawbacks.length > 0 ||
+    ctx.draft.sphereDrawbacks.length > 0 ||
+    ctx.draft.boons.length > 0;
   if (
     hasSelections &&
-    !confirm(
-      "Reset the builder to defaults? Your current selections will be lost. (Saved traditions are not affected.)",
-    )
+    (ctx.resetState.kind !== "confirming" ||
+      Date.now() > ctx.resetState.expiresAt)
   ) {
+    ctx.resetState = {
+      kind: "confirming",
+      expiresAt: Date.now() + RESET_CONFIRM_WINDOW_MS,
+    };
+    renderResetButton(ctx.dom, ctx.resetState);
+    ctx.schedule(() => {
+      if (ctx.resetState.kind === "confirming") {
+        ctx.resetState = { kind: "idle" };
+        renderResetButton(ctx.dom, ctx.resetState);
+      }
+    }, RESET_CONFIRM_WINDOW_MS);
     return;
   }
-  ctx.state.traditionId = undefined;
-  ctx.state.choices = undefined;
-  ctx.state.drawbacks = [];
-  ctx.state.sphereDrawbacks = [];
-  ctx.state.boons = [];
-  ctx.state.cam = undefined;
-  ctx.state.camOverride = false;
-  ctx.state.manualGDV = 0;
-  ctx.state.manualBoonSlots = 0;
-  ctx.state.detailedExport = false;
-  setInputValue("tb-load-tradition", "");
-  setInputValue("tb-name", "");
-  setInputValue("tb-notes", "");
-  const detCheck = document.getElementById(
-    "tb-detailed-export",
-  ) as HTMLInputElement | null;
-  if (detCheck) detCheck.checked = false;
-  setInputValue("tb-saved-traditions", "");
-  showShareStatus("");
-  ctx.onUpdate(true);
+
+  ctx.resetState = { kind: "idle" };
+  renderResetButton(ctx.dom, ctx.resetState);
+  ctx.draft = emptyDraft();
+  ctx.detailedExport = false;
+  if (ctx.dom.detailedExport) ctx.dom.detailedExport.checked = false;
+  if (ctx.dom.savedTraditions) ctx.dom.savedTraditions.value = "";
+  syncDraftToInputs(ctx.dom, ctx.draft);
+  showShareStatus(ctx.dom, "");
+  ctx.onUpdate({ fullRender: true });
 }
 
-function buildRecordFromCatalogImport(
-  rawTrad: unknown,
-  store: BuilderStore,
-  existing: SavedTraditionRecord[],
-  existingIds: Set<string>,
-): SavedTraditionRecord[] {
-  const sanitized = sanitizeSavedTraditionRecord(rawTrad, store);
-  if (!sanitized) return existing;
-  if (existingIds.has(sanitized.id)) {
-    if (
-      !confirm(
-        `Saved tradition "${sanitized.name}" already exists. Overwrite it?`,
-      )
-    ) {
-      return existing;
-    }
-    const filtered = existing.filter((s) => s.id !== sanitized.id);
-    filtered.push(sanitized);
-    return filtered;
-  }
-  existingIds.add(sanitized.id);
-  return [...existing, sanitized];
-}
-
-function importBackupCatalog(ctx: BuilderCtx, file: File): void {
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(reader.result as string);
-      if (!data.traditions || !Array.isArray(data.traditions)) {
-        throw new Error("Invalid format");
-      }
-      const merge = confirm(
-        "Merge imported traditions with existing saved traditions?\n\nOK = Merge\nCancel = Replace all",
-      );
-      let existing: SavedTraditionRecord[] = merge
-        ? loadSavedTraditionsFromStorage()
-        : [];
-      const existingIds = new Set(existing.map((s) => s.id));
-      for (const rawTrad of data.traditions) {
-        existing = buildRecordFromCatalogImport(
-          rawTrad,
-          ctx.store,
-          existing,
-          existingIds,
-        );
-      }
-      ctx.state.saveStatus = saveSavedTraditionsToStorage(existing)
-        ? "Imported"
-        : "Import failed";
-      setElementText("tb-save-status", ctx.state.saveStatus);
-      populateSavedDropdown();
-    } catch {
-      alert("Invalid catalog file.");
-    }
-  };
-  reader.readAsText(file);
-}
-
-function exportBackupCatalog(): void {
-  const saved = loadSavedTraditionsFromStorage();
-  if (saved.length === 0) {
-    alert("No saved traditions to export.");
+function handleToggleEntry(ctx: BuilderCtx, id: string, kind: string): void {
+  if (kind === "drawback") {
+    const selected = ctx.draft.drawbacks.some((r) => r.id === id);
+    toggleRefInBucket(ctx, "drawbacks", id, !selected);
+  } else if (kind === "sphere-drawback") {
+    const selected = ctx.draft.sphereDrawbacks.some((r) => r.id === id);
+    toggleRefInBucket(ctx, "sphereDrawbacks", id, !selected);
+  } else if (kind === "boon") {
+    const selected = ctx.draft.boons.some((r) => r.id === id);
+    toggleRefInBucket(ctx, "boons", id, !selected);
+  } else {
     return;
   }
-  const blob = new Blob(
-    [
-      JSON.stringify(
-        {
-          schemaVersion: SAVED_TRADITIONS_SCHEMA_VERSION,
-          traditions: saved,
-        },
-        null,
-        2,
+  ctx.onUpdate({ fullRender: false });
+}
+
+async function handleShareCopyClick(ctx: BuilderCtx): Promise<void> {
+  let shareUrl: string;
+  try {
+    const {
+      buildTraditionShareUrl,
+      draftToSharePayload,
+      encodeTraditionShareToken,
+    } = await loadShareLinkModule();
+    if (ctx.signal.aborted) return;
+    const token = await encodeTraditionShareToken(
+      draftToSharePayload(ctx.draft),
+    );
+    if (ctx.signal.aborted) return;
+    shareUrl = buildTraditionShareUrl(
+      token,
+      window.location.origin,
+      ctx.dom.root.dataset.baseUrl ?? "/",
+      ctx.sharePath,
+    );
+  } catch {
+    if (!ctx.signal.aborted) {
+      showShareStatus(ctx.dom, "Unable to generate share link.");
+    }
+    return;
+  }
+  await copyTextWithFeedback(shareUrl, ctx.dom.shareBtn, {
+    successLabel: "Link Copied!",
+    errorLabel: "Copy failed",
+    resetLabel: "Copy Share Link",
+    durationMs: 1800,
+    schedule: ctx.schedule,
+    signal: ctx.signal,
+    onSuccess: () =>
+      showShareStatus(ctx.dom, `Share link copied (${shareUrl.length} chars).`),
+    onError: () =>
+      showShareStatus(
+        ctx.dom,
+        `Could not copy automatically. Share link ready: ${shareUrl}`,
       ),
-    ],
-    { type: "application/json" },
-  );
-  const blobUrl = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = blobUrl;
-  a.download = `casting-traditions-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  URL.revokeObjectURL(blobUrl);
+  });
 }
 
-async function fetchBuilderBodies(
-  bodiesUrl: string,
-): Promise<BuilderBodiesPayload> {
-  const response = await fetch(bodiesUrl);
-  if (!response.ok) {
-    throw new Error(`Builder bodies request failed: ${response.status}`);
-  }
-  return (await response.json()) as BuilderBodiesPayload;
-}
-
-async function fetchBuilderStore(
-  dataUrl: string | undefined,
-): Promise<BuilderStore> {
-  if (!dataUrl) return { drawbacks: [], boons: [], traditions: [] };
-  const response = await fetch(dataUrl);
-  if (!response.ok) {
-    throw new Error(`Builder data request failed: ${response.status}`);
-  }
-  return (await response.json()) as BuilderStore;
-}
-
-function applySharedPayload(
-  ctx: BuilderCtx,
-  decoded: SharedTraditionPayload,
-): void {
-  ctx.state.traditionId =
-    decoded.traditionId &&
-    ctx.store.traditions.some((t) => t.id === decoded.traditionId)
-      ? decoded.traditionId
-      : undefined;
-  ctx.state.choices = decoded.choices
-    ? Object.fromEntries(
-        Object.entries(decoded.choices).map(([k, v]) => [k, [...v]]),
-      )
-    : undefined;
-  ctx.state.drawbacks = [...decoded.drawbacks];
-  ctx.state.sphereDrawbacks = [...decoded.sphereDrawbacks];
-  ctx.state.boons = [...decoded.boons];
-  ctx.state.cam = decoded.cam;
-  ctx.state.camOverride = decoded.camOverride;
-  ctx.state.manualGDV = decoded.manualGDV;
-  ctx.state.manualBoonSlots = decoded.manualBoonSlots;
-  setInputValue("tb-name", decoded.name ?? "");
-  setInputValue("tb-notes", decoded.notes ?? "");
-}
-
-function loadLegacyUrlParams(state: BuilderState): boolean {
-  const params = new URLSearchParams(window.location.search);
-  const d = params.get("d");
-  const sd = params.get("sd");
-  const b = params.get("b");
-  const cam = params.get("cam");
-  if (!d && !sd && !b && !cam) return false;
-  if (d) state.drawbacks = d.split(",").filter(Boolean);
-  if (sd) state.sphereDrawbacks = sd.split(",").filter(Boolean);
-  if (b) state.boons = b.split(",").filter(Boolean);
-  if (cam) state.cam = parseValidCam(cam);
-  return true;
-}
-
-function hasShareTokenInLocation(locationLike: {
-  search?: string;
-  hash?: string;
-}): boolean {
-  if (locationLike.search) {
-    const params = new URLSearchParams(locationLike.search);
-    if (params.get("share")?.trim() || params.get("t")?.trim()) {
-      return true;
-    }
-  }
-  const rawHash = (locationLike.hash ?? "").replace(/^#/, "").trim();
-  if (!rawHash) return false;
-  if (rawHash.startsWith("v1.") || rawHash.startsWith("v1u.")) {
-    return true;
-  }
-  if (rawHash.includes("=")) {
-    const hashParams = new URLSearchParams(rawHash);
-    if (hashParams.get("share")?.trim() || hashParams.get("t")?.trim()) {
-      return true;
-    }
-  }
-  return false;
-}
-
-async function loadInitialUrlState(
-  ctx: BuilderCtx,
-): Promise<"share" | "legacy" | false> {
-  if (hasShareTokenInLocation(window.location)) {
-    try {
-      const { extractShareTokenFromLocation, decodeTraditionShareToken } =
-        await loadShareLinkModule();
-      if (ctx.signal.aborted) return false;
-      const shareToken = extractShareTokenFromLocation({
-        search: window.location.search,
-        hash: window.location.hash,
-      });
-      if (shareToken) {
-        const decoded = await decodeTraditionShareToken(shareToken);
-        if (ctx.signal.aborted) return false;
-        if (decoded) {
-          applySharedPayload(ctx, decoded);
-          return "share";
-        }
-        showShareStatus("The shared tradition link could not be decoded.");
-      }
-    } catch {
-      if (!ctx.signal.aborted) {
-        showShareStatus("The shared tradition link could not be loaded.");
-      }
-    }
-  }
-  return loadLegacyUrlParams(ctx.state) ? "legacy" : false;
-}
-
-function wireBuilderEvents(ctx: BuilderCtx): void {
-  const { root, signal } = ctx;
-  root
+function wirePrimaryControls(ctx: BuilderCtx): void {
+  const { dom, signal } = ctx;
+  dom.root
     .querySelectorAll<HTMLInputElement>('input[name="tb-cam"]')
-    .forEach((r) => {
-      r.addEventListener(
+    .forEach((radio) => {
+      radio.addEventListener(
         "change",
         () => {
-          ctx.state.cam = r.value;
+          const parsed = parseValidCam(radio.value);
+          if (!parsed) return;
+          ctx.draft.cam = parsed;
           ctx.onUpdate();
         },
         { signal },
       );
     });
 
-  document.getElementById("tb-cam-lock")?.addEventListener(
+  dom.camLock?.addEventListener(
     "click",
     () => {
-      ctx.state.camOverride = !ctx.state.camOverride;
-      ctx.onUpdate(true);
+      ctx.draft.camOverride = !ctx.draft.camOverride;
+      if (!ctx.draft.camOverride && ctx.draft.cam) {
+        const currentSummary = summarizeTradition(
+          draftToSelection(ctx.draft),
+          ctx.store,
+          ctx.rulesConfig,
+        );
+        const allowed = new Set(
+          currentSummary.allowedCams.map((cam) => cam.ability),
+        );
+        if (!allowed.has(ctx.draft.cam)) {
+          ctx.draft.cam = undefined;
+          syncDraftToInputs(dom, ctx.draft);
+        }
+      }
+      ctx.onUpdate({ fullRender: true });
     },
     { signal },
   );
 
-  document
-    .getElementById("tb-name")
-    ?.addEventListener("input", () => ctx.onUpdate(), { signal });
-  document
-    .getElementById("tb-notes")
-    ?.addEventListener("input", () => ctx.onUpdate(), { signal });
-  document
-    .getElementById("tb-load-tradition")
-    ?.addEventListener(
-      "change",
-      (e) => applySelectedTradition(ctx, (e.target as HTMLSelectElement).value),
-      { signal },
-    );
-  document
-    .getElementById("tb-drawback-search")
-    ?.addEventListener("input", () => renderGeneralDrawbacks(ctx), { signal });
-  document
-    .getElementById("tb-boon-search")
-    ?.addEventListener("input", () => renderBoons(ctx), { signal });
-  document
-    .getElementById("tb-sphere-filter")
-    ?.addEventListener("change", () => renderSphereDrawbacks(ctx), { signal });
-  document
-    .getElementById("tb-sphere-drawback-search")
-    ?.addEventListener("input", () => renderSphereDrawbacks(ctx), { signal });
+  const onTextInput = () => {
+    ctx.draft.name = dom.name?.value || undefined;
+    ctx.draft.notes = sanitizeTraditionNotes(dom.notes?.value);
+    ctx.onUpdate();
+  };
+  dom.name?.addEventListener("input", onTextInput, { signal });
+  dom.notes?.addEventListener("input", onTextInput, { signal });
+  dom.name?.addEventListener("blur", () => ctx.urlSync.flush(), { signal });
+  dom.notes?.addEventListener("blur", () => ctx.urlSync.flush(), { signal });
 
-  wireExportAndShareEvents(ctx);
-  wireStorageAndStepperEvents(ctx);
-  ctx.storeFilter.subscribe(() => applyPreferencesChange(ctx), signal);
+  dom.loadTradition?.addEventListener(
+    "change",
+    () => applySelectedTradition(ctx, dom.loadTradition?.value ?? ""),
+    { signal },
+  );
+  dom.drawbackSearch?.addEventListener(
+    "input",
+    () => renderGeneralDrawbacks(dom, ctx.store, ctx.draft),
+    { signal },
+  );
+  dom.boonSearch?.addEventListener(
+    "input",
+    () => renderBoons(dom, ctx.store, ctx.draft),
+    { signal },
+  );
+  dom.sphereFilter?.addEventListener(
+    "change",
+    () => renderSphereDrawbacks(dom, ctx.store, ctx.draft),
+    { signal },
+  );
+  dom.sphereDrawbackSearch?.addEventListener(
+    "input",
+    () => renderSphereDrawbacks(dom, ctx.store, ctx.draft),
+    { signal },
+  );
 }
 
-function wireExportAndShareEvents(ctx: BuilderCtx): void {
-  const { root, signal } = ctx;
-  document.getElementById("tb-detailed-export")?.addEventListener(
-    "change",
-    () => {
-      ctx.state.detailedExport =
-        (
-          document.getElementById(
-            "tb-detailed-export",
-          ) as HTMLInputElement | null
-        )?.checked ?? false;
-      updateExportOutput(ctx, getSelection(ctx.state));
+function wireExportAndShareControls(ctx: BuilderCtx): void {
+  const { dom, signal } = ctx;
+  bindExportFormatControls(dom.root, {
+    tabSelector: ".builder-export-tab",
+    readMode: (tab) => (tab.dataset.export === "json" ? "json" : "md"),
+    detailedInput: dom.detailedExport,
+    signal,
+    onModeChange: (mode) => {
+      ctx.exportMode = mode;
+      renderExportOutput(ctx);
     },
-    { signal },
-  );
+    onDetailedChange: (detailed) => {
+      ctx.detailedExport = detailed;
+      renderExportOutput(ctx);
+    },
+  });
 
-  root
-    .querySelectorAll<HTMLButtonElement>(".builder-export-tab")
-    .forEach((btn) => {
-      btn.addEventListener(
-        "click",
-        () => {
-          root.querySelectorAll(".builder-export-tab").forEach((b) => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
-          });
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          ctx.state.exportMode = (btn.dataset.export as "md" | "json") ?? "md";
-          updateExportOutput(ctx, getSelection(ctx.state));
-        },
-        { signal },
-      );
-    });
-
-  document.getElementById("tb-copy-btn")?.addEventListener(
+  dom.copyBtn?.addEventListener(
     "click",
-    async () => {
-      const ta = document.getElementById(
-        "tb-export-output",
-      ) as HTMLTextAreaElement | null;
-      if (!ta) return;
-      await navigator.clipboard.writeText(ta.value).catch(() => undefined);
-      const btn = document.getElementById(
-        "tb-copy-btn",
-      ) as HTMLButtonElement | null;
-      if (!btn) return;
-      const orig = btn.textContent;
-      btn.textContent = "Copied!";
-      ctx.schedule(() => {
-        btn.textContent = orig;
-      }, 1500);
+    () => {
+      const value = dom.exportOutput?.value ?? "";
+      void copyTextWithFeedback(value, dom.copyBtn, {
+        successLabel: "Copied!",
+        errorLabel: "Copy failed",
+        durationMs: 1500,
+        schedule: ctx.schedule,
+        signal,
+        onError: () =>
+          showShareStatus(
+            dom,
+            "Could not copy automatically. Select and copy the export text manually.",
+          ),
+      });
     },
     { signal },
   );
 
-  document
-    .getElementById("tb-share-btn")
-    ?.addEventListener("click", () => handleShareCopyClick(ctx), { signal });
+  dom.shareBtn?.addEventListener(
+    "click",
+    () => void handleShareCopyClick(ctx),
+    { signal },
+  );
 
-  document.getElementById("tb-preview-share-btn")?.addEventListener(
+  dom.previewShareBtn?.addEventListener(
     "click",
     async () => {
       try {
-        const { encodeTraditionShareToken, buildTraditionShareUrl } =
-          await loadShareLinkModule();
+        const {
+          buildTraditionShareUrl,
+          draftToSharePayload,
+          encodeTraditionShareToken,
+        } = await loadShareLinkModule();
         if (signal.aborted) return;
         const token = await encodeTraditionShareToken(
-          getSharePayload(ctx.state),
+          draftToSharePayload(ctx.draft),
         );
         if (signal.aborted) return;
         window.location.assign(
           buildTraditionShareUrl(
             token,
             window.location.origin,
-            root.dataset.baseUrl ?? "/",
+            dom.root.dataset.baseUrl ?? "/",
             ctx.sharePath,
           ),
         );
       } catch {
         if (!signal.aborted) {
-          showShareStatus("Unable to generate share link.");
+          showShareStatus(dom, "Unable to generate share link.");
         }
       }
     },
@@ -1459,124 +902,85 @@ function wireExportAndShareEvents(ctx: BuilderCtx): void {
   );
 }
 
-async function handleShareCopyClick(ctx: BuilderCtx): Promise<void> {
-  const btn = document.getElementById(
-    "tb-share-btn",
-  ) as HTMLButtonElement | null;
-  let shareUrl: string;
-  try {
-    const { encodeTraditionShareToken, buildTraditionShareUrl } =
-      await loadShareLinkModule();
-    if (ctx.signal.aborted) return;
-    const token = await encodeTraditionShareToken(getSharePayload(ctx.state));
-    if (ctx.signal.aborted) return;
-    shareUrl = buildTraditionShareUrl(
-      token,
-      window.location.origin,
-      ctx.root.dataset.baseUrl ?? "/",
-      ctx.sharePath,
-    );
-  } catch {
-    if (!ctx.signal.aborted) {
-      showShareStatus("Unable to generate share link.");
-    }
-    return;
-  }
-  const copied = await navigator.clipboard
-    ?.writeText(shareUrl)
-    .then(() => true)
-    .catch(() => false);
-  if (ctx.signal.aborted) return;
-  if (copied) {
-    if (btn) {
-      btn.textContent = "Link Copied!";
-      ctx.schedule(() => {
-        btn.textContent = "Copy Share Link";
-      }, 1800);
-    }
-    showShareStatus(`Share link copied (${shareUrl.length} chars).`);
-  } else {
-    showShareStatus(`Share link ready: ${shareUrl}`);
-  }
-}
-
-function wireStorageAndStepperEvents(ctx: BuilderCtx): void {
-  const { root, signal } = ctx;
-  document
-    .getElementById("tb-save-btn")
-    ?.addEventListener("click", () => manualSaveTradition(ctx), { signal });
-  document
-    .getElementById("tb-reset-btn")
-    ?.addEventListener("click", () => resetBuilderDefaults(ctx), { signal });
-
-  document.getElementById("tb-saved-traditions")?.addEventListener(
-    "change",
-    () => {
-      const id = getInputValue("tb-saved-traditions");
-      if (id) loadSavedTradition(ctx, id);
-    },
-    { signal },
-  );
-
-  document.getElementById("tb-delete-saved")?.addEventListener(
+function wireStorageAndStepperControls(ctx: BuilderCtx): void {
+  const { dom, signal } = ctx;
+  dom.saveBtn?.addEventListener(
     "click",
     () => {
-      const id = getInputValue("tb-saved-traditions");
-      if (
-        !id ||
-        !confirm("Delete this saved tradition? This cannot be undone.")
-      ) {
-        return;
-      }
-      const saved = loadSavedTraditionsFromStorage().filter((s) => s.id !== id);
-      saveSavedTraditionsToStorage(saved);
-      populateSavedDropdown();
+      ctx.saveStatus = manualSaveTradition(dom, ctx.draft);
+      renderSaveStatus(dom, ctx.saveStatus);
     },
     { signal },
   );
+  dom.resetBtn?.addEventListener("click", () => handleResetClick(ctx), {
+    signal,
+  });
 
-  document
-    .getElementById("tb-export-catalog")
-    ?.addEventListener("click", exportBackupCatalog, { signal });
-  document
-    .getElementById("tb-import-catalog")
-    ?.addEventListener(
-      "click",
-      () => document.getElementById("tb-import-file")?.click(),
-      { signal },
-    );
-  document.getElementById("tb-import-file")?.addEventListener(
+  dom.savedTraditions?.addEventListener(
     "change",
     () => {
-      const input = document.getElementById(
-        "tb-import-file",
-      ) as HTMLInputElement | null;
-      const file = input?.files?.[0];
-      if (file) importBackupCatalog(ctx, file);
-      if (input) input.value = "";
+      const id = dom.savedTraditions?.value ?? "";
+      if (!id) return;
+      const loaded = loadSavedTraditionDraft(id, ctx.store);
+      if (!loaded) return;
+      ctx.draft = loaded;
+      ctx.saveStatus = { kind: "saved", label: "Saved" };
+      renderSaveStatus(dom, ctx.saveStatus);
+      syncDraftToInputs(dom, ctx.draft);
+      ctx.onUpdate({ fullRender: true, markDirty: false });
     },
     { signal },
   );
 
-  root
+  dom.deleteSaved?.addEventListener(
+    "click",
+    () => {
+      deleteSelectedSavedTradition(dom);
+    },
+    { signal },
+  );
+
+  dom.exportCatalog?.addEventListener(
+    "click",
+    () => {
+      const message = exportBackupCatalog();
+      if (message) showShareStatus(dom, message);
+    },
+    { signal },
+  );
+  dom.importCatalog?.addEventListener("click", () => dom.importFile?.click(), {
+    signal,
+  });
+  dom.importFile?.addEventListener(
+    "change",
+    async () => {
+      const file = dom.importFile?.files?.[0];
+      if (dom.importFile) dom.importFile.value = "";
+      if (!file) return;
+      ctx.saveStatus = await importBackupCatalog(file, dom, ctx.store);
+      if (signal.aborted) return;
+      renderSaveStatus(dom, ctx.saveStatus);
+    },
+    { signal },
+  );
+
+  dom.root
     .querySelectorAll<HTMLButtonElement>(".builder-stepper-btn")
     .forEach((btn) => {
       btn.addEventListener(
         "click",
         () => {
-          const type = btn.dataset.stepper as "gdv" | "bslots";
+          const type = btn.dataset.stepper === "bslots" ? "bslots" : "gdv";
           const delta = btn.dataset.dir === "up" ? 1 : -1;
           if (type === "gdv") {
-            ctx.state.manualGDV = Math.max(0, ctx.state.manualGDV + delta);
-            setElementText("tb-manual-gdv", String(ctx.state.manualGDV));
-          } else {
-            ctx.state.manualBoonSlots = Math.max(
+            ctx.draft.manualGeneralDrawbackValue = Math.max(
               0,
-              ctx.state.manualBoonSlots + delta,
+              Math.min(99, ctx.draft.manualGeneralDrawbackValue + delta),
             );
-            setElementText(
-              "tb-manual-bslots",
-              String(ctx.state.manualBoonSlots),
+          } else {
+            ctx.draft.manualBoonSlots = Math.max(
+              0,
+              Math.min(99, ctx.draft.manualBoonSlots + delta),
             );
           }
           ctx.onUpdate();
@@ -1586,158 +990,85 @@ function wireStorageAndStepperEvents(ctx: BuilderCtx): void {
     });
 }
 
-let cleanupTraditionBuilderPage = () => {};
-let cleanupBuilderActivation = () => {};
-let runtimeInstalled = false;
+function wireBuilderEvents(ctx: BuilderCtx): void {
+  const { dom, signal } = ctx;
+  bindDelegatedChecklists(dom, signal, (bucket, id, checked) => {
+    toggleRefInBucket(ctx, bucket, id, checked);
+    ctx.onUpdate();
+  });
+  bindDelegatedDiagnostics(dom, signal, (index) =>
+    applyDiagnosticFix(ctx, index),
+  );
+  wirePrimaryControls(ctx);
+  wireExportAndShareControls(ctx);
+  wireStorageAndStepperControls(ctx);
+  document.addEventListener(
+    "tab-content:loaded",
+    () => syncActionButtons(ctx.draft),
+    { signal },
+  );
+  ctx.storeFilter.subscribe(() => applyPreferencesChange(ctx), signal);
+}
 
-async function initTraditionBuilder(
-  builder: HTMLElement,
-  options: TraditionBuilderOptions = {},
-): Promise<TraditionBuilderApi | null> {
-  cleanupTraditionBuilderPage();
-  const controller = new AbortController();
-  const { signal } = controller;
-  const pendingTimers = new Set<ReturnType<typeof setTimeout>>();
+async function applySharedPayloadToCtx(
+  ctx: BuilderCtx,
+  payload: SharedTraditionPayload,
+): Promise<void> {
+  const { sharedTraditionToDraft } = await loadShareLinkModule();
+  if (ctx.signal.aborted) return;
+  const rawDraft = sharedTraditionToDraft(payload);
+  const { draft, pruned } = pruneDraftRefs(rawDraft, ctx.store);
+  ctx.draft = draft;
+  syncDraftToInputs(ctx.dom, ctx.draft);
+  showShareStatus(
+    ctx.dom,
+    pruned
+      ? "Some entries from this shared link are hidden by your Content Preferences and were omitted from the Builder."
+      : "",
+  );
+  ctx.onUpdate({ fullRender: true, syncUrl: true, markDirty: false });
+}
 
-  cleanupTraditionBuilderPage = () => {
-    controller.abort();
-    for (const timer of pendingTimers) clearTimeout(timer);
-    pendingTimers.clear();
-  };
+async function applyLocationToCtx(
+  ctx: BuilderCtx,
+  loc: LocationLike,
+): Promise<void> {
+  if (!hasShareTokenInLocation(loc) && !loc.search) {
+    ctx.onUpdate({ fullRender: true, syncUrl: false, markDirty: false });
+    return;
+  }
+  const hydrated = await hydrateFromLocation(loc, ctx.signal);
+  if (!hydrated || ctx.signal.aborted) return;
 
-  const rulesConfig =
-    options.rulesConfig ??
-    parseTraditionRulesConfig(builder.dataset.rulesConfig);
-  const storeFilter = options.storeFilter ?? createDefaultStoreFilter();
-  const [rawStore, exportMod] = await Promise.all([
-    fetchBuilderStore(builder.dataset.builderDataSrc),
-    loadExportModule(),
-  ]);
-  if (signal.aborted) return null;
-
-  const hasInlineBodies =
-    rawStore.drawbacks.some((d) => Boolean(d.bodyHtml || d.bodyPlain)) ||
-    rawStore.boons.some((b) => Boolean(b.bodyHtml || b.bodyPlain));
-  const ctx: BuilderCtx = {
-    root: builder,
-    signal,
-    rulesConfig,
-    storeFilter,
-    sharePath: builder.dataset.sharePath ?? DEFAULT_SHARE_PATH,
-    bodiesUrl: builder.dataset.builderBodiesSrc,
-    bodiesLoaded: hasInlineBodies || !builder.dataset.builderBodiesSrc,
-    bodiesRequest: null,
-    exportMod,
-    rawStore,
-    store: storeFilter.filterStore(rawStore),
-    prefsSig: storeFilter.getSignature(),
-    state: {
-      drawbacks: [],
-      sphereDrawbacks: [],
-      boons: [],
-      camOverride: false,
-      manualGDV: 0,
-      manualBoonSlots: 0,
-      exportMode: "md",
-      detailedExport: false,
-      saveStatus: "",
-    },
-    schedule: (cb, delay) => {
-      const timer = setTimeout(() => {
-        pendingTimers.delete(timer);
-        if (!signal.aborted) cb();
-      }, delay);
-      pendingTimers.add(timer);
-    },
-    onUpdate: (fullRender = false, syncUrl = true) => {
-      if (ctx.state.saveStatus === "Saved") {
-        ctx.state.saveStatus = "Unsaved changes";
-        setElementText("tb-save-status", ctx.state.saveStatus);
-      }
-      renderCamOptions(ctx);
-      if (fullRender) {
-        ctx.root
-          .querySelectorAll<HTMLInputElement>('input[name="tb-cam"]')
-          .forEach((r) => {
-            r.checked = r.value === ctx.state.cam;
-          });
-        renderGeneralDrawbacks(ctx);
-        renderSphereDrawbacks(ctx);
-        renderBoons(ctx);
-      } else {
-        syncChecklistSelections(ctx);
-      }
-      renderSummary(ctx);
-      syncActionButtons(ctx.state);
-      if (syncUrl) encodeUrlState(ctx);
-    },
-  };
-
-  wireBuilderEvents(ctx);
-  const loadedSource = await loadInitialUrlState(ctx);
-  if (signal.aborted) return null;
-
-  const initialRaw = getSelectedIds(ctx.state);
-  const initialPruned = pruneSelectionForStore(initialRaw, ctx.store);
-  const prunedOnInit =
-    initialPruned.drawbacks.length !== initialRaw.drawbacks.length ||
-    initialPruned.sphereDrawbacks.length !==
-      initialRaw.sphereDrawbacks.length ||
-    initialPruned.boons.length !== initialRaw.boons.length;
-  ctx.state.drawbacks = initialPruned.drawbacks;
-  ctx.state.sphereDrawbacks = initialPruned.sphereDrawbacks;
-  ctx.state.boons = initialPruned.boons;
-  if (loadedSource === "share" && prunedOnInit) {
-    showShareStatus(
-      "Some entries from this shared link are hidden by your Content Preferences and were omitted from the Builder.",
-    );
+  if (hydrated.source === "share") {
+    await applySharedPayloadToCtx(ctx, hydrated.payload);
+    return;
   }
 
-  populateTraditionDropdown(ctx.store, ctx.state.traditionId);
-  populateSphereFilter(ctx.store);
-  populateSavedDropdown();
-  ctx.onUpdate(true, prunedOnInit && loadedSource !== "share");
+  if (hydrated.source === "invalid-share") {
+    showShareStatus(ctx.dom, "The shared tradition link could not be decoded.");
+    ctx.onUpdate({ fullRender: true, syncUrl: false, markDirty: false });
+    return;
+  }
 
-  return {
-    toggleEntry(id: string, kind: string) {
-      if (kind === "drawback") {
-        ctx.state.drawbacks = ctx.state.drawbacks.includes(id)
-          ? ctx.state.drawbacks.filter((x) => x !== id)
-          : [...ctx.state.drawbacks, id];
-      } else if (kind === "sphere-drawback") {
-        ctx.state.sphereDrawbacks = ctx.state.sphereDrawbacks.includes(id)
-          ? ctx.state.sphereDrawbacks.filter((x) => x !== id)
-          : [...ctx.state.sphereDrawbacks, id];
-      } else if (kind === "boon") {
-        ctx.state.boons = ctx.state.boons.includes(id)
-          ? ctx.state.boons.filter((x) => x !== id)
-          : [...ctx.state.boons, id];
-      }
-      ctx.onUpdate(false);
-    },
-    syncActionButtons: () => syncActionButtons(ctx.state),
-  };
-}
+  if (hydrated.source === "legacy") {
+    const { draft, pruned } = pruneDraftRefs(hydrated.draft, ctx.store);
+    ctx.draft = draft;
+    syncDraftToInputs(ctx.dom, ctx.draft);
+    ctx.onUpdate({ fullRender: true, syncUrl: pruned, markDirty: false });
+    return;
+  }
 
-function hasBuilderUrlState(): boolean {
-  if (hasShareTokenInLocation(window.location)) return true;
-  const params = new URLSearchParams(window.location.search);
-  return ["share", "t", "d", "sd", "b", "cam"].some((key) =>
-    Boolean(params.get(key)),
-  );
-}
-
-function clearBuilderLoadError(builder: HTMLElement | null): void {
-  builder?.querySelector(".builder-load-error")?.remove();
+  ctx.onUpdate({ fullRender: true, syncUrl: false, markDirty: false });
 }
 
 function showBuilderLoadError(
-  builder: HTMLElement | null,
+  builder: HTMLElement,
   signal: AbortSignal,
   onRetry: () => void,
 ): void {
-  if (!builder || signal.aborted) return;
-  clearBuilderLoadError(builder);
+  if (signal.aborted) return;
+  builder.querySelector(".builder-load-error")?.remove();
   const banner = document.createElement("div");
   banner.className = "builder-load-error";
   banner.setAttribute("role", "alert");
@@ -1756,145 +1087,247 @@ function showBuilderLoadError(
     { once: true, signal },
   );
   banner.append(msg, retryBtn);
-  const layout = builder.querySelector(".builder-layout");
-  builder.insertBefore(banner, layout ?? null);
+  builder.insertBefore(banner, builder.querySelector(".builder-layout"));
 }
 
-function initializeTraditionBuilderPage(
-  options: TraditionBuilderOptions = {},
-): void {
-  cleanupTraditionBuilderPage();
-  cleanupBuilderActivation();
-  cleanupBuilderActivation = () => {};
+const mountGuard = createRootMountGuard();
+let activeRoot: HTMLElement | null = null;
+let activeHandle: BuilderControllerHandle | null = null;
+let activeHandlePromise: Promise<BuilderControllerHandle | null> | null = null;
+let activeLocationSnapshot: LocationLike | null = null;
+let beforeSwapBound = false;
+let standaloneInstalled = false;
 
-  const builderEl = document.querySelector<HTMLElement>(".tradition-builder");
-  if (!builderEl) return;
+function ensureBeforeSwapListener(): void {
+  if (beforeSwapBound) return;
+  beforeSwapBound = true;
+  document.addEventListener("astro:before-swap", () => {
+    activeHandle?.flushUrl();
+    mountGuard.unmount();
+  });
+}
 
-  const activationController = new AbortController();
-  const { signal } = activationController;
-  cleanupBuilderActivation = () => activationController.abort();
-  let initPromise: Promise<TraditionBuilderApi | null> | null = null;
+async function mountBuilderRoot(
+  builder: HTMLElement,
+  options: ActivateTraditionBuilderOptions,
+  signal: AbortSignal,
+  bypassCache: boolean,
+): Promise<BuilderControllerHandle | null> {
+  const dom = queryBuilderDom(builder);
+  const rulesConfig =
+    options.rulesConfig ??
+    parseTraditionRulesConfig(builder.dataset.rulesConfig);
+  const storeFilter = options.storeFilter ?? createDefaultStoreFilter();
+  const [rawStore, exportMod] = await Promise.all([
+    fetchBuilderStore(builder.dataset.builderDataSrc, { bypassCache }),
+    loadExportModule(),
+  ]);
+  if (signal.aborted) return null;
 
-  const ensureInitialized = (): Promise<TraditionBuilderApi | null> => {
-    if (initPromise) return initPromise;
-    const builder = document.querySelector<HTMLElement>(".tradition-builder");
-    if (!builder) return Promise.resolve(null);
-    clearBuilderLoadError(builder);
-    initPromise = initTraditionBuilder(builder, options).catch((error) => {
-      initPromise = null;
-      throw error;
-    });
-    return initPromise;
-  };
+  const hasInlineBodies =
+    rawStore.drawbacks.some((d) => Boolean(d.bodyHtml || d.bodyPlain)) ||
+    rawStore.boons.some((b) => Boolean(b.bodyHtml || b.bodyPlain));
+  const bodiesUrl = builder.dataset.builderBodiesSrc;
 
-  const runBuilderInit = (
-    onReady?: (api: TraditionBuilderApi | null) => void,
-  ) => {
-    const builder = document.querySelector<HTMLElement>(".tradition-builder");
-    ensureInitialized()
-      .then((api) => {
-        if (!signal.aborted && onReady) onReady(api);
-      })
-      .catch(() => {
-        showBuilderLoadError(builder, signal, () => runBuilderInit(onReady));
-      });
-  };
-
-  const initializeWhenVisible = () => {
-    const builder = document.querySelector<HTMLElement>(".tradition-builder");
-    if (!builder) return;
-    const builderPanel = builder.closest<HTMLElement>(".tab-panel");
-    if (builderPanel?.hidden) return;
-    runBuilderInit();
-  };
-
-  const syncButtonsIfReady = () => {
-    if (!initPromise) return;
-    void initPromise
-      .then((api) => {
-        if (!signal.aborted) api?.syncActionButtons();
-      })
-      .catch(() => undefined);
-  };
-
-  const builderTab = document.querySelector<HTMLButtonElement>(
-    '.tab[data-tab="builder"]',
-  );
-  if (builderTab) {
-    builderTab.addEventListener(
-      "click",
-      () => {
-        setTimeout(initializeWhenVisible, 0);
-      },
-      { signal },
-    );
-  }
-  document.addEventListener(
-    "tab-content:loaded",
-    () => {
-      initializeWhenVisible();
-      syncButtonsIfReady();
+  const { schedule } = createScheduler(signal);
+  let draftRef: TraditionDraft = emptyDraft();
+  let syncState: UrlSyncState = { kind: "hydrating" };
+  const urlSync = createBuilderUrlSync({
+    root: builder,
+    getDraft: () => draftRef,
+    onStateChange: (next) => {
+      syncState = next;
+      ctx.urlSyncState = next;
     },
-    { signal },
-  );
-  document.addEventListener(
-    "click",
-    async (e) => {
-      const btn = (e.target as HTMLElement).closest?.(
-        "[data-action-add]",
-      ) as HTMLElement | null;
-      if (!btn) return;
-      e.preventDefault();
-      const id = btn.dataset.actionAdd;
-      const kind = btn.dataset.actionKind;
-      if (!id || !kind) return;
-      try {
-        const api = await ensureInitialized();
-        if (signal.aborted || !api) return;
-        api.toggleEntry(id, kind);
-      } catch {
-        const builder =
-          document.querySelector<HTMLElement>(".tradition-builder");
-        showBuilderLoadError(builder, signal, () =>
-          runBuilderInit((api) => api?.toggleEntry(id, kind)),
+  });
+  signal.addEventListener("abort", () => urlSync.cancel(), { once: true });
+
+  const ctx: BuilderCtx = {
+    dom,
+    signal,
+    rulesConfig,
+    storeFilter,
+    sharePath: builder.dataset.sharePath ?? DEFAULT_SHARE_PATH,
+    bodiesUrl,
+    bodiesLoaded: hasInlineBodies || !bodiesUrl,
+    bodiesRequest: null,
+    exportMod,
+    rawStore,
+    store: storeFilter.filterStore(rawStore),
+    prefsSig: storeFilter.getSignature(),
+    draft: draftRef,
+    lastSummary: null,
+    exportMode: "md",
+    detailedExport: false,
+    saveStatus: { kind: "dirty" },
+    resetState: { kind: "idle" },
+    urlSyncState: syncState,
+    urlSync,
+    schedule,
+    onUpdate({ fullRender = false, syncUrl = true, markDirty = true } = {}) {
+      draftRef = ctx.draft;
+      if (markDirty && ctx.saveStatus.kind === "saved") {
+        ctx.saveStatus = { kind: "dirty" };
+        renderSaveStatus(ctx.dom, ctx.saveStatus);
+      }
+      const selection = draftToSelection(ctx.draft);
+      const summary = summarizeTradition(selection, ctx.store, ctx.rulesConfig);
+      ctx.lastSummary = summary;
+      renderCamOptions(ctx, summary);
+      if (fullRender) {
+        syncDraftToInputs(ctx.dom, ctx.draft);
+        renderGeneralDrawbacks(ctx.dom, ctx.store, ctx.draft);
+        renderSphereDrawbacks(ctx.dom, ctx.store, ctx.draft);
+        renderBoons(ctx.dom, ctx.store, ctx.draft);
+      } else {
+        syncChecklistSelections(ctx.dom, ctx.draft);
+      }
+      renderSummary(ctx, summary);
+      syncActionButtons(ctx.draft);
+      if (syncUrl) urlSync.schedule();
+    },
+  };
+
+  wireBuilderEvents(ctx);
+  populateTraditionDropdown(dom, ctx.store, ctx.draft.traditionId);
+  populateSphereFilter(dom, ctx.store);
+  populateSavedDropdown(dom);
+
+  const initialLoc = activeLocationSnapshot ??
+    options.initialLocation ?? {
+      search: window.location.search,
+      hash: window.location.hash,
+    };
+  activeLocationSnapshot = null;
+  await applyLocationToCtx(ctx, initialLoc);
+  draftRef = ctx.draft;
+  if (signal.aborted) return null;
+
+  const handle: BuilderControllerHandle = {
+    applyLocation: (loc) => applyLocationToCtx(ctx, loc),
+    toggleEntry: (id, kind) => handleToggleEntry(ctx, id, kind),
+    flushUrl: () => {
+      draftRef = ctx.draft;
+      urlSync.flush();
+    },
+    syncActionButtons: () => syncActionButtons(ctx.draft),
+  };
+  activeHandle = handle;
+  return handle;
+}
+
+function runActivation(
+  builder: HTMLElement,
+  options: ActivateTraditionBuilderOptions,
+  bypassCache = false,
+): Promise<void> {
+  ensureBeforeSwapListener();
+  if (options.initialLocation) {
+    activeLocationSnapshot = options.initialLocation;
+  }
+
+  const forwardOptions = (handle: BuilderControllerHandle | null) => {
+    if (!handle) return;
+    if (options.initialLocation && activeLocationSnapshot) {
+      const loc = activeLocationSnapshot;
+      activeLocationSnapshot = null;
+      void handle.applyLocation(loc);
+    }
+    if (options.pendingAddAction) {
+      handle.toggleEntry(
+        options.pendingAddAction.id,
+        options.pendingAddAction.kind,
+      );
+    }
+  };
+
+  if (activeRoot === builder && activeHandlePromise && !bypassCache) {
+    return activeHandlePromise.then(forwardOptions);
+  }
+
+  if (bypassCache) {
+    mountGuard.unmount();
+  }
+  activeRoot = builder;
+  let controller!: AbortController;
+
+  mountGuard.mount(builder, () => {
+    controller = new AbortController();
+    return () => {
+      controller.abort();
+      if (activeRoot === builder) {
+        activeRoot = null;
+        activeHandle = null;
+        activeHandlePromise = null;
+      }
+    };
+  });
+
+  builder.querySelector(".builder-load-error")?.remove();
+  const promise = mountBuilderRoot(
+    builder,
+    options,
+    controller.signal,
+    bypassCache,
+  )
+    .then((handle) => {
+      if (handle && options.pendingAddAction) {
+        handle.toggleEntry(
+          options.pendingAddAction.id,
+          options.pendingAddAction.kind,
         );
       }
-    },
-    { signal },
-  );
+      return handle;
+    })
+    .catch(() => {
+      if (activeRoot === builder) activeHandlePromise = null;
+      showBuilderLoadError(builder, controller.signal, () => {
+        void runActivation(builder, options, true);
+      });
+      return null;
+    });
+  activeHandlePromise = promise;
+  return promise.then(() => undefined);
+}
 
-  if (hasBuilderUrlState()) {
-    if (
-      builderTab &&
-      hasShareTokenInLocation(window.location) &&
-      builderTab.getAttribute("aria-selected") !== "true"
-    ) {
-      builderTab.click();
-    }
-    runBuilderInit((api) => api?.syncActionButtons());
-  } else {
-    initializeWhenVisible();
+/**
+ * Lazily mount (or forward actions/location to) the Casting Tradition Builder
+ * on the active page. Safe to call repeatedly across tabs and View Transitions.
+ */
+export function activateTraditionBuilder(
+  options: ActivateTraditionBuilderOptions = {},
+): Promise<void> {
+  const builder = document.querySelector<HTMLElement>(".tradition-builder");
+  if (!builder) return Promise.resolve();
+  return runActivation(builder, options);
+}
+
+function initializeStandaloneBuilder(options: TraditionBuilderOptions): void {
+  const builder = document.querySelector<HTMLElement>(".tradition-builder");
+  if (!builder) return;
+  const loc = { search: window.location.search, hash: window.location.hash };
+  const builderPanel = builder.closest<HTMLElement>(".tab-panel");
+  if (hasBuilderActivationIntent(loc) || !builderPanel?.hidden) {
+    void activateTraditionBuilder({ ...options, initialLocation: loc });
   }
 }
 
 /**
- * Install Astro View Transition and initial page-load listeners for
- * `TraditionBuilder.astro`. Idempotent across View Transitions.
+ * Install Astro View Transition and initial page-load listeners for standalone
+ * (non-`manualInit`) `TraditionBuilder.astro` pages. Idempotent.
  */
 export function installTraditionBuilderPage(
   options: TraditionBuilderOptions = {},
 ): void {
-  const run = () => initializeTraditionBuilderPage(options);
-  if (!runtimeInstalled) {
-    runtimeInstalled = true;
-    document.addEventListener("astro:before-swap", () => {
-      cleanupTraditionBuilderPage();
-      cleanupTraditionBuilderPage = () => {};
-      cleanupBuilderActivation();
-      cleanupBuilderActivation = () => {};
-    });
+  ensureBeforeSwapListener();
+  const run = () => initializeStandaloneBuilder(options);
+  if (!standaloneInstalled) {
+    standaloneInstalled = true;
     document.addEventListener("astro:page-load", run);
+  }
+  if (document.readyState !== "loading") {
+    run();
+  } else {
     document.addEventListener("DOMContentLoaded", run, { once: true });
   }
-  if (document.readyState !== "loading") run();
 }
