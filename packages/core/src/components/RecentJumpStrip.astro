@@ -17,8 +17,6 @@ const { id = "recent-jump-strip", variant = "hero" } = Astro.props;
 ></nav>
 
 <script>
-  import { attachRecentJumpStrip } from "../lib/recentJumpStrip";
-
   let cleanupStrips = () => {};
 
   document.addEventListener("astro:before-swap", () => {
@@ -31,9 +29,38 @@ const { id = "recent-jump-strip", variant = "hero" } = Astro.props;
     const strips = document.querySelectorAll<HTMLElement>("[data-recent-jump-strip]");
     if (strips.length === 0) return;
     const controller = new AbortController();
-    for (const strip of strips) {
-      attachRecentJumpStrip(strip, controller.signal);
+    const { signal } = controller;
+    let loaded = false;
+
+    const mount = () => {
+      if (loaded || signal.aborted) return;
+      loaded = true;
+      import("../lib/recentJumpStrip")
+        .then(({ attachRecentJumpStrip }) => {
+          if (signal.aborted) return;
+          for (const strip of strips) {
+            attachRecentJumpStrip(strip, signal);
+          }
+        })
+        .catch(() => {});
+    };
+
+    let hasRecent = false;
+    try {
+      hasRecent =
+        Boolean(localStorage.getItem("spheres-wiki-recent-pages")) &&
+        localStorage.getItem("pref:show-recent-history") !== "false";
+    } catch {}
+
+    if (hasRecent) {
+      mount();
+    } else {
+      document.addEventListener("spheres:recent-pages-changed", mount, {
+        once: true,
+        signal,
+      });
     }
+
     cleanupStrips = () => controller.abort();
   });
 </script>

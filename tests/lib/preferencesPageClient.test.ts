@@ -49,6 +49,17 @@ function mountPreferencesDom(): void {
         </label>
       </div>
 
+      <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Recent History">
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-show-recent-history" value="on" checked />
+          <span>On</span>
+        </label>
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-show-recent-history" value="off" />
+          <span>Off</span>
+        </label>
+      </div>
+
       <div>
         <button type="button" id="pref-publishers-show-all">Show all</button>
         <button type="button" id="pref-publishers-hide-all">Hide all</button>
@@ -199,6 +210,46 @@ describe("preferencesPageClient (#90, #109)", () => {
     cleanup = initPreferencesPage();
     expect(compact.checked).toBe(true);
     expect(document.documentElement.dataset.sphereCardView).toBe("compact");
+  });
+
+  it("toggles Recent History on and off and removes the default key", () => {
+    let recentEvents = 0;
+    const onRecentChanged = () => {
+      recentEvents += 1;
+    };
+    document.addEventListener("spheres:recent-pages-changed", onRecentChanged);
+
+    cleanup = initPreferencesPage();
+    const onRadio = q<HTMLInputElement>(
+      'input[name="pref-show-recent-history"][value="on"]',
+    );
+    const offRadio = q<HTMLInputElement>(
+      'input[name="pref-show-recent-history"][value="off"]',
+    );
+    expect(onRadio.checked).toBe(true);
+    expect(offRadio.checked).toBe(false);
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
+
+    offRadio.checked = true;
+    offRadio.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBe("false");
+    expect(recentEvents).toBe(1);
+
+    onRadio.checked = true;
+    onRadio.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
+    expect(recentEvents).toBe(2);
+
+    cleanup();
+    localStorage.setItem(PREF_KEYS.showRecentHistory, "false");
+    cleanup = initPreferencesPage();
+    expect(offRadio.checked).toBe(true);
+    expect(onRadio.checked).toBe(false);
+
+    document.removeEventListener(
+      "spheres:recent-pages-changed",
+      onRecentChanged,
+    );
   });
 
   it("steps reading scale within 85..125 bounds, updates --content-scale, and resets to 100%", () => {
@@ -362,6 +413,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     localStorage.setItem(PREF_KEYS.powerEdition, "original");
     localStorage.setItem(PREF_KEYS.contentScale, "120");
     localStorage.setItem(PREF_KEYS.sphereCardView, "compact");
+    localStorage.setItem(PREF_KEYS.showRecentHistory, "false");
     localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
     localStorage.setItem("pref:power-third-party", "false");
 
@@ -398,6 +450,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(document.documentElement.dataset.unverifiedImports).toBeUndefined();
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.showUnverifiedImports)).toBeNull();
     expect(queueEvents).toEqual([false]);
     expect(localStorage.getItem("pref:power-third-party")).toBeNull();
@@ -416,6 +469,10 @@ describe("preferencesPageClient (#90, #109)", () => {
     ).toBe(true);
     expect(
       q<HTMLInputElement>('input[name="pref-sphere-card-view"][value="full"]')
+        .checked,
+    ).toBe(true);
+    expect(
+      q<HTMLInputElement>('input[name="pref-show-recent-history"][value="on"]')
         .checked,
     ).toBe(true);
     expect(q<HTMLInputElement>("#pref-show-unverified-imports").checked).toBe(

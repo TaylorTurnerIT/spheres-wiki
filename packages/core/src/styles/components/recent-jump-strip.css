@@ -11,6 +11,20 @@
     margin-top: var(--sp-3);
     position: relative;
     z-index: var(--z-raised);
+    opacity: 0;
+    transform: translateY(-3px);
+    transition:
+      opacity 0.28s ease,
+      transform 0.28s ease;
+  }
+
+  .recent-jump-strip.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .recent-jump-strip[data-fading-out="true"] {
+    pointer-events: none;
   }
 
   .recent-jump-strip[hidden] {
@@ -18,9 +32,18 @@
   }
 
   .recent-jump-strip--hero {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: max(
+      var(--sp-3),
+      calc((var(--hero-pad-bottom, 4.5rem) - 26.25px) / 2)
+    );
+    margin-top: 0;
+    margin-inline: auto;
     justify-content: center;
     width: fit-content;
-    max-width: 100%;
+    max-width: min(100% - 2rem, 620px);
     padding-inline: 32px;
   }
 
@@ -93,6 +116,8 @@
 
   .recent-jump-strip--hero .recent-jump-list {
     justify-content: center;
+    flex-wrap: nowrap;
+    max-width: 100%;
   }
 
   .recent-jump-chip {
@@ -119,7 +144,8 @@
   }
 
   .recent-jump-strip--hero .recent-jump-chip {
-    max-width: 176px;
+    flex-shrink: 0;
+    max-width: 152px;
   }
 
   .recent-jump-chip:hover {
@@ -165,8 +191,22 @@
     }
 
     .recent-jump-strip--hero {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
       width: 100%;
+      max-width: min(100%, 620px);
+      margin-top: var(--sp-4);
       padding-inline: 0;
+    }
+
+    .recent-jump-strip--hero .recent-jump-list {
+      flex-wrap: wrap;
+    }
+
+    .recent-jump-strip--hero .recent-jump-chip {
+      flex-shrink: 1;
     }
 
     .recent-jump-clear-btn {
@@ -176,6 +216,13 @@
 
     .recent-jump-strip--hero .recent-jump-clear-btn {
       margin-inline-end: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .recent-jump-strip {
+      transition: none;
+      transform: none;
     }
   }
 

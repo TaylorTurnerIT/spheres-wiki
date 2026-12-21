@@ -278,7 +278,7 @@ const homeTopics = buildHomeTopics({ articleMap, classMap, bookMetaMap });
 
 <style is:global>
   .hero-section {
-    --hero-pad-bottom: clamp(3.5rem, 5vw, 4.5rem);
+    --hero-pad-bottom: clamp(4.25rem, 5.75vw, 5rem);
     position: relative;
     z-index: var(--z-hero);
     padding: clamp(6rem, 11vw, 8.25rem) 1rem var(--hero-pad-bottom);
@@ -290,10 +290,6 @@ const homeTopics = buildHomeTopics({ articleMap, classMap, bookMetaMap });
     background-color: var(--clr-bg);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius);
-  }
-
-  .hero-section:has(.recent-jump-strip--hero:not([hidden])) {
-    padding-bottom: max(var(--sp-4), calc(var(--hero-pad-bottom) - 38.25px));
   }
 
   .hero-title {

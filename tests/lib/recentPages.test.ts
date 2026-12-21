@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { registerSearchClientConfig } from "@spheres-wiki/core/contracts/searchRegistry";
+import { UI_PREF_KEYS } from "@spheres-wiki/core/lib/preferencesUi";
 import {
   attachRecentJumpStrip,
   syncRecentJumpStrip,
@@ -365,6 +366,178 @@ describe("recentPages persistence and slicing", () => {
     expect(strip.innerHTML).toBe("");
 
     controller.abort();
+  });
+
+  it("hides RecentJumpStrip when pref:show-recent-history is false and restores it when re-enabled", () => {
+    document.body.innerHTML = `<nav id="hero-recent-jump" class="recent-jump-strip" hidden></nav>`;
+    const strip = document.getElementById("hero-recent-jump") as HTMLElement;
+    const controller = new AbortController();
+
+    recordVisitInStorage({
+      path: "/power/alteration/",
+      title: "Alteration",
+      system: "power",
+      cssKey: "power",
+      kind: "sphere",
+      visitedAt: 100,
+    });
+
+    localStorage.setItem(UI_PREF_KEYS.showRecentHistory, "false");
+    attachRecentJumpStrip(
+      strip,
+      controller.signal,
+      SPHERES_SEARCH_CLIENT_CONFIG,
+    );
+    expect(strip.hidden).toBe(true);
+    expect(strip.innerHTML).toBe("");
+
+    // Recording another visit while disabled still keeps the strip hidden
+    recordVisitInStorage({
+      path: "/might/athletics/",
+      title: "Athletics",
+      system: "might",
+      cssKey: "might",
+      kind: "sphere",
+      visitedAt: 200,
+    });
+    expect(strip.hidden).toBe(true);
+    expect(strip.innerHTML).toBe("");
+
+    // Re-enabling the preference reveals the stored recent pages immediately on change event
+    localStorage.removeItem(UI_PREF_KEYS.showRecentHistory);
+    document.dispatchEvent(new CustomEvent(RECENT_PAGES_CHANGED_EVENT));
+    expect(strip.hidden).toBe(false);
+    expect(strip.querySelectorAll(".recent-jump-chip")).toHaveLength(2);
+
+    controller.abort();
+  });
+
+  it("fades RecentJumpStrip in via rAF and fades out before hiding when animated", () => {
+    document.body.innerHTML = `<nav id="hero-recent-jump" class="recent-jump-strip recent-jump-strip--hero" hidden></nav>`;
+    const strip = document.getElementById("hero-recent-jump") as HTMLElement;
+    const controller = new AbortController();
+
+    const rafQueue: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
+      rafQueue.push(cb);
+      return rafQueue.length;
+    });
+    vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
+    const realGetComputedStyle = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((el) => {
+      if (el === strip) {
+        return {
+          transitionDuration: "0.28s, 0.28s",
+        } as unknown as CSSStyleDeclaration;
+      }
+      return realGetComputedStyle(el);
+    });
+
+    recordVisitInStorage({
+      path: "/power/alteration/",
+      title: "Alteration",
+      system: "power",
+      cssKey: "power",
+      kind: "sphere",
+      visitedAt: 100,
+    });
+
+    attachRecentJumpStrip(
+      strip,
+      controller.signal,
+      SPHERES_SEARCH_CLIENT_CONFIG,
+    );
+    expect(strip.hidden).toBe(false);
+    expect(strip.classList.contains("is-visible")).toBe(false);
+
+    // Double rAF completes fade-in
+    rafQueue.shift()?.(0);
+    expect(strip.classList.contains("is-visible")).toBe(false);
+    rafQueue.shift()?.(16);
+    expect(strip.classList.contains("is-visible")).toBe(true);
+
+    // Clearing initiates fade-out while keeping chips in DOM until transitionend
+    clearRecentInStorage();
+    expect(strip.hidden).toBe(false);
+    expect(strip.dataset.fadingOut).toBe("true");
+    expect(strip.classList.contains("is-visible")).toBe(false);
+    expect(strip.querySelectorAll(".recent-jump-chip")).toHaveLength(1);
+
+    const endEvent = new Event("transitionend");
+    Object.defineProperty(endEvent, "propertyName", { value: "opacity" });
+    strip.dispatchEvent(endEvent);
+    expect(strip.hidden).toBe(true);
+    expect(strip.innerHTML).toBe("");
+    expect(strip.dataset.fadingOut).toBeUndefined();
+
+    controller.abort();
+  });
+
+  it("trims trailing hero chips so the strip stays within the search bar width", () => {
+    document.body.innerHTML = `
+      <div class="hero-section">
+        <div class="hero-search-wrap" id="hero-search"></div>
+        <nav id="hero-recent-jump" class="recent-jump-strip recent-jump-strip--hero" hidden></nav>
+      </div>
+    `;
+    const searchWrap = document.getElementById("hero-search") as HTMLElement;
+    const strip = document.getElementById("hero-recent-jump") as HTMLElement;
+    Object.defineProperty(searchWrap, "clientWidth", {
+      configurable: true,
+      value: 620,
+    });
+
+    const realGetComputedStyle = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((el) => {
+      if (el === strip) {
+        return {
+          paddingLeft: "32px",
+          paddingRight: "32px",
+          maxWidth: "620px",
+          transitionDuration: "0s",
+        } as unknown as CSSStyleDeclaration;
+      }
+      if (
+        el instanceof HTMLElement &&
+        el.classList.contains("recent-jump-list")
+      ) {
+        return {
+          flexWrap: "nowrap",
+          columnGap: "8px",
+          gap: "8px",
+        } as unknown as CSSStyleDeclaration;
+      }
+      return realGetComputedStyle(el);
+    });
+
+    for (let i = 1; i <= 6; i += 1) {
+      recordVisitInStorage({
+        path: `/power/sphere-${i}/`,
+        title: `Sphere Long Name ${i}`,
+        system: "power",
+        cssKey: "power",
+        kind: "sphere",
+        visitedAt: i * 100,
+      });
+    }
+
+    // Each chip measures 150px wide; 3 chips + 2 gaps (466px) fit in 556px, 4th (624px) overflows
+    const origGetRect = HTMLElement.prototype.getBoundingClientRect;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: HTMLElement) {
+        if (this.classList.contains("recent-jump-chip")) {
+          return { width: 150 } as DOMRect;
+        }
+        return origGetRect.call(this);
+      },
+    );
+
+    syncRecentJumpStrip(strip, SPHERES_SEARCH_CLIENT_CONFIG, 1280);
+    const remaining = strip.querySelectorAll(".recent-jump-chip");
+    expect(remaining).toHaveLength(3);
+    expect(remaining[0].textContent).toContain("Sphere Long Name 6");
+    expect(remaining[2].textContent).toContain("Sphere Long Name 4");
+    expect(strip.querySelector("[data-recent-jump-clear]")).not.toBeNull();
   });
 
   it("documents spheres-wiki-recent-pages in privacy.md", () => {

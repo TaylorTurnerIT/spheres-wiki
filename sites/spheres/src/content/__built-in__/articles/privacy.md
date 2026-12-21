@@ -6,7 +6,7 @@ tags: []
 summary: "Explains the wiki's no-tracking policy, Google Search Console aggregate search reporting, hosting logs, and browser storage keys."
 ---
 
-*Last updated: 2026-12-18.*
+*Last updated: 2026-12-20.*
 
 Spheres Wiki is a free, non-commercial reference site. We run no on-site analytics scripts, use no tracking cookies, and require no accounts. We review aggregated search-performance reports in [Google Search Console](#google-search-console).
 
@@ -51,13 +51,19 @@ This site writes small values to your browser's local and session storage to rem
     <tr>
       <td><code>sw_ui</code></td>
       <td>First-party cookie (<code>.spheres.wiki</code>)</td>
-      <td>Optional cross-subdomain UI sync for color theme, reading text scale, and sphere card density when customized</td>
-      <td>Up to 1 year (expired immediately with <code>Max-Age=0</code> when theme, scale, and card view all match defaults; reset via Restore Defaults, theme reset, or browser site data clear)</td>
+      <td>Optional cross-subdomain UI sync for color theme, reading text scale, sphere card density, and recent history visibility when customized</td>
+      <td>Up to 1 year (expired immediately with <code>Max-Age=0</code> when theme, scale, card view, and recent history all match defaults; reset via Restore Defaults, theme reset, or browser site data clear)</td>
     </tr>
     <tr>
       <td><code>pref:sphere-card-view</code></td>
       <td>localStorage</td>
       <td>Set to <code>compact</code> when sphere talent and feat cards default to collapsed summaries (removed for the default expanded full-text view)</td>
+      <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
+    </tr>
+    <tr>
+      <td><code>pref:show-recent-history</code></td>
+      <td>localStorage</td>
+      <td>Set to <code>false</code> when the recent history strip below the search bar is hidden on the Home and Search pages (removed when shown)</td>
       <td>Indefinite (cleared via Restore Defaults on Preferences)</td>
     </tr>
     <tr>

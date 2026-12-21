@@ -1,4 +1,5 @@
 import { mountOncePerPage } from "@spheres-wiki/core/lib/pageLifecycle";
+import { RECENT_PAGES_CHANGED_EVENT } from "@spheres-wiki/core/lib/recentPages";
 import { themeSwatchHtml } from "@spheres-wiki/core/theme/themeSwatch";
 import {
   CUSTOM_THEME_EVENT,
@@ -282,6 +283,29 @@ const bindEdition: Binder = (page) => {
   return sync;
 };
 
+const bindRecentHistory: Binder = (page) => {
+  const radios = findAll<HTMLInputElement>(
+    page,
+    'input[name="pref-show-recent-history"]',
+  );
+  const sync = () => {
+    const active = page.prefs.showRecentHistory ? "on" : "off";
+    for (const radio of radios) {
+      radio.checked = radio.value === active;
+    }
+  };
+  for (const radio of radios) {
+    onEvent(page, radio, "change", () => {
+      if (!radio.checked) return;
+      page.prefs.showRecentHistory = radio.value !== "off";
+      savePreferences(page.prefs);
+      document.dispatchEvent(new CustomEvent(RECENT_PAGES_CHANGED_EVENT));
+      sync();
+    });
+  }
+  return sync;
+};
+
 const bindAprilFools: Binder = (page) => {
   const checkbox = find<HTMLInputElement>(page, "#pref-show-april-fools");
   if (!checkbox) return () => {};
@@ -318,6 +342,7 @@ const BINDERS: readonly Binder[] = [
   bindTheme,
   bindScale,
   bindSphereCardView,
+  bindRecentHistory,
   bindPublishers,
   bindEdition,
   bindAprilFools,
@@ -351,6 +376,7 @@ export function initPreferencesPage(): () => void {
     page.prefs = resetAllPreferences();
     renderAll();
     dispatchUnverifiedImportsChanged(page.prefs.showUnverifiedImports);
+    document.dispatchEvent(new CustomEvent(RECENT_PAGES_CHANGED_EVENT));
   });
   renderAll();
 
