@@ -125,8 +125,9 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     expect(document.querySelectorAll(".browse-row")).toHaveLength(1);
 
     status.click();
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(status.dataset.state).toBe("done");
+    await vi.waitFor(() => {
+      expect(status.dataset.state).toBe("done");
+    });
     expect(status.hidden).toBe(true);
     expect(status.textContent).toBe("");
     expect(document.querySelectorAll(".browse-row")).toHaveLength(2);
@@ -211,17 +212,18 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     document.dispatchEvent(new Event("astro:page-load"));
     await flush();
     idleCallback({ didTimeout: false, timeRemaining: () => 50 });
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    const status = document.querySelector<HTMLElement>(
+      "[data-browse-tail-status]",
+    );
+    await vi.waitFor(() => {
+      expect(status?.dataset.state).toBe("done");
+    });
 
     const visibleRows = Array.from(
       document.querySelectorAll<HTMLElement>(".browse-row"),
     ).filter((r) => !r.hidden);
     expect(visibleRows).toHaveLength(1);
     expect(visibleRows[0]?.dataset.name).toBe("alpha");
-    const status = document.querySelector<HTMLElement>(
-      "[data-browse-tail-status]",
-    );
-    expect(status?.dataset.state).toBe("done");
     expect(status?.hidden).toBe(true);
     expect(status?.textContent).toBe("");
   });
@@ -310,7 +312,12 @@ describe("browseFilterClient non-2xx handling (#23)", () => {
     nameSort.click();
 
     idleCallback({ didTimeout: false, timeRemaining: () => 50 });
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await vi.waitFor(() => {
+      expect(
+        document.querySelector<HTMLElement>("[data-browse-tail-status]")
+          ?.dataset.state,
+      ).toBe("done");
+    });
 
     const letters = Array.from(
       document.querySelectorAll<HTMLElement>(".browse-letter-group"),
