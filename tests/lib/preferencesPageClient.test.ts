@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { initGlobalTooltipRuntime } from "@spheres-wiki/core/lib/globalTooltipClient";
 import {
   clearCustomTheme,
   saveCustomTheme,
@@ -473,7 +474,12 @@ describe("preferencesPageClient (#90, #109)", () => {
   });
 
   it("dismisses edition tooltips on Escape when focused and clears on focusin, change, or pointerleave", () => {
-    cleanup = initPreferencesPage();
+    const tooltipRuntime = initGlobalTooltipRuntime();
+    cleanup = () => {
+      tooltipRuntime.cleanup();
+      initPrefsCleanup();
+    };
+    const initPrefsCleanup = initPreferencesPage();
     const cardViewSegmented = q<HTMLElement>(
       '.pref-segmented[aria-label="Sphere Talent Cards"]',
     );
@@ -512,14 +518,19 @@ describe("preferencesPageClient (#90, #109)", () => {
     ultimate.dispatchEvent(new Event("change", { bubbles: true }));
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
 
-    // Dismiss again, then verify pointerleave keeps dismissal while radio stays focused.
+    // Dismiss again, then verify pointerout keeps dismissal while radio stays focused.
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(segmented.dataset.tooltipDismissed).toBe("true");
-    ultimate
-      .closest(".sphere-seg-option")
-      ?.dispatchEvent(new Event("pointerleave"));
+    ultimate.closest(".sphere-seg-option")?.dispatchEvent(
+      new MouseEvent("pointerout", {
+        bubbles: true,
+        relatedTarget: resetBtn,
+      }),
+    );
     expect(segmented.dataset.tooltipDismissed).toBe("true");
-    segmented.dispatchEvent(new Event("pointerleave"));
+    segmented.dispatchEvent(
+      new MouseEvent("pointerout", { bubbles: true, relatedTarget: resetBtn }),
+    );
     expect(segmented.dataset.tooltipDismissed).toBe("true");
 
     // Moving focus out of .pref-segmented clears dismissal via focusout.
@@ -528,21 +539,28 @@ describe("preferencesPageClient (#90, #109)", () => {
     );
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
 
-    // When focus is outside .pref-segmented, pointerleave clears dismissal.
+    // When focus is outside .pref-segmented, pointerout clears dismissal.
     resetBtn.focus();
     segmented.dataset.tooltipDismissed = "true";
-    segmented.dispatchEvent(new Event("pointerleave"));
+    segmented.dispatchEvent(
+      new MouseEvent("pointerout", { bubbles: true, relatedTarget: resetBtn }),
+    );
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
 
     // Cleanup detaches the global Escape listener.
-    cleanup();
+    tooltipRuntime.cleanup();
     polished.focus();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
   });
 
   it("blocks .info-tooltip clicks inside edition labels from toggling the enclosing radio", () => {
-    cleanup = initPreferencesPage();
+    const tooltipRuntime = initGlobalTooltipRuntime();
+    const initPrefsCleanup = initPreferencesPage();
+    cleanup = () => {
+      tooltipRuntime.cleanup();
+      initPrefsCleanup();
+    };
     const polished = q<HTMLInputElement>(
       'input[name="pref-power-edition"][value="polished"]',
     );

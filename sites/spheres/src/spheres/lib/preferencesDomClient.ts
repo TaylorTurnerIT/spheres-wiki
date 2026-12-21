@@ -184,9 +184,10 @@ function syncTraitCatalogVisibility(): void {
 function syncCollapsibleSections(): void {
   syncEmptyContainers(".collapsible-section");
   syncEmptyContainers(".dual-sphere-card", ".dual-sphere-entries > li");
-  syncEmptyContainers(".section-block");
-  syncEmptyContainers(".section-block", ".dual-sphere-card");
-  syncEmptyContainers(".section-block", ".associated-archetype-card");
+  syncEmptyContainers(
+    ".section-block",
+    ".entry-card-block, .dual-sphere-card, .associated-archetype-card",
+  );
   syncEmptyContainers(".section-group", ".section-block");
   syncEmptyContainers("[data-sphere-related]", ".section-group");
   syncEmptyContainers(".class-archetypes-group", "li");
@@ -219,7 +220,9 @@ function needsPreferencePass(prefs: ContentPreferences): boolean {
  * (sphere talent/feat lists, casting traditions, class traits, etc.).
  */
 export function applyDomPreferenceFilters(
-  prefs: ContentPreferences = readPreferences(),
+  prefs: ContentPreferences = readPreferences(undefined, {
+    includeUiCookie: false,
+  }),
   options: { notify?: boolean } = {},
 ): number {
   if (!needsPreferencePass(prefs)) return 0;

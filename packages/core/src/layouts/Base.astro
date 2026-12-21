@@ -80,6 +80,8 @@ const coreEarlyBootBody = String.raw`
       var lightIdSet = new Set(lightThemeIds);
       var parchmentIdSet = new Set(typeof parchmentThemeIds !== 'undefined' ? parchmentThemeIds : []);
       var highContrastIdSet = new Set(highContrastThemeIds);
+      var uiC = undefined;
+      var useC = 1;
       function readSharedUiCookie() {
         try {
           var rawCookie = document.cookie || '';
@@ -93,6 +95,11 @@ const coreEarlyBootBody = String.raw`
           }
         } catch {}
         return {};
+      }
+      function getC() {
+        if (!useC) return readSharedUiCookie();
+        if (uiC === undefined) uiC = readSharedUiCookie();
+        return uiC;
       }
       function applyContrastAttr(root, isHigh) {
         if (isHigh) {
@@ -148,8 +155,9 @@ const coreEarlyBootBody = String.raw`
         try {
           var root = document.documentElement;
           var stored = localStorage.getItem(themeStorageKey);
-          var cookieUi = stored ? null : readSharedUiCookie();
-          var rawTheme = stored || (cookieUi && typeof cookieUi.theme === 'string' ? cookieUi.theme : '');
+          var trimmedStored = typeof stored === 'string' ? stored.trim() : '';
+          var cookieUi = trimmedStored ? null : getC();
+          var rawTheme = trimmedStored || (cookieUi && typeof cookieUi.theme === 'string' ? cookieUi.theme : '');
           var trimmed = typeof rawTheme === 'string' ? rawTheme.trim() : '';
           var prefersDark = !!(
             window.matchMedia &&
@@ -209,7 +217,7 @@ const coreEarlyBootBody = String.raw`
         try {
           var rawScale = localStorage.getItem('pref:content-scale');
           if (!rawScale) {
-            var cookieScale = readSharedUiCookie().scale;
+            var cookieScale = getC().scale;
             if (typeof cookieScale === 'number') rawScale = String(cookieScale);
           }
           var n = rawScale && /^\d+$/.test(rawScale.trim()) ? parseInt(rawScale, 10) : 100;
@@ -230,7 +238,7 @@ const coreEarlyBootBody = String.raw`
           var root = document.documentElement;
           var storedView = localStorage.getItem('pref:sphere-card-view');
           if (!storedView) {
-            var cookieView = readSharedUiCookie().cardView;
+            var cookieView = getC().cardView;
             if (typeof cookieView === 'string') storedView = cookieView;
           }
           if (storedView && storedView.trim() === 'compact') {
@@ -241,14 +249,25 @@ const coreEarlyBootBody = String.raw`
         } catch {}
       }
       applyStoredSphereCardView();
+      useC = 0;
+      uiC = undefined;
       if (!window.__spheresSphereCardViewRuntime) {
         window.__spheresSphereCardViewRuntime = true;
         document.addEventListener('astro:after-swap', applyStoredSphereCardView);
       }
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      function clrS() {
+        document.documentElement.classList.remove('scroll-restoring');
+      }
       try {
         if (Number(sessionStorage.getItem('scroll-y:' + location.pathname)) > 0) {
           document.documentElement.classList.add('scroll-restoring');
+          if (!window.__swSrf) {
+            window.__swSrf = 1;
+            setTimeout(function() { window.__swSrf = 0; clrS(); }, 800);
+            window.addEventListener('error', clrS, { once: true });
+            document.addEventListener('astro:page-load', clrS, { once: true });
+          }
         }
       } catch {}
 `;
@@ -394,40 +413,164 @@ const cspContent = buildContentSecurityPolicy(
   </body>
   <script>
     import { prefetch } from "astro:prefetch";
-    import { initGlobalTooltipRuntime } from "../lib/globalTooltipClient";
     import { initSystemCollageShuffle } from "../lib/systemCollageShuffle";
     import { initTransitionImagePreload } from "../lib/transitionImagePreload";
 
-    initGlobalTooltipRuntime();
     initSystemCollageShuffle();
     initTransitionImagePreload();
 
-    const scrollKey = () => `scroll-y:${location.pathname}`;
-    const baseRuntimeKey = "__spheresWikiBaseRuntime";
+    const scrollKey = (pathname = location.pathname) => `scroll-y:${pathname}`;
+    const scrollRuntimeKey = "__spheresWikiScrollRuntime";
+    const SCROLL_SAVE_THROTTLE_MS = 150;
     const win = window as typeof window & {
-      [baseRuntimeKey]?: boolean;
+      [scrollRuntimeKey]?: { save: () => void; flush: () => void };
     };
-    if (!win[baseRuntimeKey]) {
-      win[baseRuntimeKey] = true;
+    if (!win[scrollRuntimeKey]) {
+      const TOOLTIP_STUB_SEL =
+        ".tag-wrapper[data-tt-ref], .tag-wrapper[data-tt-name], [data-tooltip], .info-tooltip, .pref-segmented";
+      const tooltipStubCtrl = new AbortController();
+      let tooltipModPromise: Promise<typeof import("../lib/globalTooltipClient") | null> | null = null;
+      let tooltipLoaded = false;
+      type PendingTooltipTrigger = {
+        type: "mouseover" | "focusin" | "escape";
+        target: Element;
+      };
+      let pendingTrigger: PendingTooltipTrigger | null = null;
 
-      let saveTimer: ReturnType<typeof setTimeout> | null = null;
-      const flushScroll = () => {
-        if (saveTimer !== null) {
-          clearTimeout(saveTimer);
-          saveTimer = null;
+      const replayPendingTrigger = (pending: PendingTooltipTrigger | null) => {
+        if (!pending?.target.isConnected) return;
+        if (pending.type === "mouseover") {
+          let stillHovered = true;
+          try { stillHovered = pending.target.matches(":hover"); } catch {}
+          if (stillHovered) {
+            pending.target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+          }
+          return;
         }
+        if (pending.type === "focusin") {
+          if (document.activeElement && pending.target.contains(document.activeElement)) {
+            document.activeElement.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+          }
+          return;
+        }
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      };
+
+      const bootTooltips = (type: PendingTooltipTrigger["type"], target: Element) => {
+        if (tooltipLoaded) return;
+        pendingTrigger = { type, target };
+        if (tooltipModPromise) return;
+        tooltipModPromise = import("../lib/globalTooltipClient")
+          .then((mod) => {
+            if (!tooltipLoaded) {
+              tooltipLoaded = true;
+              tooltipStubCtrl.abort();
+              mod.initGlobalTooltipRuntime();
+              const pending = pendingTrigger;
+              pendingTrigger = null;
+              replayPendingTrigger(pending);
+            }
+            return mod;
+          })
+          .catch(() => {
+            tooltipModPromise = null;
+            return null;
+          });
+      };
+
+      const findStubTrigger = (target: EventTarget | null) =>
+        target instanceof Element ? target.closest(TOOLTIP_STUB_SEL) : null;
+
+      document.addEventListener(
+        "mouseover",
+        (e) => {
+          const t = findStubTrigger(e.target);
+          if (t) bootTooltips("mouseover", t);
+        },
+        { passive: true, signal: tooltipStubCtrl.signal },
+      );
+      document.addEventListener(
+        "mouseout",
+        (e) => {
+          if (pendingTrigger?.type === "mouseover" && e.target instanceof Node && pendingTrigger.target.contains(e.target)) {
+            const rel = (e as MouseEvent).relatedTarget as Node | null;
+            if (!rel || !pendingTrigger.target.contains(rel)) pendingTrigger = null;
+          }
+        },
+        { passive: true, signal: tooltipStubCtrl.signal },
+      );
+      document.addEventListener(
+        "focusin",
+        (e) => {
+          const t = findStubTrigger(e.target);
+          if (t) bootTooltips("focusin", t);
+        },
+        { signal: tooltipStubCtrl.signal },
+      );
+      document.addEventListener(
+        "click",
+        (e) => {
+          if (!(e.target instanceof Element)) return;
+          const info = e.target.closest(".info-tooltip");
+          if (info?.closest(".pref-segmented")) {
+            e.preventDefault();
+            e.stopPropagation();
+            bootTooltips("focusin", info);
+          }
+        },
+        { capture: true, signal: tooltipStubCtrl.signal },
+      );
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.key !== "Escape") return;
+          const t = findStubTrigger(document.activeElement) ?? document.querySelector(".info-tooltip:hover, .pref-segmented:hover");
+          if (t) bootTooltips("escape", t);
+        },
+        { signal: tooltipStubCtrl.signal },
+      );
+
+      let pendingTimer: ReturnType<typeof setTimeout> | null = null;
+      let pendingPath: string | null = null;
+      let pendingY: number | null = null;
+
+      const writeScroll = (pathname: string, y: number) => {
         try {
-          sessionStorage.setItem(scrollKey(), String(window.scrollY));
+          sessionStorage.setItem(scrollKey(pathname), String(y));
         } catch {}
       };
-      const scheduleSaveScroll = () => {
-        if (saveTimer !== null) return;
-        saveTimer = setTimeout(flushScroll, 150);
+
+      const flushScroll = () => {
+        if (pendingTimer !== null) {
+          clearTimeout(pendingTimer);
+          pendingTimer = null;
+        }
+        if (pendingPath !== null && pendingY !== null) {
+          const path = pendingPath;
+          const y = pendingY;
+          pendingPath = null;
+          pendingY = null;
+          writeScroll(path, y);
+        }
       };
 
-      window.addEventListener("scroll", scheduleSaveScroll, { passive: true });
+      const saveScroll = () => {
+        pendingPath = location.pathname;
+        pendingY = window.scrollY;
+        if (pendingTimer !== null) return;
+        pendingTimer = setTimeout(flushScroll, SCROLL_SAVE_THROTTLE_MS);
+      };
+
+      const clearRestoring = () => {
+        document.documentElement.classList.remove("scroll-restoring");
+      };
+
+      window.addEventListener("scroll", saveScroll, { passive: true });
       window.addEventListener("pagehide", flushScroll);
       document.addEventListener("astro:before-preparation", flushScroll);
+      document.addEventListener("astro:before-swap", flushScroll);
+      document.addEventListener("astro:after-swap", clearRestoring);
+      document.addEventListener("astro:page-load", clearRestoring);
 
       // Delegated pointerdown fallback so hover-annotated links still warm on tap start.
       document.addEventListener(
@@ -444,6 +587,11 @@ const cspContent = buildContentSecurityPolicy(
         },
         { passive: true },
       );
+
+      win[scrollRuntimeKey] = {
+        save: saveScroll,
+        flush: flushScroll,
+      };
     }
 
     try {

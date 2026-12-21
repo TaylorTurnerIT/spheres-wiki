@@ -5,10 +5,40 @@
  */
 
 import { getClientEntryPolicy } from "../contracts/entryPolicy";
+import {
+  dispatchArticleTocReinit,
+  dispatchTabActivated,
+  mountOncePerPage,
+} from "./pageLifecycle";
 
 let cleanupTabsPage = () => {};
 let initializedContainers: HTMLElement[] = [];
 let activeTabsController: AbortController | null = null;
+const boundSphereFilters = new WeakSet<HTMLSelectElement>();
+
+function resolveSameOriginTabUrl(source: string): string | null {
+  try {
+    const parsed = new URL(source, window.location.href);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+    if (parsed.origin !== window.location.origin) {
+      return null;
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+function stripScripts(root: ParentNode): void {
+  for (const script of root.querySelectorAll("script")) {
+    script.remove();
+  }
+  for (const tpl of root.querySelectorAll<HTMLTemplateElement>("template")) {
+    stripScripts(tpl.content);
+  }
+}
 
 const deferredAnchorIndexCache = new WeakMap<
   HTMLElement,
@@ -43,20 +73,65 @@ function getDeferredAnchorIndex(container: HTMLElement): Map<string, string> {
 
 function parseTabFragment(html: string): DocumentFragment {
   const parsed = new DOMParser().parseFromString(html, "text/html");
+  const fragment = document.createDocumentFragment();
   const fragmentRoot = parsed.querySelector("[data-tab-fragment]");
   const tocTemplates = Array.from(
     parsed.querySelectorAll<HTMLTemplateElement>(
       "template[data-toc-template], template[data-mobile-toc-template]",
     ),
   );
-  const parts: string[] = [];
   for (const tpl of tocTemplates) {
     if (!fragmentRoot?.contains(tpl)) {
-      parts.push(tpl.outerHTML);
+      stripScripts(tpl.content);
+      fragment.appendChild(document.importNode(tpl, true));
     }
   }
-  parts.push(fragmentRoot ? fragmentRoot.outerHTML : html);
-  return document.createRange().createContextualFragment(parts.join(""));
+  if (fragmentRoot) {
+    stripScripts(fragmentRoot);
+    fragment.appendChild(document.importNode(fragmentRoot, true));
+    return fragment;
+  }
+  for (const node of Array.from(parsed.body.childNodes)) {
+    if (node instanceof Element) {
+      if (node.tagName === "SCRIPT") continue;
+      if (
+        node.tagName === "TEMPLATE" &&
+        (node.hasAttribute("data-toc-template") ||
+          node.hasAttribute("data-mobile-toc-template"))
+      ) {
+        continue;
+      }
+      stripScripts(node);
+    }
+    fragment.appendChild(document.importNode(node, true));
+  }
+  return fragment;
+}
+
+function bindSphereFilters(scope: ParentNode, signal: AbortSignal): void {
+  scope
+    .querySelectorAll<HTMLSelectElement>("[data-sphere-feat-filter]")
+    .forEach((select) => {
+      if (boundSphereFilters.has(select)) return;
+      const panel = select.closest(".tab-panel");
+      if (!panel) return;
+      boundSphereFilters.add(select);
+      const cards = [
+        ...panel.querySelectorAll<HTMLElement>(
+          ".entry-card-scope[data-filter-key]",
+        ),
+      ];
+      const applyFilter = () => {
+        for (const card of cards) {
+          const filterHidden =
+            select.value !== "all" && card.dataset.filterKey !== select.value;
+          card.dataset.filterHidden = String(filterHidden);
+          card.hidden = card.dataset.prefHidden === "true" || filterHidden;
+        }
+      };
+      select.addEventListener("change", applyFilter, { signal });
+      applyFilter();
+    });
 }
 
 function createTabHydrator(signal: AbortSignal) {
@@ -75,11 +150,20 @@ function createTabHydrator(signal: AbortSignal) {
     if (!source) {
       targetPanel.appendChild(contentTemplate.content.cloneNode(true));
       contentTemplate.remove();
+      bindSphereFilters(targetPanel, signal);
       getClientEntryPolicy().applyDomFilters();
       return Promise.resolve();
     }
 
-    const load = fetch(source, { signal })
+    const safeUrl = resolveSameOriginTabUrl(source);
+    if (!safeUrl) {
+      return Promise.reject(
+        new Error(`Blocked invalid or cross-origin tab content URL: ${source}`),
+      );
+    }
+
+    targetPanel.setAttribute("aria-busy", "true");
+    const load = fetch(safeUrl, { signal })
       .then(async (response) => {
         if (!response.ok) {
           throw new Error(`Tab content request failed: ${response.status}`);
@@ -95,11 +179,15 @@ function createTabHydrator(signal: AbortSignal) {
           anchor.remove();
         }
         contentTemplate.remove();
+        bindSphereFilters(targetPanel, signal);
         getClientEntryPolicy().applyDomFilters();
       })
       .catch((error) => {
         contentLoads.delete(targetPanel);
         throw error;
+      })
+      .finally(() => {
+        targetPanel.removeAttribute("aria-busy");
       });
     contentLoads.set(targetPanel, load);
     return load;
@@ -247,14 +335,14 @@ function updateSidebarForTab(
   if (sidebar) {
     const oldToc = sidebar.querySelector<HTMLElement>(".article-toc");
     if (oldToc && oldToc.dataset.tocTab === slug) {
-      document.dispatchEvent(new CustomEvent("article-toc:reinit"));
+      dispatchArticleTocReinit();
     } else {
       if (oldToc) oldToc.remove();
 
       const template = findTocTemplate(container, slug);
       if (template) {
         sidebar.prepend(template.content.cloneNode(true));
-        document.dispatchEvent(new CustomEvent("article-toc:reinit"));
+        dispatchArticleTocReinit();
       }
     }
   }
@@ -274,30 +362,6 @@ function updateSidebarForTab(
   }
   getClientEntryPolicy().applyDomFilters();
   syncMobileTocPreferenceVisibility(container);
-}
-
-function bindSphereFilters(container: HTMLElement, signal: AbortSignal): void {
-  container
-    .querySelectorAll<HTMLSelectElement>("[data-sphere-feat-filter]")
-    .forEach((select) => {
-      const panel = select.closest(".tab-panel");
-      if (!panel) return;
-      const cards = [
-        ...panel.querySelectorAll<HTMLElement>(
-          ".entry-card-scope[data-filter-key]",
-        ),
-      ];
-      const applyFilter = () => {
-        for (const card of cards) {
-          const filterHidden =
-            select.value !== "all" && card.dataset.filterKey !== select.value;
-          card.dataset.filterHidden = String(filterHidden);
-          card.hidden = card.dataset.prefHidden === "true" || filterHidden;
-        }
-      };
-      select.addEventListener("change", applyFilter, { signal });
-      applyFilter();
-    });
 }
 
 function resolveTargetTabForAnchor(
@@ -436,10 +500,20 @@ function initTabsContainer(
   let hash = window.location.hash.slice(1);
   let selectionSerial = 0;
 
-  async function switchTab(slug: string, updateHash = true): Promise<boolean> {
+  async function switchTab(
+    slug: string,
+    updateHash = true,
+    opts: { focusOnError?: boolean; anchorTarget?: string } = {},
+  ): Promise<boolean> {
     if (!hasMatchingTab(tabs, slug)) return false;
     const currentSerial = ++selectionSerial;
     const targetPanel = findTabPanel(container, slug);
+    const activeAnchor =
+      opts.anchorTarget !== undefined
+        ? opts.anchorTarget
+        : !updateHash && hash && hash !== slug
+          ? hash
+          : "";
     if (targetPanel) {
       clearTabLoadError(targetPanel);
       try {
@@ -449,9 +523,23 @@ function initTabsContainer(
           console.error(`Unable to load tab content for ${slug}`, error);
           applyTabSelection(tabs, panels, slug);
           updateSidebarForTab(container, sidebar, slug);
-          renderTabLoadError(targetPanel, signal, () => {
-            void switchTab(slug, false);
+          dispatchTabActivated({
+            containerId: container.id,
+            slug,
+            panel: targetPanel,
+            hydrated: false,
           });
+          renderTabLoadError(targetPanel, signal, () => {
+            void switchTab(slug, false, {
+              focusOnError: true,
+              anchorTarget: activeAnchor,
+            });
+          });
+          if (opts.focusOnError) {
+            targetPanel
+              .querySelector<HTMLButtonElement>("[data-tab-retry]")
+              ?.focus();
+          }
         }
         return false;
       }
@@ -461,11 +549,22 @@ function initTabsContainer(
     applyTabSelection(tabs, panels, slug);
     updateSidebarForTab(container, sidebar, slug);
     if (targetPanel) {
+      const hasPendingTemplate = Boolean(
+        targetPanel.querySelector(
+          "template[data-tab-content], template[data-tab-content-src]",
+        ),
+      );
+      dispatchTabActivated({
+        containerId: container.id,
+        slug,
+        panel: targetPanel,
+        hydrated: !hasPendingTemplate,
+      });
       document.dispatchEvent(
         new CustomEvent("tab-content:loaded", { detail: { slug } }),
       );
     }
-    syncLocationAfterTabSwitch(slug, hash, updateHash);
+    syncLocationAfterTabSwitch(slug, activeAnchor, updateHash);
     return true;
   }
 
@@ -478,7 +577,10 @@ function initTabsContainer(
       explicitTab ?? resolveTargetTabForAnchor(container, tabs, targetId);
     if (!targetSlug) return;
     hash = targetId;
-    const switched = await switchTab(targetSlug, false);
+    const switched = await switchTab(targetSlug, false, {
+      focusOnError: true,
+      anchorTarget: targetId,
+    });
     if (!switched || signal.aborted) return;
     if (updateHash) {
       const url = new URL(window.location.href);
@@ -517,7 +619,10 @@ function initTabsContainer(
       "click",
       () => {
         const slug = tab.dataset.tab;
-        if (slug) void switchTab(slug);
+        if (slug) {
+          hash = "";
+          void switchTab(slug, true, { focusOnError: true, anchorTarget: "" });
+        }
       },
       { signal },
     );
@@ -548,7 +653,8 @@ function initTabsContainer(
         const nextTab = orderedTabs[nextIndex];
         const slug = nextTab?.dataset.tab;
         if (nextTab && slug) {
-          void switchTab(slug);
+          hash = "";
+          void switchTab(slug, true, { focusOnError: true, anchorTarget: "" });
           nextTab.focus();
         }
       },
@@ -590,6 +696,53 @@ export function teardownTabbedContent(): void {
   activeTabsController = null;
 }
 
+function mountTabbedContainers(
+  signal: AbortSignal,
+  track?: (...targets: readonly Element[]) => void,
+): () => void {
+  const containers = Array.from(
+    document.querySelectorAll<HTMLElement>(".tabbed-content"),
+  );
+  track?.(...containers);
+
+  const animationFrames: number[] = [];
+  const timers: ReturnType<typeof setTimeout>[] = [];
+  const localController = new AbortController();
+  const onOuterAbort = () => localController.abort();
+  if (signal.aborted) {
+    localController.abort();
+  } else {
+    signal.addEventListener("abort", onOuterAbort, {
+      once: true,
+      signal: localController.signal,
+    });
+  }
+
+  containers.forEach((container) => {
+    initTabsContainer(
+      container,
+      localController.signal,
+      animationFrames,
+      timers,
+    );
+  });
+
+  initializedContainers = containers;
+  activeTabsController = localController;
+
+  const cleanup = () => {
+    localController.abort();
+    animationFrames.forEach(cancelAnimationFrame);
+    timers.forEach(clearTimeout);
+    if (activeTabsController === localController) {
+      initializedContainers = [];
+      activeTabsController = null;
+    }
+  };
+  cleanupTabsPage = cleanup;
+  return cleanup;
+}
+
 export function initializeTabbedContent(): void {
   const containers = Array.from(
     document.querySelectorAll<HTMLElement>(".tabbed-content"),
@@ -603,29 +756,14 @@ export function initializeTabbedContent(): void {
     );
   if (alreadyInitialized) return;
 
-  cleanupTabsPage();
-  const controller = new AbortController();
-  const animationFrames: number[] = [];
-  const timers: ReturnType<typeof setTimeout>[] = [];
-  containers.forEach((container) => {
-    initTabsContainer(container, controller.signal, animationFrames, timers);
-  });
-  initializedContainers = containers;
-  activeTabsController = controller;
-  cleanupTabsPage = () => {
-    controller.abort();
-    animationFrames.forEach(cancelAnimationFrame);
-    timers.forEach(clearTimeout);
-    if (activeTabsController === controller) {
-      initializedContainers = [];
-      activeTabsController = null;
-    }
-  };
+  tabsLifecycle.remount();
 }
 
-document.addEventListener("astro:before-swap", teardownTabbedContent);
-document.addEventListener("astro:page-load", initializeTabbedContent);
-document.addEventListener("DOMContentLoaded", initializeTabbedContent, {
-  once: true,
-});
-if (document.readyState !== "loading") initializeTabbedContent();
+const tabsLifecycle = mountOncePerPage(
+  "core:tabbed-content",
+  (ctx) => {
+    teardownTabbedContent();
+    return mountTabbedContainers(ctx.signal, ctx.track);
+  },
+  { immediate: true },
+);

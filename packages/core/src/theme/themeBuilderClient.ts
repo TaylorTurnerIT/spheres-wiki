@@ -1,8 +1,11 @@
 // Theme Builder DOM binding for /preferences/. All state lives in a draft; the
 // page theme changes only on Apply.
 
-import { setElementVars } from "@vanilla-extract/dynamic";
-import { coreColorVars } from "../styles/themeContract.css";
+import {
+  mountOncePerPage,
+  TAB_ACTIVATED_EVENT,
+  type TabActivatedDetail,
+} from "../lib/pageLifecycle";
 import {
   auditDraft,
   type BuilderDraft,
@@ -24,6 +27,7 @@ import {
   parseCustomTheme,
   readSavedCustomTheme,
   readSavedThemePreference,
+  sanitizeHex,
   saveCustomTheme,
   type ThemeTokenKey,
 } from "./themeRuntime";
@@ -33,6 +37,7 @@ import {
   requestThemeChange,
 } from "./themeSwitch";
 import type { ThemePolarity } from "./themeSynth";
+import { MAX_THEME_IMPORT_BYTES } from "./themeTokens";
 
 const DEBOUNCE_MS = 120;
 const UNSOLVABLE_WARNING =
@@ -126,45 +131,21 @@ function renderColorFields(builder: Builder, source?: Element): void {
   }
 }
 
-const CORE_COLOR_TOKEN_KEYS = new Set([
-  "--clr-bg",
-  "--clr-surface",
-  "--clr-border",
-  "--clr-control-border",
-  "--clr-text",
-  "--clr-muted",
-  "--clr-brand",
-  "--clr-active",
-  "--clr-cta",
-  "--clr-tag-rules",
-]);
-
 function renderPreview(builder: Builder): void {
   const preview = find<HTMLElement>(builder, "[data-tb-preview]");
   if (!preview) return;
   const { spec, tokens } = builder.draft;
   preview.dataset.polarity = spec.polarity;
   preview.style.colorScheme = spec.polarity;
-  setElementVars(preview, coreColorVars, {
-    bg: tokens["--clr-bg"],
-    surface: tokens["--clr-surface"],
-    border: tokens["--clr-border"],
-    controlBorder: tokens["--clr-control-border"],
-    text: tokens["--clr-text"],
-    muted: tokens["--clr-muted"],
-    brand: tokens["--clr-brand"],
-    active: tokens["--clr-active"],
-    cta: tokens["--clr-cta"],
-    tagRules: tokens["--clr-tag-rules"],
-  });
   for (const [key, value] of Object.entries(tokens)) {
-    if (CORE_COLOR_TOKEN_KEYS.has(key)) continue;
-    preview.style.setProperty(key, value);
+    const clean = sanitizeHex(value);
+    if (clean) preview.style.setProperty(key, clean);
   }
 }
 
 function renderScorecard(builder: Builder): void {
-  for (const row of scoreRows(auditDraft(builder.draft))) {
+  const report = builder.draft.audit ?? auditDraft(builder.draft);
+  for (const row of scoreRows(report)) {
     const cell = find<HTMLElement>(builder, `[data-tb-score="${row.id}"]`);
     if (!cell) continue;
     cell.textContent = row.value;
@@ -335,6 +316,15 @@ async function importJson(
 ): Promise<void> {
   const file = input.files?.[0];
   if (!file) return;
+  if (typeof file.size === "number" && file.size > MAX_THEME_IMPORT_BYTES) {
+    input.value = "";
+    setStatus(
+      builder,
+      `Import failed. Theme files must be under ${Math.round(MAX_THEME_IMPORT_BYTES / 1024)} KB.`,
+      "warn",
+    );
+    return;
+  }
   const record = parseCustomTheme(await file.text());
   input.value = "";
   if (builder.signal.aborted) return;
@@ -514,18 +504,43 @@ export function initThemeBuilder(): () => void {
     clearTimers(builder);
     controller.abort();
   };
+  document.addEventListener("astro:before-swap", cleanupThemeBuilder, {
+    signal: controller.signal,
+  });
   return cleanupThemeBuilder;
 }
 
-const runtimeKey = "__spheresWikiThemeBuilderRuntime";
-const win = typeof window !== "undefined" ? (window as any) : null;
-if (typeof document !== "undefined" && !win?.[runtimeKey]) {
-  if (win) win[runtimeKey] = true;
-  document.addEventListener("astro:before-swap", () => {
-    cleanupThemeBuilder();
-    cleanupThemeBuilder = () => {};
-  });
-  document.addEventListener("astro:page-load", () => {
-    initThemeBuilder();
+const THEME_BUILDER_LIFECYCLE_KEY = "spheres-wiki:theme-builder";
+
+if (typeof document !== "undefined") {
+  mountOncePerPage(THEME_BUILDER_LIFECYCLE_KEY, (ctx) => {
+    const root = document.querySelector<HTMLElement>("[data-theme-builder]");
+    if (!root) return;
+
+    let mounted = false;
+    const mount = () => {
+      if (mounted || ctx.signal.aborted) return;
+      mounted = true;
+      const dispose = initThemeBuilder();
+      ctx.onCleanup(() => {
+        dispose();
+        cleanupThemeBuilder = () => {};
+      });
+    };
+
+    const panel = root.closest<HTMLElement>("[data-tab-panel]");
+    if (panel?.hidden) {
+      document.addEventListener(
+        TAB_ACTIVATED_EVENT,
+        (event) => {
+          const detail = (event as CustomEvent<TabActivatedDetail>).detail;
+          if (detail?.panel?.contains(root)) mount();
+        },
+        { signal: ctx.signal },
+      );
+      return;
+    }
+
+    mount();
   });
 }

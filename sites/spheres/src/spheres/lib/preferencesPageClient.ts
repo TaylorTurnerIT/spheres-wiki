@@ -1,3 +1,4 @@
+import { mountOncePerPage } from "@spheres-wiki/core/lib/pageLifecycle";
 import { themeSwatchHtml } from "@spheres-wiki/core/theme/themeSwatch";
 import {
   CUSTOM_THEME_EVENT,
@@ -259,90 +260,6 @@ function toPowerEdition(value: string): PowerEdition {
   return "polished";
 }
 
-function isHovered(el: HTMLElement): boolean {
-  try {
-    return el.matches(":hover");
-  } catch {
-    return false;
-  }
-}
-
-function closestSegOption(target: EventTarget | null): Element | null {
-  return target instanceof Element
-    ? target.closest(".sphere-seg-option")
-    : null;
-}
-
-function bindEditionTooltips(
-  page: PageContext,
-  radios: readonly HTMLInputElement[],
-): void {
-  const segmented =
-    radios[0]?.closest<HTMLElement>(".pref-segmented") ??
-    find<HTMLElement>(
-      page,
-      '.pref-segmented[aria-label="Spheres of Power Edition"]',
-    );
-  if (!segmented) return;
-
-  let hoveredOption: Element | null = null;
-  let dismissedOption: Element | null = null;
-
-  const clearDismissed = () => {
-    delete segmented.dataset.tooltipDismissed;
-    dismissedOption = null;
-  };
-  const clearIfUnfocused = () => {
-    if (!segmented.contains(document.activeElement)) clearDismissed();
-  };
-
-  onEvent(page, document, "keydown", (event) => {
-    if ((event as KeyboardEvent).key !== "Escape") return;
-    const hasFocus = segmented.contains(document.activeElement);
-    if (!hasFocus && !isHovered(segmented)) return;
-    dismissedOption = hoveredOption ?? closestSegOption(document.activeElement);
-    segmented.dataset.tooltipDismissed = "true";
-  });
-
-  onEvent(page, segmented, "focusin", clearDismissed);
-  onEvent(page, segmented, "focusout", (event) => {
-    const next = (event as FocusEvent).relatedTarget as Node | null;
-    if (!segmented.contains(next)) clearDismissed();
-  });
-  onEvent(page, segmented, "change", clearDismissed);
-  onEvent(
-    page,
-    segmented,
-    "click",
-    (event) => {
-      if (
-        event.target instanceof Element &&
-        event.target.closest(".info-tooltip")
-      ) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    },
-    true,
-  );
-  onEvent(page, segmented, "pointerleave", () => {
-    hoveredOption = null;
-    clearIfUnfocused();
-  });
-  onEvent(page, segmented, "pointerover", (event) => {
-    const option = closestSegOption(event.target);
-    hoveredOption = option;
-    if (option && option !== dismissedOption) clearDismissed();
-  });
-
-  for (const option of segmented.querySelectorAll(".sphere-seg-option")) {
-    onEvent(page, option, "pointerleave", () => {
-      if (hoveredOption === option) hoveredOption = null;
-      clearIfUnfocused();
-    });
-  }
-}
-
 const bindEdition: Binder = (page) => {
   const radios = findAll<HTMLInputElement>(
     page,
@@ -362,7 +279,6 @@ const bindEdition: Binder = (page) => {
       sync();
     });
   }
-  bindEditionTooltips(page, radios);
   return sync;
 };
 
@@ -442,15 +358,6 @@ export function initPreferencesPage(): () => void {
   return cleanupPreferencesPage;
 }
 
-const runtimeKey = "__spheresWikiPreferencesPageRuntime";
-const win = typeof window !== "undefined" ? (window as any) : null;
-if (typeof document !== "undefined" && !win?.[runtimeKey]) {
-  if (win) win[runtimeKey] = true;
-  document.addEventListener("astro:before-swap", () => {
-    cleanupPreferencesPage();
-    cleanupPreferencesPage = () => {};
-  });
-  document.addEventListener("astro:page-load", () => {
-    initPreferencesPage();
-  });
+if (typeof document !== "undefined") {
+  mountOncePerPage("spheres:preferences-page", () => initPreferencesPage());
 }

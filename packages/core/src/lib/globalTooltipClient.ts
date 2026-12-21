@@ -1,14 +1,29 @@
 // Global portal tooltip runtime — uses Popover API (top layer) with .is-visible
-// fallback so tooltips render unclipped above all stacking contexts. Drives both
-// .tag-wrapper[data-tt-name] and plain-text [data-tooltip] triggers, plus global
-// Escape dismissal for standalone .info-tooltip elements outside .pref-segmented.
+// fallback so tooltips render unclipped above all stacking contexts. Drives
+// .tag-wrapper[data-tt-name], plain-text [data-tooltip] triggers, and the
+// unified inline dismissal FSM for both standalone .info-tooltip and
+// .pref-segmented option groups.
+
+import { mountPersistentRuntime } from "./pageLifecycle";
 
 const TRIGGER_SELECTOR =
   ".tag-wrapper[data-tt-ref], .tag-wrapper[data-tt-name], [data-tooltip]";
 const CLOSE_GRACE_MS = 100;
 const TOOLTIP_ID = "global-tag-tooltip";
 const TOOLTIP_MAP_ID = "tag-tooltip-map";
-const TOOLTIP_RUNTIME_KEY = "__spheresWikiTooltipRuntime";
+const HTTP_SCHEME_RE = /^https?:\/\//i;
+const SKIP_SUBTREE_TAGS = new Set([
+  "SCRIPT",
+  "STYLE",
+  "IFRAME",
+  "OBJECT",
+  "EMBED",
+  "TEMPLATE",
+  "SVG",
+  "MATH",
+]);
+const TABBABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 interface TooltipMapRecord {
   n?: string;
@@ -20,9 +35,11 @@ interface TooltipRuntimeHandle {
   cleanup: () => void;
 }
 
-type WindowWithTooltipRuntime = typeof window & {
-  [TOOLTIP_RUNTIME_KEY]?: TooltipRuntimeHandle;
-};
+interface InlineTooltipScope {
+  readonly el: HTMLElement;
+  readonly kind: "standalone" | "segmented";
+  readonly option: Element | null;
+}
 
 interface TooltipState {
   hasPopover: boolean;
@@ -34,9 +51,10 @@ interface TooltipState {
   hoveredWrapper: Element | null;
   isPointerOnTooltip: boolean;
   focusedWrapper: Element | null;
-  dismissedTriggers: Set<Element>;
+  dismissedTriggers: WeakSet<Element>;
   dynamicDescribedWrapper: Element | null;
-  hoveredStandaloneInfo: HTMLElement | null;
+  hoveredInlineScope: InlineTooltipScope | null;
+  dismissedSegOptions: WeakMap<HTMLElement, Element | null>;
   tooltipMap: Record<string, TooltipMapRecord>;
   positionFrame: number;
   closeTimer: ReturnType<typeof setTimeout> | null;
@@ -53,9 +71,10 @@ function createState(): TooltipState {
     hoveredWrapper: null,
     isPointerOnTooltip: false,
     focusedWrapper: null,
-    dismissedTriggers: new Set(),
+    dismissedTriggers: new WeakSet(),
     dynamicDescribedWrapper: null,
-    hoveredStandaloneInfo: null,
+    hoveredInlineScope: null,
+    dismissedSegOptions: new WeakMap(),
     tooltipMap: {},
     positionFrame: 0,
     closeTimer: null,
@@ -74,12 +93,90 @@ function findTrigger(target: EventTarget | null): Element | null {
   return target instanceof Element ? target.closest(TRIGGER_SELECTOR) : null;
 }
 
-function findStandaloneInfo(target: EventTarget | null): HTMLElement | null {
-  const info =
-    target instanceof Element
-      ? target.closest<HTMLElement>(".info-tooltip")
+function closestSegOption(target: EventTarget | null): Element | null {
+  return target instanceof Element
+    ? target.closest(".sphere-seg-option")
+    : null;
+}
+
+function resolveInlineScope(
+  target: EventTarget | null,
+): InlineTooltipScope | null {
+  if (!(target instanceof Element)) return null;
+  const segmented = target.closest<HTMLElement>(".pref-segmented");
+  if (segmented) {
+    return {
+      el: segmented,
+      kind: "segmented",
+      option: target.closest(".sphere-seg-option"),
+    };
+  }
+  const info = target.closest<HTMLElement>(".info-tooltip");
+  if (info) {
+    return { el: info, kind: "standalone", option: null };
+  }
+  return null;
+}
+
+function hasControlChars(value: string): boolean {
+  return Array.from(value).some((ch) => {
+    const code = ch.charCodeAt(0);
+    return code <= 0x1f || code === 0x7f;
+  });
+}
+
+function classifySafeHref(rawHref: string): "external" | "relative" | null {
+  const href = rawHref.trim();
+  if (!href || hasControlChars(href)) return null;
+  if (href.startsWith("/")) {
+    return href.startsWith("//") || href.startsWith("/\\") ? null : "relative";
+  }
+  if (!HTTP_SCHEME_RE.test(href)) return null;
+  try {
+    const parsed = new URL(href);
+    return parsed.protocol === "https:" || parsed.protocol === "http:"
+      ? "external"
       : null;
-  return info && !info.closest(".pref-segmented") ? info : null;
+  } catch {
+    return null;
+  }
+}
+
+function appendSafeNodes(source: Node, target: Node): void {
+  for (const node of Array.from(source.childNodes)) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      target.appendChild(document.createTextNode(node.textContent ?? ""));
+      continue;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) continue;
+    const el = node as Element;
+    const tag = el.tagName.toUpperCase();
+    if (SKIP_SUBTREE_TAGS.has(tag)) continue;
+
+    if (tag === "A") {
+      const rawHref = el.getAttribute("href") ?? "";
+      const kind = classifySafeHref(rawHref);
+      if (kind) {
+        const anchor = document.createElement("a");
+        anchor.setAttribute("href", rawHref.trim());
+        if (kind === "external") {
+          anchor.setAttribute("target", "_blank");
+          anchor.setAttribute("rel", "noopener noreferrer");
+        }
+        appendSafeNodes(el, anchor);
+        target.appendChild(anchor);
+        continue;
+      }
+    }
+    appendSafeNodes(el, target);
+  }
+}
+
+function renderSafeTooltipDesc(descEl: HTMLElement, rawHtml: string): void {
+  descEl.replaceChildren();
+  if (!rawHtml) return;
+  const parsed = new DOMParser().parseFromString(rawHtml, "text/html");
+  appendSafeNodes(parsed.body, descEl);
 }
 
 function cancelCloseTimer(state: TooltipState): void {
@@ -110,8 +207,9 @@ function resetTransientState(state: TooltipState): void {
   state.hoveredWrapper = null;
   state.isPointerOnTooltip = false;
   state.focusedWrapper = null;
-  state.dismissedTriggers.clear();
-  state.hoveredStandaloneInfo = null;
+  state.dismissedTriggers = new WeakSet();
+  state.hoveredInlineScope = null;
+  state.dismissedSegOptions = new WeakMap();
 }
 
 function readPageTooltipMap(): Record<string, TooltipMapRecord> {
@@ -146,8 +244,12 @@ function openTooltipElement(state: TooltipState): void {
   const { tooltip, hasPopover } = state;
   if (!tooltip) return;
   if (hasPopover) {
-    if (!tooltip.matches(":popover-open")) {
-      tooltip.showPopover();
+    try {
+      if (!tooltip.matches(":popover-open")) {
+        tooltip.showPopover();
+      }
+    } catch {
+      tooltip.classList.add("is-visible");
     }
   } else {
     tooltip.classList.add("is-visible");
@@ -167,9 +269,8 @@ function closeTooltip(state: TooltipState): void {
           tooltip.hidePopover();
         }
       } catch {}
-    } else {
-      tooltip.classList.remove("is-visible");
     }
+    tooltip.classList.remove("is-visible");
     tooltip.setAttribute("aria-hidden", "true");
   }
   state.activeWrapper = null;
@@ -186,7 +287,7 @@ function populateContent(state: TooltipState, wrapper: Element): boolean {
 
   if (d.ttName) {
     setTooltipTitle(state.nameEl, d.ttName);
-    state.descEl.innerHTML = d.ttDesc || "";
+    renderSafeTooltipDesc(state.descEl, d.ttDesc || "");
     state.sourceEl.textContent = d.ttSource || "";
     state.sourceEl.style.display = d.ttSource ? "" : "none";
     return true;
@@ -196,7 +297,7 @@ function populateContent(state: TooltipState, wrapper: Element): boolean {
     const entry = state.tooltipMap[d.ttRef];
     if (!entry?.n) return false;
     setTooltipTitle(state.nameEl, entry.n);
-    state.descEl.innerHTML = entry.d || "";
+    renderSafeTooltipDesc(state.descEl, entry.d || "");
     state.sourceEl.textContent = entry.s || "";
     state.sourceEl.style.display = entry.s ? "" : "none";
     return true;
@@ -252,6 +353,13 @@ function showAt(state: TooltipState, wrapper: Element): void {
   });
 }
 
+function isNodeInside(
+  container: Element | null,
+  node: EventTarget | null,
+): boolean {
+  return Boolean(container && node instanceof Node && container.contains(node));
+}
+
 function isEligibleCandidate(
   state: TooltipState,
   el: Element | null,
@@ -265,6 +373,12 @@ function resolveVisibleCandidate(state: TooltipState): Element | null {
   }
   if (
     state.isPointerOnTooltip &&
+    isEligibleCandidate(state, state.activeWrapper)
+  ) {
+    return state.activeWrapper;
+  }
+  if (
+    isNodeInside(state.tooltip, document.activeElement) &&
     isEligibleCandidate(state, state.activeWrapper)
   ) {
     return state.activeWrapper;
@@ -296,13 +410,6 @@ function scheduleClose(state: TooltipState): void {
   }, CLOSE_GRACE_MS);
 }
 
-function isNodeInside(
-  container: Element | null,
-  node: EventTarget | null,
-): boolean {
-  return Boolean(container && node instanceof Node && container.contains(node));
-}
-
 function clearDismissedIfUnfocused(
   state: TooltipState,
   trigger: Element,
@@ -322,6 +429,74 @@ function clearDismissedIfUnhovered(
   if (state.hoveredWrapper !== trigger && !isHovered(trigger)) {
     state.dismissedTriggers.delete(trigger);
   }
+}
+
+function getTooltipLinks(tooltip: HTMLElement | null): HTMLAnchorElement[] {
+  if (!tooltip) return [];
+  return Array.from(
+    tooltip.querySelectorAll<HTMLAnchorElement>("a[href]"),
+  ).filter((link) => link.isConnected);
+}
+
+function isTabbableCandidate(
+  el: HTMLElement,
+  tooltip: HTMLElement | null,
+): boolean {
+  if (tooltip?.contains(el)) return false;
+  if (el.closest("[hidden], [inert], [aria-hidden='true']")) return false;
+  return true;
+}
+
+function focusNextTabbableAfter(
+  anchor: Element,
+  tooltip: HTMLElement | null,
+): void {
+  const tabbables = Array.from(
+    document.querySelectorAll<HTMLElement>(TABBABLE_SELECTOR),
+  ).filter((el) => isTabbableCandidate(el, tooltip));
+  const idx = tabbables.indexOf(anchor as HTMLElement);
+  const next = idx >= 0 ? tabbables[idx + 1] : undefined;
+  if (next) {
+    next.focus();
+  } else if (anchor instanceof HTMLElement) {
+    anchor.blur();
+  }
+}
+
+function handleTooltipTabKey(
+  state: TooltipState,
+  event: KeyboardEvent,
+): boolean {
+  if (event.key !== "Tab" || !state.activeWrapper || !state.tooltip)
+    return false;
+  const links = getTooltipLinks(state.tooltip);
+  if (links.length === 0) return false;
+
+  const target = event.target;
+  if (!event.shiftKey && isNodeInside(state.activeWrapper, target)) {
+    event.preventDefault();
+    cancelCloseTimer(state);
+    links[0].focus();
+    return true;
+  }
+
+  if (event.shiftKey && target === links[0]) {
+    event.preventDefault();
+    if (state.activeWrapper instanceof HTMLElement) {
+      state.activeWrapper.focus();
+    }
+    return true;
+  }
+
+  if (!event.shiftKey && target === links[links.length - 1]) {
+    event.preventDefault();
+    const wrapper = state.activeWrapper;
+    closeTooltip(state);
+    focusNextTabbableAfter(wrapper, state.tooltip);
+    return true;
+  }
+
+  return false;
 }
 
 function enterHoveredTrigger(state: TooltipState, w: Element): void {
@@ -362,21 +537,6 @@ function handlePortalMouseOver(
   if (shouldSchedule) scheduleClose(state);
 }
 
-function handleStandaloneMouseOut(
-  state: TooltipState,
-  target: EventTarget | null,
-  rel: Node | null,
-): void {
-  const info = findStandaloneInfo(target);
-  if (!info || isNodeInside(info, rel)) return;
-  if (state.hoveredStandaloneInfo === info) {
-    state.hoveredStandaloneInfo = null;
-  }
-  if (!info.contains(document.activeElement)) {
-    delete info.dataset.tooltipDismissed;
-  }
-}
-
 function exitHoveredTrigger(
   state: TooltipState,
   target: EventTarget | null,
@@ -410,15 +570,99 @@ function handlePortalMouseOut(
   if (exitedTrigger || leftTooltip) scheduleClose(state);
 }
 
-function handleStandaloneFocusOut(
+function clearInlineDismissal(
+  state: TooltipState,
+  scope: InlineTooltipScope,
+): void {
+  delete scope.el.dataset.tooltipDismissed;
+  if (scope.kind === "segmented") {
+    state.dismissedSegOptions.delete(scope.el);
+  }
+}
+
+function dismissInlineScope(
+  state: TooltipState,
+  scope: InlineTooltipScope,
+): void {
+  scope.el.dataset.tooltipDismissed = "true";
+  if (scope.kind === "segmented") {
+    state.dismissedSegOptions.set(
+      scope.el,
+      scope.option ?? closestSegOption(document.activeElement),
+    );
+  }
+}
+
+function handleInlineEnter(
+  state: TooltipState,
+  target: EventTarget | null,
+): void {
+  const scope = resolveInlineScope(target);
+  if (!scope) return;
+  state.hoveredInlineScope = scope;
+  if (scope.kind === "segmented" && scope.option) {
+    const dismissedOpt = state.dismissedSegOptions.get(scope.el);
+    if (dismissedOpt !== undefined && scope.option !== dismissedOpt) {
+      clearInlineDismissal(state, scope);
+    }
+  }
+}
+
+function handleInlineLeave(
   state: TooltipState,
   target: EventTarget | null,
   rel: Node | null,
 ): void {
-  const info = findStandaloneInfo(target);
-  if (!info || isNodeInside(info, rel)) return;
-  if (state.hoveredStandaloneInfo !== info && !isHovered(info)) {
-    delete info.dataset.tooltipDismissed;
+  const scope = resolveInlineScope(target);
+  if (!scope) return;
+  const leftScope = !isNodeInside(scope.el, rel);
+  const leftOption =
+    scope.kind === "segmented" &&
+    scope.option &&
+    !isNodeInside(scope.option, rel);
+  if (!leftScope && !leftOption) return;
+
+  if (state.hoveredInlineScope?.el === scope.el) {
+    state.hoveredInlineScope = null;
+  }
+  if (!scope.el.contains(document.activeElement)) {
+    clearInlineDismissal(state, scope);
+  }
+}
+
+function handleInlineFocusIn(
+  state: TooltipState,
+  target: EventTarget | null,
+): void {
+  const scope = resolveInlineScope(target);
+  if (scope?.kind === "segmented") {
+    clearInlineDismissal(state, scope);
+  }
+}
+
+function handleInlineFocusOut(
+  state: TooltipState,
+  target: EventTarget | null,
+  rel: Node | null,
+): void {
+  const scope = resolveInlineScope(target);
+  if (!scope || isNodeInside(scope.el, rel)) return;
+  if (scope.kind === "segmented") {
+    clearInlineDismissal(state, scope);
+    return;
+  }
+  if (state.hoveredInlineScope?.el !== scope.el && !isHovered(scope.el)) {
+    clearInlineDismissal(state, scope);
+  }
+}
+
+function handleInlineChange(
+  state: TooltipState,
+  target: EventTarget | null,
+): void {
+  const scope = resolveInlineScope(target);
+  if (scope?.kind === "segmented") {
+    clearInlineDismissal(state, scope);
   }
 }
 
@@ -463,12 +707,19 @@ function handlePortalFocusOut(
 }
 
 function dismissPortalOnEscape(state: TooltipState): void {
+  const focusedInTooltip = isNodeInside(state.tooltip, document.activeElement);
+  const returnTarget =
+    focusedInTooltip && state.activeWrapper?.isConnected
+      ? state.activeWrapper
+      : null;
+
   if (!state.activeWrapper && !state.hoveredWrapper && !state.focusedWrapper) {
     return;
   }
   if (
     state.activeWrapper &&
-    (state.activeWrapper === state.hoveredWrapper ||
+    (focusedInTooltip ||
+      state.activeWrapper === state.hoveredWrapper ||
       state.activeWrapper === state.focusedWrapper)
   ) {
     state.dismissedTriggers.add(state.activeWrapper);
@@ -477,20 +728,25 @@ function dismissPortalOnEscape(state: TooltipState): void {
   if (state.focusedWrapper) state.dismissedTriggers.add(state.focusedWrapper);
   state.isPointerOnTooltip = false;
   closeTooltip(state);
+
+  if (returnTarget instanceof HTMLElement) {
+    returnTarget.focus();
+  }
 }
 
-function dismissStandaloneOnEscape(state: TooltipState): void {
-  const activeInfo = findStandaloneInfo(document.activeElement);
-  if (activeInfo) activeInfo.dataset.tooltipDismissed = "true";
-  if (state.hoveredStandaloneInfo?.isConnected) {
-    state.hoveredStandaloneInfo.dataset.tooltipDismissed = "true";
+function dismissInlineOnEscape(state: TooltipState): void {
+  const activeScope = resolveInlineScope(document.activeElement);
+  if (activeScope) dismissInlineScope(state, activeScope);
+
+  if (state.hoveredInlineScope?.el.isConnected) {
+    dismissInlineScope(state, state.hoveredInlineScope);
   }
-  for (const hoveredInfo of document.querySelectorAll<HTMLElement>(
-    ".info-tooltip:hover",
+
+  for (const hovered of document.querySelectorAll<HTMLElement>(
+    ".info-tooltip:hover, .pref-segmented:hover",
   )) {
-    if (!hoveredInfo.closest(".pref-segmented")) {
-      hoveredInfo.dataset.tooltipDismissed = "true";
-    }
+    const scope = resolveInlineScope(hovered);
+    if (scope) dismissInlineScope(state, scope);
   }
 }
 
@@ -530,25 +786,26 @@ function dismissPortalOnPointerDown(
   closeTooltip(state);
 }
 
-function dismissStandaloneOnPointerDown(
+function dismissInlineOnPointerDown(
   state: TooltipState,
   target: EventTarget | null,
 ): void {
+  const hovered = state.hoveredInlineScope;
   if (
-    state.hoveredStandaloneInfo?.isConnected &&
-    !isNodeInside(state.hoveredStandaloneInfo, target) &&
-    !state.hoveredStandaloneInfo.closest(".pref-segmented")
+    hovered?.kind === "standalone" &&
+    hovered.el.isConnected &&
+    !isNodeInside(hovered.el, target)
   ) {
-    state.hoveredStandaloneInfo.dataset.tooltipDismissed = "true";
-    state.hoveredStandaloneInfo = null;
+    clearInlineDismissal(state, hovered);
+    hovered.el.dataset.tooltipDismissed = "true";
+    state.hoveredInlineScope = null;
   }
-  const activeInfo = findStandaloneInfo(document.activeElement);
+  const activeScope = resolveInlineScope(document.activeElement);
   if (
-    activeInfo &&
-    !isNodeInside(activeInfo, target) &&
-    !activeInfo.closest(".pref-segmented")
+    activeScope?.kind === "standalone" &&
+    !isNodeInside(activeScope.el, target)
   ) {
-    activeInfo.dataset.tooltipDismissed = "true";
+    activeScope.el.dataset.tooltipDismissed = "true";
   }
 }
 
@@ -563,132 +820,158 @@ function beforeSwap(state: TooltipState): void {
 }
 
 export function initGlobalTooltipRuntime(): TooltipRuntimeHandle {
-  const win = window as WindowWithTooltipRuntime;
-  win[TOOLTIP_RUNTIME_KEY]?.cleanup();
+  const lifecycle = mountPersistentRuntime("core:global-tooltip", (ctx) => {
+    const state = createState();
+    const { signal } = ctx;
 
-  const state = createState();
-  const controller = new AbortController();
-  const { signal } = controller;
+    const onScroll = (e: Event) => {
+      if (
+        state.activeWrapper &&
+        shouldCloseOnScroll(state.activeWrapper, e.target)
+      ) {
+        closeTooltip(state);
+      }
+    };
 
-  const onScroll = (e: Event) => {
-    if (
-      state.activeWrapper &&
-      shouldCloseOnScroll(state.activeWrapper, e.target)
-    ) {
-      closeTooltip(state);
-    }
-  };
-
-  let initializedOnCurrentDoc = false;
-  document.addEventListener(
-    "astro:page-load",
-    () => {
+    let initializedOnCurrentDoc = false;
+    ctx.onPageLoad(() => {
       if (initializedOnCurrentDoc && state.tooltip?.isConnected) {
         initializedOnCurrentDoc = false;
         return;
       }
       initializedOnCurrentDoc = false;
       cacheRefs(state);
-    },
-    { signal },
-  );
-  document.addEventListener(
-    "astro:before-swap",
-    () => {
+    });
+    ctx.onBeforeSwap(() => {
       initializedOnCurrentDoc = false;
       beforeSwap(state);
-    },
-    { signal },
-  );
+    });
 
-  document.addEventListener(
-    "mouseover",
-    (e) => {
-      const info = findStandaloneInfo(e.target);
-      if (info) state.hoveredStandaloneInfo = info;
-      handlePortalMouseOver(state, e.target);
-    },
-    { signal },
-  );
+    document.addEventListener(
+      "mouseover",
+      (e) => {
+        handleInlineEnter(state, e.target);
+        handlePortalMouseOver(state, e.target);
+      },
+      { signal },
+    );
 
-  document.addEventListener(
-    "mouseout",
-    (e) => {
-      const rel = (e as MouseEvent).relatedTarget as Node | null;
-      handleStandaloneMouseOut(state, e.target, rel);
-      handlePortalMouseOut(state, e.target, rel);
-    },
-    { signal },
-  );
+    document.addEventListener(
+      "pointerover",
+      (e) => {
+        handleInlineEnter(state, e.target);
+      },
+      { signal },
+    );
 
-  document.addEventListener(
-    "focusin",
-    (e) => {
-      if (isNodeInside(state.tooltip, e.target)) {
+    document.addEventListener(
+      "mouseout",
+      (e) => {
+        const rel = (e as MouseEvent).relatedTarget as Node | null;
+        handleInlineLeave(state, e.target, rel);
+        handlePortalMouseOut(state, e.target, rel);
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "pointerout",
+      (e) => {
+        const rel = (e as PointerEvent).relatedTarget as Node | null;
+        handleInlineLeave(state, e.target, rel);
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "focusin",
+      (e) => {
+        handleInlineFocusIn(state, e.target);
+        if (isNodeInside(state.tooltip, e.target)) {
+          cancelCloseTimer(state);
+          return;
+        }
+        const w = findTrigger(e.target);
+        if (!w) return;
+        state.focusedWrapper = w;
+        if (state.dismissedTriggers.has(w)) {
+          syncToCandidate(state);
+          return;
+        }
         cancelCloseTimer(state);
-        return;
-      }
-      const w = findTrigger(e.target);
-      if (!w) return;
-      state.focusedWrapper = w;
-      if (state.dismissedTriggers.has(w)) {
-        syncToCandidate(state);
-        return;
-      }
-      cancelCloseTimer(state);
-      showAt(state, w);
-    },
-    { signal },
-  );
+        if (w !== state.activeWrapper) {
+          showAt(state, w);
+        }
+      },
+      { signal },
+    );
 
-  document.addEventListener(
-    "focusout",
-    (e) => {
-      const rel = (e as FocusEvent).relatedTarget as Node | null;
-      handleStandaloneFocusOut(state, e.target, rel);
-      handlePortalFocusOut(state, e.target, rel);
-    },
-    { signal },
-  );
+    document.addEventListener(
+      "focusout",
+      (e) => {
+        const rel = (e as FocusEvent).relatedTarget as Node | null;
+        handleInlineFocusOut(state, e.target, rel);
+        handlePortalFocusOut(state, e.target, rel);
+      },
+      { signal },
+    );
 
-  document.addEventListener(
-    "keydown",
-    (e) => {
-      if (e.key !== "Escape") return;
-      dismissPortalOnEscape(state);
-      dismissStandaloneOnEscape(state);
-    },
-    { signal },
-  );
+    document.addEventListener(
+      "change",
+      (e) => {
+        handleInlineChange(state, e.target);
+      },
+      { signal },
+    );
 
-  document.addEventListener(
-    "pointerdown",
-    (e) => {
-      dismissPortalOnPointerDown(state, e.target);
-      dismissStandaloneOnPointerDown(state, e.target);
-    },
-    { signal },
-  );
+    // Block .info-tooltip clicks inside .pref-segmented labels from toggling radios.
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (!(e.target instanceof Element)) return;
+        const info = e.target.closest(".info-tooltip");
+        if (info?.closest(".pref-segmented")) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      { capture: true, signal },
+    );
 
-  document.addEventListener("scroll", onScroll, {
-    capture: true,
-    passive: true,
-    signal,
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (handleTooltipTabKey(state, e)) return;
+        if (e.key !== "Escape") return;
+        dismissPortalOnEscape(state);
+        dismissInlineOnEscape(state);
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        dismissPortalOnPointerDown(state, e.target);
+        dismissInlineOnPointerDown(state, e.target);
+      },
+      { signal },
+    );
+
+    document.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true,
+      signal,
+    });
+    window.addEventListener("scroll", onScroll, { passive: true, signal });
+
+    cacheRefs(state);
+    initializedOnCurrentDoc = Boolean(state.tooltip?.isConnected);
+
+    return () => beforeSwap(state);
   });
-  window.addEventListener("scroll", onScroll, { passive: true, signal });
 
-  cacheRefs(state);
-  initializedOnCurrentDoc = Boolean(state.tooltip?.isConnected);
-
-  const handle: TooltipRuntimeHandle = {
-    cleanup: () => {
-      beforeSwap(state);
-      controller.abort();
-      if (win[TOOLTIP_RUNTIME_KEY]?.cleanup === handle.cleanup) {
-        delete win[TOOLTIP_RUNTIME_KEY];
-      }
-    },
+  return {
+    cleanup: () => lifecycle.dispose(),
   };
-  win[TOOLTIP_RUNTIME_KEY] = handle;
-  return handle;
 }

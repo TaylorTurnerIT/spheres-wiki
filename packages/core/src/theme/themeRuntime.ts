@@ -1,13 +1,20 @@
 // Strictly typed, browser-safe theme resolution, storage, validation, and DOM stamping.
 
 import { wikiThemeConfig } from "virtual:wiki-config/theme";
-import type {
-  NonBrandAccent,
-  RoleHueOverride,
-  RoleHueOverrides,
-  ThemePolarity,
-  ThemeSpec,
-} from "./themeSynth";
+import { readStoredTheme } from "../lib/preferencesUi";
+import type { NonBrandAccent, ThemePolarity } from "./themeSynth";
+import {
+  type HexColor,
+  MAX_THEME_IMPORT_BYTES,
+  parseClampedChroma,
+  parseClampedLightness,
+  parseHexColor,
+  parseValidatedContrast,
+  parseValidatedHue,
+  type ValidatedRoleHueOverride,
+  type ValidatedRoleHueOverrides,
+  type ValidatedThemeSpec,
+} from "./themeTokens";
 
 export type ThemeTokenKey = string;
 export type ThemeTokenRecord = Record<string, string>;
@@ -17,7 +24,7 @@ export interface CustomThemeRecord {
   name: string;
   polarity: ThemePolarity;
   tokens: ThemeTokenRecord;
-  spec?: ThemeSpec;
+  spec?: ValidatedThemeSpec;
 }
 
 type ThemeMode = "system" | "preset" | "custom";
@@ -28,7 +35,6 @@ export interface ResolvedThemeSelection {
   polarity: ThemePolarity;
 }
 
-const STRICT_HEX_REGEX = /^#[0-9a-f]{6}$/i;
 const MAX_CUSTOM_NAME_LENGTH = 80;
 const OVERRIDE_ACCENTS: readonly NonBrandAccent[] = [
   ...wikiThemeConfig.systemAccents.map(
@@ -39,10 +45,6 @@ const OVERRIDE_ACCENTS: readonly NonBrandAccent[] = [
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value);
 }
 
 function isThemePolarity(value: unknown): value is ThemePolarity {
@@ -57,29 +59,26 @@ function hasOwnThemeId(id: string): boolean {
  * Strictly validate and normalize a 6-digit hex color string (#rrggbb).
  * Rejects 3-digit hex, named colors, CSS functions, and any injection characters.
  */
-export function sanitizeHex(value: unknown): string | null {
-  if (typeof value !== "string") return null;
-  const trimmed = value.trim();
-  return STRICT_HEX_REGEX.test(trimmed) ? trimmed.toLowerCase() : null;
+export function sanitizeHex(value: unknown): HexColor | null {
+  return parseHexColor(value);
 }
 
-function sanitizeRoleHueOverride(value: unknown): RoleHueOverride | null {
+function sanitizeRoleHueOverride(
+  value: unknown,
+): ValidatedRoleHueOverride | null {
   if (!isRecord(value)) return null;
-  if (
-    !isFiniteNumber(value.min) ||
-    !isFiniteNumber(value.max) ||
-    !isFiniteNumber(value.target)
-  ) {
-    return null;
-  }
-  return { min: value.min, max: value.max, target: value.target };
+  const min = parseValidatedHue(value.min);
+  const max = parseValidatedHue(value.max);
+  const target = parseValidatedHue(value.target);
+  if (min === null || max === null || target === null) return null;
+  return { min, max, target };
 }
 
 function sanitizeRoleHueOverrides(
   value: unknown,
-): RoleHueOverrides | undefined {
+): ValidatedRoleHueOverrides | undefined {
   if (!isRecord(value)) return undefined;
-  const result: RoleHueOverrides = {};
+  const result: ValidatedRoleHueOverrides = {};
   for (const role of OVERRIDE_ACCENTS) {
     const clean = sanitizeRoleHueOverride(value[role]);
     if (clean) result[role] = clean;
@@ -87,33 +86,26 @@ function sanitizeRoleHueOverrides(
   return Object.keys(result).length > 0 ? result : undefined;
 }
 
-function sanitizeSpec(value: unknown): ThemeSpec | undefined {
+function sanitizeSpec(value: unknown): ValidatedThemeSpec | undefined {
   if (!isRecord(value)) return undefined;
-  if (
-    !isThemePolarity(value.polarity) ||
-    !isFiniteNumber(value.surfaceHue) ||
-    !isFiniteNumber(value.brandHue)
-  ) {
-    return undefined;
-  }
-  const spec: ThemeSpec = {
+  if (!isThemePolarity(value.polarity)) return undefined;
+  const surfaceHue = parseValidatedHue(value.surfaceHue);
+  const brandHue = parseValidatedHue(value.brandHue);
+  if (surfaceHue === null || brandHue === null) return undefined;
+
+  const spec: ValidatedThemeSpec = {
     polarity: value.polarity,
-    surfaceHue: value.surfaceHue,
-    brandHue: value.brandHue,
+    surfaceHue,
+    brandHue,
   };
-  if (isFiniteNumber(value.surfaceChroma)) {
-    spec.surfaceChroma = value.surfaceChroma;
-  }
-  if (isFiniteNumber(value.bgLightness)) {
-    spec.bgLightness = value.bgLightness;
-  }
-  if (isFiniteNumber(value.minContrast)) {
-    spec.minContrast = value.minContrast;
-  }
+  const surfaceChroma = parseClampedChroma(value.surfaceChroma);
+  if (surfaceChroma !== undefined) spec.surfaceChroma = surfaceChroma;
+  const bgLightness = parseClampedLightness(value.bgLightness);
+  if (bgLightness !== undefined) spec.bgLightness = bgLightness;
+  const minContrast = parseValidatedContrast(value.minContrast);
+  if (minContrast !== undefined) spec.minContrast = minContrast;
   const overrides = sanitizeRoleHueOverrides(value.roleHueOverrides);
-  if (overrides) {
-    spec.roleHueOverrides = overrides;
-  }
+  if (overrides) spec.roleHueOverrides = overrides;
   return spec;
 }
 
@@ -130,6 +122,7 @@ function sanitizeTokenMap(rawTokens: unknown): ThemeTokenRecord | null {
 
 function parseRawObject(raw: unknown): unknown {
   if (typeof raw !== "string") return raw;
+  if (raw.length > MAX_THEME_IMPORT_BYTES) return null;
   try {
     return JSON.parse(raw);
   } catch {
@@ -139,7 +132,7 @@ function parseRawObject(raw: unknown): unknown {
 
 /**
  * Parse and strictly validate a custom theme JSON string or object.
- * Returns null if any token is missing or fails strict #rrggbb hex validation.
+ * Returns null if oversized, missing a token, or failing strict #rrggbb validation.
  */
 export function parseCustomTheme(raw: unknown): CustomThemeRecord | null {
   const parsed = parseRawObject(raw);
@@ -207,13 +200,12 @@ export function resolveThemeMode(
   return systemFallback(prefersDark);
 }
 
-/** Read raw saved theme preference from localStorage (null if unset or unavailable). */
+/**
+ * Read raw saved theme preference from localStorage with shared `sw_ui` cookie
+ * fallback (null if unset or unavailable).
+ */
 export function readSavedThemePreference(): string | null {
-  try {
-    return localStorage.getItem(wikiThemeConfig.storageKey);
-  } catch {
-    return null;
-  }
+  return readStoredTheme(wikiThemeConfig.storageKey);
 }
 
 /** Read and validate the saved custom theme record from localStorage. */

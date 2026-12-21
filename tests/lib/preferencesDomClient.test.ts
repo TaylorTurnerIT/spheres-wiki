@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 import { bindCollapseToggle } from "@spheres-wiki/core/lib/collapseClient";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildDefaultPreferences,
   type ContentPreferences,
@@ -297,5 +297,54 @@ describe("preferencesDomClient", () => {
     expect(document.getElementById("sphere-related-wrap")?.hidden).toBe(false);
     expect(document.getElementById("toc-cat-associated")?.hidden).toBe(false);
     expect(document.getElementById("toc-related-group")?.hidden).toBe(false);
+  });
+
+  it("keeps mixed-card .section-block visible when only one card type is fully hidden", () => {
+    document.body.innerHTML = `
+      <div class="section-block" id="mixed-entry-dual">
+        <div class="entry-card-block" id="visible-entry" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate">Ultimate</div>
+        <div class="dual-sphere-card" id="hidden-dual">
+          <ul class="dual-sphere-entries">
+            <li id="hidden-dual-item" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</li>
+          </ul>
+        </div>
+      </div>
+      <div class="section-block" id="mixed-entry-assoc">
+        <div class="entry-card-block" id="hidden-entry" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</div>
+        <div class="associated-archetype-card" id="visible-assoc" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate">Ultimate</div>
+      </div>
+      <div class="section-block" id="mixed-all-hidden">
+        <div class="entry-card-block" id="all-hidden-entry" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</div>
+        <div class="dual-sphere-card" id="all-hidden-dual">
+          <ul class="dual-sphere-entries">
+            <li id="all-hidden-dual-item" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</li>
+          </ul>
+        </div>
+      </div>
+    `;
+
+    applyDomPreferenceFilters(buildDefaultPreferences());
+    expect(document.getElementById("visible-entry")?.hidden).toBe(false);
+    expect(document.getElementById("hidden-dual")?.hidden).toBe(true);
+    expect(document.getElementById("mixed-entry-dual")?.hidden).toBe(false);
+
+    expect(document.getElementById("hidden-entry")?.hidden).toBe(true);
+    expect(document.getElementById("visible-assoc")?.hidden).toBe(false);
+    expect(document.getElementById("mixed-entry-assoc")?.hidden).toBe(false);
+
+    expect(document.getElementById("mixed-all-hidden")?.hidden).toBe(true);
+  });
+
+  it("skips document.cookie IPC when applyDomPreferenceFilters reads default preferences", () => {
+    document.body.innerHTML = `
+      <div class="entry-card-block" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</div>
+    `;
+    const cookieGetter = vi.spyOn(document, "cookie", "get");
+    try {
+      applyDomPreferenceFilters();
+      expect(cookieGetter).not.toHaveBeenCalled();
+    } finally {
+      cookieGetter.mockRestore();
+    }
   });
 });

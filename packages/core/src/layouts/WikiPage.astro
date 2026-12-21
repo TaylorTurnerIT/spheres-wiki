@@ -66,50 +66,38 @@ const {
 </Base>
 
 <script>
-import { setSidebarSemantics } from '../lib/sidebarSemantics';
+import { mountOncePerPage } from '../lib/pageLifecycle';
+import {
+  getVisibleFocusableElements,
+  setSidebarSemantics,
+  trapFocusInContainer,
+} from '../lib/sidebarSemantics';
 import '../lib/tabNavClient';
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
-
-let cleanupSidebarPage = () => {};
-
-function trapFocus(sidebar: HTMLElement, e: KeyboardEvent) {
-  const focusable = [...sidebar.querySelectorAll<HTMLElement>(FOCUSABLE)];
-  if (focusable.length === 0) return;
-  const first = focusable[0];
-  const last  = focusable[focusable.length - 1];
-  if (e.shiftKey) {
-    if (document.activeElement === first) { e.preventDefault(); last.focus(); }
-  } else {
-    if (document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-}
-
-document.addEventListener('astro:before-swap', () => {
-  cleanupSidebarPage();
-  cleanupSidebarPage = () => {};
-});
-
-document.addEventListener('astro:page-load', () => {
-  cleanupSidebarPage();
+mountOncePerPage('core:wiki-sidebar', (ctx) => {
   const toggle  = document.getElementById('sidebar-toggle');
   const sidebar = document.getElementById('site-sidebar') as HTMLElement | null;
   const close   = document.getElementById('sidebar-close');
   if (!sidebar) return;
   const sidebarEl = sidebar;
+  ctx.track(sidebarEl);
 
-  const controller = new AbortController();
   const media = window.matchMedia('(max-width: 1024px)');
   let wasOpen = false;
   let restoreFocus: HTMLElement | null = null;
+  let openKeyController: AbortController | null = null;
 
   function syncSemantics() {
     const mobile = media.matches;
     if (!mobile && wasOpen) {
       closeSidebar(false);
-      wasOpen = false;
     }
     setSidebarSemantics(sidebarEl, mobile, wasOpen);
+  }
+
+  function handleOpenKey(e: KeyboardEvent) {
+    if (e.key === 'Escape') { closeSidebar(); return; }
+    if (e.key === 'Tab' && wasOpen) trapFocusInContainer(sidebarEl, e);
   }
 
   function openSidebar() {
@@ -120,11 +108,16 @@ document.addEventListener('astro:page-load', () => {
     setSidebarSemantics(sidebarEl, true, true);
     toggle?.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
-    const first = sidebarEl.querySelector<HTMLElement>(FOCUSABLE);
+    openKeyController?.abort();
+    openKeyController = new AbortController();
+    document.addEventListener('keydown', handleOpenKey, { signal: openKeyController.signal });
+    const first = getVisibleFocusableElements(sidebarEl)[0];
     first?.focus();
   }
 
   function closeSidebar(returnFocus = true) {
+    openKeyController?.abort();
+    openKeyController = null;
     wasOpen = false;
     sidebarEl.classList.remove('open');
     setSidebarSemantics(sidebarEl, media.matches, false);
@@ -134,24 +127,15 @@ document.addEventListener('astro:page-load', () => {
     restoreFocus = null;
   }
 
-  function handleKey(e: KeyboardEvent) {
-    if (e.key === 'Escape') { closeSidebar(); return; }
-    if (e.key === 'Tab' && wasOpen) trapFocus(sidebarEl, e);
-  }
-
   toggle?.setAttribute('aria-controls', 'site-sidebar');
-  toggle?.addEventListener('click', openSidebar, { signal: controller.signal });
-  close?.addEventListener('click', () => closeSidebar(), { signal: controller.signal });
-  sidebarEl.addEventListener('keydown', handleKey, { signal: controller.signal });
+  toggle?.addEventListener('click', openSidebar, { signal: ctx.signal });
+  close?.addEventListener('click', () => closeSidebar(), { signal: ctx.signal });
   sidebarEl.addEventListener('click', e => {
     if (e.target === sidebarEl) closeSidebar();
-  }, { signal: controller.signal });
-  media.addEventListener('change', syncSemantics, { signal: controller.signal });
+  }, { signal: ctx.signal });
+  media.addEventListener('change', syncSemantics, { signal: ctx.signal });
   syncSemantics();
 
-  cleanupSidebarPage = () => {
-    controller.abort();
-    closeSidebar(false);
-  };
+  return () => closeSidebar(false);
 });
 </script>

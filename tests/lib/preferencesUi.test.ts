@@ -2,12 +2,14 @@ import {
   CONTENT_SCALE_STEPS,
   DEFAULT_CARD_VIEW,
   DEFAULT_CONTENT_SCALE,
+  formatExpiredSharedUiCookie,
   formatSharedUiCookie,
   normalizeCardView,
   normalizeContentScale,
   readSharedUiCookie,
   readStoredCardView,
   readStoredContentScale,
+  readStoredTheme,
   resolveSharedCookieDomain,
   SHARED_UI_COOKIE_NAME,
   UI_PREF_KEYS,
@@ -88,5 +90,39 @@ describe("core preferencesUi", () => {
     const cookie = formatSharedUiCookie({ scale: 120 }, null).split(";")[0];
     expect(readStoredContentScale(emptyStore, cookie)).toBe(120);
     expect(readStoredContentScale(emptyStore, "")).toBe(100);
+  });
+
+  it("formats an expiring sw_ui cookie with Max-Age=0 and empty value", () => {
+    expect(formatExpiredSharedUiCookie(".spheres.wiki")).toBe(
+      `${SHARED_UI_COOKIE_NAME}=; Path=/; Domain=.spheres.wiki; Max-Age=0; SameSite=Lax; Secure`,
+    );
+    expect(formatExpiredSharedUiCookie(null)).toBe(
+      `${SHARED_UI_COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax`,
+    );
+  });
+
+  it("reads stored theme from localStorage first and treats whitespace as unset", () => {
+    const cookie = formatSharedUiCookie({ theme: "dark-aon" }, null).split(
+      ";",
+    )[0];
+    expect(
+      readStoredTheme(
+        "spheres-wiki-theme",
+        { getItem: () => "parchment" },
+        cookie,
+      ),
+    ).toBe("parchment");
+    expect(
+      readStoredTheme("spheres-wiki-theme", { getItem: () => "" }, cookie),
+    ).toBe("dark-aon");
+    expect(
+      readStoredTheme("spheres-wiki-theme", { getItem: () => "   " }, cookie),
+    ).toBe("dark-aon");
+    expect(
+      readStoredTheme("spheres-wiki-theme", { getItem: () => null }, cookie),
+    ).toBe("dark-aon");
+    expect(
+      readStoredTheme("spheres-wiki-theme", { getItem: () => null }, ""),
+    ).toBeNull();
   });
 });

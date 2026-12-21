@@ -4,6 +4,7 @@
 
 import { wikiThemeConfig } from "virtual:wiki-config/theme";
 import { ensureStylesheet } from "../lib/loadStylesheet";
+import { mountPersistentRuntime } from "../lib/pageLifecycle";
 import modalCssUrl from "../styles/components/theme-picker-modal.css?url";
 import type { CustomThemeRecord } from "./themeRuntime";
 import { themeSwatchHtml } from "./themeSwatch";
@@ -260,25 +261,34 @@ function handleSystemAppearanceChange(): void {
   if (dialog?.open) syncModal(dialog);
 }
 
-const runtimeKey = "__spheresWikiThemeRuntime";
+const THEME_RUNTIME_KEY = "spheres-wiki:theme-runtime";
 
-/** Register document listeners once per window, then bind the current page. */
+/** Register persistent theme listeners via pageLifecycle, then bind the current page. */
 export function startThemeRuntime(): void {
   ensureStylesheet(modalCssUrl);
-  const win = window as typeof window & { [runtimeKey]?: boolean };
-  if (!win[runtimeKey]) {
-    win[runtimeKey] = true;
-    document.addEventListener("astro:page-load", () => {
+  mountPersistentRuntime(THEME_RUNTIME_KEY, (ctx) => {
+    ctx.onPageLoad(() => {
       ensureStylesheet(modalCssUrl);
       initThemeModal();
     });
-    document.addEventListener("astro:before-swap", () => cleanupThemeModal());
-    document.addEventListener(THEME_CHANGE_EVENT, handleThemeRequest);
+    ctx.onBeforeSwap(() => {
+      cleanupThemeModal();
+      cleanupThemeModal = () => {};
+    });
+    document.addEventListener(THEME_CHANGE_EVENT, handleThemeRequest, {
+      signal: ctx.signal,
+    });
     window
       .matchMedia?.("(prefers-color-scheme: dark)")
-      .addEventListener?.("change", handleSystemAppearanceChange);
-  }
-  initThemeModal();
+      .addEventListener?.("change", handleSystemAppearanceChange, {
+        signal: ctx.signal,
+      });
+    initThemeModal();
+    return () => {
+      cleanupThemeModal();
+      cleanupThemeModal = () => {};
+    };
+  });
 }
 
 /** Lazy entry point for header button clicks: boot runtime and open the dialog. */

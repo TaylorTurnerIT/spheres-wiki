@@ -14,6 +14,12 @@ import {
   saveCustomTheme,
   saveThemePreference,
 } from "@spheres-wiki/core/theme/themeRuntime";
+import {
+  MAX_LIGHTNESS,
+  MAX_SURFACE_CHROMA,
+  MAX_THEME_IMPORT_BYTES,
+  MIN_LIGHTNESS,
+} from "@spheres-wiki/core/theme/themeTokens";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   CUSTOM_THEME_STORAGE_KEY,
@@ -50,6 +56,7 @@ function makeValidCustomTheme(
 describe("themeRuntime", () => {
   beforeEach(() => {
     localStorage.clear();
+    document.cookie = "sw_ui=; Path=/; Max-Age=0";
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.polarity;
     document.documentElement.removeAttribute("style");
@@ -57,6 +64,7 @@ describe("themeRuntime", () => {
 
   afterEach(() => {
     localStorage.clear();
+    document.cookie = "sw_ui=; Path=/; Max-Age=0";
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.polarity;
     document.documentElement.removeAttribute("style");
@@ -347,5 +355,65 @@ describe("themeRuntime", () => {
     for (const key of THEME_TOKEN_KEYS) {
       expect(root.style.getPropertyValue(key)).toBe("");
     }
+  });
+
+  it("clamps unbounded spec numeric fields and wraps hues at the parse boundary", () => {
+    const record = parseCustomTheme({
+      ...makeValidCustomTheme(),
+      spec: {
+        polarity: "dark",
+        surfaceHue: 725,
+        brandHue: -30,
+        surfaceChroma: 1e9,
+        bgLightness: 1e9,
+        minContrast: 999,
+        roleHueOverrides: {
+          power: { min: -10, max: 400, target: 730 },
+        },
+      },
+    });
+    expect(record?.spec).toEqual({
+      polarity: "dark",
+      surfaceHue: 5,
+      brandHue: 330,
+      surfaceChroma: MAX_SURFACE_CHROMA,
+      bgLightness: MAX_LIGHTNESS,
+      minContrast: 21,
+      roleHueOverrides: {
+        power: { min: 350, max: 40, target: 10 },
+      },
+    });
+
+    const tooDark = parseCustomTheme({
+      ...makeValidCustomTheme(),
+      spec: {
+        polarity: "dark",
+        surfaceHue: 240,
+        brandHue: 20,
+        surfaceChroma: -5,
+        bgLightness: -5,
+        minContrast: 0,
+      },
+    });
+    expect(tooDark?.spec?.surfaceChroma).toBe(0);
+    expect(tooDark?.spec?.bgLightness).toBe(MIN_LIGHTNESS);
+    expect(tooDark?.spec?.minContrast).toBe(1);
+  });
+
+  it("rejects oversized custom theme JSON payloads before parsing", () => {
+    const oversized = JSON.stringify({
+      ...makeValidCustomTheme(),
+      name: "x".repeat(MAX_THEME_IMPORT_BYTES + 1),
+    });
+    expect(parseCustomTheme(oversized)).toBeNull();
+  });
+
+  it("falls back to the shared sw_ui cookie when localStorage is unset", () => {
+    const payload = encodeURIComponent(JSON.stringify({ theme: "dark-aon" }));
+    document.cookie = `sw_ui=${payload}; Path=/`;
+    expect(readSavedThemePreference()).toBe("dark-aon");
+
+    localStorage.setItem(THEME_STORAGE_KEY, "light-sage");
+    expect(readSavedThemePreference()).toBe("light-sage");
   });
 });

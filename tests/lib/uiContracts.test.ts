@@ -884,9 +884,7 @@ describe("unified tooltip contract", () => {
     const client = readSrc("packages/core/src/lib/globalTooltipClient.ts");
     const css = readLayeredCss();
 
-    expect(base).toContain(
-      'import { initGlobalTooltipRuntime } from "../lib/globalTooltipClient"',
-    );
+    expect(base).toContain('import("../lib/globalTooltipClient")');
     expect(base).toContain("initGlobalTooltipRuntime()");
     expect(client).toContain(".tag-wrapper[data-tt-name], [data-tooltip]");
     expect(client).toContain("state.descEl.textContent = d.tooltip");

@@ -136,9 +136,9 @@ describe("Lighthouse CI deployment-path configuration", () => {
     expect(tabbedContent).toContain("deferredTabs");
     expect(tabbedContent).toContain("../lib/tabbedContentClient");
     expect(tabbedContentClient).toContain("tab-content:loaded");
-    expect(tabbedContentClient).toContain("DOMContentLoaded");
+    expect(tabbedContentClient).toContain("mountOncePerPage");
     expect(tabbedContentClient).toContain("setTimeout(activateInitialTab, 0)");
-    expect(tabbedContentClient).toContain('document.readyState !== "loading"');
+    expect(tabbedContentClient).toContain("immediate: true");
     expect(tabbedContentClient).toContain("initializedContainers");
     expect(tabbedContentClient).toContain("containers.every");
     expect(castingTraditionsPage).toContain(

@@ -4,9 +4,8 @@
  * inside <template> tags (e.g. by TabbedContent.astro), where inline <script>
  * blocks are inert. Scroll-spy machinery lives in the shared tocEngine module.
  */
+import { ARTICLE_TOC_REINIT_EVENT, mountOncePerPage } from "./pageLifecycle";
 import { createTocEngine, type TocEngine } from "./tocEngine";
-
-let engine: TocEngine | null = null;
 
 // ── Sidebar scroll ────────────────────────────────────────────────
 function scrollSidebarToActive(nav: HTMLElement) {
@@ -25,9 +24,9 @@ function scrollSidebarToActive(nav: HTMLElement) {
   }
 }
 
-function initToc(nav: HTMLElement) {
+function createArticleToc(nav: HTMLElement): TocEngine | null {
   let lastActiveKey = "";
-  engine = createTocEngine({
+  return createTocEngine({
     nav,
     deferInitial: true,
     onChange(active, activeSub) {
@@ -40,26 +39,28 @@ function initToc(nav: HTMLElement) {
   });
 }
 
-function cleanup() {
-  engine?.stop();
-  engine = null;
-}
+mountOncePerPage("core:article-toc", (ctx) => {
+  let engine: TocEngine | null = null;
 
-(window as any).reinitArticleToc = () => {
-  cleanup();
-  const sidebar = document.getElementById("article-sidebar");
-  const nav = sidebar?.querySelector<HTMLElement>(".article-toc");
-  if (nav) initToc(nav);
-};
+  const stop = () => {
+    engine?.stop();
+    engine = null;
+  };
 
-document.addEventListener("article-toc:reinit", () => {
-  (window as any).reinitArticleToc();
-});
+  const reinitFromSidebar = () => {
+    stop();
+    const sidebar = document.getElementById("article-sidebar");
+    const nav = sidebar?.querySelector<HTMLElement>(".article-toc");
+    if (nav) engine = createArticleToc(nav);
+  };
 
-document.addEventListener("astro:before-swap", cleanup);
-
-document.addEventListener("astro:page-load", () => {
-  cleanup();
   const nav = document.querySelector<HTMLElement>(".article-toc");
-  if (nav && !nav.closest("template")) initToc(nav);
+  if (nav && !nav.closest("template")) {
+    engine = createArticleToc(nav);
+  }
+
+  document.addEventListener(ARTICLE_TOC_REINIT_EVENT, reinitFromSidebar, {
+    signal: ctx.signal,
+  });
+  ctx.onCleanup(stop);
 });

@@ -19,22 +19,13 @@ import {
   wcagContrast,
 } from "@spheres-wiki/core/lib/colorMath";
 import {
-  buildEvaluationContext,
-  computeParetoFrontier,
-  defaultObjectives,
   deriveTagTiers,
-  evaluateCandidate,
-  findDominators,
-  parseThemePalettes,
   passesWcagGate,
-  rankFrontierKnees,
-  sweepAccentPareto,
   worstPillContrast,
 } from "@spheres-wiki/core/theme/colorPareto";
 import {
   auditThemePalette,
   formatThemeCss,
-  renderThemePreviewHtml,
   synthesizeNeutrals,
   synthesizeTheme,
 } from "@spheres-wiki/core/theme/themeSynth";
@@ -46,6 +37,17 @@ import {
   THEMES,
 } from "@/config/themes";
 import { wikiThemeConfig } from "@/config/wiki.theme.config";
+import {
+  buildEvaluationContext,
+  computeParetoFrontier,
+  defaultObjectives,
+  evaluateCandidate,
+  findDominators,
+  parseThemePalettes,
+  rankFrontierKnees,
+  sweepAccentPareto,
+} from "../../scripts/lib/color-pareto-cli.mjs";
+import { renderThemePreviewHtml } from "../../scripts/lib/theme-preview-html.mjs";
 import { readLayeredCss } from "./readLayeredCss";
 
 const GENERATED_THEME_CSS = [
@@ -420,5 +422,17 @@ describe("themeSynth.ts", () => {
     expect(html).toContain('.theme-card[data-polarity="dark"] .pill-base');
     expect(html).not.toContain("--tier-base:");
     expect(html).not.toMatch(/https?:\/\//i);
+  });
+
+  it("clamps unbounded chroma, lightness, and contrast inputs without hanging", () => {
+    const neutrals = synthesizeNeutrals({
+      polarity: "dark",
+      surfaceHue: 1e9,
+      surfaceChroma: 1e9,
+      bgLightness: 1e9,
+      minContrast: 999,
+    });
+    expect(neutrals["--clr-bg"]).toMatch(/^#[0-9a-f]{6}$/);
+    expect(neutrals["--clr-text"]).toMatch(/^#[0-9a-f]{6}$/);
   });
 });
