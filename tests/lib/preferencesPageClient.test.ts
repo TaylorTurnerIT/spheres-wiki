@@ -49,7 +49,16 @@ function mountPreferencesDom(): void {
         </label>
       </div>
 
-      <label><input type="checkbox" id="pref-show-recent-history" checked /></label>
+      <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Recent History">
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-show-recent-history" value="on" checked />
+          <span>On</span>
+        </label>
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-show-recent-history" value="off" />
+          <span>Off</span>
+        </label>
+      </div>
 
       <div>
         <button type="button" id="pref-publishers-show-all">Show all</button>
@@ -203,7 +212,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(document.documentElement.dataset.sphereCardView).toBe("compact");
   });
 
-  it("toggles Show recent history on and off and removes the default key", () => {
+  it("toggles Recent History on and off and removes the default key", () => {
     let recentEvents = 0;
     const onRecentChanged = () => {
       recentEvents += 1;
@@ -211,24 +220,31 @@ describe("preferencesPageClient (#90, #109)", () => {
     document.addEventListener("spheres:recent-pages-changed", onRecentChanged);
 
     cleanup = initPreferencesPage();
-    const toggle = q<HTMLInputElement>("#pref-show-recent-history");
-    expect(toggle.checked).toBe(true);
+    const onRadio = q<HTMLInputElement>(
+      'input[name="pref-show-recent-history"][value="on"]',
+    );
+    const offRadio = q<HTMLInputElement>(
+      'input[name="pref-show-recent-history"][value="off"]',
+    );
+    expect(onRadio.checked).toBe(true);
+    expect(offRadio.checked).toBe(false);
     expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
 
-    toggle.checked = false;
-    toggle.dispatchEvent(new Event("change"));
+    offRadio.checked = true;
+    offRadio.dispatchEvent(new Event("change"));
     expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBe("false");
     expect(recentEvents).toBe(1);
 
-    toggle.checked = true;
-    toggle.dispatchEvent(new Event("change"));
+    onRadio.checked = true;
+    onRadio.dispatchEvent(new Event("change"));
     expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
     expect(recentEvents).toBe(2);
 
     cleanup();
     localStorage.setItem(PREF_KEYS.showRecentHistory, "false");
     cleanup = initPreferencesPage();
-    expect(toggle.checked).toBe(false);
+    expect(offRadio.checked).toBe(true);
+    expect(onRadio.checked).toBe(false);
 
     document.removeEventListener(
       "spheres:recent-pages-changed",
@@ -455,7 +471,10 @@ describe("preferencesPageClient (#90, #109)", () => {
       q<HTMLInputElement>('input[name="pref-sphere-card-view"][value="full"]')
         .checked,
     ).toBe(true);
-    expect(q<HTMLInputElement>("#pref-show-recent-history").checked).toBe(true);
+    expect(
+      q<HTMLInputElement>('input[name="pref-show-recent-history"][value="on"]')
+        .checked,
+    ).toBe(true);
     expect(q<HTMLInputElement>("#pref-show-unverified-imports").checked).toBe(
       false,
     );

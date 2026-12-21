@@ -125,13 +125,22 @@ const tabs = [
           </div>
         </div>
 
-        <label class="pref-check-row pref-check-row--standalone">
-          <input type="checkbox" id="pref-show-recent-history" checked />
-          <span class="pref-check-content">
-            <span class="pref-check-title">Show recent history</span>
-            <span class="pref-desc">Show recently visited and pinned page cards below the search bar on the Home and Search pages.</span>
-          </span>
-        </label>
+        <div class="pref-row">
+          <div class="pref-row-copy">
+            <span class="pref-label">Recent History</span>
+            <p class="pref-desc">Show recently visited and pinned page cards below the search bar on the Home and Search pages.</p>
+          </div>
+          <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Recent History">
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-show-recent-history" value="on" checked />
+              <span>On</span>
+            </label>
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-show-recent-history" value="off" />
+              <span>Off</span>
+            </label>
+          </div>
+        </div>
         </div>
       </section>
 

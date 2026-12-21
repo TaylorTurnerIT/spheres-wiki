@@ -284,16 +284,26 @@ const bindEdition: Binder = (page) => {
 };
 
 const bindRecentHistory: Binder = (page) => {
-  const checkbox = find<HTMLInputElement>(page, "#pref-show-recent-history");
-  if (!checkbox) return () => {};
-  onEvent(page, checkbox, "change", () => {
-    page.prefs.showRecentHistory = checkbox.checked;
-    savePreferences(page.prefs);
-    document.dispatchEvent(new CustomEvent(RECENT_PAGES_CHANGED_EVENT));
-  });
-  return () => {
-    checkbox.checked = page.prefs.showRecentHistory;
+  const radios = findAll<HTMLInputElement>(
+    page,
+    'input[name="pref-show-recent-history"]',
+  );
+  const sync = () => {
+    const active = page.prefs.showRecentHistory ? "on" : "off";
+    for (const radio of radios) {
+      radio.checked = radio.value === active;
+    }
   };
+  for (const radio of radios) {
+    onEvent(page, radio, "change", () => {
+      if (!radio.checked) return;
+      page.prefs.showRecentHistory = radio.value !== "off";
+      savePreferences(page.prefs);
+      document.dispatchEvent(new CustomEvent(RECENT_PAGES_CHANGED_EVENT));
+      sync();
+    });
+  }
+  return sync;
 };
 
 const bindAprilFools: Binder = (page) => {
