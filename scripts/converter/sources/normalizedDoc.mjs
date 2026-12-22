@@ -212,6 +212,7 @@ export function extractSourceBooksFromText(text) {
  *   tables: Array<{ headers: string[], rows: string[][] }>,
  *   rawLinks: Array<{ label: string, href: string }>,
  *   detectedSourceBooks: string[],
+ *   infobox: { kind: string, fields: Record<string, string> } | null,
  *   rawOglText: string,
  *   warnings: string[],
  * }}
@@ -226,6 +227,7 @@ export function createNormalizedDoc({
   categories = [],
   markdown = "",
   detectedSourceBooks = [],
+  infobox = null,
   rawOglText = "",
   warnings = [],
 }) {
@@ -249,6 +251,7 @@ export function createNormalizedDoc({
         detectedSourceBooks.map((b) => String(b).trim()).filter(Boolean),
       ),
     ],
+    infobox: infobox ?? null,
     rawOglText: normalizeSourceMarkdown(rawOglText),
     warnings: [
       ...new Set(warnings.map((w) => String(w).trim()).filter(Boolean)),

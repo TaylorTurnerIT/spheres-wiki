@@ -13,9 +13,59 @@ import {
 const SAFE_MAGIC_WORDS_RE =
   /__(?:TOC|NOTOC|FORCETOC|NOEDITSECTION|HIDDENCAT|NEWSECTIONLINK)__/g;
 const CATEGORY_LINK_RE = /\[\[Category:([^|\]]+)(?:\|[^\]]*)?\]\]/gi;
-const TEMPLATE_RE = /\{\{([^{}]*)\}\}/g;
 const WIKI_TABLE_RE = /\{\|[^\n]*\n([\s\S]*?)\n\|\}/g;
 const SAFE_DISPLAY_TEMPLATE_RE = /^(?:DISPLAYTITLE|DEFAULTSORT|SHORTDESC)\s*:/i;
+const INFOBOX_NAME_RE = /^infobox(?:\s+(.+))?$/i;
+
+const STRIP_TEMPLATE_NAMES = new Set([
+  "related",
+  "pub content",
+  "header retold",
+  "header errata",
+  "header universal",
+  "header update",
+  "header original",
+  "archetype list",
+  "disambig",
+  "fcoc",
+  "footer source",
+  "format list page",
+  "veil list",
+  "class parent",
+]);
+
+const FIRST_ARG_TEMPLATE_NAMES = new Set([
+  "pl",
+  "pll",
+  "nwb",
+  "wiki desc",
+  "discipline exchange",
+  "pagename nd link",
+]);
+
+const LAST_DISPLAY_TEMPLATE_NAMES = new Set([
+  "lcl",
+  "hl",
+  "hll",
+  "sl",
+  "sll",
+  "lcil",
+  "lci",
+  "spl",
+  "wsq",
+  "co",
+  "cf",
+  "ct",
+  "linkable",
+]);
+
+const LIST_TEMPLATE_NAMES = new Set([
+  "aonlist",
+  "pllist",
+  "hllist",
+  "hlllist",
+  "llist",
+]);
 
 function resolveWikiHref(target, baseUrl) {
   const cleanTarget = target.trim().replace(/ /g, "_");
@@ -40,23 +90,257 @@ function extractCategories(wikitext, seedCategories = []) {
   return { text: stripped, categories: [...found] };
 }
 
-function extractTemplates(wikitext, warnings) {
-  let text = wikitext;
-  let prev;
-  // Loop handles single-level nested templates cleanly.
-  do {
-    prev = text;
-    text = text.replace(TEMPLATE_RE, (_full, inner) => {
-      const trimmed = inner.trim();
-      if (SAFE_DISPLAY_TEMPLATE_RE.test(trimmed)) return "";
-      const name = trimmed.split("|")[0].trim() || "unnamed";
-      const snippet =
-        trimmed.length > 60 ? `${trimmed.slice(0, 60)}...` : trimmed;
-      warnings.push(`Unparsed template: {{${snippet}}}`);
-      return `<!-- stripped-template:${name} -->`;
-    });
-  } while (text !== prev);
-  return text.replace(/<!-- stripped-template:[^>]*-->/g, "");
+function findTemplateClose(text, openIndex) {
+  let depth = 1;
+  let i = openIndex + 2;
+  while (i < text.length - 1 && depth > 0) {
+    if (text[i] === "{" && text[i + 1] === "{") {
+      depth++;
+      i += 2;
+      continue;
+    }
+    if (text[i] === "}" && text[i + 1] === "}") {
+      depth--;
+      if (depth === 0) return i + 2;
+      i += 2;
+      continue;
+    }
+    i++;
+  }
+  return -1;
+}
+
+function splitTopLevelPipes(inner) {
+  const parts = [];
+  let start = 0;
+  let braceDepth = 0;
+  let bracketDepth = 0;
+  for (let i = 0; i < inner.length; i++) {
+    const pair = inner.slice(i, i + 2);
+    if (pair === "{{") {
+      braceDepth++;
+      i++;
+      continue;
+    }
+    if (pair === "}}" && braceDepth > 0) {
+      braceDepth--;
+      i++;
+      continue;
+    }
+    if (pair === "[[") {
+      bracketDepth++;
+      i++;
+      continue;
+    }
+    if (pair === "]]" && bracketDepth > 0) {
+      bracketDepth--;
+      i++;
+      continue;
+    }
+    if (inner[i] === "|" && braceDepth === 0 && bracketDepth === 0) {
+      parts.push(inner.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(inner.slice(start));
+  return parts;
+}
+
+function stripWikiLinksToLabel(text) {
+  return String(text ?? "").replace(
+    /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
+    (_m, target, label) => (label ?? target).trim(),
+  );
+}
+
+function cleanInfoboxValue(raw, ctx) {
+  const resolved = transformTemplates(String(raw ?? ""), ctx, {
+    inInfobox: true,
+  });
+  return decodeHtmlEntities(stripWikiLinksToLabel(resolved))
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseInfoboxTemplate(rawKind, args, ctx) {
+  const kind = (rawKind || "generic").trim().toLowerCase();
+  const fields = {};
+  for (const part of args) {
+    const eq = part.indexOf("=");
+    if (eq === -1) continue;
+    const key = part.slice(0, eq).trim().toLowerCase();
+    const val = cleanInfoboxValue(part.slice(eq + 1), ctx);
+    if (key && val) fields[key] = val;
+  }
+  return { kind, fields };
+}
+
+function extractSourceBooksFromInfobox(infobox) {
+  if (!infobox?.fields) return [];
+  const books = [];
+  const pubs = [];
+  for (const [key, value] of Object.entries(infobox.fields)) {
+    if (/^sourcebook\d*$/i.test(key)) books.push(value);
+    else if (/^sourcepub\d*$/i.test(key)) pubs.push(value);
+  }
+  return [...books, ...pubs];
+}
+
+function formatFlavorBlock(raw) {
+  const parts = String(raw ?? "")
+    .split(/<br\s*\/?>|\n+/i)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length === 0) return "";
+  return parts.map((part) => `*${part}*`).join("\n\n");
+}
+
+function formatListTemplate(args) {
+  const items = [];
+  let conj = null;
+  let conjItem = null;
+  for (const rawArg of args) {
+    const trimmed = rawArg.trim();
+    if (!trimmed) continue;
+    const named = trimmed.match(/^(x|or|and)\s*=\s*(.+)$/i);
+    if (named) {
+      const key = named[1].toLowerCase();
+      if (key === "or" || key === "and") {
+        conj = key;
+        conjItem = named[2].trim();
+      }
+      continue;
+    }
+    items.push(trimmed);
+  }
+  if (conjItem) {
+    if (items.length === 0) return conjItem;
+    if (items.length === 1) return `${items[0]} ${conj} ${conjItem}`;
+    return `${items.join(", ")}, ${conj} ${conjItem}`;
+  }
+  return items.join(", ");
+}
+
+function pickNamedDisplay(args, fallbackIndex = 0) {
+  const first = args[0]?.trim() ?? "";
+  const second = args[1]?.trim() ?? "";
+  if (fallbackIndex === 0) return first;
+  return second || first;
+}
+
+function resolveSimpleTemplate(lowerName, rawArgs, ctx) {
+  if (STRIP_TEMPLATE_NAMES.has(lowerName)) return "";
+  if (lowerName === "pagename") return ctx.pageTitle;
+  const resolvedArgs = rawArgs.map((arg) => transformTemplates(arg, ctx));
+  if (lowerName === "flavor") return formatFlavorBlock(resolvedArgs.join(" "));
+  if (lowerName === "role") return `**Role:** ${resolvedArgs.join(" ").trim()}`;
+  if (lowerName === "parent class") {
+    return `**Parent Class:** ${resolvedArgs.join(" ").trim()}`;
+  }
+  if (lowerName === "prerequisite" || lowerName === "prerequisites") {
+    return `**Prerequisites:** ${resolvedArgs.join("|").trim()}`;
+  }
+  if (lowerName === "chakra bind") {
+    const slot = resolvedArgs[0]?.trim() ?? "";
+    const extra = resolvedArgs.slice(1).join(" ").trim();
+    return extra
+      ? `**Chakra Bind (${slot}):** ${extra}`
+      : `**Chakra Bind (${slot}):**`;
+  }
+  if (lowerName === "aon") {
+    const display = resolvedArgs[2]?.trim();
+    const name = resolvedArgs[1]?.trim();
+    const cat = resolvedArgs[0]?.trim();
+    return display || name || cat || "";
+  }
+  if (lowerName === "see") {
+    return `*See also: ${resolvedArgs.filter(Boolean).join(", ").trim()}*`;
+  }
+  if (lowerName === "main") {
+    return `*Main article: ${resolvedArgs.filter(Boolean).join(", ").trim()}*`;
+  }
+  if (LIST_TEMPLATE_NAMES.has(lowerName))
+    return formatListTemplate(resolvedArgs);
+  if (FIRST_ARG_TEMPLATE_NAMES.has(lowerName)) {
+    return pickNamedDisplay(resolvedArgs, 0);
+  }
+  if (LAST_DISPLAY_TEMPLATE_NAMES.has(lowerName)) {
+    return pickNamedDisplay(resolvedArgs, 1);
+  }
+  return null;
+}
+
+function handleSingleTemplate(inner, ctx, options = {}) {
+  const trimmed = inner.trim();
+  if (!trimmed) return "";
+  if (SAFE_DISPLAY_TEMPLATE_RE.test(trimmed)) return "";
+  const parts = splitTopLevelPipes(trimmed);
+  const rawName = parts[0].trim();
+  const lowerName = rawName.toLowerCase();
+  const args = parts.slice(1);
+
+  const infoboxMatch = rawName.match(INFOBOX_NAME_RE);
+  if (infoboxMatch) {
+    const parsed = parseInfoboxTemplate(infoboxMatch[1], args, ctx);
+    if (!ctx.infobox) ctx.infobox = parsed;
+    return "";
+  }
+
+  const handled = resolveSimpleTemplate(lowerName, args, ctx);
+  if (handled !== null) return handled;
+
+  if (options.inInfobox) {
+    const resolvedArgs = args.map((arg) =>
+      transformTemplates(arg, ctx, options),
+    );
+    return resolvedArgs[resolvedArgs.length - 1]?.trim() || rawName;
+  }
+
+  const snippet = trimmed.length > 60 ? `${trimmed.slice(0, 60)}...` : trimmed;
+  ctx.warnings.push(`Unparsed template: {{${snippet}}}`);
+  return "";
+}
+
+function transformTemplates(wikitext, ctx, options = {}) {
+  let out = "";
+  let cursor = 0;
+  while (cursor < wikitext.length) {
+    const open = wikitext.indexOf("{{", cursor);
+    if (open === -1) {
+      out += wikitext.slice(cursor);
+      break;
+    }
+    if (wikitext[open + 2] === "{") {
+      out += wikitext.slice(cursor, open + 3);
+      cursor = open + 3;
+      continue;
+    }
+    const close = findTemplateClose(wikitext, open);
+    if (close === -1) {
+      out += wikitext.slice(cursor);
+      break;
+    }
+    out += wikitext.slice(cursor, open);
+    const inner = wikitext.slice(open + 2, close - 2);
+    out += handleSingleTemplate(inner, ctx, options);
+    cursor = close;
+  }
+  return out;
+}
+
+function stripReferenceTags(wikitext) {
+  return wikitext
+    .replace(/<references\b[^>]*>[\s\S]*?<\/references>/gi, "")
+    .replace(/<references\b[^>]*\/>/gi, "")
+    .replace(/<section\b[^>]*\/>/gi, "")
+    .replace(/<\/?(?:poem|nowiki)\b[^>]*>/gi, "");
+}
+
+function extractTemplates(wikitext, warnings, pageTitle = "") {
+  const ctx = { warnings, pageTitle, infobox: null };
+  const text = transformTemplates(stripReferenceTags(wikitext), ctx);
+  return { text, infobox: ctx.infobox };
 }
 
 function convertInlineFormatting(line, baseUrl) {
@@ -229,7 +513,8 @@ export function normalizeMediaWikiSnapshot(snapshot) {
   text = text.replace(SAFE_MAGIC_WORDS_RE, "");
   const catResult = extractCategories(text, snapshot?.categories ?? []);
   text = catResult.text;
-  text = extractTemplates(text, warnings);
+  const tplResult = extractTemplates(text, warnings, snapshot?.title ?? "");
+  text = tplResult.text;
   text = convertTables(text, baseUrl, warnings);
 
   const markdown = text
@@ -237,7 +522,10 @@ export function normalizeMediaWikiSnapshot(snapshot) {
     .map((line) => convertBlockLine(line, baseUrl))
     .join("\n");
 
-  const detectedSourceBooks = extractSourceBooksFromText(markdown);
+  const detectedSourceBooks = [
+    ...extractSourceBooksFromInfobox(tplResult.infobox),
+    ...extractSourceBooksFromText(markdown),
+  ];
   const rawOglText = extractOglBlock(markdown);
 
   return createNormalizedDoc({
@@ -250,6 +538,7 @@ export function normalizeMediaWikiSnapshot(snapshot) {
     categories: catResult.categories,
     markdown,
     detectedSourceBooks,
+    infobox: tplResult.infobox,
     rawOglText,
     warnings,
   });
