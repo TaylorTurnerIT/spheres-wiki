@@ -1,9 +1,9 @@
 ---
-id: "disruption-set"
-name: "Disruption Set"
-tier: "basic"
-tags: ["gizmo"]
-summary: "Craft touch-attack status or countergizmo disruptors, harness/weapon add-ons, infrasonic transmitters, and remote-disabling detectors."
+id: disruption-set
+name: Disruption Set
+tier: basic
+tags:
+  - gizmo
 ---
 
 *You learn to craft gizmos which disrupt and interfere with their targets.*
@@ -13,9 +13,9 @@ summary: "Craft touch-attack status or countergizmo disruptors, harness/weapon a
 You may craft a disruptor with one of the following disruptor effects:
 
 - **Convulsing**: The target falls prone (Fortitude negates).
-  - **Battery Use**: You may deplete 1 battery as part of using this gizmo to instead cause the target to be staggered for 1 round (Fortitude negates).
+ - **Battery Use**: You may deplete 1 battery as part of using this gizmo to instead cause the target to be staggered for 1 round (Fortitude negates).
 - **Countergizmo (requires 5 Ranks in Associated Skill)**: This disruptor must be used with its battery use ability:
-  - **Battery Use**: You may deplete 1 battery to use a countergizmo disruptor against other gizmos and gizmo effects. A countergizmo disruptor attempts to deactivate another gizmo or gizmo effect with a gizmo penetration check; a gizmo deactivated this way cannot be activated for 1d4 rounds and its effects end as though any duration expired.
+ - **Battery Use**: You may deplete 1 battery to use a countergizmo disruptor against other gizmos and gizmo effects. A countergizmo disruptor attempts to deactivate another gizmo or gizmo effect with a gizmo penetration check; a gizmo deactivated this way cannot be activated for 1d4 rounds and its effects end as though any duration expired.
 
 The countergizmo disruptor can target a gizmo, creature, object, or ongoing non-physical effect (such as a wall of energy or similar). If targeting a creature, the user must make a successful attack roll before attempting the gizmo penetration check and designate one gizmo in that creature's possession; if no gizmo is selected, the gizmo penetration check is attempted against a random gizmo or gizmo effect in the target's possession.
 
@@ -24,11 +24,11 @@ If targeting a non-physical effect, the disruptor only needs to be within range 
 The user may ready an action to use a countergizmo disruptor in response to another creature activating or using a gizmo ability to attempt to deactivate that gizmo and prevent that gizmo's effects (similar to counterspelling).
 
 - **Distracting**: The target is treated as taking 1d4 damage per gizmo level as continuous damage for the purposes of concentration checks for 1 round.
-  - **Battery Use**: You may deplete 1 battery as part of using this gizmo to cause this effect to continue for 1 round per 2 gizmo levels (Fortitude partial). On a successful save, the target is still treated as taking continuous damage for 1 round.
+ - **Battery Use**: You may deplete 1 battery as part of using this gizmo to cause this effect to continue for 1 round per 2 gizmo levels (Fortitude partial). On a successful save, the target is still treated as taking continuous damage for 1 round.
 - **Fear-Inducing**: The target is shaken for 1 round per 2 gizmo levels (Will negates).
-  - **Battery Use**: You may deplete 1 battery as part of using this gizmo to instead cause the target to be frightened (Will partial). On a successful save, the target is still shaken for 1 round.
+ - **Battery Use**: You may deplete 1 battery as part of using this gizmo to instead cause the target to be frightened (Will partial). On a successful save, the target is still shaken for 1 round.
 - **Sickening**: The target is sickened for 1 round per 2 gizmo levels (Fortitude negates).
-  - **Battery Use**: You may deplete 1 battery as part of using this gizmo to instead cause the target to be nauseated (Fortitude partial). On a successful save, the target is still sickened for 1 round.
+ - **Battery Use**: You may deplete 1 battery as part of using this gizmo to instead cause the target to be nauseated (Fortitude partial). On a successful save, the target is still sickened for 1 round.
 
 **Augmentation: Disruptor Harness (gizmo)**: A disruptor harness is crafted the same as a disruptor gizmo (selecting an option as normal). Whenever the user is hit by a melee attack, as an immediate action the user may activate the disruptor harness to target the attacking creature (making a melee or ranged touch attack roll as normal). Using the disruptor harness this way deactivates it for 1d4 rounds, after which it reactivates.
 

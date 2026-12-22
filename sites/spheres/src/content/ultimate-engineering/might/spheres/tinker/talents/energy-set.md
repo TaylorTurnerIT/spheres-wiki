@@ -1,9 +1,10 @@
 ---
-id: "energy-set"
-name: "Energy Set"
-tier: "basic"
-tags: ["gizmo", "utility"]
-summary: "Craft long-distance energy cables, wearable battery power packs, and battery-producing or recharging power plant projects."
+id: energy-set
+name: Energy Set
+tier: basic
+tags:
+  - gizmo
+  - utility
 ---
 
 *You learn to craft gizmos that can generate power and assist with energy management and distribution.*
@@ -28,10 +29,10 @@ A power plant crafts batteries at a set rate, has a maximum number of batteries 
 
 Alternatively, a power plant may be activated to recharge depleted batteries. The user may place a number of batteries equal to 5 times the power plant's speed, recharging the batteries in 1 minute (as opposed to the 15 normally required to craft or maintain batteries). Recharging batteries counts against the power plant's craft limit for that day.
 
-##### Table: Power Plants
+## Table: Power Plants
 
 | Size | Speed | Limit | Maximum | Weight | Ranks | Cost |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Small | 2 | 10 + 1 / 5 levels | 2 | 50 lbs. | 1 | 100 gp |
 | Medium | 4 | 15 + 1 / 5 levels | 4 | 250 lbs. | 3 | 200 gp |
 | Large | 6 | 25 + 2 / 5 levels | 8 | 1,250 lbs. | 5 | 400 gp |

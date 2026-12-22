@@ -1,9 +1,10 @@
 ---
-id: "teleportation-set"
-name: "Teleportation Set"
-tier: "advanced"
-tags: ["gizmo", "transmission"]
-summary: "Craft teleporters, swift self-shifters, teleport-blocking sensors, and teleporter mechanoids."
+id: teleportation-set
+name: Teleportation Set
+tier: advanced
+tags:
+  - gizmo
+  - transmission
 ---
 
 *You learn to craft all kinds of gizmos which transport physical matter, rather than just signals.*
@@ -31,7 +32,7 @@ Teleportation effects created by this talent are supernatural effects.
 **Transmission**: You learn to craft the following *detector*:
 
 - **Teleportation Sensor (gizmo) (requires 10 ranks in Associated Skill)**: This *detector* senses for teleportation effects, as well as effects that create or interact with extradimensional passages or spaces, such as a *phase door* spell or Warp sphere wormhole talent, *astral projection*, *blink*, *ethereal jaunt*, *etherealness*, *gate*, *shadow walk*, and similar effects, and effects with the summoning descriptor or calling subschool (i.e. *summon monster* and *call planar ally*).
-  - **Battery Use**: The user may deplete 1 battery as part of activating and using a teleportation sensor. While the *detector* is active, the teleportation sensor attempts to block any effect it senses. Any attempt to teleport or cross planes made within the *detector's* signal range fails unless the teleportation source's effect succeeds at a gizmo penetration check against this gizmo (or a magic skill check, as appropriate); does not prevent summoned creatures from disappearing at the end of their effect's duration, or otherwise ongoing effects, but blocks the creation of new effects.
+ - **Battery Use**: The user may deplete 1 battery as part of activating and using a teleportation sensor. While the *detector* is active, the teleportation sensor attempts to block any effect it senses. Any attempt to teleport or cross planes made within the *detector's* signal range fails unless the teleportation source's effect succeeds at a gizmo penetration check against this gizmo (or a magic skill check, as appropriate); does not prevent summoned creatures from disappearing at the end of their effect's duration, or otherwise ongoing effects, but blocks the creation of new effects.
 - **Advanced Gizmo (requires 15 ranks in Associated Skill)**: An advanced teleportation sensor is called a teleportation lock. A teleportation lock's signal range is 1 step lower (minimum close range); while the teleportation lock's battery use ability is active, any sensed teleportation or similar effect instantly fails (instead of being allowed a gizmo penetration check).
 
 **Transportation**: You learn to craft *mechanoids* with the following upgrades:
@@ -40,10 +41,10 @@ Teleportation effects created by this talent are supernatural effects.
 
 If a teleportation effect would target both a passenger and a *mechanoid* separately, the passenger is treated as an independent creature first (being affected normally by the teleportation effect, attempting saving throws, etc.) before being considered a passenger of the *mechanoid*.
 
-##### Table: Distant Teleport
+## Table: Distant Teleport
 
 | Distance | On Target | Off Target | Delayed | Mishap |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 mile | 01 - 97 | 98 - 99 | 100 | — |
 | 10 miles | 01 - 94 | 95 - 97 | 98 - 99 | 100 |
 | 100 miles | 01 - 88 | 89 - 94 | 95 - 98 | 99 - 100 |

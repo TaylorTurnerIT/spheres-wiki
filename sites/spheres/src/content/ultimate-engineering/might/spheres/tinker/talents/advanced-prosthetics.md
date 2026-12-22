@@ -1,9 +1,10 @@
 ---
-id: "advanced-prosthetics"
-name: "Advanced Prosthetics"
-tier: "advanced"
-tags: ["augmentation", "gizmo"]
-summary: "Grant prosthetics +1 secondary function, full natural-limb functionality, natural weapons, and once/round free-action storage retrieval."
+id: advanced-prosthetics
+name: Advanced Prosthetics
+tier: advanced
+tags:
+  - augmentation
+  - gizmo
 ---
 
 *You learn how to craft the most advanced categories of prosthetics.*
@@ -12,7 +13,7 @@ summary: "Grant prosthetics +1 secondary function, full natural-limb functionali
 
 **Augmentation: Additional Function**: Your *prosthetics* can be crafted with 1 additional secondary function (in addition to other sources of additional secondary functions, such as from the Multifunctional Gizmos talent).
 
-**Augmentation: Natural Prosthetics (requires Prosthetics Mastery)**: *Prosthetics* you craft are treated as natural prosthetics (see **4.1: Mastering Gizmos, Natural Prosthetics**). A supplemental *prosthetic* is fully usable as a normal body part, limb, or organ of that kind (and no longer has the restrictions or downsides of a supplemental *prosthetic*, such as a supplemental arm being unable to wield weapons and make attacks).
+**Augmentation: Natural Prosthetics (requires Prosthetics Mastery)**: *Prosthetics* you craft are treated as natural prosthetics (see **[4.1: Mastering Gizmos, Natural Prosthetics](@might:article:mastering-gizmos)**). A supplemental *prosthetic* is fully usable as a normal body part, limb, or organ of that kind (and no longer has the restrictions or downsides of a supplemental *prosthetic*, such as a supplemental arm being unable to wield weapons and make attacks).
 
 Subject to GM discretion, natural *prosthetics* may allow the user additional basic functionality the *prosthetic* could not normally do (such as a wing *prosthetic* now offering natural flight to its user).
 
@@ -27,7 +28,7 @@ In addition, you may grant any *prosthetic* that has or grants a natural attack 
 **Table: Prosthetic Natural Weapons**
 
 | Natural Attack | Prosthetic | Base Damage (Medium) | Attack Type |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Bite / gore | Head | 1d8 | Primary |
 | Claw / pincer / slam | Arm | 1d6 | Primary |
 | Hoof / talon | Leg | 1d4 | Primary |

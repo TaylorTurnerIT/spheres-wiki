@@ -1,9 +1,10 @@
 ---
-id: "advanced-ranged-set"
-name: "Advanced Ranged Set"
-tier: "advanced"
-tags: ["gizmo", "modification"]
-summary: "Upgrade Ranged Set mods to tag targets with trackers, boost firearm damage via misfire, extend range, reload faster, and add precision damage."
+id: advanced-ranged-set
+name: Advanced Ranged Set
+tier: advanced
+tags:
+  - gizmo
+  - modification
 ---
 
 **Prerequisites**: Tinker sphere ((modification) package, Ranged Set).

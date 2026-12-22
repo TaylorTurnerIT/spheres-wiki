@@ -1,9 +1,10 @@
 ---
-id: "ranged-set"
-name: "Ranged Set"
-tier: "basic"
-tags: ["gizmo", "modification"]
-summary: "Craft ranged weapon modifications that ignore cover, reduce misfire, extend range, speed reloading, and counter range/weather penalties."
+id: ranged-set
+name: Ranged Set
+tier: basic
+tags:
+  - gizmo
+  - modification
 ---
 
 *You learn to craft modifications that improve ranged combat performance, from increasing distance, to reducing misfire rates, to allowing the user to better target creatures behind cover.*

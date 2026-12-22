@@ -1,9 +1,10 @@
 ---
-id: "advanced-transportation"
-name: "Advanced Transportation"
-tier: "advanced"
-tags: ["gizmo", "transportation"]
-summary: "Add +1 mechanoid upgrade, free lightweight upgrade, faster transforming parts, construct templates, and up to +4/-4 size categories."
+id: advanced-transportation
+name: Advanced Transportation
+tier: advanced
+tags:
+  - gizmo
+  - transportation
 ---
 
 *Your skill at crafting mechanoids is unrivaled - larger, stronger, more diverse.*
@@ -15,9 +16,9 @@ summary: "Add +1 mechanoid upgrade, free lightweight upgrade, faster transformin
 
 **Transportation: Transforming Parts, Improved (requires Multifunctional Gizmos)**: Your transforming parts upgrade may be used as a full-round action to switch between selected upgrades (rather than a 1 minute process). The transforming parts upgrade battery use ability may be used as a free action during the *mechanoid's* turn or as an immediate action. If the *mechanoid* possesses multiple transforming parts upgrades, the *mechanoid* can use any number of them as part of the same full-round action (or depleting a single battery to use the battery use ability for any number of transforming parts).
 
-**Transportation: Mechanoid Templates**: Whenever you craft a *mechanoid*, you may choose to grant the *mechanoid* 1 construct template as found in **Section 4.5: Bestiary, Construct Templates**. Unless otherwise stated, a *mechanoid* may only have a single template this way.
+**Transportation: Mechanoid Templates**: Whenever you craft a *mechanoid*, you may choose to grant the *mechanoid* 1 construct template as found in **[Section 4.5: Bestiary, Construct Templates](@might:article:tinker-bestiary)**. Unless otherwise stated, a *mechanoid* may only have a single template this way.
 
-**Note - Tinker Traditions**: If using Tinker traditions (**Section 4.4: Gamemaster's Toolkit, Tinker Traditions**), certain *mechanoid* templates may be inappropriate for a certain tradition (subject to GM discretion); for example, applying undead construct with a Tinker tradition with the Living Gizmos drawback and Adapted Biology boon.
+**Note - Tinker Traditions**: If using Tinker traditions (**[Section 4.4: Gamemaster's Toolkit, Tinker Traditions](@might:article:tinker-traditions)**), certain *mechanoid* templates may be inappropriate for a certain tradition (subject to GM discretion); for example, applying undead construct with a Tinker tradition with the Living Gizmos drawback and Adapted Biology boon.
 
 **Transportation**: You learn to craft *mechanoids* with the following upgrades:
 

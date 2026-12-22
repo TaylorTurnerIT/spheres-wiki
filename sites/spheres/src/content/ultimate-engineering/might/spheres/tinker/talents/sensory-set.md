@@ -1,9 +1,10 @@
 ---
-id: "sensory-set"
-name: "Sensory Set"
-tier: "basic"
-tags: ["gizmo", "utility"]
-summary: "Craft cameras, microphones, playback projectors, sensory prosthetics, sense amplifiers, voice controls, and audio communicators."
+id: sensory-set
+name: Sensory Set
+tier: basic
+tags:
+  - gizmo
+  - utility
 ---
 
 *You learn to craft gizmos which can record and play back information, as well as augment and enhance a creature's senses.*

@@ -1,9 +1,9 @@
 ---
-id: "natural-ally"
-name: "Natural Ally"
+id: natural-ally
+name: Natural Ally
 tier: advanced
-tags: ["spirit"]
-summary: "Spend 3 SP as a standard action (1/day) to call a specific fey, magical beast, plant, or vermin up to CR 1/2 CL for 1 hour/CL."
+tags:
+  - spirit
 ---
 
 **Prerequisites:** Nature sphere (Friend To Wildlife (spirit)), caster level 1st.

@@ -1,10 +1,11 @@
 ---
-id: "hemothermia"
+id: hemothermia
 name: Hemothermia
 sphere: nature
 dualSphere: blood
 tier: feat
-summary: "Gain blood arts that superheat or freeze a target's blood, with added effects from the fire or water packages."
+tags:
+  - dual-sphere
 ---
 
 **Prerequisites:** Blood sphere (any (blood art)), Nature sphere.

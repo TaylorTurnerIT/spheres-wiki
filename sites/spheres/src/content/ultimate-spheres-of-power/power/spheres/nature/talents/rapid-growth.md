@@ -1,12 +1,13 @@
 ---
-id: "rapid-growth"
-name: "Rapid Growth"
+id: rapid-growth
+name: Rapid Growth
 tier: advanced
-tags: ["plant", "geomancing"]
-summary: "Spend 3 SP to affect up to a 1/2-mile radius, converting terrain to forest/jungle, upgrading existing forest trees/undergrowth, or doubling farmland crop yield."
+tags:
+  - geomancing
+  - plant
 ---
 
-**Prerequisites:** Nature sphere (plant) package, Create Nature (geomancing), caster level 15th.
+**Prerequisites:** Nature sphere ((plant) package, Create Nature (geomancing)), caster level 15th.
 
 You may spend 3 spell points to create a massive growth of plantlife. This affects up to a 1/2 mile radius area in one of the following ways:
 

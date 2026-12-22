@@ -1,9 +1,9 @@
 ---
-id: "excavation-set"
-name: "Excavation Set"
-tier: "basic"
-tags: ["gizmo"]
-summary: "Craft excavators, pipes, gas/liquid pumps, burrower augmentations, DR-bypassing drills, density sensors, and digging mechanoids."
+id: excavation-set
+name: Excavation Set
+tier: basic
+tags:
+  - gizmo
 ---
 
 *You learn methods of excavation, including rock and dirt as well as liquids and gas, as well as developing more advanced means of excavation and coordinating civil engineering.*
@@ -52,7 +52,7 @@ If the user's attack which triggered this movement reduced the target creature t
 
 **Transmission**: You learn how to craft the following *detector*:
 
-- **Density Sensor (gizmo)**: This *detector* senses the density and weight of creatures and objects. Determine the signature strength of an object's density using **Table: Density Signature Strength** (see **Mastering Gizmos, Detector Reference Tables**). This *detector's* signal penetration is an additional 1 times stronger per gizmo level compared to a normal *detector's* signal (beginning at 2 times signal penetration at gizmo level 1, plus 1 times per gizmo level; 3x at gizmo level 2, 4x at gizmo level 3, etc.).
+- **Density Sensor (gizmo)**: This *detector* senses the density and weight of creatures and objects. Determine the signature strength of an object's density using **Table: Density Signature Strength** (see **[Mastering Gizmos, Detector Reference Tables](@might:article:mastering-gizmos)**). This *detector's* signal penetration is an additional 1 times stronger per gizmo level compared to a normal *detector's* signal (beginning at 2 times signal penetration at gizmo level 1, plus 1 times per gizmo level; 3x at gizmo level 2, 4x at gizmo level 3, etc.).
 
 **Note**: The default signal penetration strength is 3 feet of wood or dirt, 1 foot of stone, 1 inch of metal, or a thin sheet of lead or similar signal-shielding material.
 

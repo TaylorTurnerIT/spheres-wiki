@@ -1,9 +1,9 @@
 ---
-id: "medical-set"
-name: "Medical Set"
-tier: "basic"
-tags: ["gizmo"]
-summary: "Craft body bags, chemalyzers, health monitors, rapid injectors, and prosthetic organs, and use associated skill checks to implant gizmos."
+id: medical-set
+name: Medical Set
+tier: basic
+tags:
+  - gizmo
 ---
 
 *You learn to craft varied devices that assist in medical applications.*
@@ -27,7 +27,7 @@ In addition, the user may spend a swift action to determine if a substance in co
 
 Creatures gain a +2 insight bonus on skill checks to identify an ongoing affliction affecting the user. This bonus increases by +1 for every 4 gizmo levels.
 
-**Implant Expertise**: You may use your bonus in the associated skill in place of your Heal skill bonus whenever you would attempt a check to implant an object, including gizmos (see **Section 1.2: Skill Rules, Heal** for more). This includes a check to remove a body part or organ, provided you subsequently attempt the check to replace that body part or organ with a *prosthetic*.
+**Implant Expertise**: You may use your bonus in the associated skill in place of your Heal skill bonus whenever you would attempt a check to implant an object, including gizmos (see **[Section 1.2: Skill Rules, Heal](@guile:article:skill-rules)** for more). This includes a check to remove a body part or organ, provided you subsequently attempt the check to replace that body part or organ with a *prosthetic*.
 
 If you could already attempt an associated skill check in place of a Heal check when implanting organs (such as with the Tinker Savvy talent), you receive a competence bonus on your associated skill checks made to implant objects equal to 1/2 your Hit Dice.
 
@@ -35,7 +35,7 @@ If you could already attempt an associated skill check in place of a Heal check 
 
 - **Battery Use**: The user can deplete 1 battery to inject one stored consumable as a swift action.
 
-**Augmentation: Prosthetic Organ (gizmo, minor)**: You can craft *prosthetic* organs (excluding the brain) that either replace or support a creature's internal organs (such as a mechanical shell to protect a heart, or completely replacing a creature's nonfunctional lungs). *Prosthetic* organs are always implanted (see **Section 1.2: Skill Rules, Heal** for more). A *prosthetic* organ suppresses any ability damage, ability drain, or negative effect caused by an impaired or missing organ. A *prosthetic* organ cannot have a secondary function (unless otherwise stated).
+**Augmentation: Prosthetic Organ (gizmo, minor)**: You can craft *prosthetic* organs (excluding the brain) that either replace or support a creature's internal organs (such as a mechanical shell to protect a heart, or completely replacing a creature's nonfunctional lungs). *Prosthetic* organs are always implanted (see **[Section 1.2: Skill Rules, Heal](@guile:article:skill-rules)** for more). A *prosthetic* organ suppresses any ability damage, ability drain, or negative effect caused by an impaired or missing organ. A *prosthetic* organ cannot have a secondary function (unless otherwise stated).
 
 **Augmentation**: You learn to craft *prosthetic* with the following secondary functions:
 

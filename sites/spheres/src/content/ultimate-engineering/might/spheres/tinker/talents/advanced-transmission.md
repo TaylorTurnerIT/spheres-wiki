@@ -1,16 +1,17 @@
 ---
-id: "advanced-transmission"
-name: "Advanced Transmission"
-tier: "advanced"
-tags: ["gizmo", "transmission"]
-summary: "Craft wearable constant sensors, cloud-share routines, extend signals plane-wide, and build danger, trap/illusion, blindsense, tremorsense, and X-ray detectors."
+id: advanced-transmission
+name: Advanced Transmission
+tier: advanced
+tags:
+  - gizmo
+  - transmission
 ---
 
 **Prerequisites**: Tinker sphere ((transmission) package).
 
 **Augmentation & Transmission: Wearable Sensors (gizmo)**: You may craft any *detector* you could make as a wearable sensor; a wearable sensor is an advanced gizmo.
 
-- **Advanced Gizmo**: A wearable sensor remains active and does not require the user to spend actions to keep the sensor active (effectively providing the user with a constant sense); a wearable sensor's signal range is close range (regardless of your *detector's* normal signal range). The user may still adjust the *detector's* parameters as normal.
+- **Advanced Gizmo**: A wearable sensor remains active and does not require the user to spend actions to keep the sensor active (effectively providing the user with a constant sense; a wearable sensor's signal range is close range (regardless of your *detector's* normal signal range). The user may still adjust the *detector's* parameters as normal.
 
 **Computation & Transmission: Data Uplink (accommodation) (requires 5 ranks in associated skill)**: If this accommodation is granted to a gizmo that could gather information or display information, the gizmo may automatically broadcast this information to other gizmos within signal range. For example, a *detector* could constantly broadcast its current sensed targets (or lack thereof), a camera sensory gizmo could share video, a health monitor could broadcast the user's current vitals, and so on.
 
@@ -40,7 +41,7 @@ Gizmos you craft that can be controlled or activated from a distance can now be 
 
 - **Danger Sensor (gizmo)**: This *detector* searches for sources of impending danger. The user gains a +4 circumstance bonus on Perception checks to avoid being surprised and a +2 circumstance bonus to initiative; these bonuses increase by +2 and +1 per 5 gizmo levels respectively.
 - **Echolocation Sensor (gizmo) (requires 5 ranks in associated skill)**: This *detector* grants its user blindsense, with a range equal to its signal range.
-  - **Advanced Gizmo**: The user may deplete 1 battery as part of activating this *detector* to instead gain blindsight.
+ - **Advanced Gizmo**: The user may deplete 1 battery as part of activating this *detector* to instead gain blindsight.
 - **Hidden Places Sensor (gizmo)**: This *detector* searches for illusions and hidden senses. This *detector* functions as a Pressure Jack pressure sensor, but for traps, secret doors, compartments, caches, or other hidden objects (subject to GM discretion) as well as illusions (the Perception check DC to notice an illusion using this *detector* is equal to its saving throw). A successful Perception checks allow the user to pinpoint a detected target, or reveal that an illusion is present, but does not allow the user to immediately understand how to access the hidden object or disbelieve the illusion (such as knowing there's a hidden passage, but possibly not where a lever is to interact with it).
 - **Tremor Sensor (gizmo) (requires Pressure Jack)**: This *detector* grants its user tremorsense, with a range equal to its signal range. Tremorsense provided by this *detector* can pass through dense materials, but can only detect targets in contact with the same "ground" as the user.
 - **X-Ray Sensor (gizmo) (requires 10 ranks in associated skill)**: This *detector* allows its user to see through solid matter within signal range, as though being viewed with the user's normal senses. The user's vision is limited by dense materials which would stop the *detector's* signals, as normal.

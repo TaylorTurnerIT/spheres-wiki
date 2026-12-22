@@ -1,9 +1,8 @@
 ---
-id: "mass-interface"
-name: "Mass Interface"
-tier: "basic"
+id: mass-interface
+name: Mass Interface
+tier: basic
 tags: []
-summary: "Activate gizmos within reach as a full-round action, plus package perks for faster AI commands, remote transmitter use, or multi-mechanoid piloting."
 ---
 
 As a full-round action, you may activate any number of gizmos within your natural reach so long as each gizmo activated this way has an activation time of a standard action or less (unless otherwise stated, a gizmo may be activated as a move action).
@@ -18,4 +17,4 @@ In addition, you may expend martial focus to issue a command to an AI (or multip
 
 **Note**: Using remote control to activate an unattended gizmo requires that gizmos be unattended with "intention". For example, if placing an Emergency Set flashlight down, the creature would need to orient the flashlight like a normal object, and activating it remotely would have the light go in that direction.
 
-**Transportation: Mass Deployment**: You may pilot any number of activated *mechanoids* within your natural reach as a full-round action. If you do, choose one of the piloted *mechanoids* to receive a full action; each other *mechanoid* receives a partial action (see **Mastering Gizmos, Piloting Mechanoids**).
+**Transportation: Mass Deployment**: You may pilot any number of activated *mechanoids* within your natural reach as a full-round action. If you do, choose one of the piloted *mechanoids* to receive a full action; each other *mechanoid* receives a partial action (see **[Mastering Gizmos, Piloting Mechanoids](@might:article:mastering-gizmos)**).

@@ -1,9 +1,9 @@
 ---
-id: "magic-set"
-name: "Magic Set"
-tier: "advanced"
-tags: ["gizmo"]
-summary: "Dispel magic with countergizmos, let AIs take magic feats, add spell resistance to resistance fields, and craft magic-aura sensors."
+id: magic-set
+name: Magic Set
+tier: advanced
+tags:
+  - gizmo
 ---
 
 **Prerequisites**: Spellcraft 1 rank, Tinker sphere.

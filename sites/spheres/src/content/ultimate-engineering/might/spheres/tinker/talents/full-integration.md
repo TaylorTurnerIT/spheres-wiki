@@ -1,9 +1,10 @@
 ---
-id: "full-integration"
-name: "Full Integration"
-tier: "advanced"
-tags: ["gizmo", "transportation"]
-summary: "Fuse pilot and mechanoid into one untargetable creature using mechanoid physicals/HP first and pilot mental stats/BAB; pilot multiple via harness."
+id: full-integration
+name: Full Integration
+tier: advanced
+tags:
+  - gizmo
+  - transportation
 ---
 
 **Prerequisites**: Associated skill 5 ranks, Tinker sphere ((transportation) package, Transportation Mastery).

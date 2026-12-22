@@ -1,9 +1,9 @@
 ---
-id: "automation-set"
-name: "Automation Set"
-tier: "advanced"
-tags: ["gizmo"]
-summary: "Craft automated ranged turrets, task-performing automators, swift-action quick switches for other gizmos, and contingency-like automated responses."
+id: automation-set
+name: Automation Set
+tier: advanced
+tags:
+  - gizmo
 ---
 
 *You learn to make a variety of gizmos for automating various tasks.*
@@ -21,10 +21,10 @@ A calibrated turret is piloted as a standard action, and may make a single stand
 
 **Special - Mass Interface**: Multiple turrets may be piloted as a full-round action, but only a single turret may benefit from the pilot's abilities, feats, and talents. Additional turrets piloted past the first may only make a single standard action attack (which cannot be a special attack action or other standard action ability).
 
-##### Table: Turrets
+## Table: Turrets
 
 | Size | Damage | Crit | Range | Type<sup>1</sup> | Ranks<sup>2</sup> | Cost |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Tiny | 1d4 | x2 | 50 ft. | B, P, or S | 1 | 5 gp / gizmo level |
 | Small | 1d6 | x2 | 60 ft. | B, P, or S | 3 | 10 gp / gizmo level |
 | Medium | 1d8 | x2 | 70 ft. | B, P, or S | 5 | 15 gp / gizmo level |

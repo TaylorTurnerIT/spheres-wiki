@@ -1,9 +1,9 @@
 ---
-id: "technological-weapons"
-name: "Technological Weapons"
-tier: "basic"
-tags: ["gizmo"]
-summary: "Craft customizable energy or physical blasters, collateral-exclusion routines, weapon blaster add-ons, and mechanoid/prosthetic blasters."
+id: technological-weapons
+name: Technological Weapons
+tier: basic
+tags:
+  - gizmo
 ---
 
 *You learn to craft unique technological weapons.*
@@ -23,13 +23,13 @@ summary: "Craft customizable energy or physical blasters, collateral-exclusion r
 The following blaster shapes may be selected:
 
 - **Beam:** (damage) 1d6, +1d6 per 3 gizmo levels; (range) medium; (area/target) ranged touch attack; (special) the beam is a ray and benefits from abilities and effects that modify ray attacks (such as Weapon Focus (ray)).
-  - **Battery Use:** You may deplete 1 battery as part of using the beamblaster shape, applying the following changes: (damage) increase the damage dealt to 2d6 + 2d6 per 3 gizmo levels.
+ - **Battery Use:** You may deplete 1 battery as part of using the beamblaster shape, applying the following changes: (damage) increase the damage dealt to 2d6 + 2d6 per 3 gizmo levels.
 - **Explosive:** (damage) 1d6, +1d6 per 3 gizmo levels (Reflex half); (range) medium; (area/target) a single 5-foot square.
-  - **Battery Use:** You may deplete 1 battery as part of using the explosive blaster shape, applying the following changes: (damage) increase the damage dealt to 2d6 + 2d6 per 3 gizmo levels (Reflex half); (area/target) 10-foot radius, +5 feet per 5 gizmo levels.
+ - **Battery Use:** You may deplete 1 battery as part of using the explosive blaster shape, applying the following changes: (damage) increase the damage dealt to 2d6 + 2d6 per 3 gizmo levels (Reflex half); (area/target) 10-foot radius, +5 feet per 5 gizmo levels.
 - **Shaped Charge:** (damage) 1d6, +1d6 per 3 gizmo levels (Reflex half); (range) originating from gizmo; (area/target) a 5-foot burst, 10-foot cone, or 20-foot line originating from the blaster (chosen when crafted, oriented when activated); (special) as part of using this blaster, the blaster may be thrown as though throwing a splash weapon (with a range increment of 10 feet, maximum 5 increments).
-  - **Battery Use:** You may deplete 1 battery as part of using the shaped charge blaster shape, applying the following changes: (damage) increase the damage dealt to 2d6 + 2d6 per 3 gizmo levels (Reflex half); (area/target) 10-foot burst + 5 feet per 5 gizmo levels, close-range cone, or medium-range line originating from the blaster.
+ - **Battery Use:** You may deplete 1 battery as part of using the shaped charge blaster shape, applying the following changes: (damage) increase the damage dealt to 2d6 + 2d6 per 3 gizmo levels (Reflex half); (area/target) 10-foot burst + 5 feet per 5 gizmo levels, close-range cone, or medium-range line originating from the blaster.
 - **Volley:** (damage) 1d4, +1 per 4 gizmo levels (Reflex negates); (range) close; (area/target) target creature (or creatures); (special) this blaster shape seeks its target, ignoring cover or concealment less than total cover or total concealment.
-  - **Battery Use:** You may deplete 1 battery as part of using the volley blaster shape, applying the following changes: Fire 1 additional volley per 2 gizmo levels; if multiple would target the same creature, total the damage dealt and the creature attempts a single saving throw against the damage.
+ - **Battery Use:** You may deplete 1 battery as part of using the volley blaster shape, applying the following changes: Fire 1 additional volley per 2 gizmo levels; if multiple would target the same creature, total the damage dealt and the creature attempts a single saving throw against the damage.
 
 **Special - Disruption Set**: If you possess the Disruption Set talent, in addition to selecting a blaster damage type and blaster shape, you may also select one disruptor effect. When using the blaster, the user may choose to also add the disruptor's effects. Creatures which fail their saving throw against your blaster (or are damaged, if no saving throw is allowed) must also attempt a saving throw against the chosen disruptor effect (as though struck by the disruptor). You must deplete batteries for the blaster and disruptor effects separately.
 

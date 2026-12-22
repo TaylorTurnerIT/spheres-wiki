@@ -1,9 +1,9 @@
 ---
-id: "arsenal-set"
-name: "Arsenal Set"
-tier: "basic"
-tags: ["gizmo"]
-summary: "Craft masterwork weapon/armor/shield gizmos, targeting routines, elemental infusers, tracking devices, and mechanoid arsenal upgrades."
+id: arsenal-set
+name: Arsenal Set
+tier: basic
+tags:
+  - gizmo
 ---
 
 *You learn to craft combat-ready equipment quickly and easily.*
@@ -31,16 +31,16 @@ Once per round, the user may designate a new target as a free action. Doing so r
 **Modification: Elemental Infuser**: You may craft a versatile weapon gizmo as an advanced minor gizmo (referred to herein as an "elemental infuser"), granting it the following effect and battery use ability (in addition to its normal effects):
 
 - **Advanced Gizmo**: When an elemental infuser is crafted, choose an energy type (chosen from **Table: Elemental Infuser**).
-  - **Battery Use**: The user can deplete 1 battery as a free action to improve this gizmo's functions for 1 round per gizmo level. For the gizmo's duration, whenever you make an attack with the attached weapon, you may choose to change all of that weapon's base weapon damage to the selected energy type. For example, a piercing and slashing melee weapon could be changed to do entirely fire damage. This *modification* does not alter additional damage from other effects (such as the *flaming* special weapon ability).
+ - **Battery Use**: The user can deplete 1 battery as a free action to improve this gizmo's functions for 1 round per gizmo level. For the gizmo's duration, whenever you make an attack with the attached weapon, you may choose to change all of that weapon's base weapon damage to the selected energy type. For example, a piercing and slashing melee weapon could be changed to do entirely fire damage. This *modification* does not alter additional damage from other effects (such as the *flaming* special weapon ability).
 
 If an elemental infuser *modification's* gizmo level is 10 or higher, the battery use ability's duration increases to 1 minute per gizmo level.
 
 An elemental infuser's effect takes priority over a versatile weapon gizmo's base effect.
 
-##### Table: Elemental Infuser
+## Table: Elemental Infuser
 
 | Ranks in Associated Skill | Energy Types |
-|---|---|
+| --- | --- |
 | 1 | Acid, cold, electricity, fire |
 | 10 | Sonic<sup>1</sup> |
 

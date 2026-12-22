@@ -1,9 +1,10 @@
 ---
-id: "advanced-computation"
-name: "Advanced Computation"
-tier: "advanced"
-tags: ["computation", "gizmo"]
-summary: "Craft ability-swapping routines, fractional AI pools, storage networks, mental-command controls, and machine-speaking transmitters."
+id: advanced-computation
+name: Advanced Computation
+tier: advanced
+tags:
+  - computation
+  - gizmo
 ---
 
 **Prerequisites**: Associated skill 5 ranks, Tinker sphere ((computation) package).
