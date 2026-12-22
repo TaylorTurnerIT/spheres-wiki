@@ -1,0 +1,63 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="Feats, Martial & Gear — Akashic Mysteries Wiki"
+  description="Akashic feats, traits, Radiant Dawn martial discipline maneuvers, Akashic Treasures, weapons, and wondrous items."
+  activeNamespace="essence"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Feats & Martial" },
+  ]} />
+
+  <h1 class="page-title">Feats, Martial &amp; Gear</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Essence-investable character options, Akashic martial disciplines, and gear that interacts
+    with veils and essence pools.
+  </p>
+
+  <SectionHeading label="Essence Options & Equipment" />
+  <div class="ak-dir-grid">
+    <div id="feats" class="ak-dir-card">
+      <span class="ak-dir-card-title">Akashic Feats</span>
+      <span class="ak-dir-card-meta">73 Archived · 502 on LoM</span>
+      <span class="ak-dir-card-desc">
+        Shape Veil, Extra Essence, Access Chakra Slot, Confluence feats, and essence-scaling options.
+      </span>
+    </div>
+    <div id="traits" class="ak-dir-card">
+      <span class="ak-dir-card-title">Akashic Traits</span>
+      <span class="ak-dir-card-meta">Character Creation Traits</span>
+      <span class="ak-dir-card-desc">
+        Background and essence-tuned traits for veilweavers and akashic dabblers.
+      </span>
+    </div>
+    <div id="disciplines" class="ak-dir-card">
+      <span class="ak-dir-card-title">Radiant Dawn &amp; Disciplines</span>
+      <span class="ak-dir-card-meta">36 Archived Maneuvers</span>
+      <span class="ak-dir-card-desc">
+        Essence-fueled martial maneuvers rendered inline by discipline and level.
+      </span>
+    </div>
+    <div id="treasures" class="ak-dir-card">
+      <span class="ak-dir-card-title">Akashic Treasures</span>
+      <span class="ak-dir-card-meta">Veil Adornments</span>
+      <span class="ak-dir-card-desc">
+        Rules and catalog of Akashic Treasures adorning shaped veils.
+      </span>
+    </div>
+    <div id="items" class="ak-dir-card">
+      <span class="ak-dir-card-title">Akashic Weapons &amp; Wondrous Items</span>
+      <span class="ak-dir-card-meta">Essence-Forged Gear &amp; Catalysts</span>
+      <span class="ak-dir-card-desc">
+        Weapon special abilities, Akashic catalysts, blood funnels, and essence items.
+      </span>
+    </div>
+  </div>
+</AkashicWikiPage>

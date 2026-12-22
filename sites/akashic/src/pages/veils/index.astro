@@ -1,0 +1,58 @@
+---
+import ChakraBodyDiagram from "@/akashic/components/ChakraBodyDiagram.astro";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { CHAKRA_SLOTS } from "@/config/site";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="Veils & Chakras — Akashic Mysteries Wiki"
+  description="Browse Pathfinder 1e Akashic veils across all 16 chakra slots and veilweaving traditions."
+  activeNamespace="veils"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Veils & Chakras" },
+  ]} />
+
+  <h1 class="page-title">Veils &amp; Chakras</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Choose a chakra slot below to read every veil shaped in that slot inline, or review
+    <a href={url("/rules/")} data-astro-prefetch="hover">Veilweaving Rules</a> for shaping,
+    essence investment, and chakra bind progression.
+  </p>
+
+  <SectionHeading label="Interactive Chakra Body Diagram" />
+
+  <section class="ak-chakra-strip" aria-label="Chakra slot body diagram">
+    <ChakraBodyDiagram />
+  </section>
+
+  <SectionHeading label="Slot Descriptions (All 16 Slots)" />
+
+  <div class="ak-dir-grid">
+    {CHAKRA_SLOTS.map((slot) => (
+      <a
+        href={url(`/veils/slot/${slot.id}/`)}
+        class="ak-dir-card"
+        data-astro-prefetch="hover"
+      >
+        <span class="ak-dir-card-title">{slot.label} Slot</span>
+        <span class="ak-dir-card-meta">{slot.tierLabel}</span>
+        <span class="ak-dir-card-desc">{slot.description}</span>
+      </a>
+    ))}
+  </div>
+
+  <div class="ak-notice-panel">
+    <h2>Veil Catalog Rollout</h2>
+    <p>
+      The full filterable <code>BrowseTable</code> across Standard, Trinity, Lunar, Title,
+      Brand, Storm, Dao, Minor, and Enhanced veils populates in PR 2 (starting with the ~200
+      archived veils) and expands in PR 4 via the Library of Metzofitz ETL pipeline.
+    </p>
+  </div>
+</AkashicWikiPage>

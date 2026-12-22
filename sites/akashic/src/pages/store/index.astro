@@ -1,0 +1,35 @@
+---
+import { resolveEntryStore } from "@/akashic/entryStore";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import StoreBar from "@spheres-wiki/core/components/StoreBar.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const store = await resolveEntryStore();
+const books = [...store.books.values()].filter((book) => !book.staged);
+---
+
+<AkashicWikiPage
+  title="Store — Akashic Mysteries Wiki"
+  description="Support the third-party publishers behind Akashic Mysteries books on DriveThruRPG."
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Store" },
+  ]} />
+
+  <h1 class="page-title">Support Akashic Publishers</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Every book indexed on Akashic Mysteries Wiki links directly to its publisher on DriveThruRPG.
+    Additional Dreamscarred Press, Studio M—, and Lost Spheres Publishing titles appear here as
+    each book is verified and imported.
+  </p>
+
+  <StoreBar
+    coreBooks={books}
+    latestBooks={[]}
+    title="Core Books"
+  />
+</AkashicWikiPage>

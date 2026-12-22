@@ -1,0 +1,65 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { CHAKRA_SLOTS, type ChakraSlotMeta } from "@/config/site";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export function getStaticPaths() {
+  return CHAKRA_SLOTS.map((slot) => ({
+    params: { slot: slot.id },
+    props: { slot },
+  }));
+}
+
+interface Props {
+  slot: ChakraSlotMeta;
+}
+
+const { slot } = Astro.props;
+---
+
+<AkashicWikiPage
+  title={`${slot.label} Slot Veils — Akashic Mysteries Wiki`}
+  description={slot.description}
+  activeNamespace="veils"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Veils & Chakras", href: url("/veils/") },
+    { label: `${slot.label} Slot` },
+  ]} />
+
+  <h1 class="page-title">{slot.label} Slot Veils</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    <strong>{slot.tierLabel}.</strong> {slot.description}
+  </p>
+
+  <div class="ak-notice-panel">
+    <h2>Inline Aggregate Slot View</h2>
+    <p>
+      Every veil eligible for the <strong>{slot.label}</strong> chakra renders in full inline
+      on this page via <code>EntryCard</code> once the veil catalog lands in PR 2, keeping
+      complete rules 1 click from Home while preserving standalone veil permalinks.
+    </p>
+  </div>
+
+  <SectionHeading label="Jump to Another Chakra Slot" />
+  <div class="ak-chakra-grid">
+    {CHAKRA_SLOTS.map((other) => (
+      <a
+        href={url(`/veils/slot/${other.id}/`)}
+        class:list={[
+          "ak-chakra-link",
+          { "ak-chakra-link--special": Boolean(other.isSpecial) },
+        ]}
+        aria-current={other.id === slot.id ? "page" : undefined}
+        data-astro-prefetch="hover"
+      >
+        <span>{other.label}</span>
+        <span class="ak-chakra-tier">{other.tierShort}</span>
+      </a>
+    ))}
+  </div>
+</AkashicWikiPage>

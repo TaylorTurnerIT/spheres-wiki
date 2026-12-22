@@ -1,0 +1,20 @@
+/* Canonical Akashic Mysteries stylesheet entry: core layers first, print last. */
+@import "@spheres-wiki/core/styles/layers.css";
+@import "@spheres-wiki/core/styles/reset.css";
+@import "@spheres-wiki/core/styles/tokens.css";
+@import "@spheres-wiki/core/styles/base.css";
+@import "@spheres-wiki/core/styles/prose.css";
+@import "@spheres-wiki/core/styles/layout.css";
+@import "@spheres-wiki/core/styles/components/primitives.css";
+@import "@spheres-wiki/core/styles/components/theme-picker.css";
+@import "@spheres-wiki/core/styles/components/search-dropdown.css";
+@import "@spheres-wiki/core/styles/components/ref-cards.css";
+@import "@spheres-wiki/core/styles/components/entry-cards.css";
+@import "@spheres-wiki/core/styles/components/store.css";
+@import "@spheres-wiki/core/styles/components/toc.css";
+@import "@spheres-wiki/core/styles/components/system-index.css";
+@import "@spheres-wiki/core/styles/tomSelect.css";
+@import "./akashic.css";
+@import "@spheres-wiki/core/styles/overrides.css";
+@import "@spheres-wiki/core/styles/reduced-motion.css";
+@import "@spheres-wiki/core/styles/print.css";

@@ -360,6 +360,7 @@ export function runCoreIdiomChecks(rootDir, options = {}) {
     ...listSourceFiles(path.join(rootDir, "packages/pf1e/src")),
     ...listSourceFiles(path.join(rootDir, "packages/spheres/src")),
     ...listSourceFiles(path.join(rootDir, "sites/spheres/src")),
+    ...listSourceFiles(path.join(rootDir, "sites/akashic/src")),
   ];
   const scopes = {
     srcFiles,

@@ -1,0 +1,152 @@
+---
+import { HEADER_NAV, SITE_TITLE } from "@/config/site";
+import { wikiSiteConfig } from "@/config/wiki.site.config";
+import { AKASHIC_SEARCH_CLIENT_CONFIG } from "@/akashic/searchConfig";
+import NetworkSwitcher from "@spheres-wiki/core/components/NetworkSwitcher.astro";
+import ThemeSwitcher from "@spheres-wiki/core/components/ThemeSwitcher.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+import {
+  headerNavClass,
+  searchBarClass,
+  siteLogoSvgClass,
+  siteTitleClass,
+} from "@spheres-wiki/core/styles/siteHeader.css";
+
+const isHome = Astro.url.pathname === url("/") || Astro.url.pathname === "/";
+const serializedSearchConfig = JSON.stringify(AKASHIC_SEARCH_CLIENT_CONFIG);
+---
+
+<div class="site-header-wrap">
+  <header class="site-header">
+    <button
+      type="button"
+      class="hamburger"
+      id="sidebar-toggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+    >
+      <svg class="ak-ui-icon ak-ui-icon--menu" aria-hidden="true" width="20" height="20" viewBox="0 0 512 512" focusable="false">
+        <use href="#ui-menu" />
+      </svg>
+    </button>
+
+    <a href={url("/")} class={`site-title ${siteTitleClass}`} data-astro-prefetch="hover">
+      <svg
+        class={`site-logo-svg ak-site-logo ${siteLogoSvgClass}`}
+        viewBox="0 0 512 512"
+        width="34"
+        height="34"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <use href="#ak-astrolabe" />
+      </svg>
+      <div class="site-title-text">
+        <span class="name">{SITE_TITLE}</span>
+      </div>
+    </a>
+
+    <NetworkSwitcher
+      sites={wikiSiteConfig.networkSites}
+      currentOrigin={wikiSiteConfig.origin}
+      label={wikiSiteConfig.networkLabel}
+    />
+
+    <div
+      class:list={["header-search-anchor", { "header-search--fade": isHome }]}
+      data-search-config={serializedSearchConfig}
+    >
+      <div class={`search-bar ${searchBarClass}`} id="search-combobox">
+        <button
+          type="button"
+          class="search-icon-btn"
+          id="search-icon-btn"
+          aria-label="Open full search"
+          tabindex="-1"
+        >
+          <svg class="ak-ui-icon ak-ui-icon--sm" aria-hidden="true" width="16" height="16" viewBox="0 0 512 512" focusable="false">
+            <use href="#ui-search" />
+          </svg>
+        </button>
+        <input
+          type="search"
+          id="page-search"
+          role="combobox"
+          placeholder={wikiSiteConfig.searchPlaceholder}
+          aria-label="Search Akashic Mysteries Wiki"
+          aria-autocomplete="list"
+          aria-controls="search-results"
+          aria-expanded="false"
+          aria-haspopup="listbox"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+        />
+      </div>
+      <div
+        id="search-results"
+        class="search-results-dropdown"
+        role="listbox"
+        aria-label="Search results"
+        aria-live="polite"
+        hidden
+      ></div>
+    </div>
+
+    <nav class={`header-nav ${headerNavClass}`} aria-label="Site navigation">
+      {HEADER_NAV.map(({ label, href }) => (
+        <a href={url(href)} data-astro-prefetch="hover">{label}</a>
+      ))}
+    </nav>
+
+    <a href={url("/search/")} class="header-search-link" aria-label="Search" data-astro-prefetch="hover">
+      <svg class="ak-ui-icon ak-ui-icon--search" aria-hidden="true" width="19" height="19" viewBox="0 0 512 512" focusable="false">
+        <use href="#ui-search" />
+      </svg>
+    </a>
+
+    <ThemeSwitcher />
+  </header>
+</div>
+
+<script>
+  import {
+    attachGlobalSearchShortcut,
+    attachQuickSearch,
+  } from "@spheres-wiki/core/lib/quickSearch";
+  import { recordCurrentPageVisit } from "@spheres-wiki/core/lib/recentPages";
+
+  let cleanupHeaderPage = () => {};
+
+  document.addEventListener("astro:before-swap", () => {
+    cleanupHeaderPage();
+    cleanupHeaderPage = () => {};
+  });
+
+  document.addEventListener("astro:page-load", () => {
+    cleanupHeaderPage();
+    const searchInput = document.getElementById(
+      "page-search",
+    ) as HTMLInputElement | null;
+    const resultsDiv = document.getElementById(
+      "search-results",
+    ) as HTMLElement | null;
+    const searchIconBtn = document.getElementById(
+      "search-icon-btn",
+    ) as HTMLButtonElement | null;
+
+    if (!searchInput || !resultsDiv) return;
+
+    const controller = new AbortController();
+    cleanupHeaderPage = () => controller.abort();
+
+    attachQuickSearch({
+      input: searchInput,
+      resultsDiv,
+      iconBtn: searchIconBtn,
+      signal: controller.signal,
+    });
+    attachGlobalSearchShortcut(controller.signal);
+    recordCurrentPageVisit();
+  });
+</script>

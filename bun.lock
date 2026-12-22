@@ -64,6 +64,14 @@
         "@spheres-wiki/core": "workspace:*",
       },
     },
+    "sites/akashic": {
+      "name": "@spheres-wiki/site-akashic",
+      "version": "0.0.0",
+      "dependencies": {
+        "@spheres-wiki/core": "workspace:*",
+        "@spheres-wiki/pf1e": "workspace:*",
+      },
+    },
     "sites/spheres": {
       "name": "@spheres-wiki/site-spheres",
       "version": "0.0.0",
@@ -477,6 +485,8 @@
     "@spheres-wiki/core": ["@spheres-wiki/core@workspace:packages/core"],
 
     "@spheres-wiki/pf1e": ["@spheres-wiki/pf1e@workspace:packages/pf1e"],
+
+    "@spheres-wiki/site-akashic": ["@spheres-wiki/site-akashic@workspace:sites/akashic"],
 
     "@spheres-wiki/site-spheres": ["@spheres-wiki/site-spheres@workspace:sites/spheres"],
 

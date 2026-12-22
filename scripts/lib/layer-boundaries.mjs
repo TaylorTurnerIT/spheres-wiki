@@ -23,6 +23,7 @@ const CORE_FORBIDDEN_LAYERS = new Set([
   "pf1e",
   "spheres-pkg",
   "spheres",
+  "akashic",
   "site-config",
   "pages",
   "data",
@@ -33,6 +34,7 @@ const CORE_FORBIDDEN_LAYERS = new Set([
 const PF1E_FORBIDDEN_LAYERS = new Set([
   "spheres-pkg",
   "spheres",
+  "akashic",
   "site-config",
   "pages",
   "data",
@@ -42,6 +44,7 @@ const PF1E_FORBIDDEN_LAYERS = new Set([
 const SPHERES_PKG_FORBIDDEN_LAYERS = new Set([
   "pf1e",
   "spheres",
+  "akashic",
   "site-config",
   "pages",
   "data",
@@ -103,6 +106,7 @@ function classifyLayer(relPath) {
   if (normalized.startsWith("packages/spheres/src/")) return "spheres-pkg";
   const siteLocal = stripSitePrefix(normalized);
   if (siteLocal.startsWith("src/spheres/")) return "spheres";
+  if (siteLocal.startsWith("src/akashic/")) return "akashic";
   if (siteLocal.startsWith("src/config/")) return "site-config";
   if (siteLocal.startsWith("src/pages/")) return "pages";
   if (siteLocal.startsWith("src/data/")) return "data";

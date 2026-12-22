@@ -6,6 +6,10 @@
     "packages/core/src/components/TabbedContent.astro",
     "sites/spheres/src/config/wiki.site.config.ts",
     "sites/spheres/src/config/wiki.theme.config.ts",
+    "sites/akashic/src/pages/**/*.astro",
+    "sites/akashic/src/pages/**/*.ts",
+    "sites/akashic/src/config/wiki.site.config.ts",
+    "sites/akashic/src/config/wiki.theme.config.ts",
     "scripts/build-import-queue-payload.mjs",
     "scripts/check-archetype-metadata.mjs",
     "scripts/check-assets.mjs",
@@ -66,7 +70,8 @@
       { "name": "core", "patterns": ["packages/core/**"] },
       { "name": "pf1e", "patterns": ["packages/pf1e/**"] },
       { "name": "spheres-pkg", "patterns": ["packages/spheres/**"] },
-      { "name": "spheres-site", "patterns": ["sites/spheres/**"] }
+      { "name": "spheres-site", "patterns": ["sites/spheres/**"] },
+      { "name": "akashic-site", "patterns": ["sites/akashic/**"] }
     ],
     "rules": [
       { "from": "core", "allow": ["core"] },
@@ -75,6 +80,10 @@
       {
         "from": "spheres-site",
         "allow": ["core", "pf1e", "spheres-pkg", "spheres-site"]
+      },
+      {
+        "from": "akashic-site",
+        "allow": ["core", "pf1e", "akashic-site"]
       }
     ]
   },

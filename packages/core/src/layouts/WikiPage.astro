@@ -13,7 +13,8 @@ interface Props {
   mobileFlush?: boolean;
   extraEarlyBootScripts?: readonly string[];
   includeCollageShuffle?: boolean;
-  coreSprite?: "full" | "cart" | "minimal" | "none";
+  coreSprite?: "full" | "cart" | "minimal" | "akashic" | "none";
+  faviconPngOnly?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   extraEarlyBootScripts,
   includeCollageShuffle = false,
   coreSprite = "full",
+  faviconPngOnly = false,
 } = Astro.props;
 ---
 <Base
@@ -37,6 +39,7 @@ const {
   extraEarlyBootScripts={extraEarlyBootScripts}
   includeCollageShuffle={includeCollageShuffle}
   coreSprite={coreSprite}
+  faviconPngOnly={faviconPngOnly}
 >
   <slot name="head" slot="head" />
   <slot name="head-style" slot="head-style" />

@@ -1,0 +1,34 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="Akashic Archetypes — Akashic Mysteries Wiki"
+  description="Browse Pathfinder 1e class archetypes and class options that weave essence and veils."
+  activeNamespace="classes"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Classes & Paths", href: url("/classes/") },
+    { label: "Archetypes" },
+  ]} />
+
+  <h1 class="page-title">Akashic Archetypes</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Flat, filterable directory of Pathfinder 1e class archetypes and class options (such as
+    <em>Rageshaper</em>, <em>Akashic Warrior</em>, <em>Prism Mage</em>, <em>Aegis Customizations</em>,
+    and <em>Akashic Rogue Talents</em>).
+  </p>
+
+  <div class="ak-notice-panel">
+    <h2>Archetype Catalog Rollout</h2>
+    <p>
+      The 16 archived archetype and class-option files decompose into structured PF1e
+      archetype entries with <code>ArchetypeSwapper</code> support in PR 2, expanding to full
+      Library of Metzofitz coverage in PR 4.
+    </p>
+  </div>
+</AkashicWikiPage>

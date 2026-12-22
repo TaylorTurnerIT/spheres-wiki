@@ -1,0 +1,39 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { SYSTEMS } from "@/config/site";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="Page Not Found — Akashic Mysteries Wiki"
+  description="The requested page could not be found on Akashic Mysteries Wiki."
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Page Not Found" },
+  ]} />
+
+  <h1 class="page-title">Page Not Found</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    That link does not match a page on Akashic Mysteries Wiki. Try searching below or jump directly
+    to one of the four Akashic directories.
+  </p>
+
+  <div class="ak-dir-grid">
+    {Object.values(SYSTEMS).map((sys) => (
+      <a
+        href={url(sys.route)}
+        class={`ak-dir-card ${sys.cssKey}`}
+        data-astro-prefetch="hover"
+      >
+        <span class="ak-dir-card-title">{sys.label}</span>
+        <span class="ak-dir-card-meta">{sys.subtitle}</span>
+        <span class="ak-dir-card-desc">{sys.description}</span>
+      </a>
+    ))}
+  </div>
+</AkashicWikiPage>

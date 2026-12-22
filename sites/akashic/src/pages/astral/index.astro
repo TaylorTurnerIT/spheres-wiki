@@ -1,0 +1,63 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="Astral & Titles — Akashic Mysteries Wiki"
+  description="Zodiac Constellations, Rajah Title Veils, multi-piece Veil Sets, Cosmologies, and Akashic Kingdoms Investitures."
+  activeNamespace="astral"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Astral & Titles" },
+  ]} />
+
+  <h1 class="page-title">Astral &amp; Titles</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Cosmic, heraldic, and realm-scale Akashic bindings that operate alongside standard chakra
+    veils: Zodiac constellations, Rajah title veils, multi-piece veil sets, and kingdom investitures.
+  </p>
+
+  <SectionHeading label="Astral Traditions & Bindings" />
+  <div class="ak-dir-grid">
+    <div id="constellations" class="ak-dir-card">
+      <span class="ak-dir-card-title">Zodiac Constellations</span>
+      <span class="ak-dir-card-meta">Weapon, Armor, Equipment &amp; Champion Forms</span>
+      <span class="ak-dir-card-desc">
+        Filterable directory of constellations across all 13 cosmologies.
+      </span>
+    </div>
+    <div id="titles" class="ak-dir-card">
+      <span class="ak-dir-card-title">Rajah Title Veils</span>
+      <span class="ak-dir-card-meta">Vassalage &amp; Royal Bindings</span>
+      <span class="ak-dir-card-desc">
+        Titles shaped onto allies to bestow heraldic powers and tactical synergies.
+      </span>
+    </div>
+    <div id="sets" class="ak-dir-card">
+      <span class="ak-dir-card-title">Veil Sets</span>
+      <span class="ak-dir-card-meta">Multi-Veil Ensembles &amp; Set Bonuses</span>
+      <span class="ak-dir-card-desc">
+        Coordinated ensembles such as Angelic Armaments, Boatman&rsquo;s Ensemble, and Lunar sets.
+      </span>
+    </div>
+    <div id="investitures" class="ak-dir-card">
+      <span class="ak-dir-card-title">Akashic Kingdoms Investitures</span>
+      <span class="ak-dir-card-meta">Studio M— Realm-Scale Essence</span>
+      <span class="ak-dir-card-desc">
+        11 archived kingdom investitures launching inline in PR 2.
+      </span>
+    </div>
+    <div id="cosmologies" class="ak-dir-card">
+      <span class="ak-dir-card-title">Cosmologies</span>
+      <span class="ak-dir-card-meta">Star-Chart Groupings</span>
+      <span class="ak-dir-card-desc">
+        Zodiac and third-party celestial alignments organizing constellation lists.
+      </span>
+    </div>
+  </div>
+</AkashicWikiPage>

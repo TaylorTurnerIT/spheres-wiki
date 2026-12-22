@@ -1,0 +1,34 @@
+---
+import { render } from "astro:content";
+import { resolveEntryStore } from "@/akashic/entryStore";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const store = await resolveEntryStore();
+const rawRules = store.rawEntries.get("article:veils:veilweaving-rules");
+const rendered = rawRules ? await render(rawRules) : null;
+const Content = rendered?.Content;
+---
+
+<AkashicWikiPage
+  title="Veilweaving Rules — Akashic Mysteries Wiki"
+  description="Core Pathfinder 1e veilweaving rules: shaping veils, investing essence, chakra capacity, and chakra binds."
+  activeNamespace="veils"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Veilweaving Rules" },
+  ]} />
+
+  <h1 class="page-title">Veilweaving Rules</h1>
+  <hr class="page-title-rule" />
+
+  <article class="content-body">
+    {Content ? (
+      <Content />
+    ) : (
+      <p>Veilweaving rules are loading.</p>
+    )}
+  </article>
+</AkashicWikiPage>
