@@ -95,6 +95,13 @@ const catalog = await loadAkashicCatalog();
     ))}
   </ul>
 
+  <SectionHeading label={`Constellations (${catalog.constellations.length})`} />
+  <ul class="ak-page-list">
+    {catalog.constellations.map((c) => (
+      <li><a href={url(`/astral/constellations/${c.id}/`)} data-astro-prefetch="hover">{c.name}</a></li>
+    ))}
+  </ul>
+
   <SectionHeading label={`Magic Items (${catalog.magicItems.length})`} />
   <ul class="ak-page-list">
     {catalog.magicItems.map((item) => (

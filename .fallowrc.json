@@ -34,6 +34,7 @@
     "scripts/decompose-akashic-archive.mjs",
     "scripts/fuzz-ux.mjs",
     "scripts/generate-self-conflicts-report.mjs",
+    "scripts/import-akashic-lom.mjs",
     "scripts/import-dtrpg.mjs",
     "scripts/palette-tool.mjs",
     "scripts/promote-import-queue.mjs",

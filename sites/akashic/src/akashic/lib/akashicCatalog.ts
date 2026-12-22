@@ -113,6 +113,19 @@ export interface AkashicArticleEntry {
   body?: string;
 }
 
+export interface AkashicConstellationEntry {
+  id: string;
+  name: string;
+  system: string;
+  sourceBook: string;
+  cosmology?: string;
+  forms: string[];
+  alignment?: string;
+  tags: string[];
+  summary?: string;
+  body?: string;
+}
+
 export const VEIL_KIND_LABELS: Readonly<Record<string, string>> = {
   standard: "Standard",
   trinity: "Trinity",
@@ -136,6 +149,10 @@ const CLASS_VEIL_ALIASES: Readonly<Record<string, readonly string[]>> = {
   radiant: ["Radiant"],
   "black-templar": ["Black Templar"],
   amplifier: ["Amplifier"],
+  "stormbound-original": ["Stormbound"],
+  "helmsman-original": ["Helmsman"],
+  weaver: ["Weaver"],
+  crux: ["Crux"],
 };
 
 const SLOT_LABEL_MAP = new Map<string, string>(
@@ -199,6 +216,7 @@ function buildAkashicTagMap(
   addTag("weapons", "Weapon Property", 10, "Weapon special ability.");
   addTag("wondrous-item", "Wondrous Item", 11, "Akashic wondrous item.");
   addTag("archetype", "Archetype", 5, "Class archetype.");
+  addTag("constellation", "Constellation", 5, "Zodiac constellation.");
   return map;
 }
 
@@ -230,14 +248,7 @@ export async function loadAkashicCatalog() {
   ] as unknown as AkashicArticleEntry[]);
   const constellations = sortByName([
     ...store.of("constellation").values(),
-  ] as Array<{
-    id: string;
-    name: string;
-    system: string;
-    sourceBook: string;
-    cosmology?: string;
-    summary?: string;
-  }>);
+  ] as unknown as AkashicConstellationEntry[]);
 
   const slotCounts: Record<string, number> = {};
   for (const slot of CHAKRA_SLOTS) slotCounts[slot.id] = 0;

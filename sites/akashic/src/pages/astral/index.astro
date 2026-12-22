@@ -54,9 +54,7 @@ const titleCount = catalog.veils.filter((v) => v.veilKind === "title").length;
     <a href={url("/astral/constellations/")} class="ak-dir-card" data-astro-prefetch="hover">
       <span class="ak-dir-card-title">Zodiac Constellations</span>
       <span class="ak-dir-card-meta">
-        {catalog.constellations.length > 0
-          ? `${catalog.constellations.length} Constellations`
-          : "Populates in LoM Import (PR 3)"}
+        {catalog.constellations.length} Constellations
       </span>
       <span class="ak-dir-card-desc">
         Directory of constellations with weapon, armor, equipment, and champion forms.

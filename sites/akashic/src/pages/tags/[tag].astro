@@ -9,12 +9,20 @@ import { url } from "@spheres-wiki/core/lib/url";
 export async function getStaticPaths() {
   const catalog = await loadAkashicCatalog();
   const tagIds = new Set<string>();
-  for (const v of catalog.veils) for (const t of v.tags) tagIds.add(t);
-  for (const f of catalog.feats) for (const t of f.tags) tagIds.add(t);
-  for (const m of catalog.maneuvers) for (const t of m.tags) tagIds.add(t);
-  for (const i of catalog.investitures) for (const t of i.tags) tagIds.add(t);
-  for (const it of catalog.magicItems) for (const t of it.tags) tagIds.add(t);
-  for (const a of catalog.archetypes) for (const t of a.tags) tagIds.add(t);
+  const groups = [
+    catalog.veils,
+    catalog.feats,
+    catalog.maneuvers,
+    catalog.investitures,
+    catalog.magicItems,
+    catalog.archetypes,
+    catalog.constellations,
+  ];
+  for (const group of groups) {
+    for (const item of group) {
+      for (const tag of item.tags) tagIds.add(tag);
+    }
+  }
 
   return [...tagIds].map((id) => ({
     params: { tag: id },
@@ -60,6 +68,9 @@ const items: TaggedLink[] = [
   ...catalog.magicItems
     .filter((it) => it.tags.includes(tagId))
     .map((it) => ({ name: it.name, href: `/items/${it.id}/`, kind: "Magic Item", summary: it.summary })),
+  ...catalog.constellations
+    .filter((c) => c.tags.includes(tagId))
+    .map((c) => ({ name: c.name, href: `/astral/constellations/${c.id}/`, kind: "Constellation", summary: c.summary })),
 ].sort((a, b) => a.name.localeCompare(b.name));
 ---
 
