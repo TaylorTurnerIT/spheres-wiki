@@ -48,6 +48,7 @@ const WEAK_FALLBACK_BOOKS = new Set([
 
 const knownTagCache = new Map();
 const existingEntryBookCache = new Map();
+const existingFeatCategoryCache = new Map();
 
 /**
  * Scan `src/content` for all defined tag IDs (cached per resolved contentDir).
@@ -314,4 +315,94 @@ export function resolveUniqueExistingBook(contentDir, relativeSubpath) {
     foundBook = book;
   }
   return foundBook;
+}
+
+function scanCatFeatFiles(catDir, book, sys, cat, map) {
+  for (const f of fs.readdirSync(catDir, { withFileTypes: true })) {
+    if (f.isFile() && f.name.endsWith(".md")) {
+      map.set(`${book}:${sys}:${f.name.slice(0, -3)}`, cat);
+    }
+  }
+}
+
+function scanBookFeatCategories(resolved, book, map) {
+  const bookDir = path.join(resolved, book);
+  for (const sys of listSubdirectories(bookDir)) {
+    const featsDir = path.join(bookDir, sys, "feats");
+    for (const cat of listSubdirectories(featsDir)) {
+      scanCatFeatFiles(path.join(featsDir, cat), book, sys, cat, map);
+    }
+  }
+}
+
+/**
+ * Index existing feat category subdirectories by `${book}:${system}:${id}`
+ * so parsers update feats in place instead of emitting duplicate IDs under
+ * another category directory.
+ * @param {string | null | undefined} contentDir
+ * @returns {Map<string, string>}
+ */
+export function scanExistingFeatCategories(contentDir) {
+  if (!contentDir) return new Map();
+  const resolved = path.resolve(contentDir);
+  if (existingFeatCategoryCache.has(resolved)) {
+    return existingFeatCategoryCache.get(resolved);
+  }
+  const map = new Map();
+  for (const book of listSubdirectories(resolved)) {
+    scanBookFeatCategories(resolved, book, map);
+  }
+  existingFeatCategoryCache.set(resolved, map);
+  return map;
+}
+
+/**
+ * Reuse an existing feat's category directory when the same `(book, system, id)`
+ * already exists on disk, while disambiguating mythic counterparts with `-mythic`.
+ * @param {{ existingFeatCategories?: Map<string, string>, bookSlug: string, systemDir: string, featId: string, isMythic?: boolean, fallbackCategory: string }} input
+ * @returns {{ category: string, featId: string }}
+ */
+export function resolveExistingFeatIdentity({
+  existingFeatCategories,
+  bookSlug,
+  systemDir,
+  featId,
+  isMythic = false,
+  fallbackCategory,
+}) {
+  const existing = existingFeatCategories?.get(
+    `${bookSlug}:${systemDir}:${featId}`,
+  );
+  if (isMythic && existing && existing !== "mythic") {
+    const mythicId = featId.endsWith("-mythic") ? featId : `${featId}-mythic`;
+    return { category: "mythic", featId: mythicId };
+  }
+  if (existing && (isMythic ? existing === "mythic" : existing !== "mythic")) {
+    return { category: existing, featId };
+  }
+  return { category: fallbackCategory, featId };
+}
+
+/**
+ * Read existing frontmatter `tags` from an on-disk Markdown entry, returning
+ * an empty array when the file does not exist or has no array `tags` field.
+ * @param {string | null | undefined} contentDir
+ * @param {string | null | undefined} relPath
+ * @returns {string[]}
+ */
+export function readExistingEntryTags(contentDir, relPath) {
+  if (!contentDir || !relPath) return [];
+  const filePath = path.join(path.resolve(contentDir), relPath);
+  if (!fs.existsSync(filePath)) return [];
+  const head = fs.readFileSync(filePath, "utf8").slice(0, 2048);
+  const fmMatch = head.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fmMatch) return [];
+  try {
+    const fm = parseYaml(fmMatch[1]) ?? {};
+    return Array.isArray(fm.tags)
+      ? fm.tags.filter((tag) => typeof tag === "string" && tag.trim())
+      : [];
+  } catch {
+    return [];
+  }
 }

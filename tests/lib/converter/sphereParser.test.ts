@@ -450,4 +450,86 @@ describe("converter/parsers/sphere — inline fixtures", () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it("reuses existing feat category directories and preserves on-disk catalog tags on sphere cross-listings", () => {
+    const tmpDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "spheres-feat-dedup-"),
+    );
+    try {
+      const write = (rel: string, text: string) => {
+        const fp = path.join(tmpDir, rel);
+        fs.mkdirSync(path.dirname(fp), { recursive: true });
+        fs.writeFileSync(fp, text, "utf8");
+      };
+      write(
+        "ultimate-spheres-of-power/_book.yaml",
+        'title: "Ultimate Spheres of Power"\n',
+      );
+      write(
+        "expanded-spheres-barons-lost-apocrypha/_book.yaml",
+        'title: "Expanded Spheres: Baron\'s Lost Apocrypha"\n',
+      );
+      write(
+        "diamond-spheres-erudition-and-esoterica/_book.yaml",
+        'title: "Diamond Spheres: Erudition & Esoterica"\nbuyUrl: "https://www.drivethrurpg.com/en/product/574642/diamond-spheres-erudition-esoterica"\n',
+      );
+      write(
+        "__built-in__/tags/admixture.md",
+        "---\nid: admixture\nname: Admixture\n---\n",
+      );
+      write(
+        "__built-in__/tags/general.md",
+        "---\nid: general\nname: General\n---\n",
+      );
+      write(
+        "expanded-spheres-barons-lost-apocrypha/power/feats/admixture/primal-admixture.md",
+        "---\nid: primal-admixture\nname: Primal Admixture\nsphere: destruction\ntags:\n  - admixture\ntier: feat\n---\n\nExisting admixture feat.\n",
+      );
+      write(
+        "diamond-spheres-erudition-and-esoterica/power/feats/nature/mage-of-spore-and-fungus.md",
+        "---\nid: mage-of-spore-and-fungus\nname: Mage of Spore and Fungus\nsphere: nature\ntags:\n  - general\ntier: feat\n---\n\nExisting general feat.\n",
+      );
+
+      const tmpLexicon = loadBookLexicon(tmpDir);
+      const parsed = parseSpherePage({
+        slug: "nature-2",
+        rawText: [
+          "title:nature-2",
+          "++ Feats",
+          "++++ Primal Admixture (Admixture) [3PP]",
+          "^^**Source:** Expanded Spheres: Baron's Lost Apocrypha^^",
+          "**Prerequisites:** Destruction sphere (Admixture), Nature sphere.",
+          "**Benefit:** Combine destructive blasts with geomancing.",
+          "++++ Mage of Spore and Fungus [DRS]",
+          "^^**Source:** [https://www.drivethrurpg.com/en/product/574642/diamond-spheres-erudition-esoterica Diamond Spheres: Erudition & Esoterica]^^",
+          "**Prerequisites:** Nature sphere ((plant) package).",
+          "**Benefit:** Use fungi in place of plants.",
+          "[[include sop-template]]",
+        ].join("\n"),
+        classification: {
+          category: "sphere",
+          system: "power",
+          edition: null,
+          defaultBook: "ultimate-spheres-of-power",
+        },
+        lexicon: tmpLexicon,
+        contentDir: tmpDir,
+        linkResolver: buildRepoLinkResolver(tmpDir),
+      });
+
+      const primal = findById(parsed.items, "primal-admixture");
+      expect(primal?.relPath).toBe(
+        "expanded-spheres-barons-lost-apocrypha/power/feats/admixture/primal-admixture.md",
+      );
+      expect(primal?.frontmatter.tags).toEqual(["admixture"]);
+
+      const spore = findById(parsed.items, "mage-of-spore-and-fungus");
+      expect(spore?.relPath).toBe(
+        "diamond-spheres-erudition-and-esoterica/power/feats/nature/mage-of-spore-and-fungus.md",
+      );
+      expect(spore?.frontmatter.tags).toEqual(["general"]);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });
