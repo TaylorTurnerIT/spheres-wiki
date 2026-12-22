@@ -40,6 +40,7 @@ const DEFAULT_TOKEN_FILES = new Set([
   "packages/core/src/styles/tokens.css",
   "sites/spheres/src/styles/tokens.css",
   "sites/spheres/src/spheres/styles/themes.css.ts",
+  "sites/akashic/src/akashic/styles/themes.css.ts",
 ]);
 
 const DEFAULT_GLOBAL_PIERCING_ALLOWLIST = new Set([

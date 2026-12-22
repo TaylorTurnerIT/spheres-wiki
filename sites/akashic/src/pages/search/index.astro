@@ -1,0 +1,83 @@
+---
+import AkashicSearchBar from "@/akashic/components/AkashicSearchBar.astro";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { AKASHIC_SEARCH_CLIENT_CONFIG } from "@/akashic/searchConfig";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import RecentJumpStrip from "@spheres-wiki/core/components/RecentJumpStrip.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const serializedSearchConfig = JSON.stringify(AKASHIC_SEARCH_CLIENT_CONFIG);
+---
+
+<AkashicWikiPage
+  title="Search — Akashic Mysteries Wiki"
+  description="Search Akashic veils, chakra slots, classes, archetypes, constellations, feats, and veilweaving rules."
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Search" },
+  ]} />
+
+  <h1 class="page-title">Search Akashic Mysteries</h1>
+  <hr class="page-title-rule" />
+
+  <AkashicSearchBar
+    comboboxId="full-search-combobox"
+    buttonId="full-search-icon-btn"
+    inputId="full-search-input"
+    resultsId="full-search-results"
+    buttonLabel="Run search"
+    searchConfigJson={serializedSearchConfig}
+  />
+
+  <RecentJumpStrip id="search-recent-jump" variant="search" />
+
+  <div class="ak-notice-panel">
+    <h2>Looking for Spheres-Akashic Crossovers?</h2>
+    <p>
+      <em>Spheres of Akasha</em> and <em>Akashic Spheres: Unwoven Magic</em> live on
+      <a href="https://spheres.wiki/search/" rel="noopener">Spheres Wiki Search ↗</a>.
+    </p>
+  </div>
+</AkashicWikiPage>
+
+<script>
+  import { attachQuickSearch } from "@spheres-wiki/core/lib/quickSearch";
+
+  let cleanupFullSearch = () => {};
+
+  document.addEventListener("astro:before-swap", () => {
+    cleanupFullSearch();
+    cleanupFullSearch = () => {};
+  });
+
+  document.addEventListener("astro:page-load", () => {
+    cleanupFullSearch();
+    const input = document.getElementById(
+      "full-search-input",
+    ) as HTMLInputElement | null;
+    const resultsDiv = document.getElementById(
+      "full-search-results",
+    ) as HTMLElement | null;
+    const iconBtn = document.getElementById(
+      "full-search-icon-btn",
+    ) as HTMLButtonElement | null;
+    if (!input || !resultsDiv) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("q");
+    if (initialQuery && !input.value) {
+      input.value = initialQuery;
+    }
+
+    const controller = new AbortController();
+    attachQuickSearch({
+      input,
+      resultsDiv,
+      iconBtn,
+      signal: controller.signal,
+    });
+    cleanupFullSearch = () => controller.abort();
+  });
+</script>

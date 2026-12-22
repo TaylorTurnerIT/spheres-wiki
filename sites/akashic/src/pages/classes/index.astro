@@ -1,0 +1,71 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const coreClasses = [
+  { id: "vizier", name: "Vizier", role: "Arcane-style master of veil versatility (DSP)" },
+  { id: "daevic", name: "Daevic", role: "Full-BAB warrior bonded to an emotional daeva (DSP)" },
+  { id: "guru", name: "Guru", role: "Philosophy-driven mystic & nonlethal combatant (DSP)" },
+  { id: "rajah", name: "Rajah", role: "Title veils, vassalage & Radiant Dawn martial maneuvers (DSP)" },
+  { id: "zodiac", name: "Zodiac", role: "Manifests celestial constellations as weapons, armor & champions (LSP)" },
+  { id: "eclipse", name: "Eclipse", role: "Shadow & occultation veilweaver from Akashic Trinity (LSP)" },
+  { id: "nexus", name: "Nexus", role: "Planar convergence veilweaver from Akashic Trinity (LSP)" },
+  { id: "radiant", name: "Radiant", role: "Support & healing veilweaver from Akashic Trinity (LSP)" },
+];
+---
+
+<AkashicWikiPage
+  title="Classes & Paths — Akashic Mysteries Wiki"
+  description="Pathfinder 1e Akashic veilweaving classes, prestige classes, archetypes, races, and favored class bonuses."
+  activeNamespace="classes"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Classes & Paths" },
+  ]} />
+
+  <h1 class="page-title">Classes &amp; Paths</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Base veilweaving classes, prestige classes, races, and favored class bonuses. Each class
+    page pairs its full PF1e progression table with an inline <strong>Veil List</strong> tab
+    grouped by chakra slot.
+  </p>
+
+  <SectionHeading label="Core Veilweaving Classes (PR 2 Launch Set)" />
+  <div class="ak-dir-grid">
+    {coreClasses.map((cls) => (
+      <div id={cls.id} class="ak-dir-card">
+        <span class="ak-dir-card-title">{cls.name}</span>
+        <span class="ak-dir-card-desc">{cls.role}</span>
+      </div>
+    ))}
+  </div>
+
+  <SectionHeading label="Prestige Classes, Archetypes & Races" />
+  <div class="ak-dir-grid">
+    <a href={url("/archetypes/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Akashic Archetypes</span>
+      <span class="ak-dir-card-meta">PF1e &amp; 3PP Class Archetypes</span>
+      <span class="ak-dir-card-desc">
+        Browse archetypes that grant veilweaving or essence pools to Pathfinder classes.
+      </span>
+    </a>
+    <div id="prestige" class="ak-dir-card">
+      <span class="ak-dir-card-title">Prestige Classes</span>
+      <span class="ak-dir-card-meta">Amplifier, Black Templar &amp; More</span>
+      <span class="ak-dir-card-desc">
+        Dedicated Akashic prestige classes populate in PR 2 and expand in PR 4.
+      </span>
+    </div>
+    <div id="races" class="ak-dir-card">
+      <span class="ak-dir-card-title">Races &amp; Favored Class Bonuses</span>
+      <span class="ak-dir-card-meta">Gamla, Sobek, Suqur &amp; FCBs</span>
+      <span class="ak-dir-card-desc">
+        Akashic races, racial traits, and favored class bonuses across veilweaving classes.
+      </span>
+    </div>
+  </div>
+</AkashicWikiPage>

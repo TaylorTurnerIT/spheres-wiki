@@ -1,0 +1,39 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="Privacy — Akashic Mysteries Wiki"
+  description="Privacy statement for Akashic Mysteries Wiki: no tracking, no third-party scripts, self-hosted fonts."
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Privacy" },
+  ]} />
+
+  <h1 class="page-title">Privacy</h1>
+  <hr class="page-title-rule" />
+  <div class="content-body">
+    <p>
+      Akashic Mysteries Wiki is a static site with <strong>no analytics, no ads, and no
+      third-party tracking scripts</strong>. Fonts are self-hosted and search runs locally in
+      your browser.
+    </p>
+    <h2>Local Storage &amp; Functional Cookie</h2>
+    <ul>
+      <li>
+        <code>akashic-wiki-theme</code> / <code>akashic-wiki-custom-theme</code>
+        (<code>localStorage</code>): Stores your selected color theme and optional custom palette.
+        Clearable from <a href={url("/preferences/")}>Preferences</a> or browser storage settings.
+      </li>
+      <li>
+        <code>sw_ui</code> (first-party cookie on <code>.spheres.wiki</code>,
+        <code>SameSite=Lax; Secure</code>): Mirrors only universal display polarity, reading scale,
+        and card view density across sibling wikis on the Spheres Wiki Network. Contains no user
+        identifier and is never sent to external third parties.
+      </li>
+    </ul>
+  </div>
+</AkashicWikiPage>

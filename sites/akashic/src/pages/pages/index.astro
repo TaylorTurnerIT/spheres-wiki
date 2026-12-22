@@ -1,0 +1,46 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { CHAKRA_SLOTS, SYSTEMS } from "@/config/site";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="All Pages — Akashic Mysteries Wiki"
+  description="Complete directory of routes on Akashic Mysteries Wiki."
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "All Pages" },
+  ]} />
+
+  <h1 class="page-title">All Pages</h1>
+  <hr class="page-title-rule" />
+
+  <SectionHeading label="Core Directories" />
+  <ul>
+    {Object.values(SYSTEMS).map((sys) => (
+      <li>
+        <a href={url(sys.route)} data-astro-prefetch="hover">{sys.label}</a> — {sys.subtitle}
+      </li>
+    ))}
+    <li><a href={url("/archetypes/")} data-astro-prefetch="hover">Akashic Archetypes</a></li>
+    <li><a href={url("/rules/")} data-astro-prefetch="hover">Veilweaving Rules</a></li>
+    <li><a href={url("/search/")} data-astro-prefetch="hover">Search</a></li>
+    <li><a href={url("/store/")} data-astro-prefetch="hover">Store</a></li>
+    <li><a href={url("/preferences/")} data-astro-prefetch="hover">Preferences</a></li>
+  </ul>
+
+  <SectionHeading label="Chakra Slot Pages (16 Slots)" />
+  <ul>
+    {CHAKRA_SLOTS.map((slot) => (
+      <li>
+        <a href={url(`/veils/slot/${slot.id}/`)} data-astro-prefetch="hover">
+          {slot.label} Slot Veils
+        </a> ({slot.tierLabel})
+      </li>
+    ))}
+  </ul>
+</AkashicWikiPage>

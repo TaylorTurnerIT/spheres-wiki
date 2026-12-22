@@ -1,0 +1,36 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { CHANGELOG_ENTRIES } from "@/data/changelog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="Recent Changes — Akashic Mysteries Wiki"
+  description="Changelog of site features, content imports, and updates on Akashic Mysteries Wiki."
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Recent Changes" },
+  ]} />
+
+  <h1 class="page-title">Recent Changes</h1>
+  <hr class="page-title-rule" />
+
+  {CHANGELOG_ENTRIES.map((entry) => (
+    <article class="ak-notice-panel">
+      <h2>{entry.title}</h2>
+      <p><strong>{entry.date}</strong> &mdash; {entry.summary}</p>
+      {entry.links && entry.links.length > 0 && (
+        <p>
+          {entry.links.map((link, idx) => (
+            <>
+              {idx > 0 && " · "}
+              <a href={url(link.href)} data-astro-prefetch="hover">{link.label}</a>
+            </>
+          ))}
+        </p>
+      )}
+    </article>
+  ))}
+</AkashicWikiPage>

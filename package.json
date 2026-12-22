@@ -11,9 +11,13 @@
   },
   "scripts": {
     "dev": "bun --cwd sites/spheres astro dev",
+    "dev:akashic": "bun --cwd sites/akashic astro dev",
     "build": "bun run test && bun run check:static && bun run check:content && bun run build:site",
+    "build:akashic": "bun --cwd sites/akashic astro build && pagefind --site dist-akashic",
     "build:site": "bun scripts/check-assets.mjs && bun --cwd sites/spheres astro build && bun scripts/build-import-queue-payload.mjs && node scripts/run-parallel.mjs \"pagefind --site dist\" \"bun run check-routes\" \"bun scripts/check-links.mjs\" \"bun scripts/check-toc.mjs\" \"bun run check-performance\" \"bun scripts/check-compiled-themes.mjs\"",
     "preview": "bun --cwd sites/spheres astro preview",
+    "preview:akashic": "bun --cwd sites/akashic astro preview",
+    "check:akashic": "bun --cwd sites/akashic astro check",
     "astro": "bun --cwd sites/spheres astro",
     "test": "vitest run",
     "test:code": "vitest run --exclude tests/lib/content-audit.test.ts --exclude tests/lib/book-yaml.test.ts",

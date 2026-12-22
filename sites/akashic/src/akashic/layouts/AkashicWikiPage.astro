@@ -1,0 +1,44 @@
+---
+import CoreWikiPage from "@spheres-wiki/core/layouts/WikiPage.astro";
+import AkashicHeader from "@/akashic/components/AkashicHeader.astro";
+import AkashicHeadStyle from "@/akashic/components/AkashicHeadStyle.astro";
+import AkashicSidebar from "@/akashic/components/AkashicSidebar.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  activeNamespace?: string;
+  pagefindIgnore?: boolean;
+  mobileFlush?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex,
+  activeNamespace,
+  pagefindIgnore,
+  mobileFlush,
+} = Astro.props;
+---
+
+<CoreWikiPage
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  noindex={noindex}
+  activeNamespace={activeNamespace}
+  pagefindIgnore={pagefindIgnore}
+  mobileFlush={mobileFlush}
+  coreSprite="akashic"
+  faviconPngOnly={true}
+>
+  <slot name="head" slot="head" />
+  <AkashicHeadStyle slot="head-style" />
+  <AkashicHeader slot="header" />
+  <AkashicSidebar slot="sidebar" />
+  <slot />
+</CoreWikiPage>

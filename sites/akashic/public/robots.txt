@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akashic.spheres.wiki/sitemap-index.xml

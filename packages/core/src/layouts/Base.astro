@@ -31,7 +31,9 @@ interface Props {
   /** Include the early-boot collage cover shuffle snippet (system landing pages only). */
   includeCollageShuffle?: boolean;
   /** Scope the inline CoreSvgSprite to avoid shipping unused symbols on entry detail pages. */
-  coreSprite?: "full" | "cart" | "minimal" | "none";
+  coreSprite?: "full" | "cart" | "minimal" | "akashic" | "none";
+  /** Emit only a PNG favicon link when the site ships no SVG/ICO/apple-touch favicons. */
+  faviconPngOnly?: boolean;
 }
 
 const {
@@ -43,6 +45,7 @@ const {
   extraEarlyBootScripts = [],
   includeCollageShuffle = false,
   coreSprite = "full",
+  faviconPngOnly = false,
 } = Astro.props;
 
 initTagTooltipCollector(Astro.locals);
@@ -364,9 +367,15 @@ const cspContent = buildContentSecurityPolicy(
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
-    <link rel="shortcut icon" href={url("/favicon.ico")} />
-    <link rel="apple-touch-icon" sizes="180x180" href={url("/apple-touch-icon.png")} />
+    {faviconPngOnly ? (
+      <link rel="icon" type="image/png" sizes="32x32" href={url("/favicon.png")} />
+    ) : (
+      <>
+        <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+        <link rel="shortcut icon" href={url("/favicon.ico")} />
+        <link rel="apple-touch-icon" sizes="180x180" href={url("/apple-touch-icon.png")} />
+      </>
+    )}
     <link rel="canonical" href={canonicalUrl} />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}

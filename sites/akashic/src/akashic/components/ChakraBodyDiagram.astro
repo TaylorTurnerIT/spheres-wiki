@@ -1,0 +1,115 @@
+---
+import { CHAKRA_SLOTS, type ChakraSlotMeta } from "@/config/site";
+import { url } from "@spheres-wiki/core/lib/url";
+
+interface Props {
+  slotCounts?: Readonly<Record<string, number>>;
+}
+
+const { slotCounts = {} } = Astro.props;
+
+const slotById = new Map<string, ChakraSlotMeta>(
+  CHAKRA_SLOTS.map((slot) => [slot.id, slot]),
+);
+
+const LEFT_IDS = ["headband", "neck", "hands", "wrists", "blood", "belt"] as const;
+const RIGHT_IDS = ["head", "shoulders", "ring", "chest", "body", "feet"] as const;
+const SPECIAL_IDS = ["voice", "storm", "interface", "minor"] as const;
+
+const pickSlots = (ids: readonly string[]) =>
+  ids.map((id) => slotById.get(id)).filter((s): s is ChakraSlotMeta => Boolean(s));
+
+const leftSlots = pickSlots(LEFT_IDS);
+const rightSlots = pickSlots(RIGHT_IDS);
+const specialSlots = pickSlots(SPECIAL_IDS);
+
+const orderedCoreSlots = [
+  ...leftSlots.map((slot) => ({ slot, side: "left" as const })),
+  ...rightSlots.map((slot) => ({ slot, side: "right" as const })),
+];
+
+const countLabel = (id: string): string | null => {
+  const n = slotCounts[id];
+  if (typeof n !== "number" || n <= 0) return null;
+  return n === 1 ? "1 veil" : `${n} veils`;
+};
+---
+
+<div class="ak-body-diagram" role="region" aria-label="Interactive chakra slot body diagram">
+  <div class="ak-body-stage">
+    <div class="ak-body-figure-frame" aria-hidden="true">
+      <svg
+        class="ak-body-figure"
+        viewBox="0 0 512 512"
+        focusable="false"
+      >
+        <use href="#ak-vitruvian-man" />
+      </svg>
+    </div>
+
+    {orderedCoreSlots.map(({ slot, side }) => {
+      const veilCount = countLabel(slot.id);
+      return (
+        <div
+          class:list={[
+            "ak-body-item",
+            `ak-body-item--${side}`,
+            `ak-body-item--${slot.id}`,
+          ]}
+        >
+          <a
+            href={url(`/veils/slot/${slot.id}/`)}
+            class="ak-body-slot"
+            data-slot={slot.id}
+            data-astro-prefetch="hover"
+            aria-label={`${slot.label} slot (${slot.tierLabel}, ${slot.region})${veilCount ? `, ${veilCount}` : ""}`}
+          >
+            <span class="ak-body-slot-top">
+              <span class="ak-body-slot-name">{slot.label}</span>
+              <span class="ak-body-slot-tier">{slot.tierLabel.replace(" Chakra", "")}</span>
+            </span>
+            <span class="ak-body-slot-region">
+              {slot.region}
+              {veilCount && <span class="ak-body-slot-count"> · {veilCount}</span>}
+            </span>
+          </a>
+
+          <span class="ak-body-leader" aria-hidden="true">
+            <span class="ak-body-seg ak-body-seg--1"></span>
+            <span class="ak-body-seg ak-body-seg--2"></span>
+            <span class="ak-body-seg ak-body-seg--3"></span>
+            {slot.id === "shoulders" && <span class="ak-body-seg ak-body-seg--4"></span>}
+          </span>
+
+          <span class="ak-body-dot" aria-hidden="true"></span>
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="ak-body-specials" aria-label="Special and resonance chakra slots">
+    <p class="ak-body-specials-label">Special &amp; Resonance Slots</p>
+    <div class="ak-body-specials-grid">
+      {specialSlots.map((slot) => {
+        const veilCount = countLabel(slot.id);
+        return (
+          <a
+            href={url(`/veils/slot/${slot.id}/`)}
+            class="ak-body-special"
+            data-slot={slot.id}
+            data-astro-prefetch="hover"
+          >
+            <span class="ak-body-special-top">
+              <span class="ak-body-special-name">{slot.label}</span>
+              <span class="ak-body-special-tier">{slot.tierLabel}</span>
+            </span>
+            <span class="ak-body-special-region">
+              {slot.region}
+              {veilCount && <span class="ak-body-slot-count"> · {veilCount}</span>}
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</div>

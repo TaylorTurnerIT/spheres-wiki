@@ -1,0 +1,198 @@
+---
+import AkashicHeroArt from "@/akashic/components/AkashicHeroArt.astro";
+import AkashicSearchBar from "@/akashic/components/AkashicSearchBar.astro";
+import ChakraBodyDiagram from "@/akashic/components/ChakraBodyDiagram.astro";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  HOME_PILLARS,
+  SPHERES_CROSSOVERS,
+  SYSTEMS,
+} from "@/config/site";
+import RecentJumpStrip from "@spheres-wiki/core/components/RecentJumpStrip.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="Akashic Mysteries Wiki — Pathfinder 1e Veilweaving & Essence Reference"
+  description="Fast, searchable Pathfinder 1e reference wiki for Akashic Mysteries: veils, 16 chakra slots, essence, veilweaving classes, constellations, titles, feats, and disciplines."
+  pagefindIgnore={true}
+>
+  <section class="ak-hero" aria-label="Akashic Mysteries search">
+    <AkashicHeroArt />
+    <p class="ak-hero-eyebrow">Pathfinder 1e · Akashic Reference</p>
+    <h1 class="ak-hero-title">Akashic Mysteries</h1>
+    <p class="ak-hero-subtitle">Veils, Chakras, Essence &amp; Veilweaving Classes</p>
+
+    <AkashicSearchBar
+      wrapId="hero-search"
+      comboboxId="hero-search-combobox"
+      buttonId="hero-search-icon-btn"
+      inputId="hero-search-input"
+      resultsId="hero-search-results"
+      buttonLabel="Open full search"
+    />
+
+    <RecentJumpStrip id="hero-recent-jump" variant="hero" />
+  </section>
+
+  <section class="ak-chakra-strip" aria-labelledby="chakra-strip-heading">
+    <div class="ak-chakra-head">
+      <h2 id="chakra-strip-heading" class="ak-chakra-title">
+        Browse Veils by Chakra Slot
+      </h2>
+      <span class="ak-chakra-meta">All 16 Slots · Hover or Focus to Trace</span>
+    </div>
+    <ChakraBodyDiagram />
+  </section>
+
+  <SectionHeading label="System Directories" />
+
+  <div class="ak-pillar-grid">
+    {HOME_PILLARS.map((pillar) => {
+      const sys = SYSTEMS[pillar.systemId];
+      if (!sys) return null;
+      return (
+        <article class={`ak-pillar-card ${sys.cssKey}`}>
+          <div class="ak-pillar-head">
+            <h2 class="ak-pillar-title">
+              <a href={url(sys.route)} data-astro-prefetch="hover">{sys.label}</a>
+            </h2>
+            <span class="ak-pillar-count">{pillar.countLabel}</span>
+          </div>
+          <p class="ak-pillar-desc">{sys.description}</p>
+          <div class="ak-pillar-links">
+            {pillar.links.map((link, idx) => (
+              <>
+                {idx > 0 && <span class="ak-pillar-sep" aria-hidden="true">&middot;</span>}
+                <a
+                  href={url(link.href)}
+                  class:list={[
+                    "ak-pillar-link",
+                    { "ak-pillar-link--em": Boolean(link.emphasized) },
+                  ]}
+                  data-astro-prefetch="hover"
+                >
+                  {link.label}
+                </a>
+              </>
+            ))}
+          </div>
+          <div class="ak-pillar-footer">
+            <a
+              href={url(pillar.buttonHref)}
+              class="ak-pillar-btn"
+              data-astro-prefetch="hover"
+            >
+              {pillar.buttonLabel}
+            </a>
+            <span
+              class:list={[
+                "ak-pillar-tag",
+                { "ak-pillar-tag--rules": Boolean(pillar.tagIsRules) },
+              ]}
+            >
+              {pillar.tagLabel}
+            </span>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <section class="ak-crossover" aria-labelledby="spheres-crossover-heading">
+    <div class="ak-crossover-head">
+      <div>
+        <h2 id="spheres-crossover-heading" class="ak-crossover-title">
+          @spheres: Akashic Crossovers
+        </h2>
+        <p class="ak-crossover-sub">
+          Spheres-Akashic books stay canonical on spheres.wiki so nothing is duplicated across the network.
+        </p>
+      </div>
+      <a
+        href="https://spheres.wiki/power/veilweaving/"
+        class="ak-crossover-cta"
+        rel="noopener"
+      >
+        Open on Spheres ↗
+      </a>
+    </div>
+    <div class="ak-crossover-grid">
+      {SPHERES_CROSSOVERS.map((book) => (
+        <a href={book.href} class="ak-crossover-item" rel="noopener">
+          <span class="ak-crossover-item-name">{book.title} ↗</span>
+          <span class="ak-crossover-item-meta">
+            {book.publisher} &middot; {book.entries} canonical entries on spheres.wiki
+          </span>
+          <span class="ak-crossover-item-note">{book.note}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</AkashicWikiPage>
+
+<script>
+  import {
+    attachHomeTypeToSearch,
+    attachQuickSearch,
+  } from "@spheres-wiki/core/lib/quickSearch";
+
+  let cleanupHeroSearch = () => {};
+
+  document.addEventListener("astro:before-swap", () => {
+    cleanupHeroSearch();
+    cleanupHeroSearch = () => {};
+  });
+
+  document.addEventListener("astro:page-load", () => {
+    cleanupHeroSearch();
+    const heroInput = document.getElementById(
+      "hero-search-input",
+    ) as HTMLInputElement | null;
+    const heroResults = document.getElementById(
+      "hero-search-results",
+    ) as HTMLElement | null;
+    const heroIconBtn = document.getElementById(
+      "hero-search-icon-btn",
+    ) as HTMLButtonElement | null;
+
+    if (!heroInput || !heroResults) return;
+
+    const controller = new AbortController();
+    attachQuickSearch({
+      input: heroInput,
+      resultsDiv: heroResults,
+      iconBtn: heroIconBtn,
+      signal: controller.signal,
+    });
+    attachHomeTypeToSearch(controller.signal);
+
+    const headerAnchor = document.querySelector(
+      ".header-search-anchor.header-search--fade",
+    ) as HTMLElement | null;
+    const heroSearchWrap = document.getElementById("hero-search");
+
+    if (headerAnchor && heroSearchWrap) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              headerAnchor.classList.remove("is-scrolled-in");
+            } else {
+              headerAnchor.classList.add("is-scrolled-in");
+            }
+          }
+        },
+        { rootMargin: "-56px 0px 0px 0px", threshold: 0 },
+      );
+      observer.observe(heroSearchWrap);
+      controller.signal.addEventListener("abort", () => {
+        observer.disconnect();
+        headerAnchor.classList.remove("is-scrolled-in");
+      });
+    }
+
+    cleanupHeroSearch = () => controller.abort();
+  });
+</script>
