@@ -1,0 +1,50 @@
+---
+import { render } from "astro:content";
+import AkashicEntryDetail from "@/akashic/components/AkashicEntryDetail.astro";
+import {
+  capitalizeLabel,
+  loadAkashicCatalog,
+  type AkashicArchetypeEntry,
+} from "@/akashic/lib/akashicCatalog";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
+  return catalog.archetypes.map((arch) => ({
+    params: { archetype: arch.id },
+    props: { arch },
+  }));
+}
+
+interface Props {
+  arch: AkashicArchetypeEntry;
+}
+
+const { arch } = Astro.props;
+const catalog = await loadAkashicCatalog();
+const raw = catalog.store.rawEntries.get(`archetype:classes:${arch.id}`);
+const rendered = raw ? await render(raw) : null;
+const sourceBook = catalog.books.get(arch.sourceBook);
+---
+
+<AkashicEntryDetail
+  system="classes"
+  title={`${arch.name} — Akashic Mysteries Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Classes & Paths", href: url("/classes/") },
+    { label: "Archetypes", href: url("/archetypes/") },
+    { label: arch.name },
+  ]}
+  name={arch.name}
+  tagIds={["archetype"]}
+  tagMap={catalog.tagMap}
+  bookMetaMap={catalog.books}
+  sourceBook={sourceBook}
+  Content={rendered?.Content}
+  headings={rendered?.headings ?? []}
+  summary={arch.summary}
+  body={arch.body}
+  metadata={{ "Parent Class": capitalizeLabel(arch.className) }}
+  pagefindFilters={["Archetype"]}
+/>

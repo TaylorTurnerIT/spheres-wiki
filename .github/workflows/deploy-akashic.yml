@@ -1,0 +1,55 @@
+name: Deploy Akashic Wiki
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "sites/akashic/**"
+      - "packages/core/**"
+      - "packages/pf1e/**"
+      - "package.json"
+      - "bun.lock"
+      - ".github/workflows/deploy-akashic.yml"
+  push:
+    branches: [main]
+    paths:
+      - "sites/akashic/**"
+      - "packages/core/**"
+      - "packages/pf1e/**"
+      - "package.json"
+      - "bun.lock"
+      - ".github/workflows/deploy-akashic.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-akashic-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.13"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type-check Akashic site
+        run: bun run check:akashic
+
+      - name: Build Akashic site and Pagefind index
+        run: bun run build:akashic
+
+      - name: Deploy to Cloudflare Workers Static Assets
+        if: github.event_name != 'pull_request' && env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bunx wrangler deploy --config sites/akashic/wrangler.jsonc

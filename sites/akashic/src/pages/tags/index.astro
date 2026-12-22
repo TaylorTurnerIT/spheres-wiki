@@ -1,0 +1,49 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+
+function countForTag(tagId: string): number {
+  let n = 0;
+  for (const v of catalog.veils) if (v.tags.includes(tagId)) n += 1;
+  for (const f of catalog.feats) if (f.tags.includes(tagId)) n += 1;
+  for (const m of catalog.maneuvers) if (m.tags.includes(tagId)) n += 1;
+  for (const i of catalog.investitures) if (i.tags.includes(tagId)) n += 1;
+  for (const it of catalog.magicItems) if (it.tags.includes(tagId)) n += 1;
+  for (const a of catalog.archetypes) if (a.tags.includes(tagId)) n += 1;
+  return n;
+}
+
+const tags = [...catalog.tagMap.values()]
+  .map((tag) => ({ tag, count: countForTag(tag.id) }))
+  .filter((item) => item.count > 0)
+  .sort((a, b) => a.tag.priority - b.tag.priority || a.tag.label.localeCompare(b.tag.label));
+---
+
+<AkashicWikiPage
+  title="Tags — Akashic Mysteries Wiki"
+  description="Browse veils, feats, maneuvers, investitures, archetypes, and items by tag."
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Tags" },
+  ]} />
+
+  <h1 class="page-title">Tags</h1>
+  <hr class="page-title-rule" />
+  <SectionHeading label={`All Active Tags (${tags.length})`} />
+  <div class="ak-dir-grid">
+    {tags.map(({ tag, count }) => (
+      <a href={url(`/tags/${tag.id}/`)} class="ak-dir-card" data-astro-prefetch="hover">
+        <span class="ak-dir-card-title">{tag.label}</span>
+        <span class="ak-dir-card-meta">{count} {count === 1 ? "entry" : "entries"}</span>
+        {tag.description && <span class="ak-dir-card-desc">{tag.description}</span>}
+      </a>
+    ))}
+  </div>
+</AkashicWikiPage>

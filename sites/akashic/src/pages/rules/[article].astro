@@ -1,0 +1,51 @@
+---
+import { render } from "astro:content";
+import AkashicEntryDetail from "@/akashic/components/AkashicEntryDetail.astro";
+import {
+  loadAkashicCatalog,
+  type AkashicArticleEntry,
+} from "@/akashic/lib/akashicCatalog";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
+  return catalog.articles
+    .filter((article) => article.id !== "veilweaving-rules")
+    .map((article) => ({
+      params: { article: article.id },
+      props: { article },
+    }));
+}
+
+interface Props {
+  article: AkashicArticleEntry;
+}
+
+const { article } = Astro.props;
+const catalog = await loadAkashicCatalog();
+const raw = catalog.store.rawEntries.get(
+  `article:${article.system}:${article.id}`,
+);
+const rendered = raw ? await render(raw) : null;
+const sourceBook = catalog.books.get(article.sourceBook);
+---
+
+<AkashicEntryDetail
+  system={article.system || "veils"}
+  title={`${article.name} — Akashic Mysteries Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Rules & Reference", href: url("/rules/") },
+    { label: article.name },
+  ]}
+  name={article.name}
+  tagIds={[]}
+  tagMap={catalog.tagMap}
+  bookMetaMap={catalog.books}
+  sourceBook={sourceBook}
+  Content={rendered?.Content}
+  headings={rendered?.headings ?? []}
+  summary={article.summary}
+  body={article.body}
+  pagefindFilters={["Article"]}
+/>

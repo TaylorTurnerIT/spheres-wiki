@@ -1,14 +1,16 @@
 ---
 import { render } from "astro:content";
-import { resolveEntryStore } from "@/akashic/entryStore";
 import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { articleHref, getBookTitle, loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
 import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
 import { url } from "@spheres-wiki/core/lib/url";
 
-const store = await resolveEntryStore();
-const rawRules = store.rawEntries.get("article:veils:veilweaving-rules");
+const catalog = await loadAkashicCatalog();
+const rawRules = catalog.store.rawEntries.get("article:veils:veilweaving-rules");
 const rendered = rawRules ? await render(rawRules) : null;
 const Content = rendered?.Content;
+const otherArticles = catalog.articles.filter((a) => a.id !== "veilweaving-rules");
 ---
 
 <AkashicWikiPage
@@ -31,4 +33,21 @@ const Content = rendered?.Content;
       <p>Veilweaving rules are loading.</p>
     )}
   </article>
+
+  <SectionHeading label={`All Rules, Races & Reference Guides (${otherArticles.length})`} />
+  <div class="ak-dir-grid">
+    {otherArticles.map((art) => (
+      <a
+        href={url(articleHref(art))}
+        class="ak-dir-card"
+        data-astro-prefetch="hover"
+      >
+        <span class="ak-dir-card-title">{art.name}</span>
+        <span class="ak-dir-card-meta">
+          {getBookTitle(catalog.books, art.sourceBook) ?? art.sourceBook}
+        </span>
+        {art.summary && <span class="ak-dir-card-desc">{art.summary}</span>}
+      </a>
+    ))}
+  </div>
 </AkashicWikiPage>

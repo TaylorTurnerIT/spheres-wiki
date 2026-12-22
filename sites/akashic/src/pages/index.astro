@@ -3,6 +3,7 @@ import AkashicHeroArt from "@/akashic/components/AkashicHeroArt.astro";
 import AkashicSearchBar from "@/akashic/components/AkashicSearchBar.astro";
 import ChakraBodyDiagram from "@/akashic/components/ChakraBodyDiagram.astro";
 import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
 import {
   HOME_PILLARS,
   SPHERES_CROSSOVERS,
@@ -11,6 +12,19 @@ import {
 import RecentJumpStrip from "@spheres-wiki/core/components/RecentJumpStrip.astro";
 import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
 import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const titleVeilCount = catalog.veils.filter((v) => v.veilKind === "title").length;
+const veilSetCount = new Set(
+  catalog.veils.map((v) => v.veilSet).filter(Boolean),
+).size;
+
+const pillarCountLabels: Record<string, string> = {
+  veils: `${catalog.veils.length} Veils`,
+  classes: `${catalog.classes.length} Classes · ${catalog.archetypes.length} Arch.`,
+  astral: `${veilSetCount} Sets · ${titleVeilCount} Titles · ${catalog.investitures.length} Inv.`,
+  essence: `${catalog.feats.length} Feats · ${catalog.maneuvers.length} Man. · ${catalog.magicItems.length} Items`,
+};
 ---
 
 <AkashicWikiPage
@@ -41,9 +55,11 @@ import { url } from "@spheres-wiki/core/lib/url";
       <h2 id="chakra-strip-heading" class="ak-chakra-title">
         Browse Veils by Chakra Slot
       </h2>
-      <span class="ak-chakra-meta">All 16 Slots · Hover or Focus to Trace</span>
+      <span class="ak-chakra-meta">
+        {catalog.veils.length} Veils Across 16 Slots · Hover or Focus to Trace
+      </span>
     </div>
-    <ChakraBodyDiagram />
+    <ChakraBodyDiagram slotCounts={catalog.slotCounts} />
   </section>
 
   <SectionHeading label="System Directories" />
@@ -58,7 +74,9 @@ import { url } from "@spheres-wiki/core/lib/url";
             <h2 class="ak-pillar-title">
               <a href={url(sys.route)} data-astro-prefetch="hover">{sys.label}</a>
             </h2>
-            <span class="ak-pillar-count">{pillar.countLabel}</span>
+            <span class="ak-pillar-count">
+              {pillarCountLabels[pillar.systemId] ?? pillar.countLabel}
+            </span>
           </div>
           <p class="ak-pillar-desc">{sys.description}</p>
           <div class="ak-pillar-links">

@@ -1,22 +1,65 @@
 ---
+import { render } from "astro:content";
+import AkashicVeilCard from "@/akashic/components/AkashicVeilCard.astro";
 import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  loadAkashicCatalog,
+  type AkashicVeilEntry,
+} from "@/akashic/lib/akashicCatalog";
 import { CHAKRA_SLOTS, type ChakraSlotMeta } from "@/config/site";
 import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import MobileToc from "@spheres-wiki/core/components/MobileToc.astro";
 import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import TableOfContents from "@spheres-wiki/core/components/TableOfContents.astro";
 import { url } from "@spheres-wiki/core/lib/url";
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
   return CHAKRA_SLOTS.map((slot) => ({
     params: { slot: slot.id },
-    props: { slot },
+    props: {
+      slot,
+      slotVeils: catalog.veils.filter((veil) => veil.slots.includes(slot.id)),
+      slotCounts: catalog.slotCounts,
+    },
   }));
 }
 
 interface Props {
   slot: ChakraSlotMeta;
+  slotVeils: AkashicVeilEntry[];
+  slotCounts: Record<string, number>;
 }
 
-const { slot } = Astro.props;
+const { slot, slotVeils, slotCounts } = Astro.props;
+const catalog = await loadAkashicCatalog();
+
+const renderedVeils = await Promise.all(
+  slotVeils.map(async (veil) => {
+    const raw = catalog.store.rawEntries.get(`veil:veils:${veil.id}`);
+    const rendered = raw ? await render(raw) : null;
+    return { veil, Content: rendered?.Content ?? null };
+  }),
+);
+
+const tocOverview = {
+  id: "overview",
+  label: `${slot.label} Slot (${slotVeils.length})`,
+};
+const tocGroups =
+  slotVeils.length > 0
+    ? [
+        {
+          label: `${slot.label} Veils`,
+          categories: slotVeils.map((v) => ({ id: v.id, label: v.name })),
+        },
+      ]
+    : [];
+const mobileTocItems = slotVeils.map((v) => ({
+  id: v.id,
+  label: v.name,
+  children: [],
+}));
 ---
 
 <AkashicWikiPage
@@ -30,35 +73,57 @@ const { slot } = Astro.props;
     { label: `${slot.label} Slot` },
   ]} />
 
-  <h1 class="page-title">{slot.label} Slot Veils</h1>
+  <h1 class="page-title" id="overview">{slot.label} Slot Veils</h1>
   <hr class="page-title-rule" />
   <p class="ak-page-intro">
-    <strong>{slot.tierLabel}.</strong> {slot.description}
+    <strong>{slot.tierLabel} ({slotVeils.length} {slotVeils.length === 1 ? "veil" : "veils"}).</strong>{" "}
+    {slot.description}
   </p>
 
-  <div class="ak-notice-panel">
-    <h2>Inline Aggregate Slot View</h2>
-    <p>
-      Every veil eligible for the <strong>{slot.label}</strong> chakra renders in full inline
-      on this page via <code>EntryCard</code> once the veil catalog lands in PR 2, keeping
-      complete rules 1 click from Home while preserving standalone veil permalinks.
-    </p>
+  {mobileTocItems.length > 0 && <MobileToc items={mobileTocItems} />}
+
+  <div class="ak-aggregate-layout">
+    <div>
+      {renderedVeils.length > 0 ? (
+        <div class="ak-entry-stack">
+          {renderedVeils.map(({ veil, Content }) => (
+            <AkashicVeilCard
+              id={veil.id}
+              veil={veil}
+              Content={Content}
+              tagMap={catalog.tagMap}
+              books={catalog.books}
+              system="veils"
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="ak-empty-note">
+          No veils from the currently imported books occupy the{" "}
+          <strong>{slot.label}</strong> chakra slot yet. Additional expanded-slot veils
+          arrive in the Library of Metzofitz expansion.
+        </div>
+      )}
+    </div>
+
+    {tocGroups.length > 0 && (
+      <aside class="ak-aggregate-rail" aria-label="Veils on this page">
+        <TableOfContents overview={tocOverview} groups={tocGroups} />
+      </aside>
+    )}
   </div>
 
   <SectionHeading label="Jump to Another Chakra Slot" />
-  <div class="ak-chakra-grid">
+  <div class="ak-slot-nav-grid">
     {CHAKRA_SLOTS.map((other) => (
       <a
         href={url(`/veils/slot/${other.id}/`)}
-        class:list={[
-          "ak-chakra-link",
-          { "ak-chakra-link--special": Boolean(other.isSpecial) },
-        ]}
+        class="ak-slot-nav-link"
         aria-current={other.id === slot.id ? "page" : undefined}
         data-astro-prefetch="hover"
       >
         <span>{other.label}</span>
-        <span class="ak-chakra-tier">{other.tierShort}</span>
+        <span class="ak-slot-nav-count">({slotCounts[other.id] ?? 0})</span>
       </a>
     ))}
   </div>

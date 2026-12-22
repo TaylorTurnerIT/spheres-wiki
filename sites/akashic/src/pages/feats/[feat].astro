@@ -1,0 +1,49 @@
+---
+import { render } from "astro:content";
+import AkashicEntryDetail from "@/akashic/components/AkashicEntryDetail.astro";
+import {
+  capitalizeLabel,
+  loadAkashicCatalog,
+  type AkashicFeatEntry,
+} from "@/akashic/lib/akashicCatalog";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
+  return catalog.feats.map((feat) => ({
+    params: { feat: feat.id },
+    props: { feat },
+  }));
+}
+
+interface Props {
+  feat: AkashicFeatEntry;
+}
+
+const { feat } = Astro.props;
+const catalog = await loadAkashicCatalog();
+const raw = catalog.store.rawEntries.get(`feat:essence:${feat.id}`);
+const rendered = raw ? await render(raw) : null;
+const sourceBook = catalog.books.get(feat.sourceBook);
+---
+
+<AkashicEntryDetail
+  system="essence"
+  title={`${feat.name} — Akashic Mysteries Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Feats & Martial", href: url("/feats/") },
+    { label: feat.name },
+  ]}
+  name={feat.name}
+  tagIds={feat.tags}
+  tagMap={catalog.tagMap}
+  bookMetaMap={catalog.books}
+  sourceBook={sourceBook}
+  Content={rendered?.Content}
+  headings={rendered?.headings ?? []}
+  summary={feat.summary}
+  body={feat.body}
+  metadata={{ Category: capitalizeLabel(feat.category ?? "general") }}
+  pagefindFilters={["Feat"]}
+/>

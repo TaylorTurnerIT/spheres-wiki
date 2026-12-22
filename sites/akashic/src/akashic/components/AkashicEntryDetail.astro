@@ -1,0 +1,120 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import DetailSummaryCard from "@spheres-wiki/core/components/DetailSummaryCard.astro";
+import PagefindMetadata from "@spheres-wiki/core/components/PagefindMetadata.astro";
+import SourceBookCallout from "@spheres-wiki/core/components/SourceBookCallout.astro";
+import TagBadge from "@spheres-wiki/core/components/TagBadge.astro";
+import type { CoreBookMeta, CoreTagEntry } from "@spheres-wiki/core/contracts/entryPlugin";
+import { EXCLUDE_SENTINEL, type RenderedHeading } from "@spheres-wiki/core/lib/articleToc";
+import { isDisplayableSourceBook } from "@spheres-wiki/core/lib/bookCuration";
+import { extractEntrySummary } from "@spheres-wiki/core/lib/entrySummary";
+import { resolveSystem } from "@spheres-wiki/core/lib/systems";
+
+interface Props {
+  system: string;
+  title: string;
+  crumbs: { label: string; href?: string }[];
+  name: string;
+  tagIds: string[];
+  tagMap: ReadonlyMap<string, CoreTagEntry>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
+  sourceBook?: CoreBookMeta;
+  Content?: any;
+  headings?: RenderedHeading[];
+  summary?: string;
+  body?: string;
+  metadata?: Record<string, string>;
+  entryLists?: { label: string; items: { name: string; href?: string }[] }[];
+  pagefindFilters?: string[];
+  pagefindMeta?: Record<string, string>;
+}
+
+const {
+  system,
+  title,
+  crumbs,
+  name,
+  tagIds,
+  tagMap,
+  bookMetaMap,
+  sourceBook,
+  Content,
+  headings = [],
+  summary,
+  body,
+  metadata,
+  entryLists = [],
+  pagefindFilters = [],
+  pagefindMeta = {},
+} = Astro.props;
+
+const sysConfig = resolveSystem(system)!;
+const hasSourceBook = isDisplayableSourceBook(sourceBook);
+const visibleHeadings = headings.filter((h) => !h.text.includes(EXCLUDE_SENTINEL));
+const hasDetailToc = visibleHeadings.length >= 2;
+const hasRail = hasSourceBook || hasDetailToc;
+const pageDescription = summary || extractEntrySummary(body) || undefined;
+const resolvedMeta = {
+  ...pagefindMeta,
+  ...(hasSourceBook ? { book: sourceBook.title } : {}),
+};
+---
+
+<AkashicWikiPage
+  title={title}
+  description={pageDescription}
+  activeNamespace={system}
+>
+  <Breadcrumb crumbs={crumbs} />
+
+  <div class:list={["content-columns", !hasRail && "content-columns--single"]}>
+    <div class="content-main">
+      <PagefindMetadata meta={resolvedMeta} filters={pagefindFilters} />
+      <h1 class={`page-title ${sysConfig.cssKey}`} id="overview" data-pagefind-weight="2.0">
+        {name}
+      </h1>
+      {tagIds.length > 0 && (
+        <div class="talent-page-meta" data-pagefind-ignore>
+          {tagIds.map((tagId) => (
+            <TagBadge
+              tagId={tagId}
+              tagMap={tagMap}
+              bookMetaMap={bookMetaMap}
+              asSpan={!tagMap.has(tagId)}
+            />
+          ))}
+        </div>
+      )}
+      <hr class="page-title-rule" />
+
+      <DetailSummaryCard metadata={metadata} entryLists={entryLists} />
+
+      {Content ? (
+        <div class="entry-description"><Content /></div>
+      ) : (
+        <p class="entry-description"><em>Description coming soon.</em></p>
+      )}
+    </div>
+
+    {hasRail && (
+      <aside class="right-rail" aria-label="Page contents">
+        {hasDetailToc && (
+          <nav class="toc detail-toc" aria-label="On this page">
+            <p class="toc-title">On This Page</p>
+            <ul class="toc-list">
+              {visibleHeadings.map((heading) => (
+                <li>
+                  <a href={`#${heading.slug}`} class="detail-toc-link">
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <SourceBookCallout book={sourceBook} />
+      </aside>
+    )}
+  </div>
+</AkashicWikiPage>

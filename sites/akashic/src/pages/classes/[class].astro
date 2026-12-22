@@ -1,0 +1,142 @@
+---
+import { render } from "astro:content";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  formatSlotLabel,
+  getVeilsForClass,
+  groupVeilsBySlot,
+  loadAkashicCatalog,
+  VEIL_KIND_LABELS,
+  type AkashicClassEntry,
+} from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import DetailSummaryCard from "@spheres-wiki/core/components/DetailSummaryCard.astro";
+import SourceBookCallout from "@spheres-wiki/core/components/SourceBookCallout.astro";
+import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
+  return catalog.classes.map((cls) => ({
+    params: { class: cls.id },
+    props: { cls },
+  }));
+}
+
+interface Props {
+  cls: AkashicClassEntry;
+}
+
+const { cls } = Astro.props;
+const catalog = await loadAkashicCatalog();
+const raw = catalog.store.rawEntries.get(`class:classes:${cls.id}`);
+const rendered = raw ? await render(raw) : null;
+const Content = rendered?.Content;
+const sourceBook = catalog.books.get(cls.sourceBook);
+
+const classVeils = getVeilsForClass(catalog.veils, cls.id);
+const slotGroups = groupVeilsBySlot(classVeils);
+
+const metadata: Record<string, string> = {};
+if (cls.hitDie) metadata["Hit Die"] = `d${cls.hitDie}`;
+if (cls.skillRanks !== undefined) {
+  metadata["Skill Ranks"] = `${cls.skillRanks} + Int modifier`;
+}
+if (cls.maxLevel) metadata.Levels = `${cls.maxLevel}`;
+metadata.Type = cls.isPrestige ? "Prestige Class" : "Base Class";
+
+const tabs = [
+  {
+    label: "Class Features & Progression",
+    slug: "features",
+    showToc: false,
+    system: "classes",
+  },
+  {
+    label: `Veil List (${classVeils.length})`,
+    slug: "veils",
+    showToc: false,
+    system: "veils",
+  },
+];
+---
+
+<AkashicWikiPage
+  title={`${cls.name} — Akashic Mysteries Wiki`}
+  description={cls.summary}
+  activeNamespace="classes"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Classes & Paths", href: url("/classes/") },
+    { label: cls.name },
+  ]} />
+
+  <div class="content-columns">
+    <div class="content-main">
+      <h1 class="page-title classes" id="overview">{cls.name}</h1>
+      <hr class="page-title-rule" />
+      <DetailSummaryCard metadata={metadata} />
+
+      <TabbedContent tabs={tabs} defaultTab="features" id={`class-${cls.id}`} system="classes">
+        <div slot="features" class="entry-description">
+          {Content ? <Content /> : <p><em>Class description coming soon.</em></p>}
+        </div>
+
+        <div slot="veils">
+          {classVeils.length > 0 ? (
+            <>
+              <p class="ak-page-intro">
+                Every veil available to the <strong>{cls.name}</strong> from currently
+                imported books ({classVeils.length} veils grouped by chakra slot).{" "}
+                {cls.id === "zodiac" && (
+                  <span>The Zodiac draws from the Lunar veil list.</span>
+                )}
+              </p>
+              <div class="ak-veil-list-groups">
+                {slotGroups.map((group) => (
+                  <section class="ak-veil-list-card">
+                    <h3>
+                      <a href={url(`/veils/slot/${group.slotId}/`)} data-astro-prefetch="hover">
+                        {group.label} Slot ({group.veils.length})
+                      </a>
+                    </h3>
+                    <ul>
+                      {group.veils.map((veil) => (
+                        <li>
+                          <a href={url(`/veils/${veil.id}/`)} data-astro-prefetch="hover">
+                            {veil.name}
+                          </a>
+                          {veil.veilKind !== "standard" && (
+                            <span class="ak-veil-list-meta">
+                              {" "}({VEIL_KIND_LABELS[veil.veilKind] ?? veil.veilKind})
+                            </span>
+                          )}
+                          {veil.slots.length > 1 && (
+                            <span class="ak-veil-list-meta">
+                              {" "}· Also {veil.slots.filter((s) => s !== group.slotId).map(formatSlotLabel).join(", ")}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div class="ak-empty-note">
+              {cls.isPrestige
+                ? `${cls.name} advances veilweaving from a base veilweaving class rather than defining a separate veil list.`
+                : `No veils explicitly list ${cls.name} in the currently imported books.`}
+            </div>
+          )}
+        </div>
+      </TabbedContent>
+    </div>
+
+    <aside class="right-rail" aria-label="Source book">
+      <SourceBookCallout book={sourceBook} />
+    </aside>
+  </div>
+</AkashicWikiPage>

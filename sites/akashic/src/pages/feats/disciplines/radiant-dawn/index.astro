@@ -1,0 +1,131 @@
+---
+import { render } from "astro:content";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  capitalizeLabel,
+  getBookTitle,
+  loadAkashicCatalog,
+} from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import EntryCard from "@spheres-wiki/core/components/EntryCard.astro";
+import MobileToc from "@spheres-wiki/core/components/MobileToc.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import TableOfContents from "@spheres-wiki/core/components/TableOfContents.astro";
+import { levelLabel } from "@spheres-wiki/core/lib/levelLabel";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const rdManeuvers = catalog.maneuvers
+  .filter((m) => m.discipline === "radiant-dawn")
+  .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
+
+const rawOverview = catalog.store.rawEntries.get(
+  "article:essence:radiant-dawn-discipline",
+);
+const renderedOverview = rawOverview ? await render(rawOverview) : null;
+const OverviewContent = renderedOverview?.Content;
+
+const renderedManeuvers = await Promise.all(
+  rdManeuvers.map(async (m) => {
+    const raw = catalog.store.rawEntries.get(`maneuver:essence:${m.id}`);
+    const rendered = raw ? await render(raw) : null;
+    return { maneuver: m, Content: rendered?.Content ?? null };
+  }),
+);
+
+const levels = [...new Set(rdManeuvers.map((m) => m.level))].sort((a, b) => a - b);
+const levelGroups = levels.map((lvl) => ({
+  level: lvl,
+  id: `level-${lvl}`,
+  label: `${levelLabel(lvl)} Level Maneuvers`,
+  items: renderedManeuvers.filter((item) => item.maneuver.level === lvl),
+}));
+
+const tocOverview = {
+  id: "overview",
+  label: "Radiant Dawn Overview",
+};
+const tocGroups = levelGroups.map((g) => ({
+  label: `${levelLabel(g.level)} Level (${g.items.length})`,
+  categories: g.items.map((item) => ({
+    id: item.maneuver.id,
+    label: item.maneuver.name,
+  })),
+}));
+const mobileTocItems = levelGroups.map((g) => ({
+  id: g.id,
+  label: `${levelLabel(g.level)} Level (${g.items.length})`,
+  children: g.items.map((item) => ({
+    id: item.maneuver.id,
+    label: item.maneuver.name,
+  })),
+}));
+---
+
+<AkashicWikiPage
+  title="Radiant Dawn Martial Discipline — Akashic Mysteries Wiki"
+  description="Complete Radiant Dawn martial discipline rules, Bank of the Sun tradition, and all 35 essence-driven maneuvers inline."
+  activeNamespace="essence"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Feats & Martial", href: url("/feats/") },
+    { label: "Radiant Dawn Discipline" },
+  ]} />
+
+  <h1 class="page-title" id="overview">Radiant Dawn Martial Discipline</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Complete rules for the <strong>Radiant Dawn</strong> discipline and all{" "}
+    <strong>{rdManeuvers.length} maneuvers</strong> from 1st through 9th level, rendered inline
+    below.
+  </p>
+
+  <MobileToc items={mobileTocItems} />
+
+  <div class="ak-aggregate-layout">
+    <div>
+      {OverviewContent && (
+        <article class="content-body">
+          <OverviewContent />
+        </article>
+      )}
+
+      {levelGroups.map((group) => (
+        <section id={group.id}>
+          <SectionHeading label={`${group.label} (${group.items.length})`} />
+          <div class="ak-entry-stack">
+            {group.items.map(({ maneuver, Content }) => (
+              <EntryCard
+                id={maneuver.id}
+                name={maneuver.name}
+                href={url(`/feats/maneuvers/${maneuver.id}/`)}
+                sourceBookTitle={getBookTitle(catalog.books, maneuver.sourceBook)}
+                tagIds={maneuver.tags}
+                tagMap={catalog.tagMap}
+                bookMetaMap={catalog.books}
+                metadata={{
+                  Level: levelLabel(maneuver.level),
+                  Type: capitalizeLabel(maneuver.maneuverKind),
+                  ...(maneuver.initiationAction
+                    ? { "Initiation Action": maneuver.initiationAction }
+                    : {}),
+                  ...(maneuver.range ? { Range: maneuver.range } : {}),
+                  ...(maneuver.target ? { Target: maneuver.target } : {}),
+                  ...(maneuver.duration ? { Duration: maneuver.duration } : {}),
+                }}
+                Content={Content}
+                system="essence"
+                showAnchorLink={true}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <aside class="ak-aggregate-rail" aria-label="Radiant Dawn maneuvers">
+      <TableOfContents overview={tocOverview} groups={tocGroups} />
+    </aside>
+  </div>
+</AkashicWikiPage>

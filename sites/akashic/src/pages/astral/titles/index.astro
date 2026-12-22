@@ -1,0 +1,87 @@
+---
+import { render } from "astro:content";
+import AkashicVeilCard from "@/akashic/components/AkashicVeilCard.astro";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import MobileToc from "@spheres-wiki/core/components/MobileToc.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import TableOfContents from "@spheres-wiki/core/components/TableOfContents.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const titleVeils = catalog.veils.filter((v) => v.veilKind === "title");
+const rawRules = catalog.store.rawEntries.get("article:astral:title-veils-rules");
+const renderedRules = rawRules ? await render(rawRules) : null;
+const RulesContent = renderedRules?.Content;
+
+const renderedTitles = await Promise.all(
+  titleVeils.map(async (veil) => {
+    const raw = catalog.store.rawEntries.get(`veil:veils:${veil.id}`);
+    const rendered = raw ? await render(raw) : null;
+    return { veil, Content: rendered?.Content ?? null };
+  }),
+);
+
+const tocOverview = { id: "overview", label: "Title Veils Rules" };
+const tocGroups = [
+  {
+    label: `Title Veils (${titleVeils.length})`,
+    categories: titleVeils.map((v) => ({ id: v.id, label: v.name })),
+  },
+];
+const mobileTocItems = titleVeils.map((v) => ({
+  id: v.id,
+  label: v.name,
+  children: [],
+}));
+---
+
+<AkashicWikiPage
+  title="Rajah Title Veils — Akashic Mysteries Wiki"
+  description="Complete rules and all 24 Rajah Title veils from Divergent Paths: Rajah rendered inline."
+  activeNamespace="astral"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Astral & Titles", href: url("/astral/") },
+    { label: "Title Veils" },
+  ]} />
+
+  <h1 class="page-title" id="overview">Rajah Title Veils</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Complete rules for entitling allies and all <strong>{titleVeils.length} Title veils</strong>{" "}
+    from <em>Divergent Paths: Rajah</em>.
+  </p>
+
+  <MobileToc items={mobileTocItems} />
+
+  <div class="ak-aggregate-layout">
+    <div>
+      {RulesContent && (
+        <article class="content-body">
+          <RulesContent />
+        </article>
+      )}
+
+      <SectionHeading label={`All Title Veils (${titleVeils.length})`} />
+      <div class="ak-entry-stack">
+        {renderedTitles.map(({ veil, Content }) => (
+          <AkashicVeilCard
+            id={veil.id}
+            veil={veil}
+            Content={Content}
+            tagMap={catalog.tagMap}
+            books={catalog.books}
+            system="astral"
+          />
+        ))}
+      </div>
+    </div>
+
+    <aside class="ak-aggregate-rail" aria-label="Title veils">
+      <TableOfContents overview={tocOverview} groups={tocGroups} />
+    </aside>
+  </div>
+</AkashicWikiPage>
