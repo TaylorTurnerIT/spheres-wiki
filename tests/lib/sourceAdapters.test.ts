@@ -488,7 +488,144 @@ describe("source adapters and token conservation", () => {
     expect(diff.changedNegations).toEqual([]);
   });
 
-  it("records warnings for unparsed MediaWiki templates and flags raw source artifacts", () => {
+  it("parses MediaWiki infoboxes and standard LoM templates while warning on unknown templates", () => {
+    const doc = normalizeMediaWikiSnapshot({
+      source: "lom",
+      slug: "abductors-shadow",
+      title: "Abductor's Shadow",
+      url: "https://metzo.miraheze.org/wiki/Abductor's_Shadow",
+      fetchedAt: "2026-12-20T12:00:00.000Z",
+      rawFormat: "wikitext",
+      rawContent: `{{Header Retold}}
+{{Infobox veil
+|descriptor1 = Teleportation
+|class1 = [[Daevic|Daevic (Core)]]
+|slot1 = Wrists
+|effect = {{Wiki Desc|Step through shadows.}}
+|store = {{DTRPG|12345|DriveThruRPG}}
+|sourcebook = Akasha Retold — Veils of History
+|sourcepage = 58
+|sourcepub = Studio M—
+}}
+{{Flavor|A hissing mass of shadows pools around your arms.<br />It moves when you move.}}
+{{Role|Mobile skirmisher.}}
+{{Parent Class|Shadowdancer}}
+{{Prerequisite|[[Promethean]] 1, {{lcl|Bladebound Obsession|Obsession}}}}
+{{Prerequisites|Essence pool 1}}
+
+Use {{AON|Feat|Arcane Strike}} or {{AON|Rules|186|aid another}} with {{lcl|Doom Mark}} and {{pl|Familiar|veil}} or {{hl|Enhanced veil|Enhanced (weapon)}}.<ref group="Bind Level">Wrists 6</ref>
+
+{{Chakra Bind|Wrists}} Abduct a target within reach.
+{{Chakra Bind|Shoulders|Special}} Glide through dim light.
+
+{{hlList|x=Weapon|Flaming|Frost|or=Shock}}
+{{Pub Content|Studio M—}}
+<references group="Bind Level"/>
+{{Related}}`,
+    });
+
+    expect(doc.infobox).toEqual({
+      kind: "veil",
+      fields: {
+        descriptor1: "Teleportation",
+        class1: "Daevic (Core)",
+        slot1: "Wrists",
+        effect: "Step through shadows.",
+        store: "DriveThruRPG",
+        sourcebook: "Akasha Retold — Veils of History",
+        sourcepage: "58",
+        sourcepub: "Studio M—",
+      },
+    });
+    expect(doc.detectedSourceBooks).toEqual([
+      "Akasha Retold — Veils of History",
+      "Studio M—",
+    ]);
+    expect(doc.warnings).toEqual([]);
+    expect(doc.markdown).toContain(
+      "*A hissing mass of shadows pools around your arms.*",
+    );
+    expect(doc.markdown).toContain("*It moves when you move.*");
+    expect(doc.markdown).toContain("**Role:** Mobile skirmisher.");
+    expect(doc.markdown).toContain("**Parent Class:** Shadowdancer");
+    expect(doc.markdown).toContain("**Prerequisites:**");
+    expect(doc.markdown).toContain("Obsession");
+    expect(doc.markdown).toContain("**Prerequisites:** Essence pool 1");
+    expect(doc.markdown).toContain("Arcane Strike");
+    expect(doc.markdown).toContain("aid another");
+    expect(doc.markdown).toContain("Doom Mark");
+    expect(doc.markdown).toContain("Familiar");
+    expect(doc.markdown).toContain("Enhanced (weapon)");
+    expect(doc.markdown).toContain(
+      "**Chakra Bind (Wrists):** Abduct a target within reach.",
+    );
+    expect(doc.markdown).toContain(
+      "**Chakra Bind (Shoulders):** Special Glide through dim light.",
+    );
+    expect(doc.markdown).toContain("Flaming, Frost, or Shock");
+    expect(doc.markdown).toContain("(Wrists 6)");
+    expect(doc.markdown).not.toContain("<ref");
+    expect(doc.markdown).not.toContain("{{");
+    expect(findSourceArtifacts(doc.markdown)).toEqual([]);
+  });
+
+  it("parses class, constellation, archetype, and feat infoboxes cleanly", () => {
+    const cases = [
+      {
+        kind: "class",
+        raw: "{{Infobox class\n|hitdie = d6\n|bab = 1/2\n|sourcebook = Mysterious Classes: Aghori\n|sourcepub = Azoth Games\n}}\n{{Flavor|Walk between worlds.}}",
+        book: "Mysterious Classes: Aghori",
+        pub: "Azoth Games",
+      },
+      {
+        kind: "constellation",
+        raw: "{{Infobox constellation\n|cosmology = Concordia\n|element = Air\n|sourcebook = Akashic Realms\n|sourcepub = Lost Spheres Publishing\n}}\nBody.",
+        book: "Akashic Realms",
+        pub: "Lost Spheres Publishing",
+      },
+      {
+        kind: "archetype",
+        raw: "{{Infobox archetype\n|class1 = Antipaladin\n|system1 = Akashic\n|sourcebook = Compilation\n|sourcepub = Studio M—\n}}\nBody.",
+        book: "Compilation",
+        pub: "Studio M—",
+      },
+      {
+        kind: "feat",
+        raw: "{{Infobox feat\n|subcategory1 = Akashic\n|sourcebook = Expanded Akasha\n|sourcepub = Studio M—\n}}\n{{Prerequisite|Essence 1}}\nBody.",
+        book: "Expanded Akasha",
+        pub: "Studio M—",
+      },
+    ];
+
+    for (const item of cases) {
+      const doc = normalizeMediaWikiSnapshot({
+        source: "lom",
+        slug: `sample-${item.kind}`,
+        title: `Sample ${item.kind}`,
+        url: `https://metzo.miraheze.org/wiki/Sample_${item.kind}`,
+        fetchedAt: "2026-12-20T12:00:00.000Z",
+        rawFormat: "wikitext",
+        rawContent: item.raw,
+      });
+      expect(doc.infobox?.kind).toBe(item.kind);
+      expect(doc.detectedSourceBooks).toEqual([item.book, item.pub]);
+      expect(doc.warnings).toEqual([]);
+      expect(findSourceArtifacts(doc.markdown)).toEqual([]);
+    }
+  });
+
+  it("records warnings for unknown MediaWiki templates and flags raw source artifacts", () => {
+    const plainDoc = normalizeMediaWikiSnapshot({
+      source: "lom",
+      slug: "no-infobox",
+      title: "No Infobox",
+      url: "https://metzo.miraheze.org/wiki/No_Infobox",
+      fetchedAt: "2026-12-20T12:00:00.000Z",
+      rawFormat: "wikitext",
+      rawContent: "== Body ==\nText here.",
+    });
+    expect(plainDoc.infobox).toBeNull();
+
     const doc = normalizeMediaWikiSnapshot({
       source: "lom",
       slug: "mystery-veil",
@@ -496,9 +633,13 @@ describe("source adapters and token conservation", () => {
       url: "https://metzo.miraheze.org/wiki/Mystery_Veil",
       fetchedAt: "2026-12-20T12:00:00.000Z",
       rawFormat: "wikitext",
-      rawContent: "{{Infobox Veil|slot=Head}}\n== Body ==\nText here.",
+      rawContent:
+        "{{Infobox Veil|slot=Head}}\n{{UnknownCustomTemplate|foo=bar}}\n== Body ==\nText here.",
     });
-    expect(doc.warnings.some((w) => w.includes("Infobox Veil"))).toBe(true);
+    expect(doc.infobox).toEqual({ kind: "veil", fields: { slot: "Head" } });
+    expect(doc.warnings.some((w) => w.includes("UnknownCustomTemplate"))).toBe(
+      true,
+    );
     expect(SOURCE_ARTIFACT_RULES.length).toBeGreaterThanOrEqual(6);
     expect(
       findBodyArtifacts("{{Unparsed}} [[Category:X]]", {
@@ -517,6 +658,62 @@ describe("source adapters and token conservation", () => {
     );
     expect(pipeResult.ok).toBe(false);
     expect(pipeResult.errors[0]).toContain("MediaWiki template call");
+  });
+
+  it("extracts nested and sibling d20pfsrd Section 15 copyright blocks", () => {
+    const nestedHtml = `<html><body><main><article>
+      <div class="article-content">
+        <h1>Akashic Magic</h1>
+        <p>Veilweaving draws power from akasha.</p>
+        <div class="section15">
+          <div>Section 15: Copyright Notice</div>
+          <div>
+            <p><a href="http://www.opengamingstore.com/products/akashic-mysteries-subscription">Akashic Mysteries</a>, © 2014 Dreamscarred Press; Author: Michael Sayre</p>
+            <p>Pathfinder Roleplaying Game Core Rulebook. © 2009, Paizo Publishing, LLC; Author: Jason Bulmahn.</p>
+          </div>
+        </div>
+      </div>
+    </article></main></body></html>`;
+
+    const nestedDoc = normalizeD20pfsrdSnapshot({
+      source: "d20pfsrd",
+      slug: "akashic-magic",
+      title: "Akashic Magic",
+      url: "https://www.d20pfsrd.com/magic/variant-magic-rules/akashic-magic/",
+      fetchedAt: "2026-12-20T12:00:00.000Z",
+      rawFormat: "html",
+      rawContent: nestedHtml,
+    });
+    expect(nestedDoc.infobox).toBeNull();
+    expect(nestedDoc.rawOglText).toContain("Section 15: Copyright Notice");
+    expect(nestedDoc.rawOglText).toContain(
+      "Akashic Mysteries, © 2014 Dreamscarred Press; Author: Michael Sayre",
+    );
+    expect(nestedDoc.rawOglText).toContain(
+      "Pathfinder Roleplaying Game Core Rulebook. © 2009, Paizo Publishing, LLC",
+    );
+    expect(nestedDoc.detectedSourceBooks).toEqual([
+      "Akashic Mysteries",
+      "Pathfinder Roleplaying Game Core Rulebook",
+    ]);
+
+    const siblingHtml = `<html><body><main><article>
+      <div class="ogn-section15">Section 15: Copyright Notice</div>
+      <p>Akashic Mysteries. © 2015, Dreamscarred Press.</p>
+      <p>Unrelated footer paragraph.</p>
+    </article></main></body></html>`;
+    const siblingDoc = normalizeD20pfsrdSnapshot({
+      source: "d20pfsrd",
+      slug: "sibling-test",
+      title: "Sibling Test",
+      url: "https://www.d20pfsrd.com/magic/variant-magic-rules/akashic-magic/",
+      fetchedAt: "2026-12-20T12:00:00.000Z",
+      rawFormat: "html",
+      rawContent: siblingHtml,
+    });
+    expect(siblingDoc.rawOglText).toContain("Akashic Mysteries");
+    expect(siblingDoc.rawOglText).not.toContain("Unrelated footer");
+    expect(siblingDoc.detectedSourceBooks).toEqual(["Akashic Mysteries"]);
   });
 
   it("normalizes d20pfsrd HTML, strips chrome, extracts Section 15 OGL, and conserves >= 95% tokens", () => {

@@ -15,8 +15,11 @@ import {
 const CHROME_TAG_NAMES = ["nav", "aside", "header", "footer"];
 const CHROME_ATTR_RE =
   /\b(?:class|id)\s*=\s*["'][^"']*(?:sidebar|site-header|site-footer|sharedaddy|jp-relatedposts|share-buttons|social|ad-container|advert|widget|ogn-childpages|breadcrumbs|article-meta|right-col|left-col|sub-menu|nav-menu|copyright-bar)[^"']*["']/i;
-const OGL_SECTION15_CONTAINER_RE =
-  /<(div|p|section)\b[^>]*(?:class|id)\s*=\s*["'][^"']*(?:section-?15|ogl-notice|copyright)[^"']*["'][^>]*>([\s\S]*?)<\/\1>/gi;
+const OGL_SECTION15_ATTR_RE =
+  /\b(?:class|id)\s*=\s*["'][^"']*(?:ogn-)?(?:section-?15|ogl-notice|copyright)[^"']*["']/i;
+const OGL_COPYRIGHT_CUE_RE =
+  /(?:©|\(c\)|copyright\s+\d{4}|open\s+game\s+license|authors?:|pathfinder\s+(?:roleplaying\s+game|rpg))/i;
+const OGL_HEADING_ONLY_RE = /^section\s+15(?:\s*:\s*copyright\s+notice)?$/i;
 const OGL_HEADING_RE =
   /<h[1-6]\b[^>]*>[^<]*Section\s+15[^<]*<\/h[1-6]>([\s\S]*?)(?=<h[1-6]\b|<\/article>|<\/main>|<\/div>\s*<\/div>|$)/i;
 
@@ -28,7 +31,12 @@ function stripTagsToPlainText(html) {
       .replace(/<[^>]+>/g, " "),
   )
     .split("\n")
-    .map((line) => line.replace(/\s+/g, " ").trim())
+    .map((line) =>
+      line
+        .replace(/\s+/g, " ")
+        .replace(/\s+([,.;:])/g, "$1")
+        .trim(),
+    )
     .filter(Boolean)
     .join("\n");
 }
@@ -64,16 +72,64 @@ function stripBalancedTag(html, tagName, attrPredicate) {
   return out + html.slice(cursor);
 }
 
-function extractOglText(sanitizedHtml) {
-  const chunks = [];
-  for (const match of sanitizedHtml.matchAll(OGL_SECTION15_CONTAINER_RE)) {
-    const plain = stripTagsToPlainText(match[2]);
-    if (plain) chunks.push(plain);
+function extractFollowingCopyrightSiblings(html, startPos) {
+  const parts = [];
+  let cursor = startPos;
+  const siblingRe = /^\s*<(p|div)\b[^>]*>/i;
+  while (cursor < html.length) {
+    const rest = html.slice(cursor);
+    const openMatch = rest.match(siblingRe);
+    if (!openMatch) break;
+    const tag = openMatch[1].toLowerCase();
+    const openEnd = cursor + openMatch[0].length;
+    const close = findMatchingCloseTag(html, tag, openEnd);
+    if (!close) break;
+    const plain = stripTagsToPlainText(html.slice(openEnd, close.start));
+    if (!plain || !OGL_COPYRIGHT_CUE_RE.test(plain)) break;
+    parts.push(plain);
+    cursor = close.end;
   }
+  return parts;
+}
+
+function collectBalancedOglContainers(html) {
+  const chunks = [];
+  const openRe = /<(div|p|section)\b([^>]*)>/gi;
+  let cursor = 0;
+  let match;
+
+  while ((match = openRe.exec(html)) !== null) {
+    if (match.index < cursor) continue;
+    if (!OGL_SECTION15_ATTR_RE.test(match[2])) continue;
+    const tag = match[1].toLowerCase();
+    const openEnd = openRe.lastIndex;
+    const close = findMatchingCloseTag(html, tag, openEnd);
+    if (!close) continue;
+    const plain = stripTagsToPlainText(html.slice(openEnd, close.start));
+    if (plain) {
+      const combined = [plain];
+      const lines = plain.split("\n").filter(Boolean);
+      const headingOnly =
+        lines.length === 1 && OGL_HEADING_ONLY_RE.test(lines[0]);
+      if (headingOnly) {
+        combined.push(...extractFollowingCopyrightSiblings(html, close.end));
+      }
+      chunks.push(combined.join("\n"));
+    }
+    cursor = close.end;
+    openRe.lastIndex = close.end;
+  }
+  return chunks;
+}
+
+function extractOglText(sanitizedHtml) {
+  const chunks = collectBalancedOglContainers(sanitizedHtml);
   const headingMatch = sanitizedHtml.match(OGL_HEADING_RE);
   if (headingMatch) {
     const plain = stripTagsToPlainText(headingMatch[1]);
-    if (plain) chunks.push(`Section 15\n${plain}`);
+    if (plain && !chunks.some((chunk) => chunk.includes(plain))) {
+      chunks.push(`Section 15\n${plain}`);
+    }
   }
   if (chunks.length === 0) {
     const plainAll = stripTagsToPlainText(sanitizedHtml);
