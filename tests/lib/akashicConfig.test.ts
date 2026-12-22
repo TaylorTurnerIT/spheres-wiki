@@ -128,14 +128,13 @@ describe("Akashic Mysteries partner site configuration", () => {
       fs.existsSync(path.join(contentRoot, "akashic-mysteries-core")),
     ).toBe(false);
 
-    const expectedBooks = [
-      "akashic-mysteries",
-      "city-of-seven-seraphs-akashic-trinity",
-      "divergent-paths-rajah",
-      "classes-of-the-lost-spheres-zodiac",
-      "akashic-kingdoms",
-    ];
-    for (const slug of expectedBooks) {
+    const bookDirs = fs
+      .readdirSync(contentRoot, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name);
+    expect(bookDirs.length).toBeGreaterThanOrEqual(41);
+
+    for (const slug of bookDirs) {
       const yamlPath = path.join(contentRoot, slug, "_book.yaml");
       expect(fs.existsSync(yamlPath), `missing ${yamlPath}`).toBe(true);
       const meta = parseYaml(fs.readFileSync(yamlPath, "utf8")) as Record<
@@ -193,10 +192,12 @@ describe("Akashic Mysteries partner site configuration", () => {
       }
     }
 
-    expect(counts.veils).toBe(190);
-    expect(counts.classes).toBe(10);
-    expect(counts.archetypes).toBe(13);
-    expect(counts.feats).toBe(73);
+    expect(counts.constellations).toBe(72);
+    expect(counts.veils).toBeGreaterThan(300);
+    expect(counts.veils).toBe(487);
+    expect(counts.classes).toBe(14);
+    expect(counts.archetypes).toBe(79);
+    expect(counts.feats).toBe(174);
     expect(counts.maneuvers).toBe(35);
     expect(counts.investitures).toBe(11);
     expect(counts["magic-items"]).toBe(6);
@@ -215,6 +216,7 @@ describe("Akashic Mysteries partner site configuration", () => {
       "body",
       "ring",
       "blood",
+      "storm",
     ];
     for (const slot of coreSlots) {
       expect(slotCounts[slot] ?? 0, `slot ${slot} empty`).toBeGreaterThan(0);
@@ -247,6 +249,7 @@ describe("Akashic Mysteries partner site configuration", () => {
       "sites/akashic/src/pages/astral/investitures/index.astro",
       "sites/akashic/src/pages/astral/investitures/[investiture].astro",
       "sites/akashic/src/pages/astral/constellations/index.astro",
+      "sites/akashic/src/pages/astral/constellations/[constellation].astro",
       "sites/akashic/src/pages/rules/index.astro",
       "sites/akashic/src/pages/rules/[article].astro",
     ];
@@ -254,4 +257,101 @@ describe("Akashic Mysteries partner site configuration", () => {
       expect(fs.existsSync(route), `missing route ${route}`).toBe(true);
     }
   });
+
+  it("has zero broken internal links and zero pages > 3 clicks from / when dist-akashic exists", () => {
+    const distRoot = path.resolve("dist-akashic");
+    if (!fs.existsSync(distRoot)) return;
+
+    const htmlFiles = collectHtmlFiles(distRoot);
+    expect(htmlFiles.length).toBeGreaterThan(800);
+
+    const routes = new Map<string, string>();
+    for (const file of htmlFiles)
+      routes.set(routeForHtml(distRoot, file), file);
+
+    const { graph, broken } = buildLinkGraph(distRoot, routes);
+    expect(broken.slice(0, 20), `broken links: ${broken.length}`).toEqual([]);
+
+    const tooDeep = findDeepRoutes(routes.keys(), computeClickDepths(graph));
+    expect(
+      tooDeep.slice(0, 20),
+      `pages deeper than 3 clicks: ${tooDeep.length}`,
+    ).toEqual([]);
+  });
 });
+
+function collectHtmlFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...collectHtmlFiles(full));
+    else if (entry.name.endsWith(".html")) out.push(full);
+  }
+  return out;
+}
+
+function routeForHtml(distRoot: string, file: string): string {
+  const rel = path.relative(distRoot, file).replaceAll(path.sep, "/");
+  if (rel === "index.html") return "/";
+  if (rel.endsWith("/index.html")) return `/${rel.slice(0, -10)}`;
+  return `/${rel}`;
+}
+
+function normalizeInternalHref(raw: string): string | null {
+  const cleaned = raw.split("#")[0].split("?")[0].trim();
+  if (!cleaned.startsWith("/") || cleaned.startsWith("//")) return null;
+  if (cleaned === "/" || /\.[a-z0-9]+$/i.test(cleaned)) return cleaned;
+  return cleaned.endsWith("/") ? cleaned : `${cleaned}/`;
+}
+
+function buildLinkGraph(distRoot: string, routes: ReadonlyMap<string, string>) {
+  const broken: string[] = [];
+  const graph = new Map<string, Set<string>>();
+  const hrefRe = /href="([^"]+)"/g;
+  for (const [route, file] of routes.entries()) {
+    const html = fs.readFileSync(file, "utf8");
+    const edges = new Set<string>();
+    for (const match of html.matchAll(hrefRe)) {
+      const norm = normalizeInternalHref(match[1]);
+      if (!norm) continue;
+      if (routes.has(norm)) edges.add(norm);
+      else if (!fs.existsSync(path.join(distRoot, norm.slice(1)))) {
+        broken.push(`${route} -> ${match[1]}`);
+      }
+    }
+    graph.set(route, edges);
+  }
+  return { graph, broken };
+}
+
+function computeClickDepths(graph: ReadonlyMap<string, ReadonlySet<string>>) {
+  const dist = new Map<string, number>([["/", 0]]);
+  const queue = ["/"];
+  while (queue.length > 0) {
+    const cur = queue.shift();
+    if (cur === undefined) break;
+    const nextDepth = (dist.get(cur) ?? 0) + 1;
+    for (const next of graph.get(cur) ?? []) {
+      if (!dist.has(next)) {
+        dist.set(next, nextDepth);
+        queue.push(next);
+      }
+    }
+  }
+  return dist;
+}
+
+function findDeepRoutes(
+  routes: Iterable<string>,
+  depths: ReadonlyMap<string, number>,
+): string[] {
+  const tooDeep: string[] = [];
+  for (const route of routes) {
+    if (route === "/404.html" || route === "/404/") continue;
+    const d = depths.get(route);
+    if (d === undefined || d > 3) {
+      tooDeep.push(`${route} (depth=${d ?? "unreachable"})`);
+    }
+  }
+  return tooDeep;
+}

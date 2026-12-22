@@ -1,27 +1,43 @@
 ---
 import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
-import { loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
+import {
+  capitalizeLabel,
+  loadAkashicCatalog,
+} from "@/akashic/lib/akashicCatalog";
 import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
 import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
 import { url } from "@spheres-wiki/core/lib/url";
 
 const catalog = await loadAkashicCatalog();
 
-function countForTag(tagId: string): number {
-  let n = 0;
-  for (const v of catalog.veils) if (v.tags.includes(tagId)) n += 1;
-  for (const f of catalog.feats) if (f.tags.includes(tagId)) n += 1;
-  for (const m of catalog.maneuvers) if (m.tags.includes(tagId)) n += 1;
-  for (const i of catalog.investitures) if (i.tags.includes(tagId)) n += 1;
-  for (const it of catalog.magicItems) if (it.tags.includes(tagId)) n += 1;
-  for (const a of catalog.archetypes) if (a.tags.includes(tagId)) n += 1;
-  return n;
-}
+const tagCounts = new Map<string, number>();
+const addAll = (items: ReadonlyArray<{ tags: readonly string[] }>) => {
+  for (const item of items) {
+    for (const tagId of item.tags) {
+      tagCounts.set(tagId, (tagCounts.get(tagId) ?? 0) + 1);
+    }
+  }
+};
+addAll(catalog.veils);
+addAll(catalog.feats);
+addAll(catalog.maneuvers);
+addAll(catalog.investitures);
+addAll(catalog.magicItems);
+addAll(catalog.archetypes);
+addAll(catalog.constellations);
 
-const tags = [...catalog.tagMap.values()]
-  .map((tag) => ({ tag, count: countForTag(tag.id) }))
-  .filter((item) => item.count > 0)
-  .sort((a, b) => a.tag.priority - b.tag.priority || a.tag.label.localeCompare(b.tag.label));
+const tags = [...tagCounts.entries()]
+  .map(([id, count]) => {
+    const meta = catalog.tagMap.get(id);
+    return {
+      id,
+      label: meta?.label ?? capitalizeLabel(id),
+      description: meta?.description ?? "",
+      priority: meta?.priority ?? 100,
+      count,
+    };
+  })
+  .sort((a, b) => a.priority - b.priority || a.label.localeCompare(b.label));
 ---
 
 <AkashicWikiPage
@@ -38,10 +54,10 @@ const tags = [...catalog.tagMap.values()]
   <hr class="page-title-rule" />
   <SectionHeading label={`All Active Tags (${tags.length})`} />
   <div class="ak-dir-grid">
-    {tags.map(({ tag, count }) => (
+    {tags.map((tag) => (
       <a href={url(`/tags/${tag.id}/`)} class="ak-dir-card" data-astro-prefetch="hover">
         <span class="ak-dir-card-title">{tag.label}</span>
-        <span class="ak-dir-card-meta">{count} {count === 1 ? "entry" : "entries"}</span>
+        <span class="ak-dir-card-meta">{tag.count} {tag.count === 1 ? "entry" : "entries"}</span>
         {tag.description && <span class="ak-dir-card-desc">{tag.description}</span>}
       </a>
     ))}
