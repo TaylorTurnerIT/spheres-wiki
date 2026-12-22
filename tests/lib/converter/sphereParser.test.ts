@@ -504,6 +504,9 @@ describe("converter/parsers/sphere — inline fixtures", () => {
           "^^**Source:** [https://www.drivethrurpg.com/en/product/574642/diamond-spheres-erudition-esoterica Diamond Spheres: Erudition & Esoterica]^^",
           "**Prerequisites:** Nature sphere ((plant) package).",
           "**Benefit:** Use fungi in place of plants.",
+          "++ Wild Magic",
+          "||~ d% ||~ Effect ||",
+          "|| 1-100 || Sprout flowers. ||",
           "[[include sop-template]]",
         ].join("\n"),
         classification: {
@@ -521,6 +524,7 @@ describe("converter/parsers/sphere — inline fixtures", () => {
       expect(primal?.relPath).toBe(
         "expanded-spheres-barons-lost-apocrypha/power/feats/admixture/primal-admixture.md",
       );
+      expect(primal?.frontmatter.sphere).toBe("destruction");
       expect(primal?.frontmatter.tags).toEqual(["admixture"]);
 
       const spore = findById(parsed.items, "mage-of-spore-and-fungus");
@@ -528,6 +532,9 @@ describe("converter/parsers/sphere — inline fixtures", () => {
         "diamond-spheres-erudition-and-esoterica/power/feats/nature/mage-of-spore-and-fungus.md",
       );
       expect(spore?.frontmatter.tags).toEqual(["general"]);
+
+      const wildMagic = findById(parsed.items, "wild-magic-nature");
+      expect(wildMagic?.frontmatter.name).toBe("Nature Wild Magic Table");
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

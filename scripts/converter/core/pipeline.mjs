@@ -8,7 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { stringify as stringifyYaml } from "yaml";
+import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import {
   CONTENT_SECURITY_RULES,
   stripHiddenPromptContent,
@@ -195,6 +195,79 @@ function detectBatchCollisions(items, errors) {
   }
 }
 
+function readExistingMarkdownDocument(contentDir, relPath) {
+  if (!contentDir || !relPath) return null;
+  const targetPath = path.join(contentDir, relPath);
+  if (!fs.existsSync(targetPath)) return null;
+  const raw = fs.readFileSync(targetPath, "utf8");
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) return null;
+  try {
+    const fm = parseYaml(match[1]);
+    if (!fm || typeof fm !== "object" || Array.isArray(fm)) return null;
+    return { raw, fm, body: match[2].trim() };
+  } catch {
+    return null;
+  }
+}
+
+function normalizeFrontmatterForCompare(fm) {
+  const hasDualSphere =
+    typeof fm.dualSphere === "string" && fm.dualSphere.trim().length > 0;
+  const entries = [];
+  for (const [key, value] of Object.entries(fm)) {
+    if (value === undefined || value === null) continue;
+    if (key === "tags") {
+      const normalizedTags = Array.isArray(value)
+        ? [
+            ...new Set(
+              value
+                .filter((tag) => typeof tag === "string" && tag.trim())
+                .filter((tag) => !(hasDualSphere && tag === "dual-sphere")),
+            ),
+          ].sort()
+        : [];
+      if (normalizedTags.length > 0) entries.push([key, normalizedTags]);
+      continue;
+    }
+    entries.push([key, value]);
+  }
+  entries.sort(([a], [b]) => a.localeCompare(b));
+  return Object.fromEntries(entries);
+}
+
+function areBodiesSemanticallyEqual(existingBody, nextBody) {
+  if (existingBody.trim() === nextBody.trim()) return true;
+  const prevTokens = tokenizeRules(existingBody);
+  const nextTokens = tokenizeRules(nextBody);
+  if (prevTokens.length !== nextTokens.length) return false;
+  for (let i = 0; i < prevTokens.length; i++) {
+    if (prevTokens[i] !== nextTokens[i]) return false;
+  }
+  return true;
+}
+
+function mergePreservedFrontmatter(frontmatter, existing) {
+  if (
+    existing &&
+    frontmatter.summary === undefined &&
+    typeof existing.fm.summary === "string" &&
+    existing.fm.summary.trim()
+  ) {
+    return { ...frontmatter, summary: existing.fm.summary };
+  }
+  return frontmatter;
+}
+
+function shouldKeepExistingFile(existing, effectiveFm, nextBody, options) {
+  if (!existing) return false;
+  if (findBodyArtifacts(existing.body, options).length > 0) return false;
+  const prevNorm = normalizeFrontmatterForCompare(existing.fm);
+  const nextNorm = normalizeFrontmatterForCompare(effectiveFm);
+  if (JSON.stringify(prevNorm) !== JSON.stringify(nextNorm)) return false;
+  return areBodiesSemanticallyEqual(existing.body, nextBody);
+}
+
 function persistFiles(renderedItems, outDir) {
   let written = 0;
   let unchanged = 0;
@@ -246,8 +319,27 @@ export function runConversionPipeline(
     validateFrontmatter(item, errors);
     const artifacts = validateBody(item, errors, { includeSourceArtifacts });
     const diff = checkTokenConservation(item, minRecall, warnings);
-    const content = renderMarkdownDocument(item.frontmatter, item.body ?? "");
-    renderedItems.push({ ...item, content, artifacts, diff });
+    const existing = readExistingMarkdownDocument(contentDir, item.relPath);
+    const effectiveFrontmatter = mergePreservedFrontmatter(
+      item.frontmatter,
+      existing,
+    );
+    const nextBody = item.body ?? "";
+    const content = shouldKeepExistingFile(
+      existing,
+      effectiveFrontmatter,
+      nextBody,
+      { includeSourceArtifacts },
+    )
+      ? existing.raw
+      : renderMarkdownDocument(effectiveFrontmatter, nextBody);
+    renderedItems.push({
+      ...item,
+      frontmatter: effectiveFrontmatter,
+      content,
+      artifacts,
+      diff,
+    });
     if (diff) metrics.push({ relPath: item.relPath, ...diff });
   }
 

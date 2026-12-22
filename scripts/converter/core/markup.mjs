@@ -913,7 +913,13 @@ function processListOrProseLine(rawLine, state, out, options) {
     return;
   }
   state.orderedCount = 0;
-  const cleaned = cleanInlineMarkdown(normalizeBulletMarker(rawLine), options);
+  const rawCleaned = cleanInlineMarkdown(
+    normalizeBulletMarker(rawLine),
+    options,
+  );
+  const cleaned = /^\s*(?:[-*] |\d+\. )/.test(rawCleaned)
+    ? rawCleaned
+    : rawCleaned.replace(/^[ \t]+/, "");
   if (shouldSeparateBullet(cleaned, out[out.length - 1] ?? "")) out.push("");
   out.push(state.inNote && cleaned.trim() ? `> ${cleaned.trim()}` : cleaned);
 }

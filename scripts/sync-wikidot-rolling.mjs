@@ -378,7 +378,10 @@ function buildQueueEntryForPage(cls, pageItems, ctx) {
     ...conversion.createdPaths,
     ...conversion.updatedPaths,
   ]);
-  if (!pageItems.some((item) => changedSet.has(item.relPath))) {
+  const changedPageItems = pageItems.filter((item) =>
+    changedSet.has(item.relPath),
+  );
+  if (changedPageItems.length === 0) {
     return null;
   }
 
@@ -390,7 +393,7 @@ function buildQueueEntryForPage(cls, pageItems, ctx) {
     ? "updated"
     : "new";
   const files = [
-    ...new Set(pageItems.map((item) => toContentRelPath(item.relPath))),
+    ...new Set(changedPageItems.map((item) => toContentRelPath(item.relPath))),
   ].sort();
   const meta = resolvePageMetadata(cls, pageItems, files);
   const pipeline = conversion.pipelineResult ?? {
@@ -419,7 +422,7 @@ function buildQueueEntryForPage(cls, pageItems, ctx) {
       className: meta.className,
     }),
     metrics: buildPageMetrics(
-      pageItems,
+      changedPageItems,
       pipeline.warnings,
       pipeline.quarantined,
       cls.slug,
