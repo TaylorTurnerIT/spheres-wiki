@@ -42,6 +42,9 @@ const NAMESPACES = [
 
 const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+const SPHERES_CANONICAL_BOOK_RE =
+  /^(?:spheres of akasha|akashic spheres\b|sphereshaping\b)/i;
+
 const CANONICAL_SLOTS = new Set([
   "headband",
   "head",
@@ -470,6 +473,13 @@ function validateCandidate(id, doc, oglLookup) {
       book: "(none)",
     };
   }
+  if (SPHERES_CANONICAL_BOOK_RE.test(normalizeTitleKey(bookLabel))) {
+    return {
+      ok: false,
+      reason: "Canonical on spheres.wiki (Spheres-Akashic crossover)",
+      book: bookLabel,
+    };
+  }
   const ogl = oglLookup.get(normalizeTitleKey(bookLabel));
   if (!ogl) {
     return {
@@ -536,6 +546,9 @@ function recordQuarantine(state, ns, slug, title, book, reason) {
 }
 
 function reasonCategory(reason) {
+  if (reason.includes("Canonical on spheres.wiki")) {
+    return "Canonical on spheres.wiki (Spheres-Akashic crossover)";
+  }
   if (reason.includes("Section 15") || reason.includes("Missing sourcebook")) {
     return "Missing verbatim Section 15 OGL notice";
   }

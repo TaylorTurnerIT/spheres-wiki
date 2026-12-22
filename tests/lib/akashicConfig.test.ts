@@ -127,12 +127,15 @@ describe("Akashic Mysteries partner site configuration", () => {
     expect(
       fs.existsSync(path.join(contentRoot, "akashic-mysteries-core")),
     ).toBe(false);
+    expect(fs.existsSync(path.join(contentRoot, "spheres-of-akasha"))).toBe(
+      false,
+    );
 
     const bookDirs = fs
       .readdirSync(contentRoot, { withFileTypes: true })
       .filter((e) => e.isDirectory())
       .map((e) => e.name);
-    expect(bookDirs.length).toBeGreaterThanOrEqual(41);
+    expect(bookDirs.length).toBeGreaterThanOrEqual(40);
 
     for (const slug of bookDirs) {
       const yamlPath = path.join(contentRoot, slug, "_book.yaml");
@@ -194,9 +197,9 @@ describe("Akashic Mysteries partner site configuration", () => {
 
     expect(counts.constellations).toBe(72);
     expect(counts.veils).toBeGreaterThan(300);
-    expect(counts.veils).toBe(487);
+    expect(counts.veils).toBe(459);
     expect(counts.classes).toBe(14);
-    expect(counts.archetypes).toBe(79);
+    expect(counts.archetypes).toBe(76);
     expect(counts.feats).toBe(174);
     expect(counts.maneuvers).toBe(35);
     expect(counts.investitures).toBe(11);

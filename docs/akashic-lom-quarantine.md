@@ -9,17 +9,17 @@ Only entries matching a **verified verbatim OGL Section 15 notice** in `sites/sp
 | --- | --- |
 | Existing curated PR 2 entries (preserved untouched) | 360 |
 | Total LoM snapshots scanned | 2162 |
-| Newly imported verified entries | 540 |
+| Newly imported verified entries | 509 |
 | Skipped (already present from PR 2) | 265 |
-| Quarantined | 1357 |
+| Quarantined | 1388 |
 
 ## Breakdown by Type
 
 | Namespace | Scanned | Imported | Skipped (PR 2) | Quarantined |
 | --- | ---: | ---: | ---: | ---: |
 | constellations | 129 | 72 | 0 | 57 |
-| veils | 1264 | 297 | 190 | 777 |
-| archetypes | 222 | 66 | 12 | 144 |
+| veils | 1264 | 269 | 190 | 805 |
+| archetypes | 222 | 63 | 12 | 147 |
 | feats | 502 | 101 | 55 | 346 |
 | classes | 45 | 4 | 8 | 33 |
 
@@ -30,7 +30,6 @@ Only entries matching a **verified verbatim OGL Section 15 notice** in `sites/sp
 | `akashic-realms-volume-1-emperors-einherjar` | 40 |
 | `studio-m-february-2021-compilation` | 33 |
 | `studio-m-january-2021-compilation` | 33 |
-| `spheres-of-akasha` | 31 |
 | `the-soulforge-spirit-of-a-hero` | 27 |
 | `stormbound-renewed-focus` | 26 |
 | `stormbound-pathfinder-compatible` | 25 |
@@ -80,7 +79,8 @@ Only entries matching a **verified verbatim OGL Section 15 notice** in `sites/sp
 | Whispers of Immortality | 42 | veils: 32, archetypes: 2, feats: 8 | Missing verbatim Section 15 OGL notice |
 | Expanded Akasha: Variant Arsenal | 40 | veils: 40 | Missing verbatim Section 15 OGL notice |
 | The Tome of Veils | 40 | veils: 40 | Missing verbatim Section 15 OGL notice |
-| Akashic Spheres Unleashed | 39 | veils: 30, archetypes: 9 | Missing verbatim Section 15 OGL notice |
+| Akashic Spheres Unleashed | 39 | veils: 30, archetypes: 9 | Canonical on spheres.wiki (Spheres-Akashic crossover) |
+| Spheres of Akasha | 32 | veils: 28, archetypes: 3, classes: 1 | Canonical on spheres.wiki (Spheres-Akashic crossover) |
 | Akasha Retold — Titles of Providence | 30 | veils: 30 | Missing verbatim Section 15 OGL notice |
 | Expanded Akasha: Spirits and Magic | 30 | veils: 15, archetypes: 5, feats: 10 | Missing verbatim Section 15 OGL notice |
 | Expanded Akasha: Variant Arsenal 2 | 29 | veils: 29 | Missing verbatim Section 15 OGL notice |
@@ -95,12 +95,12 @@ Only entries matching a **verified verbatim OGL Section 15 notice** in `sites/sp
 | Akasha Retold — Mysteries and Trinities | 19 | archetypes: 1, feats: 13, classes: 5 | Missing verbatim Section 15 OGL notice |
 | Expanded Akasha: Combatants and Corruption | 19 | veils: 12, feats: 7 | Missing verbatim Section 15 OGL notice |
 | Mysterious Classes: Universal Zodiac | 19 | constellations: 12, feats: 5, classes: 2 | Missing verbatim Section 15 OGL notice |
-| Akashic Spheres — Guileful Veils | 18 | veils: 18 | Missing verbatim Section 15 OGL notice |
+| Akashic Spheres — Guileful Veils | 18 | veils: 18 | Canonical on spheres.wiki (Spheres-Akashic crossover) |
 | Echoes of Magic — Those Who Listen | 18 | archetypes: 9, feats: 8, classes: 1 | Missing verbatim Section 15 OGL notice |
 | The Scribe's Archive | 18 | veils: 15, feats: 3 | Missing verbatim Section 15 OGL notice |
 | Eldritch Akasha — Whispers of the Old Ones | 17 | constellations: 3, veils: 9, feats: 5 | Missing verbatim Section 15 OGL notice |
 | Expanded Akasha — Corrupted Souls | 17 | veils: 16, archetypes: 1 | Missing verbatim Section 15 OGL notice |
-| Akashic Spheres Expanded | 16 | veils: 13, archetypes: 2, feats: 1 | Missing verbatim Section 15 OGL notice |
+| Akashic Spheres Expanded | 16 | veils: 13, archetypes: 2, feats: 1 | Canonical on spheres.wiki (Spheres-Akashic crossover) |
 | Akashic Horrors — Cursed Fates | 15 | veils: 10, archetypes: 1, feats: 4 | Missing verbatim Section 15 OGL notice |
 | Akashic Horrors — Domains of the Dead | 15 | veils: 13, feats: 2 | Missing verbatim Section 15 OGL notice |
 | Eldritch Akasha — Lost Esoteries | 15 | veils: 6, feats: 9 | Missing verbatim Section 15 OGL notice |
@@ -167,7 +167,6 @@ Only entries matching a **verified verbatim OGL Section 15 notice** in `sites/sp
 | Expanded Akasha: Pantheon of Souls | 1 | feats: 1 | Missing verbatim Section 15 OGL notice |
 | Legendary Classes: Sagitta Stellaris | 1 | veils: 1 | Missing verbatim Section 15 OGL notice |
 | Legendary Mediums | 1 | archetypes: 1 | Missing verbatim Section 15 OGL notice |
-| Spheres of Akasha | 1 | classes: 1 | Unparsed {{Class Table}} template warning |
 | Stormbound: Renewed Focus | 1 | classes: 1 | Unparsed {{Class Table}} template warning |
 | Studio M— January 2021 Compilation | 1 | veils: 1 | Unparsed template or table warning |
 | The Fisherking | 1 | classes: 1 | Unparsed {{Class Table}} template warning |

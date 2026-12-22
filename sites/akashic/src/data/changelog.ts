@@ -15,7 +15,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     date: "2026-12-21",
     title: "Library of Metzofitz Expansion & Zodiac Constellations",
     summary:
-      "Imported 540 additional OGL-verified entries from cached Library of Metzofitz snapshots: 72 Zodiac constellations, 297 veils (487 total, unlocking the Storm slot), 66 archetypes (79 total), 101 feats (174 total), and 4 classes (14 total). Added filterable Constellation directory and detail routes, rectangular TagBadge styling, and clean main-column tab border confinement.",
+      "Imported 509 additional OGL-verified entries from cached Library of Metzofitz snapshots (excluding Spheres-Akashic crossover books canonical on spheres.wiki): 72 Zodiac constellations, 269 veils (459 total, unlocking the Storm slot), 63 archetypes (76 total), 101 feats (174 total), and 4 classes (14 total). Added filterable Constellation directory and detail routes, rectangular TagBadge styling, and clean main-column tab border confinement.",
     links: [
       { label: "Constellations", href: "/astral/constellations/" },
       { label: "Veils & Chakras", href: "/veils/" },
