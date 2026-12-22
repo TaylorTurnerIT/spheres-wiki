@@ -2,15 +2,17 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   extractCardCopyText,
   initializeSpherePage,
   matchesSphereCard,
   readStateFromUrl,
   teardownSpherePage,
-} from "../../src/core/lib/catalogHubClient";
-import { attachGlobalSearchShortcut } from "../../src/lib/quickSearch";
+} from "@spheres-wiki/core/lib/catalogHubClient";
+import { attachGlobalSearchShortcut } from "@spheres-wiki/core/lib/quickSearch";
+import { collectDualSpheresCore } from "@spheres-wiki/spheres/lib/sphereCatalog";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { spheresEntryPolicy } from "../../sites/spheres/src/spheres/entryPolicy";
 import {
   advancedTierLabel,
   buildRenderedSphereDrawbacks,
@@ -18,17 +20,25 @@ import {
   buildSphereFilterFacets,
   buildSphereMetaDescription,
   collectDualSpheres,
+  collectSphereArchetypes,
+  collectSphereArchetypesFromIndex,
   collectSphereDrawbacks,
+  collectSphereDrawbacksFromIndex,
+  createSphereArchetypeIndex,
+  createSphereDrawbackIndex,
   isCompatiblePowerEdition,
-} from "../../src/lib/spherePage";
+} from "../../sites/spheres/src/spheres/lib/spherePage";
 import type {
+  ArchetypeEntry,
   BookMeta,
+  ClassEntry,
   DrawbackEntry,
   FeatEntry,
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/types";
+import { readLayeredCss } from "./readLayeredCss";
 
 const books = new Map<string, BookMeta>([
   [
@@ -832,6 +842,30 @@ function mountSphereFixture(): void {
         <summary>On this page</summary>
         <a href="#aberrant-body">Aberrant Body</a>
       </details>
+      <section class="sphere-overview" aria-label="Sphere overview">
+        <div class="entry-card-block accent-card entry-card--collapsible" id="shapeshift" data-open="true">
+          <div class="talent-header entry-card-summary">
+            <div class="entry-header-main">
+              <div class="talent-header-top">
+                <h3 class="entry-card-heading">
+                  <a href="/power/alteration/shapeshift/" class="talent-name">Shapeshift</a>
+                </h3>
+              </div>
+              <div class="talent-header-bottom">
+                <a href="/tags/base-ability/" class="tag-wrapper talent-tag" data-tag="base-ability">Base Ability</a>
+              </div>
+            </div>
+            <span class="talent-source">Ultimate Spheres of Power</span>
+            <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="shapeshift-card-body" aria-label="Toggle Shapeshift">
+              <span class="entry-chevron" aria-hidden="true"></span>
+            </button>
+          </div>
+          <span class="entry-card-preview">Change a creature into a new form.</span>
+          <div class="entry-card-body" id="shapeshift-card-body">
+            <div class="entry-description"><p>Change a creature into a new form.</p></div>
+          </div>
+        </div>
+      </section>
       <section class="sphere-workbench" id="sphere-catalog">
         <input id="sphere-filter-search" type="search" />
         <button id="sphere-filter-clear-search" type="button" hidden>×</button>
@@ -871,9 +905,7 @@ function mountSphereFixture(): void {
                   <div class="entry-header-main">
                     <div class="talent-header-top">
                       <h3 class="entry-card-heading">
-                        <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="aberrant-body-card-body">
-                          <span class="talent-name">Aberrant Body</span>
-                        </button>
+                        <a href="/power/alteration/aberrant-body/" class="talent-name">Aberrant Body</a>
                       </h3>
                     </div>
                     <div class="talent-header-bottom">
@@ -881,9 +913,11 @@ function mountSphereFixture(): void {
                     </div>
                   </div>
                   <span class="talent-source">Ultimate Spheres of Power</span>
-                  <a href="/power/alteration/aberrant-body/" class="entry-header-detail-link">Full page</a>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="aberrant-body-card-body" aria-label="Toggle Aberrant Body">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
+                <span class="entry-card-preview">Acid spit and many eyes.</span>
                 <div class="entry-card-body" id="aberrant-body-card-body">
                   <div class="entry-description"><p>Acid spit and many eyes.</p><ul><li>Cannot be flanked.</li></ul></div>
                   <button type="button" class="entry-copy-btn" data-anchor-copy="aberrant-body" data-anchor-name="Aberrant Body"><svg><use href="#ui-link"></use></svg><span class="entry-copy-label">Copy link</span></button>
@@ -894,12 +928,12 @@ function mountSphereFixture(): void {
                 <div class="talent-header entry-card-summary">
                   <div class="entry-header-main">
                     <h3 class="entry-card-heading">
-                      <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="cosmic-body-card-body">
-                        <span class="talent-name">Cosmic Body</span>
-                      </button>
+                      <a href="/power/alteration/cosmic-body/" class="talent-name">Cosmic Body</a>
                     </h3>
                   </div>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="cosmic-body-card-body" aria-label="Toggle Cosmic Body">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <div class="entry-card-body" id="cosmic-body-card-body">
                   <div class="entry-description">Starlight cosmic resilience.</div>
@@ -918,12 +952,12 @@ function mountSphereFixture(): void {
                 <div class="talent-header entry-card-summary">
                   <div class="entry-header-main">
                     <h3 class="entry-card-heading">
-                      <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="explosive-shape-card-body">
-                        <span class="talent-name">Explosive Shape</span>
-                      </button>
+                      <a href="/power/alteration/explosive-shape/" class="talent-name">Explosive Shape</a>
                     </h3>
                   </div>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="true" aria-controls="explosive-shape-card-body" aria-label="Toggle Explosive Shape">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <div class="entry-card-body" id="explosive-shape-card-body">
                   <div class="entry-description">Explosive shapeshift burst.</div>
@@ -944,12 +978,12 @@ function mountSphereFixture(): void {
                 <div class="talent-header entry-card-summary">
                   <div class="entry-header-main">
                     <h3 class="entry-card-heading">
-                      <button type="button" class="entry-card-toggle" aria-expanded="false" aria-controls="drawback-lycanthropic-card-body">
-                        <span class="talent-name">Lycanthropic</span>
-                      </button>
+                      <a href="/power/casting-traditions/drawbacks/lycanthropic/" class="talent-name">Lycanthropic</a>
                     </h3>
                   </div>
-                  <span class="entry-chevron" aria-hidden="true"></span>
+                  <button type="button" class="entry-card-toggle" aria-expanded="false" aria-controls="drawback-lycanthropic-card-body" aria-label="Toggle Lycanthropic">
+                    <span class="entry-chevron" aria-hidden="true"></span>
+                  </button>
                 </div>
                 <div class="entry-card-body" id="drawback-lycanthropic-card-body" hidden="until-found">
                   <div class="entry-description">Shapeshift yourself only.</div>
@@ -1032,6 +1066,7 @@ describe("spherePageClient interactions", () => {
     delete document.documentElement.dataset.sphereCardView;
     document.body.innerHTML = "";
     vi.restoreAllMocks();
+    vi.useRealTimers();
   });
 
   it("parses URL filter parameters safely against valid facet sets", () => {
@@ -1124,8 +1159,12 @@ describe("spherePageClient interactions", () => {
     const search = document.getElementById(
       "sphere-filter-search",
     ) as HTMLInputElement;
+    vi.useFakeTimers();
     search.value = "acid";
     search.dispatchEvent(new Event("input"));
+    expect(window.location.search).toBe("");
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
     expect(window.location.search).toBe("?q=acid");
 
     // Overriding saved compact preference via ?view=full expands all cards and keeps ?view=full
@@ -1168,31 +1207,31 @@ describe("spherePageClient interactions", () => {
     );
   });
 
-  it("toggles cards on disclosure button click without hijacking tag or detail links, and opens on beforematch", () => {
+  it("toggles cards on disclosure button click without hijacking title or tag links, and opens on beforematch", () => {
     initializeSpherePage();
     const card = document.getElementById("aberrant-body") as HTMLElement;
     const toggle = card.querySelector<HTMLButtonElement>(".entry-card-toggle");
+    const titleLink = card.querySelector<HTMLAnchorElement>("a.talent-name");
     const tagLink = card.querySelector<HTMLAnchorElement>("a.talent-tag");
-    const detailLink = card.querySelector<HTMLAnchorElement>(
-      "a.entry-header-detail-link",
-    );
     const body = card.querySelector<HTMLElement>(".entry-card-body");
 
     expect(isFixtureCardOpen(card)).toBe(true);
 
-    // Clicking a tag pill or Full page link must not toggle the card.
+    // Clicking the title link or a tag pill must not toggle the card.
+    titleLink?.addEventListener("click", (event) => event.preventDefault());
     tagLink?.addEventListener("click", (event) => event.preventDefault());
-    detailLink?.addEventListener("click", (event) => event.preventDefault());
+    titleLink?.click();
+    expect(isFixtureCardOpen(card)).toBe(true);
     tagLink?.click();
     expect(isFixtureCardOpen(card)).toBe(true);
-    detailLink?.click();
-    expect(isFixtureCardOpen(card)).toBe(true);
 
-    // Clicking the disclosure toggle collapses and re-expands the card.
+    // Clicking the disclosure toggle collapses the card.
     toggle?.click();
     expect(isFixtureCardOpen(card)).toBe(false);
 
-    // Clicking a tag pill on a collapsed card keeps it collapsed instead of opening it.
+    // Clicking the title link or a tag pill on a collapsed card keeps it collapsed so navigation runs cleanly.
+    titleLink?.click();
+    expect(isFixtureCardOpen(card)).toBe(false);
     tagLink?.click();
     expect(isFixtureCardOpen(card)).toBe(false);
 
@@ -1216,8 +1255,11 @@ describe("spherePageClient interactions", () => {
     expect(activeBar.hidden).toBe(true);
     expect(status.textContent).toBe("");
 
+    vi.useFakeTimers();
     search.value = "acid";
     search.dispatchEvent(new Event("input"));
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
 
     expect(activeBar.hidden).toBe(false);
     expect(
@@ -1268,8 +1310,11 @@ describe("spherePageClient interactions", () => {
     ) as HTMLButtonElement;
     const empty = document.getElementById("sphere-filter-empty") as HTMLElement;
 
+    vi.useFakeTimers();
     search.value = "nonexistent-xyz";
     search.dispatchEvent(new Event("input"));
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
     expect(empty.hidden).toBe(false);
     expect(
       (document.getElementById("sphere-filter-status") as HTMLElement)
@@ -1431,8 +1476,11 @@ describe("spherePageClient interactions", () => {
     const search = document.getElementById(
       "sphere-filter-search",
     ) as HTMLInputElement;
+    vi.useFakeTimers();
     search.value = "acid";
     search.dispatchEvent(new Event("input"));
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
     expect(
       (document.getElementById("sphere-filter-status") as HTMLElement)
         .textContent,
@@ -1566,30 +1614,49 @@ describe("spherePageClient interactions", () => {
 
   it("omits masthead jump links from sphere mastheads while keeping TOC and related sections", () => {
     const spherePageSrc = readFileSync(
-      path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
+      path.resolve(
+        process.cwd(),
+        "sites/spheres/src/pages/[system]/[sphere]/index.astro",
+      ),
+      "utf8",
+    );
+    const sphereShellSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/components/SpherePageShell.astro",
+      ),
+      "utf8",
+    );
+    const sphereRoutesSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/lib/spherePageRoutes.ts",
+      ),
       "utf8",
     );
     const sphereRightRailSrc = readFileSync(
-      path.resolve(process.cwd(), "src/components/SphereRightRail.astro"),
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/components/SphereRightRail.astro",
+      ),
       "utf8",
     );
-    const globalCssSrc = readFileSync(
-      path.resolve(process.cwd(), "src/styles/global.css"),
-      "utf8",
-    );
-    expect(spherePageSrc).not.toContain("mastheadLinks");
-    expect(spherePageSrc).not.toContain("sphere-masthead-meta");
-    expect(spherePageSrc).not.toContain("sphere-meta-link");
-    expect(spherePageSrc).not.toContain("Browse talents and feats");
-    expect(spherePageSrc).not.toContain("showBrowseJump");
-    expect(spherePageSrc).not.toContain("Sphere drawbacks");
-    expect(spherePageSrc).not.toContain("Dual-spheres");
-    expect(spherePageSrc).not.toContain("sphere-switcher");
-    expect(spherePageSrc).not.toContain("systemSpheres");
-    expect(spherePageSrc).toContain("relatedTocCategories");
-    expect(spherePageSrc).toContain("Sphere Drawbacks");
-    expect(spherePageSrc).toContain("Dual-Spheres");
-    expect(spherePageSrc).toContain("<SphereRelatedSections");
+    const globalCssSrc = readLayeredCss();
+    for (const src of [spherePageSrc, sphereShellSrc]) {
+      expect(src).not.toContain("mastheadLinks");
+      expect(src).not.toContain("sphere-masthead-meta");
+      expect(src).not.toContain("sphere-meta-link");
+      expect(src).not.toContain("Browse talents and feats");
+      expect(src).not.toContain("showBrowseJump");
+      expect(src).not.toContain("Sphere drawbacks");
+      expect(src).not.toContain("Dual-spheres");
+      expect(src).not.toContain("sphere-switcher");
+      expect(src).not.toContain("systemSpheres");
+    }
+    expect(sphereRoutesSrc).toContain("relatedTocCategories");
+    expect(sphereRoutesSrc).toContain("Sphere Drawbacks");
+    expect(sphereRoutesSrc).toContain("Dual-Spheres");
+    expect(sphereShellSrc).toContain("<SphereRelatedSections");
     expect(sphereRightRailSrc).not.toContain("Filter and jump");
     expect(sphereRightRailSrc).not.toContain("rail-filter-jump");
     expect(globalCssSrc).not.toContain(".sphere-masthead-meta");
@@ -1598,17 +1665,17 @@ describe("spherePageClient interactions", () => {
     expect(globalCssSrc).not.toContain(".rail-filter-jump");
   });
 
-  it("does not impose ch-based max-width prose line-length caps in global.css", () => {
-    const globalCssSrc = readFileSync(
-      path.resolve(process.cwd(), "src/styles/global.css"),
-      "utf8",
-    );
+  it("does not impose ch-based max-width prose line-length caps in layered styles", () => {
+    const globalCssSrc = readLayeredCss();
     expect(globalCssSrc).not.toMatch(/max-width:\s*\d+ch\b/);
   });
 
   it("renders visible #sphere-filter-status inside #sphere-filter-active-bar and fixes missing-marker base TOC", () => {
     const workbenchSrc = readFileSync(
-      path.resolve(process.cwd(), "src/components/SphereWorkbench.astro"),
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/components/SphereWorkbench.astro",
+      ),
       "utf8",
     );
     expect(workbenchSrc).toMatch(
@@ -1619,22 +1686,36 @@ describe("spherePageClient interactions", () => {
     );
     expect(workbenchSrc).toContain("justify-content: space-between;");
 
-    const spherePageSrc = readFileSync(
-      path.resolve(process.cwd(), "src/pages/[system]/[sphere]/index.astro"),
+    const sphereShellSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/components/SpherePageShell.astro",
+      ),
       "utf8",
     );
-    expect(spherePageSrc).toContain("Jump to Talents &amp; Feats");
-    expect(spherePageSrc).toContain(
-      "overviewItems.push(buildBaseAbilityItem(t))",
+    const sphereRoutesSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/lib/spherePageRoutes.ts",
+      ),
+      "utf8",
     );
-    expect(spherePageSrc).toContain("overviewSub");
+    expect(sphereShellSrc).toContain("Jump to Talents &amp; Feats");
+    expect(sphereRoutesSrc).toContain(
+      "overviewItems.push(input.buildBaseAbilityItem(talent))",
+    );
+    expect(sphereShellSrc).toContain("overviewSub");
 
     const entryCardSrc = readFileSync(
-      path.resolve(process.cwd(), "src/core/components/EntryCard.astro"),
+      path.resolve(
+        process.cwd(),
+        "packages/core/src/components/EntryCard.astro",
+      ),
       "utf8",
     );
-    expect(entryCardSrc).toContain("entry-header-detail-link");
-    expect(entryCardSrc).toContain("Full page");
+    expect(entryCardSrc).not.toContain("entry-header-detail-link");
+    expect(entryCardSrc).toContain("const showTitleLink = Boolean(href);");
+    expect(entryCardSrc).toContain(":global(.entry-detail-link)");
   });
 });
 
@@ -1668,10 +1749,10 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
 
   it("shows a preference-specific empty state and hides reset when all cards are preference-hidden", async () => {
     const { initializeSpherePage } = await import(
-      "../../src/core/lib/catalogHubClient"
+      "../../packages/core/src/lib/catalogHubClient"
     );
     const { applyDomPreferenceFilters } = await import(
-      "../../src/lib/preferencesDomClient"
+      "../../sites/spheres/src/spheres/lib/preferencesDomClient"
     );
     document.body.innerHTML = `
       <div class="sphere-page" data-sphere-page>
@@ -1732,5 +1813,654 @@ describe("spherePageClient empty state when preferences hide all cards", () => {
     expect(title?.textContent).toBe("No Void entries match those filters.");
     expect(prefsLink.hidden).toBe(true);
     expect(resetBtn.hidden).toBe(false);
+  });
+
+  it("syncs inline overview base ability cards with Full text / Summaries without hiding them on catalog filter", () => {
+    mountSphereFixture();
+    initializeSpherePage();
+    const baseCard = document.getElementById("shapeshift") as HTMLElement;
+    const drawbackCard = document.getElementById(
+      "drawback-lycanthropic",
+    ) as HTMLElement;
+    const compactRadio = document.querySelector<HTMLInputElement>(
+      'input[name="sphere-view"][value="compact"]',
+    );
+    const fullRadio = document.querySelector<HTMLInputElement>(
+      'input[name="sphere-view"][value="full"]',
+    );
+
+    expect(isFixtureCardOpen(baseCard)).toBe(true);
+    expect(isFixtureCardOpen(drawbackCard)).toBe(false);
+
+    if (!compactRadio || !fullRadio) throw new Error("Missing view radios");
+    compactRadio.checked = true;
+    compactRadio.dispatchEvent(new Event("change"));
+    expect(isFixtureCardOpen(baseCard)).toBe(false);
+    expect(isFixtureCardOpen(drawbackCard)).toBe(false);
+
+    // Individual toggle opens the inline base ability card cleanly.
+    baseCard.querySelector<HTMLButtonElement>(".entry-card-toggle")?.click();
+    expect(isFixtureCardOpen(baseCard)).toBe(true);
+
+    // Catalog search filters never hide inline overview base ability cards.
+    const search = document.getElementById(
+      "sphere-filter-search",
+    ) as HTMLInputElement;
+    vi.useFakeTimers();
+    search.value = "starlight";
+    search.dispatchEvent(new Event("input"));
+    vi.advanceTimersByTime(120);
+    vi.useRealTimers();
+    expect(baseCard.hidden).toBe(false);
+
+    // Switching back to Full text expands overview and catalog cards while keeping drawbacks collapsed.
+    fullRadio.checked = true;
+    fullRadio.dispatchEvent(new Event("change"));
+    expect(isFixtureCardOpen(baseCard)).toBe(true);
+    expect(isFixtureCardOpen(drawbackCard)).toBe(false);
+  });
+
+  it("toggles cards from the sibling preview strip and summary bar while ensuring sphere-ready on open", () => {
+    localStorage.setItem("pref:sphere-card-view", "compact");
+    mountSphereFixture();
+    initializeSpherePage();
+
+    const pageRoot = document.querySelector<HTMLElement>("[data-sphere-page]");
+    const baseCard = document.getElementById("shapeshift") as HTMLElement;
+    const basePreview = baseCard.querySelector<HTMLElement>(
+      ":scope > .entry-card-preview",
+    );
+    const catalogCard = document.getElementById("aberrant-body") as HTMLElement;
+    const catalogPreview = catalogCard.querySelector<HTMLElement>(
+      ":scope > .entry-card-preview",
+    );
+    const catalogSummary = catalogCard.querySelector<HTMLElement>(
+      ":scope > .entry-card-summary",
+    );
+
+    expect(basePreview).not.toBeNull();
+    expect(catalogPreview).not.toBeNull();
+    expect(isFixtureCardOpen(baseCard)).toBe(false);
+    expect(isFixtureCardOpen(catalogCard)).toBe(false);
+
+    // Clicking the sibling preview strip opens an inline base ability card and ensures sphereReady.
+    delete pageRoot?.dataset.sphereReady;
+    basePreview?.click();
+    expect(isFixtureCardOpen(baseCard)).toBe(true);
+    expect(pageRoot?.dataset.sphereReady).toBe("true");
+
+    // Clicking the sibling preview opens a catalog card; clicking the summary bar collapses it.
+    catalogPreview?.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(true);
+    catalogSummary?.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(false);
+
+    // Clicking the closed card frame padding around the preview opens it cleanly.
+    catalogCard.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(true);
+
+    // Clicking body prose inside an open card must not collapse it.
+    catalogCard.querySelector<HTMLElement>(".entry-description")?.click();
+    expect(isFixtureCardOpen(catalogCard)).toBe(true);
+  });
+});
+
+describe("collectSphereArchetypes", () => {
+  const testBooks = new Map<string, BookMeta>([
+    [
+      "ultimate-spheres-of-power",
+      {
+        slug: "ultimate-spheres-of-power",
+        title: "Ultimate Spheres of Power",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2019-12-12",
+        edition: "ultimate",
+      },
+    ],
+    [
+      "shapeshifters-handbook",
+      {
+        slug: "shapeshifters-handbook",
+        title: "The Shapeshifter's Handbook",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2016-01-01",
+        edition: "original",
+      },
+    ],
+    [
+      "worldwalkers-handbook",
+      {
+        slug: "worldwalkers-handbook",
+        title: "Worldwalker's Handbook",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2018-01-01",
+        edition: "original",
+      },
+    ],
+    [
+      "spheres-of-might",
+      {
+        slug: "spheres-of-might",
+        title: "Spheres of Might",
+        publisher: "Drop Dead Studios",
+        publishedDate: "2017-01-01",
+      },
+    ],
+    [
+      "diamond-polished-spheres-dark-sphere",
+      {
+        slug: "diamond-polished-spheres-dark-sphere",
+        title: "Diamond-Polished Spheres: Dark Sphere",
+        publisher: "Diamond Recreational Studios",
+        publishedDate: "2024-10-06",
+        edition: "polished",
+      },
+    ],
+  ]);
+
+  const altSphere: SphereEntry = {
+    ...alterationSphere,
+    sourceBook: "ultimate-spheres-of-power",
+  };
+  const altSopSphere: SphereEntry = {
+    type: "sphere",
+    id: "alteration-sop",
+    canonicalId: "alteration",
+    system: "power",
+    name: "Alteration",
+    icon: "alteration",
+    sourceBook: "shapeshifters-handbook",
+    tags: [],
+  };
+  const openHandSphere: SphereEntry = {
+    type: "sphere",
+    id: "open-hand",
+    system: "might",
+    name: "Open Hand",
+    icon: "open-hand",
+    sourceBook: "spheres-of-might",
+    tags: [],
+  };
+
+  const testSpheres = new Map<string, SphereEntry>([
+    ["power:alteration", altSphere],
+    ["power:alteration-sop", altSopSphere],
+    ["might:open-hand", openHandSphere],
+  ]);
+
+  const testClasses = new Map<string, ClassEntry>([
+    [
+      "power:shifter",
+      {
+        type: "class",
+        id: "shifter",
+        system: "power",
+        name: "Shifter",
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+    ],
+    [
+      "power:shifter-sop",
+      {
+        type: "class",
+        id: "shifter-sop",
+        canonicalId: "shifter",
+        system: "power",
+        name: "Shifter",
+        sourceBook: "shapeshifters-handbook",
+        tags: [],
+      },
+    ],
+    [
+      "champions:sage",
+      {
+        type: "class",
+        id: "sage",
+        system: "champions",
+        name: "Sage",
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+    ],
+    [
+      "pf1e:unchained-monk",
+      {
+        type: "class",
+        id: "unchained-monk",
+        system: "pf1e",
+        name: "Unchained Monk",
+        sourceBook: "pathfinder-unchained",
+        tags: [],
+      },
+    ],
+  ]);
+
+  it("matches cross-system archetypes, filters incompatible Power editions, and preserves provenance", () => {
+    const archetypes: ArchetypeEntry[] = [
+      {
+        type: "archetype",
+        id: "warshifter",
+        name: "Warshifter",
+        system: "power",
+        className: "shifter",
+        spheres: ["alteration", "alteration"],
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "warshifter-tssh",
+        canonicalId: "warshifter",
+        name: "Warshifter",
+        system: "power",
+        className: "shifter-sop",
+        canonicalClassName: "shifter",
+        spheres: ["alteration-sop"],
+        sourceBook: "shapeshifters-handbook",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "battleshifter",
+        name: "Battleshifter",
+        system: "champions",
+        className: "sage",
+        spheres: ["alteration"],
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "polished-shifter",
+        canonicalId: "warshifter",
+        name: "Polished Warshifter",
+        system: "power",
+        className: "shifter",
+        spheres: ["alteration"],
+        sourceBook: "diamond-polished-spheres-dark-sphere",
+        tags: [],
+      },
+    ];
+
+    const ultResults = collectSphereArchetypes(
+      archetypes,
+      testSpheres,
+      altSphere,
+      testClasses,
+      testBooks,
+      new Set(["power:warshifter"]),
+    );
+    expect(
+      ultResults.map((r) => [r.id, r.className, r.system, r.provenance]),
+    ).toEqual([
+      ["battleshifter", "Sage", "champions", "pub:drop-dead-studios"],
+      [
+        "polished-shifter",
+        "Shifter",
+        "power",
+        "pub:diamond-recreational-studios edition:polished",
+      ],
+      [
+        "warshifter",
+        "Shifter",
+        "power",
+        "pub:drop-dead-studios edition:ultimate superseded:polished",
+      ],
+    ]);
+
+    const origResults = collectSphereArchetypes(
+      archetypes,
+      testSpheres,
+      altSopSphere,
+      testClasses,
+      testBooks,
+    );
+    expect(origResults.map((r) => [r.id, r.provenance])).toEqual([
+      ["battleshifter", "pub:drop-dead-studios"],
+      ["warshifter-tssh", "pub:drop-dead-studios edition:original"],
+    ]);
+  });
+
+  it("deduplicates same-edition canonical archetype reprints on edition-neutral spheres", () => {
+    const archetypes: ArchetypeEntry[] = [
+      {
+        type: "archetype",
+        id: "drifting-lotus-usop",
+        canonicalId: "drifting-lotus",
+        name: "Drifting Lotus",
+        system: "champions",
+        className: "unchained-monk",
+        spheres: ["open-hand"],
+        sourceBook: "ultimate-spheres-of-power",
+        tags: [],
+      },
+      {
+        type: "archetype",
+        id: "drifting-lotus",
+        name: "Drifting Lotus",
+        system: "champions",
+        className: "unchained-monk",
+        spheres: ["open-hand"],
+        sourceBook: "worldwalkers-handbook",
+        tags: [],
+      },
+    ];
+
+    const results = collectSphereArchetypes(
+      archetypes,
+      testSpheres,
+      openHandSphere,
+      testClasses,
+      testBooks,
+    );
+    expect(results).toHaveLength(1);
+    expect(results[0].id).toBe("drifting-lotus");
+    expect(results[0].href).toBe(
+      "/champions/classes/unchained-monk/drifting-lotus/",
+    );
+    expect(results[0].className).toBe("Unchained Monk");
+  });
+
+  it("wires Associated Archetypes into SphereRelatedSections and sphere TOC", () => {
+    const spherePageSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "sites/spheres/src/pages/[system]/[sphere]/index.astro",
+      ),
+      "utf8",
+    );
+    const sphereRoutesSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/lib/spherePageRoutes.ts",
+      ),
+      "utf8",
+    );
+    const relatedSrc = readFileSync(
+      path.resolve(
+        process.cwd(),
+        "packages/spheres/src/components/SphereRelatedSections.astro",
+      ),
+      "utf8",
+    );
+    expect(spherePageSrc).toContain("collectSphereArchetypes");
+    expect(sphereRoutesSrc).toContain("associated-archetypes");
+    expect(sphereRoutesSrc).toContain("Associated Archetypes");
+    expect(relatedSrc).toContain('id="associated-archetypes"');
+    expect(relatedSrc).toContain("data-pref-system=");
+    expect(relatedSrc).toContain("data-pref-provenance=");
+  });
+
+  it("matches pre-indexed drawback and archetype lookups with single-shot helpers", () => {
+    const books = new Map<string, BookMeta>([
+      [
+        "usop",
+        {
+          slug: "usop",
+          title: "Ultimate Spheres of Power",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2020-01-01",
+          edition: "ultimate",
+        },
+      ],
+    ]);
+    const spheres = new Map<string, SphereEntry>([
+      [
+        "power:dark",
+        {
+          type: "sphere",
+          id: "dark",
+          system: "power",
+          name: "Dark",
+          icon: "dark",
+          sourceBook: "usop",
+          tags: [],
+        },
+      ],
+    ]);
+    const drawbacks = new Map<string, DrawbackEntry>([
+      [
+        "power:d1",
+        {
+          type: "drawback",
+          id: "d1",
+          system: "power",
+          name: "Shadow Bound",
+          sourceBook: "usop",
+          drawbackKind: "sphere",
+          drawbackValue: 1,
+          sphere: "dark",
+          tags: [],
+        },
+      ],
+    ]);
+    const classes = new Map<string, ClassEntry>([
+      [
+        "power:thaumaturge",
+        {
+          type: "class",
+          id: "thaumaturge",
+          system: "power",
+          name: "Thaumaturge",
+          sourceBook: "usop",
+          tags: [],
+          hitDie: "d8",
+          alignment: "Any",
+          startingWealth: "3d6 x 10 gp",
+          skillRanks: 4,
+          classSkills: [],
+          babProgression: "medium",
+          fortSaveProgression: "poor",
+          refSaveProgression: "poor",
+          willSaveProgression: "good",
+          classTable: "[]",
+          casterTier: "high",
+        },
+      ],
+    ]);
+    const archetypes: ArchetypeEntry[] = [
+      {
+        type: "archetype",
+        id: "night-adept",
+        system: "power",
+        className: "thaumaturge",
+        name: "Night Adept",
+        spheres: ["dark"],
+        sourceBook: "usop",
+        tags: [],
+      },
+    ];
+    const dbIdx = createSphereDrawbackIndex(drawbacks, books);
+    expect(
+      collectSphereDrawbacksFromIndex(dbIdx, "power", "dark", "ultimate"),
+    ).toEqual(
+      collectSphereDrawbacks(drawbacks, "power", "dark", "ultimate", books),
+    );
+    const arcIdx = createSphereArchetypeIndex(
+      archetypes,
+      spheres,
+      classes,
+      books,
+    );
+    const darkSphere = spheres.get("power:dark");
+    if (!darkSphere) throw new Error("Expected power:dark fixture");
+    expect(collectSphereArchetypesFromIndex(arcIdx, darkSphere)).toEqual(
+      collectSphereArchetypes(archetypes, spheres, darkSphere, classes, books),
+    );
+  });
+
+  it("keeps unchanged Ultimate partner spheres on Polished pages while excluding Ultimate entries and superseded partners", () => {
+    const books = new Map<string, BookMeta>([
+      [
+        "dps-dark",
+        {
+          slug: "dps-dark",
+          title: "Diamond-Polished Spheres: Dark",
+          publisher: "Diamond Recreational Studios",
+          publishedDate: "2024-01-01",
+          edition: "polished",
+        },
+      ],
+      [
+        "usop",
+        {
+          slug: "usop",
+          title: "Ultimate Spheres of Power",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2020-01-01",
+          edition: "ultimate",
+        },
+      ],
+      [
+        "sop",
+        {
+          slug: "sop",
+          title: "Spheres of Power",
+          publisher: "Drop Dead Studios",
+          publishedDate: "2014-09-01",
+          edition: "original",
+        },
+      ],
+    ]);
+    const darkPolished: SphereEntry = {
+      type: "sphere",
+      id: "dark",
+      system: "power",
+      name: "Dark",
+      icon: "dark",
+      sourceBook: "dps-dark",
+      tags: [],
+    };
+    const darkUsop: SphereEntry = {
+      type: "sphere",
+      id: "dark-usop",
+      canonicalId: "dark",
+      system: "power",
+      name: "Dark",
+      icon: "dark",
+      sourceBook: "usop",
+      tags: [],
+    };
+    const illusionUlt: SphereEntry = {
+      type: "sphere",
+      id: "illusion",
+      system: "power",
+      name: "Illusion",
+      icon: "illusion",
+      sourceBook: "usop",
+      tags: [],
+    };
+    const lightOrig: SphereEntry = {
+      type: "sphere",
+      id: "light-sop",
+      system: "power",
+      name: "Light",
+      icon: "light",
+      sourceBook: "sop",
+      tags: [],
+    };
+    const sphereMap = new Map<string, SphereEntry>([
+      ["power:dark", darkPolished],
+      ["power:dark-usop", darkUsop],
+      ["power:illusion", illusionUlt],
+      ["power:light-sop", lightOrig],
+    ]);
+    const feats: FeatEntry[] = [
+      {
+        type: "feat",
+        id: "polished-shadow-trick",
+        system: "power",
+        name: "Polished Shadow Trick",
+        sphere: "dark",
+        dualSphere: "illusion",
+        sourceBook: "dps-dark",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "legacy-shadow-trick",
+        system: "power",
+        name: "Legacy Shadow Trick",
+        sphere: "dark",
+        dualSphere: "illusion",
+        sourceBook: "usop",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "superseded-partner-trick",
+        system: "power",
+        name: "Superseded Partner Trick",
+        sphere: "dark",
+        dualSphere: "dark-usop",
+        sourceBook: "dps-dark",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "orig-partner-trick",
+        system: "power",
+        name: "Orig Partner Trick",
+        sphere: "dark",
+        dualSphere: "light-sop",
+        sourceBook: "dps-dark",
+        tags: [],
+      },
+    ];
+    const groups = collectDualSpheres(
+      [],
+      feats.filter((f) => f.sphere === "dark" || f.dualSphere === "dark"),
+      sphereMap,
+      darkPolished,
+      books,
+      { sphereIds: new Set(["dark-usop"]) },
+    );
+    expect(groups.map((g) => g.id)).toEqual(["illusion"]);
+    expect(groups[0].entries.map((e) => e.id)).toEqual([
+      "polished-shadow-trick",
+    ]);
+
+    // On a replaced Ultimate sphere's own page, its Ultimate partners and entries stay visible.
+    const usopFeats: FeatEntry[] = [
+      {
+        type: "feat",
+        id: "usop-shadow-trick",
+        system: "power",
+        name: "USoP Shadow Trick",
+        sphere: "dark-usop",
+        dualSphere: "illusion",
+        sourceBook: "usop",
+        tags: [],
+      },
+      {
+        type: "feat",
+        id: "usop-orig-partner-trick",
+        system: "power",
+        name: "USoP Orig Partner Trick",
+        sphere: "dark-usop",
+        dualSphere: "light-sop",
+        sourceBook: "usop",
+        tags: [],
+      },
+    ];
+    const usopGroups = collectDualSpheresCore({
+      talents: [],
+      feats: usopFeats,
+      sphereMap,
+      currentSphere: darkUsop,
+      bookMetaMap: books,
+      entryPolicy: spheresEntryPolicy,
+      isEntryCompatible: (entryEd, sphereEd) =>
+        isCompatiblePowerEdition(
+          entryEd as "polished" | "ultimate" | "original" | undefined,
+          sphereEd as "polished" | "ultimate" | "original" | undefined,
+        ),
+      supersededSphereIds: new Set(["dark-usop"]),
+    });
+    expect(usopGroups.map((g) => g.id)).toEqual(["illusion"]);
+    expect(usopGroups[0].entries.map((e) => e.id)).toEqual([
+      "usop-shadow-trick",
+    ]);
   });
 });

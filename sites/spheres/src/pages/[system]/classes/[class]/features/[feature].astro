@@ -1,0 +1,134 @@
+---
+import { render } from "astro:content";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+import {
+  buildClassFeatureStaticPaths,
+  type ClassFeaturePageProps,
+} from "@/spheres/lib/classFeatureRoutes";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
+import { resolveSystem } from "@spheres-wiki/core/lib/systems";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type { ClassEntry, ClassFeatureEntry, ClassTraitEntry } from "@/spheres/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
+
+type Props = ClassFeaturePageProps;
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+
+  return buildClassFeatureStaticPaths({
+    classMap: store.of<ClassEntry>("class"),
+    classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+    classTraitMap: store.of<ClassTraitEntry>("class-trait"),
+    bookMetaMap: store.books,
+    tagMap: store.tags,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
+    urlFn: url,
+  });
+}
+
+const { system } = Astro.params;
+const {
+  feature,
+  cls,
+  collEntry,
+  sourceBook,
+  childTraits,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+  metadata,
+} = Astro.props;
+
+const sysConfig = resolveSystem(system!)!;
+const {
+  Content: FeatureContent,
+  bodyHtml: featureHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? feature.edition,
+  system: feature.system,
+  minHeadingDepth: 2,
+});
+const classHref = url(`/${system}/classes/${cls.id}/`);
+const orderedTagIds = buildOrderedTagIds(feature, bookMetaMap, tagMap, {});
+---
+
+<EntryDetailPage
+  system={system!}
+  title={`${feature.name} — ${cls.name} — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: sysConfig.label, href: url(`/${system}/`) },
+    { label: cls.name, href: classHref },
+    { label: feature.name },
+  ]}
+  name={feature.name}
+  tagIds={orderedTagIds}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={sourceBook}
+  entryEdition={edition?.currentEdition ?? feature.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  Content={FeatureContent}
+  bodyHtml={featureHtml}
+  headings={headings}
+  summary={feature.summary}
+  body={cleanBody}
+  patchBooks={patchBooks}
+  metadata={metadata}
+  pagefindIgnore={true}
+>
+  {childTraits.length > 0 && (
+    <section
+      slot="after-body"
+      class="feature-options-section"
+      aria-labelledby="feature-options-heading"
+    >
+      <h2 id="feature-options-heading" class="feature-options-heading">
+        {feature.name} Options ({childTraits.length})
+      </h2>
+      <ul class="feature-options-list">
+        {childTraits.map((trait) => (
+          <li><a href={trait.href}>{trait.name}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</EntryDetailPage>
+
+<style>
+  .feature-options-section {
+    margin-top: var(--sp-6);
+  }
+  .feature-options-heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--clr-active);
+    margin: 0 0 var(--sp-3);
+  }
+  .feature-options-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: var(--sp-1) var(--sp-4);
+    font-size: var(--fs-sm);
+  }
+  .feature-options-list a {
+    color: var(--clr-active);
+    text-decoration: none;
+  }
+  .feature-options-list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

@@ -6,13 +6,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
-import { inferFromPath } from "../src/lib/inferFromPath.ts";
+import { inferFromPath } from "../sites/spheres/src/spheres/lib/inferFromPath.ts";
 import { loadBookMeta } from "./lib/book-meta.mjs";
 import { getMarkdownFilesRecursively } from "./lib/content-files.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const contentDir = path.resolve(__dirname, "../src/content");
+const contentDir = path.resolve(__dirname, "../sites/spheres/src/content");
 
 export function sphereScopeKey(edition, system, sphereId) {
   return `${edition ?? ""}::${system ?? ""}::${sphereId}`;

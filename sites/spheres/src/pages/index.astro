@@ -1,0 +1,428 @@
+---
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import StoreBar from '@spheres-wiki/core/components/StoreBar.astro';
+import RefCard from '@/spheres/components/RefCard.astro';
+import HomeIndexBox from '@/spheres/components/HomeIndexBox.astro';
+import HomeTopicDirectory from '@/spheres/components/HomeTopicDirectory.astro';
+import SectionHeading from '@spheres-wiki/core/components/SectionHeading.astro';
+import RecentJumpStrip from '@spheres-wiki/core/components/RecentJumpStrip.astro';
+import { isPrestigeClass } from '@spheres-wiki/pf1e/lib/classProgression';
+import { resolveEntryStore } from '@/spheres/entryStore';
+import type { ArticleEntry, ClassEntry, SphereEntry } from '@/spheres/types';
+import { SYSTEMS } from '@/config/site';
+import {
+  buildHomeTopics,
+  HOME_INDEX_BOX,
+  HOME_WIKI_BOX,
+} from '@/spheres/lib/homeDirectory';
+import '@/styles/home-directory.css';
+import HomeHeroArt from '@/spheres/components/HomeHeroArt.astro';
+import heroLandscapeMask from '@/assets/hero/hero-landscape-shaded-sculpted.webp';
+import heroLandscapeMask2x from '@/assets/hero/hero-landscape-shaded-sculpted-2x.webp';
+import {
+  CORE_BOOK_SLUGS,
+  coreBooksOf,
+  latestReleases,
+} from '@/spheres/lib/bookCuration';
+
+const store = await resolveEntryStore();
+const sphereMap = store.of<SphereEntry>('sphere');
+const classMap = store.of<ClassEntry>('class');
+const articleMap = store.of<ArticleEntry>('article');
+const bookMetaMap = store.books;
+
+const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
+const EXCLUDED = new Set([...CORE_BOOK_SLUGS, 'unknown-source']);
+
+const latestBooks = latestReleases(allBooks, 6, EXCLUDED, { preferCover: true });
+
+const coreBooks = coreBooksOf(bookMetaMap);
+
+const systemData = Object.keys(SYSTEMS).map(id => ({
+  id,
+  spheres: [...sphereMap.values()]
+    .filter((s) => s.system === id)
+    .sort((a, b) => a.name.localeCompare(b.name)),
+  classes: [...classMap.values()]
+    .filter((c) => c.system === id && !isPrestigeClass(c))
+    .sort((a, b) => a.name.localeCompare(b.name)),
+}));
+const mainSystems = systemData.filter(({ id }) => id !== 'champions');
+const champions = systemData.find(({ id }) => id === 'champions');
+
+const homeTopics = buildHomeTopics({ articleMap, classMap, bookMetaMap });
+---
+<WikiPage
+  title="Home — Spheres Wiki"
+  description="Fast, searchable reference wiki for Drop Dead Studios' Spheres of Power, Spheres of Might, Spheres of Guile, and Champions of the Spheres."
+  pagefindIgnore={true}
+>
+  <link
+    rel="preload"
+    as="image"
+    href={heroLandscapeMask.src}
+    type="image/webp"
+    media="(max-width: 768px), (max-width: 1399px) and (max-resolution: 1.49dppx)"
+    fetchpriority="high"
+    crossorigin="anonymous"
+    slot="head"
+  />
+  <link
+    rel="preload"
+    as="image"
+    href={heroLandscapeMask2x.src}
+    type="image/webp"
+    media="(min-width: 769px) and (min-resolution: 1.5dppx), (min-width: 1400px)"
+    fetchpriority="high"
+    crossorigin="anonymous"
+    slot="head"
+  />
+
+  <div class="hero-band">
+    <div class="hero-section">
+      <HomeHeroArt
+        maskSrc={heroLandscapeMask.src}
+        maskSrc2x={heroLandscapeMask2x.src}
+      />
+      <h1 class="hero-title">Spheres Wiki</h1>
+      <div class="hero-search-wrap" id="hero-search">
+        <div class="hero-search-bar" id="hero-search-combobox">
+          <button class="hero-search-icon-btn" id="hero-search-icon-btn" aria-label="Open full search" type="button">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="8.5" cy="8.5" r="5.5"/>
+              <path d="M13 13l3.5 3.5"/>
+            </svg>
+          </button>
+          <input
+            type="search"
+            id="hero-search-input"
+            role="combobox"
+            placeholder="Search spheres, talents, feats, classes…"
+            aria-label="Search spheres, talents, feats, classes"
+            aria-autocomplete="list"
+            aria-controls="hero-search-results"
+            aria-expanded="false"
+            aria-haspopup="listbox"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+        </div>
+        <div id="hero-search-results" class="search-results-dropdown hero-results-dropdown" role="listbox" aria-label="Search results" aria-live="polite" hidden></div>
+      </div>
+    </div>
+    <RecentJumpStrip id="hero-recent-jump" variant="hero" />
+  </div>
+
+  <SectionHeading label="Quick Reference — All Spheres" />
+
+  <div class="ref-grid home-ref-grid">
+    {mainSystems.map(({ id, spheres, classes }) => (
+      <RefCard system={id} spheres={spheres} classes={classes} bookMetaMap={bookMetaMap} />
+    ))}
+    <div class="home-col-stack">
+      {champions && <RefCard system="champions" spheres={[]} classes={champions.classes} bookMetaMap={bookMetaMap} />}
+      <HomeIndexBox box={HOME_INDEX_BOX} />
+    </div>
+  </div>
+
+  <div class="home-split">
+    <HomeTopicDirectory topics={homeTopics} />
+    <HomeIndexBox box={HOME_WIKI_BOX} />
+  </div>
+
+  <StoreBar latestBooks={latestBooks} coreBooks={coreBooks} title="Shop the Spheres" />
+
+</WikiPage>
+
+<script>
+  let cleanupHeroSearch = () => {};
+
+  document.addEventListener('astro:before-swap', () => {
+    cleanupHeroSearch();
+    cleanupHeroSearch = () => {};
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    cleanupHeroSearch();
+    const heroInput = document.getElementById('hero-search-input') as HTMLInputElement | null;
+    const heroResults = document.getElementById('hero-search-results') as HTMLElement | null;
+    const heroIconBtn = document.getElementById('hero-search-icon-btn') as HTMLButtonElement | null;
+
+    if (!heroInput || !heroResults) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    type QuickSearchModule = typeof import('@spheres-wiki/core/lib/quickSearch');
+    const win = window as typeof window & {
+      __spheresQuickSearchModulePromise?: Promise<QuickSearchModule> | null;
+      __spheresQuickManifestPromise?: Promise<unknown> | null;
+    };
+    const warmHeroQuickSearch = () => {
+      if (!win.__spheresQuickSearchModulePromise) {
+        win.__spheresQuickSearchModulePromise = import(
+          '@spheres-wiki/core/lib/quickSearch'
+        ).catch((err) => {
+          win.__spheresQuickSearchModulePromise = null;
+          throw err;
+        });
+        if (!win.__spheresQuickManifestPromise) {
+          const manifestReq = fetch(
+            `${import.meta.env.BASE_URL}search/quick-manifest.json`,
+          )
+            .then((r) => {
+              if (!r.ok) {
+                throw new Error(`Search manifest request failed: ${r.status}`);
+              }
+              return r.json();
+            })
+            .catch((err) => {
+              if (win.__spheresQuickManifestPromise === manifestReq) {
+                win.__spheresQuickManifestPromise = null;
+              }
+              throw err;
+            });
+          manifestReq.catch(() => {});
+          win.__spheresQuickManifestPromise = manifestReq;
+        }
+      }
+      return win.__spheresQuickSearchModulePromise;
+    };
+
+    let heroModAttached = false;
+    const ensureHeroQuickSearch = async (replay?: 'focus' | 'input' | 'icon' | 'open') => {
+      if (signal.aborted) return;
+      const mod = await warmHeroQuickSearch();
+      if (signal.aborted) return;
+      if (!heroModAttached) {
+        heroModAttached = true;
+        mod.attachQuickSearch({
+          input: heroInput,
+          resultsDiv: heroResults,
+          iconBtn: heroIconBtn,
+          signal,
+        });
+        mod.attachHomeTypeToSearch(signal);
+      }
+      if (replay === 'icon') {
+        heroIconBtn?.click();
+      } else if (replay === 'input') {
+        heroInput.dispatchEvent(new Event('input', { bubbles: true }));
+      } else if (replay === 'open') {
+        heroInput.dispatchEvent(new CustomEvent('spheres:quick-search-open'));
+      } else if (replay === 'focus' && document.activeElement === heroInput) {
+        heroInput.dispatchEvent(new FocusEvent('focus'));
+      }
+    };
+
+    heroInput.addEventListener('pointerenter', () => { void ensureHeroQuickSearch(); }, { once: true, signal });
+    heroInput.addEventListener('pointerdown', () => { void ensureHeroQuickSearch(); }, { once: true, signal });
+    heroInput.addEventListener('focus', () => { void ensureHeroQuickSearch('focus'); }, { once: true, signal });
+    heroInput.addEventListener('input', () => { void ensureHeroQuickSearch('input'); }, { once: true, signal });
+    heroInput.addEventListener('spheres:quick-search-open', () => {
+      if (!heroModAttached) void ensureHeroQuickSearch('open');
+    }, { once: true, signal });
+    heroIconBtn?.addEventListener('click', (e) => {
+      if (heroModAttached) return;
+      e.preventDefault();
+      void ensureHeroQuickSearch('icon');
+    }, { once: true, signal });
+
+    const isEditable = (el: EventTarget | null) => {
+      if (!(el instanceof HTMLElement)) return false;
+      const tag = el.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+    };
+    window.addEventListener('keydown', (e) => {
+      if (heroModAttached || e.defaultPrevented) return;
+      if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.key === ' ' || e.key === '/') return;
+      if (document.querySelector('[aria-modal="true"]') !== null) return;
+      if (isEditable(e.target) || isEditable(document.activeElement)) return;
+      e.preventDefault();
+      heroInput.focus();
+      const nextValue = heroInput.value + e.key;
+      heroInput.value = nextValue;
+      heroInput.setSelectionRange?.(nextValue.length, nextValue.length);
+      void ensureHeroQuickSearch('input');
+    }, { signal });
+
+    const headerAnchor = document.querySelector(
+      '.header-search-anchor.header-search--fade'
+    ) as HTMLElement | null;
+    const heroSearchWrap = document.getElementById('hero-search');
+
+    if (headerAnchor && heroSearchWrap) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              headerAnchor.classList.remove('is-scrolled-in');
+            } else {
+              headerAnchor.classList.add('is-scrolled-in');
+            }
+          }
+        },
+        {
+          rootMargin: '-56px 0px 0px 0px',
+          threshold: 0,
+        }
+      );
+      observer.observe(heroSearchWrap);
+      signal.addEventListener('abort', () => {
+        observer.disconnect();
+        headerAnchor.classList.remove('is-scrolled-in');
+      });
+    }
+
+    cleanupHeroSearch = () => controller.abort();
+  });
+</script>
+
+<style is:global>
+  .hero-band {
+    --hero-pad-bottom: clamp(4.25rem, 5.75vw, 5rem);
+    position: relative;
+    z-index: var(--z-hero);
+    margin-bottom: 2rem;
+  }
+
+  .hero-section {
+    position: relative;
+    padding: clamp(6rem, 11vw, 8.25rem) 1rem var(--hero-pad-bottom);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+
+  .hero-title {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    font-weight: 700;
+    color: var(--clr-brand);
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    margin: 0 0 1.75rem;
+    text-shadow: 0 1px 12px color-mix(in srgb, var(--clr-surface) 82%, transparent);
+  }
+
+  :root[data-polarity="dark"] .hero-title {
+    text-shadow: 0 1px 14px color-mix(in srgb, var(--clr-bg) 88%, transparent);
+  }
+
+  .hero-search-wrap {
+    position: relative;
+    z-index: var(--z-dropdown);
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .hero-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-control-border);
+    border-radius: var(--radius);
+    padding: 0 14px 0 18px;
+    height: 52px;
+    box-shadow: var(--shadow-hero-search);
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .hero-search-bar:focus-within {
+    border-color: var(--clr-brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--clr-brand) 15%, transparent);
+    background: var(--clr-surface);
+  }
+
+  .hero-search-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: var(--clr-muted);
+    transition:
+      color 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  .hero-search-icon-btn:hover {
+    color: var(--clr-brand);
+  }
+
+  .hero-search-icon-btn:active {
+    transform: scale(0.9);
+  }
+
+  .hero-search-icon-btn:focus-visible {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: 2px;
+    border-radius: 50%;
+  }
+
+  .hero-search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    color: var(--clr-text);
+  }
+
+  #hero-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .hero-search-bar input::placeholder {
+    color: var(--clr-muted);
+    opacity: 0.75;
+    font-style: italic;
+  }
+
+  .hero-results-dropdown {
+    top: calc(100% + 8px);
+    text-align: left;
+    z-index: var(--z-popover);
+  }
+
+  @media (max-width: 768px) {
+    .hero-section {
+      padding: 4.85rem 0.5rem 1.85rem;
+    }
+
+    .hero-title {
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-search-bar {
+      height: 46px;
+      padding: 0 12px 0 14px;
+    }
+
+    .hero-search-icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      margin-left: -10px;
+    }
+
+    .hero-search-bar input {
+      font-size: var(--fs-input-mobile);
+      min-height: 44px;
+    }
+  }
+</style>

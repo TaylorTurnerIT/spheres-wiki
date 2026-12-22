@@ -2,6 +2,7 @@
  * Shared zero-config helpers for entry-splitting Wikidot parsers
  * (`feats`, `magicItems`, `traditions`, and `article`).
  */
+import { resolveEditionField } from "./edition.mjs";
 import {
   extractDtrpgIds,
   isAbilityBracketTag,
@@ -25,7 +26,6 @@ const SYSTEM_CORE_BOOKS = {
   champions: "champions-of-the-spheres",
 };
 
-const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
 const ABILITY_PARENS = new Set(["ex", "su", "sp"]);
 const MIGHT_PF1E_BOOKS = new Set([
   "spheres-of-might",
@@ -371,22 +371,7 @@ export function parseHeadingMetadata(rawTitle, options = {}) {
   };
 }
 
-/**
- * Determine optional `edition` frontmatter field for Power entries when the
- * entry's edition differs from its target book's `_book.yaml` edition.
- * @param {string | null | undefined} edition
- * @param {string} systemDir
- * @param {string} bookSlug
- * @param {ReturnType<typeof loadBookLexicon>} lexicon
- * @returns {string | undefined}
- */
-export function resolveEditionField(edition, systemDir, bookSlug, lexicon) {
-  if (!edition || systemDir !== "power" || !VALID_POWER_EDITIONS.has(edition)) {
-    return undefined;
-  }
-  const bookEdition = lexicon.bookMeta.get(bookSlug)?.edition ?? null;
-  return bookEdition === edition ? undefined : edition;
-}
+export { resolveEditionField };
 
 /**
  * Reconstruct raw Wikidot lines for a `HeadingTreeNode` and all descendant

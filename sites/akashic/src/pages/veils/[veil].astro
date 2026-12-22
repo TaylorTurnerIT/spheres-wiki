@@ -1,0 +1,86 @@
+---
+import { render } from "astro:content";
+import AkashicEntryDetail from "@/akashic/components/AkashicEntryDetail.astro";
+import {
+  buildVeilMetadata,
+  buildVeilTagIds,
+  classNameToId,
+  formatSlotLabel,
+  loadAkashicCatalog,
+  type AkashicVeilEntry,
+} from "@/akashic/lib/akashicCatalog";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
+  return catalog.veils.map((veil) => ({
+    params: { veil: veil.id },
+    props: { veil },
+  }));
+}
+
+interface Props {
+  veil: AkashicVeilEntry;
+}
+
+const { veil } = Astro.props;
+const catalog = await loadAkashicCatalog();
+const raw = catalog.store.rawEntries.get(`veil:veils:${veil.id}`);
+const rendered = raw ? await render(raw) : null;
+const sourceBook = catalog.books.get(veil.sourceBook);
+
+const primarySlot = veil.slots[0];
+const crumbs = [
+  { label: "Home", href: url("/") },
+  { label: "Veils & Chakras", href: url("/veils/") },
+  ...(primarySlot
+    ? [{ label: `${formatSlotLabel(primarySlot)} Slot`, href: url(`/veils/slot/${primarySlot}/`) }]
+    : []),
+  { label: veil.name },
+];
+
+const entryLists = [
+  ...(veil.slots.length > 0
+    ? [
+        {
+          label: "Chakra Slots",
+          items: veil.slots.map((slotId) => ({
+            name: `${formatSlotLabel(slotId)} Slot`,
+            href: url(`/veils/slot/${slotId}/`),
+          })),
+        },
+      ]
+    : []),
+  ...(veil.classes.length > 0
+    ? [
+        {
+          label: "Class Lists",
+          items: veil.classes.map((cls) => {
+            const clsId = classNameToId(cls);
+            return clsId
+              ? { name: cls, href: url(`/classes/${clsId}/`) }
+              : { name: cls };
+          }),
+        },
+      ]
+    : []),
+];
+---
+
+<AkashicEntryDetail
+  system="veils"
+  title={`${veil.name} — Akashic Mysteries Wiki`}
+  crumbs={crumbs}
+  name={veil.name}
+  tagIds={buildVeilTagIds(veil)}
+  tagMap={catalog.tagMap}
+  bookMetaMap={catalog.books}
+  sourceBook={sourceBook}
+  Content={rendered?.Content}
+  headings={rendered?.headings ?? []}
+  summary={veil.summary}
+  body={veil.body}
+  metadata={buildVeilMetadata(veil)}
+  entryLists={entryLists}
+  pagefindFilters={["Veil"]}
+/>

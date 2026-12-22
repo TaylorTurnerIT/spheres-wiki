@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from "astro:content";
+import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
+import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
+import { buildArticleEditionCounterparts } from "@/spheres/lib/articleRoutes";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import {
+  getEditionInfo,
+  hasEditionUi,
+  supersededByPolishedChecker,
+} from "@/spheres/lib/editionCounterparts";
+import type { RenderedHeading } from "@spheres-wiki/core/lib/articleToc";
+import type { ArticleEntry } from "@/spheres/types";
+
+type BuiltInArticleCollection = "__built-in__" | "ultimate-spheres-of-power";
+
+interface Props {
+  collection: BuiltInArticleCollection;
+  id: string;
+  description: string;
+  extraHeadings?: RenderedHeading[];
+}
+
+const { collection, id, description, extraHeadings = [] } = Astro.props;
+
+const entries = await getCollection(collection);
+const entry = entries.find((e) => {
+  const data = e.data as { type?: string; id?: string };
+  return data.type === "article" && data.id === id;
+});
+if (!entry) {
+  throw new Error(`Missing article entry: ${collection}/articles/${id}.md`);
+}
+
+const { Content, headings } = await render(entry);
+const allHeadings = [...headings, ...extraHeadings];
+const article = entry.data as ArticleEntry;
+
+const store = await resolveEntryStore();
+const bookMetaMap = store.books as Map<string, any>;
+const articleMap = store.of<ArticleEntry>("article");
+const book = store.books.get(collection);
+
+// Built-in guides pair with their other-edition article like generic articles.
+const articleSystem = article.system;
+const resolvedArticle = articleSystem
+  ? store.get<ArticleEntry>("article", articleSystem, id)
+  : undefined;
+const editions = buildArticleEditionCounterparts(articleMap.values(), bookMetaMap);
+const edition = resolvedArticle?.system
+  ? getEditionInfo(editions, { system: resolvedArticle.system, id: resolvedArticle.id })
+  : undefined;
+const supersededByPolished = supersededByPolishedChecker(
+  articleMap.values(),
+  bookMetaMap,
+)(article);
+const patchBookTitles = resolvePatchBookTitles(
+  store.patchBooksOf("article", article.system, article.id),
+  bookMetaMap,
+);
+---
+
+<ArticlePage
+  article={article}
+  book={book}
+  description={description}
+  headings={allHeadings}
+  edition={hasEditionUi(edition) ? edition : undefined}
+  supersededByPolished={supersededByPolished}
+  patchBookTitles={patchBookTitles}
+>
+  <Content />
+  <slot />
+</ArticlePage>

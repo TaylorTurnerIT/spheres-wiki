@@ -1,0 +1,178 @@
+---
+import { getCollection } from "astro:content";
+import { wikiSiteConfig } from "virtual:wiki-config/site";
+import BuiltInArticlePage from "@/spheres/components/BuiltInArticlePage.astro";
+import {
+  buildAutoOglGroups,
+  buildCcByAttributionGroups,
+} from "@spheres-wiki/pf1e/lib/ogl";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import { discoverLiveBookSlugs } from "@/spheres/liveBooks";
+import type { RenderedHeading } from "@spheres-wiki/core/lib/articleToc";
+
+const description =
+  "Legal information and Open Game License (OGL) for the Spheres Wiki.";
+
+const [store, builtInEntries] = await Promise.all([
+  resolveEntryStore(),
+  getCollection("__built-in__"),
+]);
+const bookMetaMap = store.books;
+
+const legalEntry = builtInEntries.find(
+  (entry) =>
+    (entry.data as { type?: string; id?: string }).type === "article" &&
+    (entry.data as { type?: string; id?: string }).id === "legal",
+);
+const liveSlugs = new Set(discoverLiveBookSlugs());
+const autoOglGroups = buildAutoOglGroups(
+  bookMetaMap,
+  legalEntry?.body ?? "",
+  liveSlugs,
+  {
+    publisherOrder: wikiSiteConfig.publisherOrder,
+    legalTitleAliases: wikiSiteConfig.legalTitleAliases,
+  },
+);
+const ccByGroups = buildCcByAttributionGroups(bookMetaMap, liveSlugs, {
+  publisherOrder: wikiSiteConfig.publisherOrder,
+});
+const extraHeadings: RenderedHeading[] = [
+  ...(autoOglGroups.length > 0
+    ? [
+        {
+          depth: 2,
+          slug: "additional-source-book-notices",
+          text: "Additional Source Book Notices",
+        },
+        ...autoOglGroups.map((group) => ({
+          depth: 3,
+          slug: group.slug,
+          text: group.publisher,
+        })),
+      ]
+    : []),
+  ...(ccByGroups.length > 0
+    ? [
+        {
+          depth: 2,
+          slug: "creative-commons-attribution-4-0",
+          text: "Creative Commons Attribution 4.0",
+        },
+        ...ccByGroups.map((group) => ({
+          depth: 3,
+          slug: group.slug,
+          text: group.publisher,
+        })),
+      ]
+    : []),
+];
+---
+<BuiltInArticlePage
+  collection="__built-in__"
+  id="legal"
+  description={description}
+  extraHeadings={extraHeadings}
+>
+  {autoOglGroups.length > 0 && (
+    <section class="auto-ogl-section" aria-labelledby="additional-source-book-notices">
+      <h2 id="additional-source-book-notices">Additional Source Book Notices</h2>
+      <p>
+        The following Open Game License Section 15 notices are generated automatically from live
+        source book metadata in <code>_book.yaml</code>.
+      </p>
+      {autoOglGroups.map((group) => (
+        <Fragment>
+          <h3 id={group.slug}>{group.publisher}</h3>
+          {group.notices.map((item) => (
+            <p>{item.notice}</p>
+          ))}
+        </Fragment>
+      ))}
+    </section>
+  )}
+  {ccByGroups.length > 0 && (
+    <section
+      class="auto-cc-by-section"
+      aria-labelledby="creative-commons-attribution-4-0"
+    >
+      <h2 id="creative-commons-attribution-4-0">
+        Creative Commons Attribution 4.0
+      </h2>
+      <p>
+        The following source books are licensed under the{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">
+          Creative Commons Attribution 4.0 International License
+        </a>{" "}
+        with attribution notices generated automatically from live source book
+        metadata in <code>_book.yaml</code>.
+      </p>
+      {ccByGroups.map((group) => (
+        <Fragment>
+          <h3 id={group.slug}>{group.publisher}</h3>
+          {group.notices.map((item) => (
+            <p>
+              {item.attribution}{" "}
+              (<a href={item.licenseUrl}>CC BY 4.0</a>)
+            </p>
+          ))}
+        </Fragment>
+      ))}
+    </section>
+  )}
+</BuiltInArticlePage>
+
+<style is:global>
+  .legal-accordion {
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 0 var(--sp-4);
+    margin: var(--sp-3) 0 var(--sp-5);
+  }
+
+  .legal-accordion > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--sp-3) 0;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--clr-active);
+    list-style: none;
+    user-select: none;
+  }
+
+  .legal-accordion > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .legal-accordion > summary::before {
+    content: "▸";
+    display: inline-block;
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    transition: transform 0.15s ease;
+  }
+
+  .legal-accordion[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  .legal-accordion[open] > summary {
+    border-bottom: 1px solid var(--clr-border);
+    margin-bottom: var(--sp-3);
+  }
+
+  .legal-accordion > p {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    margin-bottom: 0.55em;
+  }
+
+  .legal-accordion > p:last-child {
+    margin-bottom: var(--sp-4);
+  }
+</style>

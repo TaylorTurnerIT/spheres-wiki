@@ -1,0 +1,12 @@
+---
+id: unchained-empyrean-friar
+name: Unchained Empyrean Friar (Unchained Monk Archetype)
+tags: []
+summary: "Conversion note adapting the empyrean friar spirit-binding archetype for the unchained monk class."
+---
+
+A character with levels in the unchained version of the monk base class (Pathfinder Roleplaying Game Pathfinder Unchained) can select the empyrean friar archetype by replacing the following monk class features.
+
+**Bind Spirit:** This ability replaces AC bonus, stunning fist, fast movement, and the monk's 8th-level and 12th-level ki powers.
+
+**Binder Secret:** This ability replaces all of the monk's bonus feats

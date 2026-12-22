@@ -1,0 +1,49 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro";
+import ThemeBuilder from "@spheres-wiki/core/components/ThemeBuilder.astro";
+import ThemePresetPicker from "@spheres-wiki/core/components/ThemePresetPicker.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const tabs = [
+  { label: "Display & Themes", slug: "display" },
+  { label: "Theme Builder", slug: "theme-builder" },
+];
+---
+
+<AkashicWikiPage
+  title="Preferences — Akashic Mysteries Wiki"
+  description="Configure color theme, reading scale, and custom OKLCH palettes for Akashic Mysteries Wiki."
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Preferences" },
+  ]} />
+
+  <h1 class="page-title">Preferences</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Choose a light or dark palette or build a custom theme. Display polarity and reading scale
+    sync automatically across <code>*.spheres.wiki</code> via a single first-party functional cookie.
+  </p>
+
+  <TabbedContent
+    id="ak-pref-tabs"
+    tabs={tabs}
+    defaultTab="display"
+    system=""
+    tabListLabel="Preference sections"
+  >
+    <section slot="display" aria-labelledby="ak-pref-display-heading">
+      <h2 id="ak-pref-display-heading" class="sr-only">Display &amp; Themes</h2>
+      <ThemePresetPicker />
+    </section>
+
+    <section slot="theme-builder" id="theme-builder" aria-labelledby="ak-pref-builder-heading">
+      <h2 id="ak-pref-builder-heading" class="sr-only">Theme Builder</h2>
+      <ThemeBuilder />
+    </section>
+  </TabbedContent>
+</AkashicWikiPage>

@@ -1,0 +1,61 @@
+---
+/**
+ * Canonical section heading — the label + rule idiom that pages previously
+ * inlined in two variants:
+ *   level="group"   → .section-group-header / -label / -rule (page sections)
+ *   level="eyebrow" → .section-heading / -text / -rule (uppercase eyebrow)
+ * Styles live in global.css. Toggle-button headings (collapsible sections)
+ * remain the callers' concern — they pair with lib/collapseClient.
+ */
+interface Props {
+  label: string;
+  level?: "group" | "eyebrow";
+  /** Semantic tag for the label; defaults to "span" for decorative dividers */
+  as?: "span" | "h2" | "h3";
+  /** id on the label element (TOC anchor) */
+  id?: string;
+  /** render the label as a link */
+  href?: string;
+  /** extra classes on the label element (e.g. system color class) */
+  labelClass?: string;
+  /** extra classes on the wrapper */
+  class?: string;
+  style?: string;
+  /** "md" renders the larger page-section eyebrow (store-page variant) */
+  size?: "sm" | "md";
+}
+
+const {
+  label,
+  level,
+  as = "span",
+  id,
+  href,
+  labelClass,
+  class: wrapperClass,
+  style,
+  size = "sm",
+} = Astro.props;
+
+const resolvedLevel = level ?? (size === "md" ? "eyebrow" : "group");
+const HeadingTag = as;
+const wrapper = resolvedLevel === "group" ? "section-group-header" : "section-heading";
+const labelBase = resolvedLevel === "group" ? "section-group-label" : "section-heading-text";
+const rule = resolvedLevel === "group" ? "section-group-rule" : "section-heading-rule";
+---
+
+<div class:list={[wrapper, wrapperClass, size === "md" && "section-heading-md"]} style={style}>
+  {HeadingTag !== "span" ? (
+    <HeadingTag class:list={[!href && labelBase, !href && labelClass]} id={href ? undefined : id}>
+      {href
+        ? <a href={href} class:list={[labelBase, labelClass]} id={id} data-astro-prefetch="hover">{label}</a>
+        : label
+      }
+    </HeadingTag>
+  ) : href ? (
+    <a href={href} class:list={[labelBase, labelClass]} id={id} data-astro-prefetch="hover">{label}</a>
+  ) : (
+    <span class:list={[labelBase, labelClass]} id={id}>{label}</span>
+  )}
+  <div class={rule}></div>
+</div>

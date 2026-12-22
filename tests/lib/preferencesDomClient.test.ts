@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { bindCollapseToggle } from "../../src/core/lib/collapseClient";
+import { bindCollapseToggle } from "@spheres-wiki/core/lib/collapseClient";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildDefaultPreferences,
   type ContentPreferences,
-} from "../../src/lib/contentPreferences";
-import { applyDomPreferenceFilters } from "../../src/lib/preferencesDomClient";
+} from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { applyDomPreferenceFilters } from "../../sites/spheres/src/spheres/lib/preferencesDomClient";
 
 const ARCHETYPE_GROUPS_HTML = `
   <div class="arc-class-group" id="group-ult-only">
@@ -200,5 +200,151 @@ describe("preferencesDomClient", () => {
     }
     expect(wrapper?.getAttribute("hidden")).toBe("");
     expect(wrapper?.hidden).toBe(true);
+  });
+
+  it("hides .class-archetypes and its desktop/mobile TOC links when all archetypes are filtered out", () => {
+    document.body.innerHTML = `
+      <nav class="toc">
+        <ul class="toc-list">
+          <li class="toc-group" id="toc-options-group">
+            <ul class="toc-group-categories">
+              <li class="toc-category" id="toc-cat-archetypes" data-toc-section="archetypes">
+                <a href="#archetypes" class="toc-cat-link">Archetypes</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <details class="sphere-mobile-toc">
+        <div class="sphere-mobile-toc-group" id="mobile-options-group">
+          <a href="#archetypes" id="mobile-link-archetypes" class="sphere-mobile-toc-link">Archetypes</a>
+        </div>
+      </details>
+      <section class="class-archetypes" id="class-archetypes-sec">
+        <h2 id="archetypes" class="class-table-heading">Archetypes</h2>
+        <div class="class-archetypes-group" id="arc-group-main">
+          <ul class="class-archetypes-list">
+            <li id="arc-ult" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate">Warshifter</li>
+          </ul>
+        </div>
+      </section>
+    `;
+
+    applyDomPreferenceFilters({
+      ...buildDefaultPreferences(),
+      powerEdition: "original",
+    });
+    expect(document.getElementById("arc-ult")?.hidden).toBe(true);
+    expect(document.getElementById("arc-group-main")?.hidden).toBe(true);
+    expect(document.getElementById("class-archetypes-sec")?.hidden).toBe(true);
+    expect(document.getElementById("toc-cat-archetypes")?.hidden).toBe(true);
+    expect(document.getElementById("toc-options-group")?.hidden).toBe(true);
+    expect(document.getElementById("mobile-link-archetypes")?.hidden).toBe(
+      true,
+    );
+    expect(document.getElementById("mobile-options-group")?.hidden).toBe(true);
+
+    applyDomPreferenceFilters(buildDefaultPreferences());
+    expect(document.getElementById("class-archetypes-sec")?.hidden).toBe(false);
+    expect(document.getElementById("toc-cat-archetypes")?.hidden).toBe(false);
+    expect(document.getElementById("toc-options-group")?.hidden).toBe(false);
+    expect(document.getElementById("mobile-link-archetypes")?.hidden).toBe(
+      false,
+    );
+    expect(document.getElementById("mobile-options-group")?.hidden).toBe(false);
+  });
+
+  it("hides sphere Associated Archetypes section and TOC category when all cards are filtered out", () => {
+    document.body.innerHTML = `
+      <nav class="toc">
+        <ul class="toc-list">
+          <li class="toc-group" id="toc-related-group">
+            <ul class="toc-group-categories">
+              <li class="toc-category" id="toc-cat-associated" data-toc-section="associated-archetypes">
+                <a href="#associated-archetypes" class="toc-cat-link">Associated Archetypes</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="sphere-related" id="sphere-related-wrap" data-sphere-related>
+        <div class="section-group" id="related-group">
+          <div class="section-block" id="associated-block" data-associated-archetypes>
+            <h2><span id="associated-archetypes">Associated Archetypes</span></h2>
+            <div class="section-entries" id="associated-archetypes-entries">
+              <ul class="associated-archetypes-grid">
+                <li class="associated-archetype-card" id="assoc-card" data-pref-system="power" data-pref-provenance="pub:diamond-recreational-studios edition:polished">Polished</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    applyDomPreferenceFilters({
+      ...buildDefaultPreferences(),
+      hiddenPublishers: ["diamond-recreational-studios"],
+    });
+    expect(document.getElementById("assoc-card")?.hidden).toBe(true);
+    expect(document.getElementById("associated-block")?.hidden).toBe(true);
+    expect(document.getElementById("related-group")?.hidden).toBe(true);
+    expect(document.getElementById("sphere-related-wrap")?.hidden).toBe(true);
+    expect(document.getElementById("toc-cat-associated")?.hidden).toBe(true);
+    expect(document.getElementById("toc-related-group")?.hidden).toBe(true);
+
+    applyDomPreferenceFilters(buildDefaultPreferences());
+    expect(document.getElementById("associated-block")?.hidden).toBe(false);
+    expect(document.getElementById("sphere-related-wrap")?.hidden).toBe(false);
+    expect(document.getElementById("toc-cat-associated")?.hidden).toBe(false);
+    expect(document.getElementById("toc-related-group")?.hidden).toBe(false);
+  });
+
+  it("keeps mixed-card .section-block visible when only one card type is fully hidden", () => {
+    document.body.innerHTML = `
+      <div class="section-block" id="mixed-entry-dual">
+        <div class="entry-card-block" id="visible-entry" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate">Ultimate</div>
+        <div class="dual-sphere-card" id="hidden-dual">
+          <ul class="dual-sphere-entries">
+            <li id="hidden-dual-item" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</li>
+          </ul>
+        </div>
+      </div>
+      <div class="section-block" id="mixed-entry-assoc">
+        <div class="entry-card-block" id="hidden-entry" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</div>
+        <div class="associated-archetype-card" id="visible-assoc" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:ultimate">Ultimate</div>
+      </div>
+      <div class="section-block" id="mixed-all-hidden">
+        <div class="entry-card-block" id="all-hidden-entry" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</div>
+        <div class="dual-sphere-card" id="all-hidden-dual">
+          <ul class="dual-sphere-entries">
+            <li id="all-hidden-dual-item" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</li>
+          </ul>
+        </div>
+      </div>
+    `;
+
+    applyDomPreferenceFilters(buildDefaultPreferences());
+    expect(document.getElementById("visible-entry")?.hidden).toBe(false);
+    expect(document.getElementById("hidden-dual")?.hidden).toBe(true);
+    expect(document.getElementById("mixed-entry-dual")?.hidden).toBe(false);
+
+    expect(document.getElementById("hidden-entry")?.hidden).toBe(true);
+    expect(document.getElementById("visible-assoc")?.hidden).toBe(false);
+    expect(document.getElementById("mixed-entry-assoc")?.hidden).toBe(false);
+
+    expect(document.getElementById("mixed-all-hidden")?.hidden).toBe(true);
+  });
+
+  it("skips document.cookie IPC when applyDomPreferenceFilters reads default preferences", () => {
+    document.body.innerHTML = `
+      <div class="entry-card-block" data-pref-system="power" data-pref-provenance="pub:drop-dead-studios edition:original">Original</div>
+    `;
+    const cookieGetter = vi.spyOn(document, "cookie", "get");
+    try {
+      applyDomPreferenceFilters();
+      expect(cookieGetter).not.toHaveBeenCalled();
+    } finally {
+      cookieGetter.mockRestore();
+    }
   });
 });

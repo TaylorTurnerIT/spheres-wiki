@@ -1,5 +1,6 @@
 # build output
 dist/
+dist-akashic/
 # generated types
 .astro/
 
@@ -59,6 +60,9 @@ docs/superpowers/
 
 # Local perf-probing Chrome (not part of the project)
 /chrome/
+
+# Local unversioned artwork references (not part of the site)
+local-art-refs/
 
 # Python bytecode
 __pycache__/

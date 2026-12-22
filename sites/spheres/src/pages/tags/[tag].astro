@@ -1,0 +1,100 @@
+---
+import { render } from "astro:content";
+import TagDetailShell from "@spheres-wiki/core/components/TagDetailShell.astro";
+import {
+  BROWSE_SSR_CAP,
+  type BrowseColumn,
+  type BrowseOption,
+  type BrowseRow,
+} from "@spheres-wiki/core/lib/browseRow";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import { renderMarkdownFragment } from "@/spheres/lib/renderBody";
+import {
+  buildTagDetails,
+  type TagSphereLink,
+  tagDetailColumns,
+  tagDetailSystemOptions,
+  tagDetailTypeOptions,
+} from "@/spheres/lib/tagDetail";
+import type { BookMeta, TagEntry } from "@/spheres/types";
+
+interface Props {
+  tag: TagEntry;
+  rows: BrowseRow[];
+  columns: BrowseColumn[];
+  allNames: string[];
+  totalRows: number;
+  systemOptions: BrowseOption[];
+  typeOptions: BrowseOption[];
+  collEntry: any;
+  bookTitle: string;
+  sphereLink?: TagSphereLink;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+}
+
+export async function getStaticPaths() {
+  const details = await buildTagDetails();
+  const store = await resolveEntryStore();
+  const tagMap = store.tags;
+  const bookMetaMap = store.books;
+  return [...details.values()].map((detail) => ({
+    params: { tag: detail.tag.id },
+    props: {
+      tag: detail.tag,
+      rows: detail.rows.slice(0, BROWSE_SSR_CAP),
+      columns: tagDetailColumns(detail.rows),
+      allNames: detail.rows.map((row) => row.name),
+      totalRows: detail.rows.length,
+      systemOptions: tagDetailSystemOptions(detail.rows),
+      typeOptions: tagDetailTypeOptions(detail.rows),
+      collEntry: detail.collEntry,
+      bookTitle: detail.bookTitle,
+      sphereLink: detail.sphereLink,
+      tagMap,
+      bookMetaMap,
+    },
+  }));
+}
+
+const {
+  tag,
+  rows,
+  columns,
+  allNames,
+  totalRows,
+  systemOptions,
+  typeOptions,
+  collEntry,
+  bookTitle,
+  sphereLink,
+  tagMap,
+  bookMetaMap,
+} = Astro.props as Props;
+const TagBody = collEntry?.body ? (await render(collEntry)).Content : null;
+const descriptionHtml = await renderMarkdownFragment(tag.description);
+const headingText = /\btag$/i.test(tag.label) ? tag.label : `${tag.label} Tag`;
+---
+
+<WikiPage
+  title={`${headingText} — Tags — Spheres Wiki`}
+  description={`Entries tagged ${tag.label} on Spheres Wiki.`}
+  pagefindIgnore={true}
+>
+  <TagDetailShell
+    tag={tag}
+    rows={rows}
+    columns={columns}
+    allNames={allNames}
+    totalRows={totalRows}
+    systemOptions={systemOptions}
+    typeOptions={typeOptions}
+    descriptionHtml={descriptionHtml}
+    TagBody={TagBody}
+    bookTitle={bookTitle}
+    sphereLink={sphereLink}
+    tagMap={tagMap}
+    bookMetaMap={bookMetaMap}
+  />
+</WikiPage>

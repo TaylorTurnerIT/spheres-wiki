@@ -1,0 +1,16 @@
+/* Canonical global stylesheet entry: deterministic cascade layer order first.
+   Route- and feature-specific stylesheets live on their owning components/pages
+   inside @layer components / @layer overrides so cascade order stays identical.
+   Print rules load non-render-blocking via <link media="print"> in SpheresHeadStyle. */
+@import "@spheres-wiki/core/styles/layers.css";
+@import "@spheres-wiki/core/styles/reset.css";
+@import "@spheres-wiki/core/styles/tokens.css";
+@import "@spheres-wiki/core/styles/base.css";
+@import "@spheres-wiki/core/styles/prose.css";
+@import "@spheres-wiki/core/styles/layout.css";
+@import "@spheres-wiki/core/styles/components/primitives.css";
+@import "@spheres-wiki/core/styles/components/tag-tooltip.css";
+@import "@spheres-wiki/core/styles/components/theme-picker.css";
+@import "@spheres-wiki/core/styles/overrides.css";
+@import "@spheres-wiki/core/styles/reduced-motion.css";
+@import "./edition-visibility.css";

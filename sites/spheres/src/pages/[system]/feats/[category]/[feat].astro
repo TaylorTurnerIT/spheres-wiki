@@ -1,0 +1,150 @@
+---
+import { render } from "astro:content";
+import {
+  buildSystemIdIndex,
+  getSystemSearchFilter,
+  resolveSystem,
+  systemIdKey,
+} from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
+import {
+  buildPf1eFeatStaticPaths,
+  type Pf1eFeatPageProps,
+} from "@spheres-wiki/pf1e/lib/entryDetailRoutes";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import {
+  buildEditionInfo,
+  type EditionInfo,
+  editionCacheKey,
+  featPairing,
+  getEditionInfo,
+  supersededByPolishedChecker,
+  supersededSphereIdsByPolished,
+} from "@/spheres/lib/editionCounterparts";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type { BookMeta, FeatEntry, SphereEntry, TagEntry } from "@/spheres/types";
+
+type Props = Omit<
+  Pf1eFeatPageProps<EditionInfo, SphereEntry>,
+  "feat" | "sourceBook" | "tagMap" | "bookMetaMap"
+> & {
+  feat: FeatEntry;
+  sourceBook: BookMeta | undefined;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+};
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+  const sphereMap = store.of<SphereEntry>("sphere");
+  const sphereIndex = buildSystemIdIndex(sphereMap.values());
+  const tagMap = store.tags;
+
+  return buildPf1eFeatStaticPaths<EditionInfo, SphereEntry>({
+    featMap: store.of<FeatEntry>("feat"),
+    bookMetaMap: store.books,
+    tagMap,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
+    resolveGroup: (feat) =>
+      feat.sphere
+        ? sphereIndex.get(systemIdKey(feat.system, feat.sphere))
+        : undefined,
+    editionHooks: {
+      buildEdition(_routable, allFeats, bookMetaMap) {
+        const editions = buildEditionInfo(
+          allFeats as readonly FeatEntry[],
+          bookMetaMap as any,
+          featPairing(tagMap as ReadonlyMap<string, TagEntry>),
+        );
+        const isSuperseded = supersededByPolishedChecker(
+          allFeats as readonly FeatEntry[],
+          bookMetaMap as any,
+          undefined,
+          supersededSphereIdsByPolished(sphereMap.values(), bookMetaMap as any),
+        );
+        return {
+          getEdition: (feat) => getEditionInfo(editions, feat),
+          isSuperseded: (feat) => isSuperseded(feat as FeatEntry),
+        };
+      },
+      cacheKey: (collEntry, edition) =>
+        editionCacheKey(collEntry, edition?.counterparts),
+    },
+  });
+}
+
+const { system } = Astro.params;
+const {
+  feat,
+  category,
+  group: sphere,
+  collEntry,
+  sourceBook,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+} = Astro.props;
+
+const sysConfig = resolveSystem(system!)!;
+const searchFilter = getSystemSearchFilter(system!);
+const categoryLabel = sphere?.name ?? tagMap.get(category)?.label ?? "General";
+const browseFeatsHref = url(
+  category ? `/feats/?category=${encodeURIComponent(category)}` : "/feats/",
+);
+
+const {
+  Content: FeatContent,
+  bodyHtml: featHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? feat.edition,
+  system: feat.system,
+  minHeadingDepth: 2,
+});
+const orderedTagIds = buildOrderedTagIds(feat as any, bookMetaMap as any, tagMap as any, {
+  includeSphere: true,
+  currentSphereId: sphere?.id,
+});
+---
+
+<EntryDetailPage
+  system={system!}
+  title={`${feat.name} — ${categoryLabel} — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: sysConfig.label, href: url(`/${system}/`) },
+    sphere
+      ? { label: sphere.name, href: url(`/${system}/${sphere.id}/`) }
+      : { label: "Feats", href: browseFeatsHref },
+    { label: feat.name },
+  ]}
+  name={feat.name}
+  transitionName={`entry-title-${feat.id}`}
+  tagIds={orderedTagIds}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={sourceBook}
+  entryEdition={edition?.currentEdition ?? feat.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  Content={FeatContent}
+  bodyHtml={featHtml}
+  headings={headings}
+  summary={feat.summary}
+  body={cleanBody}
+  patchBooks={patchBooks}
+  pagefindFilters={[searchFilter, "type:feat"]}
+  pagefindMeta={{
+    title: feat.name,
+    ...(sphere ? { sphere: sphere.name } : {}),
+    tags: orderedTagIds.join(", "),
+    type: "feat",
+    system: sysConfig.label,
+  }}
+/>

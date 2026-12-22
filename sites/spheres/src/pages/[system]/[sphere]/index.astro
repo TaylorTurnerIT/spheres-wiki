@@ -1,0 +1,210 @@
+---
+import { getSystemPaths } from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
+import { getFeatUrl } from "@spheres-wiki/pf1e/lib/featCategories";
+import { drawbackDetailPath } from "@/spheres/castingTraditions/routes";
+import EditionSwitcher from "@/spheres/components/EditionSwitcher.astro";
+import Sidebar from "@/spheres/components/Sidebar.astro";
+import SiteHeader from "@/spheres/components/SiteHeader.astro";
+import SpherePageShell from "@spheres-wiki/spheres/components/SpherePageShell.astro";
+import SpheresHeadStyle from "@/spheres/components/SpheresHeadStyle.astro";
+import SpheresSvgSprite from "@spheres-wiki/spheres/components/SpheresSvgSprite.astro";
+import { SPHERES_EARLY_BOOT_SCRIPT } from "@/spheres/earlyBoot";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import {
+  ARCHETYPE_PAIRING,
+  buildEditionInfo,
+  DRAWBACK_PAIRING,
+  editionCacheKey,
+  type EditionInfo,
+  getEditionInfo,
+  isNoindexPowerEdition,
+  SPHERE_PAIRING,
+  supersededByPolishedChecker,
+  supersededKeysByPolished,
+  supersededSphereIdsByPolished,
+  TALENT_SCOPE,
+} from "@/spheres/lib/editionCounterparts";
+import {
+  renderEmbeddedMarkdownBody,
+  renderMarkdownFragment,
+} from "@/spheres/lib/renderBody";
+import {
+  advancedTierLabel,
+  collectSphereArchetypesFromIndex,
+  collectSphereDrawbacksFromIndex,
+  createSphereArchetypeIndex,
+  createSphereDrawbackIndex,
+  isCompatiblePowerEdition,
+} from "@/spheres/lib/spherePage";
+import {
+  buildSphereStaticPaths,
+  type SpherePageProps,
+} from "@spheres-wiki/spheres/lib/spherePageRoutes";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type {
+  AnyEntry,
+  ArchetypeEntry,
+  BookMeta,
+  ClassEntry,
+  DrawbackEntry,
+  FeatEntry,
+  PowerEdition,
+  SphereEntry,
+  TagEntry,
+  TalentEntry,
+} from "@/spheres/types";
+
+type Props = SpherePageProps<
+  SphereEntry,
+  TalentEntry,
+  FeatEntry,
+  DrawbackEntry,
+  EditionInfo
+>;
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+  const sphereMap = store.of<SphereEntry>("sphere");
+  const talentMap = store.of<TalentEntry>("talent");
+  const featMap = store.of<FeatEntry>("feat");
+  const drawbackMap = store.of<DrawbackEntry>("drawback");
+  const archetypeMap = store.of<ArchetypeEntry>("archetype");
+  const classMap = store.of<ClassEntry>("class");
+  const bookMetaMap = store.books;
+
+  const editions = buildEditionInfo(
+    sphereMap.values(),
+    bookMetaMap,
+    SPHERE_PAIRING,
+  );
+  const isSphereSuperseded = supersededByPolishedChecker(
+    sphereMap.values(),
+    bookMetaMap,
+  );
+  // A replaced sphere (dark-usop) supersedes its children everywhere except on
+  // its own page, which holds no Polished cards and must show every child.
+  const supersededSphereIds = supersededSphereIdsByPolished(
+    sphereMap.values(),
+    bookMetaMap,
+  );
+  const cascadedTalentIds = supersededKeysByPolished(
+    talentMap.values(),
+    bookMetaMap,
+    TALENT_SCOPE,
+    supersededSphereIds,
+  );
+  const cascadedFeatIds = supersededKeysByPolished(
+    featMap.values(),
+    bookMetaMap,
+    undefined,
+    supersededSphereIds,
+  );
+  const cascadedDrawbackIds = supersededKeysByPolished(
+    drawbackMap.values(),
+    bookMetaMap,
+    DRAWBACK_PAIRING.scopeOf,
+    supersededSphereIds,
+  );
+  const supersededArchetypeIds = supersededKeysByPolished(
+    archetypeMap.values(),
+    bookMetaMap,
+    ARCHETYPE_PAIRING.scopeOf,
+  );
+  const drawbackIndex = createSphereDrawbackIndex(drawbackMap, bookMetaMap);
+  const archetypeIndex = createSphereArchetypeIndex(
+    archetypeMap.values(),
+    sphereMap,
+    classMap,
+    bookMetaMap,
+  );
+  const noSuperseded = new Set<string>();
+
+  return buildSphereStaticPaths<
+    SphereEntry,
+    TalentEntry,
+    FeatEntry,
+    DrawbackEntry,
+    EditionInfo
+  >({
+    store,
+    systems: getSystemPaths().map(({ params }) => params.system),
+    entryPolicy: spheresEntryPolicy,
+    editionHooks: {
+      getEdition: (sphere) => getEditionInfo(editions, sphere),
+      isSphereSuperseded,
+      supersededSphereIds,
+      supersededTalents: cascadedTalentIds,
+      supersededFeats: cascadedFeatIds,
+      supersededDrawbacks: cascadedDrawbackIds,
+      isEntryCompatible: (entryEdition, sphereEdition) =>
+        isCompatiblePowerEdition(
+          entryEdition as PowerEdition | undefined,
+          sphereEdition as PowerEdition | undefined,
+        ),
+      cacheKeyOf: (digest, edition) =>
+        editionCacheKey({ digest }, edition?.counterparts).cacheKey,
+    },
+    collectDrawbacks: ({ system, sphere, sphereEdition }) =>
+      collectSphereDrawbacksFromIndex(
+        drawbackIndex,
+        system,
+        sphere.id,
+        sphereEdition as PowerEdition | undefined,
+      ),
+    collectAssociatedArchetypes: ({ sphere, ownPageOfReplacedSphere }) =>
+      collectSphereArchetypesFromIndex(
+        archetypeIndex,
+        sphere,
+        ownPageOfReplacedSphere ? noSuperseded : supersededArchetypeIds,
+      ),
+  });
+}
+
+const { system } = Astro.params;
+const { edition, sphere, sourceBook } = Astro.props;
+const isOriginalEdition = isNoindexPowerEdition(
+  sourceBook as BookMeta | undefined,
+  edition?.currentEdition ?? sphere.edition,
+  system,
+);
+---
+<SpherePageShell
+  system={system!}
+  page={Astro.props}
+  noindex={isOriginalEdition}
+  policy={{
+    entryPolicy: spheresEntryPolicy,
+    resolveTagIds: (entry, sphereId) =>
+      buildOrderedTagIds(
+        entry as AnyEntry,
+        Astro.props.bookMetaMap as ReadonlyMap<string, BookMeta>,
+        Astro.props.tagMap as ReadonlyMap<string, TagEntry>,
+        { currentSphereId: sphereId },
+      ),
+    advancedTierLabel,
+    featUrlOf: (feat) =>
+      url(
+        getFeatUrl(
+          feat as FeatEntry,
+          Astro.props.tagMap as ReadonlyMap<string, TagEntry>,
+        ),
+      ),
+    drawbackUrlOf: (drawback) => url(drawbackDetailPath(drawback as DrawbackEntry)),
+  }}
+  markdownRenderer={{ renderMarkdownFragment, renderEmbeddedMarkdownBody }}
+  links={{
+    drawbacksHref: "/power/casting-traditions/#sphere-specific-drawbacks",
+    archetypesHref: "/archetypes/",
+  }}
+  site={{
+    extraEarlyBootScripts: [SPHERES_EARLY_BOOT_SCRIPT],
+  }}
+>
+  <SpheresHeadStyle slot="head-style" />
+  <SpheresSvgSprite slot="sprite" />
+  <SiteHeader slot="header" />
+  <Sidebar slot="sidebar" />
+  {edition && <EditionSwitcher slot="masthead-extra" edition={edition} label="Sphere edition" />}
+</SpherePageShell>

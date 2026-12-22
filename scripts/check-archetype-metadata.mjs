@@ -6,29 +6,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { CLASS_OVERRIDE_LABELS } from "@spheres-wiki/pf1e/lib/archetypeSwap.ts";
+import { resolveClassAttachments } from "@spheres-wiki/pf1e/lib/classAttachments.ts";
+import {
+  VALID_BAB_PROGRESSIONS,
+  VALID_SAVE_PROGRESSIONS,
+} from "@spheres-wiki/pf1e/lib/classProgression.ts";
+import { ACF_ARCHETYPE_SUFFIX } from "@spheres-wiki/pf1e/lib/pf1eEntryHelpers.ts";
 import { parse as parseYaml } from "yaml";
-import { resolveClassAttachments } from "../src/lib/classAttachments.ts";
-import { normalizeEntryData } from "../src/lib/entryNormalization.ts";
-import { buildResolvedMaps } from "../src/lib/resolveEntries.ts";
+import { buildSpheresEntryStore } from "../sites/spheres/src/spheres/entryStore.ts";
+import { normalizeEntryData } from "../sites/spheres/src/spheres/lib/entryNormalization.ts";
+import { SPHERES_CROSS_EDITION_FEATURE_ALIASES } from "../sites/spheres/src/spheres/lib/featureAliases.ts";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const contentRoot = path.resolve(scriptDir, "../src/content");
+const contentRoot = path.resolve(scriptDir, "../sites/spheres/src/content");
 
-const ACF_SUFFIX = "-alternate-class-features";
-const VALID_OVERRIDE_KEYS = new Set([
-  "alignment",
-  "hitDie",
-  "startingWealth",
-  "classSkills",
-  "skillRanks",
-  "babProgression",
-  "fortSaveProgression",
-  "refSaveProgression",
-  "willSaveProgression",
-  "savingThrows",
-]);
-const VALID_BAB = new Set(["full", "3/4", "half"]);
-const VALID_SAVE = new Set(["good", "poor"]);
+const VALID_OVERRIDE_KEYS = new Set(Object.keys(CLASS_OVERRIDE_LABELS));
 
 const MALFORMED_PF1E_SLUG_RE =
   /^pf1e-(?:(?:\d+(?:st|nd|rd|th)?(?:-levels?)?|second(?:-level)?|i|ii|iii|iv|v|vi|vii|viii|ix|x|and|or|one|both|either|bonus|abilities|weapons|feats)$|.*(?:normally|counts-as|but-otherwise|treated-as|selected-multiple|granted-by|granted-at|gained-at|selected-for|including-|optionally-|any-one|both-|either-|instances?-|or-\d|sensedanger|sense-danger-sense|maguss|antipaladin-paladins|furry-of-blows|arcane-weaponeers|saturators-|eschew-materials-.*feat|scribe-scroll-bonus-feat|judgement))/;
@@ -81,7 +74,14 @@ function loadCorpus() {
       entries: loadBookEntries(slug, bodyByKey),
     });
   }
-  return { bookMetaMap, bodyByKey, maps: buildResolvedMaps(books) };
+  const store = buildSpheresEntryStore(books);
+  const maps = {
+    archetypeMap: store.of("archetype"),
+    archetypeFeatureMap: store.of("archetype-feature"),
+    classMap: store.of("class"),
+    classFeatureMap: store.of("class-feature"),
+  };
+  return { bookMetaMap, bodyByKey, maps };
 }
 
 function allTargetsOf(feature) {
@@ -127,10 +127,10 @@ function checkNonExclusive(label, feature, claimed, errors) {
 }
 
 const OVERRIDE_VALUE_SETS = {
-  babProgression: VALID_BAB,
-  fortSaveProgression: VALID_SAVE,
-  refSaveProgression: VALID_SAVE,
-  willSaveProgression: VALID_SAVE,
+  babProgression: VALID_BAB_PROGRESSIONS,
+  fortSaveProgression: VALID_SAVE_PROGRESSIONS,
+  refSaveProgression: VALID_SAVE_PROGRESSIONS,
+  willSaveProgression: VALID_SAVE_PROGRESSIONS,
 };
 
 function checkSingleOverride(label, key, value, errors) {
@@ -238,6 +238,7 @@ function checkSphereClassAttachments(maps, bookMetaMap, errors) {
     archetypes: [...maps.archetypeMap.values()],
     archetypeFeatures: [...maps.archetypeFeatureMap.values()],
     bookMetaMap,
+    featureAliases: SPHERES_CROSS_EDITION_FEATURE_ALIASES,
   };
   const featuresByClass = groupClassFeatures(maps.classFeatureMap);
   for (const cls of maps.classMap.values()) {
@@ -255,13 +256,13 @@ function hasClass(maps, system, classId) {
 }
 
 function checkAcfFeature(af, maps, errors) {
-  if (!af.archetypeId.endsWith(ACF_SUFFIX)) {
+  if (!af.archetypeId.endsWith(ACF_ARCHETYPE_SUFFIX)) {
     errors.push(
-      `ACF ${af.system}:${af.id}: archetypeId "${af.archetypeId}" must end with ${ACF_SUFFIX}`,
+      `ACF ${af.system}:${af.id}: archetypeId "${af.archetypeId}" must end with ${ACF_ARCHETYPE_SUFFIX}`,
     );
     return;
   }
-  const classId = af.archetypeId.slice(0, -ACF_SUFFIX.length);
+  const classId = af.archetypeId.slice(0, -ACF_ARCHETYPE_SUFFIX.length);
   if (!hasClass(maps, af.system, classId)) {
     errors.push(`ACF ${af.system}:${af.id}: unknown class "${classId}"`);
   }

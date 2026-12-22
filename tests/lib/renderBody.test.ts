@@ -1,18 +1,21 @@
+import fs from "node:fs";
+import path from "node:path";
+import remarkStripBodySource from "@spheres-wiki/core/lib/remarkStripBodySource";
 import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { describe, expect, it } from "vitest";
-import remarkStripBodySource from "../../src/lib/remarkStripBodySource";
 import {
   type FragmentHeading,
   findBaseAbilityByMarker,
+  renderEmbeddedMarkdownBody,
   renderMarkdownFragment,
   renderMarkdownWithHeadings,
   renderPrerequisitesHtml,
   splitBodyOnMarkers,
   stripBodySource,
-} from "../../src/lib/renderBody";
+} from "../../sites/spheres/src/spheres/lib/renderBody";
 
 describe("splitBodyOnMarkers", () => {
   it("returns empty array for undefined body", () => {
@@ -237,6 +240,30 @@ describe("renderMarkdownFragment", () => {
     expect(ultHtml).toContain("/power/blood/");
     expect(ultHtml).toContain("/power/blood/blood-control/");
   });
+  it("isolates concurrent Promise.all renders with cached frozen processors", async () => {
+    const md =
+      "## Shared Heading\n\nSee [Alteration](@power:sphere:alteration).";
+    const hOrig: FragmentHeading[] = [];
+    const hUlt: FragmentHeading[] = [];
+    const [origHtml, ultHtml, withHeadings] = await Promise.all([
+      renderMarkdownFragment(md, { edition: "original", headings: hOrig }),
+      renderMarkdownFragment(md, { edition: "ultimate", headings: hUlt }),
+      renderMarkdownWithHeadings(md, { edition: "ultimate" }),
+    ]);
+
+    expect(origHtml).toContain("/power/alteration-sop/");
+    expect(ultHtml).toContain("/power/alteration/");
+    expect(hOrig).toEqual([
+      { id: "shared-heading", label: "Shared Heading", depth: 2 },
+    ]);
+    expect(hUlt).toEqual([
+      { id: "shared-heading", label: "Shared Heading", depth: 2 },
+    ]);
+    expect(withHeadings.headings).toEqual([
+      { depth: 2, slug: "shared-heading", text: "Shared Heading" },
+    ]);
+    expect(withHeadings.html).toContain("/power/alteration/");
+  });
 });
 
 describe("stripBodySource", () => {
@@ -269,6 +296,43 @@ describe("stripBodySource", () => {
     const linked =
       "Ability text. **Source:** [Diamond Polished Spheres](https://example.com)";
     expect(stripBodySource(linked)).toBe(linked);
+  });
+});
+
+describe("renderEmbeddedMarkdownBody", () => {
+  it("strips *Source:* lines even when headings have no hierarchy skip", async () => {
+    let renderEntryCalls = 0;
+    const renderEntry = async () => {
+      renderEntryCalls += 1;
+      return { Content: () => "raw-content", headings: [] };
+    };
+
+    const stripped = await renderEmbeddedMarkdownBody(
+      { body: "Ability text.\n\n*Source: Spheres of Might*" },
+      renderEntry,
+      { minHeadingDepth: 3 },
+    );
+    expect(renderEntryCalls).toBe(0);
+    expect(stripped.Content).toBeNull();
+    expect(stripped.bodyHtml).toContain("<p>Ability text.</p>");
+    expect(stripped.bodyHtml).not.toContain("Source:");
+
+    const emptyAfterStrip = await renderEmbeddedMarkdownBody(
+      { body: "*Source: Spheres of Might*" },
+      renderEntry,
+      { minHeadingDepth: 3 },
+    );
+    expect(renderEntryCalls).toBe(0);
+    expect(emptyAfterStrip).toEqual({ Content: null });
+
+    const clean = await renderEmbeddedMarkdownBody(
+      { body: "Ability text." },
+      renderEntry,
+      { minHeadingDepth: 3 },
+    );
+    expect(renderEntryCalls).toBe(1);
+    expect(clean.bodyHtml).toBeUndefined();
+    expect(clean.Content).not.toBeNull();
   });
 });
 
@@ -305,6 +369,41 @@ describe("renderMarkdownWithHeadings", () => {
     const { headings } = await renderMarkdownWithHeadings(md);
     expect(headings).toEqual([
       { depth: 2, slug: "visible-heading", text: "Visible Heading" },
+    ]);
+  });
+
+  it("isolates heading collection across concurrent cached processor calls", async () => {
+    const fragA: FragmentHeading[] = [];
+    const fragB: FragmentHeading[] = [];
+
+    const [resA, resB, htmlA, htmlB] = await Promise.all([
+      renderMarkdownWithHeadings("## Alpha\n\n### Sub A"),
+      renderMarkdownWithHeadings("## Beta\n\n### Sub B"),
+      renderMarkdownFragment("## Frag One", {
+        headings: fragA,
+        headingIdPrefix: "entry-a",
+      }),
+      renderMarkdownFragment("## Frag Two", {
+        headings: fragB,
+        headingIdPrefix: "entry-b",
+      }),
+    ]);
+
+    expect(resA.headings).toEqual([
+      { depth: 2, slug: "alpha", text: "Alpha" },
+      { depth: 3, slug: "sub-a", text: "Sub A" },
+    ]);
+    expect(resB.headings).toEqual([
+      { depth: 2, slug: "beta", text: "Beta" },
+      { depth: 3, slug: "sub-b", text: "Sub B" },
+    ]);
+    expect(htmlA).toContain('id="entry-a--frag-one"');
+    expect(htmlB).toContain('id="entry-b--frag-two"');
+    expect(fragA).toEqual([
+      { id: "entry-a--frag-one", label: "Frag One", depth: 2 },
+    ]);
+    expect(fragB).toEqual([
+      { id: "entry-b--frag-two", label: "Frag Two", depth: 2 },
     ]);
   });
 });
@@ -446,5 +545,51 @@ describe("rehypeSanitizeContent (#268)", () => {
     expect(html).toContain(
       '<svg class="si" width="15" height="15" aria-hidden="true"><use href="#si-discord"></use></svg>',
     );
+  });
+
+  it("prefixes raw HTML id attrs against DOM clobbering, blocks raw SVG paths, blocks protocol-relative URLs, and enforces noopener noreferrer", async () => {
+    const md = [
+      '<div id="location" name="forms">Safe text</div>',
+      '<a href="//evil.example/track">Proto Rel</a>',
+      '<a href="\t//evil.example/ctrl">Ctrl Proto Rel</a>',
+      '<a href="&#x09;//evil.example/ent">Entity Proto Rel</a>',
+      '<a href="/\\evil.example/slash">Backslash Rel</a>',
+      '<blockquote cite="//evil.example/quote">Quoted</blockquote>',
+      '<a href="https://example.com" target="_blank">Missing Rel</a>',
+      '<a href="https://example.com" target="_blank" rel="nofollow noopener">Partial Rel</a>',
+      '<svg width="16" height="16"><path d="M0 0h10"/></svg>',
+      '<svg class="si" width="15" height="15"><use href="#ui-bookmarklet" /><use href="#ui-link" /></svg>',
+    ].join("\n\n");
+
+    const html = await renderMarkdownFragment(md);
+    expect(html).toContain('<div id="user-content-location">Safe text</div>');
+    expect(html).not.toContain('name="forms"');
+    expect(html).not.toContain("evil.example");
+    expect(html).toContain(
+      '<a href="https://example.com" target="_blank" rel="noopener noreferrer">Missing Rel</a>',
+    );
+    expect(html).toContain(
+      '<a href="https://example.com" target="_blank" rel="nofollow noopener noreferrer">Partial Rel</a>',
+    );
+    expect(html).not.toContain("<path");
+    expect(html).toContain('<use href="#ui-bookmarklet"></use>');
+    expect(html).toContain('<use href="#ui-link"></use>');
+  });
+
+  it("renders community-resources.md using licensed sprite icons with zero raw SVG paths", async () => {
+    const md = fs
+      .readFileSync(
+        path.resolve(
+          "sites/spheres/src/content/__built-in__/articles/community-resources.md",
+        ),
+        "utf8",
+      )
+      .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+    const html = await renderMarkdownFragment(md);
+    expect(html).not.toContain("<path");
+    expect(html).toContain('<use href="#si-discord"></use>');
+    expect(html).toContain('<use href="#ui-bookmarklet"></use>');
+    expect(html).toContain('<use href="#ui-link"></use>');
+    expect(html).toContain('target="_blank" rel="noopener noreferrer"');
   });
 });

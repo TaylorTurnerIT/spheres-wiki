@@ -2,7 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { classifyArchivePage } from "../../../scripts/converter/core/classifier.mjs";
-import { evaluateInventoryAccuracy } from "../../../scripts/converter/core/cli.mjs";
+import {
+  evaluateInventoryAccuracy,
+  resolveArchiveLocations,
+} from "../../../scripts/converter/core/cli.mjs";
 import {
   ABILITY_BRACKET_TAGS,
   loadBookLexicon,
@@ -23,9 +26,8 @@ import { parseMagicItemsPage } from "../../../scripts/converter/parsers/magicIte
 import { parseSpherePage } from "../../../scripts/converter/parsers/sphere.mjs";
 import { parseTraditionsPage } from "../../../scripts/converter/parsers/traditions.mjs";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
-const ARCHIVE_DIR =
-  "/Users/taylor/Projects/spheresofpower-wikidot-archive/pages";
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
+const { archiveDir: ARCHIVE_DIR } = resolveArchiveLocations();
 const hasArchive = fs.existsSync(ARCHIVE_DIR);
 
 type ConverterParserInput = {

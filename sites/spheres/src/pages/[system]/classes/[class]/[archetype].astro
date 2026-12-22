@@ -1,0 +1,160 @@
+---
+import { render } from "astro:content";
+import { url } from "@spheres-wiki/core/lib/url";
+import ArchetypeDetailContent from "@spheres-wiki/pf1e/components/ArchetypeDetailContent.astro";
+import {
+  buildPf1eArchetypeStaticPaths,
+  type Pf1eArchetypePageProps,
+  preparePf1eArchetypeRenderData,
+} from "@spheres-wiki/pf1e/lib/archetypePageRoutes";
+import EditionSwitcher from "@/spheres/components/EditionSwitcher.astro";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import {
+  ARCHETYPE_PAIRING,
+  buildEditionInfo,
+  CLASS_TRAIT_PAIRING,
+  type EditionInfo,
+  editionCacheKey,
+  getEditionInfo,
+  isNoindexPowerEdition,
+  supersededByPolishedChecker,
+  supersededKeysByPolished,
+} from "@/spheres/lib/editionCounterparts";
+import { canonicalClassId } from "@/spheres/lib/entryIdentity";
+import { renderEmbeddedMarkdownBody } from "@/spheres/lib/renderBody";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type {
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  BookMeta,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  FeatEntry,
+  TagEntry,
+} from "@/spheres/types";
+
+type Props = Pf1eArchetypePageProps<
+  EditionInfo,
+  ArchetypeEntry,
+  ClassEntry,
+  ArchetypeFeatureEntry,
+  ClassTraitEntry,
+  FeatEntry,
+  BookMeta,
+  TagEntry
+>;
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+
+  return buildPf1eArchetypeStaticPaths<
+    EditionInfo,
+    ArchetypeEntry,
+    ClassEntry,
+    ArchetypeFeatureEntry,
+    ClassTraitEntry,
+    FeatEntry,
+    BookMeta,
+    TagEntry
+  >({
+    classMap: store.of<ClassEntry>("class"),
+    classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+    archetypeMap: store.of<ArchetypeEntry>("archetype"),
+    archetypeFeatureMap: store.of<ArchetypeFeatureEntry>("archetype-feature"),
+    classTraitMap: store.of<ClassTraitEntry>("class-trait"),
+    featMap: store.of<FeatEntry>("feat"),
+    bookMetaMap: store.books,
+    tagMap: store.tags,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
+    urlFn: url,
+    entryPolicy: spheresEntryPolicy,
+    editionHooks: {
+      buildArchetypeEdition(routableArchetypes, allArchetypes, bookMetaMap) {
+        const editions = buildEditionInfo(
+          routableArchetypes,
+          bookMetaMap,
+          ARCHETYPE_PAIRING,
+        );
+        const isSuperseded = supersededByPolishedChecker(
+          allArchetypes,
+          bookMetaMap,
+          ARCHETYPE_PAIRING.scopeOf,
+        );
+        return {
+          getEdition: (arc) => getEditionInfo(editions, arc),
+          isSuperseded: (arc) => isSuperseded(arc),
+        };
+      },
+      getSupersededTraitIds: (traits, bookMetaMap) =>
+        supersededKeysByPolished(
+          traits,
+          bookMetaMap,
+          CLASS_TRAIT_PAIRING.scopeOf,
+        ),
+      getSupersededFeatIds: (feats, bookMetaMap) =>
+        supersededKeysByPolished(feats, bookMetaMap),
+      cacheKey: (collEntry, edition) =>
+        editionCacheKey(collEntry, edition?.counterparts),
+    },
+  });
+}
+
+const { system } = Astro.params;
+const props = Astro.props;
+const {
+  archetype,
+  cls,
+  compatiblePartners,
+  sourceBook,
+  tagMap,
+  bookMetaMap,
+  edition,
+} = props;
+
+const renderData = await preparePf1eArchetypeRenderData(
+  { ...props, system: system! },
+  {
+    renderEntryContent: async (collEntry) =>
+      collEntry
+        ? (await render(collEntry as Parameters<typeof render>[0])).Content
+        : null,
+    renderEmbeddedBody: (collEntry, options) =>
+      renderEmbeddedMarkdownBody(collEntry, render, options),
+    entryPolicy: spheresEntryPolicy,
+    canonicalClassIdOf: canonicalClassId,
+    associatedTraitsLabel: "Associated Bestial Traits",
+    buildTagIds: (entry, books, tags) =>
+      buildOrderedTagIds(entry, books, tags, {}),
+    urlFn: url,
+  },
+);
+const isOriginalEdition = isNoindexPowerEdition(
+  sourceBook,
+  edition?.currentEdition ?? archetype.edition,
+  system,
+);
+---
+
+<WikiPage
+  title={renderData.pageTitle}
+  description={renderData.pageDescription}
+  noindex={isOriginalEdition}
+  activeNamespace={system}
+>
+  <ArchetypeDetailContent
+    system={system!}
+    archetype={archetype}
+    cls={cls}
+    renderData={renderData}
+    compatiblePartners={compatiblePartners}
+    sourceBook={sourceBook}
+    tagMap={tagMap}
+    bookMetaMap={bookMetaMap}
+  >
+    {edition && <EditionSwitcher slot="header-extra" edition={edition} label="Archetype edition" />}
+  </ArchetypeDetailContent>
+</WikiPage>

@@ -1,4 +1,10 @@
 // @vitest-environment happy-dom
+
+import { registerSearchClientConfig } from "@spheres-wiki/core/contracts/searchRegistry";
+import {
+  loadPagefind,
+  type SearchResult,
+} from "@spheres-wiki/core/lib/pagefindClient";
 import {
   afterEach,
   beforeAll,
@@ -8,16 +14,19 @@ import {
   it,
   vi,
 } from "vitest";
-import {
-  loadPagefind,
-  type SearchResult,
-} from "../../src/core/lib/pagefindClient";
+import { initSpheresClientEntryPolicy } from "../../sites/spheres/src/spheres/clientEntryPolicy";
+import { SPHERES_SEARCH_CLIENT_CONFIG } from "../../sites/spheres/src/spheres/searchConfig";
+
+initSpheresClientEntryPolicy();
+registerSearchClientConfig(SPHERES_SEARCH_CLIENT_CONFIG);
 
 const widgets = vi.hoisted(
   () => new Map<string, { onChange(value: string): void }>(),
 );
-vi.mock("../../src/core/lib/pagefindClient", () => ({ loadPagefind: vi.fn() }));
-vi.mock("../../src/core/lib/tomSelectInit", () => ({
+vi.mock("@spheres-wiki/core/lib/pagefindClient", () => ({
+  loadPagefind: vi.fn(),
+}));
+vi.mock("@spheres-wiki/core/lib/tomSelectInit", () => ({
   createTomSelect: (
     id: string,
     settings: { onChange(value: string): void },
@@ -72,7 +81,7 @@ function nextPage() {
 }
 
 beforeAll(async () => {
-  await import("../../src/lib/searchClient");
+  await import("@spheres-wiki/core/lib/searchClient");
 });
 
 beforeEach(() => {
@@ -106,7 +115,7 @@ beforeEach(() => {
   history.replaceState({}, "", "/search/");
   document.body.innerHTML = `
     <input id="sp-input" />
-    <div id="sp-data" data-spheres='["Spellhacking"]' data-tags='[]'></div>
+    <div id="sp-data" data-spheres='["Spellhacking"]' data-tags='[]' data-config='${JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG)}'></div>
     <div id="sp-status"></div><div id="sp-results"></div><div id="sp-load-more" hidden></div>
     <select id="sp-system-select"></select><select id="sp-type-select"></select>
     <select id="sp-sphere-select"></select><select id="sp-tag-select"></select>`;
@@ -498,6 +507,8 @@ describe("complete bounded search V90", () => {
               system: "Spheres of Power",
               type: "talent",
               sphere: "Blood <Magic>",
+              book: "Tome of <Shadows>",
+              summary: "Deal 1d6 <evil> damage.",
               tags: "evil<tag>",
             }),
         },
@@ -515,9 +526,12 @@ describe("complete bounded search V90", () => {
     expect(resultsEl.querySelector(".talent-name")?.textContent).toBe(
       "A <script>alert(1)</script> Talent",
     );
-    expect(
-      resultsEl.querySelector('[data-tag="sphere-name"]')?.textContent,
-    ).toBe("Blood <Magic>");
+    expect(resultsEl.querySelector(".talent-source")?.textContent).toBe(
+      "Tome of <Shadows>",
+    );
+    expect(resultsEl.querySelector(".entry-card-preview")?.textContent).toBe(
+      "Deal 1d6 <evil> damage.",
+    );
     expect(resultsEl.querySelector('[data-tag="evil<tag>"]')?.textContent).toBe(
       "evil<tag>",
     );
@@ -613,7 +627,7 @@ describe("complete bounded search V90", () => {
         }),
     );
 
-    await import("../../src/lib/searchClient");
+    await import("@spheres-wiki/core/lib/searchClient");
 
     const resultsEl = document.querySelector("#sp-results") as HTMLElement;
     resultsEl.innerHTML = `<a class="sp-result">Stale SSR Card</a>`;

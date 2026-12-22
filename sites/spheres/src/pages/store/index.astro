@@ -1,0 +1,193 @@
+---
+import { getImage } from 'astro:assets';
+import { coverImages } from 'virtual:wiki-config/covers';
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import Breadcrumb from '@spheres-wiki/core/components/Breadcrumb.astro';
+import BookCard from '@spheres-wiki/core/components/BookCard.astro';
+import SectionHeading from '@spheres-wiki/core/components/SectionHeading.astro';
+import StoreBar from '@spheres-wiki/core/components/StoreBar.astro';
+import StoreCarousel from '@spheres-wiki/core/components/StoreCarousel.astro';
+import { resolveEntryStore } from '@/spheres/entryStore';
+import {
+  CORE_BOOK_SLUGS,
+  groupByPublisher,
+  isStoreBook,
+  latestReleases,
+  publisherSlug,
+} from '@/spheres/lib/bookCuration';
+import { url } from '@spheres-wiki/core/lib/url';
+import type { BookMeta } from '@/spheres/types';
+
+const store = await resolveEntryStore();
+const bookMetaMap = store.books;
+const activeBookSlugs = new Set(
+  [...store.rawEntries.values()].map((entry) => entry.collection),
+);
+const allBooks = [...bookMetaMap.values()].filter((book) => !book.staged);
+const storeBooks = allBooks.filter(
+  (book) => isStoreBook(book) && activeBookSlugs.has(book.slug),
+);
+
+// Featured Core Books (with "Coming Soon" placeholders for missing)
+type FeaturedBook = BookMeta & { isComingSoon?: boolean };
+const featuredCoreBooks: FeaturedBook[] = CORE_BOOK_SLUGS.map(slug => {
+  const existing = allBooks.find(b => b.slug === slug);
+  if (existing) return existing;
+  return {
+    title: slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+    publisher: "Drop Dead Studios",
+    slug,
+    publishedDate: '1970-01-01',
+    isComingSoon: true
+  };
+});
+
+const STORE_COVER_WIDTHS = [184, 360];
+const STORE_COVER_SIZES = "(max-width: 768px) 162px, 182px";
+
+const lcpCoreBook = featuredCoreBooks.find(
+  (book) => !book.isComingSoon && Boolean(book.coverImage?.trim()),
+);
+let lcpCoverPreload:
+  | { src: string; srcSet?: string; sizes: string }
+  | undefined;
+const lcpCoverKey = lcpCoreBook?.coverImage?.trim();
+if (lcpCoverKey) {
+  const loader = coverImages[lcpCoverKey];
+  if (loader) {
+    const coverImg = (await loader()).default;
+    const optimized = await getImage({
+      src: coverImg,
+      widths: STORE_COVER_WIDTHS,
+      sizes: STORE_COVER_SIZES,
+      width: 360,
+      quality: 70,
+    });
+    lcpCoverPreload = {
+      src: optimized.src,
+      srcSet:
+        optimized.srcSet.values.length > 0
+          ? optimized.srcSet.attribute
+          : undefined,
+      sizes: STORE_COVER_SIZES,
+    };
+  }
+}
+
+// Core books have their own shelf, so they never repeat under New Arrivals.
+// Prefer illustrated covers so the carousel leads with visual releases.
+const latestArrivals = latestReleases(
+  storeBooks,
+  12,
+  new Set([...CORE_BOOK_SLUGS, 'unknown-source']),
+  { preferCover: true },
+);
+const publisherGroups = groupByPublisher(storeBooks);
+---
+<WikiPage
+  title="Store — Spheres Wiki"
+  description="Browse Spheres sourcebooks by publisher referenced across Spheres Wiki."
+>
+  {lcpCoverPreload && (
+    <link
+      rel="preload"
+      as="image"
+      href={lcpCoverPreload.srcSet ? undefined : lcpCoverPreload.src}
+      imagesrcset={lcpCoverPreload.srcSet}
+      imagesizes={lcpCoverPreload.srcSet ? lcpCoverPreload.sizes : undefined}
+      fetchpriority="high"
+      slot="head"
+    />
+  )}
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Store" }]} />
+  <h1 class="sr-only">Store</h1>
+
+  <aside class="store-support-note" aria-label="Supporting the authors and affiliate disclosure">
+    <p>
+      <strong>Support the authors:</strong> Spheres Wiki is provided as a public good at the
+      maintainer&rsquo;s own expense and earns no revenue. If you want to support the wiki,
+      purchase books below so the authors can continue making new content. All affiliate links
+      on this page go directly to <strong>Rednal</strong> in acknowledgement of the original{" "}
+      <a href="http://spheresofpower.wikidot.com/" target="_blank" rel="noopener noreferrer">Spheres of Power Wiki</a>{" "}
+      and the authors and contributors who ported the rules.{" "}
+      <a href={url("/about/#acknowledgements")}>Read full acknowledgements &rarr;</a>
+    </p>
+  </aside>
+
+  <StoreBar coreBooks={featuredCoreBooks} showHeader={false} eagerCoreBooks>
+    <SectionHeading slot="core-heading" level="eyebrow" label="Core Books" size="md" />
+  </StoreBar>
+
+  {latestArrivals.length > 0 && (
+    <section class="store-arrivals" aria-label="New Arrivals">
+      <SectionHeading level="eyebrow" label="New Arrivals" size="md" />
+      <StoreCarousel>
+        {latestArrivals.map(book => <BookCard book={book} />)}
+      </StoreCarousel>
+    </section>
+  )}
+
+  {publisherGroups.length > 0 && (
+    <section class="store-publishers" aria-label="Browse by Publisher">
+      <SectionHeading level="eyebrow" label="Browse by Publisher" size="md" class="store-browse-heading" />
+
+      {publisherGroups.map(group => (
+        <div class="store-publisher-group">
+          <SectionHeading id={`publisher-${publisherSlug(group.name)}`} label={group.name} />
+          <StoreCarousel>
+            {group.books.map(book => <BookCard book={book} />)}
+          </StoreCarousel>
+        </div>
+      ))}
+    </section>
+  )}
+
+</WikiPage>
+
+<style is:global>
+  @layer components {
+    .store-support-note {
+      margin: 0 0 var(--sp-4);
+      padding: var(--sp-3) var(--sp-4);
+      background: var(--clr-bg);
+      border: 1px solid var(--clr-border);
+      border-left: 3px solid var(--clr-brand);
+      border-radius: var(--radius);
+      font-size: var(--fs-sm);
+      line-height: 1.55;
+      color: var(--clr-text);
+    }
+
+    .store-support-note p {
+      margin: 0;
+    }
+
+    .store-support-note a {
+      color: var(--clr-active);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .store-support-note a:hover {
+      color: var(--clr-brand);
+    }
+
+    .store-arrivals {
+      margin-top: var(--sp-5);
+    }
+
+    .store-browse-heading {
+      margin-top: var(--sp-5);
+    }
+
+    .store-publisher-group {
+      margin-top: 15px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 340px;
+    }
+
+    .store-publisher-group [id^="publisher-"] {
+      scroll-margin-top: calc(var(--header-h) + 20px + var(--sticky-outline-h, 0px));
+    }
+  }
+</style>

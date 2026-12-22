@@ -1,0 +1,125 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  capitalizeLabel,
+  getBookTitle,
+  loadAkashicCatalog,
+} from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const categories = [
+  ...new Set(catalog.magicItems.map((item) => item.category)),
+].sort((a, b) => a.localeCompare(b));
+---
+
+<AkashicWikiPage
+  title="Weapons, Wondrous Items & Traits — Akashic Mysteries Wiki"
+  description="Akashic weapon special abilities, wondrous items, catalysts, and character traits."
+  activeNamespace="essence"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Feats & Martial", href: url("/feats/") },
+    { label: "Weapons & Items" },
+  ]} />
+
+  <h1 class="page-title">Weapons, Wondrous Items &amp; Traits</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Essence-powered weapon properties, Akashic catalysts, blood funnels, wondrous items, and
+    character traits.
+  </p>
+
+  <div data-ak-filter-root data-ak-noun="items">
+    <div class="ak-filter-bar">
+      <div class="ak-filter-field">
+        <label for="item-search">Search Items</label>
+        <input id="item-search" type="search" placeholder="Item name or effect…" data-ak-search />
+      </div>
+      <div class="ak-filter-field">
+        <label for="item-cat-filter">Category</label>
+        <select id="item-cat-filter" data-ak-filter="category">
+          <option value="">All categories</option>
+          {categories.map((cat) => (
+            <option value={cat}>{capitalizeLabel(cat)}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div class="ak-filter-summary">
+      <span data-ak-count>Showing all {catalog.magicItems.length} items</span>
+      <button type="button" class="btn" data-ak-reset>Reset filters</button>
+    </div>
+
+    <div class="ak-data-table-wrap">
+      <table class="ak-data-table">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Category</th>
+            <th scope="col">Price</th>
+            <th scope="col">Slot</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {catalog.magicItems.map((item) => {
+            const bookTitle = getBookTitle(catalog.books, item.sourceBook) ?? item.sourceBook;
+            const searchBlob = [item.name, item.category, item.summary ?? "", bookTitle]
+              .join(" ")
+              .toLowerCase();
+            return (
+              <tr data-ak-row data-search={searchBlob} data-category={item.category}>
+                <td>
+                  <a href={url(`/items/${item.id}/`)} data-astro-prefetch="hover">
+                    {item.name}
+                  </a>
+                </td>
+                <td>{capitalizeLabel(item.category)}</td>
+                <td>{item.price ?? "—"}</td>
+                <td>{item.slot ?? "none"}</td>
+                <td>{bookTitle}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="ak-empty-note" data-ak-empty hidden>
+      No items match the active filters.
+    </p>
+  </div>
+
+  <SectionHeading label="Related Rules & Compendiums" />
+  <div class="ak-dir-grid">
+    <a href={url("/rules/akashic-traits/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Akashic Traits</span>
+      <span class="ak-dir-card-meta">4 Character Traits</span>
+      <span class="ak-dir-card-desc">
+        Ardent Armaments, Combat Compatriot, Flexible Forms, and Pact Maker.
+      </span>
+    </a>
+    <a href={url("/rules/akashic-weapons/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Akashic Weapons (Full Text)</span>
+      <span class="ak-dir-card-meta">Reference Article</span>
+      <span class="ak-dir-card-desc">
+        Complete weapon special abilities section from Akashic Mysteries.
+      </span>
+    </a>
+    <a href={url("/rules/akashic-wondrous-items/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Akashic Wondrous Items (Full Text)</span>
+      <span class="ak-dir-card-meta">Reference Article</span>
+      <span class="ak-dir-card-desc">
+        Complete wondrous items section including catalysts and blood funnels.
+      </span>
+    </a>
+  </div>
+</AkashicWikiPage>
+
+<script>
+  import "@/akashic/lib/akashicFilterClient";
+</script>

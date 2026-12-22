@@ -7,7 +7,7 @@ import {
   resolveBookFromSource,
 } from "../../../scripts/converter/core/lexicon.mjs";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
 
 describe("converter/core/lexicon — indices", () => {
   it("loads _book.yaml metadata and DTRPG indices without hardcoding", () => {

@@ -1,0 +1,31 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="Contact — Akashic Mysteries Wiki"
+  description="Report rules corrections, OGL attribution fixes, or publisher inquiries for Akashic Mysteries Wiki."
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Contact" },
+  ]} />
+
+  <h1 class="page-title">Contact &amp; Corrections</h1>
+  <hr class="page-title-rule" />
+  <div class="content-body">
+    <p>
+      Found a transcription typo, missing citation, or OGL Section 15 notice that needs updating?
+      Open an issue or pull request on the
+      <a href="https://github.com/TaylorTurnerIT/spheres-wiki/issues" rel="noopener">
+        Spheres Wiki GitHub repository ↗
+      </a>.
+    </p>
+    <p>
+      Publishers who would like to update store links, errata, or official cover artwork are welcome
+      to reach out via GitHub Issues.
+    </p>
+  </div>
+</AkashicWikiPage>

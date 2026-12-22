@@ -1,0 +1,505 @@
+---
+import { render } from "astro:content";
+import "../styles/components/sphere-page.css";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import CollapsibleSectionHeading from "@spheres-wiki/core/components/CollapsibleSectionHeading.astro";
+import EntryCard from "@spheres-wiki/core/components/EntryCard.astro";
+import PageHeading from "@spheres-wiki/core/components/PageHeading.astro";
+import WikiPage from "@spheres-wiki/core/layouts/WikiPage.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+import SphereIcon from "./SphereIcon.astro";
+import SphereMobileToc from "./SphereMobileToc.astro";
+import SphereRelatedSections from "./SphereRelatedSections.astro";
+import SphereRightRail from "./SphereRightRail.astro";
+import SphereWorkbench from "./SphereWorkbench.astro";
+import type { SpherePageProps } from "../lib/spherePageRoutes";
+import {
+  buildSpherePageViewModel,
+  type SphereMarkdownRendererHooks,
+  type SphereShellPolicy,
+  type SphereShellSiteConfig,
+} from "../lib/spherePageViewModel";
+
+interface SphereShellLinks {
+  readonly drawbacksHref?: string;
+  readonly archetypesHref?: string;
+}
+
+interface Props {
+  system: string;
+  page: SpherePageProps;
+  noindex?: boolean;
+  policy?: SphereShellPolicy;
+  markdownRenderer?: SphereMarkdownRendererHooks;
+  links?: SphereShellLinks;
+  site?: SphereShellSiteConfig;
+}
+
+const { system, page, noindex = false, policy, markdownRenderer, links, site } =
+  Astro.props;
+const {
+  sphere,
+  dualSpheres,
+  associatedArchetypes,
+  sourceBook,
+  bookMetaMap,
+  tagMap,
+} = page;
+
+const {
+  systemLabel,
+  searchFilter,
+  rawDescription,
+  metaDescription,
+  overviewItems,
+  overviewSub,
+  facets,
+  showWorkbench,
+  showOverviewJump,
+  renderedSections,
+  renderedDrawbacks,
+  overview,
+  groups,
+  sphereProvenance,
+  patchBookTitles,
+} = await buildSpherePageViewModel({
+  system,
+  page,
+  policy,
+  markdownRenderer,
+  site,
+  renderFn: render,
+});
+
+const drawbacksHref = links?.drawbacksHref;
+const archetypesHref = links?.archetypesHref;
+const extraEarlyBootScripts = site?.extraEarlyBootScripts;
+---
+<WikiPage
+  title={`${sphere.name} — ${systemLabel} Wiki`}
+  description={metaDescription}
+  noindex={noindex}
+  activeNamespace={system}
+  mobileFlush={true}
+  extraEarlyBootScripts={extraEarlyBootScripts}
+>
+  <slot name="head-style" slot="head-style" />
+  <slot name="sprite" slot="sprite" />
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot name="head" slot="head" />
+
+  <div class="sphere-page" data-sphere-page>
+    <div class="sphere-topbar">
+      <Breadcrumb crumbs={[
+        { label: "Home", href: url("/") },
+        { label: systemLabel, href: url(`/${system}/`) },
+        { label: sphere.name },
+      ]} />
+    </div>
+
+    <div class="content-columns sphere-columns">
+      <div class="content-main">
+
+        <header class="sphere-masthead">
+          <PageHeading
+            name={sphere.name}
+            system={system}
+            type="type:sphere"
+            searchFilter={searchFilter}
+            icon={sphere.icon}
+            book={sourceBook?.title}
+            provenance={sphereProvenance}
+          >
+            {sphere.icon && (
+              <SphereIcon
+                slot="icon"
+                icon={sphere.icon}
+                system={system}
+                class="page-title-icon"
+                loading="eager"
+              />
+            )}
+          </PageHeading>
+          <slot name="masthead-extra" />
+          {rawDescription && (
+            <p class="sphere-description">{rawDescription}</p>
+          )}
+        </header>
+
+        <SphereMobileToc
+          orderedBase={overviewSub.map((item) => ({ id: item.id, name: item.label }))}
+          groups={groups}
+          showWorkbench={showWorkbench}
+        />
+
+        {showOverviewJump && (
+          <div class="sphere-overview-jump-wrap">
+            <a href="#sphere-catalog" class="sphere-overview-jump">
+              Jump to Talents &amp; Feats <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        )}
+
+        {overviewItems.length > 0 && (
+          <section class="sphere-overview" aria-label="Sphere overview">
+            {overviewItems.map((item) =>
+              item.kind === "markdown" ? (
+                <div class="entry-description" set:html={item.html} />
+              ) : (
+                <EntryCard
+                  id={item.id}
+                  headingTag="h2"
+                  anchorOn="block"
+                  showAnchorLink={true}
+                  collapsible={true}
+                  defaultOpen={true}
+                  summary={item.summary}
+                  pagefindWeight="0.5"
+                  name={item.name}
+                  sourceBookTitle={item.sourceBookTitle}
+                  tagIds={item.tagIds}
+                  Content={item.Content}
+                  bodyHtml={item.bodyHtml}
+                  href={item.href}
+                  tagMap={tagMap}
+                  bookMetaMap={bookMetaMap}
+                  system={system}
+                  provenance={item.provenance}
+                />
+              ),
+            )}
+          </section>
+        )}
+
+        {showWorkbench && (
+          <SphereWorkbench
+            sphereName={sphere.name}
+            facets={facets}
+          />
+        )}
+
+        <div class="sphere-catalog" data-sphere-catalog data-density="full">
+          <div id="sphere-filter-empty" class="sphere-empty-state" hidden>
+            <p class="sphere-empty-title">No {sphere.name} entries match those filters.</p>
+            <p class="sphere-empty-hint">Try broadening the search term, tag, tier, or source book.</p>
+            <div class="sphere-empty-actions">
+              <a id="sphere-empty-prefs" href={url("/preferences/")} class="btn" hidden>Open Content Preferences</a>
+              <button id="sphere-empty-reset" type="button" class="btn">Clear filters</button>
+            </div>
+          </div>
+
+          {renderedSections.map((sec) => (
+            <div class="section-group sphere-catalog-group">
+              {sec.categories.map((cat) => (
+                <div class="section-block">
+                  <CollapsibleSectionHeading
+                    label={cat.label}
+                    id={cat.id}
+                    controls={`${cat.id}-entries`}
+                    dataKey="catId"
+                    dataValue={cat.id}
+                  />
+                  <div class="section-entries" id={`${cat.id}-entries`} aria-hidden="false">
+                    {cat.cards.length === 0 ? (
+                      <p class="section-empty">No entries yet.</p>
+                    ) : (
+                      <div class="talent-list">
+                        {cat.cards.map((card) => (
+                          <EntryCard
+                            id={card.id}
+                            anchorOn="block"
+                            showAnchorLink={true}
+                            collapsible={true}
+                            defaultOpen={true}
+                            summary={card.summary}
+                            catalogData={card.catalogData}
+                            pagefindWeight="0.5"
+                            name={card.name}
+                            href={card.href}
+                            sourceBookTitle={card.sourceBookTitle}
+                            tagIds={card.tagIds}
+                            Content={card.Content}
+                            bodyHtml={card.bodyHtml}
+                            tagMap={tagMap}
+                            bookMetaMap={bookMetaMap}
+                            system={system}
+                            provenance={card.provenance}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              {sec.categories.length === 0 && (
+                <p class="section-empty">No entries yet.</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <SphereRelatedSections
+          system={system}
+          sphereName={sphere.name}
+          drawbacks={renderedDrawbacks}
+          dualSpheres={[...dualSpheres]}
+          associatedArchetypes={[...associatedArchetypes]}
+          tagMap={tagMap}
+          bookMetaMap={bookMetaMap}
+          drawbacksHref={drawbacksHref}
+          archetypesHref={archetypesHref}
+        />
+
+      </div>
+
+      <SphereRightRail
+        overview={overview}
+        groups={groups}
+        sourceBook={sourceBook}
+        patchBookTitles={patchBookTitles}
+      />
+    </div>
+  </div>
+</WikiPage>
+
+<script>
+  const stubKey = "__spheresWikiSphereShellStub";
+  type CatalogHubModule = typeof import("@spheres-wiki/core/lib/catalogHubClient");
+  const win = window as typeof window & { [stubKey]?: boolean };
+
+  if (!win[stubKey]) {
+    win[stubKey] = true;
+    const ROOT_SEL = "[data-catalog-page], [data-sphere-page]";
+    const WARM_SEL =
+      ".sphere-workbench, .entry-card-toggle, .entry-copy-btn, .section-heading-toggle, .sphere-mobile-toc, [data-sphere-page] a[href^=\"#\"], [data-catalog-page] a[href^=\"#\"]";
+    const REPLAY_CLICK_SEL =
+      "button.entry-card-toggle, button.section-heading-toggle, button.entry-copy-btn, #sphere-filter-reset, #sphere-empty-reset, #sphere-filter-clear-search";
+    const FILTER_CONTROL_SEL =
+      "#sphere-filter-search, [name=\"sphere-tier\"], [name=\"sphere-view\"], #sphere-filter-tag, #sphere-filter-book";
+
+    let modPromise: Promise<CatalogHubModule> | null = null;
+    let runtimeLoaded = false;
+
+    const getRoot = (): HTMLElement | null =>
+      document.querySelector<HTMLElement>(ROOT_SEL);
+
+    const loadCatalogHub = (): Promise<CatalogHubModule> => {
+      if (!modPromise) {
+        modPromise = import("@spheres-wiki/core/lib/catalogHubClient").catch(
+          (err) => {
+            modPromise = null;
+            throw err;
+          },
+        );
+      }
+      return modPromise;
+    };
+
+    const ensureCatalogReady = async (): Promise<boolean> => {
+      try {
+        const mod = await loadCatalogHub();
+        runtimeLoaded = true;
+        const root = getRoot();
+        if (root && root.dataset.sphereReady !== "true") {
+          mod.initializeSpherePage();
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    const hasStoredCompactView = (): boolean => {
+      try {
+        return localStorage.getItem("pref:sphere-card-view") === "compact";
+      } catch {
+        return false;
+      }
+    };
+
+    const maybeHydrateNow = (): void => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (!root || root.dataset.sphereReady === "true") return;
+      if (
+        window.location.search.length > 1 ||
+        window.location.hash.length > 1 ||
+        hasStoredCompactView() ||
+        root.querySelector('[data-pref-hidden="true"]') !== null
+      ) {
+        void ensureCatalogReady();
+      }
+    };
+
+    const isEditableTarget = (el: EventTarget | null): boolean => {
+      if (!(el instanceof HTMLElement)) return false;
+      return (
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement ||
+        el.isContentEditable
+      );
+    };
+
+    document.addEventListener("astro:page-load", maybeHydrateNow);
+    document.addEventListener("spheres:preferences-applied", () => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (root?.querySelector('[data-pref-hidden="true"]')) {
+        void ensureCatalogReady();
+      }
+    });
+
+    document.addEventListener(
+      "pointerenter",
+      (event) => {
+        if (runtimeLoaded || !getRoot()) return;
+        if (event.target instanceof Element && event.target.closest(WARM_SEL)) {
+          void ensureCatalogReady();
+        }
+      },
+      true,
+    );
+
+    document.addEventListener("focusin", (event) => {
+      if (runtimeLoaded || !getRoot()) return;
+      if (event.target instanceof Element && event.target.closest(WARM_SEL)) {
+        void ensureCatalogReady();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (!root || root.dataset.sphereReady === "true") return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+
+      const replayBtn = target.closest<HTMLButtonElement>(REPLAY_CLICK_SEL);
+      if (replayBtn && root.contains(replayBtn)) {
+        event.preventDefault();
+        void ensureCatalogReady().then((ready) => {
+          if (ready && replayBtn.isConnected) replayBtn.click();
+        });
+        return;
+      }
+
+      const mobileTocLink = target.closest<HTMLAnchorElement>(
+        ".sphere-mobile-toc a",
+      );
+      if (mobileTocLink) {
+        const toc = mobileTocLink.closest<HTMLDetailsElement>(
+          ".sphere-mobile-toc",
+        );
+        if (toc) toc.open = false;
+      }
+
+      const anchor = target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (anchor) {
+        void ensureCatalogReady();
+      }
+    });
+
+    const handleControlEvent = (event: Event) => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (!root || root.dataset.sphereReady === "true") return;
+      const el =
+        event.target instanceof Element
+          ? event.target.closest<HTMLElement>(FILTER_CONTROL_SEL)
+          : null;
+      if (!el) return;
+      const eventType = event.type;
+      void ensureCatalogReady().then((ready) => {
+        if (ready && el.isConnected) {
+          el.dispatchEvent(new Event(eventType, { bubbles: true }));
+        }
+      });
+    };
+    document.addEventListener("input", handleControlEvent);
+    document.addEventListener("change", handleControlEvent);
+
+    document.addEventListener("keydown", (event) => {
+      if (runtimeLoaded) return;
+      const root = getRoot();
+      if (!root || root.dataset.sphereReady === "true") return;
+      if (
+        event.defaultPrevented ||
+        event.key !== "/" ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        document.querySelector('[aria-modal="true"]') !== null ||
+        isEditableTarget(event.target) ||
+        isEditableTarget(document.activeElement)
+      ) {
+        return;
+      }
+      const searchInput = root.querySelector<HTMLInputElement>(
+        "#sphere-filter-search",
+      );
+      if (!searchInput) return;
+      event.preventDefault();
+      event.stopPropagation();
+      searchInput.focus();
+      searchInput.select();
+      void ensureCatalogReady();
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (!runtimeLoaded && getRoot()) void ensureCatalogReady();
+    });
+    window.addEventListener("beforeprint", () => {
+      if (!runtimeLoaded && getRoot()) void ensureCatalogReady();
+    });
+    document.addEventListener(
+      "beforematch",
+      () => {
+        if (!runtimeLoaded && getRoot()) void ensureCatalogReady();
+      },
+      true,
+    );
+
+    const hasClientRouter =
+      document.querySelector('meta[name="astro-view-transitions-enabled"]') !==
+      null;
+    if (!hasClientRouter && document.readyState !== "loading") {
+      maybeHydrateNow();
+    }
+  }
+</script>
+
+<style>
+  .sphere-overview-jump-wrap {
+    margin: 0 0 var(--sp-3);
+  }
+  .sphere-overview-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--clr-active);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid color-mix(in srgb, var(--clr-active) 30%, var(--clr-border));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--clr-active) 6%, var(--clr-surface));
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .sphere-overview-jump:hover,
+  .sphere-overview-jump:focus-visible {
+    border-color: var(--clr-active);
+    background: color-mix(in srgb, var(--clr-active) 12%, var(--clr-surface));
+    text-decoration: none;
+  }
+  @media (max-width: 768px) {
+    .sphere-overview-jump {
+      min-height: 44px;
+      padding: 8px 12px;
+    }
+  }
+</style>

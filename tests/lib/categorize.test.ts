@@ -1,6 +1,10 @@
+import { buildSections } from "@spheres-wiki/spheres/lib/categorize";
 import { describe, expect, it } from "vitest";
-import { buildSections } from "../../src/lib/categorize";
-import type { FeatEntry, SphereEntry, TalentEntry } from "../../src/lib/types";
+import type {
+  FeatEntry,
+  SphereEntry,
+  TalentEntry,
+} from "../../sites/spheres/src/spheres/types";
 
 function makeSphere(overrides: Partial<SphereEntry> = {}): SphereEntry {
   return {

@@ -1,0 +1,118 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { articleHref, loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
+import { CHAKRA_SLOTS, SYSTEMS } from "@/config/site";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+---
+
+<AkashicWikiPage
+  title="All Pages — Akashic Mysteries Wiki"
+  description="Complete directory of routes on Akashic Mysteries Wiki."
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "All Pages" },
+  ]} />
+
+  <h1 class="page-title">All Pages</h1>
+  <hr class="page-title-rule" />
+
+  <SectionHeading label="Core Directories" />
+  <ul class="ak-page-list">
+    {Object.values(SYSTEMS).map((sys) => (
+      <li><a href={url(sys.route)} data-astro-prefetch="hover">{sys.label}</a></li>
+    ))}
+    <li><a href={url("/archetypes/")} data-astro-prefetch="hover">Akashic Archetypes</a></li>
+    <li><a href={url("/astral/sets/")} data-astro-prefetch="hover">Veil Sets</a></li>
+    <li><a href={url("/astral/titles/")} data-astro-prefetch="hover">Rajah Title Veils</a></li>
+    <li><a href={url("/astral/investitures/")} data-astro-prefetch="hover">Investitures</a></li>
+    <li><a href={url("/astral/constellations/")} data-astro-prefetch="hover">Constellations</a></li>
+    <li><a href={url("/feats/disciplines/radiant-dawn/")} data-astro-prefetch="hover">Radiant Dawn Discipline</a></li>
+    <li><a href={url("/items/")} data-astro-prefetch="hover">Weapons &amp; Wondrous Items</a></li>
+    <li><a href={url("/rules/")} data-astro-prefetch="hover">Veilweaving Rules</a></li>
+    <li><a href={url("/tags/")} data-astro-prefetch="hover">Tags</a></li>
+    <li><a href={url("/search/")} data-astro-prefetch="hover">Search</a></li>
+    <li><a href={url("/store/")} data-astro-prefetch="hover">Store</a></li>
+    <li><a href={url("/preferences/")} data-astro-prefetch="hover">Preferences</a></li>
+    <li><a href={url("/legal/")} data-astro-prefetch="hover">Legal &amp; OGL</a></li>
+  </ul>
+
+  <SectionHeading label={`Chakra Slot Pages (${CHAKRA_SLOTS.length})`} />
+  <ul class="ak-page-list">
+    {CHAKRA_SLOTS.map((slot) => (
+      <li>
+        <a href={url(`/veils/slot/${slot.id}/`)} data-astro-prefetch="hover">
+          {slot.label} Slot ({catalog.slotCounts[slot.id] ?? 0})
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <SectionHeading label={`Classes (${catalog.classes.length})`} />
+  <ul class="ak-page-list">
+    {catalog.classes.map((cls) => (
+      <li><a href={url(`/classes/${cls.id}/`)} data-astro-prefetch="hover">{cls.name}</a></li>
+    ))}
+  </ul>
+
+  <SectionHeading label={`Archetypes (${catalog.archetypes.length})`} />
+  <ul class="ak-page-list">
+    {catalog.archetypes.map((arch) => (
+      <li><a href={url(`/archetypes/${arch.id}/`)} data-astro-prefetch="hover">{arch.name}</a></li>
+    ))}
+  </ul>
+
+  <SectionHeading label={`Veils (${catalog.veils.length})`} />
+  <ul class="ak-page-list">
+    {catalog.veils.map((veil) => (
+      <li><a href={url(`/veils/${veil.id}/`)} data-astro-prefetch="hover">{veil.name}</a></li>
+    ))}
+  </ul>
+
+  <SectionHeading label={`Feats (${catalog.feats.length})`} />
+  <ul class="ak-page-list">
+    {catalog.feats.map((feat) => (
+      <li><a href={url(`/feats/${feat.id}/`)} data-astro-prefetch="hover">{feat.name}</a></li>
+    ))}
+  </ul>
+
+  <SectionHeading label={`Radiant Dawn Maneuvers (${catalog.maneuvers.length})`} />
+  <ul class="ak-page-list">
+    {catalog.maneuvers.map((man) => (
+      <li><a href={url(`/feats/maneuvers/${man.id}/`)} data-astro-prefetch="hover">{man.name}</a></li>
+    ))}
+  </ul>
+
+  <SectionHeading label={`Investitures (${catalog.investitures.length})`} />
+  <ul class="ak-page-list">
+    {catalog.investitures.map((inv) => (
+      <li><a href={url(`/astral/investitures/${inv.id}/`)} data-astro-prefetch="hover">{inv.name}</a></li>
+    ))}
+  </ul>
+
+  <SectionHeading label={`Constellations (${catalog.constellations.length})`} />
+  <ul class="ak-page-list">
+    {catalog.constellations.map((c) => (
+      <li><a href={url(`/astral/constellations/${c.id}/`)} data-astro-prefetch="hover">{c.name}</a></li>
+    ))}
+  </ul>
+
+  <SectionHeading label={`Magic Items (${catalog.magicItems.length})`} />
+  <ul class="ak-page-list">
+    {catalog.magicItems.map((item) => (
+      <li><a href={url(`/items/${item.id}/`)} data-astro-prefetch="hover">{item.name}</a></li>
+    ))}
+  </ul>
+
+  <SectionHeading label={`Rules, Races & Articles (${catalog.articles.length})`} />
+  <ul class="ak-page-list">
+    {catalog.articles.map((art) => (
+      <li><a href={url(articleHref(art))} data-astro-prefetch="hover">{art.name}</a></li>
+    ))}
+  </ul>
+</AkashicWikiPage>

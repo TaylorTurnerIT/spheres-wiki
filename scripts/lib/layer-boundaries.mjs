@@ -1,13 +1,15 @@
-// Extended state-machine architecture & bundle boundary verifier (Gate 1).
+// Extended state-machine architecture & bundle boundary verifier (Gate 4).
 //
 // Uses the TypeScript compiler AST (plus Astro frontmatter / <script> section
 // extraction) to build a typed module graph with exact `runtime-import` vs
 // `type-import` edges, then runs a guarded state machine over all reachable
 // paths via BFS:
 //   State = (originLayer, env)
+//   - Retired legacy directories invariant:
+//       no files may exist under src/lib/, src/components/, or src/layouts/
 //   - Transitive layer isolation:
-//       core  -> cannot reach pf1e, spheres, site-config, legacy, astro:content, /src/content/
-//       pf1e  -> cannot reach spheres or site-config
+//       core  -> cannot reach pf1e, spheres, site-config, pages, data, legacy, astro:content, /src/content/
+//       pf1e  -> cannot reach spheres, site-config, pages, data, or legacy
 //   - Transitive client runtime isolation (runtime-import edges only):
 //       client / preferences-client -> cannot reach node:*, astro:content, virtual:wiki-config/site
 //       client (non-preferences)    -> cannot reach heavy theme-builder modules (themeSynth, colorPareto)
@@ -15,23 +17,52 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
+const RETIRED_LEGACY_PREFIXES = ["src/lib/", "src/components/", "src/layouts/"];
+
 const CORE_FORBIDDEN_LAYERS = new Set([
   "pf1e",
+  "spheres-pkg",
   "spheres",
+  "akashic",
   "site-config",
+  "pages",
+  "data",
+  "styles",
   "legacy",
 ]);
 
-const PF1E_FORBIDDEN_LAYERS = new Set(["spheres", "site-config"]);
+const PF1E_FORBIDDEN_LAYERS = new Set([
+  "spheres-pkg",
+  "spheres",
+  "akashic",
+  "site-config",
+  "pages",
+  "data",
+  "legacy",
+]);
+
+const SPHERES_PKG_FORBIDDEN_LAYERS = new Set([
+  "pf1e",
+  "spheres",
+  "akashic",
+  "site-config",
+  "pages",
+  "data",
+  "styles",
+  "legacy",
+]);
 
 const PREFERENCES_ONLY_MODULES = new Set([
-  "src/lib/themeSynth.ts",
-  "src/lib/colorPareto.ts",
+  "packages/core/src/theme/themeSynth.ts",
+  "packages/core/src/theme/colorPareto.ts",
+  "src/core/theme/themeSynth.ts",
+  "src/core/theme/colorPareto.ts",
 ]);
 
 const RESOLVE_EXTENSIONS = [
   "",
   ".ts",
+  ".css.ts",
   ".tsx",
   ".mjs",
   ".js",
@@ -47,13 +78,44 @@ function normalizePosix(filePath) {
   return filePath.replaceAll("\\", "/").replace(/^\.\//, "");
 }
 
+function stripSitePrefix(relPath) {
+  return relPath.replace(/^sites\/[^/]+\//, "");
+}
+
+function isRetiredLegacyPath(relPath) {
+  const normalized = stripSitePrefix(normalizePosix(relPath));
+  return RETIRED_LEGACY_PREFIXES.some((prefix) =>
+    normalized.startsWith(prefix),
+  );
+}
+
 function classifyLayer(relPath) {
   const normalized = normalizePosix(relPath);
-  if (normalized.startsWith("src/core/")) return "core";
-  if (normalized.startsWith("src/pf1e/")) return "pf1e";
-  if (normalized.startsWith("src/spheres/")) return "spheres";
-  if (normalized.startsWith("src/config/")) return "site-config";
-  if (normalized.startsWith("src/")) return "legacy";
+  if (
+    normalized.startsWith("packages/core/src/") ||
+    normalized.startsWith("src/core/")
+  ) {
+    return "core";
+  }
+  if (
+    normalized.startsWith("packages/pf1e/src/") ||
+    normalized.startsWith("src/pf1e/")
+  ) {
+    return "pf1e";
+  }
+  if (normalized.startsWith("packages/spheres/src/")) return "spheres-pkg";
+  const siteLocal = stripSitePrefix(normalized);
+  if (siteLocal.startsWith("src/spheres/")) return "spheres";
+  if (siteLocal.startsWith("src/akashic/")) return "akashic";
+  if (siteLocal.startsWith("src/config/")) return "site-config";
+  if (siteLocal.startsWith("src/pages/")) return "pages";
+  if (siteLocal.startsWith("src/data/")) return "data";
+  if (siteLocal.startsWith("src/styles/")) return "styles";
+  if (siteLocal === "src/content.config.ts" || siteLocal === "src/env.d.ts") {
+    return "root-entry";
+  }
+  if (isRetiredLegacyPath(normalized)) return "legacy";
+  if (siteLocal.startsWith("src/")) return "legacy";
   return "external";
 }
 
@@ -227,10 +289,43 @@ function extractAstroSections(source) {
   return { frontmatter, clientScripts };
 }
 
+function resolveCandidateFile(base, knownFiles) {
+  if (!knownFiles) return base;
+  if (base.endsWith(".css") && knownFiles.has(`${base}.ts`)) {
+    return `${base}.ts`;
+  }
+  for (const ext of RESOLVE_EXTENSIONS) {
+    const candidate = `${base}${ext}`;
+    if (knownFiles.has(candidate)) return candidate;
+  }
+  return null;
+}
+
+function resolveAliasBase(fromRelPath, specifier, knownFiles) {
+  const sub = specifier.slice(2);
+  const siteMatch = normalizePosix(fromRelPath).match(/^(sites\/[^/]+)\//);
+  if (siteMatch) {
+    return `${siteMatch[1]}/src/${sub}`;
+  }
+  if (knownFiles) {
+    const siteCandidate = `sites/spheres/src/${sub}`;
+    if (resolveCandidateFile(siteCandidate, knownFiles)) {
+      return siteCandidate;
+    }
+  }
+  return `src/${sub}`;
+}
+
 function resolveLocalPath(fromRelPath, specifier, knownFiles) {
   let base = null;
-  if (specifier.startsWith("@/")) {
-    base = `src/${specifier.slice(2)}`;
+  if (specifier.startsWith("@spheres-wiki/core/")) {
+    base = `packages/core/src/${specifier.slice("@spheres-wiki/core/".length)}`;
+  } else if (specifier.startsWith("@spheres-wiki/pf1e/")) {
+    base = `packages/pf1e/src/${specifier.slice("@spheres-wiki/pf1e/".length)}`;
+  } else if (specifier.startsWith("@spheres-wiki/spheres/")) {
+    base = `packages/spheres/src/${specifier.slice("@spheres-wiki/spheres/".length)}`;
+  } else if (specifier.startsWith("@/")) {
+    base = resolveAliasBase(fromRelPath, specifier, knownFiles);
   } else if (specifier.startsWith("./") || specifier.startsWith("../")) {
     const fromDir = path.posix.dirname(normalizePosix(fromRelPath));
     base = normalizePosix(path.posix.join(fromDir, specifier));
@@ -238,12 +333,7 @@ function resolveLocalPath(fromRelPath, specifier, knownFiles) {
     return null;
   }
 
-  if (!knownFiles) return base;
-  for (const ext of RESOLVE_EXTENSIONS) {
-    const candidate = `${base}${ext}`;
-    if (knownFiles.has(candidate)) return candidate;
-  }
-  return base;
+  return resolveCandidateFile(base, knownFiles) ?? base;
 }
 
 function resolveFileEdges(relPath, source, knownFiles) {
@@ -334,6 +424,17 @@ function evaluateLayerTransition(originLayer, edge) {
     }
   }
 
+  if (originLayer === "spheres-pkg" && edge.target) {
+    const targetLayer = classifyLayer(edge.target);
+    if (SPHERES_PKG_FORBIDDEN_LAYERS.has(targetLayer)) {
+      return {
+        ok: false,
+        rule: "spheres-pkg-layer-isolation",
+        reason: `packages/spheres/ cannot reach \`${edge.target}\` (${targetLayer} is outside @spheres-wiki/spheres)`,
+      };
+    }
+  }
+
   return { ok: true };
 }
 
@@ -353,6 +454,16 @@ function evaluateClientTransition(env, edge) {
       rule: "client-no-site-config",
       reason:
         "client bundle must not import `virtual:wiki-config/site` (use `virtual:wiki-config/theme`)",
+    };
+  }
+  if (
+    edge.specifier === "@vanilla-extract/recipes" ||
+    edge.target?.endsWith(".recipes.css.ts")
+  ) {
+    return {
+      ok: false,
+      rule: "client-no-ve-recipes",
+      reason: `client bundle must not import \`${edge.target ?? edge.specifier}\` (@vanilla-extract/recipes is SSR-only)`,
     };
   }
   if (
@@ -482,12 +593,25 @@ export function verifyBoundaryStateMachine(fileSources) {
 
   const violations = [];
   for (const relPath of knownFiles) {
+    if (relPath.endsWith(".css.ts")) {
+      const shadowedCss = relPath.slice(0, -3);
+      if (knownFiles.has(shadowedCss)) {
+        violations.push(
+          `${shadowedCss}: [ve-css-shadowing] plain stylesheet shadows Vanilla Extract module \`${relPath}\``,
+        );
+      }
+    }
+    if (isRetiredLegacyPath(relPath)) {
+      violations.push(
+        `${relPath}: [no-legacy-directories] src/lib/, src/components/, and src/layouts/ are retired; move modules to src/core/, src/pf1e/, or src/spheres/`,
+      );
+    }
     const layer = classifyLayer(relPath);
-    if (layer === "core" || layer === "pf1e") {
+    if (layer === "core" || layer === "pf1e" || layer === "spheres-pkg") {
       violations.push(...runLayerReachability(relPath, layer, graph));
     }
     if (relPath.endsWith(".astro")) {
-      const env = relPath.startsWith("src/pages/preferences/")
+      const env = stripSitePrefix(relPath).startsWith("src/pages/preferences/")
         ? "preferences-client"
         : "client";
       violations.push(...runClientReachability(relPath, env, graph));

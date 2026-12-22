@@ -1,0 +1,43 @@
+---
+import { render } from "astro:content";
+import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import {
+  buildArticlePaths,
+  getCanonicalArticleHref,
+} from "@/spheres/lib/articleRoutes";
+import type { ArticleEntry } from "@/spheres/types";
+
+interface Props {
+  article: ArticleEntry;
+  collEntry: any;
+  book: any;
+  patchBookTitles?: readonly string[];
+}
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+  return buildArticlePaths(
+    store.values<ArticleEntry>("article"),
+    store.rawEntries,
+    store.books,
+    store.patchBooksOf.bind(store),
+  ).filter(
+    (path) =>
+      !path.params.system &&
+      !getCanonicalArticleHref(undefined, path.props.article.id),
+  );
+}
+
+const { article, collEntry, book, patchBookTitles } = Astro.props as Props;
+const { Content, headings } = await render(collEntry);
+---
+
+<ArticlePage
+  article={article}
+  book={book}
+  headings={headings}
+  patchBookTitles={patchBookTitles}
+>
+  <Content />
+</ArticlePage>

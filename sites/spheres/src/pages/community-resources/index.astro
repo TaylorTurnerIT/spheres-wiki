@@ -1,0 +1,58 @@
+---
+import "@spheres-wiki/core/styles/components/ref-cards.css";
+import BuiltInArticlePage from "@/spheres/components/BuiltInArticlePage.astro";
+
+const description =
+  "Discords, forums, tools, and community links for Spheres of Power and related systems.";
+---
+<BuiltInArticlePage collection="__built-in__" id="community-resources" description={description} />
+
+<style is:global>
+  .community-resources-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    max-width: 640px;
+    margin-top: var(--sp-3);
+  }
+
+  .community-resources-list .resource-card {
+    padding: var(--sp-3) var(--sp-4);
+    gap: var(--sp-3);
+    border-width: 1px;
+  }
+
+  .community-resources-list .resource-card:hover {
+    text-decoration: none;
+  }
+
+  .community-resources-list .resource-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .community-resources-list .resource-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .community-resources-list .resource-name {
+    display: block;
+    font-size: var(--fs-sm);
+    margin-bottom: 3px;
+  }
+
+  .community-resources-list .resource-desc {
+    display: block;
+    font-size: var(--fs-xs);
+    font-style: normal;
+    line-height: 1.45;
+  }
+
+  .community-resources-list .resource-external-icon {
+    flex-shrink: 0;
+    color: var(--clr-muted);
+    display: inline-flex;
+    align-items: center;
+  }
+</style>

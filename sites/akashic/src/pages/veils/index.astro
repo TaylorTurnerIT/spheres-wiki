@@ -1,0 +1,201 @@
+---
+import ChakraBodyDiagram from "@/akashic/components/ChakraBodyDiagram.astro";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  formatSlotLabel,
+  getBookTitle,
+  loadAkashicCatalog,
+  VEIL_KIND_LABELS,
+} from "@/akashic/lib/akashicCatalog";
+import { CHAKRA_SLOTS } from "@/config/site";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const allClasses = [
+  ...new Set(catalog.veils.flatMap((v) => v.classes)),
+].sort((a, b) => a.localeCompare(b));
+const allKinds = [
+  ...new Set(catalog.veils.map((v) => v.veilKind)),
+].sort((a, b) => a.localeCompare(b));
+const allDescriptors = [
+  ...new Set(catalog.veils.flatMap((v) => v.descriptors.map((d) => d.trim()))),
+]
+  .filter(Boolean)
+  .sort((a, b) => a.localeCompare(b));
+const allBookSlugs = [
+  ...new Set(catalog.veils.map((v) => v.sourceBook)),
+].sort((a, b) => a.localeCompare(b));
+---
+
+<AkashicWikiPage
+  title="Veils & Chakras — Akashic Mysteries Wiki"
+  description="Browse Pathfinder 1e Akashic veils across all 16 chakra slots, class lists, descriptors, and veilweaving traditions."
+  activeNamespace="veils"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Veils & Chakras" },
+  ]} />
+
+  <h1 class="page-title">Veils &amp; Chakras</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Choose a chakra slot on the body diagram to read every veil shaped in that slot inline, filter
+    all <strong>{catalog.veils.length} veils</strong> below, or review{" "}
+    <a href={url("/rules/")} data-astro-prefetch="hover">Veilweaving Rules</a> for shaping,
+    essence investment, and chakra bind progression.
+  </p>
+
+  <SectionHeading label="Interactive Chakra Body Diagram" />
+
+  <section class="ak-chakra-strip" aria-label="Chakra slot body diagram">
+    <ChakraBodyDiagram slotCounts={catalog.slotCounts} />
+  </section>
+
+  <SectionHeading label={`All Veils Catalog (${catalog.veils.length} Veils)`} />
+
+  <div data-ak-filter-root data-ak-noun="veils">
+    <div class="ak-filter-bar">
+      <div class="ak-filter-field">
+        <label for="veil-search">Search Veils</label>
+        <input
+          id="veil-search"
+          type="search"
+          placeholder="Name, class, descriptor, set…"
+          data-ak-search
+        />
+      </div>
+      <div class="ak-filter-field">
+        <label for="veil-slot-filter">Chakra Slot</label>
+        <select id="veil-slot-filter" data-ak-filter="slot">
+          <option value="">All slots</option>
+          {CHAKRA_SLOTS.filter((s) => (catalog.slotCounts[s.id] ?? 0) > 0).map((slot) => (
+            <option value={slot.id}>
+              {slot.label} ({catalog.slotCounts[slot.id]})
+            </option>
+          ))}
+        </select>
+      </div>
+      <div class="ak-filter-field">
+        <label for="veil-class-filter">Class</label>
+        <select id="veil-class-filter" data-ak-filter="class">
+          <option value="">All classes</option>
+          {allClasses.map((cls) => (
+            <option value={cls.toLowerCase()}>{cls}</option>
+          ))}
+        </select>
+      </div>
+      <div class="ak-filter-field">
+        <label for="veil-kind-filter">Kind</label>
+        <select id="veil-kind-filter" data-ak-filter="kind">
+          <option value="">All kinds</option>
+          {allKinds.map((kind) => (
+            <option value={kind}>
+              {VEIL_KIND_LABELS[kind] ?? kind}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div class="ak-filter-field">
+        <label for="veil-desc-filter">Descriptor</label>
+        <select id="veil-desc-filter" data-ak-filter="descriptor">
+          <option value="">All descriptors</option>
+          {allDescriptors.map((desc) => (
+            <option value={desc.toLowerCase()}>{desc}</option>
+          ))}
+        </select>
+      </div>
+      <div class="ak-filter-field">
+        <label for="veil-book-filter">Source Book</label>
+        <select id="veil-book-filter" data-ak-filter="book">
+          <option value="">All books</option>
+          {allBookSlugs.map((slug) => (
+            <option value={slug}>{getBookTitle(catalog.books, slug) ?? slug}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div class="ak-filter-summary">
+      <span data-ak-count>Showing all {catalog.veils.length} veils</span>
+      <button type="button" class="btn" data-ak-reset>Reset filters</button>
+    </div>
+
+    <div class="ak-data-table-wrap">
+      <table class="ak-data-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Slots</th>
+            <th scope="col">Classes</th>
+            <th scope="col">Kind</th>
+            <th scope="col">Descriptors</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {catalog.veils.map((veil) => {
+            const bookTitle = getBookTitle(catalog.books, veil.sourceBook) ?? veil.sourceBook;
+            const kindLabel = VEIL_KIND_LABELS[veil.veilKind] ?? veil.veilKind;
+            const searchBlob = [
+              veil.name,
+              veil.slots.join(" "),
+              veil.classes.join(" "),
+              veil.descriptors.join(" "),
+              veil.veilKind,
+              veil.veilSet ?? "",
+              veil.summary ?? "",
+              bookTitle,
+            ]
+              .join(" ")
+              .toLowerCase();
+            return (
+              <tr
+                data-ak-row
+                data-search={searchBlob}
+                data-slot={veil.slots.join("|")}
+                data-class={veil.classes.map((c) => c.toLowerCase()).join("|")}
+                data-kind={veil.veilKind}
+                data-descriptor={veil.descriptors.map((d) => d.toLowerCase()).join("|")}
+                data-book={veil.sourceBook}
+              >
+                <td>
+                  <a href={url(`/veils/${veil.id}/`)} data-astro-prefetch="hover">
+                    {veil.name}
+                  </a>
+                  {veil.veilSet && (
+                    <div class="ak-veil-list-meta">{veil.veilSet}</div>
+                  )}
+                </td>
+                <td>
+                  {veil.slots.map((slotId, i) => (
+                    <>
+                      {i > 0 && ", "}
+                      <a href={url(`/veils/slot/${slotId}/`)} data-astro-prefetch="hover">
+                        {formatSlotLabel(slotId)}
+                      </a>
+                    </>
+                  ))}
+                </td>
+                <td>{veil.classes.join(", ")}</td>
+                <td>{kindLabel}</td>
+                <td>{veil.descriptors.length > 0 ? veil.descriptors.join(", ") : "—"}</td>
+                <td>{bookTitle}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="ak-empty-note" data-ak-empty hidden>
+      No veils match the active filters.
+    </p>
+  </div>
+</AkashicWikiPage>
+
+<script>
+  import "@/akashic/lib/akashicFilterClient";
+</script>

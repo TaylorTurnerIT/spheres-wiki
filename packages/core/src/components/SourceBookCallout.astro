@@ -1,0 +1,18 @@
+---
+import BookCard from './BookCard.astro';
+import type { CoreBookMeta } from '../contracts/entryPlugin';
+import { isDisplayableSourceBook } from '../lib/bookCuration';
+
+interface Props {
+  book: CoreBookMeta | undefined;
+}
+
+const { book } = Astro.props;
+const displayBook = isDisplayableSourceBook(book) ? book : undefined;
+---
+{displayBook && (
+  <div class="source-callout-wrapper">
+    <span class="source-callout-label">Source</span>
+    <BookCard book={displayBook} />
+  </div>
+)}

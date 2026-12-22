@@ -1,0 +1,43 @@
+{
+  "name": "@spheres-wiki/core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.css.ts",
+    "**/*Client.ts"
+  ],
+  "exports": {
+    "./astro/*.ts": "./src/astro/*.ts",
+    "./astro/*": "./src/astro/*.ts",
+    "./components/*.astro": "./src/components/*.astro",
+    "./content/*.ts": "./src/content/*.ts",
+    "./content/*": "./src/content/*.ts",
+    "./contracts/*.ts": "./src/contracts/*.ts",
+    "./contracts/*": "./src/contracts/*.ts",
+    "./layouts/*.astro": "./src/layouts/*.astro",
+    "./lib/*.ts": "./src/lib/*.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./plugins/*.ts": "./src/plugins/*.ts",
+    "./plugins/*": "./src/plugins/*.ts",
+    "./styles/browse.css": "./src/styles/browse.css.ts",
+    "./styles/cascadeLayers": "./src/styles/cascadeLayers.ts",
+    "./styles/cascadeLayers.ts": "./src/styles/cascadeLayers.ts",
+    "./styles/emitWikiThemes": "./src/styles/emitWikiThemes.ts",
+    "./styles/emitWikiThemes.ts": "./src/styles/emitWikiThemes.ts",
+    "./styles/entryCard.recipes.css": "./src/styles/entryCard.recipes.css.ts",
+    "./styles/networkSwitcher.css": "./src/styles/networkSwitcher.css.ts",
+    "./styles/siteHeader.css": "./src/styles/siteHeader.css.ts",
+    "./styles/tagBadge.css": "./src/styles/tagBadge.css.ts",
+    "./styles/themeContract.css": "./src/styles/themeContract.css.ts",
+    "./styles/themePicker.css": "./src/styles/themePicker.css.ts",
+    "./styles/*.css.ts": "./src/styles/*.css.ts",
+    "./styles/*.css": "./src/styles/*.css",
+    "./styles/components/*.css": "./src/styles/components/*.css",
+    "./theme/*.ts": "./src/theme/*.ts",
+    "./theme/*": "./src/theme/*.ts",
+    "./types": "./src/types.ts",
+    "./types.ts": "./src/types.ts"
+  }
+}

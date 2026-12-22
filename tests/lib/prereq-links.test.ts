@@ -1,4 +1,8 @@
 import path from "node:path";
+import {
+  createEntryResolvers,
+  createRemarkEntryLinks,
+} from "@spheres-wiki/core/lib/remarkEntryLinks";
 import rehypeStringify from "rehype-stringify";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
@@ -8,12 +12,12 @@ import {
   getEntryUrl,
   getEntryUrlByName,
   resolveEditionForFile,
-} from "../../src/lib/entryDatabase";
+} from "../../sites/spheres/src/spheres/lib/entryDatabase";
 import remarkEntryLinks, {
   autoLinkPrerequisites,
   type EntryResolvers,
   parsePrerequisiteText,
-} from "../../src/lib/remarkEntryLinks";
+} from "../../sites/spheres/src/spheres/lib/remarkEntryLinks";
 
 // ---------------------------------------------------------------------------
 // Stub resolvers — no filesystem, instant, deterministic
@@ -698,16 +702,16 @@ describe("entryDatabase — real content lookup", () => {
 
   it("derives edition from VFile paths and auto-links Original prerequisites cleanly", async () => {
     const origPath = path.resolve(
-      "src/content/spheres-of-power/power/spheres/alteration/talents/size-change.md",
+      "sites/spheres/src/content/spheres-of-power/power/spheres/alteration/talents/size-change.md",
     );
     const mixedOrigPath = path.resolve(
-      "src/content/spheres-apocrypha-apex-shifter/power/spheres/alteration/talents/elemental-transformation-dedicated.md",
+      "sites/spheres/src/content/spheres-apocrypha-apex-shifter/power/spheres/alteration/talents/elemental-transformation-dedicated.md",
     );
     const ultPath = path.resolve(
-      "src/content/ultimate-spheres-of-power/power/spheres/alteration/talents/size-change.md",
+      "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/alteration/talents/size-change.md",
     );
     const mightPath = path.resolve(
-      "src/content/spheres-of-might/might/spheres/alchemy/alchemy.md",
+      "sites/spheres/src/content/spheres-of-might/might/spheres/alchemy/alchemy.md",
     );
 
     expect(resolveEditionForFile(origPath)).toBe("original");
@@ -824,5 +828,68 @@ describe("entryDatabase — real content lookup", () => {
         "original",
       ),
     ).toBe("/might/alchemy/aligned-liquid/");
+  });
+
+  it("guards prefixInternalPath boundaries, protocol-relative URLs, unknown raw HTML @-hrefs, resolveTalent URLs, and multi-# fragments", async () => {
+    const plugin = createRemarkEntryLinks({
+      entryTypes: ["sphere"],
+      getEntryUrl: (type, id, base) =>
+        type === "sphere" && id === "dark" ? `${base}power/dark/` : null,
+      getEntryUrlByName: () => null,
+    });
+
+    const render = async (md: string, base = "/wiki/") =>
+      String(
+        await unified()
+          .use(remarkParse)
+          .use(plugin, { base })
+          .use(remarkRehype, { allowDangerousHtml: true })
+          .use(rehypeStringify, { allowDangerousHtml: true })
+          .process(md),
+      );
+
+    // Path boundary and protocol-relative handling
+    expect(await render("[Bad](//evil.example/x)")).toContain(
+      'href="//evil.example/x"',
+    );
+    expect(await render("[Other](/wiki-other/page)")).toContain(
+      'href="/wiki/wiki-other/page"',
+    );
+    expect(await render("[Same](/wiki/page)")).toContain('href="/wiki/page"');
+    expect(await render("[Query](/wiki?tab=1)")).toContain(
+      'href="/wiki?tab=1"',
+    );
+
+    // Unknown raw HTML @-prefix stays untouched instead of throwing
+    expect(await render('<a href="@unknown:foo">Unknown</a>')).toContain(
+      'href="@unknown:foo"',
+    );
+    await expect(
+      render('<a href="@sphere:missing">Missing</a>'),
+    ).rejects.toThrow(
+      "[remarkEntryLinks] Unresolved entry link: @sphere:missing",
+    );
+
+    // Multi-# fragments are preserved instead of truncated by split("#", 2)
+    expect(await render("[Deep](@sphere:dark#sec#sub)", "/")).toContain(
+      'href="/power/dark/#sec#sub"',
+    );
+
+    // resolveTalent strips query/fragment and requires at least 2 segments
+    const seen: Array<{ system?: string; sphere?: string }> = [];
+    const resolvers = createEntryResolvers(
+      (_type, _name, _base, system, sphere) => {
+        seen.push({ system, sphere });
+        return null;
+      },
+      undefined,
+      "power",
+    );
+    resolvers.resolveTalent("T", "/", "/might/alchemy/?ref=1#top");
+    resolvers.resolveTalent("T", "/", "/blood/");
+    expect(seen).toEqual([
+      { system: "might", sphere: "alchemy" },
+      { system: "power", sphere: undefined },
+    ]);
   });
 });

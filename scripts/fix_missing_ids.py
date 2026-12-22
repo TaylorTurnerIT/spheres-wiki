@@ -4,7 +4,7 @@
 import os
 import re
 
-content_dir = "src/content"
+content_dir = "sites/spheres/src/content"
 count = 0
 
 for root, dirs, files in os.walk(content_dir):

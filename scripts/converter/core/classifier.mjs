@@ -5,6 +5,7 @@
  * DTRPG product links, and structural RPG markers to determine category,
  * system, edition, default book, and optional parent class.
  */
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -15,7 +16,10 @@ import {
 import { listSphereIdsInDir, parseArchiveHeader } from "./markup.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../../../src/content");
+const DEFAULT_CONTENT_DIR = path.resolve(
+  __dirname,
+  "../../../sites/spheres/src/content",
+);
 const LIVE_SYSTEMS = ["power", "might", "guile", "champions"];
 const sphereIndexCache = new Map();
 
@@ -394,22 +398,43 @@ function extractIncludes(rawText) {
   return list;
 }
 
+function hasSphereOverviewFile(spheresDir, sphereId) {
+  return (
+    fs.existsSync(path.join(spheresDir, `${sphereId}.md`)) ||
+    fs.existsSync(path.join(spheresDir, sphereId, `${sphereId}.md`))
+  );
+}
+
 function loadSphereSystemIndex(contentDir = DEFAULT_CONTENT_DIR) {
   const resolved = path.resolve(contentDir);
   if (sphereIndexCache.has(resolved)) return sphereIndexCache.get(resolved);
-  const index = new Map();
+  const systemsBySphere = new Map();
+  const booksBySystemSphere = new Map();
   for (const book of listSubdirectories(resolved)) {
     for (const sys of LIVE_SYSTEMS) {
       const spheresDir = path.join(resolved, book, sys, "spheres");
       for (const sphereId of listSphereIdsInDir(spheresDir)) {
-        const set = index.get(sphereId) ?? new Set();
+        const set = systemsBySphere.get(sphereId) ?? new Set();
         set.add(sys);
-        index.set(sphereId, set);
+        systemsBySphere.set(sphereId, set);
+        if (hasSphereOverviewFile(spheresDir, sphereId)) {
+          const key = `${sys}:${sphereId}`;
+          const books = booksBySystemSphere.get(key) ?? new Set();
+          books.add(book);
+          booksBySystemSphere.set(key, books);
+        }
       }
     }
   }
+  const index = { systemsBySphere, booksBySystemSphere };
   sphereIndexCache.set(resolved, index);
   return index;
+}
+
+function normalizeSphereLookupSlug(baseSlug) {
+  return String(baseSlug ?? "")
+    .replace(/-(?:legendary-|advanced-|basic-)?talents$/, "")
+    .replace(/-(?:sphere|packages|\d+)$/, "");
 }
 
 function hasSpheresTemplateInclude(includes) {
@@ -668,7 +693,9 @@ function scoreMechanicSystem(rawText) {
 
 function detectSphereSystemFromIndex(baseSlug, category, sphereIndex) {
   if (category !== "sphere" || !sphereIndex) return null;
-  const systems = sphereIndex.get(baseSlug);
+  const systems =
+    sphereIndex.systemsBySphere.get(baseSlug) ??
+    sphereIndex.systemsBySphere.get(normalizeSphereLookupSlug(baseSlug));
   if (systems?.size !== 1) return null;
   return [...systems][0];
 }
@@ -775,8 +802,25 @@ function detectEdition(slug, title, rawText, defaultBook, lexicon) {
     : null;
 }
 
+function stripEntrySourceLines(rawText) {
+  const lines = String(rawText ?? "").split(/\r?\n/);
+  let seenEntryHeading = false;
+  return lines
+    .filter((line) => {
+      if (/^\+{3,}\*?\s+\S/.test(line)) {
+        seenEntryHeading = true;
+        return true;
+      }
+      if (seenEntryHeading && /^\s*\^\^\s*\*{0,2}Source:/i.test(line)) {
+        return false;
+      }
+      return true;
+    })
+    .join("\n");
+}
+
 function resolveDtrpgBook(rawText, system, edition, lexicon) {
-  const resolvedBooks = extractDtrpgIds(rawText)
+  const resolvedBooks = extractDtrpgIds(stripEntrySourceLines(rawText))
     .map((id) => lexicon.dtrpgIdToBook.get(id))
     .filter(Boolean);
   if (resolvedBooks.length === 0) return null;
@@ -810,26 +854,67 @@ const NON_DTRPG_BOOK_RULES = [
   ],
 ];
 
-function resolveNonDtrpgBook(slug, parent, rawText, system, edition, lexicon) {
+function resolveUniqueSphereBook(baseSlug, category, system, sphereIndex) {
+  if (category !== "sphere" || !system || !sphereIndex) return null;
+  const sphereKey = normalizeSphereLookupSlug(baseSlug);
+  const books =
+    sphereIndex.booksBySystemSphere.get(`${system}:${baseSlug}`) ??
+    sphereIndex.booksBySystemSphere.get(`${system}:${sphereKey}`);
+  if (books?.size !== 1) return null;
+  return [...books][0];
+}
+
+function resolveNonDtrpgBook(
+  slug,
+  baseSlug,
+  parent,
+  category,
+  rawText,
+  system,
+  edition,
+  lexicon,
+  sphereIndex,
+) {
   if (parent && lexicon.bookMeta.has(parent)) return parent;
   for (const [matches, book] of NON_DTRPG_BOOK_RULES) {
     if (matches(slug, parent, rawText)) return book;
   }
   const powerBook = system === "power" ? POWER_EDITION_BOOKS[edition] : null;
-  return powerBook ?? SPHERE_CORE_BOOKS[system] ?? null;
+  if (powerBook) return powerBook;
+  const uniqueSphereBook = resolveUniqueSphereBook(
+    baseSlug,
+    category,
+    system,
+    sphereIndex,
+  );
+  if (uniqueSphereBook) return uniqueSphereBook;
+  return SPHERE_CORE_BOOKS[system] ?? null;
 }
 
 function resolveDefaultBook({
   slug,
+  baseSlug,
   parent,
+  category,
   rawText,
   system,
   edition,
   lexicon,
+  sphereIndex,
 }) {
   return (
     resolveDtrpgBook(rawText, system, edition, lexicon) ??
-    resolveNonDtrpgBook(slug, parent, rawText, system, edition, lexicon)
+    resolveNonDtrpgBook(
+      slug,
+      baseSlug,
+      parent,
+      category,
+      rawText,
+      system,
+      edition,
+      lexicon,
+      sphereIndex,
+    )
   );
 }
 
@@ -1130,11 +1215,14 @@ function buildInScopeClassification({
   const preEdition = detectEdition(cleanSlug, title, rawText, null, lexicon);
   const defaultBook = resolveDefaultBook({
     slug: cleanSlug,
+    baseSlug,
     parent: normParent,
+    category,
     rawText,
     system,
     edition: preEdition,
     lexicon,
+    sphereIndex,
   });
   const edition =
     preEdition ??

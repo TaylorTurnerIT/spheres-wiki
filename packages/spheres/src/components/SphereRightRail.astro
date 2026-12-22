@@ -1,0 +1,25 @@
+---
+import ErrataNotice from "@spheres-wiki/core/components/ErrataNotice.astro";
+import TableOfContents from "@spheres-wiki/core/components/TableOfContents.astro";
+import SourceBookCallout from "@spheres-wiki/core/components/SourceBookCallout.astro";
+import type { TocItem, TocGroup } from "@spheres-wiki/core/components/TableOfContents.astro";
+import type { CoreBookMeta } from "../lib/sphereTypes";
+
+interface Props {
+  overview: TocItem;
+  groups: TocGroup[];
+  sourceBook: CoreBookMeta | undefined;
+  patchBookTitles?: readonly string[];
+}
+
+const { overview, groups, sourceBook, patchBookTitles = [] } = Astro.props;
+---
+
+<aside class="right-rail sphere-right-rail" aria-label="Page contents">
+  <TableOfContents overview={overview} groups={groups} />
+
+  {patchBookTitles.map((bookTitle) => (
+    <ErrataNotice bookTitle={bookTitle} />
+  ))}
+  <SourceBookCallout book={sourceBook} />
+</aside>

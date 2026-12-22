@@ -1,0 +1,164 @@
+---
+import "../styles/components/toc.css";
+import type { TocGroup, TocItem } from "../types";
+
+export type { TocGroup, TocItem };
+
+interface Props {
+  overview: TocItem;
+  groups: TocGroup[];
+}
+
+const { overview, groups } = Astro.props;
+---
+<nav class="toc" aria-label="On this page">
+  <p class="toc-title">On This Page</p>
+  <ul class="toc-list">
+
+    <li class="toc-category is-active" data-toc-section={overview.id}>
+      <a href={`#${overview.id}`} class="toc-cat-link">
+        <span>{overview.label}</span>
+        {overview.meta && <span class="toc-cat-level">{overview.meta}</span>}
+      </a>
+      {overview.sub && overview.sub.length > 0 && (
+        <div class="toc-sub-list">
+          <div class="toc-sub-inner">
+            {overview.sub.map(s => (
+              <a href={`#${s.id}`} data-toc-item={s.id}>{s.label}</a>
+            ))}
+          </div>
+        </div>
+      )}
+    </li>
+
+    {groups.map(group => (
+      <li class="toc-group">
+        <span class="toc-group-label">{group.label}</span>
+        <ul class="toc-group-categories">
+          {group.categories.map(cat => (
+            <li class="toc-category" data-toc-section={cat.id}>
+              <a href={`#${cat.id}`} class="toc-cat-link">
+                <span>{cat.label}</span>
+                {cat.meta && <span class="toc-cat-level">{cat.meta}</span>}
+              </a>
+              {cat.sub && cat.sub.length > 0 && (
+                <div class="toc-sub-list">
+                  <div class="toc-sub-inner">
+                    {cat.sub.map(s => (
+                      <a href={`#${s.id}`} data-toc-item={s.id}>{s.label}</a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+
+  </ul>
+</nav>
+
+<script>
+import { mountOncePerPage } from '../lib/pageLifecycle';
+import { createTocEngine, type TocEngine, TOC_REFRESH_EVENT } from '../lib/tocEngine';
+
+interface CachedCategory {
+  cat: HTMLElement;
+  subList: HTMLElement | null;
+  inner: HTMLElement | null;
+  toggleBtn: HTMLButtonElement | null;
+  lastMaxHeight: string;
+}
+
+function buildCategoryCache(nav: HTMLElement): CachedCategory[] {
+  const buttons = new Map<string, HTMLButtonElement>();
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-feature-id], [data-cat-id]')) {
+    const id = btn.dataset.featureId ?? btn.dataset.catId;
+    if (id && !buttons.has(id)) buttons.set(id, btn);
+  }
+  return [...nav.querySelectorAll<HTMLElement>('[data-toc-section]')].map(cat => ({
+    cat,
+    subList: cat.querySelector<HTMLElement>('.toc-sub-list'),
+    inner: cat.querySelector<HTMLElement>('.toc-sub-inner'),
+    toggleBtn: cat.dataset.tocSection ? (buttons.get(cat.dataset.tocSection) ?? null) : null,
+    lastMaxHeight: '',
+  }));
+}
+
+// Accordion presentation: batch all DOM reads (aria-expanded, scrollHeight)
+// before mutating classList / inline maxHeight to avoid interleaved layout thrash.
+function createApplyActive(cached: CachedCategory[]) {
+  return (_categories: HTMLElement[], active: HTMLElement | null) => {
+    const plans = cached.map((entry) => {
+      const isActive = entry.cat === active;
+      const isCollapsed = entry.toggleBtn?.getAttribute('aria-expanded') === 'false';
+      const nextMaxHeight = entry.subList && entry.inner
+        ? (!isCollapsed && isActive ? `${entry.inner.scrollHeight}px` : '0')
+        : '';
+      return { entry, isActive, nextMaxHeight };
+    });
+
+    for (const { entry, isActive, nextMaxHeight } of plans) {
+      entry.cat.classList.toggle('is-active', isActive);
+      if (entry.subList && nextMaxHeight && nextMaxHeight !== entry.lastMaxHeight) {
+        entry.subList.style.maxHeight = nextMaxHeight;
+        entry.lastMaxHeight = nextMaxHeight;
+      }
+    }
+  };
+}
+
+// Keep the active sub-link visible inside a scrollable sticky right rail
+// without ever scrolling the main document viewport.
+function keepActiveLinkInRailView(
+  rail: HTMLElement | null,
+  activeSub: HTMLAnchorElement | null,
+) {
+  if (!rail || !activeSub || activeSub.hidden) return;
+  if (rail.scrollHeight <= rail.clientHeight) return;
+  const railRect = rail.getBoundingClientRect();
+  const linkRect = activeSub.getBoundingClientRect();
+  const pad = 28;
+  if (linkRect.top < railRect.top + pad) {
+    rail.scrollTop -= railRect.top + pad - linkRect.top;
+  } else if (linkRect.bottom > railRect.bottom - pad) {
+    rail.scrollTop += linkRect.bottom - (railRect.bottom - pad);
+  }
+}
+
+mountOncePerPage('core:table-of-contents', (ctx) => {
+  let engine: TocEngine | null = null;
+
+  const stop = () => {
+    engine?.stop();
+    engine = null;
+  };
+
+  const start = () => {
+    stop();
+    const nav = document.querySelector<HTMLElement>('.toc:not(.article-toc)');
+    if (!nav) return;
+
+    const cached = buildCategoryCache(nav);
+    const rail = nav.closest<HTMLElement>('.right-rail');
+    let lastScrolledSub: HTMLAnchorElement | null = null;
+
+    engine = createTocEngine({
+      nav,
+      deferInitial: true,
+      applyActive: createApplyActive(cached),
+      onChange: (_active, activeSub) => {
+        if (activeSub === lastScrolledSub) return;
+        lastScrolledSub = activeSub;
+        keepActiveLinkInRailView(rail, activeSub);
+      },
+    });
+  };
+
+  start();
+  document.addEventListener('class-feature-collapse', () => engine?.recalc(true), { signal: ctx.signal });
+  document.addEventListener(TOC_REFRESH_EVENT, start, { signal: ctx.signal });
+  ctx.onCleanup(stop);
+});
+</script>

@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
 import {
   buildSystemIdIndex,
   systemCssKey,
   systemIdKey,
-} from "../../src/lib/systems";
+} from "@spheres-wiki/core/lib/systems";
+import { describe, expect, it } from "vitest";
 
 describe("systemIdKey", () => {
   it("builds a system-scoped key", () => {

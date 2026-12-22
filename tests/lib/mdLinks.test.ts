@@ -1,5 +1,5 @@
+import { mdLinksToHtml } from "@spheres-wiki/core/lib/mdLinks";
 import { describe, expect, it } from "vitest";
-import { mdLinksToHtml } from "@/core/lib/mdLinks";
 
 describe("mdLinksToHtml", () => {
   it("converts markdown links to anchors", () => {

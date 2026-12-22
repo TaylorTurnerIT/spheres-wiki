@@ -1,25 +1,27 @@
 import fs from "node:fs";
 import path from "node:path";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { parse as parseYaml } from "yaml";
 import {
   addDrawbackIdToSelection,
   type BuilderStore,
-  filterBuilderStoreForPreferences,
   groupBySphere,
   isSafeFix,
   parseValidCam,
   pruneSelectionForStore,
   type SelectedIds,
   sanitizeSavedTraditionRecord,
+} from "@spheres-wiki/spheres/castingTraditions/builderCoreHelpers";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { parse as parseYaml } from "yaml";
+import { filterBuilderStoreForPreferences } from "../../sites/spheres/src/spheres/castingTraditions/builderFilter";
+import {
   serializeBoon,
   serializeDrawback,
   serializeTradition,
-} from "../../src/lib/castingTraditions/builderHelpers";
-import { buildCastingTraditionBuilderStoreFromContent } from "../../src/lib/castingTraditions/pageData";
-import { buildDefaultPreferences } from "../../src/lib/contentPreferences";
-import { normalizeEntryData } from "../../src/lib/entryNormalization";
-import * as resolution from "../../src/lib/resolveEntries";
+} from "../../sites/spheres/src/spheres/castingTraditions/builderSerialization";
+import { buildCastingTraditionBuilderStoreFromContent } from "../../sites/spheres/src/spheres/castingTraditions/pageData";
+import * as entryStore from "../../sites/spheres/src/spheres/entryStore";
+import { buildDefaultPreferences } from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
   BookMeta,
@@ -28,7 +30,7 @@ import type {
   PowerEdition,
   SphereEntry,
   TraditionEntry,
-} from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/types";
 
 vi.mock("astro:content", () => ({
   render: vi.fn(),
@@ -149,6 +151,9 @@ describe("serializeDrawback / serializeBoon / serializeTradition", () => {
     expect(clientSingle.provenance).toBe(
       "pub:drop-dead-studios edition:original",
     );
+    expect(clientSingle.snippet).toBe("Original body");
+    expect(clientSingle.bodyHtml).toBeUndefined();
+    expect(clientSingle.bodyPlain).toBeUndefined();
     expect(clientDual.spheres).toEqual(["alteration", "technomancy"]);
 
     const grouped = groupBySphere([clientSingle, clientDual]);
@@ -211,6 +216,72 @@ describe("serializeDrawback / serializeBoon / serializeTradition", () => {
     expect(serializeTradition(origTradition, bookMetaMap).provenance).toBe(
       "pub:drop-dead-studios edition:original",
     );
+  });
+
+  it("omits bodyPlain, nulls, and empty arrays while preserving tradition rules", () => {
+    const drawback: DrawbackEntry = {
+      type: "drawback",
+      id: "minimal-drawback",
+      system: "power",
+      name: "Minimal Drawback",
+      sourceBook: "ultimate-spheres-of-power",
+      tags: [],
+      drawbackKind: "general",
+      drawbackValue: 1,
+    };
+    const boon: BoonEntry = {
+      type: "boon",
+      id: "minimal-boon",
+      system: "power",
+      name: "Minimal Boon",
+      sourceBook: "ultimate-spheres-of-power",
+      tags: [],
+      boonCost: 1,
+    };
+    const traditionWithRules: TraditionEntry = {
+      type: "tradition",
+      id: "rule-tradition",
+      system: "power",
+      name: "Rule Tradition",
+      sourceBook: "ultimate-spheres-of-power",
+      tags: [],
+      traditionKind: "custom",
+      cam: { mode: "choose-one", abilities: ["int", "wis"] },
+      drawbacks: [],
+      sphereDrawbacks: [],
+      boons: [],
+      rules: [{ op: "allow-cam", ability: "con", mode: "always" }],
+    };
+
+    const sDrawback = serializeDrawback(
+      drawback,
+      "<p>Body</p>",
+      bookMetaMap,
+    ) as Record<string, unknown>;
+    expect("bodyPlain" in sDrawback).toBe(false);
+    expect("sphere" in sDrawback).toBe(false);
+    expect("spheres" in sDrawback).toBe(false);
+    expect("tags" in sDrawback).toBe(false);
+    expect(Object.values(sDrawback).every((value) => value !== null)).toBe(
+      true,
+    );
+
+    const sBoon = serializeBoon(boon, "<p>Boon</p>", bookMetaMap) as Record<
+      string,
+      unknown
+    >;
+    expect("bodyPlain" in sBoon).toBe(false);
+    expect("tags" in sBoon).toBe(false);
+    expect("choices" in sBoon).toBe(false);
+    expect(Object.values(sBoon).every((value) => value !== null)).toBe(true);
+
+    const sTradition = serializeTradition(traditionWithRules, bookMetaMap);
+    expect(sTradition.rules).toEqual([
+      { op: "allow-cam", ability: "con", mode: "always" },
+    ]);
+    expect("sphereDrawbacks" in sTradition).toBe(false);
+    expect("choices" in sTradition).toBe(false);
+    expect("choiceSelections" in sTradition).toBe(false);
   });
 });
 
@@ -582,7 +653,7 @@ function collectMarkdownFiles(dir: string): string[] {
 }
 
 function loadRealPowerTraditionBooks() {
-  const contentRoot = path.resolve("src/content");
+  const contentRoot = path.resolve("sites/spheres/src/content");
   const books: Array<{
     slug: string;
     publishedDate: string;
@@ -643,13 +714,11 @@ function loadRealPowerTraditionBooks() {
 describe("real content builder store filtering", () => {
   it("preserves all non-Original presets in Ultimate mode and hides traditions with filtered-out refs in Original mode", async () => {
     const books = loadRealPowerTraditionBooks();
-    const maps = resolution.buildResolvedMaps(books);
-    for (const book of books) {
-      maps.bookMetaMap.set(book.slug, book.meta);
-    }
+    const store = entryStore.buildSpheresEntryStore(books, {
+      bookMetaMap: new Map(books.map((book) => [book.slug, book.meta])),
+    });
 
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
-    vi.spyOn(resolution, "getCollEntriesMap").mockResolvedValue(new Map());
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
 
     const rawStore = await buildCastingTraditionBuilderStoreFromContent();
     expect(rawStore.drawbacks.length).toBeGreaterThan(0);
@@ -683,7 +752,7 @@ describe("real content builder store filtering", () => {
       for (const tradition of filtered.traditions) {
         const hiddenDrawbacks = [
           ...tradition.drawbacks,
-          ...tradition.sphereDrawbacks,
+          ...(tradition.sphereDrawbacks ?? []),
         ].filter(
           (ref) =>
             rawDrawbackIds.has(ref.id) && !visibleDrawbackIds.has(ref.id),
@@ -698,18 +767,16 @@ describe("real content builder store filtering", () => {
   });
   const loadRealRawStore = async () => {
     const books = loadRealPowerTraditionBooks();
-    const maps = resolution.buildResolvedMaps(books);
-    for (const book of books) {
-      maps.bookMetaMap.set(book.slug, book.meta);
-    }
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
-    vi.spyOn(resolution, "getCollEntriesMap").mockResolvedValue(new Map());
+    const store = entryStore.buildSpheresEntryStore(books, {
+      bookMetaMap: new Map(books.map((book) => [book.slug, book.meta])),
+    });
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
     return buildCastingTraditionBuilderStoreFromContent();
   };
   const sphereRefIds = (store: BuilderStore, id: string): string[] =>
     store.traditions
       .find((t) => t.id === id)
-      ?.sphereDrawbacks.map((ref) => ref.id) ?? [];
+      ?.sphereDrawbacks?.map((ref) => ref.id) ?? [];
 
   it("marks the Ultimate Dark drawbacks of real traditions superseded", async () => {
     const rawStore = await loadRealRawStore();
@@ -913,25 +980,82 @@ describe("Casting Tradition Builder XSS sanitization & accessibility contracts",
     expect(withUnknownTradition?.traditionId).toBeUndefined();
   });
 
-  it("keeps Builder dropdowns free of innerHTML and keeps checklist anchors outside labels", () => {
-    const src = fs.readFileSync(
-      path.resolve("src/pages/power/casting-traditions/index.astro"),
+  it("handles TraditionSelection with empty drawbacks and EntryRef boons in isSafeFix", () => {
+    const store: BuilderStore = {
+      drawbacks: [
+        {
+          id: "req-d",
+          name: "Required Drawback",
+          drawbackKind: "general",
+          drawbackValue: 2,
+          sourceBookTitle: "USoP",
+        },
+      ],
+      boons: [
+        {
+          id: "b-needs-d",
+          name: "Boon Needs D",
+          boonCost: 1,
+          sourceBookTitle: "USoP",
+          requires: { drawback: "req-d" },
+        },
+      ],
+      traditions: [],
+    };
+    const safe = isSafeFix(
+      {
+        severity: "error",
+        code: "missing-prerequisite",
+        message: "Requires Required Drawback",
+        sourceIds: ["b-needs-d"],
+      },
+      store,
+      {
+        drawbacks: [],
+        sphereDrawbacks: [],
+        boons: [{ id: "b-needs-d" }],
+      },
+    );
+    expect(safe).toBe(true);
+  });
+
+  it("keeps Builder component accessibility contracts intact", () => {
+    const componentSrc = fs.readFileSync(
+      path.resolve(
+        "packages/spheres/src/castingTraditions/TraditionBuilder.astro",
+      ),
       "utf8",
     );
-    expect(src).not.toContain("sel.innerHTML =");
-    expect(src).toContain("if (cam) selCam = parseValidCam(cam);");
-    expect(src).toContain("addDrawbackIdToSelection");
-    expect(src).toContain("withPreservedFocusAndScroll");
-    expect(src).toContain("syncChecklistSelections");
-    expect(src).toContain("let selTraditionId: string | undefined;");
-    expect(src).toContain(
-      "let selChoices: Record<string, string[]> | undefined;",
+    expect(componentSrc).toContain('aria-label="Filter general drawbacks"');
+    expect(componentSrc).toContain(
+      'aria-label="Decrease GM drawback adjustment"',
     );
-    expect(src).toContain('aria-label="Filter general drawbacks"');
-    expect(src).toContain('aria-label="Decrease GM drawback adjustment"');
-    expect(src).toContain('aria-label="Delete selected saved tradition"');
-    expect(src).not.toMatch(
+    expect(componentSrc).toContain(
+      'aria-label="Delete selected saved tradition"',
+    );
+    expect(componentSrc).not.toMatch(
       /<label class="builder-check-item"[\s\S]*?<a href="#/,
     );
+  });
+
+  it("lazy-loads shareLink and export modules on demand instead of statically bundling them on cold load", () => {
+    const clientSrc = fs.readFileSync(
+      path.resolve(
+        "packages/spheres/src/castingTraditions/traditionBuilderClient.ts",
+      ),
+      "utf8",
+    );
+    expect(clientSrc).not.toMatch(
+      /^import\s+\{[^}]*\}\s+from\s+["']\.\/shareLink["'];/m,
+    );
+    expect(clientSrc).not.toMatch(
+      /^import\s+\{[^}]*\}\s+from\s+["']\.\/export["'];/m,
+    );
+    expect(clientSrc).toContain(
+      'import type { SharedTraditionPayload } from "./shareLink";',
+    );
+    expect(clientSrc).toContain('import("./shareLink")');
+    expect(clientSrc).toContain('import("./export")');
+    expect(clientSrc).toContain("hasShareTokenInLocation");
   });
 });

@@ -44,13 +44,14 @@ A reader always knows which system they're in by color alone.
 | Token | Hex | Role |
 |-------|-----|------|
 | `--clr-text` | #1c1c1c | Primary body text, headings on neutral |
-| `--clr-muted` | #6b5f58 | Secondary text, captions, metadata, source labels, section eyebrows |
+| `--clr-text-strong` | derived (`--clr-text` 25% + `#000` light / 20% + `#fff` dark) | High-contrast neutral ink for bold prose (`<strong>`, `<b>`) |
+| `--clr-muted` | #5c524d | Secondary text, captions, metadata, source labels, section eyebrows |
 
 ### Brand & Action
 | Token | Hex | Role |
 |-------|-----|------|
 | `--clr-brand` | #990000 | Crimson brand anchor — logo, home nav links, focus rings, default `--clr-active` |
-| `--clr-cta` | #2c8738 | Green call-to-action. `.shop-btn` fills with `--clr-champ` instead, for contrast (§4) |
+| `--clr-cta` | #196424 | Green call-to-action. `.shop-btn` fills with `--clr-champ` instead, for contrast (§4) |
 
 ### System Accents (the swap set)
 | Token | Hex | System | Notes |
@@ -165,6 +166,7 @@ Blockquotes and `.wiki-note` use `--fs-body` at weight 400.
 - **Uppercase display eyebrows:** section/group/sidebar labels are Cinzel, 700, `text-transform: uppercase`, letter-spacing 0.05–0.1em, color `--clr-muted`.
 - **Names take the accent:** entry/talent/card names render in `--clr-ns` (or `--clr-active`); brand-context names in `--clr-brand`.
 - Body line-height 1.5; long-form prose 1.6; talent bodies 1.55.
+- **Bold prose (`<strong>`, `<b>`):** renders in Crimson Text 700 with `--clr-text-strong` and `letter-spacing: 0.008em` so inline labels stand out quickly against both light and dark surfaces; nested links, headings, tags, and buttons inherit their own color.
 - Links inherit color by default; prose links use `--clr-active` with a `--clr-border` underline that darkens to `--clr-active` on hover.
 
 ---
@@ -263,6 +265,10 @@ Base: background `--clr-bg`, border `0.5px solid --clr-border`, radius `--radius
 ### Badges & Icons
 **Sphere icon (`.si`)**: 32px, `drop-shadow(0 1.5px 2px rgba(0,0,0,.4)) drop-shadow(0 0 2px rgba(255,255,255,.3))`. Might/Guile get extra `saturate/contrast/brightness`.
 **Sphere badge grid (`.sphere-badge`)**: square-ish (`aspect 1/1.1`), 90px icon in `--clr-ns`; hover `inset 0 0 0 2px var(--clr-ns)` ring + `scale(1.02)`.
+**UI & editorial icons (V96)**: Do not hand-author new custom `<svg>` shapes, `data:image/svg+xml` URIs, or standalone `.svg` files. Source new icons verbatim from an established licensed pack (prefer Game-icons.net, CC BY 3.0, with artist attribution in `legal.md`), register them as `<symbol>` entries in `CoreSvgSprite.astro`, and reference them via `<svg><use href="#..."/></svg>`.
+**Note callouts (`rehypeNoteCallouts.ts` + `.note-callout`)**: Paragraphs (or blockquotes) beginning with `Author's Note:` or `Wiki Note:` render as semantic `<aside class="note-callout">` blocks using Direction A (Ruled Marginalia):
+- **Author's Note (`.note-callout--author`)**: Solid `3px solid var(--clr-active)` left rule, `color-mix(in srgb, var(--clr-active) 8%, transparent)` wash, Cinzel `--fs-xs` uppercase header in `--clr-active` with Game-icons `lorc/feather` (`#ui-feather`).
+- **Wiki Note (`.note-callout--wiki`)**: Neutral `1px dashed var(--clr-control-border)` frame on `color-mix(in srgb, var(--clr-bg) 45%, var(--clr-surface))`, Cinzel `--fs-xs` uppercase header in `--clr-text-strong` with Game-icons `lorc/bookmarklet` (`#ui-bookmarklet`). No right-aligned side-labels or pills.
 
 ---
 
@@ -290,16 +296,28 @@ Base: background `--clr-bg`, border `0.5px solid --clr-border`, radius `--radius
 Shell: `.site-header` (3.5rem / 56px tall) → `.layout` (flex: sidebar + main) → `.content-area` (raised `--clr-surface` panel, tab-joined corner radius `0 4px 4px 4px`). Inner pages add a sticky right rail (TOC) collapsing at 1024px.
 
 ### Border Radius
-| Token / value | Usage |
-|---------------|-------|
-| `--radius` (4px) | Default — cards, panels, inputs, buttons |
-| 2px | Search badges (`calc(--radius - 2px)` for nested covers) |
-| 3px | Tags, small CTAs |
-| 6px | Entry cards, class-list panels |
-| 12px | Store-card pill buttons |
-| 50% | Circular icon buttons, logo orbs |
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--radius-sm` | 3px | Tags, small CTAs, inline code |
+| `--radius-md` / `--radius` | 4px | Default — cards, panels, inputs, buttons |
+| `--radius-lg` | 6px | Entry cards, class-list panels |
+| `--radius-xl` | 10px | Tooltips, modals |
+| `--radius-pill` | 999px | Pill buttons and counters |
 
-Only `--radius` is a token; the others are literal. Treat 4px as default; reach for larger only matching the patterns above.
+Treat `--radius` (`var(--radius-md)`, 4px) as default; reach for the other scale tokens when matching the patterns above.
+
+### Z-Index Scale
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--z-base` | 0 | Default stacking plane |
+| `--z-raised` | 10 | Hover-elevated cards, closed dropdown controls |
+| `--z-sticky` | 20 | Sticky mobile outline, jump rails (`calc(var(--z-sticky) + 5)`) |
+| `--z-dropdown` | 40 | Open dropdown controls |
+| `--z-header` | 50 | Sticky site header, inline tooltips |
+| `--z-modal` | 100 | Open mobile sidebar, modal overlays |
+| `--z-floating` | 200 | Floating scroll-to-top button |
+| `--z-skip` | 9999 | Skip navigation link |
+| `--z-tooltip` | 10000 | Fallback `#global-tag-tooltip` when Popover API is unavailable |
 
 ---
 

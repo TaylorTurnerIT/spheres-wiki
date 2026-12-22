@@ -2,8 +2,10 @@
  * Unified zero-config Wikidot -> Markdown parser for feat catalog pages across
  * Power, Might, Guile, Champions, and Original (`old-*`).
  */
-import fs from "node:fs";
-import path from "node:path";
+import {
+  resolveExistingFeatIdentity,
+  scanExistingFeatCategories,
+} from "../core/edition.mjs";
 import {
   collectSubtreeLines,
   extractLeadingSourceLine,
@@ -12,7 +14,6 @@ import {
   resolveEntryBook,
   runSegmentedPageParser,
 } from "../core/entryParserUtils.mjs";
-import { listSubdirectories } from "../core/lexicon.mjs";
 import {
   convertWikidotToMarkdown,
   normalizeQuotes,
@@ -163,39 +164,6 @@ const NON_CATEGORY_SECTIONS = new Set([
 ]);
 
 const NON_TAG_FEAT_PARENS = new Set(["style"]);
-const existingFeatCategoryCache = new Map();
-
-function scanCatFeatFiles(catDir, book, sys, cat, map) {
-  for (const f of fs.readdirSync(catDir, { withFileTypes: true })) {
-    if (f.isFile() && f.name.endsWith(".md")) {
-      map.set(`${book}:${sys}:${f.name.slice(0, -3)}`, cat);
-    }
-  }
-}
-
-function scanBookFeatCategories(resolved, book, map) {
-  const bookDir = path.join(resolved, book);
-  for (const sys of listSubdirectories(bookDir)) {
-    const featsDir = path.join(bookDir, sys, "feats");
-    for (const cat of listSubdirectories(featsDir)) {
-      scanCatFeatFiles(path.join(featsDir, cat), book, sys, cat, map);
-    }
-  }
-}
-
-function scanExistingFeatCategories(contentDir) {
-  if (!contentDir) return new Map();
-  const resolved = path.resolve(contentDir);
-  if (existingFeatCategoryCache.has(resolved)) {
-    return existingFeatCategoryCache.get(resolved);
-  }
-  const map = new Map();
-  for (const book of listSubdirectories(resolved)) {
-    scanBookFeatCategories(resolved, book, map);
-  }
-  existingFeatCategoryCache.set(resolved, map);
-  return map;
-}
 
 function inferBaseFeatCategory(slug) {
   const clean = String(slug ?? "")
@@ -287,23 +255,14 @@ function isMythicFeatContext(headingMeta, context) {
 }
 
 function resolveFeatIdentity(headingMeta, bookSlug, systemDir, context) {
-  const isMythic = isMythicFeatContext(headingMeta, context);
-  const existing = context.existingFeatCategories?.get(
-    `${bookSlug}:${systemDir}:${headingMeta.id}`,
-  );
-  if (isMythic && existing && existing !== "mythic") {
-    const featId = headingMeta.id.endsWith("-mythic")
-      ? headingMeta.id
-      : `${headingMeta.id}-mythic`;
-    return { category: "mythic", featId };
-  }
-  if (existing && (isMythic ? existing === "mythic" : existing !== "mythic")) {
-    return { category: existing, featId: headingMeta.id };
-  }
-  return {
-    category: resolveFallbackFeatCategory(headingMeta, context),
+  return resolveExistingFeatIdentity({
+    existingFeatCategories: context.existingFeatCategories,
+    bookSlug,
+    systemDir,
     featId: headingMeta.id,
-  };
+    isMythic: isMythicFeatContext(headingMeta, context),
+    fallbackCategory: resolveFallbackFeatCategory(headingMeta, context),
+  });
 }
 
 function resolveFallbackFeatCategory(headingMeta, context) {

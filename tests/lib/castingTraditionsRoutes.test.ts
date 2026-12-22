@@ -12,21 +12,21 @@ import {
   traditionCategoryLabel,
   traditionDetailPath,
   traditionTabAnchor,
-} from "../../src/lib/castingTraditions/routes";
+} from "../../sites/spheres/src/spheres/castingTraditions/routes";
 import {
   BOON_PAIRING,
   buildEditionInfo,
   DRAWBACK_PAIRING,
   getEditionInfo,
   TRADITION_PAIRING,
-} from "../../src/lib/editionCounterparts";
-import { getEntryUrl } from "../../src/lib/entryDatabase";
+} from "../../sites/spheres/src/spheres/lib/editionCounterparts";
+import { getEntryUrl } from "../../sites/spheres/src/spheres/lib/entryDatabase";
 import type {
   BookMeta,
   BoonEntry,
   DrawbackEntry,
   TraditionEntry,
-} from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/types";
 
 const books = new Map<string, BookMeta>([
   [

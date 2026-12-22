@@ -1,0 +1,110 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
+@layer components {
+  .sphere-badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+    gap: var(--sp-2);
+    margin-bottom: 1rem;
+  }
+  .other-badge-grid {
+    margin-top: 6px;
+    margin-bottom: 24px;
+  }
+  .system-sphere-grid {
+    margin-bottom: var(--sp-6);
+  }
+  .sphere-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-2) var(--sp-1);
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+    aspect-ratio: 1 / 1.1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    align-self: stretch;
+    min-width: 0;
+  }
+  .sphere-badge:hover {
+    z-index: 2;
+    background: var(--clr-surface);
+    border-color: var(--clr-ns);
+    box-shadow:
+      inset 0 0 0 1px var(--clr-ns),
+      var(--shadow-raised);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .sphere-badge:active {
+    transform: scale(0.98);
+  }
+  .sphere-badge-tag {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: var(--clr-brand);
+    color: var(--clr-bg);
+    font-size: var(--fs-3xs);
+    font-family: var(--font-display);
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    z-index: 2;
+    pointer-events: none;
+    line-height: 1;
+    box-shadow: var(--shadow-floating);
+  }
+  .sphere-badge-icon {
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+    color: var(--clr-ns);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    flex-shrink: 0;
+  }
+  .sphere-badge-icon .si {
+    width: 90px;
+    height: 90px;
+    filter: drop-shadow(var(--shadow-drop-badge));
+  }
+  .sphere-badge:hover .sphere-badge-icon {
+    transform: scale(1.05);
+  }
+  .sphere-badge-name {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    color: var(--clr-ns);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    width: 100%;
+    padding: 0 4px;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+}
+
+@layer overrides {
+  .sphere-badge[hidden] {
+    display: none;
+  }
+}

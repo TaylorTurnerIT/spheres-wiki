@@ -1,20 +1,60 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
   "entry": [
-    "src/index.{ts,tsx,js,jsx}",
-    "src/main.{ts,tsx,js,jsx}",
-    "src/pages/**/*.astro",
-    "src/pages/**/*.ts",
-    "src/components/TabbedContent.astro",
-    "src/config/wiki.site.config.ts",
-    "src/config/wiki.theme.config.ts",
-    "scripts/*.mjs"
+    "sites/spheres/src/pages/**/*.astro",
+    "sites/spheres/src/pages/**/*.ts",
+    "packages/core/src/components/TabbedContent.astro",
+    "sites/spheres/src/config/wiki.site.config.ts",
+    "sites/spheres/src/config/wiki.theme.config.ts",
+    "sites/akashic/src/pages/**/*.astro",
+    "sites/akashic/src/pages/**/*.ts",
+    "sites/akashic/src/config/wiki.site.config.ts",
+    "sites/akashic/src/config/wiki.theme.config.ts",
+    "scripts/build-import-queue-payload.mjs",
+    "scripts/check-archetype-metadata.mjs",
+    "scripts/check-assets.mjs",
+    "scripts/check-base-abilities.mjs",
+    "scripts/check-compiled-themes.mjs",
+    "scripts/check-content-routes.mjs",
+    "scripts/check-cross-sphere.mjs",
+    "scripts/check-feat-category-membership.mjs",
+    "scripts/check-feat-category-tags.mjs",
+    "scripts/check-heading-hierarchy.mjs",
+    "scripts/check-identity-collisions.mjs",
+    "scripts/check-idioms.mjs",
+    "scripts/check-links.mjs",
+    "scripts/check-perf-browser.mjs",
+    "scripts/check-perf-stats.mjs",
+    "scripts/check-performance.mjs",
+    "scripts/check-toc.mjs",
+    "scripts/check-visual-diff.mjs",
+    "scripts/classify-ci-changes.mjs",
+    "scripts/convert-archive-page.mjs",
+    "scripts/convert-wikidot.mjs",
+    "scripts/decompose-akashic-archive.mjs",
+    "scripts/fuzz-ux.mjs",
+    "scripts/generate-self-conflicts-report.mjs",
+    "scripts/import-akashic-lom.mjs",
+    "scripts/import-dtrpg.mjs",
+    "scripts/palette-tool.mjs",
+    "scripts/promote-import-queue.mjs",
+    "scripts/pull-source.mjs",
+    "scripts/reconcile-wikidot-inventory.mjs",
+    "scripts/repair-feat-category-membership.mjs",
+    "scripts/run-parallel.mjs",
+    "scripts/spheres-verify.mjs",
+    "scripts/sync-wikidot-rolling.mjs",
+    "scripts/validate-entries.mjs",
+    "scripts/validate.mjs",
+    "scripts/verify-css-equivalence.mjs"
   ],
   "ignoreDependencies": [
     "lightningcss",
     "@astrojs/sitemap",
     "@astrojs/compiler-rs",
     "puppeteer-core",
+    "pixelmatch",
+    "pngjs",
     "pagefind"
   ],
   "health": {
@@ -29,19 +69,28 @@
   },
   "boundaries": {
     "zones": [
-      { "name": "core", "patterns": ["src/core/**"] },
-      { "name": "pf1e", "patterns": ["src/pf1e/**"] },
-      { "name": "spheres", "patterns": ["src/spheres/**"] },
-      { "name": "site-config", "patterns": ["src/config/**"] }
+      { "name": "core", "patterns": ["packages/core/**"] },
+      { "name": "pf1e", "patterns": ["packages/pf1e/**"] },
+      { "name": "spheres-pkg", "patterns": ["packages/spheres/**"] },
+      { "name": "spheres-site", "patterns": ["sites/spheres/**"] },
+      { "name": "akashic-site", "patterns": ["sites/akashic/**"] }
     ],
     "rules": [
       { "from": "core", "allow": ["core"] },
       { "from": "pf1e", "allow": ["core", "pf1e"] },
-      { "from": "spheres", "allow": ["core", "pf1e", "spheres", "site-config"] }
+      { "from": "spheres-pkg", "allow": ["core", "spheres-pkg"] },
+      {
+        "from": "spheres-site",
+        "allow": ["core", "pf1e", "spheres-pkg", "spheres-site"]
+      },
+      {
+        "from": "akashic-site",
+        "allow": ["core", "pf1e", "akashic-site"]
+      }
     ]
   },
   "duplicates": {
     "minOccurrences": 3,
-    "ignore": ["src/styles/fonts.css"]
+    "ignore": ["packages/core/src/styles/fonts.css"]
   }
 }

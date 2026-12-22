@@ -6,7 +6,7 @@ import { classifyArchivePage } from "../../../scripts/converter/core/classifier.
 import { loadBookLexicon } from "../../../scripts/converter/core/lexicon.mjs";
 import { runConversionPipeline } from "../../../scripts/converter/core/pipeline.mjs";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
 const lexicon = loadBookLexicon(CONTENT_DIR);
 
 describe("converter/core/classifier — spheres & systems", () => {
@@ -42,6 +42,46 @@ describe("converter/core/classifier — spheres & systems", () => {
     expect(polishedSphere.defaultBook).toBe(
       "diamond-polished-spheres-dark-sphere",
     );
+  });
+
+  it("ignores entry-level DTRPG source lines and resolves sphere continuation system and owning book", () => {
+    const natureCont = classifyArchivePage({
+      slug: "nature-2",
+      lexicon,
+      contentDir: CONTENT_DIR,
+      rawText: [
+        "title:nature-2",
+        "+ Advanced Nature Talents",
+        "++++ Cyclone (air, geomancing)",
+        "Spend 2 spell points to conjure a cyclone.",
+        "++ Feats",
+        "++++ Mage of Spore and Fungus [DRS]",
+        "^^**Source:** [https://www.drivethrurpg.com/en/product/574642/diamond-spheres-erudition-esoterica Diamond Spheres: Erudition & Esoterica]^^",
+        "**Benefit:** Grow fungi.",
+        "[[include sop-template]]",
+      ].join("\n"),
+    });
+    expect(natureCont.category).toBe("sphere");
+    expect(natureCont.system).toBe("power");
+    expect(natureCont.defaultBook).toBe("ultimate-spheres-of-power");
+
+    const tinkerLegendary = classifyArchivePage({
+      slug: "tinker-legendary-talents",
+      lexicon,
+      contentDir: CONTENT_DIR,
+      rawText: [
+        "title:Tinker Legendary Talents",
+        "++ Tinker Sphere Legendary Talents",
+        "++++ Magic Set (gizmo)",
+        "Spend spell points using your caster level for magic gizmos.",
+        "++++ Workaround Craftsmanship [DRS]",
+        "^^**Source:** [https://www.drivethrurpg.com/en/product/556860/diamond-spheres-expanded-tinker-and-silverminds Diamond Spheres: Expanded Tinker and Silverminds]^^",
+        "Suppress one Tinker tradition drawback.",
+      ].join("\n"),
+    });
+    expect(tinkerLegendary.category).toBe("sphere");
+    expect(tinkerLegendary.system).toBe("might");
+    expect(tinkerLegendary.defaultBook).toBe("ultimate-engineering");
   });
 });
 

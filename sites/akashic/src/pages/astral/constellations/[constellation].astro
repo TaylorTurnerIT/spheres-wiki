@@ -1,0 +1,58 @@
+---
+import { render } from "astro:content";
+import AkashicEntryDetail from "@/akashic/components/AkashicEntryDetail.astro";
+import {
+  type AkashicConstellationEntry,
+  loadAkashicCatalog,
+} from "@/akashic/lib/akashicCatalog";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
+  return catalog.constellations.map((constellation) => ({
+    params: { constellation: constellation.id },
+    props: { constellation },
+  }));
+}
+
+interface Props {
+  constellation: AkashicConstellationEntry;
+}
+
+const { constellation } = Astro.props;
+const catalog = await loadAkashicCatalog();
+const raw = catalog.store.rawEntries.get(
+  `constellation:astral:${constellation.id}`,
+);
+const rendered = raw ? await render(raw) : null;
+const sourceBook = catalog.books.get(constellation.sourceBook);
+
+const metadata: Record<string, string> = {};
+if (constellation.cosmology) metadata.Cosmology = constellation.cosmology;
+if (constellation.forms.length > 0) {
+  metadata["Manifestation Forms"] = constellation.forms.join(", ");
+}
+if (constellation.alignment) metadata.Alignment = constellation.alignment;
+---
+
+<AkashicEntryDetail
+  system="astral"
+  title={`${constellation.name} — Akashic Mysteries Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Astral & Titles", href: url("/astral/") },
+    { label: "Constellations", href: url("/astral/constellations/") },
+    { label: constellation.name },
+  ]}
+  name={constellation.name}
+  tagIds={constellation.tags}
+  tagMap={catalog.tagMap}
+  bookMetaMap={catalog.books}
+  sourceBook={sourceBook}
+  Content={rendered?.Content}
+  headings={rendered?.headings ?? []}
+  summary={constellation.summary}
+  body={constellation.body}
+  metadata={Object.keys(metadata).length > 0 ? metadata : undefined}
+  pagefindFilters={["Constellation"]}
+/>

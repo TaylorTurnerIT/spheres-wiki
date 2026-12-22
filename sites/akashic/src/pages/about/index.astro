@@ -1,0 +1,36 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<AkashicWikiPage
+  title="About — Akashic Mysteries Wiki"
+  description="About Akashic Mysteries Wiki, a fast static Pathfinder 1e partner wiki on the Spheres Wiki Network."
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "About" },
+  ]} />
+
+  <h1 class="page-title">About Akashic Mysteries Wiki</h1>
+  <hr class="page-title-rule" />
+  <div class="content-body">
+    <p>
+      <strong>Akashic Mysteries Wiki</strong> is an independent, fan-maintained Pathfinder 1st
+      Edition reference for veilweaving, essence, chakra binds, classes, constellations, titles,
+      and Akashic options published under the Open Game License.
+    </p>
+    <p>
+      This site is built on <code>@spheres-wiki/core</code> and <code>@spheres-wiki/pf1e</code>
+      as the first partner wiki on the Spheres Wiki Network. Every entry is organized to be
+      reachable within 3 clicks from Home, with zero external tracking or analytics.
+    </p>
+    <p>
+      Spheres-Akashic crossover books (<em>Spheres of Akasha</em> and
+      <em>Akashic Spheres: Unwoven Magic</em>) remain canonical on
+      <a href="https://spheres.wiki/" rel="noopener">spheres.wiki</a> and are linked directly
+      from here without duplicating content.
+    </p>
+  </div>
+</AkashicWikiPage>

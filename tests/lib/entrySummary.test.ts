@@ -1,5 +1,8 @@
+import {
+  extractEntrySummary,
+  resolveEntrySummary,
+} from "@spheres-wiki/core/lib/entrySummary";
 import { describe, expect, it } from "vitest";
-import { extractEntrySummary } from "../../src/lib/entrySummary";
 
 describe("extractEntrySummary", () => {
   it("returns null for empty, undefined, or non-prose bodies", () => {
@@ -110,5 +113,26 @@ Your attacks ignore 5 points of hardness. Second sentence ignored.
   it("strips trailing *Source:* lines when there is only one sentence", () => {
     const md = "Gain +2 bonus to Stealth checks.\n*Source: Spheres of Guile*";
     expect(extractEntrySummary(md)).toBe("Gain +2 bonus to Stealth checks.");
+  });
+});
+
+describe("resolveEntrySummary", () => {
+  it("prefers trimmed explicit summary over extracted body summary", () => {
+    expect(
+      resolveEntrySummary(
+        "  Explicit 1-line summary.  ",
+        "Extracted fallback sentence from markdown body.",
+      ),
+    ).toBe("Explicit 1-line summary.");
+  });
+
+  it("falls back to extracted body summary when explicit summary is absent or blank", () => {
+    expect(
+      resolveEntrySummary(undefined, "Fallback sentence. Second sentence."),
+    ).toBe("Fallback sentence.");
+    expect(
+      resolveEntrySummary("   ", "Fallback sentence. Second sentence."),
+    ).toBe("Fallback sentence.");
+    expect(resolveEntrySummary(undefined, undefined)).toBeUndefined();
   });
 });

@@ -1,5 +1,0 @@
----
-id: warping-brew
-name: Warping Brew
----
-You must select the Instill Teleport talent with the bonus talent granted by this drawback, and you can only use your Warp sphere abilities through this talent.

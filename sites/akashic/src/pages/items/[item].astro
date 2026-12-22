@@ -1,0 +1,58 @@
+---
+import { render } from "astro:content";
+import AkashicEntryDetail from "@/akashic/components/AkashicEntryDetail.astro";
+import {
+  capitalizeLabel,
+  loadAkashicCatalog,
+  type AkashicMagicItemEntry,
+} from "@/akashic/lib/akashicCatalog";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
+  return catalog.magicItems.map((item) => ({
+    params: { item: item.id },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: AkashicMagicItemEntry;
+}
+
+const { item } = Astro.props;
+const catalog = await loadAkashicCatalog();
+const raw = catalog.store.rawEntries.get(`magic-item:essence:${item.id}`);
+const rendered = raw ? await render(raw) : null;
+const sourceBook = catalog.books.get(item.sourceBook);
+
+const metadata: Record<string, string> = {
+  Category: capitalizeLabel(item.category),
+};
+if (item.price) metadata.Price = item.price;
+if (item.slot) metadata.Slot = item.slot;
+if (item.casterLevel) metadata["Caster Level"] = item.casterLevel;
+if (item.aura) metadata.Aura = item.aura;
+---
+
+<AkashicEntryDetail
+  system="essence"
+  title={`${item.name} — Akashic Mysteries Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Feats & Martial", href: url("/feats/") },
+    { label: "Weapons & Items", href: url("/items/") },
+    { label: item.name },
+  ]}
+  name={item.name}
+  tagIds={item.tags}
+  tagMap={catalog.tagMap}
+  bookMetaMap={catalog.books}
+  sourceBook={sourceBook}
+  Content={rendered?.Content}
+  headings={rendered?.headings ?? []}
+  summary={item.summary}
+  body={item.body}
+  metadata={metadata}
+  pagefindFilters={["Magic Item"]}
+/>

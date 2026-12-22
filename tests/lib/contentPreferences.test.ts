@@ -2,9 +2,9 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { buildPagefindFilters } from "@spheres-wiki/core/lib/pagefindMetadata";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { buildPagefindFilters } from "../../src/core/lib/pagefindMetadata";
 import {
   buildDefaultPreferences,
   buildPagefindPreferenceFilters,
@@ -24,12 +24,18 @@ import {
   resetAllPreferences,
   resolveEffectivePowerEdition,
   savePreferences,
-} from "../../src/lib/contentPreferences";
-import { applyDomPreferenceFilters } from "../../src/lib/preferencesDomClient";
-import type { PowerEdition } from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { applyDomPreferenceFilters } from "../../sites/spheres/src/spheres/lib/preferencesDomClient";
+import type { PowerEdition } from "../../sites/spheres/src/spheres/types";
+import { readLayeredCss } from "./readLayeredCss";
 
 function loadBook(slug: string) {
-  const file = path.resolve(process.cwd(), "src/content", slug, "_book.yaml");
+  const file = path.resolve(
+    process.cwd(),
+    "sites/spheres/src/content",
+    slug,
+    "_book.yaml",
+  );
   const raw = parseYaml(readFileSync(file, "utf8")) as Record<string, string>;
   return {
     slug,
@@ -235,6 +241,14 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(
       resolveEffectivePowerEdition(usop, undefined, "champions"),
     ).toBeUndefined();
+    expect(
+      resolveEffectivePowerEdition(usop, undefined, undefined),
+    ).toBeUndefined();
+    expect(
+      resolveEffectivePowerEdition(usop, undefined, undefined, {
+        allowSystemless: true,
+      }),
+    ).toBe("ultimate");
 
     // Same-edition intrinsic child omits edition:* but preserves pub:* (and april-fools)
     const ultOnUlt = classifyChildCardProvenance(
@@ -451,6 +465,7 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
         powerEdition: "original",
         contentScale: 115,
         sphereCardView: "full",
+        showRecentHistory: true,
         showUnverifiedImports: false,
       },
       localStorage,
@@ -507,6 +522,7 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     localStorage.setItem(PREF_KEYS.powerEdition, "original");
     localStorage.setItem(PREF_KEYS.contentScale, "120");
     localStorage.setItem(PREF_KEYS.sphereCardView, "compact");
+    localStorage.setItem(PREF_KEYS.showRecentHistory, "false");
     localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
 
     const reset = resetAllPreferences(localStorage);
@@ -560,6 +576,25 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     savePreferences(buildDefaultPreferences(), localStorage);
     expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBeNull();
     expect(readPreferences(localStorage).sphereCardView).toBe("full");
+  });
+
+  it("defaults showRecentHistory to true without exclusions and persists only when disabled", () => {
+    expect(buildDefaultPreferences().showRecentHistory).toBe(true);
+    expect(readPreferences(localStorage).showRecentHistory).toBe(true);
+
+    const hiddenPrefs = {
+      ...buildDefaultPreferences(),
+      showRecentHistory: false,
+    };
+    expect(hasActivePreferenceExclusions(hiddenPrefs)).toBe(false);
+
+    savePreferences(hiddenPrefs, localStorage);
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBe("false");
+    expect(readPreferences(localStorage).showRecentHistory).toBe(false);
+
+    savePreferences(buildDefaultPreferences(), localStorage);
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
+    expect(readPreferences(localStorage).showRecentHistory).toBe(true);
   });
 
   it("migrates legacy per-system and edition keys once and removes them from storage", () => {
@@ -748,13 +783,16 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
 
   it("documents all active pref:* keys in privacy.md and removes retired keys", () => {
     const prefsPage = readFileSync(
-      path.resolve(process.cwd(), "src/pages/preferences/index.astro"),
+      path.resolve(
+        process.cwd(),
+        "sites/spheres/src/pages/preferences/index.astro",
+      ),
       "utf8",
     );
     const privacy = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/content/__built-in__/articles/privacy.md",
+        "sites/spheres/src/content/__built-in__/articles/privacy.md",
       ),
       "utf8",
     );
@@ -764,7 +802,9 @@ describe("content preferences publisher filtering & scale (#90, #109)", () => {
     expect(privacy).toContain("pref:show-april-fools");
     expect(privacy).toContain("pref:power-edition");
     expect(privacy).toContain("pref:content-scale");
+    expect(privacy).toContain("sw_ui");
     expect(privacy).toContain("pref:sphere-card-view");
+    expect(privacy).toContain("pref:show-recent-history");
     expect(privacy).toContain("pref:show-unverified-imports");
     expect(privacy).not.toContain("pref:*-third-party");
     expect(privacy).not.toContain("pref:*-polished");
@@ -922,7 +962,7 @@ describe("Polished default Power edition", () => {
     const privacy = readFileSync(
       path.resolve(
         process.cwd(),
-        "src/content/__built-in__/articles/privacy.md",
+        "sites/spheres/src/content/__built-in__/articles/privacy.md",
       ),
       "utf8",
     );
@@ -930,13 +970,13 @@ describe("Polished default Power edition", () => {
     expect(privacy).toContain("default Polished mode");
   });
 
-  it('ensures global.css hides [data-pref-hidden="true"] and .sphere-badge[hidden] cards', () => {
-    const globalCss = readFileSync(
-      path.resolve(process.cwd(), "src/styles/global.css"),
-      "utf8",
+  it('ensures layered styles hide [data-pref-hidden="true"] and .sphere-badge[hidden] cards', () => {
+    const globalCss = readLayeredCss();
+    expect(globalCss).toMatch(
+      /\[data-pref-hidden="true"\][^{]*\{\s*(?:\/\*[\s\S]*?\*\/\s*)?display:\s*none(?:\s*!important)?;/,
     );
     expect(globalCss).toMatch(
-      /\[data-pref-hidden="true"\][^{]*\.sphere-badge\[hidden\][^{]*\{\s*(?:\/\*[\s\S]*?\*\/\s*)?display:\s*none(?:\s*!important)?;/,
+      /\.sphere-badge\[hidden\][^{]*\{\s*(?:\/\*[\s\S]*?\*\/\s*)?display:\s*none(?:\s*!important)?;/,
     );
   });
 
@@ -1016,6 +1056,33 @@ describe("Polished default Power edition", () => {
           isEntryVisibleForPreferences(sample.system, sample.provenance, prefs),
         );
       }
+    }
+  });
+
+  it("memoizes repeated default readPreferences() calls within a filter pass and invalidates on savePreferences", () => {
+    localStorage.clear();
+    localStorage.setItem(PREF_KEYS.powerEdition, "ultimate");
+    const getSpy = vi.spyOn(Storage.prototype, "getItem");
+
+    try {
+      for (let i = 0; i < 100; i++) {
+        expect(
+          readPreferences(undefined, { includeUiCookie: false }).powerEdition,
+        ).toBe("ultimate");
+      }
+      const readsBeforeSave = getSpy.mock.calls.length;
+      expect(readsBeforeSave).toBeLessThan(25);
+
+      savePreferences({
+        ...buildDefaultPreferences(),
+        powerEdition: "original",
+      });
+      expect(
+        readPreferences(undefined, { includeUiCookie: false }).powerEdition,
+      ).toBe("original");
+    } finally {
+      getSpy.mockRestore();
+      localStorage.clear();
     }
   });
 });

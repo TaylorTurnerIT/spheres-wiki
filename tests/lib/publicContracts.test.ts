@@ -1,7 +1,6 @@
+import { coverImages } from "virtual:wiki-config/covers";
 import { wikiSiteConfig } from "virtual:wiki-config/site";
 import { wikiThemeConfig } from "virtual:wiki-config/theme";
-import { describe, expect, it } from "vitest";
-import { z } from "zod";
 import {
   composeEntrySchema,
   createCoreBaseFields,
@@ -9,17 +8,19 @@ import {
   lookupExternalWikiLink,
   mergeNormalizedEntry,
   runPathInference,
-} from "@/core/contracts/entryPlugin";
-import { DEFAULT_ENTRY_POLICY } from "@/core/contracts/entryPolicy";
+} from "@spheres-wiki/core/contracts/entryPlugin";
+import { DEFAULT_ENTRY_POLICY } from "@spheres-wiki/core/contracts/entryPolicy";
 import {
   buildSearchClientConfig,
   resolveSystemGroupLabel,
-} from "@/core/contracts/searchRegistry";
+} from "@spheres-wiki/core/contracts/searchRegistry";
 import {
   type ClassProgressionProvider,
   DEFAULT_PF1E_PROGRESSION_PROVIDER,
   mergeRegistryItems,
-} from "@/pf1e/contracts/classProgression";
+} from "@spheres-wiki/pf1e/contracts/classProgression";
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import {
   SPHERES_BONUS_TALENTS_TOOLTIP_ID,
   SPHERES_CAM_TOOLTIP_ID,
@@ -51,6 +52,8 @@ describe("virtual:wiki-config/* contracts", () => {
     // Theme config stays client-safe without full site navigation or descriptions.
     expect("headerNav" in wikiThemeConfig).toBe(false);
     expect("systems" in wikiThemeConfig).toBe(false);
+
+    expect(typeof coverImages["spheres-of-power.webp"]).toBe("function");
   });
 });
 

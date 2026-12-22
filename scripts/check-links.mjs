@@ -1,14 +1,21 @@
 #!/usr/bin/env node
 // Post-build route and anchor audit. Every internal anchor must use the
 // configured base path and resolve to generated output.
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { runLinkCheck } from "./lib/link-checker.mjs";
+import {
+  loadVerifyConfig,
+  resolveConfigSection,
+} from "./lib/verify-config.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const distDir = path.resolve(__dirname, "../dist");
-const basePath = process.env.WIKI_BASE_PATH ?? "/";
-const origin = process.env.WIKI_ORIGIN ?? "https://spheres.wiki";
+const config = await loadVerifyConfig();
+const links = await resolveConfigSection(config.links, config);
+const distDir = config.distDir;
+const basePath = process.env.WIKI_BASE_PATH ?? links?.basePath ?? "/";
+const origin =
+  process.env.WIKI_ORIGIN ??
+  links?.origin ??
+  config.origin ??
+  "https://spheres.wiki";
 
 let result;
 try {

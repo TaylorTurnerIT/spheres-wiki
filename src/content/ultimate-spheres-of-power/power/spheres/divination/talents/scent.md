@@ -1,8 +1,0 @@
----
-id: "scent"
-name: "Scent"
-tier: basic
-tags: ["sense"]
----
-
-You may spend a spell point to gain scent. You may spend an additional spell point to upgrade this ability to keen scent (which functions both inside and outside of water).

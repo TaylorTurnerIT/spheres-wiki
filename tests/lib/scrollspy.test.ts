@@ -2,27 +2,34 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { createTocEngine } from "@spheres-wiki/core/lib/tocEngine";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createTocEngine } from "../../src/core/lib/tocEngine";
 
 describe("TOC Scrollspy & Collapsible Section Verification", () => {
   const rootDir = path.resolve(__dirname, "../../");
   const tocPath = path.join(
     rootDir,
-    "src/core/components/TableOfContents.astro",
+    "packages/core/src/components/TableOfContents.astro",
   );
-  const classClientPath = path.join(rootDir, "src/lib/classPageClient.ts");
+  const classClientPath = path.join(
+    rootDir,
+    "packages/pf1e/src/lib/classPageClient.ts",
+  );
+  const sphereShellPath = path.join(
+    rootDir,
+    "packages/spheres/src/components/SpherePageShell.astro",
+  );
   const spherePath = path.join(
     rootDir,
-    "src/pages/[system]/[sphere]/index.astro",
+    "sites/spheres/src/pages/[system]/[sphere]/index.astro",
   );
   const sphereClientPath = path.join(
     rootDir,
-    "src/core/lib/catalogHubClient.ts",
+    "packages/core/src/lib/catalogHubClient.ts",
   );
   const collapseClientPath = path.join(
     rootDir,
-    "src/core/lib/collapseClient.ts",
+    "packages/core/src/lib/collapseClient.ts",
   );
 
   afterEach(() => {
@@ -30,16 +37,14 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
     vi.unstubAllGlobals();
   });
 
-  it("verifies TableOfContents.astro queries both data-feature-id and data-cat-id", () => {
+  it("verifies TableOfContents.astro caches both data-feature-id and data-cat-id buttons", () => {
     const content = fs.readFileSync(tocPath, "utf8");
-    expect(content).toContain(
-      `[data-feature-id="\${cat.dataset.tocSection}"], [data-cat-id="\${cat.dataset.tocSection}"]`,
-    );
+    expect(content).toContain("[data-feature-id], [data-cat-id]");
   });
 
   it("verifies that trait catalog toggles pass the feature id through collapseClient", () => {
     const content = fs.readFileSync(classClientPath, "utf8");
-    expect(content).toContain("@/core/lib/collapseClient");
+    expect(content).toContain("@spheres-wiki/core/lib/collapseClient");
     expect(content).toContain(
       "bindCollapseToggle(btn, target, btn.dataset.featureId, signal)",
     );
@@ -47,9 +52,11 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
 
   it("verifies that [system]/[sphere]/index.astro wires section toggles through collapseClient", () => {
     const pageContent = fs.readFileSync(spherePath, "utf8");
+    const shellContent = fs.readFileSync(sphereShellPath, "utf8");
     const clientContent = fs.readFileSync(sphereClientPath, "utf8");
-    expect(pageContent).toContain("@/core/lib/catalogHubClient");
-    expect(clientContent).toContain("@/core/lib/collapseClient");
+    expect(pageContent).toContain("SpherePageShell");
+    expect(shellContent).toContain("@spheres-wiki/core/lib/catalogHubClient");
+    expect(clientContent).toContain("./collapseClient");
     expect(clientContent).toContain(
       "bindCollapseToggle(btn, entries, btn.dataset.catId, signal)",
     );
@@ -147,6 +154,112 @@ describe("TOC Scrollspy & Collapsible Section Verification", () => {
         ?.classList.contains("is-current"),
     ).toBe(true);
 
+    engine?.stop();
+  });
+
+  it("short-circuits unchanged scroll ticks and forces applyActive on explicit recalc()", () => {
+    let ioCallback: (() => void) | null = null;
+    class FakeIntersectionObserver {
+      disconnect = vi.fn();
+      observe = vi.fn();
+      constructor(cb: () => void) {
+        ioCallback = cb;
+      }
+    }
+    vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+      cb(0);
+      return 1;
+    });
+
+    document.body.innerHTML = `
+      <nav class="toc">
+        <ul>
+          <li data-toc-section="sec-a">
+            <a href="#sec-a">Section A</a>
+            <a href="#item-a" data-toc-item="item-a">Item A</a>
+          </li>
+          <li data-toc-section="sec-b">
+            <a href="#sec-b">Section B</a>
+            <a href="#item-b" data-toc-item="item-b">Item B</a>
+          </li>
+        </ul>
+      </nav>
+      <h2 id="sec-a">A</h2>
+      <div id="item-a">Item A</div>
+      <h2 id="sec-b">B</h2>
+      <div id="item-b">Item B</div>
+    `;
+
+    for (const [id, top] of [
+      ["sec-a", 10],
+      ["item-a", 20],
+      ["sec-b", 900],
+      ["item-b", 920],
+    ] as const) {
+      const el = document.getElementById(id);
+      if (!el) throw new Error(`Missing #${id}`);
+      el.getBoundingClientRect = () =>
+        ({
+          top,
+          bottom: top + 40,
+          left: 0,
+          right: 200,
+          width: 200,
+          height: 40,
+          x: 0,
+          y: top,
+          toJSON: () => ({}),
+        }) as DOMRect;
+    }
+
+    const nav = document.querySelector<HTMLElement>(".toc");
+    if (!nav) throw new Error("Missing .toc");
+    const applyActive = vi.fn();
+    const onChange = vi.fn();
+    const engine = createTocEngine({ nav, applyActive, onChange });
+    expect(engine).not.toBeNull();
+    expect(applyActive).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledTimes(1);
+
+    // Unchanged observer tick does nothing.
+    ioCallback?.();
+    expect(applyActive).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledTimes(1);
+
+    // Sub-link-only change skips applyActive and updates only old/new sub-links.
+    const itemB = document.getElementById("item-b");
+    if (itemB) {
+      itemB.getBoundingClientRect = () =>
+        ({
+          top: 50,
+          bottom: 90,
+          left: 0,
+          right: 200,
+          width: 200,
+          height: 40,
+          x: 0,
+          y: 50,
+          toJSON: () => ({}),
+        }) as DOMRect;
+    }
+    ioCallback?.();
+    expect(applyActive).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledTimes(2);
+    expect(
+      nav
+        .querySelector('[data-toc-item="item-a"]')
+        ?.classList.contains("is-current"),
+    ).toBe(false);
+    expect(
+      nav
+        .querySelector('[data-toc-item="item-b"]')
+        ?.classList.contains("is-current"),
+    ).toBe(true);
+
+    // Explicit recalc() forces applyActive (e.g., collapse height update).
+    engine?.recalc();
+    expect(applyActive).toHaveBeenCalledTimes(2);
     engine?.stop();
   });
 });

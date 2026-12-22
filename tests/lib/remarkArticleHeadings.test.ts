@@ -1,4 +1,6 @@
 import { rehypeHeadingIds } from "@astrojs/markdown-remark";
+import rehypeTableScroll from "@spheres-wiki/core/lib/rehypeTableScroll";
+import remarkArticleHeadings from "@spheres-wiki/core/lib/remarkArticleHeadings";
 import rehypeRaw from "rehype-raw";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
@@ -6,8 +8,6 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { describe, expect, it } from "vitest";
-import rehypeTableScroll from "../../src/lib/rehypeTableScroll";
-import remarkArticleHeadings from "../../src/lib/remarkArticleHeadings";
 
 async function renderArticleMarkdown(
   markdown: string,

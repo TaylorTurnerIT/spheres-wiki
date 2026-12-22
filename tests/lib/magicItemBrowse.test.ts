@@ -1,7 +1,12 @@
+import {
+  BROWSE_SSR_CAP,
+  browseSearchText,
+} from "@spheres-wiki/core/lib/browseRow";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BROWSE_SSR_CAP, browseSearchText } from "../../src/lib/browseRow";
-import { contentEntryKey } from "../../src/lib/entryIdentity";
-import { browseSearchText as featReExport } from "../../src/lib/featBrowse";
+import { GET } from "../../sites/spheres/src/pages/magic-items/data.json";
+import * as entryStore from "../../sites/spheres/src/spheres/entryStore";
+import { contentEntryKey } from "../../sites/spheres/src/spheres/lib/entryIdentity";
+import { browseSearchText as featReExport } from "../../sites/spheres/src/spheres/lib/featBrowse";
 import {
   buildMagicItemBrowseRows,
   buildMagicItemSearchText,
@@ -9,10 +14,11 @@ import {
   magicItemCategoryOptions,
   magicItemSystemOptions,
   magicItemTagOptions,
-} from "../../src/lib/magicItemBrowse";
-import * as resolution from "../../src/lib/resolveEntries";
-import type { MagicItemEntry, TagEntry } from "../../src/lib/types";
-import { GET } from "../../src/pages/magic-items/data.json";
+} from "../../sites/spheres/src/spheres/lib/magicItemBrowse";
+import type {
+  MagicItemEntry,
+  TagEntry,
+} from "../../sites/spheres/src/spheres/types";
 
 function item(
   partial: Partial<MagicItemEntry> & Pick<MagicItemEntry, "id" | "name">,
@@ -38,11 +44,8 @@ function tag(id: string, label: string, priority: number): TagEntry {
   };
 }
 
-function mapsFor(entries: MagicItemEntry[]) {
-  const maps = resolution.buildResolvedMaps([
-    { slug: "core", publishedDate: "2020-01-01", entries },
-  ]);
-  for (const entry of [
+function storeFor(entries: MagicItemEntry[]) {
+  const tags = [
     tag("magic-item", "Magic Item", -10),
     tag("charm-item", "Charm", -5),
     tag("marvelous-item", "Marvelous Item", -5),
@@ -51,10 +54,20 @@ function mapsFor(entries: MagicItemEntry[]) {
     tag("wand", "Wand", -5),
     tag("scaling", "Scaling", 0),
     tag("wiki-item", "Wiki Item", 5),
-  ]) {
-    maps.tagMap.set(entry.id, entry);
-  }
-  return maps;
+  ];
+  return entryStore.buildSpheresEntryStore(
+    [{ slug: "core", publishedDate: "2020-01-01", entries }],
+    { tagMap: new Map(tags.map((entry) => [entry.id, entry])) },
+  );
+}
+
+function mapsFor(entries: MagicItemEntry[]) {
+  const store = storeFor(entries);
+  return {
+    magicItemMap: store.of<MagicItemEntry>("magic-item"),
+    tagMap: store.tags,
+    bookMetaMap: store.books,
+  };
 }
 
 describe("formatPriceAndCl", () => {
@@ -192,7 +205,7 @@ describe("magic-items/data.json GET endpoint", () => {
     const head = Array.from({ length: BROWSE_SSR_CAP }, (_, i) =>
       item({ id: `head-${i}`, name: `A ${String(i).padStart(3, "0")}` }),
     );
-    const maps = mapsFor([
+    const store = storeFor([
       ...head,
       item({
         id: "y-bonus",
@@ -211,7 +224,7 @@ describe("magic-items/data.json GET endpoint", () => {
       }),
       item({ id: "z-artifact", name: "Z Artifact", price: "Artifact" }),
     ]);
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
 
     const data = await (await GET()).json();
 
@@ -233,18 +246,21 @@ describe("magic-items/data.json GET endpoint", () => {
       },
       ct: { price: "bonus-weapon" },
     });
+    expect(data.v).toBe(2);
     expect(data.tail[1]).toMatchObject({
       n: "Y Priced",
       sys: "power",
-      k: "power",
       cat: "wand",
-      cl: "Wands",
       c: {
         category: "Wand",
         price: "750 gp",
       },
       pv: 750,
     });
+    expect(data.tail[1]).not.toHaveProperty("k");
+    expect(data.tail[1]).not.toHaveProperty("sl");
+    expect(data.tail[1]).not.toHaveProperty("cl");
+    expect(data.tail[1]).not.toHaveProperty("q");
     expect(data.tail[1]).not.toHaveProperty("mb");
     expect(data.tail[1]).not.toHaveProperty("ct");
     expect(data.tail[2].c).toMatchObject({ price: "Artifact" });

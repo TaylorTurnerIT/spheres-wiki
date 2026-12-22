@@ -1,0 +1,62 @@
+---
+import { resolveEntryStore } from "@/akashic/entryStore";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const store = await resolveEntryStore();
+const books = [...store.books.values()].filter((book) => !book.staged);
+---
+
+<AkashicWikiPage
+  title="Legal & OGL — Akashic Mysteries Wiki"
+  description="Open Game License v1.0a notice and Section 15 copyright attribution for Akashic Mysteries Wiki."
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Legal & OGL" },
+  ]} />
+
+  <h1 class="page-title">Legal &amp; Open Game License</h1>
+  <hr class="page-title-rule" />
+  <div class="content-body">
+    <p>
+      Akashic Mysteries Wiki is an independent fan-maintained Pathfinder 1e reference site and is
+      not affiliated with Dreamscarred Press, Studio M—, Lost Spheres Publishing, Drop Dead Studios,
+      or Paizo Inc.
+    </p>
+    <h2>Section 15 — Copyright Notices</h2>
+    <ul>
+      <li>Open Game License v 1.0a Copyright 2000, Wizards of the Coast, Inc.</li>
+      <li>System Reference Document. Copyright 2000, Wizards of the Coast, Inc.</li>
+      <li>Pathfinder Roleplaying Game Reference Document. Copyright 2011, Paizo Publishing, LLC.</li>
+      {books.map((book) => (
+        <li>{book.oglNotice ?? `${book.title}. Copyright ${book.publisher}.`}</li>
+      ))}
+    </ul>
+    <h2>Icon Attribution</h2>
+    <p>
+      Site emblems, UI controls, and the interactive chakra body diagram use vector icons from
+      <a href="https://game-icons.net" rel="noopener">Game-icons.net</a>, licensed under
+      <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>:
+    </p>
+    <ul>
+      <li>
+        <a href="https://game-icons.net/1x1/delapouite/vitruvian-man.html" rel="noopener">Vitruvian Man</a>
+        and
+        <a href="https://game-icons.net/1x1/delapouite/hamburger-menu.html" rel="noopener">Hamburger Menu</a>
+        by <a href="https://delapouite.com" rel="noopener">Delapouite</a> (CC BY 3.0).
+      </li>
+      <li>
+        <a href="https://game-icons.net/1x1/caro-asercion/astrolabe.html" rel="noopener">Astrolabe</a>
+        by Caro Asercion (CC BY 3.0).
+      </li>
+      <li>
+        <a href="https://game-icons.net/1x1/lorc/lotus.html" rel="noopener">Lotus</a>
+        and
+        <a href="https://game-icons.net/1x1/lorc/magnifying-glass.html" rel="noopener">Magnifying Glass</a>
+        by <a href="https://lorcblog.blogspot.com" rel="noopener">Lorc</a> (CC BY 3.0).
+      </li>
+    </ul>
+  </div>
+</AkashicWikiPage>

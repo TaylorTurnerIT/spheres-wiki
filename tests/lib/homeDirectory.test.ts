@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
   buildHomeTopics,
-  formatChangelogDate,
   HOME_ALL_PAGES_HREF,
   HOME_INDEX_BOX,
   HOME_WIKI_BOX,
-} from "../../src/lib/homeDirectory";
-import { TOPIC_META } from "../../src/lib/pagesIndex";
-import type { ArticleEntry, BookMeta, ClassEntry } from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/lib/homeDirectory";
+import { TOPIC_META } from "../../sites/spheres/src/spheres/lib/pagesIndex";
+import type {
+  ArticleEntry,
+  BookMeta,
+  ClassEntry,
+} from "../../sites/spheres/src/spheres/types";
 
 function article(id: string, system: string): ArticleEntry {
   return {
@@ -87,13 +90,6 @@ describe("buildHomeTopics", () => {
 
   it("returns no topics when there are no live articles", () => {
     expect(buildHomeTopics(maps([]))).toEqual([]);
-  });
-});
-
-describe("formatChangelogDate", () => {
-  it("formats changelog dates in UTC without day shift", () => {
-    expect(formatChangelogDate("2026-12-06")).toBe("6 December 2026");
-    expect(formatChangelogDate("2026-01-01")).toBe("1 January 2026");
   });
 });
 

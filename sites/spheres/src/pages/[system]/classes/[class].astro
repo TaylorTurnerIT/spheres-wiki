@@ -1,0 +1,112 @@
+---
+import { render } from "astro:content";
+import { url } from "@spheres-wiki/core/lib/url";
+import ClassDetailContent from "@spheres-wiki/pf1e/components/ClassDetailContent.astro";
+import { archetypeFeaturesEndpointPath } from "@spheres-wiki/pf1e/lib/archetypeSwapFeatures";
+import {
+  type Pf1eClassPageProps,
+  preparePf1eClassRenderData,
+} from "@spheres-wiki/pf1e/lib/classPageRoutes";
+import { spheresClassProgressionProvider } from "@/spheres/classProgressionProvider";
+import EditionSwitcher from "@/spheres/components/EditionSwitcher.astro";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import { getArticleHref } from "@/spheres/lib/articleRoutes";
+import { buildSpheresClassStaticPaths } from "@/spheres/lib/classStaticPaths";
+import {
+  type EditionInfo,
+  isNoindexPowerEdition,
+} from "@/spheres/lib/editionCounterparts";
+import {
+  renderEmbeddedMarkdownBody,
+  renderMarkdownFragment,
+} from "@/spheres/lib/renderBody";
+import type {
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  BookMeta,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  TagEntry,
+} from "@/spheres/types";
+
+type Props = Pf1eClassPageProps<
+  EditionInfo,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  BookMeta,
+  TagEntry
+>;
+
+export async function getStaticPaths() {
+  return buildSpheresClassStaticPaths();
+}
+
+const { system } = Astro.params;
+const props = Astro.props;
+const {
+  cls,
+  sourceBook,
+  bookMetaMap,
+  tagMap,
+  archetypeFeatures,
+  edition,
+  superseded,
+  favoredClassBonuses,
+} = props;
+
+const archetypeFeaturesSrc =
+  archetypeFeatures.length > 0
+    ? url(archetypeFeaturesEndpointPath(system!, cls.id))
+    : undefined;
+
+const renderData = await preparePf1eClassRenderData(
+  { ...props, system: system! },
+  {
+    renderEntryContent: async (collEntry) =>
+      collEntry
+        ? (await render(collEntry as Parameters<typeof render>[0])).Content
+        : null,
+    renderEmbeddedBody: (collEntry, options) =>
+      renderEmbeddedMarkdownBody(collEntry, render, options),
+    progressionProvider: spheresClassProgressionProvider,
+    entryPolicy: spheresEntryPolicy,
+    articleHrefOf: (article) =>
+      getArticleHref({ id: article.id, system: article.system }),
+    urlFn: url,
+    skipArchetypeFeatureRender: Boolean(archetypeFeaturesSrc),
+  },
+);
+const isOriginalEdition = isNoindexPowerEdition(
+  sourceBook,
+  edition?.currentEdition ?? cls.edition,
+  system,
+);
+---
+
+<WikiPage
+  title={renderData.pageTitle}
+  description={renderData.pageDescription}
+  noindex={isOriginalEdition}
+  activeNamespace={system}
+>
+  <ClassDetailContent
+    system={system!}
+    cls={cls}
+    renderData={renderData}
+    sourceBook={sourceBook}
+    bookMetaMap={bookMetaMap}
+    tagMap={tagMap}
+    archetypeFeaturesSrc={archetypeFeaturesSrc}
+    supersededTraitIds={superseded.traits}
+    favoredClassBonuses={favoredClassBonuses}
+    renderMarkdown={renderMarkdownFragment}
+    entryPolicy={spheresEntryPolicy}
+  >
+    {edition && <EditionSwitcher slot="header-extra" edition={edition} label="Class edition" />}
+  </ClassDetailContent>
+</WikiPage>

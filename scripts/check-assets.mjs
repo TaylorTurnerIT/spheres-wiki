@@ -2,11 +2,17 @@
 /** Fail early when Git LFS pointer stubs reach Astro's asset pipeline. */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { findLfsPointerAssets } from "../src/core/lib/assetIntegrity.ts";
+import { findLfsPointerAssets } from "@spheres-wiki/core/lib/assetIntegrity.ts";
+import { loadVerifyConfig } from "./lib/verify-config.mjs";
 
-const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const assetsDir = path.resolve(scriptDir, "../src/assets");
+const config = await loadVerifyConfig();
+const assetsDirs =
+  Array.isArray(config.assetsDirs) && config.assetsDirs.length > 0
+    ? config.assetsDirs
+    : [
+        config.assetsDir ??
+          path.resolve(config.rootDir, "sites/spheres/src/assets"),
+      ];
 
 function findAssetFiles(dir) {
   const files = [];
@@ -20,7 +26,7 @@ function findAssetFiles(dir) {
 
 const MAX_LFS_POINTER_BYTES = 512;
 
-const files = findAssetFiles(assetsDir);
+const files = assetsDirs.flatMap((dir) => findAssetFiles(dir));
 const candidateAssets = files
   .filter((filePath) => fs.statSync(filePath).size <= MAX_LFS_POINTER_BYTES)
   .map((filePath) => ({

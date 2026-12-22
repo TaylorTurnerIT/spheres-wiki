@@ -1,2 +1,2 @@
-src/assets/covers/* filter=lfs diff=lfs merge=lfs -text
-src/assets/class-images/*.png filter=lfs diff=lfs merge=lfs -text
+sites/*/src/assets/covers/* filter=lfs diff=lfs merge=lfs -text
+sites/*/src/assets/class-images/*.png filter=lfs diff=lfs merge=lfs -text

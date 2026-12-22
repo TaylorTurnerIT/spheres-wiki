@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
-import { THEME_BY_ID, THEME_TOKEN_KEYS, THEMES } from "@/config/themes";
 import {
   apcaContrast,
   apcaLuminance,
@@ -20,33 +17,50 @@ import {
   simulateCvd,
   srgbToLinear,
   wcagContrast,
-} from "@/core/lib/colorMath";
+} from "@spheres-wiki/core/lib/colorMath";
+import {
+  deriveTagTiers,
+  passesWcagGate,
+  worstPillContrast,
+} from "@spheres-wiki/core/theme/colorPareto";
+import {
+  auditThemePalette,
+  formatThemeCss,
+  synthesizeNeutrals,
+  synthesizeTheme,
+} from "@spheres-wiki/core/theme/themeSynth";
+import { describe, expect, it } from "vitest";
+import {
+  THEME_BY_ID,
+  THEME_RECIPES,
+  THEME_TOKEN_KEYS,
+  THEMES,
+} from "@/config/themes";
+import { wikiThemeConfig } from "@/config/wiki.theme.config";
 import {
   buildEvaluationContext,
   computeParetoFrontier,
   defaultObjectives,
-  deriveTagTiers,
   evaluateCandidate,
   findDominators,
   parseThemePalettes,
-  passesWcagGate,
   rankFrontierKnees,
   sweepAccentPareto,
-  worstPillContrast,
-} from "@/lib/colorPareto";
-import {
-  auditThemePalette,
-  BUILT_IN_THEME_RECIPES,
-  formatThemeCss,
-  renderThemePreviewHtml,
-  synthesizeNeutrals,
-  synthesizeTheme,
-} from "@/lib/themeSynth";
+} from "../../scripts/lib/color-pareto-cli.mjs";
+import { renderThemePreviewHtml } from "../../scripts/lib/theme-preview-html.mjs";
+import { readLayeredCss } from "./readLayeredCss";
 
-const GLOBAL_CSS = readFileSync(
-  new URL("../../src/styles/global.css", import.meta.url),
-  "utf8",
-);
+const GENERATED_THEME_CSS = [
+  ...THEMES.map((theme) => {
+    const body = Object.entries(theme.tokens)
+      .map(([k, v]) => `  ${k}: ${v};`)
+      .join("\n");
+    const prefix = theme.isDefault ? `:root {\n${body}\n}\n` : "";
+    return `${prefix}:root[data-theme="${theme.id}"] {\n  color-scheme: ${theme.polarity};\n${body}\n}`;
+  }),
+  readLayeredCss(),
+].join("\n");
+const GLOBAL_CSS = GENERATED_THEME_CSS;
 
 describe("colorMath.ts", () => {
   it("parses 3- and 6-digit hex colors and formats normalized #rrggbb", () => {
@@ -121,7 +135,7 @@ describe("colorMath.ts", () => {
 });
 
 describe("colorPareto.ts", () => {
-  it("parses every theme and four tag-tier mixes from src/styles/global.css", () => {
+  it("parses every theme and four tag-tier mixes from layered site CSS", () => {
     const { themes, themePolarity, isDark, tierMixes } =
       parseThemePalettes(GLOBAL_CSS);
     expect(Object.keys(themes)).toEqual(THEMES.map((t) => t.id));
@@ -290,6 +304,7 @@ describe("themeSynth.ts", () => {
       const text = parseHex(neutrals["--clr-text"]);
       const muted = parseHex(neutrals["--clr-muted"]);
       const border = parseHex(neutrals["--clr-border"]);
+      const controlBorder = parseHex(neutrals["--clr-control-border"]);
 
       expect(
         Math.abs(rgbToOklch(surface).L - rgbToOklch(bg).L),
@@ -307,11 +322,21 @@ describe("themeSynth.ts", () => {
         Math.min(wcagContrast(muted, bg), wcagContrast(muted, surface)),
       ).toBeGreaterThanOrEqual(5);
       expect(wcagContrast(border, surface)).toBeGreaterThanOrEqual(1.4);
+      expect(
+        Math.min(
+          wcagContrast(controlBorder, bg),
+          wcagContrast(controlBorder, surface),
+        ),
+      ).toBeGreaterThanOrEqual(3.0);
     }
   });
 
   it("synthesizes every built-in starter theme recipe passing 100% WCAG, separation, and registry parity", () => {
-    expect(BUILT_IN_THEME_RECIPES.map((r) => r.id)).toEqual([
+    const accentConfig = {
+      systemAccents: wikiThemeConfig.systemAccents,
+      ctaToken: wikiThemeConfig.ctaToken,
+    };
+    expect(THEME_RECIPES.map((r) => r.id)).toEqual([
       "light-vellum",
       "light-sage",
       "light-slate",
@@ -328,8 +353,8 @@ describe("themeSynth.ts", () => {
       "dark-aon",
       "dark-orc",
     ]);
-    const themes = BUILT_IN_THEME_RECIPES.map((recipe) =>
-      synthesizeTheme(recipe, tierMixes),
+    const themes = THEME_RECIPES.map((recipe) =>
+      synthesizeTheme(recipe, tierMixes, accentConfig),
     );
 
     for (const theme of themes) {
@@ -353,10 +378,11 @@ describe("themeSynth.ts", () => {
         theme.polarity === "dark",
         tierMixes,
         theme.minContrast,
+        accentConfig,
       );
       expect(reAudit.wcagSummary.allPass).toBe(true);
 
-      const css = formatThemeCss(theme);
+      const css = formatThemeCss(theme, accentConfig);
       expect(css).toContain(`:root[data-theme="${theme.id}"]`);
       expect(css).toContain(`color-scheme: ${theme.polarity};`);
       expect(css).toContain(`--clr-brand: ${tokens["--clr-brand"]};`);
@@ -385,7 +411,7 @@ describe("themeSynth.ts", () => {
     expect(orc?.audit.wcagSummary.allPass).toBe(true);
     expect(orc?.audit.pairwiseDe.matrix.brand.champ).toBeGreaterThanOrEqual(16);
 
-    const html = renderThemePreviewHtml(themes);
+    const html = renderThemePreviewHtml(themes, accentConfig);
     expect(html).toContain("<!doctype html>");
     expect(html).toContain("Ivory Vellum");
     expect(html).toContain("High-Contrast Ink");
@@ -396,5 +422,17 @@ describe("themeSynth.ts", () => {
     expect(html).toContain('.theme-card[data-polarity="dark"] .pill-base');
     expect(html).not.toContain("--tier-base:");
     expect(html).not.toMatch(/https?:\/\//i);
+  });
+
+  it("clamps unbounded chroma, lightness, and contrast inputs without hanging", () => {
+    const neutrals = synthesizeNeutrals({
+      polarity: "dark",
+      surfaceHue: 1e9,
+      surfaceChroma: 1e9,
+      bgLightness: 1e9,
+      minContrast: 999,
+    });
+    expect(neutrals["--clr-bg"]).toMatch(/^#[0-9a-f]{6}$/);
+    expect(neutrals["--clr-text"]).toMatch(/^#[0-9a-f]{6}$/);
   });
 });

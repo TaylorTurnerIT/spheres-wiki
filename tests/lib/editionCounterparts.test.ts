@@ -1,19 +1,22 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { buildSystemIdIndex } from "@spheres-wiki/core/lib/systems";
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
-import { SYSTEMS } from "../../src/config/site";
+import { SYSTEMS } from "../../sites/spheres/src/config/site";
+import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
 import {
   buildArticleEditionCounterparts,
   resolveArticleEditionProps,
-} from "../../src/lib/articleRoutes";
+} from "../../sites/spheres/src/spheres/lib/articleRoutes";
 import {
   buildDefaultPreferences,
   classifyEntryProvenance,
   isEntryVisibleForPreferences,
-} from "../../src/lib/contentPreferences";
+} from "../../sites/spheres/src/spheres/lib/contentPreferences";
 import {
   ARCHETYPE_PAIRING,
+  arePowerEditionsCompatible,
   buildEditionInfo,
   buildSupersededByPolishedKeys,
   buildTalentEditionIndex,
@@ -25,7 +28,10 @@ import {
   featPairing,
   getEditionInfo,
   indexPowerEditions,
+  isNoindexPowerEdition,
+  isPowerEdition,
   makeEditionInfo,
+  POWER_EDITIONS,
   powerEntryEdition,
   preferredEditionEntry,
   SPHERE_PAIRING,
@@ -35,11 +41,10 @@ import {
   TALENT_SCOPE,
   talentEditionInfo,
   talentRouteSpheres,
-} from "../../src/lib/editionCounterparts";
-import { canonicalClassId } from "../../src/lib/entryIdentity";
-import { normalizeEntryData } from "../../src/lib/entryNormalization";
-import { buildResolvedMaps } from "../../src/lib/resolveEntries";
-import { buildSystemIdIndex, editionLinks } from "../../src/lib/systems";
+} from "../../sites/spheres/src/spheres/lib/editionCounterparts";
+import { canonicalClassId } from "../../sites/spheres/src/spheres/lib/entryIdentity";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
+import { editionLinks } from "../../sites/spheres/src/spheres/lib/systems";
 import type {
   ArchetypeEntry,
   ArticleEntry,
@@ -51,7 +56,7 @@ import type {
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function book(slug: string, edition?: BookMeta["edition"]): BookMeta {
   return {
@@ -686,7 +691,10 @@ describe("editionLinks", () => {
 
 describe("EditionSwitcher contract", () => {
   const source = readFileSync(
-    path.resolve(process.cwd(), "src/components/EditionSwitcher.astro"),
+    path.resolve(
+      process.cwd(),
+      "sites/spheres/src/spheres/components/EditionSwitcher.astro",
+    ),
     "utf8",
   );
 
@@ -779,7 +787,7 @@ describe("talentRouteSpheres with a sphere index", () => {
 });
 
 describe("V67 — canonicalClassName from real resolved content", () => {
-  const contentRoot = path.resolve("src/content");
+  const contentRoot = path.resolve("sites/spheres/src/content");
   const readEntry = (book: string, entryPath: string) => {
     const text = readFileSync(path.join(contentRoot, book, entryPath), "utf8");
     const [, frontmatter] = text.split(/^---\r?$/m);
@@ -818,18 +826,19 @@ describe("V67 — canonicalClassName from real resolved content", () => {
       bookEntries("ultimate-spheres-of-power"),
       bookEntries("spheres-of-power"),
     ];
-    const maps = buildResolvedMaps(books as never);
-    for (const book of books) {
-      maps.bookMetaMap.set(book.slug, { ...book.meta, slug: book.slug });
-    }
-    const traits = [...maps.classTraitMap.values()];
+    const store = buildSpheresEntryStore(books as never, {
+      bookMetaMap: new Map(
+        books.map((book) => [book.slug, { ...book.meta, slug: book.slug }]),
+      ),
+    });
+    const traits = [...store.values<ClassTraitEntry>("class-trait")];
     return {
       original: requireTrait(traits, "spheres-of-power"),
       ultimate: requireTrait(traits, "ultimate-spheres-of-power"),
-      info: buildEditionInfo(traits, maps.bookMetaMap, CLASS_TRAIT_PAIRING),
+      info: buildEditionInfo(traits, store.books, CLASS_TRAIT_PAIRING),
       classInfo: buildEditionInfo(
-        maps.classMap.values(),
-        maps.bookMetaMap,
+        store.values<ClassEntry>("class"),
+        store.books,
         CLASS_PAIRING,
       ),
     };
@@ -1124,7 +1133,7 @@ describe("Polished parent-sphere cascade", () => {
 });
 
 describe("V67 — parent-sphere supersession from real resolved content", () => {
-  const contentRoot = path.resolve("src/content");
+  const contentRoot = path.resolve("sites/spheres/src/content");
   const BOOKS = [
     "ultimate-spheres-of-power",
     "spheres-of-power",
@@ -1179,11 +1188,18 @@ describe("V67 — parent-sphere supersession from real resolved content", () => 
 
   const resolveReal = () => {
     const books = BOOKS.map(loadBook);
-    const maps = buildResolvedMaps(books as never);
-    for (const book of books) {
-      maps.bookMetaMap.set(book.slug, { ...book.meta, slug: book.slug });
-    }
-    return maps;
+    const store = buildSpheresEntryStore(books as never, {
+      bookMetaMap: new Map(
+        books.map((book) => [book.slug, { ...book.meta, slug: book.slug }]),
+      ),
+    });
+    return {
+      sphereMap: store.of<SphereEntry>("sphere"),
+      talentMap: store.of<TalentEntry>("talent"),
+      featMap: store.of<FeatEntry>("feat"),
+      drawbackMap: store.of<DrawbackEntry>("drawback"),
+      bookMetaMap: store.books,
+    };
   };
 
   it("marks Ultimate Dark talents, dual-sphere feats and drawbacks superseded", () => {
@@ -1292,5 +1308,63 @@ describe("editionMismatchNotices", () => {
       "polished->polished",
       "ultimate->ultimate",
     ]);
+  });
+});
+
+describe("arePowerEditionsCompatible and isPowerEdition", () => {
+  it("validates runtime Power edition guards", () => {
+    expect(POWER_EDITIONS).toEqual(["polished", "ultimate", "original"]);
+    expect(isPowerEdition("polished")).toBe(true);
+    expect(isPowerEdition("ultimate")).toBe(true);
+    expect(isPowerEdition("original")).toBe(true);
+    expect(isPowerEdition("other")).toBe(false);
+    expect(isPowerEdition(undefined)).toBe(false);
+  });
+
+  it("distinguishes symmetric pairing from layered host-page inclusion", () => {
+    expect(
+      arePowerEditionsCompatible("polished", "ultimate", "symmetric"),
+    ).toBe(true);
+    expect(
+      arePowerEditionsCompatible("ultimate", "polished", "symmetric"),
+    ).toBe(true);
+    expect(arePowerEditionsCompatible("polished", "ultimate", "layered")).toBe(
+      true,
+    );
+    expect(arePowerEditionsCompatible("ultimate", "polished", "layered")).toBe(
+      false,
+    );
+    expect(
+      arePowerEditionsCompatible("original", "ultimate", "symmetric"),
+    ).toBe(false);
+    expect(arePowerEditionsCompatible("original", "polished", "layered")).toBe(
+      false,
+    );
+    expect(arePowerEditionsCompatible(undefined, "original", "layered")).toBe(
+      true,
+    );
+    expect(arePowerEditionsCompatible("ultimate", undefined, "layered")).toBe(
+      true,
+    );
+  });
+
+  it("marks only Original Power edition pages as noindex", () => {
+    expect(
+      isNoindexPowerEdition({ edition: "original" }, undefined, "power"),
+    ).toBe(true);
+    expect(isNoindexPowerEdition(undefined, "original", "power")).toBe(true);
+    expect(
+      isNoindexPowerEdition({ edition: "ultimate" }, undefined, "power"),
+    ).toBe(false);
+    expect(
+      isNoindexPowerEdition({ edition: "polished" }, undefined, "power"),
+    ).toBe(false);
+    expect(
+      isNoindexPowerEdition({ edition: "original" }, "ultimate", "power"),
+    ).toBe(false);
+    expect(
+      isNoindexPowerEdition({ edition: "original" }, undefined, "might"),
+    ).toBe(false);
+    expect(isNoindexPowerEdition(undefined, undefined, "power")).toBe(false);
   });
 });

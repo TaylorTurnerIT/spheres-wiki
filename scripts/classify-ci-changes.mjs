@@ -6,90 +6,169 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-const CONTENT_PREFIXES = [
-  "src/content/",
-  "src/config/expected-",
-  "src/assets/spheres-icons/",
-  "src/assets/covers/",
-  "scripts/validate",
-  "scripts/check-feat-category-",
-  "scripts/lib/",
-  ".github/workflows/",
-];
+/**
+ * Declarative CI path-classification rules for pull request job gating.
+ * Precedence: `nonContent` overrides `content`; `nonSite` skips site builds
+ * only when every changed file in the PR matches `nonSite`.
+ */
+export const CI_CLASSIFICATION_RULES = {
+  nonContent: {
+    exact: [
+      "scripts/lib/compiled-theme-check.mjs",
+      "scripts/lib/content-routes-check.mjs",
+      "scripts/lib/css-conformance.mjs",
+      "scripts/lib/css-equivalence.mjs",
+      "scripts/lib/idiom-checks.mjs",
+      "scripts/lib/layer-boundaries.mjs",
+      "scripts/lib/ogl-check.mjs",
+      "scripts/lib/theme-data-check.mjs",
+      "scripts/lib/toc-coverage-check.mjs",
+      "scripts/lib/ux-fuzzer-checks.mjs",
+      "scripts/lib/view-transition-smoke.mjs",
+      "scripts/lib/perf-stats-math.mjs",
+      "scripts/lib/perf-static-audit.mjs",
+      "scripts/lib/perf-browser-audit.mjs",
+      "scripts/lib/perf-browser-flows.mjs",
+      "scripts/lib/perf-browser-server.mjs",
+      "scripts/check-compiled-themes.mjs",
+      "scripts/check-perf-stats.mjs",
+      "scripts/check-perf-browser.mjs",
+      "scripts/css-conformance-budget.json",
+      "scripts/ux-fuzzer-budget.json",
+      "perf-budgets.json",
+      "scripts/verify-css-equivalence.mjs",
+      "scripts/spheres-verify.mjs",
+    ],
+  },
+  content: {
+    prefixes: [
+      "sites/spheres/src/content/",
+      "sites/spheres/src/config/expected-",
+      "packages/spheres/src/assets/spheres-icons/",
+      "sites/spheres/src/assets/covers/",
+      "packages/core/src/content/",
+      "packages/core/src/plugins/",
+      "packages/pf1e/",
+      "packages/spheres/",
+      "sites/spheres/src/spheres/plugins/",
+      "scripts/validate",
+      "scripts/check-feat-category-",
+      "scripts/lib/",
+      ".github/workflows/",
+    ],
+    exact: [
+      "sites/spheres/src/content.config.ts",
+      "sites/spheres/src/config/site.ts",
+      "sites/spheres/src/spheres/entryStore.ts",
+      "sites/spheres/src/spheres/wikiPlugins.ts",
+      "sites/spheres/src/spheres/lib/entryIdentity.ts",
+      "sites/spheres/src/spheres/lib/entryNormalization.ts",
+      "sites/spheres/src/spheres/lib/inferFromPath.ts",
+      "packages/pf1e/src/lib/featCategories.ts",
+      "sites/spheres/src/spheres/lib/pagesIndex.ts",
+      "packages/core/src/components/CoreSvgSprite.astro",
+      "packages/spheres/src/components/SpheresSvgSprite.astro",
+      "scripts/run-parallel.mjs",
+      "scripts/check-archetype-metadata.mjs",
+      "scripts/check-cross-sphere.mjs",
+      "scripts/check-identity-collisions.mjs",
+      "scripts/check-base-abilities.mjs",
+      "wiki.verify.config.mjs",
+      "tests/lib/content-audit.test.ts",
+      "tests/lib/book-yaml.test.ts",
+      "package.json",
+      "bun.lock",
+    ],
+  },
+  nonSite: {
+    prefixes: ["docs/", "context/", "scripts/converter/"],
+    exact: [
+      "README.md",
+      "SPEC.md",
+      "AGENTS.md",
+      "DESIGN.md",
+      "FALLOW_GUIDE.md",
+      "CLAUDE.md",
+      "GEMINI.md",
+      "scripts/reconcile-wikidot-inventory.mjs",
+      "scripts/validate-entries.mjs",
+      "scripts/convert-wikidot.mjs",
+      "scripts/pull-source.mjs",
+      "scripts/repair-feat-category-membership.mjs",
+      "scripts/promote-import-queue.mjs",
+      "scripts/sync-wikidot-rolling.mjs",
+      "scripts/palette-tool.mjs",
+      "tests/lib/selfConflictsReport.test.ts",
+      "tests/lib/reconcileWikidotInventory.test.ts",
+      "tests/lib/entryValidation.test.ts",
+      "tests/lib/inventoryEvidence.test.ts",
+    ],
+    patterns: [
+      /^scripts\/parse-[^/]+\.mjs$/,
+      /^scripts\/generate-[^/]+\.mjs$/,
+      /^scripts\/lib\/entry-validation(?:-[^/]+)?\.mjs$/,
+      /^scripts\/lib\/inventory-[^/]+\.mjs$/,
+      /^tests\/lib\/parseOldSop[^/]*\.test\.ts$/,
+    ],
+  },
+};
 
-const CONTENT_EXACT = new Set([
-  "src/content.config.ts",
-  "src/config/site.ts",
-  "src/lib/inferFromPath.ts",
-  "src/lib/entryIdentity.ts",
-  "src/lib/entryNormalization.ts",
-  "src/lib/featCategories.ts",
-  "src/lib/pagesIndex.ts",
-  "src/components/SVGSprite.astro",
-  "scripts/run-parallel.mjs",
-  "scripts/check-cross-sphere.mjs",
-  "scripts/check-identity-collisions.mjs",
-  "scripts/check-base-abilities.mjs",
-  "tests/lib/content-audit.test.ts",
-  "tests/lib/book-yaml.test.ts",
-  "package.json",
-  "bun.lock",
-]);
+function createPathMatcher({ exact = [], prefixes = [], patterns = [] }) {
+  const exactSet = new Set(exact);
+  return (filePath) =>
+    exactSet.has(filePath) ||
+    prefixes.some((prefix) => filePath.startsWith(prefix)) ||
+    patterns.some((pattern) => pattern.test(filePath));
+}
 
-const NON_SITE_PREFIXES = ["docs/", "context/"];
+const matchesNonContent = createPathMatcher(CI_CLASSIFICATION_RULES.nonContent);
+const matchesContent = createPathMatcher(CI_CLASSIFICATION_RULES.content);
+const matchesNonSite = createPathMatcher(CI_CLASSIFICATION_RULES.nonSite);
 
-const NON_SITE_EXACT = new Set([
-  "README.md",
-  "SPEC.md",
-  "AGENTS.md",
-  "DESIGN.md",
-  "FALLOW_GUIDE.md",
-  "CLAUDE.md",
-  "GEMINI.md",
-  "scripts/reconcile-wikidot-inventory.mjs",
-  "scripts/validate-entries.mjs",
-  "scripts/palette-tool.mjs",
-  "scripts/fuzz-ux.mjs",
-  "tests/lib/selfConflictsReport.test.ts",
-  "tests/lib/reconcileWikidotInventory.test.ts",
-  "tests/lib/entryValidation.test.ts",
-  "tests/lib/inventoryEvidence.test.ts",
-]);
-
-const NON_SITE_PATTERNS = [
-  /^scripts\/parse-[^/]+\.mjs$/,
-  /^scripts\/generate-[^/]+\.mjs$/,
-  /^scripts\/lib\/entry-validation-[^/]+\.mjs$/,
-  /^scripts\/lib\/inventory-[^/]+\.mjs$/,
-  /^tests\/lib\/parseOldSop[^/]*\.test\.ts$/,
-];
-
-const ASTRO_CACHE_INPUTS = [
-  "HEAD:src/content",
-  "HEAD:src/assets",
-  "HEAD:src/content.config.ts",
-  "HEAD:astro.config.mjs",
+export const ASTRO_CACHE_INPUTS = [
+  "HEAD:sites/spheres/src/content",
+  "HEAD:sites/spheres/src/assets",
+  "HEAD:sites/spheres/src/content.config.ts",
+  "HEAD:sites/spheres/astro.config.mjs",
+  "HEAD:sites/spheres/package.json",
   "HEAD:bun.lock",
-  "HEAD:src/config/site.ts",
-  "HEAD:src/config/wiki.site.config.ts",
-  "HEAD:src/config/wiki.theme.config.ts",
-  "HEAD:src/core/astro/wikiConfigIntegration.ts",
-  "HEAD:src/core/contracts/entryPlugin.ts",
-  "HEAD:src/lib/entryDatabase.ts",
-  "HEAD:src/lib/entryIdentity.ts",
-  "HEAD:src/lib/entryNormalization.ts",
-  "HEAD:src/lib/inferFromPath.ts",
-  "HEAD:src/lib/featCategories.ts",
-  "HEAD:src/lib/magicItemCategories.ts",
-  "HEAD:src/lib/articleRoutes.ts",
-  "HEAD:src/core/lib/articleToc.ts",
-  "HEAD:src/core/lib/pagefindMetadata.ts",
-  "HEAD:src/lib/remarkEntryLinks.ts",
-  "HEAD:src/lib/remarkStripTocFlags.ts",
-  "HEAD:src/lib/remarkArticleHeadings.ts",
-  "HEAD:src/lib/rehypeSanitizeContent.ts",
-  "HEAD:src/lib/rehypeScopeSubentryHeadingIds.ts",
-  "HEAD:src/lib/rehypeTableScroll.ts",
+  "HEAD:sites/spheres/src/config/site.ts",
+  "HEAD:sites/spheres/src/config/wiki.site.config.ts",
+  "HEAD:sites/spheres/src/config/wiki.theme.config.ts",
+  "HEAD:packages/core/package.json",
+  "HEAD:packages/core/src/astro/vanillaExtractIntegration.ts",
+  "HEAD:packages/core/src/astro/wikiConfigIntegration.ts",
+  "HEAD:packages/core/src/contracts/entryPlugin.ts",
+  "HEAD:packages/core/src/content",
+  "HEAD:packages/core/src/plugins",
+  "HEAD:packages/core/src/styles",
+  "HEAD:packages/pf1e/package.json",
+  "HEAD:packages/pf1e/src/plugins",
+  "HEAD:packages/pf1e/src/lib/featCategories.ts",
+  "HEAD:packages/spheres/package.json",
+  "HEAD:packages/spheres/src/astro/spheresAssetsIntegration.ts",
+  "HEAD:packages/spheres/src/assets/spheres-icons",
+  "HEAD:packages/spheres/src/components/SpheresSvgSprite.astro",
+  "HEAD:packages/spheres/src/lib/canonicalSphereId.ts",
+  "HEAD:packages/spheres/src/lib/categorize.ts",
+  "HEAD:sites/spheres/src/spheres/plugins",
+  "HEAD:sites/spheres/src/spheres/entryStore.ts",
+  "HEAD:sites/spheres/src/spheres/wikiPlugins.ts",
+  "HEAD:sites/spheres/src/spheres/lib/entryDatabase.ts",
+  "HEAD:sites/spheres/src/spheres/lib/entryIdentity.ts",
+  "HEAD:sites/spheres/src/spheres/lib/entryNormalization.ts",
+  "HEAD:sites/spheres/src/spheres/lib/inferFromPath.ts",
+  "HEAD:sites/spheres/src/spheres/lib/magicItemCategories.ts",
+  "HEAD:sites/spheres/src/spheres/lib/articleRoutes.ts",
+  "HEAD:packages/core/src/lib/articleToc.ts",
+  "HEAD:packages/core/src/lib/pagefindMetadata.ts",
+  "HEAD:packages/core/src/lib/remarkEntryLinks.ts",
+  "HEAD:sites/spheres/src/spheres/lib/remarkEntryLinks.ts",
+  "HEAD:packages/core/src/lib/remarkStripTocFlags.ts",
+  "HEAD:packages/core/src/lib/remarkArticleHeadings.ts",
+  "HEAD:packages/core/src/lib/rehypeSanitizeContent.ts",
+  "HEAD:packages/core/src/lib/rehypeScopeSubentryHeadingIds.ts",
+  "HEAD:packages/core/src/lib/rehypeTableScroll.ts",
 ];
 
 const DEFAULT_QUEUE_REF = "origin/import-queue";
@@ -100,16 +179,12 @@ function normalizeRepoPath(filePath) {
 }
 
 function isContentTrigger(filePath) {
-  if (CONTENT_EXACT.has(filePath)) return true;
-  return CONTENT_PREFIXES.some((prefix) => filePath.startsWith(prefix));
+  if (matchesNonContent(filePath)) return false;
+  return matchesContent(filePath);
 }
 
 function isNonSiteFile(filePath) {
-  if (NON_SITE_EXACT.has(filePath)) return true;
-  if (NON_SITE_PREFIXES.some((prefix) => filePath.startsWith(prefix))) {
-    return true;
-  }
-  return NON_SITE_PATTERNS.some((pattern) => pattern.test(filePath));
+  return matchesNonSite(filePath);
 }
 
 /**

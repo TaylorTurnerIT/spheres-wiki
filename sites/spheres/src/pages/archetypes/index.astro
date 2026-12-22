@@ -1,0 +1,53 @@
+---
+import BrowseCatalogShell from "@spheres-wiki/core/components/BrowseCatalogShell.astro";
+import { BROWSE_SSR_CAP } from "@spheres-wiki/core/lib/browseRow";
+import { url } from "@spheres-wiki/core/lib/url";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import {
+  ARCHETYPE_BROWSE_COLUMNS,
+  archetypeClassOptions,
+  archetypeSystemOptions,
+  buildArchetypeBrowseRows,
+} from "@/spheres/lib/archetypeBrowse";
+import type { ArchetypeEntry, ClassEntry, SphereEntry } from "@/spheres/types";
+
+const description =
+  "Browse every sphere class archetype and Pathfinder 1e crossover archetype across Spheres of Power, Might, Guile, and Champions.";
+
+const store = await resolveEntryStore();
+
+const allRows = buildArchetypeBrowseRows(
+  {
+    archetypeMap: store.of<ArchetypeEntry>("archetype"),
+    classMap: store.of<ClassEntry>("class"),
+    bookMetaMap: store.books,
+    sphereMap: store.of<SphereEntry>("sphere"),
+  },
+  store.rawEntries,
+);
+const systemOptions = archetypeSystemOptions(allRows);
+const classOptions = archetypeClassOptions(allRows);
+---
+
+<WikiPage title="Archetypes Index — Spheres Wiki" description={description} pagefindIgnore={true}>
+  <BrowseCatalogShell
+    crumbs={[{ label: "Home", href: url("/") }, { label: "Archetypes" }]}
+    noun="Archetypes"
+    idPrefix="archetypes"
+    searchPlaceholder="Search archetypes, classes, books, or text…"
+    systemOptions={systemOptions}
+    categoryLabel="Class"
+    categoryPlaceholder="All classes…"
+    categoryOptions={classOptions}
+    tailUrl="/archetypes/data.json"
+    deferTail={true}
+    searchTextUrl="/archetypes/search-text.json"
+    rows={allRows}
+    ssrCap={BROWSE_SSR_CAP}
+    columns={ARCHETYPE_BROWSE_COLUMNS}
+    tagMap={store.tags}
+    bookMetaMap={store.books}
+    intro="Sphere class archetypes modify a sphere system class. Pathfinder 1e archetypes adapt base classes to use the Spheres system."
+  />
+</WikiPage>

@@ -3,7 +3,10 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["sites/spheres/src/*"],
+      "@spheres-wiki/core/*": ["packages/core/src/*"],
+      "@spheres-wiki/pf1e/*": ["packages/pf1e/src/*"],
+      "@spheres-wiki/spheres/*": ["packages/spheres/src/*"]
     }
   }
 }

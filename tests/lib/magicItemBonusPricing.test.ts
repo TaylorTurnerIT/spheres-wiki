@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
 import {
   BONUS_PRICING_TRACKS,
   getBonusPricingTooltip,
   hasBonusEquivalentPrice,
-} from "../../src/lib/magicItemBonusPricing";
+} from "@spheres-wiki/pf1e/lib/magicItemBonusPricing";
+import { describe, expect, it } from "vitest";
 
 describe("hasBonusEquivalentPrice", () => {
   it("matches simple and compound bonus-equivalent prices case-insensitively", () => {

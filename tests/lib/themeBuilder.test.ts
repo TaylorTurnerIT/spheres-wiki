@@ -1,10 +1,9 @@
 // @vitest-environment happy-dom
 
 import { readFileSync } from "node:fs";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { THEME_BY_ID, THEME_TOKEN_KEYS, THEMES } from "../../src/config/themes";
-import { initThemeBuilder } from "../../src/lib/themeBuilderClient";
-import * as themeBuilderModel from "../../src/lib/themeBuilderModel";
+import { dispatchTabActivated } from "@spheres-wiki/core/lib/pageLifecycle";
+import { initThemeBuilder } from "@spheres-wiki/core/theme/themeBuilderClient";
+import * as themeBuilderModel from "@spheres-wiki/core/theme/themeBuilderModel";
 import {
   auditDraft,
   CANVAS_DEPTH,
@@ -19,13 +18,20 @@ import {
   setDraftToken,
   synthesizeDraft,
   themeSlug,
-} from "../../src/lib/themeBuilderModel";
+} from "@spheres-wiki/core/theme/themeBuilderModel";
 import {
   parseCustomTheme,
   readSavedCustomTheme,
   saveCustomTheme,
-} from "../../src/lib/themeRuntime";
-import { CUSTOM_THEME_EVENT } from "../../src/lib/themeSwitch";
+} from "@spheres-wiki/core/theme/themeRuntime";
+import { CUSTOM_THEME_EVENT } from "@spheres-wiki/core/theme/themeSwitch";
+import { MAX_THEME_IMPORT_BYTES } from "@spheres-wiki/core/theme/themeTokens";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  THEME_BY_ID,
+  THEME_TOKEN_KEYS,
+  THEMES,
+} from "../../sites/spheres/src/config/themes";
 
 const NEUTRALS = [
   "--clr-bg",
@@ -623,7 +629,10 @@ describe("theme builder page client", () => {
   });
 
   it("matches the data hooks rendered by ThemeBuilder.astro", () => {
-    const component = readFileSync("src/components/ThemeBuilder.astro", "utf8");
+    const component = readFileSync(
+      "packages/core/src/components/ThemeBuilder.astro",
+      "utf8",
+    );
     for (const hook of [
       "data-theme-builder",
       "data-tb-preset",
@@ -647,5 +656,64 @@ describe("theme builder page client", () => {
     for (const key of [...SLIDERS, ...SCORES]) {
       expect(component).toContain(`"${key}"`);
     }
+  });
+
+  it("rejects oversized import files before reading file contents", async () => {
+    cleanup = initThemeBuilder();
+    const input = q<HTMLInputElement>("[data-tb-import]");
+    const readText = vi.fn(async () => "{}");
+    Object.defineProperty(input, "files", {
+      configurable: true,
+      value: [{ size: MAX_THEME_IMPORT_BYTES + 1, text: readText }],
+    });
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(readText).not.toHaveBeenCalled();
+    expect(status()).toContain("Import failed.");
+    expect(status()).toContain("KB");
+  });
+
+  it("reuses the cached audit from synthesizeDraft without re-running auditDraft", () => {
+    cleanup = initThemeBuilder();
+    const auditSpy = vi.spyOn(themeBuilderModel, "auditDraft");
+    auditSpy.mockClear();
+
+    action("synthesize").click();
+    expect(auditSpy).not.toHaveBeenCalled();
+    expect(q('[data-tb-score="wcag"]').textContent).toMatch(/^\d+\/\d+/);
+  });
+
+  it("defers Theme Builder initialization until its hidden tab panel activates", () => {
+    const panel = document.createElement("div");
+    panel.dataset.tabPanel = "theme-builder";
+    panel.hidden = true;
+    const root = q<HTMLElement>("[data-theme-builder]");
+    panel.append(root);
+    document.body.append(panel);
+
+    const auditSpy = vi.spyOn(themeBuilderModel, "auditDraft");
+    auditSpy.mockClear();
+
+    document.dispatchEvent(new Event("astro:page-load"));
+    expect(auditSpy).not.toHaveBeenCalled();
+
+    panel.hidden = false;
+    dispatchTabActivated({
+      containerId: "pref-tabs",
+      slug: "theme-builder",
+      panel,
+      hydrated: true,
+    });
+    expect(auditSpy).toHaveBeenCalledTimes(1);
+
+    // Subsequent activations do not double-mount
+    dispatchTabActivated({
+      containerId: "pref-tabs",
+      slug: "theme-builder",
+      panel,
+      hydrated: true,
+    });
+    expect(auditSpy).toHaveBeenCalledTimes(1);
+    document.dispatchEvent(new Event("astro:before-swap"));
   });
 });

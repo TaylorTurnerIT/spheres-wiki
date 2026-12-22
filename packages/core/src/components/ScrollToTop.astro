@@ -1,0 +1,152 @@
+---
+// src/core/components/ScrollToTop.astro
+---
+<button id="scroll-to-top" class="scroll-to-top" type="button" aria-label="Scroll to top" hidden tabindex="-1" aria-hidden="true">
+  <svg class="si" viewBox="0 0 24 24" aria-hidden="true">
+    <use href="#ui-chevron-up"/>
+  </svg>
+</button>
+
+<style>
+  .scroll-to-top {
+    position: fixed;
+    bottom: var(--sp-6);
+    /* anchored to right edge of main content area + sp-6 */
+    right: calc(max(0px, (100vw - var(--max-w)) / 2) + var(--sp-7));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    color: var(--clr-active);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: var(--z-popover);
+    box-shadow: var(--shadow-floating);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease,
+      transform 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+    padding: 0;
+  }
+
+  .scroll-to-top:hover {
+    background: color-mix(in srgb, var(--clr-active) 8%, var(--clr-surface));
+    border-color: var(--clr-active);
+    transform: translateY(-2px);
+  }
+
+  .scroll-to-top:active {
+    transform: translateY(0) scale(0.95);
+  }
+
+  .scroll-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .scroll-to-top svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .scroll-to-top {
+      bottom: var(--sp-4);
+      right: var(--sp-4);
+    }
+    .scroll-to-top svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+</style>
+
+<script>
+  let cleanupScrollPage = () => {};
+
+  function initScrollToTop() {
+    cleanupScrollPage();
+    const btn = document.getElementById('scroll-to-top');
+    if (!btn) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    // Detect system from content area to apply appropriate accent color
+    const contentArea = document.querySelector('.content-area');
+    const system = contentArea?.getAttribute('data-system') ?? null;
+    if (system) {
+      if (btn.getAttribute('data-system') !== system) {
+        btn.setAttribute('data-system', system);
+      }
+    } else if (btn.hasAttribute('data-system')) {
+      btn.removeAttribute('data-system');
+    }
+
+    let visible: boolean | null = null;
+    const applyVisibility = (nextVisible: boolean) => {
+      if (nextVisible === visible) return;
+      visible = nextVisible;
+      if (nextVisible) {
+        btn.removeAttribute('hidden');
+        btn.removeAttribute('tabindex');
+        btn.removeAttribute('aria-hidden');
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+        btn.setAttribute('hidden', '');
+        btn.setAttribute('tabindex', '-1');
+        btn.setAttribute('aria-hidden', 'true');
+      }
+    };
+
+    const toggleVisibility = () => {
+      applyVisibility(window.scrollY > 300);
+    };
+
+    window.addEventListener('scroll', toggleVisibility, { passive: true, signal });
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }, { signal });
+
+    // Defer the initial scrollY read out of synchronous astro:page-load so it
+    // batches with the next paint instead of forcing layout after DOM filters.
+    let rafId = 0;
+    if (typeof requestAnimationFrame === 'function') {
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        if (!signal.aborted) toggleVisibility();
+      });
+    } else {
+      toggleVisibility();
+    }
+    cleanupScrollPage = () => {
+      if (rafId && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      controller.abort();
+    };
+  }
+
+  document.addEventListener('astro:before-swap', () => {
+    cleanupScrollPage();
+    cleanupScrollPage = () => {};
+  });
+
+  // Bind on both initial load and view transition navigation
+  document.addEventListener('astro:page-load', initScrollToTop);
+</script>

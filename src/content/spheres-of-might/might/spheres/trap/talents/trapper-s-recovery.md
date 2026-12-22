@@ -1,9 +1,0 @@
----
-id: "trapper-s-recovery"
-name: "Trapper’s Recovery"
-tier: "basic"
-tags: []
-
----
-
-When a creature fails a save against or takes damage from your trap and you are aware of them doing so, you may gain martial focus as an immediate action.

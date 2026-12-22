@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { coverImages as defaultCoverImages } from 'virtual:wiki-config/covers';
+import { wikiSiteConfig } from 'virtual:wiki-config/site';
+import "../styles/components/store.css";
+import type { CoreBookMeta } from '../contracts/entryPlugin';
+import {
+  formatAffiliateBuyUrl,
+  isDriveThruStoreUrl,
+  storeHost,
+} from '../lib/bookCuration';
+
+type CoverLoaderMap = Readonly<
+  Record<string, () => Promise<{ default: ImageMetadata }>>
+>;
+
+interface Props {
+  book: CoreBookMeta;
+  /** Unreleased book: renders a dimmed, non-link card with a "Coming Soon" cover */
+  comingSoon?: boolean;
+  /** Load the cover eagerly with synchronous decode for above-the-fold showcases. */
+  eager?: boolean;
+  /** Mark the cover as high-priority LCP media (implies eager + sync decode). */
+  priority?: boolean;
+  /** Optional affiliate ID override (defaults to `wikiSiteConfig.affiliateId`). */
+  affiliateId?: string;
+  /** Optional cover image loader map override (defaults to `virtual:wiki-config/covers`). */
+  coverImages?: CoverLoaderMap;
+}
+
+const {
+  book,
+  comingSoon = false,
+  eager = false,
+  priority = false,
+  affiliateId = wikiSiteConfig.affiliateId ?? "",
+  coverImages = defaultCoverImages,
+} = Astro.props;
+const isEager = eager || priority;
+const coverLoading = isEager ? 'eager' : 'lazy';
+const coverDecoding = isEager ? 'sync' : 'async';
+const coverFetchPriority = priority ? 'high' : undefined;
+const buyHref = book.buyUrl ? formatAffiliateBuyUrl(book.buyUrl, affiliateId) : undefined;
+const relAttr =
+  book.buyUrl && isDriveThruStoreUrl(book.buyUrl)
+    ? 'noopener noreferrer sponsored'
+    : 'noopener noreferrer';
+
+const buyHost = book.buyUrl ? storeHost(book.buyUrl) : undefined;
+const CardTag = book.buyUrl && buyHref && !comingSoon ? 'a' : 'div';
+const cardProps = book.buyUrl && buyHref && !comingSoon
+  ? { href: buyHref, target: "_blank", rel: relAttr, class: "store-card is-link" }
+  : { class: `store-card${comingSoon ? ' coming-soon-card' : ''}` };
+
+let coverImg: ImageMetadata | undefined;
+const coverKey = book.coverImage?.trim();
+if (coverKey) {
+  const loader = coverImages[coverKey];
+  if (loader) {
+    coverImg = (await loader()).default;
+  }
+}
+---
+<CardTag {...cardProps}>
+  {comingSoon
+    ? <div class="store-card-cover-placeholder"><span>Coming Soon</span></div>
+    : coverImg
+      ? (
+        <Image
+          src={coverImg}
+          alt=""
+          widths={[184, 360]}
+          sizes="(max-width: 768px) 162px, 182px"
+          width={360}
+          quality={70}
+          class="store-card-cover"
+          loading={coverLoading}
+          decoding={coverDecoding}
+          fetchpriority={coverFetchPriority}
+        />
+      )
+      : (
+        <div class="store-card-cover-placeholder" aria-hidden="true">
+          <span class="store-cover-title">{book.title}</span>
+          <span class="store-cover-rule"></span>
+          <span class="store-cover-publisher">{book.publisher}</span>
+        </div>
+      )
+  }
+  <div class="store-title">{book.title}</div>
+  <div class="store-publisher">{book.publisher}</div>
+  {(book.price || buyHref) && !comingSoon && (
+    <div class="store-buy">
+      {book.price && <span class="store-price">{book.price}</span>}
+      {buyHref && (
+        <div class="shop-btn">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <use href="#ui-cart" />
+          </svg>
+          Buy{buyHost && <span class="sr-only"> on {buyHost} (opens in new tab)</span>}
+        </div>
+      )}
+    </div>
+  )}
+</CardTag>
+
+<style>
+  .store-card .store-title {
+    height: auto;
+    min-height: 2.4em;
+  }
+  @container showcase-card (max-width: 124px) {
+    .store-card .store-title {
+      min-height: 3.6em;
+    }
+  }
+  .store-buy .shop-btn {
+    margin-left: auto;
+  }
+  .coming-soon-card {
+    opacity: 0.6;
+    cursor: default;
+    box-shadow: none;
+    transform: none;
+  }
+  .coming-soon-card .store-card-cover-placeholder {
+    color: var(--clr-muted);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+</style>

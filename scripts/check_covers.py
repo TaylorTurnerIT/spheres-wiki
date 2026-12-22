@@ -4,13 +4,13 @@
 import os
 import re
 
-covers_dir = "src/assets/covers"
+covers_dir = "sites/spheres/src/assets/covers"
 existing = set()
 if os.path.exists(covers_dir):
     for f in os.listdir(covers_dir):
         existing.add(f)
 
-content_dir = "src/content"
+content_dir = "sites/spheres/src/content"
 missing = []
 for d in sorted(os.listdir(content_dir)):
     book_yaml = os.path.join(content_dir, d, "_book.yaml")

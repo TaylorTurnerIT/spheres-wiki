@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   CLASS_FEATURES_RESET_EVENT,
   initializeClassPage,
   teardownClassPage,
-} from "../../src/lib/classPageClient";
+} from "@spheres-wiki/pf1e/lib/classPageClient";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const FEATURE = `
   <button type="button" class="trait-catalog-toggle is-collapsed" data-feature-id="bestial-trait" aria-expanded="false" aria-controls="bestial-trait-traits">Bestial Trait</button>
@@ -129,5 +129,47 @@ describe("classPageClient trait catalogs", () => {
 
     expect(toggle().getAttribute("aria-expanded")).toBe("false");
     expect(el("#claws").hidden).toBe(false);
+  });
+
+  it("ignores malformed percent-encoded hashes on load and click", () => {
+    history.replaceState(null, "", "#%E0%A4%A");
+    expect(() => initializeClassPage()).not.toThrow();
+
+    const badLink = document.createElement("a");
+    badLink.href = "#%E0%A4%A";
+    document.body.append(badLink);
+    expect(() => badLink.click()).not.toThrow();
+  });
+
+  it("escapes special characters in trait catalog aria-controls selectors", () => {
+    document.body.innerHTML = `
+      <button type="button" class="trait-catalog-toggle is-collapsed" data-feature-id="special" aria-expanded="false" aria-controls='weird"id'>Special</button>
+      <div class="trait-catalog-wrapper" id='weird"id' aria-hidden="true" hidden="until-found">
+        <div class="trait-catalog">
+          <div class="entry-card-block" id="target-item">Target</div>
+        </div>
+      </div>
+    `;
+    history.replaceState(null, "", "#target-item");
+    expect(() => initializeClassPage()).not.toThrow();
+    expect(toggle().getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("cancels pending scrollWhenExpanded timer on teardown", () => {
+    vi.useFakeTimers();
+    const scrollSpy = vi.fn();
+    el("#claws").scrollIntoView = scrollSpy;
+    try {
+      initializeClassPage();
+      history.replaceState(null, "", "#claws");
+      window.dispatchEvent(new Event("hashchange"));
+      expect(toggle().getAttribute("aria-expanded")).toBe("true");
+
+      teardownClassPage();
+      vi.advanceTimersByTime(500);
+      expect(scrollSpy).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

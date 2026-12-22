@@ -1,11 +1,15 @@
 // @vitest-environment happy-dom
 
+import { initGlobalTooltipRuntime } from "@spheres-wiki/core/lib/globalTooltipClient";
+import {
+  clearCustomTheme,
+  saveCustomTheme,
+} from "@spheres-wiki/core/theme/themeRuntime";
+import { CUSTOM_THEME_EVENT } from "@spheres-wiki/core/theme/themeSwitch";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { THEME_BY_ID, THEMES } from "../../src/config/themes";
-import { PREF_KEYS } from "../../src/lib/contentPreferences";
-import { initPreferencesPage } from "../../src/lib/preferencesPageClient";
-import { clearCustomTheme, saveCustomTheme } from "../../src/lib/themeRuntime";
-import { CUSTOM_THEME_EVENT } from "../../src/lib/themeSwitch";
+import { THEME_BY_ID, THEMES } from "../../sites/spheres/src/config/themes";
+import { PREF_KEYS } from "../../sites/spheres/src/spheres/lib/contentPreferences";
+import { initPreferencesPage } from "../../sites/spheres/src/spheres/lib/preferencesPageClient";
 
 function q<T extends HTMLElement>(selector: string): T {
   const node = document.querySelector<T>(selector);
@@ -31,6 +35,7 @@ function mountPreferencesDom(): void {
         <button type="button" id="pref-scale-down">-</button>
         <span id="pref-scale-value" aria-live="polite">100%</span>
         <button type="button" id="pref-scale-up">+</button>
+        <button type="button" id="pref-scale-reset">Reset</button>
       </div>
 
       <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Sphere Talent Cards">
@@ -41,6 +46,17 @@ function mountPreferencesDom(): void {
         <label class="sphere-seg-option">
           <input type="radio" name="pref-sphere-card-view" value="compact" />
           <span>Summaries</span>
+        </label>
+      </div>
+
+      <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Recent History">
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-show-recent-history" value="on" checked />
+          <span>On</span>
+        </label>
+        <label class="sphere-seg-option">
+          <input type="radio" name="pref-show-recent-history" value="off" />
+          <span>Off</span>
         </label>
       </div>
 
@@ -196,32 +212,90 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(document.documentElement.dataset.sphereCardView).toBe("compact");
   });
 
-  it("steps reading scale within 85..125 bounds and updates --content-scale", () => {
+  it("toggles Recent History on and off and removes the default key", () => {
+    let recentEvents = 0;
+    const onRecentChanged = () => {
+      recentEvents += 1;
+    };
+    document.addEventListener("spheres:recent-pages-changed", onRecentChanged);
+
+    cleanup = initPreferencesPage();
+    const onRadio = q<HTMLInputElement>(
+      'input[name="pref-show-recent-history"][value="on"]',
+    );
+    const offRadio = q<HTMLInputElement>(
+      'input[name="pref-show-recent-history"][value="off"]',
+    );
+    expect(onRadio.checked).toBe(true);
+    expect(offRadio.checked).toBe(false);
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
+
+    offRadio.checked = true;
+    offRadio.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBe("false");
+    expect(recentEvents).toBe(1);
+
+    onRadio.checked = true;
+    onRadio.dispatchEvent(new Event("change"));
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
+    expect(recentEvents).toBe(2);
+
+    cleanup();
+    localStorage.setItem(PREF_KEYS.showRecentHistory, "false");
+    cleanup = initPreferencesPage();
+    expect(offRadio.checked).toBe(true);
+    expect(onRadio.checked).toBe(false);
+
+    document.removeEventListener(
+      "spheres:recent-pages-changed",
+      onRecentChanged,
+    );
+  });
+
+  it("steps reading scale within 85..125 bounds, updates --content-scale, and resets to 100%", () => {
     cleanup = initPreferencesPage();
 
     const down = q<HTMLButtonElement>("#pref-scale-down");
     const up = q<HTMLButtonElement>("#pref-scale-up");
+    const resetScale = q<HTMLButtonElement>("#pref-scale-reset");
     const val = q<HTMLElement>("#pref-scale-value");
 
     expect(val.textContent).toBe("100%");
     expect(down.getAttribute("aria-disabled")).toBe("false");
     expect(up.getAttribute("aria-disabled")).toBe("false");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("true");
+
+    // Clicking reset at 100% is a no-op
+    resetScale.click();
+    expect(val.textContent).toBe("100%");
+    expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
 
     // Step up to 125%
     for (let i = 0; i < 6; i++) up.click();
     expect(val.textContent).toBe("125%");
     expect(up.getAttribute("aria-disabled")).toBe("true");
     expect(down.getAttribute("aria-disabled")).toBe("false");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("false");
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBe("125");
     expect(
       document.documentElement.style.getPropertyValue("--content-scale"),
     ).toBe("1.25");
+
+    // Reset button restores 100%
+    resetScale.click();
+    expect(val.textContent).toBe("100%");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("true");
+    expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
+    expect(
+      document.documentElement.style.getPropertyValue("--content-scale"),
+    ).toBe("");
 
     // Step down to 85%
     for (let i = 0; i < 10; i++) down.click();
     expect(val.textContent).toBe("85%");
     expect(down.getAttribute("aria-disabled")).toBe("true");
     expect(up.getAttribute("aria-disabled")).toBe("false");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("false");
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBe("85");
     expect(
       document.documentElement.style.getPropertyValue("--content-scale"),
@@ -230,6 +304,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     // Step back up to 100% -> removes storage key and inline property
     for (let i = 0; i < 3; i++) up.click();
     expect(val.textContent).toBe("100%");
+    expect(resetScale.getAttribute("aria-disabled")).toBe("true");
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
     expect(
       document.documentElement.style.getPropertyValue("--content-scale"),
@@ -338,6 +413,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     localStorage.setItem(PREF_KEYS.powerEdition, "original");
     localStorage.setItem(PREF_KEYS.contentScale, "120");
     localStorage.setItem(PREF_KEYS.sphereCardView, "compact");
+    localStorage.setItem(PREF_KEYS.showRecentHistory, "false");
     localStorage.setItem(PREF_KEYS.showUnverifiedImports, "true");
     localStorage.setItem("pref:power-third-party", "false");
 
@@ -374,6 +450,7 @@ describe("preferencesPageClient (#90, #109)", () => {
     expect(document.documentElement.dataset.unverifiedImports).toBeUndefined();
     expect(localStorage.getItem(PREF_KEYS.contentScale)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.sphereCardView)).toBeNull();
+    expect(localStorage.getItem(PREF_KEYS.showRecentHistory)).toBeNull();
     expect(localStorage.getItem(PREF_KEYS.showUnverifiedImports)).toBeNull();
     expect(queueEvents).toEqual([false]);
     expect(localStorage.getItem("pref:power-third-party")).toBeNull();
@@ -392,6 +469,10 @@ describe("preferencesPageClient (#90, #109)", () => {
     ).toBe(true);
     expect(
       q<HTMLInputElement>('input[name="pref-sphere-card-view"][value="full"]')
+        .checked,
+    ).toBe(true);
+    expect(
+      q<HTMLInputElement>('input[name="pref-show-recent-history"][value="on"]')
         .checked,
     ).toBe(true);
     expect(q<HTMLInputElement>("#pref-show-unverified-imports").checked).toBe(
@@ -450,7 +531,12 @@ describe("preferencesPageClient (#90, #109)", () => {
   });
 
   it("dismisses edition tooltips on Escape when focused and clears on focusin, change, or pointerleave", () => {
-    cleanup = initPreferencesPage();
+    const tooltipRuntime = initGlobalTooltipRuntime();
+    cleanup = () => {
+      tooltipRuntime.cleanup();
+      initPrefsCleanup();
+    };
+    const initPrefsCleanup = initPreferencesPage();
     const cardViewSegmented = q<HTMLElement>(
       '.pref-segmented[aria-label="Sphere Talent Cards"]',
     );
@@ -489,14 +575,19 @@ describe("preferencesPageClient (#90, #109)", () => {
     ultimate.dispatchEvent(new Event("change", { bubbles: true }));
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
 
-    // Dismiss again, then verify pointerleave keeps dismissal while radio stays focused.
+    // Dismiss again, then verify pointerout keeps dismissal while radio stays focused.
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(segmented.dataset.tooltipDismissed).toBe("true");
-    ultimate
-      .closest(".sphere-seg-option")
-      ?.dispatchEvent(new Event("pointerleave"));
+    ultimate.closest(".sphere-seg-option")?.dispatchEvent(
+      new MouseEvent("pointerout", {
+        bubbles: true,
+        relatedTarget: resetBtn,
+      }),
+    );
     expect(segmented.dataset.tooltipDismissed).toBe("true");
-    segmented.dispatchEvent(new Event("pointerleave"));
+    segmented.dispatchEvent(
+      new MouseEvent("pointerout", { bubbles: true, relatedTarget: resetBtn }),
+    );
     expect(segmented.dataset.tooltipDismissed).toBe("true");
 
     // Moving focus out of .pref-segmented clears dismissal via focusout.
@@ -505,21 +596,28 @@ describe("preferencesPageClient (#90, #109)", () => {
     );
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
 
-    // When focus is outside .pref-segmented, pointerleave clears dismissal.
+    // When focus is outside .pref-segmented, pointerout clears dismissal.
     resetBtn.focus();
     segmented.dataset.tooltipDismissed = "true";
-    segmented.dispatchEvent(new Event("pointerleave"));
+    segmented.dispatchEvent(
+      new MouseEvent("pointerout", { bubbles: true, relatedTarget: resetBtn }),
+    );
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
 
     // Cleanup detaches the global Escape listener.
-    cleanup();
+    tooltipRuntime.cleanup();
     polished.focus();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(segmented.dataset.tooltipDismissed).toBeUndefined();
   });
 
   it("blocks .info-tooltip clicks inside edition labels from toggling the enclosing radio", () => {
-    cleanup = initPreferencesPage();
+    const tooltipRuntime = initGlobalTooltipRuntime();
+    const initPrefsCleanup = initPreferencesPage();
+    cleanup = () => {
+      tooltipRuntime.cleanup();
+      initPrefsCleanup();
+    };
     const polished = q<HTMLInputElement>(
       'input[name="pref-power-edition"][value="polished"]',
     );

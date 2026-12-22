@@ -3,8 +3,8 @@ import {
   addToEditionBucket,
   getEntryUrl,
   pickFromBucket,
-} from "../../src/lib/entryDatabase";
-import type { PowerEdition } from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/lib/entryDatabase";
+import type { PowerEdition } from "../../sites/spheres/src/spheres/types";
 
 function bucketOf(...entries: Array<[PowerEdition | undefined, string]>) {
   const map = new Map();

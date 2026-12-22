@@ -1,0 +1,656 @@
+---
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import InfoTooltip from "@spheres-wiki/core/components/InfoTooltip.astro";
+import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro";
+import ThemeBuilder from "@spheres-wiki/core/components/ThemeBuilder.astro";
+import ThemePresetPicker from "@spheres-wiki/core/components/ThemePresetPicker.astro";
+import {
+  groupByPublisher,
+  isVisiblePublisherBook,
+  publisherSlug,
+} from "@/spheres/lib/bookCuration";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const store = await resolveEntryStore();
+const bookMetaMap = store.books;
+const visibleBooks = [...bookMetaMap.values()].filter(
+  (book) => !book.staged && isVisiblePublisherBook(book),
+);
+const publishers = groupByPublisher(visibleBooks).map((group) => ({
+  name: group.name,
+  slug: publisherSlug(group.name),
+}));
+
+const tabs = [
+  { label: "Display", slug: "display" },
+  { label: "Publishers", slug: "publishers" },
+  { label: "Rules & Editions", slug: "rules" },
+  { label: "Theme Builder", slug: "theme-builder" },
+];
+---
+<WikiPage
+  title="Preferences — Spheres Wiki"
+  description="Configure local reading display, publisher filters, and ruleset preferences for Spheres Wiki."
+  activeNamespace=""
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Preferences" },
+  ]} />
+
+  <div class="pref-page" data-preferences-page>
+    <header class="pref-header">
+      <h1 class="page-title">Preferences</h1>
+      <p class="page-subtitle">Configure reading display, publishers, and ruleset options.</p>
+    </header>
+
+    <TabbedContent
+      id="pref-tabs"
+      tabs={tabs}
+      defaultTab="display"
+      system=""
+      tabListLabel="Preference sections"
+    >
+      <section slot="display" class="pref-tab-body" aria-labelledby="pref-heading-display">
+        <h2 id="pref-heading-display" class="sr-only">Display</h2>
+        <div class="pref-panel">
+        <div class="pref-row pref-row--stack">
+          <div class="pref-row-copy">
+            <span class="pref-label" id="pref-theme-label">Color Theme</span>
+            <p class="pref-desc">
+              Match your device, pick a light or dark palette, or{" "}
+              <a class="pref-inline-link" href="#theme-builder">build your own</a>.
+            </p>
+          </div>
+          <ThemePresetPicker />
+        </div>
+
+        <div class="pref-row pref-row--stack">
+          <div class="pref-row-head">
+            <div class="pref-row-copy">
+              <span class="pref-label">Reading Text &amp; Card Size</span>
+              <p class="pref-desc">Scale entry cards, headings, and body prose from 85% to 125% while keeping sidebars and headers fixed.</p>
+            </div>
+            <div class="pref-stepper" role="group" aria-label="Reading text and card size">
+              <button
+                type="button"
+                id="pref-scale-down"
+                class="btn pref-scale-btn"
+                aria-label="Decrease reading text and card size"
+              >−</button>
+              <span id="pref-scale-value" class="pref-scale-value" aria-live="polite">100%</span>
+              <button
+                type="button"
+                id="pref-scale-up"
+                class="btn pref-scale-btn"
+                aria-label="Increase reading text and card size"
+              >+</button>
+              <button
+                type="button"
+                id="pref-scale-reset"
+                class="btn pref-scale-reset"
+                aria-label="Reset reading text and card size to 100%"
+              >Reset</button>
+            </div>
+          </div>
+
+          <div class="pref-preview-card" aria-label="Live reading size preview">
+            <div class="pref-preview-header">
+              <span class="pref-preview-title">Sample Talent</span>
+              <span class="pref-preview-source">Core Reference</span>
+            </div>
+            <div class="entry-description pref-preview-body">
+              <p>Talents, class features, and article prose adjust to this scale across the wiki while navigation chrome remains steady.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pref-row">
+          <div class="pref-row-copy">
+            <span class="pref-label">Sphere Talent Cards</span>
+            <p class="pref-desc">Choose whether talent and feat cards on sphere pages open with full text or compact summaries by default.</p>
+          </div>
+          <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Sphere Talent Cards">
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-sphere-card-view" value="full" checked />
+              <span>Full text</span>
+            </label>
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-sphere-card-view" value="compact" />
+              <span>Summaries</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pref-row">
+          <div class="pref-row-copy">
+            <span class="pref-label">Recent History</span>
+            <p class="pref-desc">Show recently visited and pinned page cards below the search bar on the Home and Search pages.</p>
+          </div>
+          <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Recent History">
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-show-recent-history" value="on" checked />
+              <span>On</span>
+            </label>
+            <label class="sphere-seg-option">
+              <input type="radio" name="pref-show-recent-history" value="off" />
+              <span>Off</span>
+            </label>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section slot="publishers" class="pref-tab-body" aria-labelledby="pref-heading-publishers">
+        <h2 id="pref-heading-publishers" class="sr-only">Publishers</h2>
+        <div class="pref-panel">
+        <div class="pref-section-bar">
+          <p class="pref-desc">Choose which publishers appear across search, feat catalogs, tag indexes, and sphere listings. Built-in and core Pathfinder rules always remain visible. Unchecking <strong>Diamond Recreational Studios</strong> while using Polished automatically restores superseded plain <em>Ultimate Spheres of Power</em> entries.</p>
+          <div class="pref-actions">
+            <button type="button" id="pref-publishers-show-all" class="btn">Show all</button>
+            <button type="button" id="pref-publishers-hide-all" class="btn">Hide all</button>
+          </div>
+        </div>
+
+        <div class="pref-check-list" role="group" aria-label="Visible publishers">
+          {publishers.map((pub) => (
+            <label class="pref-check-row">
+              <input
+                type="checkbox"
+                data-pref-publisher={pub.slug}
+                value={pub.slug}
+                checked
+              />
+              <span class="pref-check-title">{pub.name}</span>
+            </label>
+          ))}
+        </div>
+        </div>
+      </section>
+
+      <section slot="rules" class="pref-tab-body" aria-labelledby="pref-heading-rules">
+        <h2 id="pref-heading-rules" class="sr-only">Rules &amp; Editions</h2>
+        <div class="pref-panel">
+        <div class="pref-row">
+          <div class="pref-row-copy">
+            <span class="pref-label">Spheres of Power Edition</span>
+            <p class="pref-desc">Choose which Spheres of Power edition to read. Not sure? Stick with Polished.</p>
+          </div>
+          <div class="sphere-segmented pref-segmented" role="radiogroup" aria-label="Spheres of Power Edition">
+            <label class="sphere-seg-option">
+              <input
+                type="radio"
+                name="pref-power-edition"
+                value="polished"
+                aria-label="Polished"
+                aria-describedby="pref-edition-tip-polished"
+                checked
+              />
+              <span>
+                Polished
+                <InfoTooltip
+                  id="pref-edition-tip-polished"
+                  align="start"
+                  text="Recommended. Ultimate Spheres of Power with Diamond-Polished Spheres reworks (such as the Dark Sphere) replacing older versions. Hiding Diamond Recreational Studios under Publishers automatically restores those superseded Ultimate entries."
+                />
+              </span>
+            </label>
+            <label class="sphere-seg-option">
+              <input
+                type="radio"
+                name="pref-power-edition"
+                value="ultimate"
+                aria-label="Ultimate"
+                aria-describedby="pref-edition-tip-ultimate"
+              />
+              <span>
+                Ultimate
+                <InfoTooltip
+                  id="pref-edition-tip-ultimate"
+                  align="center"
+                  text="Ultimate Spheres of Power rules and supplements without Diamond-Polished reworks."
+                />
+              </span>
+            </label>
+            <label class="sphere-seg-option">
+              <input
+                type="radio"
+                name="pref-power-edition"
+                value="original"
+                aria-label="Original"
+                aria-describedby="pref-edition-tip-original"
+              />
+              <span>
+                Original
+                <InfoTooltip
+                  id="pref-edition-tip-original"
+                  align="end"
+                  text="Original Spheres of Power and pre-Ultimate handbooks."
+                />
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <label class="pref-check-row pref-check-row--standalone">
+          <input type="checkbox" id="pref-show-april-fools" checked />
+          <span class="pref-check-content">
+            <span class="pref-check-title">Show April Fools content</span>
+            <span class="pref-desc">Include joke and seasonal supplements published on April 1st.</span>
+          </span>
+        </label>
+
+        <div class="pref-check-row pref-check-row--standalone">
+          <input type="checkbox" id="pref-show-unverified-imports" />
+          <div class="pref-check-content">
+            <label class="pref-check-title" for="pref-show-unverified-imports">Show unverified auto-imports</label>
+            <span class="pref-desc">Preview newly synced Wikidot pages awaiting verification in the <a class="pref-inline-link" href={url("/import-queue/")}>Import Queue</a>. Off by default; never alters verified production pages.</span>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <div slot="theme-builder" class="pref-tab-body">
+        <ThemeBuilder showHeading={false} />
+      </div>
+    </TabbedContent>
+
+    <div class="pref-footer">
+      <button type="button" id="resetPrefsBtn" class="btn">Restore Defaults</button>
+      <p class="pref-footer-note">
+        Preferences save locally in your browser (color theme is preserved on reset). <a href={url("/privacy/")}>Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+</WikiPage>
+
+<script>
+  import "@/spheres/lib/preferencesPageClient";
+  import "@spheres-wiki/core/theme/themeBuilderClient";
+</script>
+
+<style>
+  .pref-page {
+    --rail-w: 0px;
+    --content-gap: 0rem;
+  }
+
+  .pref-header {
+    margin-bottom: var(--sp-4);
+  }
+
+  .pref-header .page-subtitle {
+    margin-bottom: 0;
+  }
+
+  .pref-tab-body {
+    width: 100%;
+  }
+
+  .pref-panel {
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+
+  .pref-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-4);
+  }
+
+  .pref-row + .pref-row,
+  .pref-row + .pref-check-row {
+    border-top: 1px solid var(--clr-border);
+  }
+
+  .pref-row--stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pref-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+  }
+
+  .pref-row-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .pref-label,
+  .pref-check-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--clr-text);
+  }
+
+  .pref-desc {
+    max-width: 66ch;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    line-height: 1.45;
+  }
+
+  .pref-stepper {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    flex-shrink: 0;
+  }
+
+  .pref-scale-btn,
+  .pref-scale-reset {
+    min-height: 36px;
+    justify-content: center;
+  }
+
+  .pref-scale-btn {
+    min-width: 36px;
+    padding: 0 var(--sp-2);
+    font-size: var(--fs-md);
+    line-height: 1;
+  }
+
+  .pref-scale-btn[aria-disabled="true"],
+  .pref-scale-reset[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .pref-scale-btn[aria-disabled="true"]:hover,
+  .pref-scale-reset[aria-disabled="true"]:hover {
+    background: none;
+    color: var(--clr-muted);
+    border-color: var(--clr-border);
+  }
+
+  .pref-scale-value {
+    min-width: 3.25rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--clr-text);
+  }
+
+  .pref-preview-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-active);
+    border-radius: var(--radius);
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .pref-preview-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    margin-bottom: 4px;
+  }
+
+  .pref-preview-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--clr-active);
+  }
+
+  .pref-preview-source {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--clr-muted);
+  }
+
+  .pref-preview-body {
+    margin-bottom: 0;
+  }
+
+  .pref-section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--clr-border);
+  }
+
+  .pref-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-shrink: 0;
+  }
+
+  .pref-check-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 640px) {
+    .pref-check-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pref-check-list .pref-check-row + .pref-check-row {
+      border-top: none;
+    }
+
+    .pref-check-list .pref-check-row:nth-child(n + 3) {
+      border-top: 1px solid var(--clr-border);
+    }
+
+    .pref-check-list .pref-check-row:nth-child(even) {
+      border-left: 1px solid var(--clr-border);
+    }
+  }
+
+  .pref-check-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .pref-check-row + .pref-check-row {
+    border-top: 1px solid var(--clr-border);
+  }
+
+  .pref-check-row:hover {
+    background: color-mix(in srgb, var(--clr-active) 4%, var(--clr-bg));
+  }
+
+  .pref-check-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--clr-active);
+    cursor: pointer;
+  }
+
+  .pref-check-row--standalone {
+    align-items: flex-start;
+  }
+
+  .pref-check-row--standalone input[type="checkbox"] {
+    margin-top: 3px;
+  }
+
+  .pref-check-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pref-segmented {
+    overflow: visible;
+  }
+
+  .pref-segmented .sphere-seg-option:first-child > span {
+    border-top-left-radius: calc(var(--radius) - 1px);
+    border-bottom-left-radius: calc(var(--radius) - 1px);
+  }
+
+  .pref-segmented .sphere-seg-option:last-child > span {
+    border-top-right-radius: calc(var(--radius) - 1px);
+    border-bottom-right-radius: calc(var(--radius) - 1px);
+  }
+
+  .pref-segmented .sphere-seg-option input:checked + span :global(.info-icon) {
+    opacity: 0.85;
+  }
+
+  .pref-segmented .sphere-seg-option input:checked + span :global(.info-tooltip:hover .info-icon),
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-icon) {
+    opacity: 1;
+  }
+
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip-content) {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(-8px) scale(1);
+  }
+
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip::after) {
+    pointer-events: auto;
+  }
+
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip--start .info-tooltip-content),
+  .pref-segmented .sphere-seg-option input:focus-visible + span :global(.info-tooltip--end .info-tooltip-content) {
+    transform: translateY(-8px) scale(1);
+  }
+
+  .pref-segmented[data-tooltip-dismissed="true"] .sphere-seg-option > span :global(.info-tooltip .info-tooltip-content),
+  .pref-segmented[data-tooltip-dismissed="true"] .sphere-seg-option input:focus-visible + span :global(.info-tooltip .info-tooltip-content) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .pref-segmented[data-tooltip-dismissed="true"] .sphere-seg-option > span :global(.info-tooltip::after),
+  .pref-segmented[data-tooltip-dismissed="true"] .sphere-seg-option input:focus-visible + span :global(.info-tooltip::after) {
+    pointer-events: none;
+  }
+
+  .pref-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--clr-border);
+  }
+
+  .pref-footer-note {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+  }
+
+  .pref-footer-note a,
+  .pref-inline-link {
+    color: var(--clr-active);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .pref-row,
+    .pref-row-head,
+    .pref-section-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--sp-3);
+    }
+
+    .pref-segmented {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .pref-segmented .sphere-seg-option {
+      flex: 1 1 auto;
+    }
+
+    .pref-segmented .sphere-seg-option > span {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
+    }
+
+    .pref-scale-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .pref-scale-reset {
+      min-height: 44px;
+    }
+
+    .pref-check-row {
+      min-height: 44px;
+    }
+
+    .pref-actions .btn,
+    .pref-footer .btn {
+      min-height: 44px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pref-page :global(.tab-nav) {
+      margin-left: calc(-1 * var(--sp-5));
+      margin-right: calc(-1 * var(--sp-5));
+      padding-left: var(--sp-5);
+      padding-right: var(--sp-5);
+    }
+  }
+
+  /* When the 3-option segmented bar wraps 2+1 on very narrow viewports,
+     option 2 sits at the right edge of row 1; align its tooltip to the end
+     so it never overflows the viewport or inflates scrollWidth. */
+  @media (max-width: 370px) {
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip .info-tooltip-content) {
+      left: auto;
+      right: -8px;
+      transform: translateY(-4px) scale(0.95);
+    }
+
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip:hover .info-tooltip-content),
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip:focus-within .info-tooltip-content),
+    .pref-segmented .sphere-seg-option:nth-child(2) input:focus-visible + span :global(.info-tooltip .info-tooltip-content) {
+      transform: translateY(-8px) scale(1);
+    }
+
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip .info-tooltip-content::before),
+    .pref-segmented .sphere-seg-option:nth-child(2) > span :global(.info-tooltip .info-tooltip-content::after) {
+      right: 14px;
+      left: auto;
+      transform: translateX(50%);
+    }
+  }
+</style>

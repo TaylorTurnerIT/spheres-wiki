@@ -5,7 +5,7 @@ import {
   canonicalSphereId,
   contentEntryKey,
   sourceBookInitials,
-} from "../../src/lib/entryIdentity";
+} from "../../sites/spheres/src/spheres/lib/entryIdentity";
 
 describe("sourceBookInitials", () => {
   it("returns clean lowercase initials", () => {

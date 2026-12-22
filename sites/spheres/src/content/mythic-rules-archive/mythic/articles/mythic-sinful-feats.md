@@ -1,0 +1,14 @@
+---
+id: mythic-sinful-feats
+name: Mythic Sinful Feats
+tags: []
+summary: "Rules for the mythic Lustful feat, granting mythic-tier bonuses to Bluff and Diplomacy checks."
+---
+
+## Lustful (Mythic, Sinful)
+
+You are the living embodiment of lust.
+
+**Prerequisite:** Lustful<sup>ARG</sup>
+
+**Benefit:** You add your mythic tier as a bonus on Bluff checks to make someone believe that you wish to have sexual relations with them and on Diplomacy checks to improve their attitude toward you if you are able to entice them into sexual activity. You gain the listed benefits for lustful activity for 24 hours after sexual gratification. You can double the bonus you gain from this feat as a swift action, though this reduces the remaining duration of the effect to a number of rounds equal to your mythic tier.

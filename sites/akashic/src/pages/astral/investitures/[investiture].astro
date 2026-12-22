@@ -1,0 +1,49 @@
+---
+import { render } from "astro:content";
+import AkashicEntryDetail from "@/akashic/components/AkashicEntryDetail.astro";
+import {
+  loadAkashicCatalog,
+  type AkashicInvestitureEntry,
+} from "@/akashic/lib/akashicCatalog";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
+  return catalog.investitures.map((inv) => ({
+    params: { investiture: inv.id },
+    props: { inv },
+  }));
+}
+
+interface Props {
+  inv: AkashicInvestitureEntry;
+}
+
+const { inv } = Astro.props;
+const catalog = await loadAkashicCatalog();
+const raw = catalog.store.rawEntries.get(`investiture:astral:${inv.id}`);
+const rendered = raw ? await render(raw) : null;
+const sourceBook = catalog.books.get(inv.sourceBook);
+---
+
+<AkashicEntryDetail
+  system="astral"
+  title={`${inv.name} — Akashic Mysteries Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Astral & Titles", href: url("/astral/") },
+    { label: "Investitures", href: url("/astral/investitures/") },
+    { label: inv.name },
+  ]}
+  name={inv.name}
+  tagIds={inv.tags}
+  tagMap={catalog.tagMap}
+  bookMetaMap={catalog.books}
+  sourceBook={sourceBook}
+  Content={rendered?.Content}
+  headings={rendered?.headings ?? []}
+  summary={inv.summary}
+  body={inv.body}
+  metadata={inv.requires ? { Prerequisites: inv.requires } : undefined}
+  pagefindFilters={["Investiture"]}
+/>

@@ -1,0 +1,83 @@
+---
+import "../styles/components/store-bar.css";
+import BookCard from './BookCard.astro';
+import type { CoreBookMeta } from '../contracts/entryPlugin';
+import { url } from '../lib/url';
+
+type ShelfBook = CoreBookMeta & { isComingSoon?: boolean };
+
+interface Props {
+  latestBooks?: ShelfBook[];
+  coreBooks: ShelfBook[];
+  /** Header row and top rule; off where the page has its own title. */
+  showHeader?: boolean;
+  /** Load up to the first 2 Core Books covers eagerly (or a custom count; `priority` on the first cover) for above-the-fold showcases. */
+  eagerCoreBooks?: boolean | number;
+  title?: string;
+  browseHref?: string;
+}
+
+const EAGER_CORE_BOOK_LIMIT = 2;
+
+const {
+  latestBooks = [],
+  coreBooks,
+  showHeader = true,
+  eagerCoreBooks = false,
+  title = "Featured Books",
+  browseHref = "/store/",
+} = Astro.props;
+const eagerCoreCount =
+  typeof eagerCoreBooks === "number"
+    ? Math.max(0, eagerCoreBooks)
+    : eagerCoreBooks
+      ? EAGER_CORE_BOOK_LIMIT
+      : 0;
+const firstPriorityCoreIndex =
+  eagerCoreCount > 0
+    ? coreBooks.findIndex((book) => !book.isComingSoon)
+    : -1;
+---
+<div class:list={["home-store", !showHeader && "home-store--bare"]}>
+  {showHeader && (
+    <div class="home-store-header">
+      <span class="home-store-title">{title}</span>
+      <a class="home-store-browse" href={url(browseHref)}>Browse all →</a>
+    </div>
+  )}
+
+  <div class="home-store-body">
+    {coreBooks.length > 0 && (
+      <div class="home-store-item home-store-item--core">
+        <slot name="core-heading">
+          <div class="home-store-group-label">Core Books</div>
+        </slot>
+        <div class="home-store-core-row">
+          {coreBooks.map((book, index) => (
+            <BookCard
+              book={book}
+              comingSoon={book.isComingSoon}
+              eager={index < eagerCoreCount}
+              priority={index === firstPriorityCoreIndex}
+            />
+          ))}
+        </div>
+      </div>
+    )}
+
+    {coreBooks.length > 0 && latestBooks.length > 0 && (
+      <div class="home-store-divider" aria-hidden="true"></div>
+    )}
+
+    {latestBooks.length > 0 && (
+      <div class="home-store-item home-store-item--latest">
+        <slot name="latest-heading">
+          <div class="home-store-group-label">Latest Releases</div>
+        </slot>
+        <div class="home-store-row">
+          {latestBooks.map(book => <BookCard book={book} comingSoon={book.isComingSoon} />)}
+        </div>
+      </div>
+    )}
+  </div>
+</div>

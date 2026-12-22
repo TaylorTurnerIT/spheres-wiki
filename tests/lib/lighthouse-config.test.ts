@@ -22,24 +22,44 @@ const lighthouseConfig = JSON.parse(
     };
   };
 };
-const deployWorkflow = readFileSync(
-  new URL("../../.github/workflows/deploy.yml", import.meta.url),
+const verifyWorkflow = readFileSync(
+  new URL("../../.github/workflows/verify-wiki.yml", import.meta.url),
   "utf8",
 );
-const deployWorkflowParsed = parse(deployWorkflow) as {
+const verifyWorkflowParsed = parse(verifyWorkflow) as {
   jobs: Record<string, { steps?: Array<Record<string, any>> }>;
 };
 const tabbedContent = readFileSync(
-  new URL("../../src/components/TabbedContent.astro", import.meta.url),
+  new URL(
+    "../../packages/core/src/components/TabbedContent.astro",
+    import.meta.url,
+  ),
   "utf8",
 );
 const tabbedContentClient = readFileSync(
-  new URL("../../src/lib/tabbedContentClient.ts", import.meta.url),
+  new URL(
+    "../../packages/core/src/lib/tabbedContentClient.ts",
+    import.meta.url,
+  ),
   "utf8",
 );
 const castingTraditionsPage = readFileSync(
   new URL(
-    "../../src/pages/power/casting-traditions/index.astro",
+    "../../sites/spheres/src/pages/power/casting-traditions/index.astro",
+    import.meta.url,
+  ),
+  "utf8",
+);
+const traditionBuilderComponent = readFileSync(
+  new URL(
+    "../../packages/spheres/src/castingTraditions/TraditionBuilder.astro",
+    import.meta.url,
+  ),
+  "utf8",
+);
+const traditionBuilderClient = readFileSync(
+  new URL(
+    "../../packages/spheres/src/castingTraditions/traditionBuilderClient.ts",
     import.meta.url,
   ),
   "utf8",
@@ -69,21 +89,33 @@ describe("Lighthouse CI deployment-path configuration", () => {
     const { assertions } = lighthouseConfig.ci.assert;
 
     expect(assertions["errors-in-console"]).toEqual(["error", { minScore: 1 }]);
+    expect(assertions["categories:performance"]).toEqual([
+      "error",
+      { minScore: 0.9 },
+    ]);
+    expect(assertions["largest-contentful-paint"]).toEqual([
+      "error",
+      { maxNumericValue: 2500 },
+    ]);
+    expect(assertions["total-blocking-time"]).toEqual([
+      "error",
+      { maxNumericValue: 200 },
+    ]);
     expect(assertions["cumulative-layout-shift"]).toEqual([
       "error",
-      { maxNumericValue: 0.1 },
+      { maxNumericValue: 0.05 },
     ]);
   });
 
   it("uses the real Preview server without rewriting the build tree", () => {
-    expect(deployWorkflow).toContain("bun run preview -- --host 127.0.0.1");
-    expect(deployWorkflow).toContain("http://127.0.0.1:4321/");
-    expect(deployWorkflow).not.toContain("ln -sfn . dist/spheres-wiki");
+    expect(verifyWorkflow).toContain("bun run preview -- --host 127.0.0.1");
+    expect(verifyWorkflow).toContain("http://127.0.0.1:4321/");
+    expect(verifyWorkflow).not.toContain("ln -sfn . dist/spheres-wiki");
     expect(existsSync(path.join(workflowsDir, "test.yml"))).toBe(false);
   });
 
   it("makes full CI builds independent of shallow PR checkouts", () => {
-    const checkSteps = deployWorkflowParsed.jobs.checks.steps ?? [];
+    const checkSteps = verifyWorkflowParsed.jobs.checks.steps ?? [];
     const checkout = checkSteps.find(
       (step) =>
         typeof step.uses === "string" &&
@@ -94,9 +126,7 @@ describe("Lighthouse CI deployment-path configuration", () => {
       checkSteps.some(
         (step) =>
           typeof step.run === "string" &&
-          step.run.includes(
-            `FALLOW_AUDIT_BASE=origin/\${GITHUB_BASE_REF:-main}`,
-          ),
+          step.run.includes(`FALLOW_AUDIT_BASE=origin/\${CI_BASE_REF:-main}`),
       ),
     ).toBe(true);
   });
@@ -104,23 +134,27 @@ describe("Lighthouse CI deployment-path configuration", () => {
   it("keeps large casting-tradition payloads behind base-path routes", () => {
     expect(tabbedContent).toContain("data-tab-content-src");
     expect(tabbedContent).toContain("deferredTabs");
-    expect(tabbedContent).toContain("@/lib/tabbedContentClient");
+    expect(tabbedContent).toContain("../lib/tabbedContentClient");
     expect(tabbedContentClient).toContain("tab-content:loaded");
-    expect(tabbedContentClient).toContain("DOMContentLoaded");
+    expect(tabbedContentClient).toContain("mountOncePerPage");
     expect(tabbedContentClient).toContain("setTimeout(activateInitialTab, 0)");
-    expect(tabbedContentClient).toContain('document.readyState !== "loading"');
+    expect(tabbedContentClient).toContain("immediate: true");
     expect(tabbedContentClient).toContain("initializedContainers");
     expect(tabbedContentClient).toContain("containers.every");
     expect(castingTraditionsPage).toContain(
       'deferredContentBase={url("/power/casting-traditions/tabs")}',
     );
     expect(castingTraditionsPage).toContain(
-      'data-builder-data-src={url("/power/casting-traditions/builder-data.json")}',
+      'builderDataSrc={url("/power/casting-traditions/builder-data.json")}',
     );
-    expect(castingTraditionsPage).toContain("DOMContentLoaded");
-    expect(castingTraditionsPage).toContain(
+    expect(traditionBuilderComponent).toContain(
+      "data-builder-data-src={builderDataSrc}",
+    );
+    expect(traditionBuilderClient).toContain("DOMContentLoaded");
+    expect(traditionBuilderClient).toContain(
       'document.readyState !== "loading"',
     );
     expect(castingTraditionsPage).not.toContain("tradition-builder-data");
+    expect(traditionBuilderComponent).not.toContain("tradition-builder-data");
   });
 });

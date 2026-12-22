@@ -1,0 +1,159 @@
+@layer tokens {
+  /* ── Structural design tokens ─────────────────────────────
+   Color theme palettes (`:root` light default, all 21 `:root[data-theme]`,
+   and system `--clr-ns` / `--clr-active` scopes) are generated at build time
+   from `src/config/themes.ts` by `src/spheres/styles/themes.css.ts`. */
+  :root {
+    /* Typography */
+    --font-display: "Cinzel", "Cinzel Fallback", Georgia, serif;
+    --font-body: "Crimson Text", "Crimson Text Fallback", Georgia, serif;
+
+    /* Type scale */
+    --content-scale: 1;
+    --fs-h1: 1.65rem;
+    --fs-h2: 1.45rem;
+    --fs-h3: 1.2rem;
+    --fs-title: 1.25rem;
+    --fs-input-mobile: 1rem;
+    --fs-xl-base: 1.3rem; /* 20px        — site title              */
+    --fs-lg-base: 1.125rem; /* 18px        — prose h2                */
+    --fs-body-base: clamp(
+      1rem,
+      0.95rem +
+      0.25vw,
+      1.125rem
+    ); /* 16→18px fluid — body prose      */
+    --fs-md-base: clamp(
+      0.9375rem,
+      0.9rem +
+      0.25vw,
+      1rem
+    ); /* 15→16px fluid — talent, nav     */
+    --fs-base-base: 0.875rem; /* 14px        — compact nav links       */
+    --fs-sm-base: 0.8125rem; /* 13px        — sidebar, tabs           */
+    --fs-xs-base: 0.75rem; /* 12px        — metadata, callouts      */
+
+    --fs-xl: var(--fs-xl-base);
+    --fs-lg: var(--fs-lg-base);
+    --fs-body: var(--fs-body-base);
+    --fs-md: var(--fs-md-base);
+    --fs-base: var(--fs-base-base);
+    --fs-sm: var(--fs-sm-base);
+    --fs-xs: var(--fs-xs-base);
+    --fs-2xs: 0.75rem; /* 12px        — small labels (was 11px) */
+    --fs-3xs: 0.75rem; /* 12px        — micro caps (was 10px)   */
+
+    /* Radius scale */
+    --radius-sm: 3px;
+    --radius-md: 4px;
+    --radius: var(--radius-md);
+    --radius-lg: 6px;
+    --radius-xl: 10px;
+    --radius-pill: 999px;
+
+    /* Z-index scale */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-sticky: 20;
+    --z-jump: 25;
+    --z-jump-loupe: 26;
+    --z-hero: 30;
+    --z-dropdown: 40;
+    --z-tooltip-bridge: 49;
+    --z-header: 50;
+    --z-modal: 100;
+    --z-floating: 200;
+    --z-popover: 1000;
+    --z-skip: 9999;
+    --z-tooltip: 10000;
+
+    /* Layout */
+    --sidebar-w: 210px;
+    --rail-w: 180px;
+    --max-w: 1440px;
+    --header-h: 3.5rem; /* sticky offsets reference this, not a hardcoded value */
+
+    /* Spacing scale */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-7: 32px; /* section-group rhythm */
+    --sp-8: 48px; /* major section break  */
+
+    /* Elevation — shadow only on hover/floating; rest state is border-defined */
+    --shadow-raised: 0 3px 12px rgba(0, 0, 0, 0.1); /* card hover            */
+    --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.15); /* dropdowns, popovers   */
+    --shadow-lifted: 0 12px 24px -8px rgba(0, 0, 0, 0.2); /* store-card hover    */
+    --shadow-hero-search: 0 4px 16px rgba(0, 0, 0, 0.06);
+    --shadow-drop-icon: 0px 1.5px 2px rgba(0, 0, 0, 0.35);
+    --shadow-drop-pub: 0 2px 4px rgba(0, 0, 0, 0.25);
+    --shadow-drop-badge: 0 2px 4px rgba(0, 0, 0, 0.15);
+    --shadow-drop-panel: 0 1px 2px rgba(0, 0, 0, 0.15);
+    --shadow-drop-collage: 0 2px 6px rgba(0, 0, 0, 0.28);
+    --backdrop-modal: rgba(0, 0, 0, 0.55);
+    --mask-fade-right: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+    --hero-canvas-light: color-mix(in srgb, var(--clr-surface) 78%, #ffffff);
+    --hero-glow-light: color-mix(in srgb, var(--clr-surface) 38%, #ffffff);
+    /* Higher-contrast neutral ink for bold prose so strong labels scan quickly. */
+    --clr-text-strong: color-mix(in srgb, var(--clr-text) 25%, #000000);
+  }
+
+  /* Dark elevation shadows shared by all dark presets and dark custom themes. */
+  :root[data-polarity="dark"],
+  :root[data-theme="custom"][data-polarity="dark"] {
+    --shadow-raised: 0 3px 12px rgba(0, 0, 0, 0.5);
+    --shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.6);
+    --shadow-lifted: 0 12px 24px -8px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Polarity-aware bold ink shared by all presets, custom themes, and previews. */
+  :root[data-polarity="dark"],
+  :root[data-theme="custom"][data-polarity="dark"],
+  :root .theme-preview[data-polarity="dark"] {
+    --clr-text-strong: color-mix(in srgb, var(--clr-text) 20%, #ffffff);
+  }
+  :root .theme-preview[data-polarity="light"] {
+    --clr-text-strong: color-mix(in srgb, var(--clr-text) 25%, #000000);
+  }
+
+  /* Tag-tier derived tokens. The .theme-preview aliases keep the Theme Builder
+   preview on its own polarity, whatever polarity the page has. */
+  .talent-tag,
+  :root .theme-preview[data-polarity="light"] .talent-tag {
+    --clr-tag-tier-base: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 55%,
+      #000 45%
+    ); /* Base Ability — dark system */
+    --clr-tag-tier-basic: var(--clr-ns, var(--clr-brand)); /* Basic talent */
+    --clr-tag-tier-adv: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 60%,
+      #152 40%
+    ); /* Advanced talent — muted system */
+  }
+  /* Dark accents are pastels: lighten the tiers instead of mixing in black. */
+  @media screen {
+    :root[data-polarity="dark"] .talent-tag,
+    :root .theme-preview[data-polarity="dark"] .talent-tag {
+      --clr-tag-tier-base: color-mix(
+        in srgb,
+        var(--clr-ns, var(--clr-brand)) 55%,
+        var(--clr-text) 45%
+      );
+      --clr-tag-tier-adv: color-mix(
+        in srgb,
+        var(--clr-ns, var(--clr-brand)) 70%,
+        #cfe8d8 30%
+      );
+    }
+  }
+}

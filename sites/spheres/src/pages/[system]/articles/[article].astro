@@ -1,0 +1,205 @@
+---
+import { render } from "astro:content";
+import MagicItemArticleCatalog from "@/spheres/components/MagicItemArticleCatalog.astro";
+import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
+import { SYSTEMS } from "@/config/site";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import {
+  type ArticlePath,
+  buildArticlePaths,
+  getCanonicalArticleHref,
+} from "@/spheres/lib/articleRoutes";
+import type { RenderedHeading } from "@spheres-wiki/core/lib/articleToc";
+import { MAGIC_ITEM_CATALOG_HEADING } from "@/spheres/lib/magicItemCatalog";
+import {
+  buildArticleMagicItemsIndex,
+  getMagicItemsForArticle,
+} from "@/spheres/lib/magicItemCategories";
+import { supersededKeysByPolished } from "@/spheres/lib/editionCounterparts";
+import {
+  buildWildMagicSphereTables,
+  type WildMagicSphereTableLink,
+} from "@/spheres/lib/systemLanding";
+import type { ArticleEntry, MagicItemEntry, SphereEntry } from "@/spheres/types";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const WILD_MAGIC_TABLES_HEADING: RenderedHeading = {
+  depth: 2,
+  slug: "wild-magic-tables-by-sphere",
+  text: "Wild Magic Tables by Sphere",
+};
+
+type Props = ArticlePath["props"] & {
+  magicItems: MagicItemEntry[];
+  supersededMagicItems: Set<string>;
+  wildMagicTables: WildMagicSphereTableLink[];
+};
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+  const articleMap = store.of<ArticleEntry>("article");
+  const magicItemMap = store.of<MagicItemEntry>("magic-item");
+  const sphereMap = store.of<SphereEntry>("sphere");
+  const bookMetaMap = store.books;
+  const allCollEntries = store.rawEntries;
+  const magicItemsIndex = buildArticleMagicItemsIndex(
+    magicItemMap.values(),
+    bookMetaMap,
+  );
+  const supersededMagicItems = supersededKeysByPolished(
+    magicItemMap.values(),
+    bookMetaMap,
+  );
+  return buildArticlePaths(
+    articleMap.values(),
+    allCollEntries,
+    bookMetaMap,
+    store.patchBooksOf.bind(store),
+  )
+    .filter((path) => Boolean(path.params.system && path.params.system in SYSTEMS))
+    .map((path) => ({
+      ...path,
+      props: {
+        ...path.props,
+        magicItems: getMagicItemsForArticle(path.props.article, magicItemsIndex),
+        supersededMagicItems,
+        wildMagicTables:
+          path.props.article.system === "power" &&
+          path.props.article.id === "wild-magic"
+            ? buildWildMagicSphereTables(
+                { articleMap, bookMetaMap, sphereMap },
+                path.props.edition?.currentEdition,
+              )
+            : [],
+      },
+    }));
+}
+
+const {
+  article,
+  collEntry,
+  book,
+  edition,
+  supersededByPolished,
+  patchBookTitles,
+  magicItems,
+  supersededMagicItems,
+  wildMagicTables,
+} =
+  Astro.props as Props;
+const { Content, headings } = await render(collEntry);
+const { books: bookMetaMap } = await resolveEntryStore();
+const takenSlugs = new Set(headings.map((heading) => heading.slug));
+const tocHeadings = [
+  ...headings,
+  ...(magicItems.length > 0 && !takenSlugs.has(MAGIC_ITEM_CATALOG_HEADING.slug)
+    ? [MAGIC_ITEM_CATALOG_HEADING]
+    : []),
+  ...(wildMagicTables.length > 0 &&
+  !takenSlugs.has(WILD_MAGIC_TABLES_HEADING.slug)
+    ? [WILD_MAGIC_TABLES_HEADING]
+    : []),
+];
+
+const canonicalAlias = getCanonicalArticleHref(article.system, article.id);
+---
+
+<ArticlePage
+  article={article}
+  book={book}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  patchBookTitles={patchBookTitles}
+  headings={tocHeadings}
+  canonicalPath={canonicalAlias}
+  noindex={Boolean(canonicalAlias)}
+  pagefindIgnore={Boolean(canonicalAlias)}
+>
+  <Content />
+  {magicItems.length > 0 && (
+    <MagicItemArticleCatalog
+      items={magicItems}
+      bookMetaMap={bookMetaMap}
+      articleEdition={edition?.currentEdition}
+      supersededKeys={supersededMagicItems}
+      takenIds={headings.map((heading) => heading.slug)}
+    />
+  )}
+  {wildMagicTables.length > 0 && (
+    <section class="wild-magic-tables" data-pagefind-ignore>
+      <h2 id={WILD_MAGIC_TABLES_HEADING.slug}>{WILD_MAGIC_TABLES_HEADING.text}</h2>
+      <p class="wm-tables-intro">
+        Select a sphere to view its d100 wild magic event table.
+      </p>
+      <ul class="wm-tables-list">
+        {wildMagicTables.map((table) => (
+          <li
+            class="wm-table-item"
+            data-pref-system="power"
+            data-pref-provenance={table.provenance}
+          >
+            <a href={url(table.href)} class="wm-table-link" data-astro-prefetch="hover">
+              {table.sphereName}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</ArticlePage>
+
+<style>
+  .wild-magic-tables {
+    margin-top: var(--sp-7);
+  }
+  .wm-tables-intro {
+    color: var(--clr-muted);
+    font-style: italic;
+    margin: 0 0 var(--sp-3);
+  }
+  .wild-magic-tables .wm-tables-list {
+    list-style: none;
+    margin: 0;
+    padding: var(--sp-2) var(--sp-3);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 2px 14px;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: 6px;
+  }
+  .wild-magic-tables .wm-table-item {
+    margin: 0;
+    padding: 0;
+  }
+  .wild-magic-tables .wm-table-link {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 6px;
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    color: var(--clr-ns);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.15s ease, padding-left 0.15s ease;
+  }
+  .wild-magic-tables .wm-table-link::before {
+    content: "›";
+    font-size: 1.2em;
+    line-height: 1;
+    opacity: 0.4;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .wild-magic-tables .wm-table-link:hover {
+    background: color-mix(in srgb, var(--clr-ns) 8%, transparent);
+    padding-left: 10px;
+    text-decoration: none;
+  }
+  .wild-magic-tables .wm-table-link:hover::before {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+</style>

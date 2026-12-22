@@ -2,17 +2,17 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import {
+  initThemeModal,
+  startThemeRuntime,
+} from "@spheres-wiki/core/theme/themeModalClient";
+import { saveCustomTheme } from "@spheres-wiki/core/theme/themeRuntime";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   DARK_THEMES,
   LIGHT_THEMES,
   THEME_BY_ID,
-} from "../../src/config/themes";
-import {
-  initThemeModal,
-  startThemeRuntime,
-} from "../../src/lib/themeModalClient";
-import { saveCustomTheme } from "../../src/lib/themeRuntime";
+} from "../../sites/spheres/src/config/themes";
 
 const BUILDER_HREF = "/preferences/#theme-builder";
 
@@ -72,6 +72,7 @@ describe("header theme modal", () => {
     cleanup();
     window.matchMedia = originalMatchMedia;
     localStorage.clear();
+    document.cookie = "sw_ui=; Path=/; Max-Age=0";
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.removeAttribute("data-polarity");
     document.documentElement.removeAttribute("style");
@@ -204,6 +205,17 @@ describe("header theme modal", () => {
     for (const listener of schemeListeners) listener();
     expect(document.documentElement.dataset.theme).toBe("light-sage");
   });
+
+  it("preserves a shared sw_ui cookie theme on initThemeModal instead of overwriting with system", () => {
+    const payload = encodeURIComponent(JSON.stringify({ theme: "dark-aon" }));
+    document.cookie = `sw_ui=${payload}; Path=/`;
+    cleanup();
+    cleanup = initThemeModal();
+    expect(document.documentElement.dataset.theme).toBe("dark-aon");
+    expect(document.documentElement.dataset.polarity).toBe("dark");
+    button().click();
+    expect(card("dark-aon").getAttribute("aria-pressed")).toBe("true");
+  });
 });
 
 /** Follow runtime (non-type) imports from one source module. */
@@ -216,11 +228,18 @@ function runtimeImportGraph(entry: string): Set<string> {
     seen.add(file);
     const source = readFileSync(file, "utf8");
     for (const match of source.matchAll(
-      /^\s*import\s+(?!type\b)(?:[^;'"]*?\sfrom\s+)?["']((?:@\/|\.\/)[^"']+)["']/gm,
+      /^\s*import\s+(?!type\b)(?:[^;'"]*?\sfrom\s+)?["']((?:@\/|@spheres-wiki\/core\/|\.\.?\/)[^"']+)["']/gm,
     )) {
-      const base = match[1].startsWith("@/")
-        ? path.resolve(process.cwd(), "src", match[1].slice(2))
-        : path.resolve(path.dirname(file), match[1]);
+      const spec = match[1];
+      const base = spec.startsWith("@/")
+        ? path.resolve(process.cwd(), "src", spec.slice(2))
+        : spec.startsWith("@spheres-wiki/core/")
+          ? path.resolve(
+              process.cwd(),
+              "packages/core/src",
+              spec.slice("@spheres-wiki/core/".length),
+            )
+          : path.resolve(path.dirname(file), spec);
       const resolved = [`${base}.ts`, base].find((item) => existsSync(item));
       if (resolved) queue.push(resolved);
     }
@@ -232,20 +251,30 @@ describe("theme modal payload budget", () => {
   const MATH_MODULES = /(themeSynth|colorMath|colorPareto)\.ts$/;
 
   it("keeps the color-math engine out of the site-wide header bundle", () => {
-    const graph = [...runtimeImportGraph("src/lib/themeModalClient.ts")];
+    const graph = [
+      ...runtimeImportGraph("packages/core/src/theme/themeModalClient.ts"),
+    ];
     expect(graph.length).toBeGreaterThan(3);
     expect(graph.filter((file) => MATH_MODULES.test(file))).toEqual([]);
-    const switcher = readFileSync("src/components/ThemeSwitcher.astro", "utf8");
+    const switcher = readFileSync(
+      "packages/core/src/components/ThemeSwitcher.astro",
+      "utf8",
+    );
     expect(switcher).not.toMatch(/themeSynth|colorMath|colorPareto/);
   });
 
   it("detects the engine from the builder, so the guard above is meaningful", () => {
-    const graph = [...runtimeImportGraph("src/lib/themeBuilderClient.ts")];
+    const graph = [
+      ...runtimeImportGraph("packages/core/src/theme/themeBuilderClient.ts"),
+    ];
     expect(graph.some((file) => MATH_MODULES.test(file))).toBe(true);
   });
 
   it("keeps the static dialog shell under 250 bytes", () => {
-    const switcher = readFileSync("src/components/ThemeSwitcher.astro", "utf8");
+    const switcher = readFileSync(
+      "packages/core/src/components/ThemeSwitcher.astro",
+      "utf8",
+    );
     const shell = switcher.match(/<dialog[^\n]*<\/dialog>/)?.[0] ?? "";
     const rendered = shell.replace(
       /\{url\([^)]*\)\}/,

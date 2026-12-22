@@ -1,0 +1,65 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  capitalizeLabel,
+  loadAkashicCatalog,
+} from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+
+const tagCounts = new Map<string, number>();
+const addAll = (items: ReadonlyArray<{ tags: readonly string[] }>) => {
+  for (const item of items) {
+    for (const tagId of item.tags) {
+      tagCounts.set(tagId, (tagCounts.get(tagId) ?? 0) + 1);
+    }
+  }
+};
+addAll(catalog.veils);
+addAll(catalog.feats);
+addAll(catalog.maneuvers);
+addAll(catalog.investitures);
+addAll(catalog.magicItems);
+addAll(catalog.archetypes);
+addAll(catalog.constellations);
+
+const tags = [...tagCounts.entries()]
+  .map(([id, count]) => {
+    const meta = catalog.tagMap.get(id);
+    return {
+      id,
+      label: meta?.label ?? capitalizeLabel(id),
+      description: meta?.description ?? "",
+      priority: meta?.priority ?? 100,
+      count,
+    };
+  })
+  .sort((a, b) => a.priority - b.priority || a.label.localeCompare(b.label));
+---
+
+<AkashicWikiPage
+  title="Tags — Akashic Mysteries Wiki"
+  description="Browse veils, feats, maneuvers, investitures, archetypes, and items by tag."
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Tags" },
+  ]} />
+
+  <h1 class="page-title">Tags</h1>
+  <hr class="page-title-rule" />
+  <SectionHeading label={`All Active Tags (${tags.length})`} />
+  <div class="ak-dir-grid">
+    {tags.map((tag) => (
+      <a href={url(`/tags/${tag.id}/`)} class="ak-dir-card" data-astro-prefetch="hover">
+        <span class="ak-dir-card-title">{tag.label}</span>
+        <span class="ak-dir-card-meta">{tag.count} {tag.count === 1 ? "entry" : "entries"}</span>
+        {tag.description && <span class="ak-dir-card-desc">{tag.description}</span>}
+      </a>
+    ))}
+  </div>
+</AkashicWikiPage>

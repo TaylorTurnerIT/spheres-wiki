@@ -1,0 +1,622 @@
+---
+import "../styles/layers.css";
+import { wikiSiteConfig } from "virtual:wiki-config/site";
+import { wikiThemeConfig } from "virtual:wiki-config/theme";
+import { ClientRouter } from "astro:transitions";
+import CoreSvgSprite from "../components/CoreSvgSprite.astro";
+import ScrollToTop from "../components/ScrollToTop.astro";
+import TagTooltipMap from "../components/TagTooltipMap.astro";
+import {
+  buildContentSecurityPolicy,
+  compactInlineScript,
+  serializeInlineJson,
+} from "../lib/csp";
+import { initTagTooltipCollector } from "../lib/tagTooltipCollector";
+import { url } from "../lib/url";
+import "../styles/fonts.css";
+
+import cinzel700 from "@fontsource/cinzel/files/cinzel-latin-700-normal.woff2?url";
+import crimson400 from "@fontsource/crimson-text/files/crimson-text-latin-400-normal.woff2?url";
+import crimson600 from "@fontsource/crimson-text/files/crimson-text-latin-600-normal.woff2?url";
+import crimson700 from "@fontsource/crimson-text/files/crimson-text-latin-700-normal.woff2?url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: string;
+  /** Additional site-specific early-boot JS fragments concatenated into the single CSP-hashed inline script. */
+  extraEarlyBootScripts?: readonly string[];
+  /** Include the early-boot collage cover shuffle snippet (system landing pages only). */
+  includeCollageShuffle?: boolean;
+  /** Scope the inline CoreSvgSprite to avoid shipping unused symbols on entry detail pages. */
+  coreSprite?: "full" | "cart" | "minimal" | "akashic" | "none";
+  /** Emit only a PNG favicon link when the site ships no SVG/ICO/apple-touch favicons. */
+  faviconPngOnly?: boolean;
+}
+
+const {
+  title = wikiSiteConfig.title,
+  description = wikiSiteConfig.defaultDescription,
+  canonicalPath,
+  noindex = false,
+  ogType = "website",
+  extraEarlyBootScripts = [],
+  includeCollageShuffle = false,
+  coreSprite = "full",
+  faviconPngOnly = false,
+} = Astro.props;
+
+initTagTooltipCollector(Astro.locals);
+
+const siteOrigin = Astro.site ?? new URL(wikiSiteConfig.origin);
+const canonicalPathname = canonicalPath ? url(canonicalPath) : Astro.url.pathname;
+const canonicalUrl = new URL(canonicalPathname, siteOrigin).toString();
+const ogImageUrl = new URL(url("/og-image.png"), siteOrigin).toString();
+const ogImageAlt = wikiSiteConfig.ogImageAlt ?? wikiSiteConfig.title;
+const darkThemeIds = wikiThemeConfig.darkThemes.map((theme) => theme.id);
+const lightThemeIds = wikiThemeConfig.lightThemes.map((theme) => theme.id);
+const parchmentThemeIds = wikiThemeConfig.darkThemes
+  .filter((theme) => theme.heroVariant === "parchment")
+  .map((theme) => theme.id);
+const highContrastThemeIds = wikiThemeConfig.themes
+  .filter((theme) => theme.contrast === "aaa")
+  .map((theme) => theme.id);
+
+const earlyBootVars = [
+  `var darkThemeIds = ${serializeInlineJson(darkThemeIds)};`,
+  `var lightThemeIds = ${serializeInlineJson(lightThemeIds)};`,
+  `var parchmentThemeIds = ${serializeInlineJson(parchmentThemeIds)};`,
+  `var highContrastThemeIds = ${serializeInlineJson(highContrastThemeIds)};`,
+  `var legacyThemeAliases = ${serializeInlineJson(wikiThemeConfig.legacyAliases)};`,
+  `var themeStorageKey = ${serializeInlineJson(wikiThemeConfig.storageKey)};`,
+  `var customThemeStorageKey = ${serializeInlineJson(wikiThemeConfig.customStorageKey)};`,
+  `var defaultLightTheme = ${serializeInlineJson(wikiThemeConfig.defaultLightTheme)};`,
+  `var defaultDarkTheme = ${serializeInlineJson(wikiThemeConfig.defaultDarkTheme)};`,
+  `var themeTokenKeys = ${serializeInlineJson(wikiThemeConfig.tokenKeys)};`,
+].join("\n");
+
+const coreEarlyBootBody = String.raw`
+      var strictHexRe = /^#[0-9a-f]{6}$/i;
+      var darkIdSet = new Set(darkThemeIds);
+      var lightIdSet = new Set(lightThemeIds);
+      var parchmentIdSet = new Set(typeof parchmentThemeIds !== 'undefined' ? parchmentThemeIds : []);
+      var highContrastIdSet = new Set(highContrastThemeIds);
+      var uiC = undefined;
+      var useC = 1;
+      function readSharedUiCookie() {
+        try {
+          var rawCookie = document.cookie || '';
+          var parts = rawCookie.split(';');
+          for (var i = 0; i < parts.length; i++) {
+            var part = parts[i].trim();
+            if (part.indexOf('sw_ui=') === 0) {
+              var parsed = JSON.parse(decodeURIComponent(part.slice(6)));
+              return parsed && typeof parsed === 'object' ? parsed : {};
+            }
+          }
+        } catch {}
+        return {};
+      }
+      function getC() {
+        if (!useC) return readSharedUiCookie();
+        if (uiC === undefined) uiC = readSharedUiCookie();
+        return uiC;
+      }
+      function applyContrastAttr(root, isHigh) {
+        if (isHigh) {
+          root.dataset.contrast = 'high';
+        } else {
+          delete root.dataset.contrast;
+        }
+      }
+      function clearInlineTheme(root) {
+        root.style.removeProperty('color-scheme');
+        for (var i = 0; i < themeTokenKeys.length; i++) {
+          root.style.removeProperty(themeTokenKeys[i]);
+        }
+      }
+      function readValidCustomTheme() {
+        try {
+          var raw = localStorage.getItem(customThemeStorageKey);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (
+            !parsed ||
+            typeof parsed !== 'object' ||
+            parsed.version !== 1 ||
+            typeof parsed.name !== 'string' ||
+            !parsed.name.trim() ||
+            (parsed.polarity !== 'light' && parsed.polarity !== 'dark') ||
+            !parsed.tokens ||
+            typeof parsed.tokens !== 'object'
+          ) {
+            return null;
+          }
+          var cleanTokens = {};
+          for (var i = 0; i < themeTokenKeys.length; i++) {
+            var key = themeTokenKeys[i];
+            var val = parsed.tokens[key];
+            if (typeof val !== 'string' || !strictHexRe.test(val.trim())) {
+              return null;
+            }
+            cleanTokens[key] = val.trim().toLowerCase();
+          }
+          var highContrast = !!(
+            parsed.spec &&
+            typeof parsed.spec === 'object' &&
+            typeof parsed.spec.minContrast === 'number' &&
+            parsed.spec.minContrast >= 7
+          );
+          return { polarity: parsed.polarity, tokens: cleanTokens, highContrast: highContrast };
+        } catch {
+          return null;
+        }
+      }
+      function applyStoredTheme() {
+        try {
+          var root = document.documentElement;
+          var stored = localStorage.getItem(themeStorageKey);
+          var trimmedStored = typeof stored === 'string' ? stored.trim() : '';
+          var cookieUi = trimmedStored ? null : getC();
+          var rawTheme = trimmedStored || (cookieUi && typeof cookieUi.theme === 'string' ? cookieUi.theme : '');
+          var trimmed = typeof rawTheme === 'string' ? rawTheme.trim() : '';
+          var prefersDark = !!(
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          );
+          if (trimmed === 'custom') {
+            var custom = readValidCustomTheme();
+            if (custom) {
+              root.dataset.theme = 'custom';
+              root.dataset.polarity = custom.polarity;
+              root.dataset.themeIcon = custom.polarity === 'light' ? 'light' : 'night';
+              applyContrastAttr(root, custom.highContrast);
+              root.style.colorScheme = custom.polarity;
+              for (var i = 0; i < themeTokenKeys.length; i++) {
+                var key = themeTokenKeys[i];
+                root.style.setProperty(key, custom.tokens[key]);
+              }
+              return;
+            }
+          }
+          var normalized = Object.prototype.hasOwnProperty.call(
+            legacyThemeAliases,
+            trimmed,
+          )
+            ? legacyThemeAliases[trimmed]
+            : trimmed;
+          if (normalized && darkIdSet.has(normalized)) {
+            root.dataset.theme = normalized;
+            root.dataset.polarity = 'dark';
+            root.dataset.themeIcon = parchmentIdSet.has(normalized) ? 'parchment' : 'night';
+            applyContrastAttr(root, highContrastIdSet.has(normalized));
+            clearInlineTheme(root);
+            return;
+          }
+          if (normalized && lightIdSet.has(normalized)) {
+            root.dataset.theme = normalized;
+            root.dataset.polarity = 'light';
+            root.dataset.themeIcon = 'light';
+            applyContrastAttr(root, highContrastIdSet.has(normalized));
+            clearInlineTheme(root);
+            return;
+          }
+          var fallbackId = prefersDark ? defaultDarkTheme : defaultLightTheme;
+          root.dataset.theme = fallbackId;
+          root.dataset.polarity = prefersDark ? 'dark' : 'light';
+          root.dataset.themeIcon = prefersDark ? (parchmentIdSet.has(fallbackId) ? 'parchment' : 'night') : 'light';
+          applyContrastAttr(root, highContrastIdSet.has(fallbackId));
+          clearInlineTheme(root);
+        } catch {}
+      }
+      applyStoredTheme();
+      if (!window.__spheresThemeBootstrapRuntime) {
+        window.__spheresThemeBootstrapRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredTheme);
+      }
+      function applyStoredContentScale() {
+        try {
+          var rawScale = localStorage.getItem('pref:content-scale');
+          if (!rawScale) {
+            var cookieScale = getC().scale;
+            if (typeof cookieScale === 'number') rawScale = String(cookieScale);
+          }
+          var n = rawScale && /^\d+$/.test(rawScale.trim()) ? parseInt(rawScale, 10) : 100;
+          if (n >= 85 && n <= 125 && n % 5 === 0 && n !== 100) {
+            document.documentElement.style.setProperty('--content-scale', String(n / 100));
+          } else {
+            document.documentElement.style.removeProperty('--content-scale');
+          }
+        } catch {}
+      }
+      applyStoredContentScale();
+      if (!window.__spheresContentScaleRuntime) {
+        window.__spheresContentScaleRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredContentScale);
+      }
+      function applyStoredSphereCardView() {
+        try {
+          var root = document.documentElement;
+          var storedView = localStorage.getItem('pref:sphere-card-view');
+          if (!storedView) {
+            var cookieView = getC().cardView;
+            if (typeof cookieView === 'string') storedView = cookieView;
+          }
+          if (storedView && storedView.trim() === 'compact') {
+            root.dataset.sphereCardView = 'compact';
+          } else {
+            delete root.dataset.sphereCardView;
+          }
+        } catch {}
+      }
+      applyStoredSphereCardView();
+      useC = 0;
+      uiC = undefined;
+      if (!window.__spheresSphereCardViewRuntime) {
+        window.__spheresSphereCardViewRuntime = true;
+        document.addEventListener('astro:after-swap', applyStoredSphereCardView);
+      }
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      function clrS() {
+        document.documentElement.classList.remove('scroll-restoring');
+      }
+      try {
+        if (Number(sessionStorage.getItem('scroll-y:' + location.pathname)) > 0) {
+          document.documentElement.classList.add('scroll-restoring');
+          if (!window.__swSrf) {
+            window.__swSrf = 1;
+            setTimeout(function() { window.__swSrf = 0; clrS(); }, 800);
+            window.addEventListener('error', clrS, { once: true });
+            document.addEventListener('astro:page-load', clrS, { once: true });
+          }
+        }
+      } catch {}
+`;
+
+const collageEarlyBootBody = String.raw`
+      if (document.querySelector('meta[name="spheres-collage-shuffle"]')) {
+        (function shuffleEarlyCollage() {
+          function hasAdj(list, cols) {
+            for (var i = 0; i < list.length; i++) {
+              var s = list[i].getAttribute('src');
+              var r = Math.floor(i / cols);
+              var c = i % cols;
+              if (c > 0 && list[i - 1].getAttribute('src') === s) return true;
+              if (r > 0) {
+                var up = (r - 1) * cols + c;
+                if (list[up].getAttribute('src') === s) return true;
+                if (c > 0 && list[up - 1].getAttribute('src') === s) return true;
+                if (c + 1 < cols && list[up + 1].getAttribute('src') === s) return true;
+              }
+            }
+            return false;
+          }
+          function tryShuffle() {
+            var grid = document.querySelector('.system-collage-grid');
+            if (!grid || grid.dataset.collageShuffled === 'true') return Boolean(grid);
+            var expected = Number(grid.getAttribute('data-collage-count')) || 0;
+            var imgs = Array.prototype.filter.call(grid.children, function (el) {
+              return el.tagName === 'IMG';
+            });
+            if (imgs.length < 2 || (expected > 0 && imgs.length < expected)) return false;
+            var cols = window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? 3 : 5;
+            var seen = {};
+            var unique = 0;
+            for (var k = 0; k < imgs.length; k++) {
+              var src = imgs[k].getAttribute('src') || '';
+              if (src && !seen[src]) { seen[src] = true; unique++; }
+            }
+            if (unique < 2) { grid.dataset.collageShuffled = 'true'; return true; }
+            for (var attempt = 0; attempt < 20; attempt++) {
+              var order = imgs.slice();
+              for (var i = order.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+              }
+              if (unique === imgs.length || !hasAdj(order, cols)) {
+                for (var n = 0; n < order.length; n++) grid.appendChild(order[n]);
+                grid.dataset.collageShuffled = 'true';
+                return true;
+              }
+            }
+            return true;
+          }
+          if (!tryShuffle() && typeof MutationObserver !== 'undefined') {
+            var obs = new MutationObserver(function () {
+              if (tryShuffle()) obs.disconnect();
+            });
+            obs.observe(document.documentElement, { childList: true, subtree: true });
+            document.addEventListener('DOMContentLoaded', function () {
+              tryShuffle();
+              obs.disconnect();
+            }, { once: true });
+          }
+        })();
+      }
+`;
+
+const buildEarlyBootVariant = (withCollage: boolean) => {
+  const body = [
+    coreEarlyBootBody,
+    withCollage ? collageEarlyBootBody : "",
+    ...extraEarlyBootScripts,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return compactInlineScript(`(function(){\n${earlyBootVars}\n${body}\n})();`);
+};
+const standardEarlyBootScript = buildEarlyBootVariant(false);
+const collageEarlyBootScript = buildEarlyBootVariant(true);
+const earlyBootScript = includeCollageShuffle
+  ? collageEarlyBootScript
+  : standardEarlyBootScript;
+// Emit both boot-script hashes in every route's CSP so View Transitions
+// (which intersect <meta> CSP policies across navigations) allow navigating
+// freely between system hubs (with collage shuffle) and all other routes.
+const cspContent = buildContentSecurityPolicy(
+  [standardEarlyBootScript, collageEarlyBootScript],
+  {
+    isDev: import.meta.env.DEV,
+  },
+);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {faviconPngOnly ? (
+      <link rel="icon" type="image/png" sizes="32x32" href={url("/favicon.png")} />
+    ) : (
+      <>
+        <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+        <link rel="shortcut icon" href={url("/favicon.ico")} />
+        <link rel="apple-touch-icon" sizes="180x180" href={url("/apple-touch-icon.png")} />
+      </>
+    )}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={wikiSiteConfig.title} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta http-equiv="Content-Security-Policy" content={cspContent} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preload" href={cinzel700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={crimson400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={crimson600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={crimson700} as="font" type="font/woff2" media="(min-width: 1025px)" crossorigin />
+    <title>{title}</title>
+    <ClientRouter />
+    <style is:inline>
+      @layer reset, tokens, base, prose, layout, components, utilities, overrides;
+      .scroll-restoring { opacity: 0; }
+    </style>
+    <slot name="head-style" />
+    <slot name="head" />
+    <script is:inline set:html={earlyBootScript} />
+  </head>
+  <body>
+    {coreSprite !== "none" && <CoreSvgSprite variant={coreSprite} />}
+    <slot name="sprite" />
+    <slot />
+    <TagTooltipMap />
+    <ScrollToTop />
+    <div id="global-tag-tooltip" popover="manual" class="tag-tooltip" role="tooltip" aria-hidden="true">
+      <span class="tag-tooltip-name"></span>
+      <span class="tag-tooltip-desc"></span>
+      <span class="tag-tooltip-source"></span>
+    </div>
+  </body>
+  <script>
+    import { prefetch } from "astro:prefetch";
+    import { initSystemCollageShuffle } from "../lib/systemCollageShuffle";
+    import { initTransitionImagePreload } from "../lib/transitionImagePreload";
+
+    initSystemCollageShuffle();
+    initTransitionImagePreload();
+
+    const scrollKey = (pathname = location.pathname) => `scroll-y:${pathname}`;
+    const scrollRuntimeKey = "__spheresWikiScrollRuntime";
+    const SCROLL_SAVE_THROTTLE_MS = 150;
+    const win = window as typeof window & {
+      [scrollRuntimeKey]?: { save: () => void; flush: () => void };
+    };
+    if (!win[scrollRuntimeKey]) {
+      const TOOLTIP_STUB_SEL =
+        ".tag-wrapper[data-tt-ref], .tag-wrapper[data-tt-name], [data-tooltip], .info-tooltip, .pref-segmented";
+      const tooltipStubCtrl = new AbortController();
+      let tooltipModPromise: Promise<typeof import("../lib/globalTooltipClient") | null> | null = null;
+      let tooltipLoaded = false;
+      type PendingTooltipTrigger = {
+        type: "mouseover" | "focusin" | "escape";
+        target: Element;
+      };
+      let pendingTrigger: PendingTooltipTrigger | null = null;
+
+      const replayPendingTrigger = (pending: PendingTooltipTrigger | null) => {
+        if (!pending?.target.isConnected) return;
+        if (pending.type === "mouseover") {
+          let stillHovered = true;
+          try { stillHovered = pending.target.matches(":hover"); } catch {}
+          if (stillHovered) {
+            pending.target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+          }
+          return;
+        }
+        if (pending.type === "focusin") {
+          if (document.activeElement && pending.target.contains(document.activeElement)) {
+            document.activeElement.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+          }
+          return;
+        }
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      };
+
+      const bootTooltips = (type: PendingTooltipTrigger["type"], target: Element) => {
+        if (tooltipLoaded) return;
+        pendingTrigger = { type, target };
+        if (tooltipModPromise) return;
+        tooltipModPromise = import("../lib/globalTooltipClient")
+          .then((mod) => {
+            if (!tooltipLoaded) {
+              tooltipLoaded = true;
+              tooltipStubCtrl.abort();
+              mod.initGlobalTooltipRuntime();
+              const pending = pendingTrigger;
+              pendingTrigger = null;
+              replayPendingTrigger(pending);
+            }
+            return mod;
+          })
+          .catch(() => {
+            tooltipModPromise = null;
+            return null;
+          });
+      };
+
+      const findStubTrigger = (target: EventTarget | null) =>
+        target instanceof Element ? target.closest(TOOLTIP_STUB_SEL) : null;
+
+      document.addEventListener(
+        "mouseover",
+        (e) => {
+          const t = findStubTrigger(e.target);
+          if (t) bootTooltips("mouseover", t);
+        },
+        { passive: true, signal: tooltipStubCtrl.signal },
+      );
+      document.addEventListener(
+        "mouseout",
+        (e) => {
+          if (pendingTrigger?.type === "mouseover" && e.target instanceof Node && pendingTrigger.target.contains(e.target)) {
+            const rel = (e as MouseEvent).relatedTarget as Node | null;
+            if (!rel || !pendingTrigger.target.contains(rel)) pendingTrigger = null;
+          }
+        },
+        { passive: true, signal: tooltipStubCtrl.signal },
+      );
+      document.addEventListener(
+        "focusin",
+        (e) => {
+          const t = findStubTrigger(e.target);
+          if (t) bootTooltips("focusin", t);
+        },
+        { signal: tooltipStubCtrl.signal },
+      );
+      document.addEventListener(
+        "click",
+        (e) => {
+          if (!(e.target instanceof Element)) return;
+          const info = e.target.closest(".info-tooltip");
+          if (info?.closest(".pref-segmented")) {
+            e.preventDefault();
+            e.stopPropagation();
+            bootTooltips("focusin", info);
+          }
+        },
+        { capture: true, signal: tooltipStubCtrl.signal },
+      );
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.key !== "Escape") return;
+          const t = findStubTrigger(document.activeElement) ?? document.querySelector(".info-tooltip:hover, .pref-segmented:hover");
+          if (t) bootTooltips("escape", t);
+        },
+        { signal: tooltipStubCtrl.signal },
+      );
+
+      let pendingTimer: ReturnType<typeof setTimeout> | null = null;
+      let pendingPath: string | null = null;
+      let pendingY: number | null = null;
+
+      const writeScroll = (pathname: string, y: number) => {
+        try {
+          sessionStorage.setItem(scrollKey(pathname), String(y));
+        } catch {}
+      };
+
+      const flushScroll = () => {
+        if (pendingTimer !== null) {
+          clearTimeout(pendingTimer);
+          pendingTimer = null;
+        }
+        if (pendingPath !== null && pendingY !== null) {
+          const path = pendingPath;
+          const y = pendingY;
+          pendingPath = null;
+          pendingY = null;
+          writeScroll(path, y);
+        }
+      };
+
+      const saveScroll = () => {
+        pendingPath = location.pathname;
+        pendingY = window.scrollY;
+        if (pendingTimer !== null) return;
+        pendingTimer = setTimeout(flushScroll, SCROLL_SAVE_THROTTLE_MS);
+      };
+
+      const clearRestoring = () => {
+        if (document.documentElement.classList.contains("scroll-restoring")) {
+          document.documentElement.classList.remove("scroll-restoring");
+        }
+      };
+
+      window.addEventListener("scroll", saveScroll, { passive: true });
+      window.addEventListener("pagehide", flushScroll);
+      document.addEventListener("astro:before-preparation", flushScroll);
+      document.addEventListener("astro:before-swap", flushScroll);
+      document.addEventListener("astro:after-swap", clearRestoring);
+      document.addEventListener("astro:page-load", clearRestoring);
+
+      // Delegated pointerdown fallback so hover-annotated links still warm on tap start.
+      document.addEventListener(
+        "pointerdown",
+        (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+          const target = event.target instanceof Element
+            ? event.target.closest<HTMLAnchorElement>('a[data-astro-prefetch="hover"]')
+            : null;
+          if (!target?.href || target.origin !== location.origin) return;
+          prefetch(target.href);
+        },
+        { passive: true },
+      );
+
+      win[scrollRuntimeKey] = {
+        save: saveScroll,
+        flush: flushScroll,
+      };
+    }
+
+    try {
+      const saved = sessionStorage.getItem(scrollKey());
+      if (saved !== null) {
+        const y = Number(saved);
+        if (Number.isFinite(y) && y > 0 && !location.hash) {
+          window.scrollTo(0, y);
+        }
+      }
+    } catch {} finally {
+      if (document.documentElement.classList.contains("scroll-restoring")) {
+        document.documentElement.classList.remove("scroll-restoring");
+      }
+    }
+  </script>
+</html>

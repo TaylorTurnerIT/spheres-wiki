@@ -1,29 +1,29 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { parse as parseYaml } from "yaml";
-import { normalizeEntryData } from "../../src/lib/entryNormalization";
 import {
   buildFavoredClassBonusIndex,
   type FcbArticle,
   isFcbArticle,
   parseFcbBody,
-} from "../../src/lib/favoredClassBonuses";
-import { buildResolvedMaps } from "../../src/lib/resolveEntries";
+} from "@spheres-wiki/pf1e/lib/favoredClassBonuses";
+import { describe, expect, it } from "vitest";
+import { parse as parseYaml } from "yaml";
+import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
+import { normalizeEntryData } from "../../sites/spheres/src/spheres/lib/entryNormalization";
 import type {
   AnyEntry,
   ArticleEntry,
   BookMeta,
   ClassEntry,
-} from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/types";
 
-const contentRoot = path.resolve("src/content");
+const contentRoot = path.resolve("sites/spheres/src/content");
 
 /** Every class and article of the real content, with raw article bodies. */
 function loadContent() {
   const bodies = new Map<string, string>();
   const bookMetaMap = new Map<string, BookMeta>();
-  const books: Parameters<typeof buildResolvedMaps>[0] = [];
+  const books: Parameters<typeof buildSpheresEntryStore>[0][number][] = [];
   for (const slug of fs.readdirSync(contentRoot)) {
     const bookFile = path.join(contentRoot, slug, "_book.yaml");
     if (!fs.existsSync(bookFile)) continue;
@@ -44,17 +44,23 @@ function loadContent() {
     });
     books.push({ ...meta, slug, sourceBookTitle: meta.title, entries });
   }
-  const { classMap, articleMap } = buildResolvedMaps(books);
-  const articles = [...articleMap.values()].filter(isFcbArticle).map(
-    (article): FcbArticle => ({
-      article,
-      body:
-        bodies.get(
-          `${article.sourceBook}/article/${article.canonicalId ?? article.id}`,
-        ) ?? "",
-    }),
-  );
-  return { articles, classes: [...classMap.values()], bookMetaMap };
+  const store = buildSpheresEntryStore(books);
+  const articles = [...store.values<ArticleEntry>("article")]
+    .filter(isFcbArticle)
+    .map(
+      (article): FcbArticle => ({
+        article,
+        body:
+          bodies.get(
+            `${article.sourceBook}/article/${article.canonicalId ?? article.id}`,
+          ) ?? "",
+      }),
+    );
+  return {
+    articles,
+    classes: [...store.values<ClassEntry>("class")],
+    bookMetaMap,
+  };
 }
 
 const content = loadContent();

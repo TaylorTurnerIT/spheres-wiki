@@ -1,0 +1,92 @@
+---
+import { render } from "astro:content";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+import {
+  type ArchetypeFeaturePageProps,
+  buildArchetypeFeatureStaticPaths,
+} from "@/spheres/lib/classFeatureRoutes";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
+import { resolveSystem } from "@spheres-wiki/core/lib/systems";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type {
+  ArchetypeEntry,
+  ArchetypeFeatureEntry,
+  ClassEntry,
+  ClassFeatureEntry,
+} from "@/spheres/types";
+import { resolveEntryStore } from "@/spheres/entryStore";
+
+type Props = ArchetypeFeaturePageProps;
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+
+  return buildArchetypeFeatureStaticPaths(
+    {
+      classMap: store.of<ClassEntry>("class"),
+      classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+      archetypeMap: store.of<ArchetypeEntry>("archetype"),
+      archetypeFeatureMap: store.of<ArchetypeFeatureEntry>("archetype-feature"),
+      bookMetaMap: store.books,
+      tagMap: store.tags,
+      entryPatchSourceBooks: store.entryPatchSourceBooks,
+      allCollEntries: store.rawEntries,
+      urlFn: url,
+    },
+    (sys) => resolveSystem(sys)!.label,
+  );
+}
+
+const { system } = Astro.params;
+const {
+  feature,
+  collEntry,
+  sourceBook,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+  metadata,
+  entryLists,
+  crumbs,
+  subtitleLabel,
+} = Astro.props;
+
+const sysConfig = resolveSystem(system!)!;
+const {
+  Content: FeatureContent,
+  bodyHtml: featureHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? feature.edition,
+  system: feature.system,
+  minHeadingDepth: 2,
+});
+const orderedTagIds = buildOrderedTagIds(feature, bookMetaMap, tagMap, {});
+---
+
+<EntryDetailPage
+  system={system!}
+  title={`${feature.name} — ${subtitleLabel} — ${sysConfig.label} Wiki`}
+  crumbs={crumbs}
+  name={feature.name}
+  tagIds={orderedTagIds}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={sourceBook}
+  entryEdition={edition?.currentEdition ?? feature.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  Content={FeatureContent}
+  bodyHtml={featureHtml}
+  headings={headings}
+  summary={feature.summary}
+  body={cleanBody}
+  patchBooks={patchBooks}
+  metadata={metadata}
+  entryLists={entryLists}
+  pagefindIgnore={true}
+/>

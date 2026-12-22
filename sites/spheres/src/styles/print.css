@@ -1,0 +1,22 @@
+/* Site-specific print overrides for Spheres accents & components (keeps unlayered print last). */
+/* biome-ignore-start lint/complexity/noImportantStyles: print must override inline custom dark theme tokens and mobile media rules */
+@media print {
+  :root,
+  :root[data-polarity="dark"],
+  :root[data-theme="custom"][data-polarity="dark"] {
+    --clr-power: #174b93 !important;
+    --clr-might: #8f2d00 !important;
+    --clr-guile: #5a2d96 !important;
+    --clr-champ: #165a1c !important;
+  }
+  .feats-tail-status,
+  .sphere-workbench,
+  .archetype-swapper,
+  .edition-switcher {
+    display: none !important;
+  }
+  .sphere-columns {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: print must override inline custom dark theme tokens and mobile media rules */

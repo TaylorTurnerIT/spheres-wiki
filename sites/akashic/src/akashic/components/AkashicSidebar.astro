@@ -1,0 +1,74 @@
+---
+import { SYSTEMS } from "@/config/site";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<aside class="sidebar" id="site-sidebar" aria-label="Site navigation">
+  <div class="sidebar-inner">
+    <button
+      class="sidebar-close"
+      id="sidebar-close"
+      type="button"
+      aria-label="Close navigation"
+    >
+      ✕
+    </button>
+
+    <div class="sidebar-section">
+      <h2 class="sidebar-heading nav">Browse</h2>
+      <div class="sidebar-links">
+        <a href={url("/search/")} data-astro-prefetch="hover" class="nav">Search</a>
+        <a href={url("/veils/")} data-astro-prefetch="hover" class="veils">All Veils</a>
+        <a href={url("/classes/")} data-astro-prefetch="hover" class="classes">Classes</a>
+        <a href={url("/archetypes/")} data-astro-prefetch="hover" class="classes">Archetypes</a>
+        <a href={url("/astral/")} data-astro-prefetch="hover" class="astral">Constellations &amp; Titles</a>
+        <a href={url("/feats/")} data-astro-prefetch="hover" class="essence">Feats &amp; Disciplines</a>
+        <a href={url("/items/")} data-astro-prefetch="hover" class="essence">Weapons &amp; Items</a>
+        <a href={url("/rules/")} data-astro-prefetch="hover" class="veils">Veilweaving Rules</a>
+      </div>
+    </div>
+
+    <hr class="sidebar-divider" />
+
+    <div class="sidebar-section">
+      <h2 class="sidebar-heading nav">Wiki &amp; Network</h2>
+      <div class="sidebar-links">
+        <a href={url("/store/")} data-astro-prefetch="hover" class="nav">Store</a>
+        <a href={url("/preferences/")} data-astro-prefetch="hover" class="nav">Preferences</a>
+        <a href={url("/pages/")} data-astro-prefetch="hover" class="nav">All Pages</a>
+        <a href={url("/recent-changes/")} data-astro-prefetch="hover" class="nav">Recent Changes</a>
+        <a href={url("/about/")} data-astro-prefetch="hover" class="nav">About</a>
+        <a href={url("/legal/")} data-astro-prefetch="hover" class="nav">Legal &amp; OGL</a>
+        <a href={url("/privacy/")} data-astro-prefetch="hover" class="nav">Privacy</a>
+        <a href={url("/contact/")} data-astro-prefetch="hover" class="nav">Contact</a>
+        <a href="https://spheres.wiki/" class="nav" rel="noopener">Spheres Wiki ↗</a>
+      </div>
+    </div>
+
+    {Object.values(SYSTEMS).map((sys) => (
+      <>
+        <hr class="sidebar-divider" />
+        <div class="sidebar-section">
+          <a
+            href={url(sys.route)}
+            class={`sidebar-heading ${sys.cssKey}`}
+            data-astro-prefetch="hover"
+          >
+            {sys.sidebarLabel ?? sys.label}
+          </a>
+          <div class="sidebar-links">
+            {sys.guides.map((guide) => (
+              <a
+                href={url(guide.href)}
+                data-astro-prefetch="hover"
+                class={sys.cssKey}
+              >
+                {guide.sidebarLabel ?? guide.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      </>
+    ))}
+  </div>
+</aside>

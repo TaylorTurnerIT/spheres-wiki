@@ -1,12 +1,14 @@
+import {
+  BROWSE_SSR_CAP,
+  browseTailResponse,
+} from "@spheres-wiki/core/lib/browseRow";
 import { describe, expect, it } from "vitest";
-import { BROWSE_SSR_CAP, browseTailResponse } from "../../src/lib/browseRow";
 import {
   buildTagDetailsFromMaps,
-  type TagDetailMaps,
   tagDetailColumns,
   tagDetailSystemOptions,
   tagDetailTypeOptions,
-} from "../../src/lib/tagDetail";
+} from "../../sites/spheres/src/spheres/lib/tagDetail";
 import type {
   BookMeta,
   ClassEntry,
@@ -16,9 +18,9 @@ import type {
   SphereEntry,
   TagEntry,
   TalentEntry,
-} from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/types";
 
-function makeFixtureMaps(): TagDetailMaps {
+function makeFixtureMaps() {
   const bookMetaMap = new Map<string, BookMeta>([
     [
       "__built-in__",
@@ -222,7 +224,10 @@ function makeFixtureMaps(): TagDetailMaps {
   };
 }
 
-function seedExtraTalents(maps: TagDetailMaps, count: number): void {
+function seedExtraTalents(
+  maps: ReturnType<typeof makeFixtureMaps>,
+  count: number,
+): void {
   for (let i = 0; i < count; i += 1) {
     const id = `talent-${String(i).padStart(3, "0")}`;
     maps.talentMap.set(`power:${id}`, {
@@ -400,15 +405,21 @@ describe("tagDetail browse builder", () => {
 
     const res = browseTailResponse(talentDetail.rows, maps.tagMap);
     const json = (await res.json()) as {
+      v: number;
       cap: number;
       total: number;
-      tail: Array<{ n: string; c?: Record<string, string>; dtg?: string[] }>;
+      tags?: string[];
+      tail: Array<{ n: string; c?: Record<string, string>; dtg?: number[] }>;
     };
+    expect(json.v).toBe(2);
     expect(json.cap).toBe(BROWSE_SSR_CAP);
     expect(json.total).toBe(talentDetail.rows.length);
     expect(json.tail).toHaveLength(talentDetail.rows.length - BROWSE_SSR_CAP);
     expect(json.tail[0]?.c?.type).toBe("Talent");
-    expect(json.tail[0]?.dtg).not.toContain("talent");
+    const decodedDisplayTags = (json.tail[0]?.dtg ?? []).map(
+      (idx) => json.tags?.[idx],
+    );
+    expect(decodedDisplayTags).not.toContain("talent");
   });
 
   it("resolves sphereLink for sphere-scoped tags and omits staged or missing spheres (SPEC T43)", () => {
@@ -480,5 +491,41 @@ describe("tagDetail browse builder", () => {
     expect(details.get("staged-tag")?.sphereLink).toBeUndefined();
     expect(details.get("missing-sphere-tag")?.sphereLink).toBeUndefined();
     expect(details.get("combat")?.sphereLink).toBeUndefined();
+  });
+
+  it("includes sphere-specific drawbacks on sphere identity tag detail pages and links to the sphere", () => {
+    const maps = makeFixtureMaps();
+    maps.tagMap.set("destruction-sphere", {
+      type: "tag",
+      id: "destruction-sphere",
+      label: "Destruction",
+      priority: -7,
+      description: "Associated with the Destruction sphere.",
+      sourceBook: "__built-in__",
+      system: "power",
+      sphere: "destruction",
+    });
+    maps.drawbackMap.set("power:energy-focus", {
+      type: "drawback",
+      id: "energy-focus",
+      system: "power",
+      name: "Energy Focus",
+      sourceBook: "usop",
+      tags: [],
+      drawbackKind: "sphere",
+      drawbackValue: 1,
+      sphere: "destruction",
+    });
+
+    const details = buildTagDetailsFromMaps(maps, new Map());
+    const destructionTag = details.get("destruction-sphere");
+    expect(destructionTag?.sphereLink).toEqual({
+      name: "Destruction",
+      href: "/power/destruction/",
+    });
+    expect(destructionTag?.rows.map((r) => r.id)).toEqual([
+      "energy-focus",
+      "flame-blast",
+    ]);
   });
 });

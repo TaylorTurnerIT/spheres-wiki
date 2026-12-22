@@ -1,12 +1,13 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
 import {
   buildContentSecurityPolicy,
+  compactInlineScript,
   serializeInlineJson,
   sha256CspHash,
-} from "@/lib/csp";
+} from "@spheres-wiki/core/lib/csp";
+import { describe, expect, it } from "vitest";
 
 function readRepoFile(relPath: string): string {
   return readFileSync(
@@ -64,16 +65,18 @@ describe("Content Security Policy (#273)", () => {
   });
 
   it("emits the CSP meta tag in Base.astro and standalone tab fragments and removes X-Content-Type-Options", () => {
-    const base = readRepoFile("src/layouts/Base.astro");
+    const base = readRepoFile("packages/core/src/layouts/Base.astro");
     const tabFragment = readRepoFile(
-      "src/pages/power/casting-traditions/tabs/[slug].astro",
+      "sites/spheres/src/pages/power/casting-traditions/tabs/[slug].astro",
     );
     expect(base).not.toContain("X-Content-Type-Options");
     expect(base).not.toContain("nosniff");
     expect(base).toContain(
       '<meta http-equiv="Content-Security-Policy" content={cspContent} />',
     );
-    expect(base).toContain("buildContentSecurityPolicy([earlyBootScript]");
+    expect(base).toContain(
+      "buildContentSecurityPolicy(\n  [standardEarlyBootScript, collageEarlyBootScript],",
+    );
     expect(base).toContain("<script is:inline set:html={earlyBootScript} />");
     expect(tabFragment).toContain(
       '<meta http-equiv="Content-Security-Policy" content={cspContent} />',
@@ -81,20 +84,25 @@ describe("Content Security Policy (#273)", () => {
   });
 
   it("keeps TabbedContent.astro and ScrapeProof.astro free of executable inline scripts", () => {
-    const tabbed = readRepoFile("src/components/TabbedContent.astro");
-    const scrapeProof = readRepoFile("src/components/ScrapeProof.astro");
-    expect(tabbed).not.toMatch(/<script\b[^>]*\bis:inline\b/);
-    // ScrapeProof may only emit a non-executable JSON data block via is:inline.
-    const scrapeInlineMatches = [
-      ...scrapeProof.matchAll(/<script\b([^>]*\bis:inline\b[^>]*)>/g),
-    ];
-    for (const m of scrapeInlineMatches) {
-      expect(m[1]).toContain('type="application/json"');
+    const tabbed = readRepoFile(
+      "packages/core/src/components/TabbedContent.astro",
+    );
+    const scrapeProof = readRepoFile(
+      "packages/core/src/components/ScrapeProof.astro",
+    );
+    // TabbedContent and ScrapeProof may only emit non-executable JSON data blocks via is:inline.
+    for (const src of [tabbed, scrapeProof]) {
+      const inlineMatches = [
+        ...src.matchAll(/<script\b([^>]*\bis:inline\b[^>]*)>/g),
+      ];
+      for (const m of inlineMatches) {
+        expect(m[1]).toContain('type="application/json"');
+      }
     }
   });
 
   it("prevents Astro/Vite from inlining JS module chunks into inline <script type=module> tags", async () => {
-    const mod = await import("../../astro.config.mjs");
+    const mod = await import("../../sites/spheres/astro.config.mjs");
     const limit = mod.default.vite?.build?.assetsInlineLimit;
     expect(typeof limit).toBe("function");
     if (typeof limit === "function") {
@@ -106,5 +114,15 @@ describe("Content Security Policy (#273)", () => {
       );
       expect(limit("_astro/icon.svg", Buffer.from("<svg/>"))).toBeUndefined();
     }
+  });
+
+  it("compacts inline boot scripts safely and memoizes identical CSP policies", () => {
+    const raw =
+      "  // comment line\n\n  var a = 1;\n  var re = /^#[0-9a-f]{6}$/i;\n";
+    const compacted = compactInlineScript(raw);
+    expect(compacted).toBe("var a = 1;\nvar re = /^#[0-9a-f]{6}$/i;");
+    expect(buildContentSecurityPolicy([compacted])).toBe(
+      buildContentSecurityPolicy([compacted]),
+    );
   });
 });

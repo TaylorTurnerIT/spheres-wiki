@@ -46,161 +46,23 @@ jobs:
           CI_WORKFLOW_CONCLUSION: ${{ github.event.workflow_run.conclusion || '' }}
         run: node scripts/classify-ci-changes.mjs --event "$CI_EVENT_NAME" --base "origin/$CI_BASE_REF" --workflow-conclusion "$CI_WORKFLOW_CONCLUSION"
 
-  checks:
-    name: Unit & Static Checks
+  verify:
     needs: changes
     if: github.event_name != 'workflow_run' || needs.changes.outputs.queue_changed == 'true'
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
-          fetch-depth: 0
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version: 1.4.5
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-      - run: bun install --frozen-lockfile
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: |
-            .astro
-            node_modules/.astro
-          key: astro-sync-${{ runner.os }}-${{ needs.changes.outputs.astro_cache_key }}
-      - name: Set Fallow base ref
-        run: echo "FALLOW_AUDIT_BASE=origin/${GITHUB_BASE_REF:-main}" >> "$GITHUB_ENV"
-      - run: bun run test:code -- --reporter=default --reporter=junit --outputFile=test-results/vitest.xml
-      - name: Upload test results
-        if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: vitest-results
-          path: test-results/
-      - run: bun run check:static
-      - name: Dependency security audit
-        run: bun audit --audit-level=high
-
-  content:
-    name: Content Validation
-    needs: changes
-    if: (github.event_name != 'pull_request' || needs.changes.outputs.content == 'true') && (github.event_name != 'workflow_run' || needs.changes.outputs.queue_changed == 'true')
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version: 1.4.5
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-      - run: bun install --frozen-lockfile
-      - run: bun run test:content
-      - run: bun run check:content
-
-  build:
-    name: Build & Browser Checks
-    needs: changes
-    if: (github.event_name != 'pull_request' || needs.changes.outputs.site == 'true') && (github.event_name != 'workflow_run' || needs.changes.outputs.queue_changed == 'true')
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
-          lfs: true
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
-        with:
-          bun-version: 1.4.5
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-      - run: bun install --frozen-lockfile
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: |
-            .astro
-            node_modules/.astro
-          key: astro-build-${{ runner.os }}-${{ needs.changes.outputs.astro_cache_key }}
-      - name: Fetch import-queue branch ref for unverified imports payload
-        run: git fetch --no-tags --depth=1 origin +refs/heads/import-queue:refs/remotes/origin/import-queue || true
-      - id: static-build
-        run: bun run build:site
-      - name: Resolve compatible Chrome version
-        id: chrome-version
-        run: node --input-type=module -e 'import { appendFileSync } from "node:fs"; import { PUPPETEER_REVISIONS } from "puppeteer-core"; appendFileSync(process.env.GITHUB_OUTPUT, `version=${PUPPETEER_REVISIONS.chrome}\n`);'
-      - name: Install Chrome
-        id: chrome
-        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2
-        with:
-          chrome-version: ${{ steps.chrome-version.outputs.version }}
-          install-dependencies: true
-      - name: Select Chrome for browser checks
-        env:
-          INSTALLED_CHROME: ${{ steps.chrome.outputs.chrome-path }}
-        run: |
-          echo "CHROME_PATH=$INSTALLED_CHROME" >> "$GITHUB_ENV"
-          echo "Chrome executable: $INSTALLED_CHROME"
-          "$INSTALLED_CHROME" --version
-      - name: Start preview server
-        run: |
-          mkdir -p test-results/view-transition
-          bun run preview -- --host 127.0.0.1 > test-results/view-transition/preview.log 2>&1 &
-          for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:4321/ > /dev/null; then
-              exit 0
-            fi
-            sleep 1
-          done
-          cat test-results/view-transition/preview.log
-          exit 1
-      - name: View Transition smoke test
-        id: browser-smoke
-        shell: bash
-        run: bun run test:browser 2>&1 | tee test-results/view-transition/browser.log
-      - name: UX and micro-interaction fuzzer
-        id: ux-fuzz
-        shell: bash
-        run: bun run test:ux-fuzz
-      - name: Lighthouse performance and accessibility checks
-        id: lighthouse
-        run: bunx lhci autorun --collect.numberOfRuns=${{ needs.changes.outputs.lhci_runs }}
-      - name: Upload browser check reports
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: browser-check-reports
-          path: |
-            test-results/view-transition/
-            test-results/ux-fuzz-report.json
-            .lighthouseci/
-          include-hidden-files: true
-          retention-days: 7
-      - name: Upload Pages artifact
-        if: >-
-          success() && github.event_name != 'pull_request' &&
-          steps.static-build.outcome == 'success' &&
-          steps.browser-smoke.outcome == 'success' &&
-          steps.ux-fuzz.outcome == 'success' &&
-          steps.lighthouse.outcome == 'success'
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: dist
+    uses: ./.github/workflows/verify-wiki.yml
+    with:
+      base_ref: ${{ github.base_ref || 'main' }}
+      checkout_ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
+      astro_cache_key: ${{ needs.changes.outputs.astro_cache_key }}
+      run_content: ${{ github.event_name != 'pull_request' || needs.changes.outputs.content == 'true' }}
+      run_site: ${{ github.event_name != 'pull_request' || needs.changes.outputs.site == 'true' }}
+      fetch_import_queue: true
+      lhci_runs: ${{ needs.changes.outputs.lhci_runs }}
+      upload_pages: ${{ github.event_name != 'pull_request' }}
 
   deploy:
-    if: github.event_name != 'pull_request' && needs.checks.result == 'success' && needs.content.result == 'success' && needs.build.result == 'success'
-    needs: [checks, content, build]
+    if: github.event_name != 'pull_request' && needs.verify.result == 'success'
+    needs: [changes, verify]
     permissions:
       pages: write
       id-token: write

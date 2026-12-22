@@ -1,0 +1,45 @@
+---
+import TagBrowseShell from "@spheres-wiki/core/components/TagBrowseShell.astro";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import {
+  buildTagBrowseRows,
+  TAG_BROWSE_COLUMNS,
+  tagCategoryOptions,
+  tagSystemOptions,
+} from "@/spheres/lib/tagBrowse";
+import type {
+  ClassEntry,
+  FeatEntry,
+  MagicItemEntry,
+  SphereEntry,
+  TalentEntry,
+} from "@/spheres/types";
+
+const store = await resolveEntryStore();
+const allRows = buildTagBrowseRows({
+  tagMap: store.tags,
+  bookMetaMap: store.books,
+  talentMap: store.of<TalentEntry>("talent"),
+  featMap: store.of<FeatEntry>("feat"),
+  magicItemMap: store.of<MagicItemEntry>("magic-item"),
+  sphereMap: store.of<SphereEntry>("sphere"),
+  classMap: store.of<ClassEntry>("class"),
+});
+const systemOptions = tagSystemOptions(allRows);
+const groupOptions = tagCategoryOptions(allRows);
+
+const description =
+  "Browse every mechanical and thematic tag used across Spheres of Power, Might, Guile, and Champions.";
+---
+
+<WikiPage title="Tags — Spheres Wiki" description={description} pagefindIgnore={true}>
+  <TagBrowseShell
+    rows={allRows}
+    systemOptions={systemOptions}
+    categoryOptions={groupOptions}
+    columns={TAG_BROWSE_COLUMNS}
+    tagMap={store.tags}
+    bookMetaMap={store.books}
+  />
+</WikiPage>

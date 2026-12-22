@@ -2,6 +2,24 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import {
+  applyThemeToDocument,
+  type CustomThemeRecord,
+  clearCustomTheme,
+  parseCustomTheme,
+  readSavedCustomTheme,
+  readSavedThemePreference,
+  resolveThemeMode,
+  sanitizeHex,
+  saveCustomTheme,
+  saveThemePreference,
+} from "@spheres-wiki/core/theme/themeRuntime";
+import {
+  MAX_LIGHTNESS,
+  MAX_SURFACE_CHROMA,
+  MAX_THEME_IMPORT_BYTES,
+  MIN_LIGHTNESS,
+} from "@spheres-wiki/core/theme/themeTokens";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   CUSTOM_THEME_STORAGE_KEY,
@@ -14,18 +32,6 @@ import {
   THEME_STORAGE_KEY,
   THEME_TOKEN_KEYS,
 } from "@/config/themes";
-import {
-  applyThemeToDocument,
-  type CustomThemeRecord,
-  clearCustomTheme,
-  parseCustomTheme,
-  readSavedCustomTheme,
-  readSavedThemePreference,
-  resolveThemeMode,
-  sanitizeHex,
-  saveCustomTheme,
-  saveThemePreference,
-} from "@/lib/themeRuntime";
 
 function makeValidCustomTheme(
   overrides: Partial<CustomThemeRecord> = {},
@@ -50,6 +56,7 @@ function makeValidCustomTheme(
 describe("themeRuntime", () => {
   beforeEach(() => {
     localStorage.clear();
+    document.cookie = "sw_ui=; Path=/; Max-Age=0";
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.polarity;
     document.documentElement.removeAttribute("style");
@@ -57,6 +64,7 @@ describe("themeRuntime", () => {
 
   afterEach(() => {
     localStorage.clear();
+    document.cookie = "sw_ui=; Path=/; Max-Age=0";
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.polarity;
     document.documentElement.removeAttribute("style");
@@ -211,12 +219,12 @@ describe("themeRuntime", () => {
 
   it("migrates legacy Dark Night variant preferences in Base.astro inline script", () => {
     const baseAstro = readFileSync(
-      path.resolve(process.cwd(), "src/layouts/Base.astro"),
+      path.resolve(process.cwd(), "packages/core/src/layouts/Base.astro"),
       "utf8",
     );
-    expect(baseAstro).toContain("LEGACY_THEME_ALIASES");
+    expect(baseAstro).toContain("wikiThemeConfig.legacyAliases");
     const scriptMatch = baseAstro.match(
-      /const earlyBootBody = String\.raw`([\s\S]*?)`;/,
+      /const coreEarlyBootBody = String\.raw`([\s\S]*?)`;/,
     );
     expect(scriptMatch).not.toBeNull();
     const inlineScript = scriptMatch?.[1] ?? "";
@@ -235,6 +243,7 @@ describe("themeRuntime", () => {
         const fn = new Function(
           "darkThemeIds",
           "lightThemeIds",
+          "highContrastThemeIds",
           "legacyThemeAliases",
           "themeStorageKey",
           "customThemeStorageKey",
@@ -249,6 +258,7 @@ describe("themeRuntime", () => {
         fn(
           DARK_THEMES.map((t) => t.id),
           LIGHT_THEMES.map((t) => t.id),
+          ["light-high-contrast", "dark-high-contrast"],
           LEGACY_THEME_ALIASES,
           THEME_STORAGE_KEY,
           CUSTOM_THEME_STORAGE_KEY,
@@ -261,10 +271,18 @@ describe("themeRuntime", () => {
       runApplyStoredTheme("dark-night-d");
       expect(document.documentElement.dataset.theme).toBe("dark-night");
       expect(document.documentElement.dataset.polarity).toBe("dark");
+      expect(document.documentElement.dataset.contrast).toBeUndefined();
+
+      runApplyStoredTheme("light-high-contrast");
+      expect(document.documentElement.dataset.theme).toBe(
+        "light-high-contrast",
+      );
+      expect(document.documentElement.dataset.contrast).toBe("high");
 
       runApplyStoredTheme("dark-night-glacier");
       expect(document.documentElement.dataset.theme).toBe("dark-night");
       expect(document.documentElement.dataset.polarity).toBe("dark");
+      expect(document.documentElement.dataset.contrast).toBeUndefined();
 
       runApplyStoredTheme("constructor");
       expect(document.documentElement.dataset.theme).toBe(DEFAULT_LIGHT_THEME);
@@ -337,5 +355,65 @@ describe("themeRuntime", () => {
     for (const key of THEME_TOKEN_KEYS) {
       expect(root.style.getPropertyValue(key)).toBe("");
     }
+  });
+
+  it("clamps unbounded spec numeric fields and wraps hues at the parse boundary", () => {
+    const record = parseCustomTheme({
+      ...makeValidCustomTheme(),
+      spec: {
+        polarity: "dark",
+        surfaceHue: 725,
+        brandHue: -30,
+        surfaceChroma: 1e9,
+        bgLightness: 1e9,
+        minContrast: 999,
+        roleHueOverrides: {
+          power: { min: -10, max: 400, target: 730 },
+        },
+      },
+    });
+    expect(record?.spec).toEqual({
+      polarity: "dark",
+      surfaceHue: 5,
+      brandHue: 330,
+      surfaceChroma: MAX_SURFACE_CHROMA,
+      bgLightness: MAX_LIGHTNESS,
+      minContrast: 21,
+      roleHueOverrides: {
+        power: { min: 350, max: 40, target: 10 },
+      },
+    });
+
+    const tooDark = parseCustomTheme({
+      ...makeValidCustomTheme(),
+      spec: {
+        polarity: "dark",
+        surfaceHue: 240,
+        brandHue: 20,
+        surfaceChroma: -5,
+        bgLightness: -5,
+        minContrast: 0,
+      },
+    });
+    expect(tooDark?.spec?.surfaceChroma).toBe(0);
+    expect(tooDark?.spec?.bgLightness).toBe(MIN_LIGHTNESS);
+    expect(tooDark?.spec?.minContrast).toBe(1);
+  });
+
+  it("rejects oversized custom theme JSON payloads before parsing", () => {
+    const oversized = JSON.stringify({
+      ...makeValidCustomTheme(),
+      name: "x".repeat(MAX_THEME_IMPORT_BYTES + 1),
+    });
+    expect(parseCustomTheme(oversized)).toBeNull();
+  });
+
+  it("falls back to the shared sw_ui cookie when localStorage is unset", () => {
+    const payload = encodeURIComponent(JSON.stringify({ theme: "dark-aon" }));
+    document.cookie = `sw_ui=${payload}; Path=/`;
+    expect(readSavedThemePreference()).toBe("dark-aon");
+
+    localStorage.setItem(THEME_STORAGE_KEY, "light-sage");
+    expect(readSavedThemePreference()).toBe("light-sage");
   });
 });

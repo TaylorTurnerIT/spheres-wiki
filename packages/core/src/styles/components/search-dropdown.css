@@ -1,0 +1,356 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
+@layer components {
+  /* ── Search Results Dropdown ────────────────────────────── */
+  .search-results-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-floating);
+    z-index: var(--z-popover);
+    max-height: clamp(320px, 75vh, 540px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--clr-border) transparent;
+    pointer-events: all;
+    padding: 6px 0 0 0;
+  }
+
+  .search-panel-group {
+    margin-bottom: 6px;
+  }
+
+  .search-panel-group:last-of-type {
+    margin-bottom: 2px;
+  }
+
+  .search-panel-group-header {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clr-brand);
+    padding: 6px 14px 4px 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--clr-text) 8%, transparent);
+    user-select: none;
+  }
+
+  .search-panel-group-items {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-panel-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 10px;
+    margin: 2px 6px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    border-left: 3px solid var(--clr-ns, transparent);
+    transition:
+      background-color 0.12s ease,
+      border-left-color 0.12s ease;
+  }
+
+  .search-panel-item:hover,
+  .search-panel-item:focus-visible,
+  .search-panel-item.is-selected {
+    background-color: color-mix(in srgb, var(--clr-text) 6%, transparent);
+    border-left-color: var(--clr-ns, var(--clr-brand));
+    outline: none;
+    text-decoration: none;
+  }
+
+  .search-panel-icon-wrap {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-panel-sphere-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: block;
+    filter: drop-shadow(var(--shadow-drop-panel));
+  }
+
+  .search-panel-class-img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid var(--clr-border);
+    background: var(--clr-bg);
+    display: block;
+  }
+
+  .search-panel-class-fallback {
+    color: var(--clr-muted);
+  }
+
+  .search-panel-icon-empty {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .search-panel-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .search-panel-item-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--clr-ns, var(--clr-brand));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.1s ease;
+  }
+
+  .search-panel-item:hover .search-panel-item-title,
+  .search-panel-item:focus-visible .search-panel-item-title,
+  .search-panel-item.is-selected .search-panel-item-title {
+    color: var(--clr-text);
+  }
+
+  .search-panel-item-sub-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .search-panel-item-sub {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-badge {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--clr-text) 8%, transparent);
+    color: var(--clr-muted);
+    line-height: 1.3;
+  }
+
+  .search-panel-footer {
+    position: sticky;
+    bottom: 0;
+    border-top: 1px solid var(--clr-border);
+    padding: 8px 14px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    user-select: none;
+    background: var(--clr-bg);
+    border-bottom-left-radius: calc(var(--radius) - 1px);
+    border-bottom-right-radius: calc(var(--radius) - 1px);
+  }
+
+  .search-panel-see-all {
+    color: var(--clr-brand);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.1s ease;
+  }
+
+  .search-panel-see-all:hover {
+    text-decoration: underline;
+    color: var(--clr-text);
+  }
+
+  .search-panel-see-all-spacer {
+    flex: 1;
+  }
+
+  .search-panel-hints {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+  }
+
+  .search-panel-hint {
+    white-space: nowrap;
+  }
+
+  .search-panel-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--clr-muted);
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: var(--fs-base);
+  }
+
+  /* ── Pinned & Recent Empty-Query Dropdown Section ───────── */
+  .search-panel-recent-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+  }
+
+  .search-panel-clear-btn {
+    background: none;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    padding: 2px var(--sp-2);
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    cursor: pointer;
+    transition:
+      color 0.12s ease,
+      border-color 0.12s ease,
+      background-color 0.12s ease,
+      transform 0.1s ease;
+  }
+
+  .search-panel-clear-btn:hover {
+    color: var(--clr-text);
+    border-color: var(--clr-brand);
+    background-color: color-mix(in srgb, var(--clr-text) 6%, transparent);
+  }
+
+  .search-panel-clear-btn:active {
+    transform: translateY(1px);
+  }
+
+  .search-panel-clear-btn:focus-visible {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: 2px;
+  }
+
+  .search-panel-recent-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    margin: 2px 6px;
+  }
+
+  .search-panel-recent-row > .search-panel-recent-link {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .search-panel-pin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    color: var(--clr-muted);
+    cursor: pointer;
+    transition:
+      color 0.12s ease,
+      background-color 0.12s ease,
+      border-color 0.12s ease,
+      transform 0.1s ease;
+  }
+
+  .search-panel-pin-icon {
+    fill: none;
+    transition: transform 0.12s ease;
+  }
+
+  .search-panel-pin-btn.is-pinned {
+    color: var(--clr-ns, var(--clr-brand));
+    border-color: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 35%,
+      transparent
+    );
+    background-color: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 10%,
+      transparent
+    );
+  }
+
+  .search-panel-pin-btn.is-pinned .search-panel-pin-icon {
+    fill: currentColor;
+  }
+
+  .search-panel-pin-btn:hover {
+    color: var(--clr-ns, var(--clr-brand));
+    background-color: color-mix(in srgb, var(--clr-text) 7%, transparent);
+    border-color: var(--clr-border);
+  }
+
+  .search-panel-pin-btn:active {
+    transform: scale(0.92);
+  }
+
+  .search-panel-pin-btn:focus-visible {
+    outline: 2px solid var(--clr-ns, var(--clr-brand));
+    outline-offset: 1px;
+  }
+
+  .search-badge--pinned {
+    background: color-mix(
+      in srgb,
+      var(--clr-ns, var(--clr-brand)) 14%,
+      transparent
+    );
+    color: var(--clr-ns, var(--clr-brand));
+  }
+
+  @media (max-width: 768px) {
+    .search-panel-pin-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .search-panel-clear-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--sp-2) var(--sp-3);
+    }
+  }
+}

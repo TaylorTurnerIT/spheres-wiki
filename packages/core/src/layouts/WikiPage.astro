@@ -1,0 +1,144 @@
+---
+import Base from "./Base.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import TabNav from "../components/TabNav.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  activeNamespace?: string;
+  pagefindIgnore?: boolean;
+  mobileFlush?: boolean;
+  extraEarlyBootScripts?: readonly string[];
+  includeCollageShuffle?: boolean;
+  coreSprite?: "full" | "cart" | "minimal" | "akashic" | "none";
+  faviconPngOnly?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  activeNamespace,
+  pagefindIgnore = false,
+  mobileFlush = false,
+  extraEarlyBootScripts,
+  includeCollageShuffle = false,
+  coreSprite = "full",
+  faviconPngOnly = false,
+} = Astro.props;
+---
+<Base
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  noindex={noindex}
+  extraEarlyBootScripts={extraEarlyBootScripts}
+  includeCollageShuffle={includeCollageShuffle}
+  coreSprite={coreSprite}
+  faviconPngOnly={faviconPngOnly}
+>
+  <slot name="head" slot="head" />
+  <slot name="head-style" slot="head-style" />
+  <slot name="sprite" slot="sprite" />
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <slot name="header" />
+
+  <div class:list={["layout", mobileFlush && "layout--mobile-flush"]}>
+    <slot name="sidebar" />
+
+    <main class="main" id="main-content" tabindex="-1">
+      <TabNav />
+      <div
+        class:list={["content-area", mobileFlush && "content-area--mobile-flush"]}
+        data-system={activeNamespace}
+        data-pagefind-body={pagefindIgnore ? undefined : true}
+        data-pagefind-ignore={pagefindIgnore ? true : undefined}
+      >
+        <slot />
+      </div>
+    </main>
+  </div>
+
+  <slot name="footer">
+    <SiteFooter />
+  </slot>
+</Base>
+
+<script>
+import { mountOncePerPage } from '../lib/pageLifecycle';
+import {
+  getVisibleFocusableElements,
+  setSidebarSemantics,
+  trapFocusInContainer,
+} from '../lib/sidebarSemantics';
+import '../lib/tabNavClient';
+
+mountOncePerPage('core:wiki-sidebar', (ctx) => {
+  const toggle  = document.getElementById('sidebar-toggle');
+  const sidebar = document.getElementById('site-sidebar') as HTMLElement | null;
+  const close   = document.getElementById('sidebar-close');
+  if (!sidebar) return;
+  const sidebarEl = sidebar;
+  ctx.track(sidebarEl);
+
+  const media = window.matchMedia('(max-width: 1024px)');
+  let wasOpen = false;
+  let restoreFocus: HTMLElement | null = null;
+  let openKeyController: AbortController | null = null;
+
+  function syncSemantics() {
+    const mobile = media.matches;
+    if (!mobile && wasOpen) {
+      closeSidebar(false);
+    }
+    setSidebarSemantics(sidebarEl, mobile, wasOpen);
+  }
+
+  function handleOpenKey(e: KeyboardEvent) {
+    if (e.key === 'Escape') { closeSidebar(); return; }
+    if (e.key === 'Tab' && wasOpen) trapFocusInContainer(sidebarEl, e);
+  }
+
+  function openSidebar() {
+    if (!media.matches) return;
+    restoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : toggle;
+    wasOpen = true;
+    sidebarEl.classList.add('open');
+    setSidebarSemantics(sidebarEl, true, true);
+    toggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    openKeyController?.abort();
+    openKeyController = new AbortController();
+    document.addEventListener('keydown', handleOpenKey, { signal: openKeyController.signal });
+    const first = getVisibleFocusableElements(sidebarEl)[0];
+    first?.focus();
+  }
+
+  function closeSidebar(returnFocus = true) {
+    openKeyController?.abort();
+    openKeyController = null;
+    wasOpen = false;
+    sidebarEl.classList.remove('open');
+    setSidebarSemantics(sidebarEl, media.matches, false);
+    toggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if (returnFocus) (restoreFocus ?? toggle)?.focus();
+    restoreFocus = null;
+  }
+
+  toggle?.setAttribute('aria-controls', 'site-sidebar');
+  toggle?.addEventListener('click', openSidebar, { signal: ctx.signal });
+  close?.addEventListener('click', () => closeSidebar(), { signal: ctx.signal });
+  sidebarEl.addEventListener('click', e => {
+    if (e.target === sidebarEl) closeSidebar();
+  }, { signal: ctx.signal });
+  media.addEventListener('change', syncSemantics, { signal: ctx.signal });
+  syncSemantics();
+
+  return () => closeSidebar(false);
+});
+</script>

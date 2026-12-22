@@ -1,0 +1,154 @@
+---
+import { render } from "astro:content";
+import { getSystemSearchFilter, resolveSystem } from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
+import { classFeatureDetailPath } from "@spheres-wiki/pf1e/lib/classAttachments";
+import {
+  buildPf1eClassTraitStaticPaths,
+  type Pf1eClassTraitPageProps,
+} from "@spheres-wiki/pf1e/lib/entryDetailRoutes";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import {
+  buildEditionInfo,
+  CLASS_TRAIT_PAIRING,
+  type EditionInfo,
+  editionCacheKey,
+  getEditionInfo,
+  supersededByPolishedChecker,
+} from "@/spheres/lib/editionCounterparts";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type {
+  BookMeta,
+  ClassEntry,
+  ClassFeatureEntry,
+  ClassTraitEntry,
+  TagEntry,
+} from "@/spheres/types";
+
+type Props = Pf1eClassTraitPageProps<
+  EditionInfo,
+  ClassTraitEntry,
+  ClassEntry,
+  BookMeta,
+  TagEntry
+>;
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+
+  return buildPf1eClassTraitStaticPaths<
+    EditionInfo,
+    ClassTraitEntry,
+    ClassEntry,
+    BookMeta,
+    TagEntry
+  >({
+    classTraitMap: store.of<ClassTraitEntry>("class-trait"),
+    classFeatureMap: store.of<ClassFeatureEntry>("class-feature"),
+    classMap: store.of<ClassEntry>("class"),
+    bookMetaMap: store.books,
+    tagMap: store.tags,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
+    editionHooks: {
+      buildEdition(routableTraits, allTraits, bookMetaMap) {
+        const editions = buildEditionInfo(
+          routableTraits,
+          bookMetaMap,
+          CLASS_TRAIT_PAIRING,
+        );
+        const isSuperseded = supersededByPolishedChecker(
+          allTraits,
+          bookMetaMap,
+          CLASS_TRAIT_PAIRING.scopeOf,
+        );
+        return {
+          getEdition: (trait) => getEditionInfo(editions, trait),
+          isSuperseded: (trait) => isSuperseded(trait),
+        };
+      },
+      cacheKey: (collEntry, edition) =>
+        editionCacheKey(collEntry, edition?.counterparts),
+    },
+  });
+}
+
+const { system } = Astro.params;
+const {
+  trait,
+  cls,
+  featureId,
+  featureName,
+  collEntry,
+  sourceBook,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+} = Astro.props;
+
+const sysConfig = resolveSystem(system!)!;
+const searchFilter = getSystemSearchFilter(system!);
+
+const {
+  Content: TraitContent,
+  bodyHtml: traitHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? trait.edition,
+  system: trait.system,
+  minHeadingDepth: 2,
+});
+const classHref = url(`/${system}/classes/${cls.id}/`);
+const featureHref = featureId
+  ? url(
+      classFeatureDetailPath({
+        system: trait.system,
+        className: cls.id,
+        id: featureId,
+      }),
+    )
+  : undefined;
+const orderedTagIds = buildOrderedTagIds(trait, bookMetaMap, tagMap, {});
+---
+
+<EntryDetailPage
+  system={system!}
+  title={`${trait.name} — ${cls.name} — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: sysConfig.label, href: url(`/${system}/`) },
+    { label: cls.name, href: classHref },
+    ...(featureHref && featureName
+      ? [{ label: featureName, href: featureHref }]
+      : []),
+    { label: trait.name },
+  ]}
+  name={trait.name}
+  tagIds={orderedTagIds}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={sourceBook}
+  entryEdition={edition?.currentEdition ?? trait.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  Content={TraitContent}
+  bodyHtml={traitHtml}
+  headings={headings}
+  summary={trait.summary}
+  body={cleanBody}
+  patchBooks={patchBooks}
+  prerequisites={trait.requires}
+  pagefindFilters={["type:class-trait", searchFilter]}
+  pagefindMeta={{
+    title: trait.name,
+    class: cls.name,
+    tags: orderedTagIds.join(", "),
+    type: "class-trait",
+    system: sysConfig.label,
+  }}
+/>

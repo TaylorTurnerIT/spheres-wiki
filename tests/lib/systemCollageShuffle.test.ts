@@ -1,15 +1,15 @@
 // @vitest-environment happy-dom
 
-import { afterEach, describe, expect, it } from "vitest";
 import {
   fillAntiAdjacentGrid,
   shuffleArray,
-} from "../../src/core/lib/collageGrid";
+} from "@spheres-wiki/core/lib/collageGrid";
 import {
   initSystemCollageShuffle,
   shuffleAllCollageGrids,
   shuffleCollageGrid,
-} from "../../src/core/lib/systemCollageShuffle";
+} from "@spheres-wiki/core/lib/systemCollageShuffle";
+import { afterEach, describe, expect, it } from "vitest";
 
 function seededRng(seed: number): () => number {
   let state = seed >>> 0;
@@ -144,6 +144,23 @@ describe("collageGrid & systemCollageShuffle", () => {
 
     initSystemCollageShuffle();
     expect(grid1.dataset.collageShuffled).toBe("true");
+
+    // Simulate View Transition astro:before-swap shuffling incoming newDocument
+    const incomingDoc = document.implementation.createHTMLDocument("incoming");
+    const incomingGrid = incomingDoc.createElement("div");
+    incomingGrid.className = "system-collage-grid";
+    for (const src of srcs) {
+      const img = incomingDoc.createElement("img");
+      img.setAttribute("src", src);
+      incomingGrid.append(img);
+    }
+    incomingDoc.body.append(incomingGrid);
+    const beforeSwapEvent = new Event("astro:before-swap") as Event & {
+      newDocument?: Document;
+    };
+    beforeSwapEvent.newDocument = incomingDoc;
+    document.dispatchEvent(beforeSwapEvent);
+    expect(incomingGrid.dataset.collageShuffled).toBe("true");
 
     // Simulate View Transition swap inserting a new unshuffled grid
     document.body.innerHTML = "";

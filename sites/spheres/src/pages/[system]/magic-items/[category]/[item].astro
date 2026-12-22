@@ -1,0 +1,177 @@
+---
+import DetailTooltipButton from "@spheres-wiki/core/components/DetailTooltipButton.astro";
+import { getSystemSearchFilter, resolveSystem, systemIdKey } from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
+import {
+  buildPf1eMagicItemStaticPaths,
+  type Pf1eMagicItemPageProps,
+} from "@spheres-wiki/pf1e/lib/entryDetailRoutes";
+import { formatMagicItemBody } from "@spheres-wiki/pf1e/lib/formatMagicItemBody";
+import { getBonusPricingTooltip } from "@spheres-wiki/pf1e/lib/magicItemBonusPricing";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import {
+  editionCacheKey,
+  supersededByPolishedChecker,
+} from "@/spheres/lib/editionCounterparts";
+import {
+  buildMagicItemEditionCounterparts,
+  buildMagicItemRulesArticleIndex,
+  getCanonicalMagicItemCategory,
+  getMagicItemCategoryBrowseUrl,
+  getMagicItemCategoryLabel,
+  getMagicItemRulesArticleHref,
+  type MagicItemEdition,
+} from "@/spheres/lib/magicItemCategories";
+import { renderMarkdownWithHeadings } from "@/spheres/lib/renderBody";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import type {
+  ArticleEntry,
+  BookMeta,
+  MagicItemEntry,
+  TagEntry,
+} from "@/spheres/types";
+
+type Props = Omit<
+  Pf1eMagicItemPageProps<MagicItemEdition>,
+  "item" | "tagMap" | "bookMetaMap"
+> & {
+  item: MagicItemEntry;
+  tagMap: ReadonlyMap<string, TagEntry>;
+  bookMetaMap: ReadonlyMap<string, BookMeta>;
+};
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+  const articleMap = store.of<ArticleEntry>("article");
+  const rulesArticles = buildMagicItemRulesArticleIndex(
+    articleMap.values(),
+    store.books,
+  );
+
+  return buildPf1eMagicItemStaticPaths<MagicItemEdition>({
+    magicItemMap: store.of<MagicItemEntry>("magic-item"),
+    bookMetaMap: store.books,
+    tagMap: store.tags,
+    entryPatchSourceBooks: store.entryPatchSourceBooks,
+    allCollEntries: store.rawEntries,
+    getCategory: getCanonicalMagicItemCategory,
+    resolveRulesHref: (item) =>
+      getMagicItemRulesArticleHref(item as MagicItemEntry, rulesArticles),
+    editionHooks: {
+      buildEdition(_routable, items, bookMetaMap) {
+        const allItems = items as readonly MagicItemEntry[];
+        const editions = buildMagicItemEditionCounterparts(
+          allItems,
+          bookMetaMap as any,
+        );
+        const isSuperseded = supersededByPolishedChecker(
+          allItems,
+          bookMetaMap as any,
+        );
+        return {
+          getEdition: (item) => editions.get(systemIdKey(item.system, item.id)),
+          isSuperseded: (item) => isSuperseded(item as MagicItemEntry),
+        };
+      },
+      cacheKey: (collEntry, edition) =>
+        editionCacheKey(collEntry, edition?.counterparts),
+    },
+  });
+}
+
+const {
+  item,
+  edition,
+  supersededByPolished,
+  rulesHref,
+  collEntry,
+  tagMap,
+  bookMetaMap,
+  patchBooks,
+} = Astro.props;
+
+const sysConfig = resolveSystem(item.system)!;
+const category = getCanonicalMagicItemCategory(item);
+const categoryLabel = getMagicItemCategoryLabel(category);
+const categoryPlural = getMagicItemCategoryLabel(category, true);
+const categoryHref = url(getMagicItemCategoryBrowseUrl(category));
+const bonusPricingTip = getBonusPricingTooltip({
+  category,
+  price: item.price,
+});
+
+// Format collapsed legacy statblocks at render time so all magic items
+// (including spheres-of-power/) render cleanly without touching content files.
+const formattedBody = collEntry?.body ? formatMagicItemBody(collEntry.body) : "";
+const { html: itemHtml, headings: itemHeadings } = formattedBody
+  ? await renderMarkdownWithHeadings(formattedBody, {
+      edition: edition?.currentEdition ?? item.edition,
+      system: item.system,
+      minHeadingDepth: 2,
+    })
+  : { html: "", headings: [] };
+const orderedTagIds = buildOrderedTagIds(item as any, bookMetaMap as any, tagMap as any);
+---
+
+<EntryDetailPage
+  system={item.system}
+  title={`${item.name} — ${categoryLabel} — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Magic Items", href: url("/magic-items/") },
+    { label: categoryPlural, href: categoryHref },
+    { label: item.name },
+  ]}
+  name={item.name}
+  transitionName={`entry-title-${item.id}`}
+  tagIds={orderedTagIds}
+  tagMap={tagMap}
+  bookMetaMap={bookMetaMap}
+  sourceBook={bookMetaMap.get(item.sourceBook)}
+  entryEdition={edition?.currentEdition ?? item.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  bodyHtml={itemHtml}
+  headings={itemHeadings}
+  summary={item.summary}
+  body={formattedBody}
+  patchBooks={patchBooks}
+  entryLists={
+    rulesHref
+      ? [
+          {
+            label: "Rules",
+            items: [{ name: `${categoryPlural} Rules`, href: url(rulesHref) }],
+          },
+        ]
+      : undefined
+  }
+  pagefindFilters={[getSystemSearchFilter(item.system), "type:magic-item"]}
+  pagefindMeta={{
+    title: item.name,
+    subtitle: categoryLabel,
+    tags: orderedTagIds.join(", "),
+    type: "magic-item",
+    system: sysConfig.label,
+  }}
+>
+  {bonusPricingTip && (
+    <p slot="after-meta" class="magic-item-price-note browse-detail-wrap">
+      <span><strong>Price:</strong> {item.price}</span>
+      <DetailTooltipButton tooltip={bonusPricingTip} />
+    </p>
+  )}
+</EntryDetailPage>
+
+<style>
+  .magic-item-price-note {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+  }
+  .magic-item-price-note strong {
+    color: var(--clr-text-strong);
+    font-weight: 700;
+  }
+</style>

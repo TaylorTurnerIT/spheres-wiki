@@ -3,7 +3,7 @@
 
 import os
 
-content_dir = "src/content"
+content_dir = "sites/spheres/src/content"
 
 for d in sorted(os.listdir(content_dir)):
     if d == "__built-in__":
@@ -19,7 +19,7 @@ for d in sorted(os.listdir(content_dir)):
     if has_cover:
         continue
 
-    cover_path = f"src/assets/covers/{d}.webp"
+    cover_path = f"sites/spheres/src/assets/covers/{d}.webp"
     if not os.path.exists(cover_path):
         continue
 

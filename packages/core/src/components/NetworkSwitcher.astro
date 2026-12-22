@@ -1,0 +1,44 @@
+---
+import type { WikiNetworkSite } from "../contracts/wikiConfig";
+import {
+  networkSwitcherClass,
+  networkSwitcherItemClass,
+  networkSwitcherMenuClass,
+  networkSwitcherSummaryClass,
+} from "../styles/networkSwitcher.css";
+
+interface Props {
+  sites?: readonly WikiNetworkSite[];
+  currentOrigin?: string;
+  label?: string;
+}
+
+const { sites = [], currentOrigin = "", label = "Network" } = Astro.props;
+const normalizedCurrent = currentOrigin.replace(/\/+$/, "");
+const visible = sites.length >= 2;
+---
+{visible && (
+  <details class={`network-switcher ${networkSwitcherClass}`} data-network-switcher="">
+    <summary class={networkSwitcherSummaryClass} aria-label={`Switch ${label} wiki`}>
+      <span>{label}</span>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 4.5 6 7.5 9 4.5" />
+      </svg>
+    </summary>
+    <nav class={networkSwitcherMenuClass} aria-label={`${label} wikis`}>
+      {sites.map((site) => {
+        const href = `${site.origin.replace(/\/+$/, "")}/`;
+        const isCurrent = site.origin.replace(/\/+$/, "") === normalizedCurrent;
+        return (
+          <a
+            href={href}
+            class={networkSwitcherItemClass}
+            aria-current={isCurrent ? "page" : undefined}
+          >
+            <span>{site.label}</span>
+          </a>
+        );
+      })}
+    </nav>
+  </details>
+)}

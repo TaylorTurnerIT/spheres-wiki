@@ -1,0 +1,59 @@
+---
+/**
+ * PageHeading — canonical listing-page title cluster: hidden Pagefind
+ * meta/filter spans and system-colored h1. Accepts an optional `icon` slot
+ * so domain icon artwork stays outside `@spheres-wiki/core`.
+ */
+import PagefindMetadata from "./PagefindMetadata.astro";
+import { resolveSystem } from "../lib/systems";
+
+interface Props {
+  name: string;
+  system: string;
+  /** e.g. "type:class", "type:archetype", "type:sphere" */
+  type: string;
+  /** System search filter, rendered as both filter and meta */
+  searchFilter?: string;
+  /** Optional icon id recorded in Pagefind metadata (render icon in `icon` slot) */
+  icon?: string;
+  /** Pagefind heading weight (default "10") */
+  weight?: string;
+  /** Class or page subtitle for search metadata */
+  subtitle?: string;
+  /** Source book title for search metadata */
+  book?: string;
+  /** Neutral preference provenance tokens for Pagefind metadata */
+  provenance?: string;
+}
+
+const {
+  name,
+  system,
+  type,
+  searchFilter,
+  icon,
+  weight = "10",
+  subtitle,
+  book,
+  provenance,
+} = Astro.props;
+const sysConfig = resolveSystem(system)!;
+const meta = {
+  title: name,
+  type: type.replace(/^type:/, ''),
+  ...(searchFilter ? { system: searchFilter.replace(/^system:/, '') } : {}),
+  ...(icon ? { icon } : {}),
+  ...(subtitle ? { subtitle } : {}),
+  ...(book ? { book } : {}),
+  ...(provenance ? { provenance } : {}),
+};
+---
+<PagefindMetadata meta={meta} />
+<h1
+  class={`page-title ${sysConfig.cssKey}`}
+  id="overview"
+  data-pagefind-weight={weight}
+>
+  <slot name="icon" />
+  {name}
+</h1>

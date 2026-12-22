@@ -1,0 +1,79 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
+@layer components {
+  /* ── Store carousel ─────────────────────────────────────── */
+  .store-carousel {
+    display: flex;
+    align-items: flex-start;
+    overflow-x: auto;
+    gap: var(--sp-3);
+    padding: 12px 0 16px 0;
+    margin-top: -12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--clr-border) transparent;
+  }
+  .carousel-wrapper {
+    position: relative;
+    margin: 0px 0 0px;
+  }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    color: var(--clr-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: var(--z-raised);
+    box-shadow: var(--shadow-floating);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.1s ease;
+  }
+  .carousel-btn:hover {
+    background: var(--clr-brand);
+    color: var(--clr-bg);
+    border-color: var(--clr-brand);
+  }
+  .carousel-btn:active {
+    transform: translateY(-50%) scale(0.93);
+  }
+  .carousel-btn.is-hidden {
+    display: none;
+  }
+  .carousel-btn.prev {
+    left: -16px;
+  }
+  .carousel-btn.next {
+    right: -16px;
+  }
+  .carousel-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  @media (max-width: 768px) {
+    .carousel-btn {
+      display: none;
+    }
+  }
+
+  .store-carousel::-webkit-scrollbar {
+    height: 6px;
+  }
+  .store-carousel::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .store-carousel::-webkit-scrollbar-thumb {
+    background-color: var(--clr-border);
+    border-radius: 10px;
+  }
+}

@@ -1,0 +1,198 @@
+---
+import { getEntry, render } from "astro:content";
+import "@spheres-wiki/core/styles/components/entry-cards.css";
+import ArticleTOC from "@spheres-wiki/core/components/ArticleTOC.astro";
+import TabbedContent from "@spheres-wiki/core/components/TabbedContent.astro";
+import { buildTocTree } from "@spheres-wiki/core/lib/articleToc";
+import { resolvePatchBookTitles } from "@spheres-wiki/core/lib/bookCuration";
+import { url } from "@spheres-wiki/core/lib/url";
+import { getCastingTraditionPageData } from "@/spheres/castingTraditions/pageData";
+import {
+  selectionFromTradition,
+  validateTradition,
+} from "@spheres-wiki/spheres/castingTraditions/rules";
+import TraditionBuilder from "@spheres-wiki/spheres/castingTraditions/TraditionBuilder.astro";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import ArticlePage from "@/spheres/layouts/SpheresArticlePage.astro";
+import { resolveArticleEditionProps } from "@/spheres/lib/articleRoutes";
+import type { ArticleEntry } from "@/spheres/types";
+
+const entry = await getEntry(
+  "ultimate-spheres-of-power",
+  "power/articles/casting-traditions",
+);
+if (!entry) {
+  throw new Error(
+    "Missing article entry: ultimate-spheres-of-power/articles/casting-traditions.md",
+  );
+}
+const article = entry.data as ArticleEntry;
+
+const {
+  book,
+  bookMetaMap,
+  allPowerDrawbacks,
+  allPowerBoons,
+  allPowerTraditions,
+  standardTraditionCards,
+  customTraditionCards,
+  generalDrawbackCards,
+  sphereDrawbackSections,
+  boonCards,
+} = await getCastingTraditionPageData();
+
+const store = await resolveEntryStore();
+const { edition, supersededByPolished } = resolveArticleEditionProps(
+  store.of<ArticleEntry>("article"),
+  bookMetaMap,
+  article.system,
+  article.id,
+);
+const patchBookTitles = resolvePatchBookTitles(
+  store.patchBooksOf("article", article.system, article.id),
+  bookMetaMap,
+);
+
+const description =
+  "Define how your magic works in Ultimate Spheres of Power with casting traditions, drawbacks, and boons.";
+
+// Validate standard traditions at build time (production use of validateTradition / V66)
+const _tradData = {
+  drawbacks: allPowerDrawbacks,
+  boons: allPowerBoons,
+  traditions: allPowerTraditions,
+};
+for (const t of allPowerTraditions.filter((tradition) => tradition.traditionKind === "standard")) {
+  const sel = selectionFromTradition(t, _tradData);
+  validateTradition(sel, _tradData);
+}
+
+const renderTabEntry = async (collection: string, articleId: string) => {
+  const tabEntry = await getEntry(
+    collection as Parameters<typeof getEntry>[0],
+    articleId,
+  );
+  if (!tabEntry) return null;
+  const rendered = await render(tabEntry);
+  return { Content: rendered.Content, headings: rendered.headings };
+};
+
+const rulesTabRendered = await renderTabEntry(
+  "ultimate-spheres-of-power",
+  "power/articles/casting-traditions/rules",
+);
+const initialTabTocItems = rulesTabRendered
+  ? buildTocTree(rulesTabRendered.headings)
+  : [];
+
+const tabs = [
+  {
+    label: "Rules",
+    slug: "rules",
+    Content: rulesTabRendered?.Content,
+    headings: rulesTabRendered?.headings,
+    showToc: true,
+  },
+  {
+    label: "Standard Traditions",
+    slug: "standard",
+    articleId: "power/articles/casting-traditions/standard-traditions",
+    collection: "ultimate-spheres-of-power",
+    showToc: true,
+  },
+  {
+    label: "Custom Traditions",
+    slug: "custom",
+    articleId: "power/articles/casting-traditions/custom-traditions",
+    collection: "ultimate-spheres-of-power",
+    showToc: true,
+  },
+  {
+    label: "General Drawbacks",
+    slug: "general-drawbacks",
+    articleId: "power/articles/casting-traditions/general-drawbacks",
+    collection: "ultimate-spheres-of-power",
+    showToc: true,
+  },
+  {
+    label: "Sphere-Specific Drawbacks",
+    slug: "sphere-drawbacks",
+    articleId: "power/articles/casting-traditions/sphere-drawbacks",
+    collection: "ultimate-spheres-of-power",
+    showToc: true,
+  },
+  {
+    label: "Boons",
+    slug: "boons",
+    articleId: "power/articles/casting-traditions/boons",
+    collection: "ultimate-spheres-of-power",
+    showToc: true,
+  },
+  { label: "Builder", slug: "builder", showToc: false, builder: true },
+];
+
+const deferredAnchorTabs = {
+  standard: [
+    ...standardTraditionCards.map((card) => card.id),
+  ],
+  custom: [
+    ...customTraditionCards.map((card) => card.id),
+  ],
+  "general-drawbacks": [
+    ...generalDrawbackCards.map((card) => card.id),
+  ],
+  "sphere-drawbacks": [
+    ...sphereDrawbackSections.flatMap((section) =>
+      section.items.map((card) => card.id),
+    ),
+  ],
+  boons: boonCards.map((card) => card.id),
+};
+---
+
+<ArticlePage
+  article={article}
+  book={book}
+  description={description}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  patchBookTitles={patchBookTitles}
+>
+  {initialTabTocItems.length > 0 && (
+    <ArticleTOC
+      slot="sidebar"
+      items={initialTabTocItems}
+      system={article.system}
+      tabSlug="rules"
+    />
+  )}
+  <TabbedContent
+    tabs={tabs}
+    renderTabEntry={renderTabEntry}
+    deferInactive
+    deferredContentBase={url("/power/casting-traditions/tabs")}
+    deferredTabs={[
+      "standard",
+      "custom",
+      "general-drawbacks",
+      "sphere-drawbacks",
+      "boons",
+    ]}
+    deferredAnchorTabs={deferredAnchorTabs}
+  >
+    <!-- Builder -->
+    <TraditionBuilder
+      slot="builder"
+      builderDataSrc={url("/power/casting-traditions/builder-data.json")}
+      builderBodiesSrc={url("/power/casting-traditions/builder-bodies.json")}
+      baseUrl={url("/")}
+      manualInit
+    />
+  </TabbedContent>
+</ArticlePage>
+
+<script>
+  import { installLazyBuilderBootstrap } from "@/spheres/castingTraditions/lazyBuilderBootstrap";
+
+  installLazyBuilderBootstrap();
+</script>

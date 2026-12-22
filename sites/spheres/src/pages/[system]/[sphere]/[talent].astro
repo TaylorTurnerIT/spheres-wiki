@@ -1,0 +1,135 @@
+---
+import { render } from "astro:content";
+import { getSystemPaths, getSystemSearchFilter, resolveSystem } from "@spheres-wiki/core/lib/systems";
+import { url } from "@spheres-wiki/core/lib/url";
+import EntryDetailPage from "@/spheres/components/SpheresEntryDetailPage.astro";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import {
+  buildTalentEditionIndex,
+  type EditionInfo,
+  editionCacheKey,
+  supersededByPolishedChecker,
+  supersededSphereIdsByPolished,
+  TALENT_SCOPE,
+  talentEditionInfo,
+} from "@/spheres/lib/editionCounterparts";
+import { renderEntryDetailBody } from "@/spheres/lib/renderBody";
+import { buildOrderedTagIds } from "@/spheres/lib/tags";
+import {
+  buildTalentStaticPaths,
+  type TalentPageProps,
+} from "@spheres-wiki/spheres/lib/talentPageRoutes";
+import type { BookMeta, SphereEntry, TagEntry, TalentEntry } from "@/spheres/types";
+
+type Props = TalentPageProps<TalentEntry, SphereEntry, EditionInfo>;
+
+export async function getStaticPaths() {
+  const store = await resolveEntryStore();
+  const talentMap = store.of<TalentEntry>("talent");
+  const sphereMap = store.of<SphereEntry>("sphere");
+  const bookMetaMap = store.books;
+
+  const spheres = [...sphereMap.values()];
+  const editionIndex = buildTalentEditionIndex(
+    talentMap.values(),
+    spheres,
+    bookMetaMap,
+  );
+  const isSuperseded = supersededByPolishedChecker(
+    talentMap.values(),
+    bookMetaMap,
+    TALENT_SCOPE,
+    supersededSphereIdsByPolished(spheres, bookMetaMap),
+  );
+
+  return buildTalentStaticPaths<TalentEntry, SphereEntry, EditionInfo>({
+    store,
+    systems: getSystemPaths().map(({ params }) => params.system),
+    getEdition: (talent, sphere) =>
+      talentEditionInfo(talent, sphere, editionIndex),
+    isSuperseded,
+    cacheKeyOf: (collEntry, edition) =>
+      editionCacheKey(collEntry, edition?.counterparts),
+  });
+}
+
+const { system } = Astro.params;
+const {
+  talent,
+  sphere,
+  dualSphere,
+  collEntry,
+  sourceBook,
+  tagMap,
+  bookMetaMap,
+  edition,
+  supersededByPolished,
+  patchBooks,
+} = Astro.props;
+
+const sysConfig = resolveSystem(system)!;
+const searchFilter = getSystemSearchFilter(system);
+const typedTagMap = tagMap as ReadonlyMap<string, TagEntry>;
+const typedBookMetaMap = bookMetaMap as ReadonlyMap<string, BookMeta>;
+
+const {
+  Content: TalentContent,
+  bodyHtml: talentHtml,
+  headings,
+  cleanBody,
+} = await renderEntryDetailBody(collEntry, render, {
+  edition: edition?.currentEdition ?? talent.edition,
+  system: talent.system,
+  minHeadingDepth: 2,
+});
+const orderedTagIds = buildOrderedTagIds(talent, typedBookMetaMap, typedTagMap, {
+  includeSphere: true,
+  currentSphereId: sphere.id,
+});
+---
+<EntryDetailPage
+  system={system!}
+  title={`${talent.name} — ${sphere.name} — ${sysConfig.label} Wiki`}
+  crumbs={[
+    { label: "Home", href: url("/") },
+    { label: sysConfig.label, href: url(`/${system}/`) },
+    { label: sphere.name, href: url(`/${system}/${sphere.id}/`) },
+    { label: talent.name },
+  ]}
+  name={talent.name}
+  transitionName={`entry-title-${talent.id}`}
+  tagIds={orderedTagIds}
+  tagMap={typedTagMap}
+  bookMetaMap={typedBookMetaMap}
+  sourceBook={sourceBook as BookMeta | undefined}
+  entryEdition={edition?.currentEdition ?? talent.edition}
+  edition={edition}
+  supersededByPolished={supersededByPolished}
+  Content={TalentContent}
+  bodyHtml={talentHtml}
+  headings={headings}
+  summary={talent.summary}
+  body={cleanBody}
+  patchBooks={patchBooks}
+  entryLists={
+    dualSphere && dualSphere.id !== sphere.id
+      ? [
+          {
+            label: "Paired Sphere",
+            items: [
+              { name: dualSphere.name, href: url(`/${system}/${dualSphere.id}/`) },
+            ],
+          },
+        ]
+      : undefined
+  }
+  pagefindFilters={[searchFilter, "type:talent"]}
+  pagefindMeta={{
+    title: talent.name,
+    sphere: sphere.name,
+    tier: talent.tier ?? "",
+    tags: orderedTagIds.join(", "),
+    type: "talent",
+    system: sysConfig.label,
+  }}
+/>

@@ -13,67 +13,18 @@ import {
   CONTENT_SECURITY_RULES,
   stripHiddenPromptContent,
 } from "../../lib/content-security.mjs";
+import { hasHexPrefixId } from "../../lib/entry-id.mjs";
 import {
   analyzeTokenDiff,
   tokenizeRules,
 } from "../../lib/entry-validation-diff.mjs";
+import { BODY_MARKUP_RULES } from "../../lib/wikidot-markup-rules.mjs";
+import { SOURCE_ARTIFACT_RULES } from "../sources/normalizedDoc.mjs";
+import { VALID_POWER_EDITIONS } from "./edition.mjs";
 import { isKnownCitationToken } from "./lexicon.mjs";
 import { expandPipeSuperHeadersForDiff, normalizeQuotes } from "./markup.mjs";
 
-const BODY_ARTIFACT_RULES = [
-  {
-    name: "Body setext heading",
-    re: /^[^\r\n]*\S[^\r\n]*\r?\n[ \t]*(?:---|===)[ \t]*$/m,
-  },
-  { name: "Wikidot table delimiter", re: /\|\|~/ },
-  { name: "Raw Wikidot pipe table", re: /^\s*\|\|/m },
-  {
-    name: "Split GFM table fragment",
-    re: /\|\s*\r?\n(?:\s*\r?\n)+\s*\|/,
-  },
-  {
-    name: "Wikidot italic markup",
-    re: /(?:^|[^:/a-zA-Z0-9])\/\/[^\s/][^/\n]+\/\//,
-  },
-  { name: "Wikidot superscript markup", re: /\^\^[^\s^][^\n^]*\^\^/ },
-  { name: "Wikidot bracket link", re: /\[\[\[[^\]]+\]\]\]/ },
-  { name: "Wikidot underline markup", re: /__[^_\n]{2,80}__/ },
-  { name: "Unparsed Wikidot include tag", re: /<INCLUDED-PAGE\b/i },
-  { name: "Concatenated Markdown heading", re: /[^\n#>\s]#{2,6} [^\s#]/ },
-  { name: "Wikidot tilde horizontal rule", re: /^~{4,}[ \t]*$/m },
-  { name: "Wikidot 4+ dash horizontal rule", re: /^-{4,}[ \t]*$/m },
-  { name: "Wikidot plus heading", re: /^\+{1,6}\*? \S/m },
-  {
-    name: "Raw HTML <sup> note or source",
-    re: /<sup>\s*(?:\*\*)?(?:Wiki Note|Note|Clarification|Source):/i,
-  },
-  {
-    name: "Stray Wikidot citation bracket",
-    re: /\[(?:Apoc|SUE|Alienist HB|DRS|LG|SM—|RW HB|LotS|SA:BG|CotS|SoG|Jester['’]s HB|3PP)[^\]]*\](?!\()/,
-  },
-  {
-    name: "Wikidot block tag",
-    re: /\[\[(?:collapsible|note|div|tabview|toc|table|row|h?cell)\b/i,
-  },
-  { name: "Wikidot hex color prefix", re: /##[0-9a-fA-F]{6}\|/ },
-  { name: "Wikidot trailing line break", re: /[ \t]_[ \t]*$/m },
-  { name: "Glued bold label", re: /\*\*[^*\n]+:\*\*[A-Za-z]/ },
-  {
-    name: "Glued GFM table",
-    re: /^\*\*[^\n]+\*\*\r?\n\|[^\n]+\|\r?\n\|[\s:|-]+\|/m,
-  },
-  ...CONTENT_SECURITY_RULES,
-  { name: "Body Source line", re: /^\s*(?:\*{1,2})?Source:\s+\S/im },
-];
-
-const HEX_PREFIX_RE = /^[0-9a-f]{6}$/;
-
-function isHexPrefixId(id) {
-  const prefix = id.slice(0, 6);
-  return (
-    prefix.length === 6 && HEX_PREFIX_RE.test(prefix) && /[0-9]/.test(prefix)
-  );
-}
+const BODY_ARTIFACT_RULES = [...BODY_MARKUP_RULES, ...CONTENT_SECURITY_RULES];
 
 function stripDiffCitations(text) {
   return text.replace(/\s*\[([^\]]+)\]/g, (full, inner) => {
@@ -114,7 +65,7 @@ function validateEntryId(id, relPath, errors) {
     );
     return;
   }
-  if (isHexPrefixId(id)) {
+  if (hasHexPrefixId(id)) {
     errors.push(`[${relPath}] V59 violation: hex-prefixed id "${id}"`);
   }
   const fileSlug = path.basename(relPath, ".md");
@@ -124,8 +75,6 @@ function validateEntryId(id, relPath, errors) {
     );
   }
 }
-
-const VALID_POWER_EDITIONS = new Set(["polished", "ultimate", "original"]);
 
 function validateEditionField(edition, relPath, errors) {
   if (edition === undefined) return;
@@ -159,19 +108,23 @@ function validateFrontmatter(item, errors) {
 }
 
 /** Return list of body artifact rule names violated in `body`. */
-export function findBodyArtifacts(body) {
-  return BODY_ARTIFACT_RULES.filter((rule) => rule.re.test(body)).map(
-    (rule) => rule.name,
-  );
+export function findBodyArtifacts(
+  body,
+  { includeSourceArtifacts = false } = {},
+) {
+  const rules = includeSourceArtifacts
+    ? [...BODY_ARTIFACT_RULES, ...SOURCE_ARTIFACT_RULES]
+    : BODY_ARTIFACT_RULES;
+  return rules.filter((rule) => rule.re.test(body)).map((rule) => rule.name);
 }
 
-function validateBody(item, errors) {
+function validateBody(item, errors, options = {}) {
   const { relPath, body, allowEmptyBody } = item;
   if (!allowEmptyBody && !body?.trim()) {
     errors.push(`[${relPath}] Converted body is empty`);
     return [];
   }
-  const artifacts = findBodyArtifacts(body ?? "");
+  const artifacts = findBodyArtifacts(body ?? "", options);
   for (const name of artifacts) {
     errors.push(`[${relPath}] Body artifact rule failed: ${name}`);
   }
@@ -270,11 +223,17 @@ function persistFiles(renderedItems, outDir) {
 /**
  * Run two-phase validate-before-write conversion pipeline.
  * @param {Array<{ relPath: string, frontmatter: { id: string, name: string, edition?: string, system?: string, tags?: string[], [key: string]: unknown }, body: string, sourceBlock?: string, allowEmptyBody?: boolean }>} items
- * @param {{ write?: boolean, contentDir?: string | null, minRecall?: number, quarantined?: unknown[] }} [options]
+ * @param {{ write?: boolean, contentDir?: string | null, minRecall?: number, quarantined?: unknown[], includeSourceArtifacts?: boolean }} [options]
  */
 export function runConversionPipeline(
   items,
-  { write = false, contentDir = null, minRecall = 0.95, quarantined = [] } = {},
+  {
+    write = false,
+    contentDir = null,
+    minRecall = 0.95,
+    quarantined = [],
+    includeSourceArtifacts = false,
+  } = {},
 ) {
   const errors = [];
   const warnings = [];
@@ -285,7 +244,7 @@ export function runConversionPipeline(
 
   for (const item of items) {
     validateFrontmatter(item, errors);
-    const artifacts = validateBody(item, errors);
+    const artifacts = validateBody(item, errors, { includeSourceArtifacts });
     const diff = checkTokenConservation(item, minRecall, warnings);
     const content = renderMarkdownDocument(item.frontmatter, item.body ?? "");
     renderedItems.push({ ...item, content, artifacts, diff });

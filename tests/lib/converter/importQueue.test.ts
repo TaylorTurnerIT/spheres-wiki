@@ -5,6 +5,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   buildImportQueuePayload,
+  gitReadFilesBatch,
+  inferQueuePathMeta,
   parseBuildPayloadCli,
 } from "../../../scripts/build-import-queue-payload.mjs";
 import {
@@ -607,7 +609,7 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
 
       expect(promoteRes.promotedSlugs).toEqual(["validated-page"]);
       expect(promoteRes.copiedBookYamls).toEqual([
-        "src/content/new-apoc-book/_book.yaml",
+        "sites/spheres/src/content/new-apoc-book/_book.yaml",
       ]);
       expect(
         fs.existsSync(
@@ -1018,6 +1020,63 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
           ]),
         ),
       ).toThrow(/Invalid git ref/);
+    } finally {
+      fs.rmSync(repoDir, { recursive: true, force: true });
+    }
+  });
+
+  it("infers nested sphere talent/feat types canonically and batches UTF-8 git blob reads", () => {
+    expect(
+      inferQueuePathMeta(
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/alteration/talents/agile-form.md",
+      ),
+    ).toEqual({
+      system: "power",
+      type: "talent",
+      id: "agile-form",
+    });
+    expect(
+      inferQueuePathMeta(
+        "src/content/ultimate-spheres-of-power/power/spheres/dark/feats/shadow-veil.md",
+      ),
+    ).toEqual({
+      system: "power",
+      type: "feat",
+      id: "shadow-veil",
+    });
+    expect(
+      inferQueuePathMeta(
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/warp/warp.md",
+      ),
+    ).toEqual({
+      system: "power",
+      type: "sphere",
+      id: "warp",
+    });
+
+    const repoDir = setupTempGitRepo("spheres-iq-batch-");
+    try {
+      const aPath = "sites/spheres/src/content/book/power/articles/alpha.md";
+      const bPath = "sites/spheres/src/content/book/power/articles/beta.md";
+      const missingPath =
+        "sites/spheres/src/content/book/power/articles/missing.md";
+      fs.mkdirSync(path.dirname(path.join(repoDir, aPath)), {
+        recursive: true,
+      });
+      fs.writeFileSync(path.join(repoDir, aPath), "Alpha — em dash & café.\n");
+      fs.writeFileSync(path.join(repoDir, bPath), "Beta “smart quotes”.\n");
+      git(repoDir, ["add", "."]);
+      git(repoDir, ["commit", "-m", "utf8 blobs"]);
+
+      const batch = gitReadFilesBatch(repoDir, "HEAD", [
+        aPath,
+        missingPath,
+        bPath,
+        aPath,
+      ]);
+      expect(batch.get(aPath)).toBe("Alpha — em dash & café.\n");
+      expect(batch.get(bPath)).toBe("Beta “smart quotes”.\n");
+      expect(batch.get(missingPath)).toBeNull();
     } finally {
       fs.rmSync(repoDir, { recursive: true, force: true });
     }

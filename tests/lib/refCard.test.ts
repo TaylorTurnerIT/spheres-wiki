@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { readLayeredCss } from "./readLayeredCss";
 
 const readSrc = (relPath: string) =>
   readFileSync(new URL(`../../${relPath}`, import.meta.url), "utf8");
 
-const refCard = readSrc("src/components/RefCard.astro");
-const home = readSrc("src/pages/index.astro");
-const css = readSrc("src/styles/global.css");
+const refCard = readSrc("sites/spheres/src/spheres/components/RefCard.astro");
+const home = readSrc("sites/spheres/src/pages/index.astro");
+const css = readLayeredCss();
 
 describe("home Quick Reference cards", () => {
   it("receives book metadata and alphabetically sorted spheres from the home page", () => {
@@ -34,7 +35,7 @@ describe("home Quick Reference cards", () => {
   it("renders spheres as one full-width two-column list without fit-content drift", () => {
     expect(refCard).not.toContain(".slice(");
     expect(refCard.match(/spheres\.map\(/g)).toHaveLength(1);
-    const rule = css.match(/\n\.sphere-cols\s*\{[^}]+\}/)?.[0] ?? "";
+    const rule = css.match(/\n[ \t]*\.sphere-cols\s*\{[^}]+\}/)?.[0] ?? "";
     expect(rule).toContain("columns: 2");
     expect(rule).toContain("width: 100%");
     expect(rule).not.toContain("fit-content");
@@ -47,7 +48,8 @@ describe("home Quick Reference cards", () => {
     expect(linkRule).toContain("min-width: 0");
     expect(linkRule).toContain("overflow-wrap: anywhere");
     expect(linkRule).not.toContain("nowrap");
-    const labelRule = css.match(/\n\.sphere-col-name\s*\{[^}]+\}/)?.[0] ?? "";
+    const labelRule =
+      css.match(/\n[ \t]*\.sphere-col-name\s*\{[^}]+\}/)?.[0] ?? "";
     expect(labelRule).toContain("min-width: 0");
     expect(labelRule).toContain("overflow-wrap: anywhere");
     expect(css).toContain("container: ref-card / inline-size");
@@ -62,21 +64,34 @@ describe("home Quick Reference cards", () => {
   it("keeps home sphere logos at 32px on 1440px+ desktop and 28px at the narrow step", () => {
     expect(css).toContain("container: ref-card / inline-size");
 
-    const baseIconRule = css.match(/\n\.si\s*\{([^}]*)\}/)?.[1] ?? "";
+    const baseIconRule = css.match(/\n[ \t]*\.si\s*\{([^}]*)\}/)?.[1] ?? "";
     expect(baseIconRule).toMatch(/(?<![-\w])width:\s*32px;/);
     expect(baseIconRule).toMatch(/(?<![-\w])height:\s*32px;/);
 
-    const desktopMatch = css.match(
-      /@container ref-card \(max-width:\s*311px\)\s*\{([\s\S]*?)\n\}/,
-    );
-    expect(desktopMatch).not.toBeNull();
-    expect(desktopMatch?.[1]).not.toMatch(/\.sphere-cols\s+\.si\s*\{/);
+    const extractAtBlock = (header: string): string | null => {
+      const idx = css.indexOf(header);
+      if (idx === -1) return null;
+      const open = css.indexOf("{", idx);
+      if (open === -1) return null;
+      let depth = 1;
+      let i = open + 1;
+      while (i < css.length && depth > 0) {
+        if (css[i] === "{") depth++;
+        else if (css[i] === "}") depth--;
+        i++;
+      }
+      return css.slice(open + 1, i - 1);
+    };
 
-    const narrowMatch = css.match(
-      /@container ref-card \(max-width:\s*268px\)\s*\{([\s\S]*?)\n\}/,
+    const desktopBody = extractAtBlock(
+      "@container ref-card (max-width: 311px)",
     );
-    expect(narrowMatch).not.toBeNull();
-    const iconMatch = narrowMatch?.[1].match(
+    expect(desktopBody).not.toBeNull();
+    expect(desktopBody).not.toMatch(/\.sphere-cols\s+\.si\s*\{/);
+
+    const narrowBody = extractAtBlock("@container ref-card (max-width: 268px)");
+    expect(narrowBody).not.toBeNull();
+    const iconMatch = narrowBody?.match(
       /\.sphere-cols\s+\.si\s*\{[^}]*(?<![-\w])width:\s*(\d+)px;\s*(?<![-\w])height:\s*(\d+)px;/,
     );
     expect(iconMatch).not.toBeNull();

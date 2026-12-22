@@ -1,0 +1,154 @@
+---
+import { getEntry, render } from "astro:content";
+import ArticleTOC from "@spheres-wiki/core/components/ArticleTOC.astro";
+import {
+  buildTocTree,
+  type RenderedHeading,
+  toMobileTocItems,
+} from "@spheres-wiki/core/lib/articleToc";
+import { buildContentSecurityPolicy } from "@spheres-wiki/core/lib/csp";
+import { url } from "@spheres-wiki/core/lib/url";
+import { SITE_ORIGIN } from "@/config/site";
+import {
+  type CastingTraditionPageData,
+  getCastingTraditionPageData,
+} from "@/spheres/castingTraditions/pageData";
+import CastingTraditionTab from "@/spheres/components/CastingTraditionTab.astro";
+
+type TabSlug =
+  | "standard"
+  | "custom"
+  | "general-drawbacks"
+  | "sphere-drawbacks"
+  | "boons";
+
+export async function getStaticPaths() {
+  const articleIdBySlug: Record<TabSlug, string> = {
+    standard: "power/articles/casting-traditions/standard-traditions",
+    custom: "power/articles/casting-traditions/custom-traditions",
+    "general-drawbacks": "power/articles/casting-traditions/general-drawbacks",
+    "sphere-drawbacks": "power/articles/casting-traditions/sphere-drawbacks",
+    boons: "power/articles/casting-traditions/boons",
+  };
+  const tabSlugs = Object.keys(articleIdBySlug) as TabSlug[];
+  const [data, ...articleEntries] = await Promise.all([
+    getCastingTraditionPageData(),
+    ...tabSlugs.map((slug) =>
+      getEntry("ultimate-spheres-of-power", articleIdBySlug[slug]),
+    ),
+  ]);
+  return tabSlugs.map((slug, index) => ({
+    params: { slug },
+    props: { data, articleEntry: articleEntries[index] ?? null },
+  }));
+}
+
+function buildTabCardHeadings(
+  slug: TabSlug,
+  data: CastingTraditionPageData,
+): RenderedHeading[] {
+  switch (slug) {
+    case "standard":
+      return data.standardTraditionCards.map((card) => ({
+        depth: 3,
+        slug: card.id,
+        text: card.name,
+      }));
+    case "custom":
+      return data.customTraditionCards.map((card) => ({
+        depth: 3,
+        slug: card.id,
+        text: card.name,
+      }));
+    case "general-drawbacks":
+      return data.generalDrawbackCards.map((card) => ({
+        depth: 3,
+        slug: card.id,
+        text: card.name,
+      }));
+    case "sphere-drawbacks":
+      return data.sphereDrawbackSections.flatMap((section) =>
+        section.items.map((card) => ({
+          depth: 4,
+          slug: card.id,
+          text: card.name,
+        })),
+      );
+    case "boons":
+      return data.boonCards.map((card) => ({
+        depth: 3,
+        slug: card.id,
+        text: card.name,
+      }));
+  }
+}
+
+const { data, articleEntry } = Astro.props as {
+  data: CastingTraditionPageData;
+  articleEntry: Awaited<ReturnType<typeof getEntry>> | null;
+};
+const slug = Astro.params.slug as TabSlug;
+if (
+  ![
+    "standard",
+    "custom",
+    "general-drawbacks",
+    "sphere-drawbacks",
+    "boons",
+  ].includes(slug)
+) {
+  throw new Error(`Unknown casting tradition tab: ${slug}`);
+}
+const renderedArticle = articleEntry ? await render(articleEntry) : null;
+const ArticleContent = renderedArticle?.Content ?? null;
+const tocItems = buildTocTree([
+  ...(renderedArticle?.headings ?? []),
+  ...buildTabCardHeadings(slug, data),
+]);
+const mobileTocItems = toMobileTocItems(tocItems);
+const siteOrigin = Astro.site ?? new URL(SITE_ORIGIN);
+const canonicalUrl = new URL(
+  `${url("/power/casting-traditions/")}#${slug}`,
+  siteOrigin,
+).toString();
+const cspContent = buildContentSecurityPolicy([], {
+  isDev: import.meta.env.DEV,
+});
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="Content-Security-Policy" content={cspContent} />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>Casting Traditions — {slug}</title>
+  </head>
+  <body>
+    <template data-toc-template={slug}>
+      {tocItems.length > 0 && <ArticleTOC items={tocItems} system="power" tabSlug={slug} />}
+    </template>
+    <template data-mobile-toc-template={slug}>
+      {mobileTocItems.map((item) => (
+        <div>
+          <a href={`#${item.id}`} class="sphere-mobile-toc-link">{item.label}</a>
+          {item.children.length > 0 && (
+            <div class="sphere-mobile-toc-sub">
+              {item.children.map((child) => (
+                <a href={`#${child.id}`}>{child.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </template>
+    <div data-tab-fragment data-pagefind-ignore>
+      {ArticleContent && <ArticleContent />}
+      <CastingTraditionTab
+        slug={slug}
+        data={data}
+        hrefPrefix={url("/power/casting-traditions/")}
+      />
+    </div>
+  </body>
+</html>

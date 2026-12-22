@@ -25,7 +25,7 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
-const DEFAULT_CONTENT_DIR = path.join(REPO_ROOT, "src/content");
+const DEFAULT_CONTENT_DIR = path.join(REPO_ROOT, "sites/spheres/src/content");
 const DEFAULT_STATE_FILE = path.join(REPO_ROOT, "docs/wikidot-sync-state.json");
 const DEFAULT_ARCHIVE_REPO = "TaylorTurnerIT/spheresofpower-wikidot-archive";
 
@@ -133,14 +133,22 @@ function loadQueueFromRefOrFile({ repoDir, queueRef, queueFile }) {
     : createEmptyQueue();
 }
 
+const CONTENT_PREFIX = "sites/spheres/src/content/";
+
 function toGitAndContentPaths(relPath) {
   const normalized = String(relPath ?? "").replaceAll("\\", "/");
+  if (normalized.startsWith(CONTENT_PREFIX)) {
+    return {
+      contentRel: normalized.slice(CONTENT_PREFIX.length),
+      gitPath: normalized,
+    };
+  }
   const contentRel = normalized.startsWith("src/content/")
     ? normalized.slice("src/content/".length)
     : normalized;
   const gitPath = normalized.startsWith("src/content/")
     ? normalized
-    : `src/content/${contentRel}`;
+    : `${CONTENT_PREFIX}${contentRel}`;
   return { contentRel, gitPath };
 }
 
@@ -164,8 +172,10 @@ function maybeCopyBookYaml({
   );
   if (fs.existsSync(localPath)) return;
 
-  const gitBookPath = `src/content/${bookSlug}/_book.yaml`;
-  const rawYaml = gitShow(repoDir, queueRef, gitBookPath);
+  const gitBookPath = `${CONTENT_PREFIX}${bookSlug}/_book.yaml`;
+  const rawYaml =
+    gitShow(repoDir, queueRef, gitBookPath) ??
+    gitShow(repoDir, queueRef, `src/content/${bookSlug}/_book.yaml`);
   if (rawYaml === null) return;
   validatePromotedBookYaml(rawYaml, gitBookPath);
 

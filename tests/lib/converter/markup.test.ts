@@ -10,7 +10,7 @@ import {
 } from "../../../scripts/converter/core/markup.mjs";
 import { findBodyArtifacts } from "../../../scripts/converter/core/pipeline.mjs";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "src/content");
+const CONTENT_DIR = path.resolve(process.cwd(), "sites/spheres/src/content");
 
 describe("converter/core/markup — headers & inline", () => {
   it("parses archive header metadata cleanly while preserving body URLs", () => {

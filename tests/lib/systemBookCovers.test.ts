@@ -5,8 +5,8 @@ import {
   type SystemEntryCountMaps,
   selectSystemCollageBooks,
   summarizeSystemEntriesByBook,
-} from "../../src/lib/systemBookCovers";
-import type { BookMeta } from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/lib/systemBookCovers";
+import type { BookMeta } from "../../sites/spheres/src/spheres/types";
 
 function makeBook(overrides: Partial<BookMeta> & { slug: string }): BookMeta {
   return {

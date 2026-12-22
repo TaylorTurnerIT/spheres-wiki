@@ -6,23 +6,36 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { buildAuditAccents } from "@spheres-wiki/core/theme/colorPareto.ts";
 import {
-  AUDIT_ACCENTS,
+  auditThemePalette,
+  formatThemeCss,
+  synthesizeTheme,
+} from "@spheres-wiki/core/theme/themeSynth.ts";
+import { THEMES } from "../sites/spheres/src/config/themes.ts";
+import { wikiThemeConfig } from "../sites/spheres/src/config/wiki.theme.config.ts";
+import {
   buildEvaluationContext,
   evaluateCandidate,
   parseThemePalettes,
   sweepAccentPareto,
-} from "../src/lib/colorPareto.ts";
-import {
-  auditThemePalette,
-  BUILT_IN_THEME_RECIPES,
-  formatThemeCss,
-  renderThemePreviewHtml,
-  synthesizeTheme,
-} from "../src/lib/themeSynth.ts";
+} from "./lib/color-pareto-cli.mjs";
+import { renderThemePreviewHtml } from "./lib/theme-preview-html.mjs";
+
+const SYSTEM_ACCENT_KEYS = wikiThemeConfig.systemAccents.map((a) => a.cssKey);
+const AUDIT_ACCENTS = buildAuditAccents(SYSTEM_ACCENT_KEYS);
+const SITE_ACCENT_CONFIG = {
+  systemAccents: wikiThemeConfig.systemAccents,
+  ctaToken: wikiThemeConfig.ctaToken,
+};
+const BUILT_IN_THEME_RECIPES = wikiThemeConfig.themeRecipes ?? [];
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const GLOBAL_CSS_PATH = path.resolve(__dirname, "../src/styles/global.css");
+const REPO_ROOT = path.resolve(__dirname, "..");
+const STYLES_INDEX_PATH = path.resolve(
+  REPO_ROOT,
+  "sites/spheres/src/styles/index.css",
+);
 
 const HELP_TEXT = `Spheres Wiki Palette Tool
 
@@ -30,7 +43,7 @@ Usage:
   bun scripts/palette-tool.mjs <command> [options]
 
 Commands:
-  audit       Audit live accent tokens in src/styles/global.css
+  audit       Audit live accent tokens in packages/core/src/styles/tokens.css
               [--theme <theme-id|all>] [--json]
 
   eval        Evaluate one or more candidate hexes against live theme tokens
@@ -57,8 +70,36 @@ Examples:
   bun run palette presets --html /tmp/spheres-theme-presets.html
 `;
 
+const PACKAGE_STYLE_PREFIXES = [
+  ["@spheres-wiki/core/", "packages/core/src"],
+  ["@spheres-wiki/pf1e/", "packages/pf1e/src"],
+  ["@spheres-wiki/spheres/", "packages/spheres/src"],
+];
+
+function resolveStyleImport(spec, indexDir) {
+  for (const [prefix, baseDir] of PACKAGE_STYLE_PREFIXES) {
+    if (spec.startsWith(prefix)) {
+      return path.resolve(REPO_ROOT, baseDir, spec.slice(prefix.length));
+    }
+  }
+  return path.resolve(indexDir, spec);
+}
+
 function loadGlobalCss() {
-  return readFileSync(GLOBAL_CSS_PATH, "utf8");
+  const themeBlocks = THEMES.map((theme) => {
+    const body = Object.entries(theme.tokens)
+      .map(([k, v]) => `  ${k}: ${v};`)
+      .join("\n");
+    const rootBlock = theme.isDefault ? `:root {\n${body}\n}\n` : "";
+    return `${rootBlock}:root[data-theme="${theme.id}"] {\n  color-scheme: ${theme.polarity};\n${body}\n}`;
+  });
+  const indexDir = path.dirname(STYLES_INDEX_PATH);
+  const indexSrc = readFileSync(STYLES_INDEX_PATH, "utf8");
+  const chunks = [...themeBlocks];
+  for (const match of indexSrc.matchAll(/@import\s+["']([^"']+)["']\s*;/g)) {
+    chunks.push(readFileSync(resolveStyleImport(match[1], indexDir), "utf8"));
+  }
+  return chunks.join("\n");
 }
 
 function fmt(value, digits = 2) {
@@ -122,6 +163,8 @@ function auditSingleTheme(cssText, themeName, parsed) {
     const context = buildEvaluationContext(cssText, {
       theme: themeName,
       token: accent,
+      systemAccents: SYSTEM_ACCENT_KEYS,
+      prioritySibling: "champ",
     });
     const metrics = evaluateCandidate(tokens[`--clr-${accent}`], context);
     return { token: accent, ...metrics };
@@ -133,6 +176,8 @@ function auditSingleTheme(cssText, themeName, parsed) {
       tokens,
       Boolean(parsed.isDark[themeName]),
       parsed.tierMixes,
+      4.5,
+      SITE_ACCENT_CONFIG,
     ),
   };
 }
@@ -257,7 +302,7 @@ function formatEvalOutput(context, results) {
     fmt(m.deBrand, 1),
     fmt(m.deSurface, 1),
     fmt(m.minSiblingDe, 1),
-    fmt(m.advChamp, 1),
+    fmt(m.advSibling, 1),
     fmt(m.tierSpacing.baseBasic, 1),
     fmt(m.tierSpacing.basicAdv, 1),
     fmt(m.cvd.protanopia.worst, 1),
@@ -292,6 +337,8 @@ function executeEval(values, positionals) {
     theme,
     token,
     complementToken: values.complement ?? null,
+    systemAccents: SYSTEM_ACCENT_KEYS,
+    prioritySibling: "champ",
   });
   const results = positionals.map((hex) => evaluateCandidate(hex, context));
   printOutput({ context: { theme, token }, results }, values.json, () =>
@@ -349,7 +396,7 @@ function formatRankedPicks(title, entries, top) {
       fmt(m.wcagSurface, 2),
       fmt(m.apcaSurface, 1),
       fmt(m.deBrand, 1),
-      fmt(m.champSep, 1),
+      fmt(m.siblingSep, 1),
       fmt(m.worstCvdDe, 1),
       fmt(m.parity, 2),
       fmt(m.ident, 1),
@@ -411,6 +458,8 @@ function buildSweepOptions(values) {
     theme: requireOption(values, "theme"),
     token: requireOption(values, "token"),
     complementToken: values.complement ?? null,
+    systemAccents: SYSTEM_ACCENT_KEYS,
+    prioritySibling: "champ",
     hueMin,
     hueMax,
     chromaMin,
@@ -508,7 +557,7 @@ function formatSynthesizedSummary(themes) {
 
 function emitThemesOutput(themes, { css, json, html }) {
   if (html) {
-    writeFileSync(html, renderThemePreviewHtml(themes));
+    writeFileSync(html, renderThemePreviewHtml(themes, SITE_ACCENT_CONFIG));
   }
   if (json) {
     console.log(JSON.stringify(themes, null, 2));
@@ -516,7 +565,7 @@ function emitThemesOutput(themes, { css, json, html }) {
   }
   console.log(
     css
-      ? themes.map(formatThemeCss).join("\n\n")
+      ? themes.map((th) => formatThemeCss(th, SITE_ACCENT_CONFIG)).join("\n\n")
       : formatSynthesizedSummary(themes),
   );
 }
@@ -570,7 +619,13 @@ function runSynthesize(args) {
   }
   const { tierMixes } = parseThemePalettes(loadGlobalCss());
   emitThemesOutput(
-    [synthesizeTheme(parseSynthesizeSpec(values), tierMixes)],
+    [
+      synthesizeTheme(
+        parseSynthesizeSpec(values),
+        tierMixes,
+        SITE_ACCENT_CONFIG,
+      ),
+    ],
     values,
   );
 }
@@ -604,7 +659,9 @@ function runPresets(args) {
   }
   const recipes = selectPresetRecipes(values.ids);
   const { tierMixes } = parseThemePalettes(loadGlobalCss());
-  const themes = recipes.map((recipe) => synthesizeTheme(recipe, tierMixes));
+  const themes = recipes.map((recipe) =>
+    synthesizeTheme(recipe, tierMixes, SITE_ACCENT_CONFIG),
+  );
   emitThemesOutput(themes, values);
 }
 

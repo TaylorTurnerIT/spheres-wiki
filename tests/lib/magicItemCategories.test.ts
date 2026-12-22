@@ -1,14 +1,15 @@
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { buildSpheresEntryStore } from "../../sites/spheres/src/spheres/entryStore";
 import {
   supersededEntryKey,
   supersededKeysByPolished,
-} from "../../src/lib/editionCounterparts";
+} from "../../sites/spheres/src/spheres/lib/editionCounterparts";
 import {
   groupMagicItemsForCatalog,
   MAGIC_ITEM_CATALOG_HEADING,
-} from "../../src/lib/magicItemCatalog";
+} from "../../sites/spheres/src/spheres/lib/magicItemCatalog";
 import {
   buildArticleMagicItemsIndex,
   buildMagicItemEditionCounterparts,
@@ -23,13 +24,12 @@ import {
   getMagicItemsForArticle,
   getMagicItemUrl,
   MAGIC_ITEM_CATEGORIES,
-} from "../../src/lib/magicItemCategories";
-import { buildResolvedMaps } from "../../src/lib/resolveEntries";
+} from "../../sites/spheres/src/spheres/lib/magicItemCategories";
 import type {
   ArticleEntry,
   BookMeta,
   MagicItemEntry,
-} from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/types";
 
 function item(
   partial: Partial<MagicItemEntry> & Pick<MagicItemEntry, "id">,
@@ -139,7 +139,7 @@ describe("magic item category registry", () => {
       }
       const tagPath = fileURLToPath(
         new URL(
-          `../../src/content/__built-in__/tags/${entry.tagId}.md`,
+          `../../sites/spheres/src/content/__built-in__/tags/${entry.tagId}.md`,
           import.meta.url,
         ),
       );
@@ -153,7 +153,7 @@ describe("magic item category registry", () => {
 
   it("points every category at a rules article that exists in content", () => {
     const content = fileURLToPath(
-      new URL("../../src/content", import.meta.url),
+      new URL("../../sites/spheres/src/content", import.meta.url),
     );
     const files = readdirSync(content, { recursive: true, encoding: "utf8" });
     const missing = MAGIC_ITEM_CATEGORIES.filter(
@@ -167,7 +167,7 @@ describe("magic item category registry", () => {
 });
 
 describe("buildMagicItemEditionCounterparts", () => {
-  const maps = buildResolvedMaps([
+  const store = buildSpheresEntryStore([
     {
       slug: "ultimate-spheres-of-power",
       publishedDate: "2017-01-01",
@@ -199,7 +199,7 @@ describe("buildMagicItemEditionCounterparts", () => {
     },
   ]);
   const editions = buildMagicItemEditionCounterparts(
-    maps.magicItemMap.values(),
+    store.values<MagicItemEntry>("magic-item"),
     bookMetaMap,
   );
 

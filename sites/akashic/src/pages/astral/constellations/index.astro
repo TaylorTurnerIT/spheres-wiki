@@ -1,0 +1,149 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { getBookTitle, loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const allCosmologies = [
+  ...new Set(
+    catalog.constellations
+      .map((c) => c.cosmology?.trim() ?? "")
+      .filter(Boolean),
+  ),
+].sort((a, b) => a.localeCompare(b));
+
+const allForms = [
+  ...new Set(
+    catalog.constellations.flatMap((c) => c.forms.map((f) => f.trim())),
+  ),
+]
+  .filter(Boolean)
+  .sort((a, b) => a.localeCompare(b));
+
+const allBookSlugs = [
+  ...new Set(catalog.constellations.map((c) => c.sourceBook)),
+].sort((a, b) => a.localeCompare(b));
+---
+
+<AkashicWikiPage
+  title="Zodiac Constellations — Akashic Mysteries Wiki"
+  description="Browse and filter Zodiac constellations across cosmologies, manifestation forms, and source books."
+  activeNamespace="astral"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Astral & Titles", href: url("/astral/") },
+    { label: "Constellations" },
+  ]} />
+
+  <h1 class="page-title">Zodiac Constellations</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Constellations manifest as weapon, armor, equipment, sign, or champion forms for the{" "}
+    <a href={url("/classes/zodiac/")} data-astro-prefetch="hover">Zodiac</a> class and related
+    traditions. Filter all <strong>{catalog.constellations.length} constellations</strong> below.
+  </p>
+
+  <SectionHeading label={`All Constellations (${catalog.constellations.length})`} />
+
+  <div data-ak-filter-root data-ak-noun="constellations">
+    <div class="ak-filter-bar ak-filter-bar--4">
+      <div class="ak-filter-field">
+        <label for="constellation-search">Search Constellations</label>
+        <input
+          id="constellation-search"
+          type="search"
+          placeholder="Name, cosmology, form, summary…"
+          data-ak-search
+        />
+      </div>
+      <div class="ak-filter-field">
+        <label for="constellation-cosmology-filter">Cosmology</label>
+        <select id="constellation-cosmology-filter" data-ak-filter="cosmology">
+          <option value="">All cosmologies</option>
+          {allCosmologies.map((cosmo) => (
+            <option value={cosmo.toLowerCase()}>{cosmo}</option>
+          ))}
+        </select>
+      </div>
+      <div class="ak-filter-field">
+        <label for="constellation-form-filter">Manifestation Form</label>
+        <select id="constellation-form-filter" data-ak-filter="form">
+          <option value="">All forms</option>
+          {allForms.map((form) => (
+            <option value={form.toLowerCase()}>{form}</option>
+          ))}
+        </select>
+      </div>
+      <div class="ak-filter-field">
+        <label for="constellation-book-filter">Source Book</label>
+        <select id="constellation-book-filter" data-ak-filter="book">
+          <option value="">All books</option>
+          {allBookSlugs.map((slug) => (
+            <option value={slug}>{getBookTitle(catalog.books, slug) ?? slug}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div class="ak-filter-summary">
+      <span data-ak-count>Showing all {catalog.constellations.length} constellations</span>
+      <button type="button" class="btn" data-ak-reset>Reset filters</button>
+    </div>
+
+    <div class="ak-data-table-wrap">
+      <table class="ak-data-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Cosmology</th>
+            <th scope="col">Manifestation Forms</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {catalog.constellations.map((c) => {
+            const bookTitle = getBookTitle(catalog.books, c.sourceBook) ?? c.sourceBook;
+            const searchBlob = [
+              c.name,
+              c.cosmology ?? "",
+              c.forms.join(" "),
+              c.summary ?? "",
+              bookTitle,
+            ]
+              .join(" ")
+              .toLowerCase();
+            return (
+              <tr
+                data-ak-row
+                data-search={searchBlob}
+                data-cosmology={(c.cosmology ?? "").toLowerCase()}
+                data-form={c.forms.map((f) => f.toLowerCase()).join("|")}
+                data-book={c.sourceBook}
+              >
+                <td>
+                  <a href={url(`/astral/constellations/${c.id}/`)} data-astro-prefetch="hover">
+                    {c.name}
+                  </a>
+                </td>
+                <td>{c.cosmology ?? "—"}</td>
+                <td>{c.forms.length > 0 ? c.forms.join(", ") : "—"}</td>
+                <td>{bookTitle}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="ak-empty-note" data-ak-empty hidden>
+      No constellations match the active filters.
+    </p>
+  </div>
+</AkashicWikiPage>
+
+<script>
+  import "@/akashic/lib/akashicFilterClient";
+</script>

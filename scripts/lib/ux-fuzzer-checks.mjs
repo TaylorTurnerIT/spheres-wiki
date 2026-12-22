@@ -27,6 +27,23 @@ const MIN_TOUCH_TARGET_PX = 44;
 const MIN_MOBILE_INPUT_FONT_PX = 16;
 const REDUCED_MOTION_MAX_MS = 1;
 const MIN_ACTIVE_TRANSITION_MS = 0.1;
+const MIN_DARK_CONTROL_CONTRAST = 3.0;
+const MIN_DARK_PLACEHOLDER_CONTRAST = 2.6;
+const MAX_TOOLBAR_HEIGHT_DIFF_PX = 3;
+const MAX_BANNER_DRIFT_PX = 1;
+const MAX_ICON_INK_OFFSET_PX = 2;
+const PILL_ASPECT_RATIO = 1.25;
+const PILL_MAX_RADIUS_PX = 14;
+
+const PILL_CONTROL_TAGS = new Set([
+  "a",
+  "button",
+  "input",
+  "select",
+  "summary",
+]);
+const PILL_CONTROL_ROLES = new Set(["button", "tab"]);
+const PILL_EXEMPT_INPUT_TYPES = new Set(["radio", "checkbox"]);
 
 const NON_ZOOM_INPUT_TYPES = new Set([
   "checkbox",
@@ -459,5 +476,753 @@ export function summarizeFindings(findings = []) {
     byRoute,
     findings: sorted,
     text: lines.join("\n"),
+  };
+}
+
+/**
+ * Flags visible native `<select>` elements (excluding `.ts-hidden-select` and
+ * TomSelect `.ts-hidden-accessible`) whose computed `appearance` is not `none`.
+ */
+export function checkNativeSelectAppearance(meta = {}) {
+  const tag = String(meta.tagName ?? "").toLowerCase();
+  if (tag !== "select") {
+    return { ok: true, exempt: true, reason: "non-select", appearance: null };
+  }
+  const classes = normalizeClassList(meta);
+  if (
+    classes.includes("ts-hidden-select") ||
+    classes.includes("ts-hidden-accessible")
+  ) {
+    return {
+      ok: true,
+      exempt: true,
+      reason: "ts-hidden-select",
+      appearance: null,
+    };
+  }
+  const appearance = String(meta.appearance ?? "")
+    .trim()
+    .toLowerCase();
+  const webkitAppearance = String(meta.webkitAppearance ?? "")
+    .trim()
+    .toLowerCase();
+  const ok =
+    appearance === "none" || (appearance === "" && webkitAppearance === "none");
+  return {
+    ok,
+    exempt: false,
+    reason: ok ? null : "native-select-arrow",
+    appearance: appearance || webkitAppearance || "auto",
+  };
+}
+
+/**
+ * Flags `<svg><use href="#...">` references whose fragment target ID is absent
+ * from the document's SVG symbol/element ID set.
+ */
+export function checkSvgUseTarget(href, definedIds) {
+  const raw = String(href ?? "").trim();
+  if (!raw) {
+    return { ok: false, exempt: false, reason: "empty-href", targetId: null };
+  }
+  if (!raw.startsWith("#")) {
+    return { ok: true, exempt: true, reason: "external-href", targetId: null };
+  }
+  const targetId = raw.slice(1);
+  if (!targetId) {
+    return {
+      ok: false,
+      exempt: false,
+      reason: "empty-fragment",
+      targetId: null,
+    };
+  }
+  const hasSymbol =
+    definedIds instanceof Set
+      ? definedIds.has(targetId)
+      : Array.isArray(definedIds)
+        ? definedIds.includes(targetId)
+        : false;
+  return {
+    ok: hasSymbol,
+    exempt: false,
+    reason: hasSymbol ? null : "broken-svg-use",
+    targetId,
+  };
+}
+
+function parseHexColor(trimmed) {
+  const match = trimmed.match(/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i);
+  if (!match) return null;
+  const hex = match[1];
+  if (hex.length === 3 || hex.length === 4) {
+    return {
+      r: Number.parseInt(hex[0] + hex[0], 16),
+      g: Number.parseInt(hex[1] + hex[1], 16),
+      b: Number.parseInt(hex[2] + hex[2], 16),
+      a: hex.length === 4 ? Number.parseInt(hex[3] + hex[3], 16) / 255 : 1,
+    };
+  }
+  return {
+    r: Number.parseInt(hex.slice(0, 2), 16),
+    g: Number.parseInt(hex.slice(2, 4), 16),
+    b: Number.parseInt(hex.slice(4, 6), 16),
+    a: hex.length === 8 ? Number.parseInt(hex.slice(6, 8), 16) / 255 : 1,
+  };
+}
+
+function parseAlphaToken(token) {
+  if (token === undefined) return 1;
+  const trimmed = String(token).trim();
+  if (trimmed.endsWith("%")) {
+    return Math.max(0, Math.min(1, Number.parseFloat(trimmed) / 100));
+  }
+  const val = Number.parseFloat(trimmed);
+  return Number.isFinite(val) ? Math.max(0, Math.min(1, val)) : 1;
+}
+
+/**
+ * Parses CSS `rgb()`, `rgba()`, `color(srgb ...)`, and hex color strings into `{ r, g, b, a }`.
+ */
+export function parseCssColor(value) {
+  const trimmed = String(value ?? "").trim();
+  if (!trimmed || trimmed === "transparent") {
+    return trimmed === "transparent" ? { r: 0, g: 0, b: 0, a: 0 } : null;
+  }
+  const hex = parseHexColor(trimmed);
+  if (hex) return hex;
+
+  const rgbMatch = trimmed.match(
+    /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.%]+))?\s*\)$/i,
+  );
+  if (rgbMatch) {
+    return {
+      r: Number.parseFloat(rgbMatch[1]),
+      g: Number.parseFloat(rgbMatch[2]),
+      b: Number.parseFloat(rgbMatch[3]),
+      a: parseAlphaToken(rgbMatch[4]),
+    };
+  }
+
+  const srgbMatch = trimmed.match(
+    /^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.%]+))?\s*\)$/i,
+  );
+  if (srgbMatch) {
+    return {
+      r: Number.parseFloat(srgbMatch[1]) * 255,
+      g: Number.parseFloat(srgbMatch[2]) * 255,
+      b: Number.parseFloat(srgbMatch[3]) * 255,
+      a: parseAlphaToken(srgbMatch[4]),
+    };
+  }
+  return null;
+}
+
+/**
+ * Composites a foreground RGBA color (with optional extra element opacity) over an opaque background.
+ */
+export function compositeColor(fg, bg, opacity = 1) {
+  const alpha = Math.max(0, Math.min(1, (fg?.a ?? 1) * opacity));
+  return {
+    r: fg.r * alpha + bg.r * (1 - alpha),
+    g: fg.g * alpha + bg.g * (1 - alpha),
+    b: fg.b * alpha + bg.b * (1 - alpha),
+    a: 1,
+  };
+}
+
+function linearizeChannel(channel255) {
+  const s = Math.max(0, Math.min(1, channel255 / 255));
+  return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+/**
+ * Computes WCAG 2.x relative luminance for an `{ r, g, b }` color.
+ */
+function relativeLuminance(rgb) {
+  return (
+    0.2126 * linearizeChannel(rgb.r) +
+    0.7152 * linearizeChannel(rgb.g) +
+    0.0722 * linearizeChannel(rgb.b)
+  );
+}
+
+/**
+ * Computes WCAG 2.x contrast ratio between two resolved `{ r, g, b }` colors.
+ */
+export function contrastRatio(lhs, rhs) {
+  const l1 = relativeLuminance(lhs);
+  const l2 = relativeLuminance(rhs);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+/**
+ * Resolves a CSS ancestor background stack (innermost-first) over a fallback canvas color.
+ */
+export function resolveBackgroundStack(bgChain = [], fallback = "#131a2b") {
+  let current = parseCssColor(fallback) ?? { r: 19, g: 26, b: 43, a: 1 };
+  for (let i = bgChain.length - 1; i >= 0; i -= 1) {
+    const layer = parseCssColor(bgChain[i]);
+    if (layer && layer.a > 0) {
+      current = compositeColor(layer, current);
+    }
+  }
+  return current;
+}
+
+/**
+ * Verifies dark-night contrast ratio (`>= 3.0` on controls, `>= 2.6` on placeholders).
+ */
+export function checkDarkModeContrast(fgInput, bgInput, options = {}) {
+  const kind = options.kind === "placeholder" ? "placeholder" : "control";
+  const minRatio =
+    options.minRatio ??
+    (kind === "placeholder"
+      ? MIN_DARK_PLACEHOLDER_CONTRAST
+      : MIN_DARK_CONTROL_CONTRAST);
+  const fg = typeof fgInput === "string" ? parseCssColor(fgInput) : fgInput;
+  const bg = Array.isArray(bgInput)
+    ? resolveBackgroundStack(bgInput, options.fallbackBg)
+    : typeof bgInput === "string"
+      ? parseCssColor(bgInput)
+      : bgInput;
+
+  if (!fg || !bg) {
+    return {
+      ok: false,
+      exempt: false,
+      reason: "unparseable-color",
+      ratio: 0,
+      minRatio,
+    };
+  }
+
+  const opacity = Number(options.opacity ?? 1);
+  if (fg.a * opacity <= 0) {
+    return {
+      ok: true,
+      exempt: true,
+      reason: "transparent-foreground",
+      ratio: null,
+      minRatio,
+    };
+  }
+
+  const resolvedFg = compositeColor(fg, bg, opacity);
+  const ratio = contrastRatio(resolvedFg, bg);
+  const ok = ratio >= minRatio;
+  return {
+    ok,
+    exempt: false,
+    reason: ok ? null : `low-contrast-${kind}`,
+    ratio,
+    minRatio,
+  };
+}
+
+/**
+ * Flags anchored headings (`h1..h6[id]`) whose `scroll-margin-top` is smaller
+ * than the sticky header height (plus any sticky mobile outline clearance).
+ */
+export function checkAnchorScrollMargin(
+  scrollMarginTopPx,
+  stickyHeaderHeightPx,
+  options = {},
+) {
+  const margin = Number(scrollMarginTopPx);
+  const headerH = Math.max(0, Number(stickyHeaderHeightPx ?? 0));
+  const extra = Math.max(0, Number(options.extraClearancePx ?? 0));
+  const minClearancePx = headerH + extra;
+  if (!Number.isFinite(margin) || !Number.isFinite(minClearancePx)) {
+    return {
+      ok: false,
+      reason: "invalid-scroll-margin",
+      scrollMarginTopPx: margin,
+      minClearancePx,
+      shortfallPx: minClearancePx,
+    };
+  }
+  const ok = margin + 0.5 >= minClearancePx;
+  return {
+    ok,
+    reason: ok ? null : "anchor-under-sticky-header",
+    scrollMarginTopPx: margin,
+    minClearancePx,
+    shortfallPx: Math.max(0, minClearancePx - margin),
+  };
+}
+
+function groupItemsIntoVisualRows(items) {
+  const sorted = [...items].sort((a, b) => a.top - b.top || a.left - b.left);
+  const rows = [];
+  for (const item of sorted) {
+    const itemMidY = item.top + item.height / 2;
+    const targetRow = rows.find(
+      (row) => itemMidY >= row.minTop && itemMidY <= row.maxBottom,
+    );
+    if (targetRow) {
+      targetRow.items.push(item);
+      targetRow.minTop = Math.min(targetRow.minTop, item.top);
+      targetRow.maxBottom = Math.max(
+        targetRow.maxBottom,
+        item.top + item.height,
+      );
+    } else {
+      rows.push({
+        minTop: item.top,
+        maxBottom: item.top + item.height,
+        items: [item],
+      });
+    }
+  }
+  return rows;
+}
+
+/**
+ * Flags sibling controls sitting on the same visual toolbar row whose rendered
+ * heights differ by more than `maxDiffPx` (default `3px`).
+ */
+export function checkToolbarRowHeights(
+  items = [],
+  maxDiffPx = MAX_TOOLBAR_HEIGHT_DIFF_PX,
+) {
+  const valid = items.filter(
+    (item) =>
+      Number.isFinite(item?.height) &&
+      Number.isFinite(item?.top) &&
+      item.height > 0,
+  );
+  const rows = groupItemsIntoVisualRows(valid);
+  const violations = [];
+  for (const row of rows) {
+    if (row.items.length < 2) continue;
+    const heights = row.items.map((item) => item.height);
+    const minHeight = Math.min(...heights);
+    const maxHeight = Math.max(...heights);
+    const diffPx = maxHeight - minHeight;
+    if (diffPx > maxDiffPx + 0.05) {
+      violations.push({
+        diffPx,
+        minHeight,
+        maxHeight,
+        selectors: row.items.map((item) => item.selector || "control"),
+      });
+    }
+  }
+  return {
+    ok: violations.length === 0,
+    maxDiffPx,
+    rowsChecked: rows.filter((r) => r.items.length >= 2).length,
+    violations,
+  };
+}
+
+function measureAxisDrift(values) {
+  if (values.length < 2) return 0;
+  return Math.max(...values) - Math.min(...values);
+}
+
+/**
+ * Verifies cross-tab banner vertical alignment (`/power/`, `/might/`, `/guile/`,
+ * `/champions/`): breadcrumb and `<h1>` top coordinates must match within `maxDriftPx` (1px).
+ */
+export function checkCrossTabBannerDrift(
+  samples = [],
+  maxDriftPx = MAX_BANNER_DRIFT_PX,
+) {
+  if (samples.length < 2) {
+    return {
+      ok: false,
+      reasons: ["insufficient-banner-samples"],
+      breadcrumbDriftPx: 0,
+      h1DriftPx: 0,
+      maxDriftPx,
+    };
+  }
+  const bcTops = samples.map((s) => s.breadcrumbTop);
+  const h1Tops = samples.map((s) => s.h1Top);
+  if (
+    bcTops.some((v) => !Number.isFinite(v)) ||
+    h1Tops.some((v) => !Number.isFinite(v))
+  ) {
+    return {
+      ok: false,
+      reasons: ["missing-banner-elements"],
+      breadcrumbDriftPx: Number.POSITIVE_INFINITY,
+      h1DriftPx: Number.POSITIVE_INFINITY,
+      maxDriftPx,
+    };
+  }
+
+  const breadcrumbDriftPx = measureAxisDrift(bcTops);
+  const h1DriftPx = measureAxisDrift(h1Tops);
+  const reasons = [];
+  if (breadcrumbDriftPx > maxDriftPx + 0.05) {
+    reasons.push("breadcrumb-y-drift");
+  }
+  if (h1DriftPx > maxDriftPx + 0.05) {
+    reasons.push("h1-y-drift");
+  }
+  return {
+    ok: reasons.length === 0,
+    reasons,
+    breadcrumbDriftPx,
+    h1DriftPx,
+    maxDriftPx,
+  };
+}
+
+function rgbDistance(data, idx, bg) {
+  const dr = data[idx] - bg[0];
+  const dg = data[idx + 1] - bg[1];
+  const db = data[idx + 2] - bg[2];
+  return Math.hypot(dr, dg, db);
+}
+
+function isInsideButtonMask(x, y, cx, cy, maxR, isCircle) {
+  if (!isCircle) return true;
+  return Math.hypot(x - cx, y - cy) <= maxR;
+}
+
+function scanPaintedInkBounds(rgbaPixels, width, height, params) {
+  const { inset, cx, cy, maxR, isCircle, bg, threshold } = params;
+  let minX = Number.POSITIVE_INFINITY;
+  let maxX = -1;
+  let minY = Number.POSITIVE_INFINITY;
+  let maxY = -1;
+  let inkPixelCount = 0;
+
+  for (let y = inset; y < height - inset; y += 1) {
+    for (let x = inset; x < width - inset; x += 1) {
+      if (!isInsideButtonMask(x, y, cx, cy, maxR, isCircle)) continue;
+      const idx = (y * width + x) * 4;
+      if (rgbDistance(rgbaPixels, idx, bg) <= threshold) continue;
+      inkPixelCount += 1;
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+    }
+  }
+  return { minX, maxX, minY, maxY, inkPixelCount };
+}
+
+/**
+ * Checks painted-ink centering inside an icon-only button's RGBA pixel buffer.
+ * Supports circular buttons (`isCircle: true`) so rounded borders and drop shadows
+ * outside the interior circle do not skew the icon's painted bounding box.
+ */
+export function checkPaintedInkCentering(
+  rgbaPixels,
+  width,
+  height,
+  options = {},
+) {
+  const w = Math.floor(Number(width));
+  const h = Math.floor(Number(height));
+  if (!rgbaPixels || w <= 4 || h <= 4) {
+    return {
+      ok: false,
+      reason: "invalid-image",
+      dx: Number.POSITIVE_INFINITY,
+      dy: Number.POSITIVE_INFINITY,
+      inkPixelCount: 0,
+    };
+  }
+  const inset = Math.max(1, Math.floor(options.insetPx ?? 2));
+  const maxOffsetPx = options.maxOffsetPx ?? MAX_ICON_INK_OFFSET_PX;
+  const threshold = options.threshold ?? 14;
+  const isCircle = Boolean(options.isCircle);
+  const cx = (w - 1) / 2;
+  const cy = (h - 1) / 2;
+  const maxR = Math.min(cx, cy) - inset;
+
+  const sIdx = (inset * w + Math.round(cx)) * 4;
+  const bg = options.bgRgb ?? [
+    rgbaPixels[sIdx],
+    rgbaPixels[sIdx + 1],
+    rgbaPixels[sIdx + 2],
+  ];
+
+  const { minX, maxX, minY, maxY, inkPixelCount } = scanPaintedInkBounds(
+    rgbaPixels,
+    w,
+    h,
+    { inset, cx, cy, maxR, isCircle, bg, threshold },
+  );
+
+  if (inkPixelCount === 0) {
+    return {
+      ok: false,
+      reason: "no-painted-ink",
+      dx: Number.POSITIVE_INFINITY,
+      dy: Number.POSITIVE_INFINITY,
+      inkPixelCount: 0,
+    };
+  }
+
+  const inkCenter = { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
+  const boxCenter = { x: cx, y: cy };
+  const dx = Math.abs(inkCenter.x - boxCenter.x);
+  const dy = Math.abs(inkCenter.y - boxCenter.y);
+  const ok = dx <= maxOffsetPx + 0.05 && dy <= maxOffsetPx + 0.05;
+
+  return {
+    ok,
+    reason: ok ? null : "icon-off-center",
+    dx,
+    dy,
+    maxOffsetPx,
+    inkPixelCount,
+    inkBounds: { minX, maxX, minY, maxY },
+    inkCenter,
+    boxCenter,
+  };
+}
+
+/**
+ * Extracts sorted warning counts by category from a `summarizeFindings()` result.
+ */
+export function collectWarningCounts(summary = {}) {
+  const counts = {};
+  if (Array.isArray(summary.findings)) {
+    for (const f of summary.findings) {
+      if (f?.severity === "warn") {
+        incrementCount(counts, f.category);
+      }
+    }
+  } else if (summary.byCategory && typeof summary.byCategory === "object") {
+    for (const [cat, count] of Object.entries(summary.byCategory)) {
+      if (Number.isFinite(count) && count > 0) counts[cat] = count;
+    }
+  }
+  return Object.fromEntries(
+    Object.entries(counts).sort(([a], [b]) => compareText(a, b)),
+  );
+}
+
+/**
+ * Build a stable UI-component signature for unique warning ratcheting.
+ * Groups repeated instances of the same component selector on a route+viewport
+ * so benign content additions (e.g. more hub links or table rows) do not trip
+ * the ceiling, while new small controls or newly regressed routes do.
+ */
+function uniqueWarningSignature(finding) {
+  const viewport = String(finding?.viewport ?? "");
+  const route = String(finding?.route ?? "");
+  const selector = String(finding?.selector ?? "");
+  return `${viewport}|${route}|${selector}`;
+}
+
+/**
+ * Extracts sorted unique `(viewport, route, selector)` warning counts by category.
+ */
+export function collectUniqueWarningCounts(summary = {}) {
+  const buckets = new Map();
+  if (Array.isArray(summary.findings)) {
+    for (const f of summary.findings) {
+      if (f?.severity !== "warn") continue;
+      const cat = f.category || "unknown";
+      const set = buckets.get(cat) ?? new Set();
+      set.add(uniqueWarningSignature(f));
+      buckets.set(cat, set);
+    }
+  } else if (
+    summary.uniqueByCategory &&
+    typeof summary.uniqueByCategory === "object"
+  ) {
+    for (const [cat, count] of Object.entries(summary.uniqueByCategory)) {
+      if (Number.isFinite(count) && count > 0) {
+        const set = new Set();
+        for (let i = 0; i < count; i += 1) set.add(String(i));
+        buckets.set(cat, set);
+      }
+    }
+  }
+  return Object.fromEntries(
+    [...buckets.entries()]
+      .sort(([a], [b]) => compareText(a, b))
+      .map(([cat, set]) => [cat, set.size]),
+  );
+}
+
+/**
+ * Evaluates a single warning category map against its ceiling map.
+ */
+function compareBudgetMap(label, counts, ceilings, violations, reductions) {
+  const allCategories = new Set([
+    ...Object.keys(ceilings),
+    ...Object.keys(counts),
+  ]);
+  for (const cat of [...allCategories].sort(compareText)) {
+    const current = counts[cat] ?? 0;
+    const ceiling = ceilings[cat] ?? 0;
+    if (current > ceiling) {
+      violations.push(
+        `${label} category "${cat}" exceeded budget: ${current} > ${ceiling}`,
+      );
+    } else if (current < ceiling) {
+      reductions.push(
+        `${label} category "${cat}" can be tightened: ${current} < ${ceiling}`,
+      );
+    }
+  }
+}
+
+/**
+ * Evaluates UX fuzzer results against the zero-error rule and `ux-fuzzer-budget.json`
+ * warning ceilings.
+ *
+ * Categories listed under `budget.uniqueWarnings` are ratcheted by unique
+ * `(viewport, route, selector)` signature count (resilient to benign content
+ * additions); all other warning categories use raw occurrence counts in
+ * `budget.warnings`.
+ */
+export function evaluateUxFuzzerBudget(summary = {}, budget = {}) {
+  const errorCount = summary?.bySeverity?.error ?? 0;
+  const rawCounts = collectWarningCounts(summary);
+  const allUniqueCounts = collectUniqueWarningCounts(summary);
+  const uniqueCeilings = budget?.uniqueWarnings ?? {};
+  const uniqueCategorySet = new Set(Object.keys(uniqueCeilings));
+
+  const warningCounts = {};
+  const uniqueWarningCounts = {};
+  for (const [cat, count] of Object.entries(rawCounts)) {
+    if (uniqueCategorySet.has(cat)) {
+      uniqueWarningCounts[cat] = allUniqueCounts[cat] ?? 0;
+    } else {
+      warningCounts[cat] = count;
+    }
+  }
+
+  const violations = [];
+  const reductions = [];
+
+  if (errorCount > 0) {
+    violations.push(`UX fuzzer errors must be 0 (found ${errorCount})`);
+  }
+
+  compareBudgetMap(
+    "Warning",
+    warningCounts,
+    budget?.warnings ?? {},
+    violations,
+    reductions,
+  );
+  if (uniqueCategorySet.size > 0) {
+    compareBudgetMap(
+      "Unique warning",
+      uniqueWarningCounts,
+      uniqueCeilings,
+      violations,
+      reductions,
+    );
+  }
+
+  return {
+    passed: violations.length === 0,
+    errorCount,
+    warningCounts,
+    uniqueWarningCounts,
+    violations,
+    reductions,
+  };
+}
+
+function parseRadiusToken(raw) {
+  if (typeof raw === "number") {
+    return Number.isFinite(raw) ? Math.max(0, raw) : 0;
+  }
+  if (typeof raw !== "string") return 0;
+  let maxVal = 0;
+  for (const part of raw.trim().split(/\s+/)) {
+    if (!part) continue;
+    const parsed = Number.parseFloat(part);
+    if (Number.isFinite(parsed)) {
+      maxVal = Math.max(maxVal, parsed);
+    }
+  }
+  return maxVal;
+}
+
+function resolveMaxCornerRadius(borderRadiusPx) {
+  if (Array.isArray(borderRadiusPx)) {
+    return Math.max(0, ...borderRadiusPx.map(parseRadiusToken));
+  }
+  if (borderRadiusPx && typeof borderRadiusPx === "object") {
+    const corners = [
+      borderRadiusPx.borderTopLeftRadius ?? borderRadiusPx.topLeft ?? 0,
+      borderRadiusPx.borderTopRightRadius ?? borderRadiusPx.topRight ?? 0,
+      borderRadiusPx.borderBottomRightRadius ?? borderRadiusPx.bottomRight ?? 0,
+      borderRadiusPx.borderBottomLeftRadius ?? borderRadiusPx.bottomLeft ?? 0,
+    ];
+    return Math.max(0, ...corners.map(parseRadiusToken));
+  }
+  return parseRadiusToken(borderRadiusPx);
+}
+
+function getPillControlExemption(width, height, meta) {
+  if (
+    !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
+    width <= 0 ||
+    height <= 0
+  ) {
+    return "non-visible";
+  }
+  const tag = String(meta?.tagName ?? "")
+    .trim()
+    .toLowerCase();
+  const inputType = String(meta?.inputType ?? "")
+    .trim()
+    .toLowerCase();
+  const role = String(meta?.role ?? "")
+    .trim()
+    .toLowerCase();
+
+  if (tag === "input" && PILL_EXEMPT_INPUT_TYPES.has(inputType)) {
+    return "checkbox-or-radio";
+  }
+  if (tag && !PILL_CONTROL_TAGS.has(tag) && !PILL_CONTROL_ROLES.has(role)) {
+    return "non-control";
+  }
+  if (!(width > height * PILL_ASPECT_RATIO)) {
+    return "square-or-circle";
+  }
+  return null;
+}
+
+/**
+ * Flags visible rectangular interactive controls (`width > height * 1.25`) whose
+ * computed corner radius forms a pill silhouette (`maxCornerRadius >= min(height / 2 - 1, 14)`).
+ */
+export function checkNoPillShapedControl(rect, borderRadiusPx, meta = {}) {
+  const width = Number(rect?.width ?? 0);
+  const height = Number(rect?.height ?? 0);
+  const maxCornerRadius = resolveMaxCornerRadius(borderRadiusPx);
+  const threshold = Math.min(height / 2 - 1, PILL_MAX_RADIUS_PX);
+  const exemption = getPillControlExemption(width, height, meta);
+
+  if (exemption) {
+    return {
+      ok: true,
+      exempt: true,
+      reason: exemption,
+      width,
+      height,
+      maxCornerRadius,
+      threshold,
+    };
+  }
+
+  const isPill = maxCornerRadius > 0 && maxCornerRadius >= threshold;
+  return {
+    ok: !isPill,
+    exempt: false,
+    reason: isPill ? "pill-shaped-control" : null,
+    width,
+    height,
+    maxCornerRadius,
+    threshold,
   };
 }

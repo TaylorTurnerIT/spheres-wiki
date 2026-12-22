@@ -1,0 +1,413 @@
+@layer components {
+  /* ── Sphere icon ────────────────────────────────────────── */
+  .si {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    opacity: 1;
+    overflow: visible;
+    filter: drop-shadow(var(--shadow-drop-icon));
+  }
+  .sphere-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+  }
+  .sphere-icon img {
+    display: block;
+    background: transparent;
+    object-fit: contain;
+    width: var(--sphere-image-size);
+    height: var(--sphere-image-size);
+  }
+
+  /* ── Utility: section heading with rule ─────────────────── */
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--clr-border);
+  }
+  .section-heading-text {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    white-space: nowrap;
+  }
+  .section-heading-rule {
+    display: none;
+  }
+  /* Larger page-section eyebrow (SectionHeading size="md") */
+  .section-heading-md {
+    border-bottom-width: 2px;
+  }
+  .section-heading-md .section-heading-text {
+    color: var(--clr-text);
+    font-size: var(--fs-base);
+  }
+  .section-heading-toggle::after {
+    display: none;
+  }
+
+  /* ── Hierarchical section group (page) ─────────────────── */
+  .section-group {
+    margin-top: var(--sp-7);
+  }
+  .section-group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .section-group-label {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    color: var(--clr-text);
+  }
+  .section-group-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--clr-border);
+  }
+  .section-block {
+    margin-top: 18px;
+  }
+  .section-heading-wrap {
+    margin: 0;
+    line-height: inherit;
+  }
+  .section-empty {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    font-style: italic;
+    margin: 8px 0;
+  }
+  /* Clickable deferred-tail load/retry status button (#110) */
+  button.feats-tail-status {
+    display: block;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      opacity 0.15s ease;
+  }
+  button.feats-tail-status:hover {
+    color: var(--clr-active);
+  }
+  button.feats-tail-status:active {
+    opacity: 0.75;
+  }
+  button.feats-tail-status[hidden] {
+    display: none;
+  }
+  button.feats-tail-status[data-state="error"] {
+    cursor: pointer;
+    color: var(--clr-active);
+    text-decoration: underline;
+    font-style: normal;
+  }
+  .section-heading-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 36px;
+    background: none;
+    border: none;
+    border-bottom: 1.5px solid var(--clr-border);
+    cursor: pointer;
+    padding: 6px 4px 6px 2px;
+    text-align: left;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .section-heading-toggle:hover {
+    border-bottom-color: color-mix(
+      in srgb,
+      var(--clr-active) 55%,
+      var(--clr-border)
+    );
+  }
+  .section-heading-toggle:hover .section-heading-text {
+    color: var(--clr-active);
+  }
+  .section-heading-toggle:hover .section-heading-rule {
+    background: var(--clr-active);
+  }
+  .section-heading-chevron {
+    display: inline-block;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    flex-shrink: 0;
+  }
+  .section-heading-toggle:hover .section-heading-chevron {
+    color: var(--clr-active);
+  }
+  .section-heading-toggle:active {
+    opacity: 0.78;
+  }
+  .section-heading-toggle.is-collapsed .section-heading-chevron {
+    transform: rotate(-90deg);
+  }
+  .section-entries {
+    transition: max-height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ── Utility: system-tinted pill (label + count/status) ── */
+  /* One home for the tiny uppercase system pill (tag-sys-pip, arc-sys-badge,
+   and friends). Color comes from --clr-ns via the system cssKey class. */
+  .sys-pill {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--clr-ns) 12%, transparent);
+    color: var(--clr-ns);
+  }
+
+  /* ── Utility: eyebrow micro-label ───────────────────────── */
+  /* One home for the tiny uppercase display-font label (filter labels,
+   group headers, toc titles). Pages previously re-styled this recipe
+   per site. */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+    white-space: nowrap;
+  }
+
+  /* ── Page actions bar (expand/collapse all, etc.) ───────── */
+  .page-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+
+  /* ── Button utilities: shared small-button family ───────── */
+  /* One home for the ghost/solid small buttons that pages previously
+   re-styled per site (.toggle-all-btn, .browse-reset, .reset-btn,
+   .builder-save/copy/reset/catalog-btn, .sp-reveal-btn). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    color: var(--clr-muted);
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      opacity 0.15s,
+      transform 0.1s ease;
+  }
+  .btn:hover {
+    background: color-mix(in srgb, var(--clr-brand) 6%, transparent);
+    color: var(--clr-brand);
+    border-color: var(--clr-brand);
+  }
+  .btn:active {
+    background: color-mix(in srgb, var(--clr-brand) 12%, transparent);
+    transform: scale(0.97);
+  }
+  .btn--solid {
+    background: var(--clr-active);
+    border-color: var(--clr-active);
+    color: var(--clr-bg);
+  }
+  .btn--solid:hover {
+    background: var(--clr-active);
+    border-color: var(--clr-active);
+    color: var(--clr-bg);
+    opacity: 0.85;
+  }
+  .btn--solid:active {
+    background: var(--clr-active);
+    border-color: var(--clr-active);
+    color: var(--clr-bg);
+    opacity: 0.76;
+    transform: scale(0.97);
+  }
+
+  /* Canonical native <select> wrapper with inset floating chevron */
+  .select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .select-wrap > select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 28px;
+    cursor: pointer;
+  }
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 1.6px solid var(--clr-muted);
+    border-bottom: 1.6px solid var(--clr-muted);
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  /* ── Shared page chrome (titles, breadcrumbs, notices) ─── */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    margin-bottom: 12px;
+  }
+  .breadcrumb a {
+    color: var(--clr-brand);
+    text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .breadcrumb-sep {
+    opacity: 0.4;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-xl-base) * var(--content-scale));
+    font-weight: 700;
+    color: var(--clr-active);
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+  }
+  .page-title:has(.page-title-icon) {
+    font-size: calc(clamp(1.75rem, 4.2vw, 2.75rem) * var(--content-scale));
+    line-height: 1.1;
+    gap: clamp(10px, 2vw, 16px);
+    letter-spacing: 0.01em;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .page-title-icon {
+    width: clamp(44px, 6vw, 64px);
+    height: clamp(44px, 6vw, 64px);
+    flex-shrink: 0;
+  }
+  .page-title-rule {
+    border: none;
+    border-top: 1px solid var(--clr-border);
+    margin-top: 10px;
+    margin-bottom: 14px;
+    width: 100%;
+  }
+  .page-subtitle {
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    font-style: italic;
+    color: var(--clr-muted);
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+  .talent-page-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .talent-source {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 600;
+    color: var(--clr-muted);
+    font-style: italic;
+    white-space: normal;
+    overflow-wrap: break-word;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .article-header .page-title {
+    font-size: calc(clamp(1.75rem, 4.2vw, 2.25rem) * var(--content-scale));
+    line-height: 1.15;
+  }
+  .update-banner {
+    background: var(--clr-bg);
+    border: 0.5px solid var(--clr-border);
+    border-left: 3px solid var(--clr-brand);
+    border-radius: var(--radius);
+    padding: 7px 12px;
+    font-size: var(--fs-xs);
+    margin-bottom: 16px;
+  }
+  .update-banner strong {
+    color: var(--clr-brand);
+  }
+  .source-callout-label {
+    font-size: var(--fs-3xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--clr-muted);
+    font-family: var(--font-display);
+  }
+  .errata-notice {
+    background: color-mix(in srgb, var(--clr-active) 8%, transparent);
+    border-left: 3px solid var(--clr-active);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: var(--fs-xs);
+    color: var(--clr-active);
+    margin-bottom: 8px;
+  }
+  .tab-load-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    margin: var(--sp-3) 0;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--clr-brand) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--clr-brand) 35%, transparent);
+    color: var(--clr-brand);
+    font-size: var(--fs-sm);
+  }
+}

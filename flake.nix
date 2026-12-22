@@ -16,7 +16,7 @@
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
             bun                # Javascript runtime and package manager
-            nodejs_22          # Node.js runtime for build tooling and Lighthouse CI
+            nodejs_24          # Node.js runtime for build tooling and Lighthouse CI
             just               # task runner (just test, just build, etc.)
             git-lfs            # manage large assets (book covers)
           ] ++ lib.optionals stdenv.isLinux [

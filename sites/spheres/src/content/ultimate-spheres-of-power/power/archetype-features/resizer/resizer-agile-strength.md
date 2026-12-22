@@ -1,0 +1,13 @@
+---
+id: "resizer-agile-strength"
+name: "Agile Strength"
+level: 2
+tags: []
+replaces:
+  - mageknight-mystic-combat-su
+summary: "Ignore ability score penalties caused by size changes at 2nd level, replacing the 2nd-level mystic combat while still counting as having it."
+---
+
+At 2nd level, a resizer ignores penalties to ability scores when changing size.
+
+This replaces the mystic combat gained at 2nd level but counts as possessing the mystic combat class feature.

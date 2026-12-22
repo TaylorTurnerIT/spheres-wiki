@@ -1,0 +1,22 @@
+# Cloudflare Workers Static Assets response headers for akashic.spheres.wiki
+# CSP stays in per-page <meta> tags (Base.astro); do not duplicate script-src here.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/.well-known/wiki-federation.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/link-index.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/pagefind/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/rss.xml
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300

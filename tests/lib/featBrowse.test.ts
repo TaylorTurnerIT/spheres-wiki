@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SYSTEMS } from "../../src/config/site";
-import { contentEntryKey } from "../../src/lib/entryIdentity";
+import { SYSTEMS } from "../../sites/spheres/src/config/site";
+import { GET } from "../../sites/spheres/src/pages/feats/data.json";
+import * as entryStore from "../../sites/spheres/src/spheres/entryStore";
+import { contentEntryKey } from "../../sites/spheres/src/spheres/lib/entryIdentity";
 import {
   BROWSE_SSR_CAP,
   bodyToSearchText,
@@ -11,15 +13,13 @@ import {
   featSystemOptions,
   featTagOptions,
   stripMarkdownInline,
-} from "../../src/lib/featBrowse";
-import * as resolution from "../../src/lib/resolveEntries";
+} from "../../sites/spheres/src/spheres/lib/featBrowse";
 import type {
   BookMeta,
   FeatEntry,
   SphereEntry,
   TagEntry,
-} from "../../src/lib/types";
-import { GET } from "../../src/pages/feats/data.json";
+} from "../../sites/spheres/src/spheres/types";
 
 function feat(
   partial: Partial<FeatEntry> & Pick<FeatEntry, "id" | "name" | "system">,
@@ -223,10 +223,22 @@ describe("option builders", () => {
     );
     expect(featSystemOptions(allRows).map((o) => o.value)).toContain("guile");
     const page = readFileSync(
-      new URL("../../src/pages/feats/index.astro", import.meta.url),
+      new URL(
+        "../../sites/spheres/src/pages/feats/index.astro",
+        import.meta.url,
+      ),
       "utf8",
     );
-    expect(page).toContain("const rows = allRows.slice(0, BROWSE_SSR_CAP)");
+    const shell = readFileSync(
+      new URL(
+        "../../packages/core/src/components/BrowseCatalogShell.astro",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    expect(page).toContain("<BrowseCatalogShell");
+    expect(page).toContain("ssrCap={BROWSE_SSR_CAP}");
+    expect(shell).toContain("rows.slice(0, ssrCap)");
     for (const helper of [
       "featSystemOptions",
       "featCategoryOptions",
@@ -331,42 +343,61 @@ describe("feats/data.json GET endpoint", () => {
       },
     ];
 
-    const maps = resolution.buildResolvedMaps([
-      {
-        slug: "spheres-of-power-core",
-        publishedDate: "2017-01-01",
-        sourceBookTitle: "Ultimate Spheres of Power",
-        entries: [...headFeats, ...tailFeats],
-      },
-    ]);
-    for (const tag of endpointTags) {
-      maps.tagMap.set(tag.id, tag);
-    }
     const coreBook = bookMetaMap.get("spheres-of-power-core");
-    if (coreBook) maps.bookMetaMap.set("spheres-of-power-core", coreBook);
+    const store = entryStore.buildSpheresEntryStore(
+      [
+        {
+          slug: "spheres-of-power-core",
+          publishedDate: "2017-01-01",
+          sourceBookTitle: "Ultimate Spheres of Power",
+          entries: [...headFeats, ...tailFeats],
+        },
+      ],
+      {
+        tagMap: new Map(endpointTags.map((tag) => [tag.id, tag])),
+        bookMetaMap: coreBook
+          ? new Map([["spheres-of-power-core", coreBook]])
+          : new Map(),
+      },
+    );
 
-    vi.spyOn(resolution, "resolveEntries").mockResolvedValue(maps);
-    vi.spyOn(resolution, "getCollEntriesMap").mockResolvedValue(new Map());
+    vi.spyOn(entryStore, "resolveEntryStore").mockResolvedValue(store);
 
     const res = await GET();
     expect(res.status).toBe(200);
     const data = (await res.json()) as {
+      v: number;
       cap: number;
       total: number;
       labels: Record<string, string>;
-      tail: Array<{ sys: string; sl: string; t: string[] }>;
+      tags?: string[];
+      books?: string[];
+      provs?: string[];
+      tail: Array<Record<string, unknown>>;
     };
 
+    expect(data.v).toBe(2);
     expect(data.cap).toBe(BROWSE_SSR_CAP);
     expect(data.total).toBe(BROWSE_SSR_CAP + tailFeats.length);
     expect(data.tail).toHaveLength(tailFeats.length);
 
-    const fullLabels = new Set(Object.values(SYSTEMS).map((sys) => sys.label));
     for (const row of data.tail) {
-      expect(row.sl).toBe(SYSTEMS[row.sys].shortLabel);
-      expect(fullLabels.has(row.sl)).toBe(false);
+      expect(typeof row.sys).toBe("string");
+      expect(SYSTEMS[row.sys as string]).toBeDefined();
+      expect(row).not.toHaveProperty("sl");
+      expect(row).not.toHaveProperty("k");
+      expect(row).not.toHaveProperty("cl");
+      expect(row).not.toHaveProperty("q");
+      if (row.t !== undefined) {
+        expect(Array.isArray(row.t)).toBe(true);
+        for (const idx of row.t as number[]) {
+          expect(typeof idx).toBe("number");
+          expect(data.tags?.[idx]).toBeTruthy();
+        }
+      }
     }
 
+    expect(data.books).toContain("Ultimate Spheres of Power");
     expect(data.labels["has-prerequisites"]).toBe("Has Prerequisites");
     expect(data.labels.counterspell).toBe("Counterspell");
     expect(data.labels.feat).toBe("Feat");

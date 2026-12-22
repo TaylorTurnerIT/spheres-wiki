@@ -1,0 +1,49 @@
+---
+import BrowseCatalogShell from "@spheres-wiki/core/components/BrowseCatalogShell.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+import {
+  buildPrestigeBrowseRows,
+  PRESTIGE_BROWSE_COLUMNS,
+  prestigeBabOptions,
+  prestigeSystemOptions,
+} from "@spheres-wiki/pf1e/lib/prestigeBrowse";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
+import { resolveEntryStore } from "@/spheres/entryStore";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import type { ClassEntry } from "@/spheres/types";
+
+const store = await resolveEntryStore();
+
+const allRows = buildPrestigeBrowseRows(
+  {
+    classMap: store.of<ClassEntry>("class"),
+    bookMetaMap: store.books,
+  },
+  store.rawEntries,
+  spheresEntryPolicy,
+);
+const systemOptions = prestigeSystemOptions(allRows);
+const babOptions = prestigeBabOptions(allRows);
+
+const description =
+  "Browse every live prestige class across Spheres of Power, Spheres of Might, Spheres of Guile, and Champions of the Spheres.";
+---
+
+<WikiPage title="Prestige Classes — Spheres Wiki" description={description} pagefindIgnore={true}>
+  <BrowseCatalogShell
+    crumbs={[{ label: "Home", href: url("/") }, { label: "Prestige Classes" }]}
+    noun="Prestige Classes"
+    idPrefix="prestige"
+    searchPlaceholder="Search prestige classes, books, or profiles…"
+    systemOptions={systemOptions}
+    categoryLabel="BAB"
+    categoryPlaceholder="All BAB progressions…"
+    categoryOptions={babOptions}
+    rows={allRows}
+    columns={PRESTIGE_BROWSE_COLUMNS}
+    showDescToggle={false}
+    tagMap={store.tags}
+    bookMetaMap={store.books}
+    intro="Specialized prestige classes across the Spheres systems."
+  />
+</WikiPage>

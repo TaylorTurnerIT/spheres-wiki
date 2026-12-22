@@ -1,0 +1,458 @@
+---
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import WikiPage from "@/spheres/layouts/SpheresWikiPage.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+---
+
+<WikiPage
+  title="Shared Casting Tradition — Spheres Wiki"
+  description="Preview, save, edit, or export a shared custom Spheres of Power casting tradition."
+  activeNamespace="power"
+  pagefindIgnore={true}
+  noindex={true}
+>
+  <Breadcrumb
+    crumbs={[
+      { label: "Home", href: url("/") },
+      { label: "Spheres of Power", href: url("/power/") },
+      { label: "Casting Traditions", href: url("/power/casting-traditions/") },
+      { label: "Shared Tradition" },
+    ]}
+  />
+
+  <div
+    class="st-page"
+    data-shared-tradition-page
+    data-builder-data-src={url("/power/casting-traditions/builder-data.json")}
+    data-builder-bodies-src={url("/power/casting-traditions/builder-bodies.json")}
+    data-base-url={url("/")}
+    data-builder-url={url("/power/casting-traditions/#builder")}
+  >
+    <div class="st-state-card" data-st-loading>
+      <p class="st-state-desc">Loading shared casting tradition…</p>
+    </div>
+
+    <div class="st-state-card" data-st-error hidden>
+      <h1 class="page-title" data-st-error-title>No Shared Tradition Found</h1>
+      <p class="st-state-desc" data-st-error-desc>
+        This link does not include an encoded custom casting tradition.
+      </p>
+      <div class="st-state-actions">
+        <a href={url("/power/casting-traditions/#builder")} class="btn btn--solid">
+          Open Tradition Builder
+        </a>
+        <a href={url("/power/casting-traditions/")} class="btn">
+          Browse Casting Traditions
+        </a>
+      </div>
+    </div>
+
+    <div class="st-state-card" data-st-fetch-error hidden role="alert">
+      <h1 class="page-title">Unable to Load Tradition Data</h1>
+      <p class="st-state-desc">
+        The casting tradition catalog could not be loaded right now.
+      </p>
+      <div class="st-state-actions">
+        <button type="button" class="btn btn--solid" data-st-retry-btn>
+          Retry
+        </button>
+        <a href={url("/power/casting-traditions/#builder")} class="btn">
+          Open Tradition Builder
+        </a>
+      </div>
+    </div>
+
+    <article class="st-preview" data-st-preview hidden>
+      <header class="st-header">
+        <p class="eyebrow st-eyebrow">Shared Custom Tradition</p>
+        <h1 class="page-title" data-st-title>Unnamed Tradition</h1>
+        <div class="st-action-bar">
+          <button type="button" class="btn btn--solid" data-st-save-btn>
+            Save to My Traditions
+          </button>
+          <a
+            href={url("/power/casting-traditions/#builder")}
+            class="btn"
+            data-st-open-builder
+          >
+            Open in Builder
+          </a>
+          <button type="button" class="btn" data-st-copy-link-btn>
+            Copy Share Link
+          </button>
+        </div>
+        <div class="st-status" data-st-status role="status" aria-live="polite" hidden></div>
+        <hr class="page-title-rule" />
+      </header>
+
+      <dl class="detail-summary" data-st-summary></dl>
+
+      <section class="st-notes" data-st-notes-section hidden aria-labelledby="st-notes-heading">
+        <h2 id="st-notes-heading" class="st-section-title">GM Notes</h2>
+        <div class="st-notes-body prose" data-st-notes-body></div>
+      </section>
+
+      <div class="st-notices" data-st-notices hidden></div>
+
+      <div class="st-breakdown" data-st-breakdown></div>
+
+      <section class="st-export" aria-labelledby="st-export-heading">
+        <h2 id="st-export-heading" class="st-section-title">Export</h2>
+        <div class="st-export-tabs" role="tablist" aria-label="Export format">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="st-export-tab active"
+            data-st-export-tab="md"
+          >
+            Markdown
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="st-export-tab"
+            data-st-export-tab="json"
+          >
+            JSON
+          </button>
+          <label class="st-export-detailed">
+            <input type="checkbox" data-st-detailed-export />
+            Detailed
+          </label>
+        </div>
+        <textarea
+          class="st-export-textarea"
+          data-st-export-output
+          readonly
+          rows="10"
+          aria-label="Exported casting tradition output"
+        ></textarea>
+        <div class="st-export-actions">
+          <button type="button" class="btn btn--solid" data-st-copy-export-btn>
+            Copy Export
+          </button>
+          <button type="button" class="btn" data-st-download-md-btn>
+            Download Markdown
+          </button>
+          <button type="button" class="btn" data-st-download-json-btn>
+            Download JSON
+          </button>
+        </div>
+      </section>
+    </article>
+  </div>
+</WikiPage>
+
+<script>
+  import { installSharedTraditionPage } from "@/spheres/castingTraditions/sharePreviewClient";
+
+  installSharedTraditionPage();
+</script>
+
+<style>
+  .st-page {
+    max-width: var(--prose-w);
+    padding-bottom: var(--sp-10);
+  }
+
+  .st-state-card {
+    padding: var(--sp-6);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+
+  .st-state-desc {
+    margin: 0 0 var(--sp-4);
+    color: var(--clr-muted);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+
+  .st-state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .st-eyebrow {
+    margin: 0 0 var(--sp-1);
+    color: var(--clr-active);
+  }
+
+  .st-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    align-items: center;
+    margin: var(--sp-3) 0 var(--sp-3);
+  }
+
+  .st-status {
+    margin: 0 0 var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
+    background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-surface));
+    border: 1px solid color-mix(in srgb, var(--clr-active) 30%, var(--clr-border));
+    border-radius: var(--radius);
+    font-size: var(--fs-sm);
+    color: var(--clr-text);
+  }
+
+  :global(.st-status-link),
+  :global(.st-notice-link) {
+    color: var(--clr-active);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Match DetailSummaryCard.astro (body text, uniform 1px border, no side accent). */
+  .st-page :global(.detail-summary) {
+    margin: 0 0 var(--sp-5);
+    padding: 0.75rem 1rem;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.35rem 1.5rem;
+  }
+
+  .st-page :global(.detail-summary-fact) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .st-page :global(.detail-summary-list) {
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.4rem;
+  }
+
+  .st-page :global(.detail-summary dt) {
+    font-weight: 600;
+    color: var(--clr-text);
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .st-page :global(.detail-summary dt::after) {
+    content: ":";
+  }
+
+  .st-page :global(.detail-summary dd) {
+    margin: 0;
+    color: var(--clr-text);
+  }
+
+  .st-page :global(.detail-summary a) {
+    color: var(--clr-active);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .st-page :global(.detail-summary a:hover) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .st-page :global(.detail-meta-item + .detail-meta-item::before) {
+    content: ", ";
+  }
+
+  .st-notes {
+    margin-bottom: var(--sp-5);
+  }
+
+  .st-notes-body {
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+
+  .st-notes-body :global(p) {
+    margin: 0;
+  }
+
+  .st-notes-body :global(p + p) {
+    margin-top: 0.75em;
+  }
+
+  .st-notices {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-5);
+  }
+
+  :global(.st-notice) {
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+
+  :global(.st-notice--error) {
+    background: color-mix(in srgb, var(--clr-brand) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--clr-brand) 35%, transparent);
+    color: var(--clr-brand);
+  }
+
+  :global(.st-notice--warning) {
+    background: color-mix(in srgb, var(--clr-active) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--clr-active) 35%, transparent);
+    color: var(--clr-active);
+  }
+
+  :global(.st-notice--info) {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    color: var(--clr-muted);
+  }
+
+  :global(.st-section-title) {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--clr-active);
+    margin: var(--sp-6) 0 var(--sp-3);
+    padding-bottom: var(--sp-1);
+    border-bottom: 1px solid var(--clr-border);
+  }
+
+  .st-notes .st-section-title {
+    margin-top: 0;
+  }
+
+  :global(.st-entry-list) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  :global(.st-entry-card) {
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+  }
+
+  :global(.st-entry-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-2);
+    padding-bottom: var(--sp-2);
+    border-bottom: 0.5px solid var(--clr-border);
+  }
+
+  :global(.st-entry-title-wrap) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  :global(.st-entry-title) {
+    font-family: var(--font-display);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--clr-active);
+    text-decoration: none;
+  }
+
+  :global(.st-entry-title:hover) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  :global(.st-entry-badge) {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--clr-active) 12%, transparent);
+    color: var(--clr-active);
+    border: 1px solid color-mix(in srgb, var(--clr-active) 30%, transparent);
+    white-space: nowrap;
+  }
+
+  :global(.st-entry-source) {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    font-style: italic;
+  }
+
+  :global(.st-entry-body p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .st-export {
+    margin-top: var(--sp-6);
+  }
+
+  .st-export-tabs {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .st-export-tab {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    border: 1px solid var(--clr-border);
+    border-bottom: none;
+    background: var(--clr-bg);
+    color: var(--clr-muted);
+    cursor: pointer;
+  }
+
+  .st-export-tab.active {
+    background: var(--clr-surface);
+    color: var(--clr-active);
+  }
+
+  .st-export-detailed {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    margin-left: var(--sp-2);
+    cursor: pointer;
+  }
+
+  .st-export-textarea {
+    width: 100%;
+    font-family: monospace;
+    font-size: var(--fs-xs);
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-control-border);
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
+    padding: var(--sp-3);
+    color: var(--clr-text);
+    resize: vertical;
+  }
+
+  .st-export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+  }
+</style>

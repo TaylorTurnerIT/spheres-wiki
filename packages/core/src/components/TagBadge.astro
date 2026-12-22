@@ -1,0 +1,70 @@
+---
+import { wikiSiteConfig } from "virtual:wiki-config/site";
+import type { CoreBookMeta, CoreTagMeta } from "../contracts/entryPlugin";
+import { mdLinksToHtml } from "../lib/mdLinks";
+import { registerTagTooltip } from "../lib/tagTooltipCollector";
+import { url } from "../lib/url";
+import { tagSystemClass } from "../styles/tagBadge.css";
+
+interface Props {
+  tagId: string;
+  tagMap: ReadonlyMap<string, CoreTagMeta>;
+  bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
+  asSpan?: boolean;
+  stripLinks?: boolean;
+  showSystem?: boolean;
+  showTooltip?: boolean;
+  /** Opt out of link prefetch — for lists repeating the same badges
+      thousands of times (tag detail rows), where per-instance prefetch
+      hints add bytes and runtime tracking without value. */
+  prefetch?: boolean;
+}
+
+const {
+  tagId,
+  tagMap,
+  bookMetaMap,
+  asSpan = false,
+  stripLinks = false,
+  showSystem = false,
+  showTooltip = true,
+  prefetch = true,
+} = Astro.props;
+const tag = tagMap.get(tagId);
+const bookTitle =
+  tag && tag.sourceBook !== "__built-in__"
+    ? bookMetaMap.get(tag.sourceBook)?.title ?? tag.sourceBook
+    : undefined;
+const systemLabel =
+  showSystem && tag?.system
+    ? wikiSiteConfig.systems[tag.system]?.label
+    : undefined;
+
+const TagElement = asSpan ? 'span' : 'a';
+
+const ttDesc = tag ? mdLinksToHtml(tag.description, { stripLinks }) : undefined;
+const ttKey = stripLinks ? `${tagId}:plain` : tagId;
+const dedupedTooltip =
+  showTooltip && tag
+    ? registerTagTooltip(Astro.locals, ttKey, {
+        n: tag.label,
+        ...(ttDesc ? { d: ttDesc } : {}),
+        ...(bookTitle ? { s: bookTitle } : {}),
+      })
+    : false;
+---
+
+<TagElement
+  href={!asSpan ? url(`/tags/${tagId}/`) : undefined}
+  class="tag-wrapper talent-tag"
+  data-tag={tagId}
+  data-astro-prefetch={!asSpan && prefetch ? "hover" : undefined}
+  data-tt-ref={dedupedTooltip ? ttKey : undefined}
+  data-tt-name={showTooltip && !dedupedTooltip ? tag?.label : undefined}
+  data-tt-desc={showTooltip && !dedupedTooltip ? ttDesc : undefined}
+  data-tt-source={showTooltip && !dedupedTooltip ? bookTitle : undefined}
+>
+  {tag?.label ?? tagId}{systemLabel && (
+    <span class={`talent-tag-system ${tagSystemClass}`}> · {systemLabel}</span>
+  )}
+</TagElement>

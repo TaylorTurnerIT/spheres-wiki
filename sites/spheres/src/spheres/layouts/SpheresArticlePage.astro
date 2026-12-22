@@ -1,0 +1,75 @@
+---
+import CoreArticlePage from "@spheres-wiki/core/layouts/ArticlePage.astro";
+import type { RenderedHeading } from "@spheres-wiki/core/lib/articleToc";
+import EditionSwitcher from "@/spheres/components/EditionSwitcher.astro";
+import Sidebar from "@/spheres/components/Sidebar.astro";
+import SiteHeader from "@/spheres/components/SiteHeader.astro";
+import SpheresHeadStyle from "@/spheres/components/SpheresHeadStyle.astro";
+import SpheresSvgSprite from "@spheres-wiki/spheres/components/SpheresSvgSprite.astro";
+import { SPHERES_EARLY_BOOT_SCRIPT } from "@/spheres/earlyBoot";
+import { spheresEntryPolicy } from "@/spheres/entryPolicy";
+import {
+  type EditionInfo,
+  isNoindexPowerEdition,
+} from "@/spheres/lib/editionCounterparts";
+import type { ArticleEntry, BookMeta } from "@/spheres/types";
+
+interface Props {
+  article: ArticleEntry;
+  book?: BookMeta;
+  edition?: EditionInfo;
+  /** A Polished rework replaces this article (adds `superseded:polished`) */
+  supersededByPolished?: boolean;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  pagefindIgnore?: boolean;
+  headings?: RenderedHeading[];
+  showToc?: boolean;
+  patchBookTitles?: readonly string[];
+}
+
+const {
+  article,
+  book,
+  edition,
+  supersededByPolished = false,
+  description,
+  canonicalPath,
+  noindex = false,
+  pagefindIgnore = false,
+  headings = [],
+  showToc = true,
+  patchBookTitles = [],
+} = Astro.props;
+
+const isOriginalEdition = isNoindexPowerEdition(
+  book,
+  edition?.currentEdition ?? article.edition,
+  article.system,
+);
+---
+<CoreArticlePage
+  article={article}
+  book={book}
+  superseded={supersededByPolished}
+  entryPolicy={spheresEntryPolicy}
+  description={description}
+  canonicalPath={canonicalPath}
+  noindex={noindex || isOriginalEdition}
+  pagefindIgnore={pagefindIgnore}
+  headings={headings}
+  showToc={showToc}
+  patchBookTitles={patchBookTitles}
+  extraEarlyBootScripts={[SPHERES_EARLY_BOOT_SCRIPT]}
+>
+  <slot name="head" slot="head" />
+  <SpheresHeadStyle slot="head-style" />
+  <SpheresSvgSprite slot="sprite" />
+  <SiteHeader slot="header" />
+  <Sidebar slot="shell-sidebar" />
+  {edition && <EditionSwitcher slot="header-extra" edition={edition} label="Article edition" />}
+  <slot name="before-content" slot="before-content" />
+  <slot />
+  <slot name="sidebar" slot="sidebar" />
+</CoreArticlePage>

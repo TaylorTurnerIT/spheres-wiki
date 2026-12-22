@@ -1,0 +1,90 @@
+---
+import { render } from "astro:content";
+import AkashicVeilCard from "@/akashic/components/AkashicVeilCard.astro";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  groupVeilsBySet,
+  loadAkashicCatalog,
+} from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import MobileToc from "@spheres-wiki/core/components/MobileToc.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import TableOfContents from "@spheres-wiki/core/components/TableOfContents.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const sets = groupVeilsBySet(catalog.veils);
+
+const renderedById = new Map<string, any>();
+await Promise.all(
+  sets
+    .flatMap((s) => s.veils)
+    .map(async (veil) => {
+      if (renderedById.has(veil.id)) return;
+      const raw = catalog.store.rawEntries.get(`veil:veils:${veil.id}`);
+      const rendered = raw ? await render(raw) : null;
+      renderedById.set(veil.id, rendered?.Content ?? null);
+    }),
+);
+
+const tocOverview = { id: "overview", label: `All Veil Sets (${sets.length})` };
+const tocGroups = [
+  {
+    label: "Themed Sets",
+    categories: sets.map((s) => ({ id: s.id, label: s.setName })),
+  },
+];
+const mobileTocItems = sets.map((s) => ({
+  id: s.id,
+  label: `${s.setName} (${s.veils.length})`,
+  children: [],
+}));
+---
+
+<AkashicWikiPage
+  title="Veil Sets — Akashic Mysteries Wiki"
+  description="All themed Akashic Trinity and Lunar veil sets rendered inline with complete veil descriptions."
+  activeNamespace="astral"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Astral & Titles", href: url("/astral/") },
+    { label: "Veil Sets" },
+  ]} />
+
+  <h1 class="page-title" id="overview">Veil Sets</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    All <strong>{sets.length} themed veil ensembles</strong> from{" "}
+    <em>City of Seven Seraphs: Akashic Trinity</em> and{" "}
+    <em>Classes of the Lost Spheres: Zodiac</em>, rendered in full inline below.
+  </p>
+
+  <MobileToc items={mobileTocItems} />
+
+  <div class="ak-aggregate-layout">
+    <div>
+      {sets.map((set) => (
+        <section id={set.id}>
+          <SectionHeading label={`${set.setName} (${set.veils.length})`} />
+          <div class="ak-entry-stack">
+            {set.veils.map((veil) => (
+              <AkashicVeilCard
+                id={`${set.id}-${veil.id}`}
+                veil={veil}
+                Content={renderedById.get(veil.id)}
+                tagMap={catalog.tagMap}
+                books={catalog.books}
+                system="astral"
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <aside class="ak-aggregate-rail" aria-label="Veil sets">
+      <TableOfContents overview={tocOverview} groups={tocGroups} />
+    </aside>
+  </div>
+</AkashicWikiPage>

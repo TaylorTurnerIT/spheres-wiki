@@ -1,0 +1,45 @@
+@layer components {
+  /* ── Theme picker trigger button (stays global so icon never flashes pre-paint) ── */
+  .theme-cycle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--clr-muted);
+    padding: 0;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease,
+      transform 0.1s ease;
+  }
+  .theme-cycle-btn:hover {
+    border-color: var(--clr-brand);
+    color: var(--clr-text);
+  }
+  .theme-cycle-btn:active {
+    border-color: var(--clr-brand);
+    transform: scale(0.93);
+  }
+  .theme-cycle-btn .theme-icon {
+    display: none;
+  }
+  :root:not([data-theme-icon]) .theme-icon-light,
+  :root[data-theme-icon="light"] .theme-icon-light,
+  :root[data-theme-icon="parchment"] .theme-icon-parchment,
+  :root[data-theme-icon="night"] .theme-icon-night {
+    display: block;
+  }
+  @media (max-width: 768px) {
+    /* Meet 44x44 touch target for header theme switcher on mobile (#313). */
+    .theme-cycle-btn {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}

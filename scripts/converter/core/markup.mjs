@@ -14,10 +14,14 @@ import {
   stripDangerousHtmlBlocks,
   stripHiddenPromptContent,
 } from "../../lib/content-security.mjs";
+import { ensureV59SafeId } from "../../lib/entry-id.mjs";
 import { isKnownCitationToken, listSubdirectories } from "./lexicon.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_CONTENT_DIR = path.resolve(__dirname, "../../../src/content");
+const DEFAULT_CONTENT_DIR = path.resolve(
+  __dirname,
+  "../../../sites/spheres/src/content",
+);
 const LIVE_SYSTEMS = ["power", "might", "guile", "champions"];
 
 const EDITION_TAB_MAP = new Map([
@@ -69,12 +73,7 @@ export function slugifyId(raw) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
   if (!cleaned) return "untitled";
-  const prefix6 = cleaned.slice(0, 6);
-  const isHexColorPrefix =
-    prefix6.length === 6 &&
-    /^[0-9a-f]+$/.test(prefix6) &&
-    /[0-9]/.test(prefix6);
-  return isHexColorPrefix ? `entry-${cleaned}` : cleaned;
+  return ensureV59SafeId(cleaned);
 }
 
 /** Strip Wikidot `##color|text##` wrappers and stray `##RRGGBB|` prefixes. */

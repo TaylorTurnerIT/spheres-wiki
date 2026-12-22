@@ -2,6 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { measureJsPayload } from "../../scripts/lib/js-payload.mjs";
 import { runLinkCheck } from "../../scripts/lib/link-checker.mjs";
 import { runPerformanceCheck } from "../../scripts/lib/performance-checker.mjs";
 
@@ -126,5 +127,77 @@ describe("runPerformanceCheck (parameterized core runner)", () => {
     });
     expect(failResult.failures).toHaveLength(1);
     expect(failResult.failures[0]).toContain("elements/fire/index.html");
+  });
+
+  it("enforces maxMedian, summaryOnly, and cold-load JS graph budgets", () => {
+    const distDir = makeTempDist();
+    writeFixture(
+      distDir,
+      "index.html",
+      '<!doctype html><html><head><script type="module" src="/_astro/entry.js"></script></head><body>ok</body></html>',
+    );
+    writeFixture(
+      distDir,
+      "_astro/entry.js",
+      'import"./dep.js";console.log(1);',
+    );
+    writeFixture(distDir, "_astro/dep.js", "export const x = 'hello world';");
+    writeFixture(distDir, "detail/a/index.html", "a".repeat(100));
+    writeFixture(distDir, "detail/b/index.html", "b".repeat(200));
+    writeFixture(distDir, "detail/c/index.html", "c".repeat(250));
+
+    const logs: string[] = [];
+    const passResult = runPerformanceCheck({
+      distDir,
+      budgets: [
+        {
+          label: "detail",
+          max: 300,
+          maxMedian: 220,
+          summaryOnly: true,
+          matches: (file: string) => file.startsWith("detail/"),
+        },
+      ],
+      resolveJsRoutes: () => ["index.html"],
+      jsBudget: {
+        label: "Cold-load JS",
+        measure: measureJsPayload,
+        maxTotalBytes: 200,
+        maxModuleCount: 2,
+      },
+      logger: (line: string) => logs.push(line),
+    });
+
+    expect(passResult.failures).toEqual([]);
+    expect(passResult.checkedHtml).toBe(3);
+    expect(logs.some((line) => line.startsWith("detail (3 routes):"))).toBe(
+      true,
+    );
+
+    const failResult = runPerformanceCheck({
+      distDir,
+      budgets: [
+        {
+          label: "detail",
+          max: 300,
+          maxMedian: 150,
+          summaryOnly: true,
+          matches: (file: string) => file.startsWith("detail/"),
+        },
+      ],
+      resolveJsRoutes: () => ["index.html"],
+      jsBudget: {
+        label: "Cold-load JS",
+        measure: measureJsPayload,
+        maxTotalBytes: 20,
+        maxModuleCount: 1,
+      },
+      logger: () => {},
+    });
+
+    expect(failResult.failures).toHaveLength(3);
+    expect(failResult.failures[0]).toContain("median budget is 150");
+    expect(failResult.failures[1]).toContain("budget is 20");
+    expect(failResult.failures[2]).toContain("loads 2 modules; budget is 1");
   });
 });

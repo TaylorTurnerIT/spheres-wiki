@@ -4,6 +4,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  SPHERES_CANONICAL_ARTICLE_ROUTES,
+  SPHERES_ROUTABLE_SYSTEMS,
+} from "../../sites/spheres/src/spheres/wikiPlugins.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../..");
@@ -15,12 +19,10 @@ export const DEFAULT_QUEUE_FILE = path.join(
 const VALID_QUEUE_STATUSES = ["pending", "needs-review", "validated"];
 
 const VALID_STATUS_SET = new Set(VALID_QUEUE_STATUSES);
-const LIVE_SYSTEMS = new Set(["power", "might", "guile", "champions"]);
-const CANONICAL_ARTICLE_ROUTES = new Map([
-  ["power/using-spheres-of-power", "/power/using-spheres-of-power/"],
-  ["power/how-to-build-spherecaster", "/power/how-to-build-spherecaster/"],
-  ["power/casting-traditions", "/power/casting-traditions/"],
-]);
+const LIVE_SYSTEMS = SPHERES_ROUTABLE_SYSTEMS;
+const CANONICAL_ARTICLE_ROUTES = new Map(
+  Object.entries(SPHERES_CANONICAL_ARTICLE_ROUTES),
+);
 
 /**
  * @typedef {"pending" | "needs-review" | "validated"} QueueItemStatus
@@ -103,6 +105,9 @@ export function writeImportQueue(queueFile, queue) {
 
 function stripContentPrefix(relPath) {
   const normalized = String(relPath ?? "").replaceAll("\\", "/");
+  if (normalized.startsWith("sites/spheres/src/content/")) {
+    return normalized.slice("sites/spheres/src/content/".length);
+  }
   return normalized.startsWith("src/content/")
     ? normalized.slice("src/content/".length)
     : normalized;

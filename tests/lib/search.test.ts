@@ -3,14 +3,17 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 describe("Search Weight Verification", () => {
-  const pagesDir = path.resolve(__dirname, "../../src/pages");
+  const pagesDir = path.resolve(__dirname, "../../sites/spheres/src/pages");
   const pageHeadingPath = () =>
-    path.resolve(__dirname, "../../src/components/PageHeading.astro");
+    path.resolve(
+      __dirname,
+      "../../packages/core/src/components/PageHeading.astro",
+    );
 
   it('verifies that the entry detail shell has data-pagefind-weight="2.0"', () => {
     const shellPath = path.resolve(
       __dirname,
-      "../../src/components/EntryDetailPage.astro",
+      "../../packages/core/src/components/EntryDetailPage.astro",
     );
     const content = fs.readFileSync(shellPath, "utf8");
     expect(content).toContain('data-pagefind-weight="2.0"');
@@ -52,15 +55,35 @@ describe("Search Weight Verification", () => {
     expect(fs.readFileSync(pageHeadingPath(), "utf8")).toContain(
       'weight = "10"',
     );
-    const primaryFiles = [
-      "[system]/[sphere]/index.astro",
-      "[system]/classes/[class].astro",
-    ];
-    for (const f of primaryFiles) {
-      const p = path.join(pagesDir, f);
-      const content = fs.readFileSync(p, "utf8");
-      expect(content).toContain("<PageHeading");
-    }
+    const sphereShell = fs.readFileSync(
+      path.resolve(
+        __dirname,
+        "../../packages/spheres/src/components/SpherePageShell.astro",
+      ),
+      "utf8",
+    );
+    expect(sphereShell).toContain("<PageHeading");
+    expect(
+      fs.readFileSync(
+        path.join(pagesDir, "[system]/[sphere]/index.astro"),
+        "utf8",
+      ),
+    ).toContain("<SpherePageShell");
+    expect(
+      fs.readFileSync(
+        path.join(pagesDir, "[system]/classes/[class].astro"),
+        "utf8",
+      ),
+    ).toContain("<ClassDetailContent");
+    expect(
+      fs.readFileSync(
+        path.resolve(
+          __dirname,
+          "../../packages/pf1e/src/components/ClassDetailContent.astro",
+        ),
+        "utf8",
+      ),
+    ).toContain("<PageHeading");
   });
 
   it("verifies that tag detail pages are ignored by pagefind", () => {

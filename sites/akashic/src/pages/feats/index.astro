@@ -1,0 +1,155 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  capitalizeLabel,
+  getBookTitle,
+  loadAkashicCatalog,
+} from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const categories = [
+  ...new Set(catalog.feats.map((f) => f.category ?? "general")),
+].sort((a, b) => a.localeCompare(b));
+---
+
+<AkashicWikiPage
+  title="Feats, Martial & Gear — Akashic Mysteries Wiki"
+  description="Akashic feats, traits, Radiant Dawn martial discipline maneuvers, weapons, and wondrous items."
+  activeNamespace="essence"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Feats & Martial" },
+  ]} />
+
+  <h1 class="page-title">Feats, Martial &amp; Gear</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Explore all <strong>{catalog.feats.length} Akashic feats</strong>,{" "}
+    <strong>{catalog.maneuvers.length} Radiant Dawn maneuvers</strong>,{" "}
+    character traits, and <strong>{catalog.magicItems.length} essence-powered magic items</strong>.
+  </p>
+
+  <SectionHeading label="Disciplines, Traits & Equipment" />
+  <div class="ak-dir-grid">
+    <a
+      href={url("/feats/disciplines/radiant-dawn/")}
+      class="ak-dir-card"
+      data-astro-prefetch="hover"
+    >
+      <span class="ak-dir-card-title">Radiant Dawn Discipline</span>
+      <span class="ak-dir-card-meta">{catalog.maneuvers.length} Maneuvers + Bank of the Sun</span>
+      <span class="ak-dir-card-desc">
+        Read every Radiant Dawn maneuver inline grouped by level, plus discipline essence rules.
+      </span>
+    </a>
+    <a
+      href={url("/rules/akashic-traits/")}
+      class="ak-dir-card"
+      data-astro-prefetch="hover"
+    >
+      <span class="ak-dir-card-title">Akashic Traits</span>
+      <span class="ak-dir-card-meta">4 Character Traits</span>
+      <span class="ak-dir-card-desc">
+        Background and combat traits for veilweavers and constellation users.
+      </span>
+    </a>
+    <a
+      href={url("/items/")}
+      class="ak-dir-card"
+      data-astro-prefetch="hover"
+    >
+      <span class="ak-dir-card-title">Weapons &amp; Wondrous Items</span>
+      <span class="ak-dir-card-meta">{catalog.magicItems.length} Items &amp; Properties</span>
+      <span class="ak-dir-card-desc">
+        Essence-forged weapons, Akashic catalysts, blood funnels, and Suqur&rsquo;s gift.
+      </span>
+    </a>
+    <a
+      href={url("/rules/akashic-feats-rules/")}
+      class="ak-dir-card"
+      data-astro-prefetch="hover"
+    >
+      <span class="ak-dir-card-title">Akashic Feats Rules</span>
+      <span class="ak-dir-card-meta">Overview &amp; Essence Receptacles</span>
+      <span class="ak-dir-card-desc">
+        How essence invests into Akashic feats and confluence feat prerequisites.
+      </span>
+    </a>
+  </div>
+
+  <SectionHeading label={`All Akashic Feats (${catalog.feats.length})`} />
+  <div data-ak-filter-root data-ak-noun="feats">
+    <div class="ak-filter-bar">
+      <div class="ak-filter-field">
+        <label for="feat-search">Search Feats</label>
+        <input
+          id="feat-search"
+          type="search"
+          placeholder="Name, tag, or benefit…"
+          data-ak-search
+        />
+      </div>
+      <div class="ak-filter-field">
+        <label for="feat-cat-filter">Category</label>
+        <select id="feat-cat-filter" data-ak-filter="category">
+          <option value="">All categories</option>
+          {categories.map((cat) => (
+            <option value={cat}>{capitalizeLabel(cat)}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div class="ak-filter-summary">
+      <span data-ak-count>Showing all {catalog.feats.length} feats</span>
+      <button type="button" class="btn" data-ak-reset>Reset filters</button>
+    </div>
+
+    <div class="ak-data-table-wrap">
+      <table class="ak-data-table">
+        <thead>
+          <tr>
+            <th scope="col">Feat</th>
+            <th scope="col">Category</th>
+            <th scope="col">Tags</th>
+            <th scope="col">Summary</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {catalog.feats.map((feat) => {
+            const bookTitle = getBookTitle(catalog.books, feat.sourceBook) ?? feat.sourceBook;
+            const cat = feat.category ?? "general";
+            const searchBlob = [feat.name, cat, feat.tags.join(" "), feat.summary ?? "", bookTitle]
+              .join(" ")
+              .toLowerCase();
+            return (
+              <tr data-ak-row data-search={searchBlob} data-category={cat}>
+                <td>
+                  <a href={url(`/feats/${feat.id}/`)} data-astro-prefetch="hover">
+                    {feat.name}
+                  </a>
+                </td>
+                <td>{capitalizeLabel(cat)}</td>
+                <td>{feat.tags.filter((t) => t !== "feat").map(capitalizeLabel).join(", ") || "General"}</td>
+                <td>{feat.summary ?? "—"}</td>
+                <td>{bookTitle}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="ak-empty-note" data-ak-empty hidden>
+      No feats match the active filters.
+    </p>
+  </div>
+</AkashicWikiPage>
+
+<script>
+  import "@/akashic/lib/akashicFilterClient";
+</script>

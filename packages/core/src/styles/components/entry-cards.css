@@ -1,0 +1,414 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
+@layer components {
+  /* ── Entry grid (namespace index pages) ────────────────── */
+  .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .entry-card {
+    background: var(--clr-bg);
+    border: 0.5px solid var(--clr-border);
+    border-left: 3px solid var(--clr-ns, currentColor);
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--clr-text);
+    transition: background 0.15s ease;
+  }
+  .entry-card:hover {
+    background: color-mix(in srgb, var(--clr-ns) 4%, var(--clr-surface));
+    text-decoration: none;
+  }
+  .entry-card:active {
+    background: color-mix(in srgb, var(--clr-ns) 8%, var(--clr-surface));
+    transform: scale(0.99);
+  }
+  .entry-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .entry-card-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .entry-card-name {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+  }
+  .entry-card .entry-card-name {
+    color: var(--clr-ns, inherit);
+  }
+  .entry-card-desc {
+    font-size: var(--fs-xs);
+    color: var(--clr-muted);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── Utility: accent-left card frame ────────────────────── */
+  /* The canonical "boxed entry" frame: hairline border + 3px accent left
+   bar. EntryCard renders it via .accent-card; .base-ability-block /
+   .talent-entry are the markdown-body aliases of the same frame.
+   Standalone .accent-card also carries the vertical margin — list
+   containers (.talent-list, .sp-results) space with their own gap. */
+  .accent-card,
+  .base-ability-block,
+  .talent-entry {
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-active);
+    border-radius: var(--radius);
+    background: var(--clr-bg);
+    padding: 12px 14px;
+    position: relative;
+  }
+  .accent-card {
+    margin: 14px 0;
+  }
+  .accent-card:hover,
+  .accent-card:focus-within,
+  .base-ability-block:hover,
+  .base-ability-block:focus-within,
+  .talent-entry:hover,
+  .talent-entry:focus-within {
+    z-index: var(--z-raised);
+  }
+  .base-ability-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .base-ability-header-top {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .base-ability-header-bottom {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .base-ability-name {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--clr-active);
+  }
+  /* ── Talent list (sphere detail & search pages) ─────────── */
+  .talent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .talent-list > .accent-card,
+  .talent-list > .entry-card-block {
+    margin: 0;
+  }
+  .talent-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .talent-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    row-gap: 2px;
+    column-gap: 8px;
+  }
+  .talent-header-bottom {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .talent-name {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--clr-active);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* ── Collapsible EntryCard & class-feature cards ────────── */
+  .class-feature,
+  .class-feature .entry-card-block,
+  .trait-catalog .entry-card-block {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px;
+  }
+  .entry-card--collapsible {
+    --entry-card-bg: var(--clr-bg);
+    background: var(--entry-card-bg);
+    padding: 0;
+    overflow: hidden;
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card--collapsible[data-open="false"] {
+    cursor: pointer;
+  }
+  .entry-card--collapsible:hover {
+    border-color: color-mix(in srgb, var(--clr-active) 44%, var(--clr-border));
+    border-left-color: var(--clr-active);
+  }
+  .entry-card--collapsible[data-open="false"]:hover:not(:has(a:hover)) {
+    background: color-mix(in srgb, var(--clr-active) 5%, var(--entry-card-bg));
+  }
+  .entry-card--collapsible[data-open="false"]:active:not(:has(a:active)) {
+    background: color-mix(in srgb, var(--clr-active) 10%, var(--entry-card-bg));
+  }
+  .entry-header-main {
+    display: contents;
+  }
+  .entry-card--collapsible > .entry-card-summary {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: 0;
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid transparent;
+    user-select: none;
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card--collapsible:has(> .entry-card-preview) > .entry-card-summary,
+  .entry-card--collapsible[data-open="true"] > .entry-card-summary {
+    border-bottom-color: var(--clr-border);
+  }
+  .entry-card-toggle {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--clr-muted);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card-toggle:hover {
+    color: var(--clr-active);
+  }
+  .entry-card-toggle:active {
+    color: var(--clr-active);
+    opacity: 0.78;
+  }
+  .entry-card-toggle > .entry-chevron {
+    position: relative;
+    z-index: 1;
+  }
+  .entry-card-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: transparent;
+    transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card-toggle:focus-visible {
+    outline: none;
+  }
+  .entry-card-toggle:focus-visible::after {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: -2px;
+  }
+  .entry-card--collapsible[data-open="true"] .entry-card-toggle:hover::after {
+    background: color-mix(in srgb, var(--clr-active) 5%, transparent);
+  }
+  .entry-card--collapsible[data-open="true"] .entry-card-toggle:active::after {
+    background: color-mix(in srgb, var(--clr-active) 10%, transparent);
+  }
+  .entry-card--collapsible .entry-header-main {
+    flex: 1 1 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+  }
+  .entry-card--collapsible .talent-header-top {
+    display: contents;
+  }
+  .entry-card--collapsible .talent-name {
+    font-size: calc(
+      clamp(1.0625rem, 1.02rem + 0.25vw, 1.1875rem) *
+      var(--content-scale)
+    );
+    line-height: 1.25;
+  }
+  .entry-card--collapsible a.talent-name {
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    padding: 2px 6px;
+    margin: -2px -6px;
+    border-radius: var(--radius-sm);
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      text-decoration-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card--collapsible a.talent-name:hover,
+  .entry-card--collapsible a.talent-name:focus-visible {
+    background: color-mix(in srgb, var(--clr-active) 14%, transparent);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--clr-active);
+  }
+  .entry-card--collapsible a.talent-name:active {
+    background: color-mix(in srgb, var(--clr-active) 22%, transparent);
+  }
+  .entry-card--collapsible a.talent-name:focus-visible {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: 1px;
+  }
+  .entry-card--collapsible .talent-header-bottom {
+    align-items: center;
+    margin-top: 0;
+  }
+  .entry-card--collapsible .talent-header-bottom .talent-tag {
+    position: relative;
+    z-index: 2;
+  }
+  .entry-card--collapsible .talent-source {
+    flex: 0 1 auto;
+    max-width: 36%;
+    text-align: right;
+    line-height: 1.3;
+    pointer-events: none;
+  }
+  .entry-card--collapsible .entry-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--clr-muted);
+    flex-shrink: 0;
+    pointer-events: none;
+    transition:
+      color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .entry-card--collapsible .entry-chevron::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-1.5px) rotate(45deg);
+  }
+  .entry-card--collapsible[data-open="true"] .entry-chevron::before {
+    transform: translateY(1.5px) rotate(-135deg);
+  }
+  .entry-card--collapsible[data-open="false"]:hover:not(:has(a:hover))
+    .entry-chevron {
+    color: var(--clr-active);
+    transform: translateY(1.5px);
+  }
+  .entry-card--collapsible[data-open="false"]:active:not(:has(a:active))
+    .entry-chevron {
+    transform: translateY(2.5px);
+  }
+  .entry-card--collapsible[data-open="true"]
+    > .entry-card-summary:has(.entry-card-toggle:hover)
+    .entry-chevron {
+    color: var(--clr-active);
+  }
+  /* One-line preview of a closed card; rendered below the fixed-height header
+     so opening and closing never resizes .entry-card-summary. Uses margin
+     instead of bottom padding so -webkit-line-clamp cannot bleed into padding. */
+  .entry-card-preview {
+    margin: var(--sp-2) var(--sp-4) var(--sp-3);
+    padding: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--clr-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .entry-card-preview mark {
+    background: color-mix(in srgb, var(--clr-active) 20%, transparent);
+    color: var(--clr-text);
+    font-weight: 600;
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+  .entry-card--collapsible[data-open="true"] > .entry-card-preview {
+    display: none;
+  }
+  .entry-card-body {
+    display: contents;
+  }
+  .entry-card--collapsible > .entry-card-body:not([hidden]) {
+    display: block;
+    padding: var(--sp-4) var(--sp-5);
+    content-visibility: visible;
+  }
+  .entry-card--collapsible > .entry-card-body[hidden] {
+    display: none;
+  }
+  @supports (content-visibility: hidden) {
+    .entry-card--collapsible > .entry-card-body[hidden="until-found"] {
+      display: block;
+      padding: 0;
+      content-visibility: hidden;
+    }
+  }
+  .entry-card--collapsible .entry-description {
+    margin-bottom: 0;
+  }
+  @keyframes sphere-target-highlight {
+    0% {
+      box-shadow: 0 0 0 2px var(--clr-active);
+      background: color-mix(in srgb, var(--clr-active) 10%, var(--clr-bg));
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  .entry-card-block.is-hash-target {
+    animation: sphere-target-highlight 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (max-width: 768px) {
+    .entry-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -4,8 +4,8 @@ import re
 import urllib.request
 import urllib.parse
 
-content_dir = "src/content"
-assets_dir = "src/assets/covers"
+content_dir = "sites/spheres/src/content"
+assets_dir = "sites/spheres/src/assets/covers"
 
 os.makedirs(assets_dir, exist_ok=True)
 

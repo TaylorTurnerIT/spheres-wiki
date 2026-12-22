@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
+import { revealActiveTab } from "@spheres-wiki/core/lib/tabNavClient";
 import { beforeEach, describe, expect, it } from "vitest";
-import { revealActiveTab } from "../../src/core/lib/tabNavClient";
 
 function box(left: number, right: number): () => DOMRect {
   return () => ({ left, right }) as DOMRect;
@@ -48,9 +48,12 @@ describe("revealActiveTab", () => {
     expect(() => revealActiveTab()).not.toThrow();
   });
 
-  it("runs after each page load", () => {
+  it("runs after each page load on the next animation frame", async () => {
     const nav = mountTabs(400, 460);
     document.dispatchEvent(new Event("astro:page-load"));
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => resolve()),
+    );
     expect(nav.scrollLeft).toBe(252);
   });
 

@@ -1,0 +1,96 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
+@layer components {
+  /* Mobile/tablet collapsible page outline — hidden on desktop */
+  .sphere-mobile-toc {
+    display: none;
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    margin-bottom: var(--sp-5);
+  }
+  .sphere-mobile-toc-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--clr-active);
+    cursor: pointer;
+    list-style: none;
+  }
+  .sphere-mobile-toc-summary::-webkit-details-marker {
+    display: none;
+  }
+  .sphere-mobile-toc-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sphere-mobile-toc-chevron {
+    display: inline-block;
+    font-size: 0.9em;
+    line-height: 1;
+    color: var(--clr-muted);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sphere-mobile-toc[open] .sphere-mobile-toc-chevron {
+    transform: rotate(90deg);
+    color: var(--clr-active);
+  }
+  .sphere-mobile-toc-body {
+    border-top: 1px solid var(--clr-border);
+    padding: 10px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sphere-mobile-toc-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .sphere-mobile-toc-group-label {
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--clr-muted);
+  }
+  .sphere-mobile-toc-link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    font-size: var(--fs-base);
+    color: var(--clr-text);
+    padding: 3px 0;
+    text-decoration: none;
+  }
+  .sphere-mobile-toc-link:hover {
+    color: var(--clr-active);
+  }
+  .sphere-mobile-toc-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-left: 12px;
+    margin-bottom: 4px;
+  }
+  .sphere-mobile-toc-sub a {
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+  }
+  .sphere-mobile-toc-sub a:hover {
+    color: var(--clr-active);
+  }
+  .sphere-mobile-toc.article-mobile-toc {
+    display: none;
+    margin: var(--sp-4) 0 0;
+  }
+  .article-mobile-toc-body {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+}

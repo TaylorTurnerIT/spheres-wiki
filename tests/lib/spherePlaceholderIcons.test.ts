@@ -1,14 +1,14 @@
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const spriteSource = readFileSync(
-  path.join(ROOT, "src/components/SVGSprite.astro"),
+  path.join(ROOT, "packages/spheres/src/components/SpheresSvgSprite.astro"),
   "utf8",
 );
 const legalSource = readFileSync(
-  path.join(ROOT, "src/content/__built-in__/articles/legal.md"),
+  path.join(ROOT, "sites/spheres/src/content/__built-in__/articles/legal.md"),
   "utf8",
 );
 
@@ -66,6 +66,28 @@ describe("Game-icons.net placeholder sphere medallions", () => {
     }
   });
 
+  it("does not ship unapproved raster medallions for the 6 placeholder spheres", () => {
+    for (const id of PLACEHOLDER_IDS) {
+      const filePath = path.join(
+        ROOT,
+        `packages/spheres/src/assets/spheres-icons/${id}.webp`,
+      );
+      expect(existsSync(filePath)).toBe(false);
+    }
+  });
+
+  it("matches the sphereIconAssets.ts symbol discovery regex", () => {
+    const discovered = new Set(
+      Array.from(
+        spriteSource.matchAll(/<symbol\s+id="si-([^"]+)"/g),
+        (m) => m[1],
+      ),
+    );
+    for (const id of PLACEHOLDER_IDS) {
+      expect(discovered.has(id)).toBe(true);
+    }
+  });
+
   it("extracts #medallion-frame with currentColor only and keeps it out of icon discovery", () => {
     const frame = extractMedallionFrame();
     expect(frame).toContain("currentColor");
@@ -102,38 +124,32 @@ describe("Game-icons.net placeholder sphere medallions", () => {
   });
 
   it("wires SphereIcon and its sphere-rendering callers to pass system", () => {
-    const sphereIconSource = readComponent("src/components/SphereIcon.astro");
+    const sphereIconSource = readComponent(
+      "packages/spheres/src/components/SphereIcon.astro",
+    );
     expect(sphereIconSource).toContain("system?: string;");
     expect(sphereIconSource).toMatch(
       /fallback-\$\{system\.toLowerCase\(\)\.trim\(\)\}/,
     );
 
     for (const relPath of [
-      "src/components/RefCard.astro",
-      "src/components/SphereBadge.astro",
-      "src/components/PageHeading.astro",
-      "src/components/SphereRelatedSections.astro",
+      "sites/spheres/src/spheres/components/RefCard.astro",
+      "packages/spheres/src/components/SphereBadge.astro",
+      "packages/spheres/src/components/SpherePageShell.astro",
+      "packages/spheres/src/components/SphereRelatedSections.astro",
     ]) {
       const source = readComponent(relPath);
-      expect(source).toMatch(/<SphereIcon\b[^>]*\bsystem=\{system\}/);
-    }
-  });
-
-  it("matches the sphereIconAssets.ts symbol discovery regex", () => {
-    const discovered = new Set(
-      Array.from(
-        spriteSource.matchAll(/<symbol\s+id="si-([^"]+)"/g),
-        (m) => m[1],
-      ),
-    );
-    for (const id of PLACEHOLDER_IDS) {
-      expect(discovered.has(id)).toBe(true);
+      expect(source).toMatch(/<SphereIcon\b[^>]*\bsystem=\{system!?\}/);
     }
   });
 
   it("attributes Game-icons.net and Noun Project CC BY 3.0 authors in legal.md", () => {
     expect(legalSource).toContain("### Icon Attribution");
-    expect(legalSource).toContain("(with minor modifications)");
+    const attrSection = legalSource.slice(
+      legalSource.indexOf("### Icon Attribution"),
+      legalSource.indexOf("### Terms of Use"),
+    );
+    expect(attrSection).toContain("(with minor modifications)");
     for (const credit of [
       "Game-icons.net",
       "CC BY 3.0",
@@ -144,7 +160,7 @@ describe("Game-icons.net placeholder sphere medallions", () => {
       "Guvnor Co.",
       "https://thenounproject.com/icon/crossed-axes-240658/",
     ]) {
-      expect(legalSource).toContain(credit);
+      expect(attrSection).toContain(credit);
     }
   });
 
@@ -213,7 +229,9 @@ describe("Game-icons.net placeholder sphere medallions", () => {
   });
 
   it("preserves SiteHeader orb animation classes and self-contained favicons", () => {
-    const siteHeaderSource = readComponent("src/components/SiteHeader.astro");
+    const siteHeaderSource = readComponent(
+      "sites/spheres/src/spheres/components/SiteHeader.astro",
+    );
     for (const cls of [
       "logo-orb-power",
       "logo-orb-might",
@@ -223,11 +241,13 @@ describe("Game-icons.net placeholder sphere medallions", () => {
       expect(siteHeaderSource).toContain(cls);
     }
 
-    const faviconSvg = readComponent("public/favicon.svg");
+    const faviconSvg = readComponent("sites/spheres/public/favicon.svg");
     expect(faviconSvg).not.toMatch(/<use\b/);
     expect(faviconSvg).not.toMatch(/<filter\b/);
 
-    const faviconIcoStat = statSync(path.join(ROOT, "public/favicon.ico"));
+    const faviconIcoStat = statSync(
+      path.join(ROOT, "sites/spheres/public/favicon.ico"),
+    );
     expect(faviconIcoStat.size).toBeGreaterThan(0);
   });
 });

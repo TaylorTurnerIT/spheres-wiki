@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { articleHref, getBookTitle, loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const rawRules = catalog.store.rawEntries.get("article:veils:veilweaving-rules");
+const rendered = rawRules ? await render(rawRules) : null;
+const Content = rendered?.Content;
+const otherArticles = catalog.articles.filter((a) => a.id !== "veilweaving-rules");
+---
+
+<AkashicWikiPage
+  title="Veilweaving Rules — Akashic Mysteries Wiki"
+  description="Core Pathfinder 1e veilweaving rules: shaping veils, investing essence, chakra capacity, and chakra binds."
+  activeNamespace="veils"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Veilweaving Rules" },
+  ]} />
+
+  <h1 class="page-title">Veilweaving Rules</h1>
+  <hr class="page-title-rule" />
+
+  <article class="content-body">
+    {Content ? (
+      <Content />
+    ) : (
+      <p>Veilweaving rules are loading.</p>
+    )}
+  </article>
+
+  <SectionHeading label={`All Rules, Races & Reference Guides (${otherArticles.length})`} />
+  <div class="ak-dir-grid">
+    {otherArticles.map((art) => (
+      <a
+        href={url(articleHref(art))}
+        class="ak-dir-card"
+        data-astro-prefetch="hover"
+      >
+        <span class="ak-dir-card-title">{art.name}</span>
+        <span class="ak-dir-card-meta">
+          {getBookTitle(catalog.books, art.sourceBook) ?? art.sourceBook}
+        </span>
+        {art.summary && <span class="ak-dir-card-desc">{art.summary}</span>}
+      </a>
+    ))}
+  </div>
+</AkashicWikiPage>

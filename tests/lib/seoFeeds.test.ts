@@ -1,10 +1,10 @@
-import { describe, expect, it } from "vitest";
 import {
   buildBreadcrumbJsonLd,
   serializeBreadcrumbJsonLd,
-} from "../../src/core/lib/breadcrumbJsonLd";
-import { CHANGELOG_ENTRIES } from "../../src/data/changelog";
-import { buildRssXml, changelogEntryId } from "../../src/lib/rssFeed";
+} from "@spheres-wiki/core/lib/breadcrumbJsonLd";
+import { buildRssXml, changelogEntryId } from "@spheres-wiki/core/lib/rssFeed";
+import { describe, expect, it } from "vitest";
+import { CHANGELOG_ENTRIES } from "../../sites/spheres/src/data/changelog";
 
 const SITE = new URL("https://spheres.wiki");
 
@@ -124,6 +124,7 @@ describe("buildRssXml", () => {
       entries: CHANGELOG_ENTRIES,
       site: SITE,
       baseUrl: "/",
+      title: "Spheres Wiki — Recent Changes",
     });
 
     expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');

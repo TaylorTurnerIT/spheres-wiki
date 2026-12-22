@@ -1,0 +1,561 @@
+---
+import "@/spheres/styles/heroLogoThemes.css";
+
+interface Props {
+  maskSrc: string;
+  maskSrc2x?: string;
+}
+
+const { maskSrc, maskSrc2x } = Astro.props;
+const artStyle = maskSrc2x
+  ? `--hero-mask: url('${maskSrc}'); --hero-mask-2x: url('${maskSrc2x}');`
+  : `--hero-mask: url('${maskSrc}');`;
+---
+
+<div class="hero-art" aria-hidden="true" style={artStyle}>
+  <div class="hero-landscape"></div>
+  <svg
+    class="hero-vector"
+    viewBox="0 0 1672 624"
+    preserveAspectRatio="xMidYMin slice"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="hero-fade-grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#000" />
+        <stop offset="12%" stop-color="#e0e0e0" />
+        <stop offset="50%" stop-color="#fff" />
+        <stop offset="88%" stop-color="#e0e0e0" />
+        <stop offset="100%" stop-color="#000" />
+      </linearGradient>
+
+      <mask id="hero-outer-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="624">
+        <rect x="182" y="0" width="1306" height="624" fill="url(#hero-fade-grad)" />
+        <path transform="translate(834.5,55.5)" d="M0,-3.3 L3.3,0 L0,3.3 L-3.3,0Z" fill="#000" />
+        <path transform="translate(778,57.3) rotate(-3.62)" d="M-2.2,0 L0,-1.1 L2.2,0 L0,1.1 Z" fill="#000" />
+        <path transform="translate(891,57.3) rotate(3.62)" d="M-2.2,0 L0,-1.1 L2.2,0 L0,1.1 Z" fill="#000" />
+        <path transform="translate(553,98.02) rotate(-16.4)" d="M-3.1,0 L0,-1.6 L3.1,0 L0,1.6 Z" fill="#000" />
+        <path transform="translate(1111,96.82) rotate(16.34)" d="M-3.1,0 L0,-1.6 L3.1,0 L0,1.6 Z" fill="#000" />
+      </mask>
+      <mask id="hero-inner-l-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="624">
+        <rect x="236" y="0" width="556" height="624" fill="url(#hero-fade-grad)" />
+      </mask>
+      <mask id="hero-inner-r-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="624">
+        <rect x="878" y="0" width="560" height="624" fill="url(#hero-fade-grad)" />
+      </mask>
+
+      <filter id="hero-glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="1.3" result="b" />
+        <feComponentTransfer in="b" result="b2">
+          <feFuncA type="linear" slope="1.25" />
+        </feComponentTransfer>
+        <feMerge>
+          <feMergeNode in="b2" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <filter id="hero-glow-soft" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="0.9" result="b" />
+        <feComponentTransfer in="b" result="b2">
+          <feFuncA type="linear" slope="0.7" />
+        </feComponentTransfer>
+        <feMerge>
+          <feMergeNode in="b2" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <filter id="hero-soft" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="1.6" />
+      </filter>
+      <filter id="hero-halo-soft" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="0.015" />
+      </filter>
+      <filter id="hero-sph-bloom" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="0.25" />
+      </filter>
+      <filter id="hero-sph-soft" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="0.025" />
+      </filter>
+
+      <linearGradient
+        id="hero-ring-depth"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        y1="-14.42"
+        x2="0"
+        y2="14.42"
+      >
+        <stop offset="0" stop-color="var(--hero-p-ring-0, #2f7fd8)" />
+        <stop offset="0.5" stop-color="var(--hero-p-ring-50, #5fb8fa)" />
+        <stop offset="1" stop-color="var(--hero-p-ring-100, #9fe0ff)" />
+      </linearGradient>
+      <linearGradient
+        id="hero-ring-sheen"
+        gradientUnits="userSpaceOnUse"
+        x1="-38.28"
+        y1="0"
+        x2="38.28"
+        y2="0"
+      >
+        <stop offset="0" stop-color="#fff" stop-opacity="0" />
+        <stop offset="0.3" stop-color="#fff" stop-opacity="0.55" />
+        <stop offset="0.55" stop-color="#fff" stop-opacity="0" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0" />
+      </linearGradient>
+
+      <clipPath id="hero-ring-front">
+        <rect x="-42.28" y="0" width="84.56" height="18.42" />
+      </clipPath>
+      <clipPath id="hero-disc-clip">
+        <circle r="48.6" />
+      </clipPath>
+      <clipPath id="hero-gem-clip">
+        <path d="M0,-37 Q10,-10 41,0 Q10,10 0,35 Q-10,10 -41,0 Q-10,-10 0,-37Z" />
+      </clipPath>
+
+      <radialGradient id="hero-blue-fill" cx="0.42" cy="0.38" r="0.68">
+        <stop offset="0" stop-color="var(--hero-p-disc-0, #226cc7)" />
+        <stop offset="0.65" stop-color="var(--hero-p-disc-65, #1b5fb6)" />
+        <stop offset="1" stop-color="var(--hero-p-disc-100, #17447d)" />
+      </radialGradient>
+      <radialGradient id="hero-orange-fill" cx="0.42" cy="0.38" r="0.68">
+        <stop offset="0" stop-color="var(--hero-m-disc-0, #ad5521)" />
+        <stop offset="0.65" stop-color="var(--hero-m-disc-65, #9a4a1a)" />
+        <stop offset="1" stop-color="var(--hero-m-disc-100, #7c380f)" />
+      </radialGradient>
+      <radialGradient id="hero-purple-fill" cx="0.42" cy="0.38" r="0.68">
+        <stop offset="0" stop-color="var(--hero-g-disc-0, #663c8c)" />
+        <stop offset="0.65" stop-color="var(--hero-g-disc-65, #583379)" />
+        <stop offset="1" stop-color="var(--hero-g-disc-100, #432461)" />
+      </radialGradient>
+      <radialGradient id="hero-green-fill" cx="0.42" cy="0.38" r="0.68">
+        <stop offset="0" stop-color="var(--hero-c-disc-0, #4e8c4f)" />
+        <stop offset="0.65" stop-color="var(--hero-c-disc-65, #447d45)" />
+        <stop offset="1" stop-color="var(--hero-c-disc-100, #315732)" />
+      </radialGradient>
+      <radialGradient id="hero-green-star">
+        <stop offset="0" stop-color="var(--hero-c-star-0, #79c97c)" />
+        <stop offset="0.55" stop-color="var(--hero-c-star-55, #5aa95e)" />
+        <stop offset="1" stop-color="var(--hero-c-star-100, #4a9050)" />
+      </radialGradient>
+
+      <radialGradient id="hero-sph-core" cx="0.4" cy="0.36" r="0.66">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.95" />
+        <stop offset="0.5" stop-color="#fff" stop-opacity="0.42" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="hero-sph-halo" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.22" />
+        <stop offset="0.75" stop-color="#fff" stop-opacity="0" />
+      </radialGradient>
+
+      <g id="hero-halo-master">
+        <circle r="1" fill="currentColor" filter="url(#hero-halo-soft)" />
+        <circle r="1" fill="#000" opacity="0.16" />
+        <circle r="1" fill="url(#hero-sph-halo)" />
+      </g>
+      <g id="hero-sphere-master">
+        <circle r="1.25" fill="currentColor" opacity="0.6" filter="url(#hero-sph-bloom)" />
+        <circle r="1" fill="currentColor" />
+        <circle r="1" fill="url(#hero-sph-core)" />
+        <ellipse cx="-0.3" cy="-0.36" rx="0.34" ry="0.29" fill="#fff" opacity="0.92" filter="url(#hero-sph-soft)" />
+      </g>
+      <path
+        id="hero-axe-head"
+        d="M8.4,-38.36 L7.15,-39.68 L-2.5,-39.68 L-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 Q-7.32,-28.78 -2.32,-28.59 L8.4,-28.59 Z"
+      />
+      <g id="hero-might-axe">
+        <path
+          d="M3.8,-33.58 C2.9,-12 2.45,14 2.58,34.82 L3.48,36.42 C2.98,38.62 -3.78,39.72 -5.78,39.02 C-5.98,37.22 -3.78,36.42 -2.58,34.82 C-2.45,14 -2.9,-12 -3.8,-33.58 Z"
+          fill="var(--hero-m-axe-shaft, #f2a571)"
+          stroke="var(--hero-m-axe-stroke, #fcd3ad)"
+          stroke-width="0.7"
+          stroke-linejoin="round"
+        />
+        <use href="#hero-axe-head" fill="var(--hero-m-axe-head, #e36b22)" />
+        <path d="M8.4,-38.36 L7.15,-39.68 L2.86,-39.68 L2.86,-28.59 L8.4,-28.59 Z" fill="var(--hero-m-axe-back, #c9561a)" />
+        <path
+          d="M-13.04,-41.18 Q-15.54,-32.72 -11.26,-24.08 L-10.18,-25.96 Q-13.4,-32.91 -11.08,-40.05 Z"
+          fill="var(--hero-m-axe-edge, #f6965a)"
+        />
+        <use href="#hero-axe-head" fill="none" stroke="var(--hero-m-axe-stroke, #fcd3ad)" stroke-width="1.1" stroke-linejoin="round" />
+      </g>
+      <path id="hero-node-sm" d="M-7.5,0 L0,-3.4 L7.5,0 L0,3.4 Z" fill="var(--hero-arc)" />
+      <path id="hero-node-md" d="M-9.2,0 L0,-4.5 L9.2,0 L0,4.5 Z" fill="var(--hero-arc)" />
+      <path
+        id="hero-mini-star"
+        d="M0,-6.4 C0.4,-1.3 1.3,-0.4 6.4,0 C1.3,0.4 0.4,1.3 0,6.4 C-0.4,1.3 -1.3,0.4 -6.4,0 C-1.3,-0.4 -0.4,-1.3 0,-6.4 Z"
+        fill="var(--hero-arc)"
+      />
+    </defs>
+
+    <g class="hero-dark-stars" fill="var(--hero-arc)">
+      <path d="M214,68 L216.2,74.8 L223,77 L216.2,79.2 L214,86 L211.8,79.2 L205,77 L211.8,74.8 Z" />
+      <path d="M1458,72 L1460,78 L1466,80 L1460,82 L1458,88 L1456,82 L1450,80 L1456,78 Z" />
+      <path d="M312,118 L313.4,122.6 L318,124 L313.4,125.4 L312,130 L310.6,125.4 L306,124 L310.6,122.6 Z" opacity="0.7" />
+      <path d="M1356,118 L1357.4,122.6 L1362,124 L1357.4,125.4 L1356,130 L1354.6,125.4 L1350,124 L1354.6,122.6 Z" opacity="0.7" />
+      <circle cx="144" cy="118" r="1.7" opacity="0.65" />
+      <circle cx="1528" cy="122" r="1.7" opacity="0.65" />
+    </g>
+
+    <g mask="url(#hero-outer-mask)">
+      <path
+        d="M182,318.4 C247.94,236.99 338.38,179.02 434.5,139.7 C561.12,87.91 697.18,55.5 834.5,55.5 C981.65,55.5 1127.61,92.57 1261.5,152.5 C1347.91,191.18 1428.46,246.41 1488,320.9"
+        fill="none"
+        stroke="var(--hero-arc)"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      />
+      <use href="#hero-node-sm" transform="translate(778,57.3) rotate(-3.62)" />
+      <use href="#hero-node-sm" transform="translate(891,57.3) rotate(3.62)" />
+      <use href="#hero-node-md" transform="translate(553,98.02) rotate(-16.4)" />
+      <use href="#hero-node-md" transform="translate(1111,96.82) rotate(16.34)" />
+      <path transform="translate(346,182.53) rotate(-29.61)" d="M-6.8,0 L0,-3 L6.8,0 L0,3 Z" fill="var(--hero-arc)" />
+      <path transform="translate(1323,183.53) rotate(29.54)" d="M-6.8,0 L0,-3 L6.8,0 L0,3 Z" fill="var(--hero-arc)" />
+      <path transform="translate(285,221.71) rotate(-35.96)" d="M-4.4,0 L0,-2.1 L4.4,0 L0,2.1 Z" fill="var(--hero-arc)" />
+      <path transform="translate(1384,222.67) rotate(35.97)" d="M-4.4,0 L0,-2.1 L4.4,0 L0,2.1 Z" fill="var(--hero-arc)" />
+      <path
+        transform="translate(834.5,55.5)"
+        d="M0,-50.5 C0.5,-13 11.05,-1.28 32.04,-0.52 L31.96,1.68 C12.97,0.99 1.1,8.5 0,30.5 C-1.1,8.5 -12.97,0.99 -31.96,1.68 L-32.04,-0.52 C-11.05,-1.28 -0.5,-13 0,-50.5Z"
+        fill="var(--hero-arc)"
+      />
+    </g>
+
+    <g opacity="0.72" mask="url(#hero-inner-l-mask)">
+      <path
+        d="M236,303.9 C379.5,155.4 592.2,100 792,82.7"
+        fill="none"
+        stroke="var(--hero-arc)"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      />
+      <use href="#hero-mini-star" transform="translate(553,124.78) rotate(-15.92)" />
+      <path transform="translate(353,210.54) rotate(-31.59)" d="M-4.6,0 L0,-2 L4.6,0 L0,2 Z" fill="var(--hero-arc)" />
+    </g>
+
+    <g opacity="0.72" mask="url(#hero-inner-r-mask)">
+      <path
+        d="M878,83 C1079.6,101.8 1294.8,157.8 1438,310"
+        fill="none"
+        stroke="var(--hero-arc)"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      />
+      <use href="#hero-mini-star" transform="translate(1111,124.34) rotate(15.68)" />
+      <path transform="translate(1315,210.85) rotate(31.45)" d="M-4.6,0 L0,-2 L4.6,0 L0,2 Z" fill="var(--hero-arc)" />
+    </g>
+
+    <g>
+      {/* Power (Blue) */}
+      <g transform="translate(433.5,137)">
+        <circle r="56.3" fill="none" stroke="var(--hero-halo)" stroke-width="1.3" opacity="0.78" />
+        <circle r="55.4" fill="var(--hero-p-bezel, #194d84)" />
+        <circle r="54.7" fill="none" stroke="var(--hero-p-bezel-edge, #4f78a0)" stroke-width="1" opacity="0.55" />
+        <circle r="48.6" fill="url(#hero-blue-fill)" />
+        <g clip-path="url(#hero-disc-clip)">
+          <circle r="48.6" fill="none" stroke="var(--hero-p-bezel, #194d84)" stroke-width="6" opacity="0.5" filter="url(#hero-soft)" />
+        </g>
+        <g filter="url(#hero-glow)">
+          <circle r="49.7" fill="none" stroke="var(--hero-p-glow-ring, #86c8f8)" stroke-width="2.9" />
+        </g>
+        <circle r="47.4" fill="none" stroke="var(--hero-p-glow-ring, #86c8f8)" stroke-width="1.2" opacity="0.22" />
+        <circle r="31" cx="1" cy="1.5" fill="var(--hero-p-inner-wash, #1d62bf)" opacity="0.7" filter="url(#hero-soft)" />
+        <g transform="translate(0.4,0.32) rotate(-34.99)" filter="url(#hero-glow-soft)">
+          <ellipse rx="38.28" ry="14.42" fill="none" stroke="url(#hero-ring-depth)" stroke-width="2" />
+          <ellipse rx="38.28" ry="14.42" fill="none" stroke="url(#hero-ring-sheen)" stroke-width="2" />
+        </g>
+        <g>
+          <use href="#hero-halo-master" color="var(--hero-p-orb, #4cb8f7)" transform="scale(20.4)" />
+          <use href="#hero-sphere-master" color="var(--hero-p-orb, #4cb8f7)" transform="scale(12.69)" />
+        </g>
+        <g transform="translate(0.4,0.32) rotate(-34.99)" clip-path="url(#hero-ring-front)">
+          <ellipse rx="38.28" ry="14.42" fill="none" stroke="url(#hero-ring-depth)" stroke-width="2" />
+          <ellipse rx="38.28" ry="14.42" fill="none" stroke="url(#hero-ring-sheen)" stroke-width="2" />
+        </g>
+      </g>
+
+      {/* Might (Burnt Orange — Crossed Axes) */}
+      <g transform="translate(671.5,87.5)">
+        <circle r="57.3" fill="none" stroke="var(--hero-halo)" stroke-width="1.3" opacity="0.78" />
+        <circle r="56.4" fill="var(--hero-m-bezel, #863c0e)" />
+        <circle r="55.7" fill="none" stroke="var(--hero-m-bezel-edge, #c99a78)" stroke-width="1" opacity="0.55" />
+        <circle r="48.6" fill="url(#hero-orange-fill)" />
+        <g clip-path="url(#hero-disc-clip)">
+          <circle r="48.6" fill="none" stroke="var(--hero-m-bezel, #863c0e)" stroke-width="6" opacity="0.5" filter="url(#hero-soft)" />
+        </g>
+        <g filter="url(#hero-glow)">
+          <circle r="49.7" fill="none" stroke="var(--hero-m-glow-ring, #f9bd92)" stroke-width="2.9" />
+        </g>
+        <circle r="47.4" fill="none" stroke="var(--hero-m-glow-ring, #f9bd92)" stroke-width="1.2" opacity="0.22" />
+        <g filter="url(#hero-glow-soft)">
+          <use href="#hero-might-axe" transform="translate(0,3.5) rotate(-40)" />
+          <use href="#hero-might-axe" transform="translate(0,3.5) scale(-1,1) rotate(-40)" />
+        </g>
+        <g>
+          <use href="#hero-halo-master" color="var(--hero-m-orb, #f0843f)" transform="scale(14.2)" />
+          <use href="#hero-sphere-master" color="var(--hero-m-orb, #f0843f)" transform="scale(8.84)" />
+        </g>
+      </g>
+
+      {/* Guile (Purple) */}
+      <g transform="translate(989,87.5)">
+        <circle r="56.55" fill="none" stroke="var(--hero-halo)" stroke-width="1.3" opacity="0.78" />
+        <circle r="55.65" fill="var(--hero-g-bezel, #47256a)" />
+        <circle r="54.95" fill="none" stroke="var(--hero-g-bezel-edge, #a990bf)" stroke-width="1" opacity="0.55" />
+        <circle r="48.6" fill="url(#hero-purple-fill)" />
+        <g clip-path="url(#hero-disc-clip)">
+          <circle r="48.6" fill="none" stroke="var(--hero-g-bezel, #47256a)" stroke-width="6" opacity="0.5" filter="url(#hero-soft)" />
+        </g>
+        <g filter="url(#hero-glow)">
+          <circle r="49.7" fill="none" stroke="var(--hero-g-glow-ring, #d6afee)" stroke-width="2.9" />
+        </g>
+        <circle r="47.4" fill="none" stroke="var(--hero-g-glow-ring, #d6afee)" stroke-width="1.2" opacity="0.22" />
+        <g stroke="var(--hero-g-rays, #b991de)" stroke-width="0.6" opacity="0.38">
+          <line x1="0" y1="-37" x2="0" y2="-46.8" />
+          <line x1="0" y1="35" x2="0" y2="46.8" />
+          <line x1="41" y1="0" x2="46.8" y2="0" />
+          <line x1="-41" y1="0" x2="-46.8" y2="0" />
+          <line x1="-16.97" y1="-16.97" x2="-33.09" y2="-33.09" />
+          <line x1="16.97" y1="-16.97" x2="33.09" y2="-33.09" />
+          <line x1="16.97" y1="16.97" x2="33.09" y2="33.09" />
+          <line x1="-16.97" y1="16.97" x2="-33.09" y2="33.09" />
+        </g>
+        <path d="M0,-37 Q10,-10 41,0 Q10,10 0,35 Q-10,10 -41,0 Q-10,-10 0,-37Z" fill="var(--hero-g-gem-base, #8a4dcc)" />
+        <g clip-path="url(#hero-gem-clip)">
+          <path d="M0,-40 L0,40 L-45,40 L-45,-40Z" fill="var(--hero-g-gem-left, #9d61dd)" />
+        </g>
+        <g filter="url(#hero-glow-soft)">
+          <path
+            d="M0,-37 Q10,-10 41,0 Q10,10 0,35 Q-10,10 -41,0 Q-10,-10 0,-37Z"
+            fill="none"
+            stroke="var(--hero-g-gem-stroke, #efdcff)"
+            stroke-width="1.5"
+            stroke-linejoin="miter"
+          />
+        </g>
+        <path
+          d="M-30,0 C-24,-12.5 -13.5,-19 0,-19 C13.5,-19 24,-12.5 30,0 C24,12.5 13.5,19 0,19 C-13.5,19 -24,12.5 -30,0Z"
+          fill="var(--hero-g-eye-fill, #4a2a6b)"
+        />
+        <g filter="url(#hero-glow-soft)">
+          <path
+            d="M-30,0 C-24,-12.5 -13.5,-19 0,-19 C13.5,-19 24,-12.5 30,0 C24,12.5 13.5,19 0,19 C-13.5,19 -24,12.5 -30,0Z"
+            fill="none"
+            stroke="var(--hero-g-eye-stroke, #f6e8ff)"
+            stroke-width="2.1"
+          />
+        </g>
+        <g>
+          <use href="#hero-halo-master" color="var(--hero-g-orb, #b576ec)" transform="scale(12.4)" />
+          <use href="#hero-sphere-master" color="var(--hero-g-orb, #b576ec)" transform="scale(7.72)" />
+        </g>
+      </g>
+
+      {/* Champions (Emerald Green) */}
+      <g transform="translate(1232.5,137)">
+        <circle r="55.92" fill="none" stroke="var(--hero-halo)" stroke-width="1.3" opacity="0.78" />
+        <circle r="55.02" fill="var(--hero-c-bezel, #335f34)" />
+        <circle r="54.32" fill="none" stroke="var(--hero-c-bezel-edge, #5f7f5a)" stroke-width="1" opacity="0.55" />
+        <circle r="48.6" fill="url(#hero-green-fill)" />
+        <g clip-path="url(#hero-disc-clip)">
+          <circle r="48.6" fill="none" stroke="var(--hero-c-bezel, #335f34)" stroke-width="6" opacity="0.5" filter="url(#hero-soft)" />
+        </g>
+        <g filter="url(#hero-glow)">
+          <circle r="49.7" fill="none" stroke="var(--hero-c-glow-ring, #b6d9b2)" stroke-width="2.9" />
+        </g>
+        <circle r="47.4" fill="none" stroke="var(--hero-c-glow-ring, #b6d9b2)" stroke-width="1.2" opacity="0.22" />
+        <circle r="31" fill="var(--hero-c-inner-wash, #4f9452)" opacity="0.45" filter="url(#hero-soft)" />
+        <polygon
+          points="0.12,-42.66 10.36,-14.47 40.34,-13.27 16.69,5.18 24.81,34.06 -0.05,17.27 -25,33.92 -16.71,5.09 -40.26,-13.5 -10.28,-14.52"
+          fill="url(#hero-green-star)"
+        />
+        <g filter="url(#hero-glow)">
+          <polygon
+            points="0.12,-42.66 10.36,-14.47 40.34,-13.27 16.69,5.18 24.81,34.06 -0.05,17.27 -25,33.92 -16.71,5.09 -40.26,-13.5 -10.28,-14.52"
+            fill="none"
+            stroke="var(--hero-c-star-stroke, #cdf8c8)"
+            stroke-width="2.1"
+            stroke-linejoin="miter"
+            stroke-miterlimit="10"
+          />
+        </g>
+        <g>
+          <use href="#hero-halo-master" color="var(--hero-c-orb, #6cc870)" transform="scale(13.5)" />
+          <g filter="url(#hero-glow-soft)" opacity="0.55">
+            <circle r="13.5" fill="none" stroke="var(--hero-c-star-stroke, #cdf8c8)" stroke-width="1" />
+          </g>
+          <use href="#hero-sphere-master" color="var(--hero-c-orb, #6cc870)" transform="scale(8.4)" />
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<script>
+  const SYSTEM_TOKENS = [
+    "--clr-power",
+    "--clr-might",
+    "--clr-guile",
+    "--clr-champ",
+  ] as const;
+
+  let cleanupObserver: (() => void) | null = null;
+  let paletteModPromise: Promise<typeof import("@/spheres/lib/heroLogoPalette")> | null = null;
+  let appliedVarNames: string[] = [];
+  let syncSeq = 0;
+
+  function loadHeroLogoPalette() {
+    if (!paletteModPromise) {
+      paletteModPromise = import("@/spheres/lib/heroLogoPalette").catch((err) => {
+        paletteModPromise = null;
+        throw err;
+      });
+    }
+    return paletteModPromise;
+  }
+
+  function clearCustomHeroLogos(heroArt: HTMLElement): void {
+    if (appliedVarNames.length === 0) return;
+    for (const name of appliedVarNames) {
+      heroArt.style.removeProperty(name);
+    }
+    appliedVarNames = [];
+  }
+
+  function syncCustomHeroLogos(): void {
+    const heroArt = document.querySelector<HTMLElement>(".hero-art");
+    if (!heroArt) return;
+    const seq = ++syncSeq;
+    const root = document.documentElement;
+    if (root.dataset.theme !== "custom") {
+      clearCustomHeroLogos(heroArt);
+      return;
+    }
+    const tokens: Record<string, string> = {};
+    for (const key of SYSTEM_TOKENS) {
+      const val = root.style.getPropertyValue(key).trim();
+      if (val) tokens[key] = val;
+    }
+    void loadHeroLogoPalette()
+      .then(({ deriveHeroLogoVars }) => {
+        if (seq !== syncSeq || !heroArt.isConnected) return;
+        if (document.documentElement.dataset.theme !== "custom") {
+          clearCustomHeroLogos(heroArt);
+          return;
+        }
+        const derived = deriveHeroLogoVars(tokens);
+        const names = Object.keys(derived);
+        for (const name of names) {
+          heroArt.style.setProperty(name, derived[name]);
+        }
+        appliedVarNames = names;
+      })
+      .catch(() => {});
+  }
+
+  function bindHeroLogoSync(): void {
+    cleanupObserver?.();
+    cleanupObserver = null;
+    appliedVarNames = [];
+    if (!document.querySelector(".hero-art")) return;
+    syncCustomHeroLogos();
+    const observer = new MutationObserver(syncCustomHeroLogos);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "style"],
+    });
+    cleanupObserver = () => {
+      syncSeq += 1;
+      observer.disconnect();
+    };
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    cleanupObserver?.();
+    cleanupObserver = null;
+  });
+  document.addEventListener("astro:page-load", bindHeroLogoSync);
+</script>
+
+<style is:global>
+  .hero-art {
+    --hero-canvas: var(--hero-canvas-light);
+    --hero-glow: var(--hero-glow-light);
+    --hero-ink: color-mix(in srgb, var(--clr-muted) 86%, var(--clr-brand) 14%);
+    --hero-ink-op: 0.48;
+    --hero-arc: color-mix(in srgb, var(--clr-muted) 54%, var(--clr-border));
+    --hero-halo: var(--hero-canvas);
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    background-color: var(--hero-canvas);
+    background-image:
+      radial-gradient(ellipse 68% 85% at 50% 40%, var(--hero-glow), transparent 74%),
+      radial-gradient(ellipse 90% 70% at 50% 115%, color-mix(in srgb, var(--clr-brand) 8%, transparent), transparent 70%);
+  }
+
+  :root[data-polarity="dark"] .hero-art {
+    --hero-canvas: var(--clr-bg);
+    --hero-glow: color-mix(in srgb, var(--clr-brand) 14%, transparent);
+    --hero-ink: color-mix(in srgb, var(--clr-muted) 80%, var(--clr-brand) 20%);
+    --hero-ink-op: 0.52;
+    --hero-arc: color-mix(in srgb, var(--clr-muted) 68%, var(--clr-border));
+    --hero-halo: color-mix(in srgb, var(--clr-surface) 75%, var(--clr-border));
+
+    background-image:
+      radial-gradient(ellipse 62% 85% at 50% 6%, var(--hero-glow), transparent 72%),
+      radial-gradient(ellipse 75% 90% at 50% 52%, color-mix(in srgb, var(--clr-surface) 72%, transparent), transparent 76%);
+  }
+
+  :root[data-contrast="high"] .hero-art {
+    --hero-ink-op: 0.22;
+  }
+
+  .hero-landscape {
+    position: absolute;
+    inset: 0;
+    background-color: var(--hero-ink);
+    opacity: var(--hero-ink-op);
+    -webkit-mask-image: var(--hero-mask);
+    mask-image: var(--hero-mask);
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-position: center top;
+    mask-position: center top;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  @media (min-width: 769px) and (min-resolution: 1.5dppx), (min-width: 1400px) {
+    .hero-landscape {
+      -webkit-mask-image: var(--hero-mask-2x, var(--hero-mask));
+      mask-image: var(--hero-mask-2x, var(--hero-mask));
+    }
+  }
+
+  .hero-vector {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-dark-stars {
+    opacity: 0;
+  }
+
+  :root[data-polarity="dark"] .hero-dark-stars {
+    opacity: 0.42;
+  }
+
+  @media (forced-colors: active) {
+    .hero-landscape {
+      display: none;
+    }
+  }
+</style>

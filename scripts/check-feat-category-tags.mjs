@@ -3,11 +3,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
-import { STAGED_SYSTEMS } from "../src/lib/inferFromPath.ts";
+import { STAGED_SYSTEMS } from "../sites/spheres/src/spheres/lib/inferFromPath.ts";
 import { FEAT_CATEGORY_SOURCE_MANIFEST } from "./lib/feat-category-sources.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const contentDir = path.resolve(__dirname, "../src/content");
+const contentDir = path.resolve(__dirname, "../sites/spheres/src/content");
 
 const DESCRIPTION_SOURCES = Object.fromEntries(
   FEAT_CATEGORY_SOURCE_MANIFEST.map((spec) => {

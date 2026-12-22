@@ -1,0 +1,102 @@
+---
+import { url } from "@spheres-wiki/core/lib/url";
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import ScrapeProof from '@spheres-wiki/core/components/ScrapeProof.astro';
+import ContactCard from '@spheres-wiki/core/components/ContactCard.astro';
+import Breadcrumb from '@spheres-wiki/core/components/Breadcrumb.astro';
+---
+<WikiPage
+  title="Contact — Spheres Wiki"
+  description="Contact Spheres Wiki maintainers via email, Discord, or GitHub Issues for legal, privacy, bug, or errata reports."
+  pagefindIgnore={true}
+>
+
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Contact" },
+  ]} />
+
+  <h1 class="page-title" id="overview">Contact</h1>
+  <hr class="page-title-rule" />
+
+  <div class="contact-blocks">
+
+    <ContactCard id="email" heading="Admin Email" icon="info">
+      <p slot="description">
+        Direct contact for legal notices, OGL/Product Identity inquiries, privacy requests, or site administration.
+      </p>
+      <ScrapeProof
+        slot="action"
+        type="email"
+        value="admin@spheres.wiki"
+        label="Email site admin →"
+        fallbackHref="#email"
+        class="btn contact-action-btn"
+        showCopy={true}
+      />
+    </ContactCard>
+
+    <ContactCard id="dds-discord" heading="Drop Dead Studios Discord" icon="discord">
+      <p slot="description">
+        Official DDS server. Best place for rules questions, announcements, and community discussion. For technical wiki issues reach out to <strong>@Chef</strong>, or <strong>@Rednal</strong> for content issues.
+      </p>
+      <ScrapeProof
+        slot="action"
+        type="discord"
+        value="EfDKxcH"
+        label="Join DDS Discord →"
+        fallbackHref="#dds-discord"
+        class="btn contact-action-btn"
+      />
+    </ContactCard>
+
+    <ContactCard id="drs-discord" heading="Diamond Recreational Studios Discord" icon="discord">
+      <p slot="description">
+        The newer server run by the official successors to Drop Dead Studios. Still worth joining both — the communities are active on each.
+      </p>
+      <ScrapeProof
+        slot="action"
+        type="discord"
+        value="Q89NBmmK6a"
+        label="Join DRS Discord →"
+        fallbackHref="#drs-discord"
+        class="btn contact-action-btn"
+      />
+    </ContactCard>
+
+    <ContactCard id="wiki-issues" heading="Wiki Bug Reports & Content Errata" icon="info">
+      <p slot="description">
+        Found a broken link, layout bug, or transcription error? Open an issue on GitHub, or ask rules questions in the public Discord channels above.
+      </p>
+      <a slot="action" href="https://github.com/TaylorTurnerIT/spheres-wiki/issues" class="btn" target="_blank" rel="noopener noreferrer">
+        Report an Issue on GitHub →
+      </a>
+    </ContactCard>
+
+  </div>
+
+</WikiPage>
+
+<style is:global>
+  .contact-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 560px;
+    margin-top: 8px;
+  }
+
+  /* Accent contact action links — compose over the shared .btn utility */
+  .contact-action-btn {
+    color: var(--clr-active);
+    border-color: color-mix(in srgb, var(--clr-active) 40%, transparent);
+    text-decoration: none;
+  }
+
+  .contact-action-btn:hover {
+    background: color-mix(in srgb, var(--clr-brand) 6%, transparent);
+    border-color: var(--clr-brand);
+    color: var(--clr-brand);
+    text-decoration: none;
+  }
+</style>

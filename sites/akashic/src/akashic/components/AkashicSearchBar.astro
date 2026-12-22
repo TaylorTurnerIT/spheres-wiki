@@ -1,0 +1,64 @@
+---
+interface Props {
+  wrapId?: string;
+  comboboxId: string;
+  buttonId: string;
+  inputId: string;
+  resultsId: string;
+  buttonLabel: string;
+  placeholder?: string;
+  searchConfigJson?: string;
+}
+
+const {
+  wrapId,
+  comboboxId,
+  buttonId,
+  inputId,
+  resultsId,
+  buttonLabel,
+  placeholder = "Search veils, chakras, classes, feats…",
+  searchConfigJson,
+} = Astro.props;
+---
+
+<div
+  class="ak-hero-search-wrap"
+  id={wrapId}
+  data-search-config={searchConfigJson}
+>
+  <div class="ak-hero-search-bar" id={comboboxId}>
+    <button
+      class="ak-hero-search-btn"
+      id={buttonId}
+      aria-label={buttonLabel}
+      type="button"
+    >
+      <svg class="ak-ui-icon ak-ui-icon--hero" aria-hidden="true" width="18" height="18" viewBox="0 0 512 512" focusable="false">
+        <use href="#ui-search" />
+      </svg>
+    </button>
+    <input
+      type="search"
+      id={inputId}
+      class="ak-hero-search-input"
+      role="combobox"
+      placeholder={placeholder}
+      aria-label="Search Akashic Mysteries Wiki"
+      aria-autocomplete="list"
+      aria-controls={resultsId}
+      aria-expanded="false"
+      aria-haspopup="listbox"
+      autocomplete="off"
+      enterkeyhint="search"
+    />
+  </div>
+  <div
+    id={resultsId}
+    class="search-results-dropdown ak-hero-results"
+    role="listbox"
+    aria-label="Search results"
+    aria-live="polite"
+    hidden
+  ></div>
+</div>

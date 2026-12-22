@@ -4,8 +4,12 @@ import {
   getSystemAutoTags,
   hasEntryPrerequisites,
   sortTagsByPriority,
-} from "../../src/lib/tags";
-import type { AnyEntry, BookMeta, TagEntry } from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/lib/tags";
+import type {
+  AnyEntry,
+  BookMeta,
+  TagEntry,
+} from "../../sites/spheres/src/spheres/types";
 
 function makeBookMeta(overrides: Partial<BookMeta> = {}): BookMeta {
   return {
@@ -684,6 +688,50 @@ describe("buildOrderedTagIds — edge cases", () => {
     expect(buildOrderedTagIds(generalDrawback, bookMetaMap, tagMap)).toEqual(
       [],
     );
+
+    expect(
+      buildOrderedTagIds(sphereDrawback, bookMetaMap, tagMap, {
+        includeSphere: true,
+      }),
+    ).toEqual(["sphere-specific-drawback", "alteration-sphere"]);
+    expect(
+      buildOrderedTagIds(
+        {
+          ...dualDrawback,
+          spheres: ["alteration-sop", "death-sop"],
+          canonicalSpheres: ["alteration", "death"],
+        },
+        bookMetaMap,
+        tagMap,
+        { includeSphere: true },
+      ),
+    ).toEqual([
+      "sphere-specific-drawback",
+      "dual-sphere",
+      "alteration-sphere",
+      "death-sphere",
+    ]);
+    expect(
+      buildOrderedTagIds(generalDrawback, bookMetaMap, tagMap, {
+        includeSphere: true,
+      }),
+    ).toEqual([]);
+    expect(
+      buildOrderedTagIds(
+        { ...sphereDrawback, sphere: "universal" },
+        bookMetaMap,
+        tagMap,
+        { includeSphere: true },
+      ),
+    ).toEqual(["sphere-specific-drawback"]);
+    expect(
+      buildOrderedTagIds(
+        { ...dualDrawback, spheres: ["universal"] },
+        bookMetaMap,
+        tagMap,
+        { includeSphere: true },
+      ),
+    ).toEqual(["sphere-specific-drawback", "dual-sphere"]);
   });
 
   it("maps suffixed Original sphere references to canonical un-suffixed sphere tags", () => {

@@ -1,8 +1,0 @@
----
-id: painted-savage
-name: Painted Savage
-className: barbarian
-tags: []
----
-
-Nearly wiped out by the empire, these tribal warriors who have forsaken armor are becoming a dying breed, forced to abandon their customs with the expansion of civilization.

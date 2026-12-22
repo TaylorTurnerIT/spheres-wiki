@@ -4,14 +4,14 @@ import {
   archetypeSystemOptions,
   buildArchetypeBrowseRows,
   buildArchetypeSearchText,
-} from "../../src/lib/archetypeBrowse";
-import { contentEntryKey } from "../../src/lib/entryIdentity";
+} from "../../sites/spheres/src/spheres/lib/archetypeBrowse";
+import { contentEntryKey } from "../../sites/spheres/src/spheres/lib/entryIdentity";
 import type {
   ArchetypeEntry,
   BookMeta,
   ClassEntry,
   SphereEntry,
-} from "../../src/lib/types";
+} from "../../sites/spheres/src/spheres/types";
 
 const books = new Map<string, BookMeta>([
   [

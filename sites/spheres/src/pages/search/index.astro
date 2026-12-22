@@ -1,0 +1,487 @@
+---
+import "@spheres-wiki/core/styles/tomSelect.css";
+import WikiPage from '@/spheres/layouts/SpheresWikiPage.astro';
+import EntryCard from '@spheres-wiki/core/components/EntryCard.astro';
+import TagBadge from '@spheres-wiki/core/components/TagBadge.astro';
+import Breadcrumb from '@spheres-wiki/core/components/Breadcrumb.astro';
+import RecentJumpStrip from '@spheres-wiki/core/components/RecentJumpStrip.astro';
+import { url } from '@spheres-wiki/core/lib/url';
+import {
+  buildSearchCardTagIds,
+  type SearchCardSystemMeta,
+} from '@spheres-wiki/core/lib/searchCardRenderer';
+import { SEARCH_SUMMARY_SHARD_SIZE } from '@spheres-wiki/core/lib/searchManifestDecoder';
+import {
+  browseControlsClass,
+  browseCountSummaryClass,
+  browseFilterLabelClass,
+  browseHeadingClass,
+  browseSearchbarClass,
+  browseSearchIconClass,
+  browseSearchInputClass,
+  browseSearchInputWrapClass,
+} from '@spheres-wiki/core/styles/browse.css';
+import { resolveEntryStore } from '@/spheres/entryStore';
+import type { SphereEntry } from '@/spheres/types';
+import { SYSTEMS } from '@/config/site';
+import { SPHERES_SEARCH_CLIENT_CONFIG } from '@/spheres/searchConfig';
+import { buildSearchManifest } from '@/spheres/lib/searchManifest';
+
+const SEARCH_TYPE_ORDER = SPHERES_SEARCH_CLIENT_CONFIG.kindOrder;
+
+const store = await resolveEntryStore();
+const sphereMap = store.of<SphereEntry>('sphere');
+const tagMap = store.tags;
+const bookMetaMap = store.books;
+
+const manifest = await buildSearchManifest();
+const summaryShardCount = Math.ceil(manifest.length / SEARCH_SUMMARY_SHARD_SIZE);
+
+const staticSpheres = [...new Set([...sphereMap.values()].map(s => s.name))].sort();
+const sphereNamesLower = new Set(staticSpheres.map(s => s.toLowerCase()));
+const systemKeys = new Set(Object.keys(SYSTEMS));
+const typeKeys   = new Set(SEARCH_TYPE_ORDER);
+const staticTags = [...tagMap.entries()]
+  .filter(([id]) => !sphereNamesLower.has(id) && !systemKeys.has(id) && !typeKeys.has(id))
+  .sort((a, b) => (a[1].priority ?? 999) - (b[1].priority ?? 999) || a[0].localeCompare(b[0]))
+  .map(([id, tag]) => ({ value: id, text: tag.label || id }));
+
+// ── Server-rendered first page ───────────────────────────
+// Ship a handful of real collapsed <EntryCard> components so the page starts
+// taller than the viewport without pushing FCP past budget. Client rendering
+// uses the identical collapsible EntryCard markup, so hydration is layout-neutral.
+const PAGE_SIZE_SSR = 6;
+
+const SYSTEM_META_BY_LABEL: Record<string, SearchCardSystemMeta> = Object.fromEntries(
+  Object.values(SPHERES_SEARCH_CLIENT_CONFIG.systems).map((sys) => [
+    sys.label,
+    { key: sys.id, label: sys.cardLabel, cssKey: sys.cssKey },
+  ]),
+);
+
+const initialEntries = manifest.slice(0, PAGE_SIZE_SSR).map((entry, idx) => {
+  const sysMeta = SYSTEM_META_BY_LABEL[entry.system];
+  return {
+    id: `sp-ssr-${idx}`,
+    entry,
+    cardClass: sysMeta?.cssKey ? `sp-result ${sysMeta.cssKey}` : 'sp-result',
+    tagIds: buildSearchCardTagIds(
+      {
+        system: entry.system,
+        type: entry.type,
+        sphere: entry.sphere,
+        tags: entry.tags,
+      },
+      {
+        systemMetaByLabel: SYSTEM_META_BY_LABEL,
+        hasTag: (id) => tagMap.has(id),
+      },
+    ),
+  };
+});
+---
+<WikiPage
+  title="Search — Spheres Wiki"
+  description="Search spheres, talents, feats, classes, archetypes, magic items, and rules articles across Spheres of Power, Might, Guile, and Champions."
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[{ label: "Home", href: url("/") }, { label: "Search" }]} />
+
+  <div class="search-page">
+    <div class={`browse-controls ${browseControlsClass}`}>
+      <h1 class={`browse-heading ${browseHeadingClass}`} id="sp-heading">Search</h1>
+      <p class="sp-intro">
+        Search spheres, talents, feats, magic items, classes, archetypes, and rules across the wiki.
+      </p>
+
+      <div class={`browse-searchbar ${browseSearchbarClass}`}>
+        <div class={`search-page-bar ${browseSearchInputWrapClass}`}>
+          <svg aria-hidden="true" class={`search-page-icon ${browseSearchIconClass}`} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l3.5 3.5"/></svg>
+          <input
+            id="sp-input"
+            type="search"
+            enterkeyhint="search"
+            class={`search-page-input ${browseSearchInputClass}`}
+            placeholder="Search spheres, classes, talents, feats, magic items…"
+            autocomplete="off"
+            aria-label="Search"
+          />
+          <button
+            type="button"
+            id="sp-clear"
+            class="sp-clear-btn"
+            aria-label="Clear search query"
+            hidden
+          >×</button>
+        </div>
+      </div>
+
+      <div class="search-page-filters" id="sp-filters">
+        <div class="sp-filter-group" id="sp-system-group">
+          <label for="sp-system-select" class={`sp-filter-label ${browseFilterLabelClass}`}>System</label>
+          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-system-select-placeholder" data-ts-key="system">
+            <div class="ts-control">
+              <input type="text" autocomplete="off" placeholder="Any system…" aria-label="Filter by system" readonly />
+            </div>
+          </div>
+          <select id="sp-system-select" class="ts-hidden-select" autocomplete="off"></select>
+        </div>
+        <div class="sp-filter-group" id="sp-type-group">
+          <label for="sp-type-select" class={`sp-filter-label ${browseFilterLabelClass}`}>Type</label>
+          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-type-select-placeholder" data-ts-key="type">
+            <div class="ts-control">
+              <input type="text" autocomplete="off" placeholder="Any type…" aria-label="Filter by type" readonly />
+            </div>
+          </div>
+          <select id="sp-type-select" class="ts-hidden-select" autocomplete="off"></select>
+        </div>
+        <div class="sp-filter-group" id="sp-sphere-group">
+          <label for="sp-sphere-select" class={`sp-filter-label ${browseFilterLabelClass}`}>Sphere</label>
+          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-sphere-select-placeholder" data-ts-key="sphere">
+            <div class="ts-control">
+              <input type="text" autocomplete="off" placeholder="Any sphere…" aria-label="Filter by sphere" readonly />
+            </div>
+          </div>
+          <select id="sp-sphere-select" class="ts-hidden-select" autocomplete="off"></select>
+        </div>
+        <div class="sp-filter-group" id="sp-tag-group">
+          <label for="sp-tag-select" class={`sp-filter-label ${browseFilterLabelClass}`}>Tag</label>
+          <div class="ts-wrapper single plugin-clear_button ts-placeholder-wrapper" id="sp-tag-select-placeholder" data-ts-key="tag">
+            <div class="ts-control">
+              <input type="text" autocomplete="off" placeholder="Any tag…" aria-label="Filter by tag" readonly />
+            </div>
+          </div>
+          <select id="sp-tag-select" class="ts-hidden-select" autocomplete="off"></select>
+        </div>
+      </div>
+    </div>
+
+    <RecentJumpStrip id="search-recent-jump" variant="search" />
+
+    <div
+      id="sp-data"
+      data-config={JSON.stringify(SPHERES_SEARCH_CLIENT_CONFIG)}
+      data-spheres={JSON.stringify(staticSpheres)}
+      data-tags={JSON.stringify(staticTags)}
+      data-summary-shards={String(summaryShardCount)}
+      data-summary-base={url("/search/summaries/")}
+      data-preferences-href={url("/preferences/")}
+      hidden
+    ></div>
+
+    <div class="sp-status-row">
+      <p id="sp-status" class={`sp-status ${browseCountSummaryClass}`} role="status" aria-live="polite">{manifest.length} results</p>
+      <div class="sp-sort-group" id="sp-sort-group">
+        <label for="sp-sort-select" class={`sp-filter-label ${browseFilterLabelClass}`}>Sort</label>
+        <div class="sp-sort-wrap">
+          <select id="sp-sort-select" class="sp-sort" autocomplete="off">
+            <option value="default">Grouped by type</option>
+            <option value="asc">Name A–Z</option>
+            <option value="desc">Name Z–A</option>
+          </select>
+          <svg class="sp-sort-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"></path></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="sp-active-bar" class="sp-active-bar" hidden>
+      <span id="sp-active-text" class="sp-active-text">Filters are narrowing these results.</span>
+      <button type="button" id="sp-active-reset" class="btn">Reset filters</button>
+    </div>
+
+    <div id="sp-results" class="sp-results talent-list" aria-label="Search results">
+      {initialEntries.map(({ id, entry, cardClass, tagIds }) => (
+        <EntryCard
+          id={id}
+          name={entry.title}
+          sourceBookTitle={entry.book}
+          tagIds={tagIds}
+          href={entry.url}
+          headingTag="h2"
+          collapsible={true}
+          defaultOpen={false}
+          summary={entry.summary}
+          system={entry.system}
+          provenance={entry.provenance}
+          cardClass={cardClass}
+          tagMap={tagMap}
+          bookMetaMap={bookMetaMap}
+        />
+      ))}
+    </div>
+    <div class="sp-load-more-wrap">
+      <button id="sp-load-more" type="button" class="btn sp-load-more-btn" hidden>
+        Load more results
+      </button>
+    </div>
+
+    <div id="sp-tag-templates" hidden>
+      {[...tagMap.values()].map(tag => (
+        <div data-tag-template={tag.id}>
+          <TagBadge tagId={tag.id} tagMap={tagMap} bookMetaMap={bookMetaMap} prefetch={false} stripLinks={true} />
+        </div>
+      ))}
+    </div>
+  </div>
+
+</WikiPage>
+
+<style is:global>
+  @layer components {
+  .sp-result {
+    --clr-active: var(--clr-ns, var(--clr-brand));
+  }
+  .search-page {
+    width: 100%;
+  }
+  .sp-intro {
+    text-align: center;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    max-width: 720px;
+    margin: 0 auto var(--sp-3);
+  }
+  .search-page-bar {
+    border: 1px solid var(--clr-control-border);
+  }
+  .search-page-input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .sp-clear-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--clr-muted);
+    font-size: var(--fs-lg-base);
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.1s ease;
+  }
+  .sp-clear-btn[hidden] {
+    display: none;
+  }
+  .sp-clear-btn:hover {
+    color: var(--clr-text);
+    background: color-mix(in srgb, var(--clr-border) 45%, transparent);
+    border-color: var(--clr-border);
+  }
+  .sp-clear-btn:active {
+    transform: scale(0.92);
+    background: color-mix(in srgb, var(--clr-border) 65%, transparent);
+  }
+  .sp-clear-btn:focus-visible {
+    outline: 2px solid var(--clr-brand);
+    outline-offset: 2px;
+  }
+
+  /* Filter row — aligned with BrowseControls.astro */
+  .search-page-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 18px;
+  }
+  .sp-filter-group,
+  .sp-sort-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sp-filter-group .ts-wrapper,
+  .sp-filter-group select.ts-hidden-select {
+    width: 150px;
+    position: relative;
+  }
+  #sp-system-group .ts-wrapper,
+  #sp-system-group select.ts-hidden-select {
+    width: 172px;
+  }
+  #sp-sphere-group .ts-wrapper,
+  #sp-sphere-group select.ts-hidden-select,
+  #sp-tag-group .ts-wrapper,
+  #sp-tag-group select.ts-hidden-select {
+    width: 158px;
+  }
+
+  /* Sort select — mirrors BrowseControls .browse-sort */
+  .sp-sort-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .sp-sort {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    color: var(--clr-text);
+    background-color: var(--clr-bg);
+    border: 1px solid var(--clr-control-border);
+    border-radius: var(--radius);
+    padding: 4px 26px 4px 8px;
+    cursor: pointer;
+    min-width: 132px;
+    width: auto;
+    height: 28px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .sp-sort:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+  .sp-sort-caret {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--clr-muted);
+    pointer-events: none;
+  }
+  .sp-sort:focus,
+  .sp-sort:focus-visible {
+    border-color: var(--clr-brand);
+    box-shadow: 0 0 0 1px var(--clr-brand);
+    outline: none;
+  }
+
+  /* Status & active filter bar — aligned with BrowseTable.astro */
+  .sp-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: 0 0 var(--sp-2);
+  }
+  .sp-status.loading::after {
+    content: '…';
+  }
+  .sp-active-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-3);
+    margin-bottom: var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    background: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-left: 3px solid var(--clr-active);
+    border-radius: var(--radius);
+  }
+  .sp-active-bar[hidden] {
+    display: none;
+  }
+  .sp-active-text {
+    min-width: 0;
+  }
+
+  /* Lazy-expanded body status inside canonical EntryCard */
+  .sp-card-loading,
+  .sp-card-error {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    font-style: italic;
+  }
+
+  /* Empty state — aligned with BrowseTable .browse-empty */
+  .sp-empty {
+    font-size: var(--fs-sm);
+    color: var(--clr-muted);
+    font-style: italic;
+    padding: var(--sp-8) 0;
+    text-align: center;
+  }
+  .sp-empty p {
+    margin: 0 0 var(--sp-3);
+  }
+  .sp-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-2);
+    font-style: normal;
+  }
+  .sp-empty-reset {
+    font-style: normal;
+  }
+
+  /* Load more */
+  .sp-load-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--sp-4);
+  }
+  .sp-load-more-btn[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-clear-btn,
+    .sp-sort {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .search-page-input {
+      font-size: max(1rem, var(--fs-md));
+    }
+    .sp-clear-btn {
+      width: 44px;
+      height: 44px;
+      margin: -10px -8px -10px 0;
+    }
+    .search-page-filters {
+      justify-content: flex-start;
+    }
+    .sp-filter-group,
+    .sp-sort-group {
+      width: 100%;
+    }
+    .sp-filter-label {
+      min-width: 54px;
+    }
+    .sp-filter-group .ts-wrapper,
+    .sp-filter-group select.ts-hidden-select,
+    #sp-system-group .ts-wrapper,
+    #sp-system-group select.ts-hidden-select,
+    #sp-sphere-group .ts-wrapper,
+    #sp-sphere-group select.ts-hidden-select,
+    #sp-tag-group .ts-wrapper,
+    #sp-tag-group select.ts-hidden-select,
+    .sp-sort-wrap {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+    }
+    .sp-sort {
+      width: 100%;
+      min-height: 44px;
+      height: auto;
+    }
+  }
+  }
+</style>
+
+<script>
+  import "@spheres-wiki/core/lib/searchClient";
+</script>
