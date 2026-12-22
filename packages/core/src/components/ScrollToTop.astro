@@ -81,9 +81,6 @@
     const controller = new AbortController();
     const { signal } = controller;
 
-    // Read scroll position before mutating attributes to avoid forced style/layout.
-    const initialVisible = window.scrollY > 300;
-
     // Detect system from content area to apply appropriate accent color
     const contentArea = document.querySelector('.content-area');
     const system = contentArea?.getAttribute('data-system') ?? null;
@@ -125,9 +122,24 @@
       });
     }, { signal });
 
-    // Initial check in case we're already scrolled down (e.g., after a refresh)
-    applyVisibility(initialVisible);
-    cleanupScrollPage = () => controller.abort();
+    // Defer the initial scrollY read out of synchronous astro:page-load so it
+    // batches with the next paint instead of forcing layout after DOM filters.
+    let rafId = 0;
+    if (typeof requestAnimationFrame === 'function') {
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        if (!signal.aborted) toggleVisibility();
+      });
+    } else {
+      toggleVisibility();
+    }
+    cleanupScrollPage = () => {
+      if (rafId && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      controller.abort();
+    };
   }
 
   document.addEventListener('astro:before-swap', () => {

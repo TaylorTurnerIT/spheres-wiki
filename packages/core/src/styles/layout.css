@@ -506,9 +506,12 @@
     gap: 2px;
   }
   .sidebar-links a {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
     font-size: var(--fs-sm);
     line-height: 1.4;
-    padding: 1px 0;
+    padding: 2px 0;
   }
   .sidebar-links a.nav {
     color: var(--clr-brand);

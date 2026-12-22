@@ -8,6 +8,19 @@
     overflow: visible;
     filter: drop-shadow(var(--shadow-drop-icon));
   }
+  .sphere-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+  }
+  .sphere-icon img {
+    display: block;
+    background: transparent;
+    object-fit: contain;
+    width: var(--sphere-image-size);
+    height: var(--sphere-image-size);
+  }
 
   /* ── Utility: section heading with rule ─────────────────── */
   .section-heading {

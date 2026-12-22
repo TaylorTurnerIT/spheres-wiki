@@ -105,6 +105,9 @@
     min-width: 0;
   }
   .home-topic-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-family: var(--font-body);
     font-weight: 600;
     font-size: var(--fs-base);
@@ -122,6 +125,9 @@
     margin-top: 2px;
   }
   .home-topic-system {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-family: var(--font-display);
     font-size: var(--fs-3xs);
     font-weight: 700;

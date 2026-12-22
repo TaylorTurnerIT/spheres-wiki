@@ -242,10 +242,16 @@ export function applyDomPreferenceFilters(
       card.dataset.prefProvenance,
       prefs,
     );
-    card.dataset.prefHidden = String(!visible);
-    card.hidden = !visible || card.dataset.filterHidden === "true";
+    const nextHidden = !visible || card.dataset.filterHidden === "true";
+    if (!visible) {
+      if (card.dataset.prefHidden !== "true") card.dataset.prefHidden = "true";
+      if (!card.hidden) card.hidden = true;
+      hiddenCount += 1;
+    } else {
+      if (card.dataset.prefHidden === "true") card.dataset.prefHidden = "false";
+      if (card.hidden !== nextHidden) card.hidden = nextHidden;
+    }
     syncTocLinkVisibility(card, !visible, legacyLinks, mainLinks);
-    if (!visible) hiddenCount += 1;
   });
 
   syncCollapsibleSections();
