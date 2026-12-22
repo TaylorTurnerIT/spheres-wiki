@@ -1,0 +1,36 @@
+---
+import {
+  type AkashicVeilEntry,
+  buildVeilMetadata,
+  buildVeilTagIds,
+  getBookTitle,
+} from "@/akashic/lib/akashicCatalog";
+import EntryCard from "@spheres-wiki/core/components/EntryCard.astro";
+import type { CoreBookMeta, CoreTagEntry } from "@spheres-wiki/core/contracts/entryPlugin";
+import { url } from "@spheres-wiki/core/lib/url";
+
+interface Props {
+  id: string;
+  veil: AkashicVeilEntry;
+  Content: any;
+  tagMap: ReadonlyMap<string, CoreTagEntry>;
+  books: ReadonlyMap<string, CoreBookMeta>;
+  system: string;
+}
+
+const { id, veil, Content, tagMap, books, system } = Astro.props;
+---
+
+<EntryCard
+  id={id}
+  name={veil.name}
+  href={url(`/veils/${veil.id}/`)}
+  sourceBookTitle={getBookTitle(books, veil.sourceBook)}
+  tagIds={buildVeilTagIds(veil)}
+  tagMap={tagMap}
+  bookMetaMap={books}
+  metadata={buildVeilMetadata(veil)}
+  Content={Content}
+  system={system}
+  showAnchorLink={true}
+/>

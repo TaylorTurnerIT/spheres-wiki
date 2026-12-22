@@ -1,0 +1,62 @@
+---
+import { render } from "astro:content";
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { getBookTitle, loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import EntryCard from "@spheres-wiki/core/components/EntryCard.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const rawRules = catalog.store.rawEntries.get("article:astral:investitures-rules");
+const renderedRules = rawRules ? await render(rawRules) : null;
+const RulesContent = renderedRules?.Content;
+
+const renderedInvestitures = await Promise.all(
+  catalog.investitures.map(async (inv) => {
+    const raw = catalog.store.rawEntries.get(`investiture:astral:${inv.id}`);
+    const rendered = raw ? await render(raw) : null;
+    return { inv, Content: rendered?.Content ?? null };
+  }),
+);
+---
+
+<AkashicWikiPage
+  title="Akashic Kingdoms Investitures — Akashic Mysteries Wiki"
+  description="All 11 kingdom-building Investitures endowed by veilbinding leaders, rendered inline."
+  activeNamespace="astral"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Astral & Titles", href: url("/astral/") },
+    { label: "Investitures" },
+  ]} />
+
+  <h1 class="page-title">Akashic Kingdoms Investitures</h1>
+  <hr class="page-title-rule" />
+
+  {RulesContent && (
+    <article class="content-body">
+      <RulesContent />
+    </article>
+  )}
+
+  <SectionHeading label={`All Investitures (${catalog.investitures.length})`} />
+  <div class="ak-entry-stack">
+    {renderedInvestitures.map(({ inv, Content }) => (
+      <EntryCard
+        id={inv.id}
+        name={inv.name}
+        href={url(`/astral/investitures/${inv.id}/`)}
+        sourceBookTitle={getBookTitle(catalog.books, inv.sourceBook)}
+        tagIds={inv.tags}
+        tagMap={catalog.tagMap}
+        bookMetaMap={catalog.books}
+        metadata={inv.requires ? { Prerequisites: inv.requires } : undefined}
+        Content={Content}
+        system="astral"
+        showAnchorLink={true}
+      />
+    ))}
+  </div>
+</AkashicWikiPage>

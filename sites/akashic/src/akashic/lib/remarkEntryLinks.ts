@@ -29,9 +29,11 @@ function resolveLocalEntryUrl(
   if (type === "investiture") return `${prefix}astral/investitures/${id}/`;
   if (type === "feat") return `${prefix}feats/${id}/`;
   if (type === "maneuver") return `${prefix}feats/maneuvers/${id}/`;
+  if (type === "magic-item") return `${prefix}items/${id}/`;
   if (type === "article" && id === "veilweaving-rules") {
     return `${prefix}rules/`;
   }
+  if (type === "article") return `${prefix}rules/${id}/`;
   return null;
 }
 

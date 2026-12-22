@@ -1,0 +1,56 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+---
+
+<AkashicWikiPage
+  title="Zodiac Constellations — Akashic Mysteries Wiki"
+  description="Browse Zodiac constellations across weapon, armor, equipment, and champion forms."
+  activeNamespace="astral"
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Astral & Titles", href: url("/astral/") },
+    { label: "Constellations" },
+  ]} />
+
+  <h1 class="page-title">Zodiac Constellations</h1>
+  <hr class="page-title-rule" />
+  <p class="ak-page-intro">
+    Constellations manifest as weapon, armor, equipment, or champion forms for the{" "}
+    <a href={url("/classes/zodiac/")} data-astro-prefetch="hover">Zodiac</a> class.
+  </p>
+
+  {catalog.constellations.length > 0 ? (
+    <>
+      <SectionHeading label={`All Constellations (${catalog.constellations.length})`} />
+      <div class="ak-dir-grid">
+        {catalog.constellations.map((c) => (
+          <a
+            href={url(`/astral/constellations/${c.id}/`)}
+            class="ak-dir-card"
+            data-astro-prefetch="hover"
+          >
+            <span class="ak-dir-card-title">{c.name}</span>
+            {c.cosmology && <span class="ak-dir-card-meta">{c.cosmology}</span>}
+            {c.summary && <span class="ak-dir-card-desc">{c.summary}</span>}
+          </a>
+        ))}
+      </div>
+    </>
+  ) : (
+    <div class="ak-notice-panel">
+      <h2>Constellation Import Pending (PR 3)</h2>
+      <p>
+        The archived 45 files include the <a href={url("/classes/zodiac/")}>Zodiac</a> class and
+        its <a href={url("/veils/?kind=lunar")}>Lunar veils</a>. Individual constellation entries
+        populate in PR 3 from the verified Library of Metzofitz source archive.
+      </p>
+    </div>
+  )}
+</AkashicWikiPage>

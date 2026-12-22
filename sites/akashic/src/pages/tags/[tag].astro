@@ -1,0 +1,108 @@
+---
+import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import { loadAkashicCatalog } from "@/akashic/lib/akashicCatalog";
+import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
+import type { CoreTagEntry } from "@spheres-wiki/core/contracts/entryPlugin";
+import { url } from "@spheres-wiki/core/lib/url";
+
+export async function getStaticPaths() {
+  const catalog = await loadAkashicCatalog();
+  const tagIds = new Set<string>();
+  for (const v of catalog.veils) for (const t of v.tags) tagIds.add(t);
+  for (const f of catalog.feats) for (const t of f.tags) tagIds.add(t);
+  for (const m of catalog.maneuvers) for (const t of m.tags) tagIds.add(t);
+  for (const i of catalog.investitures) for (const t of i.tags) tagIds.add(t);
+  for (const it of catalog.magicItems) for (const t of it.tags) tagIds.add(t);
+  for (const a of catalog.archetypes) for (const t of a.tags) tagIds.add(t);
+
+  return [...tagIds].map((id) => ({
+    params: { tag: id },
+    props: {
+      tagId: id,
+      tag: catalog.tagMap.get(id) ?? null,
+    },
+  }));
+}
+
+interface Props {
+  tagId: string;
+  tag: CoreTagEntry | null;
+}
+
+const { tagId, tag } = Astro.props;
+const catalog = await loadAkashicCatalog();
+const label = tag?.label ?? tagId;
+
+interface TaggedLink {
+  name: string;
+  href: string;
+  kind: string;
+  summary?: string;
+}
+
+const items: TaggedLink[] = [
+  ...catalog.veils
+    .filter((v) => v.tags.includes(tagId))
+    .map((v) => ({ name: v.name, href: `/veils/${v.id}/`, kind: "Veil", summary: v.summary })),
+  ...catalog.archetypes
+    .filter((a) => a.tags.includes(tagId))
+    .map((a) => ({ name: a.name, href: `/archetypes/${a.id}/`, kind: "Archetype", summary: a.summary })),
+  ...catalog.feats
+    .filter((f) => f.tags.includes(tagId))
+    .map((f) => ({ name: f.name, href: `/feats/${f.id}/`, kind: "Feat", summary: f.summary })),
+  ...catalog.maneuvers
+    .filter((m) => m.tags.includes(tagId))
+    .map((m) => ({ name: m.name, href: `/feats/maneuvers/${m.id}/`, kind: "Maneuver", summary: m.summary })),
+  ...catalog.investitures
+    .filter((i) => i.tags.includes(tagId))
+    .map((i) => ({ name: i.name, href: `/astral/investitures/${i.id}/`, kind: "Investiture", summary: i.summary })),
+  ...catalog.magicItems
+    .filter((it) => it.tags.includes(tagId))
+    .map((it) => ({ name: it.name, href: `/items/${it.id}/`, kind: "Magic Item", summary: it.summary })),
+].sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<AkashicWikiPage
+  title={`${label} — Tags — Akashic Mysteries Wiki`}
+  description={tag?.description || `Entries tagged ${label} on Akashic Mysteries Wiki.`}
+  pagefindIgnore={true}
+>
+  <Breadcrumb crumbs={[
+    { label: "Home", href: url("/") },
+    { label: "Tags", href: url("/tags/") },
+    { label },
+  ]} />
+
+  <h1 class="page-title">{label}</h1>
+  <hr class="page-title-rule" />
+  {tag?.description && <p class="ak-page-intro">{tag.description}</p>}
+
+  <SectionHeading label={`Tagged Entries (${items.length})`} />
+  {items.length > 0 ? (
+    <div class="ak-data-table-wrap">
+      <table class="ak-data-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Type</th>
+            <th scope="col">Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item) => (
+            <tr>
+              <td>
+                <a href={url(item.href)} data-astro-prefetch="hover">{item.name}</a>
+              </td>
+              <td>{item.kind}</td>
+              <td>{item.summary ?? "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <p class="ak-empty-note">No entries currently carry this tag.</p>
+  )}
+</AkashicWikiPage>

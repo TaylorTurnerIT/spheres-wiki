@@ -1,7 +1,18 @@
 ---
 import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  capitalizeLabel,
+  getBookTitle,
+  loadAkashicCatalog,
+} from "@/akashic/lib/akashicCatalog";
 import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
+import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
 import { url } from "@spheres-wiki/core/lib/url";
+
+const catalog = await loadAkashicCatalog();
+const parentClasses = [
+  ...new Set(catalog.archetypes.map((a) => a.className)),
+].sort((a, b) => a.localeCompare(b));
 ---
 
 <AkashicWikiPage
@@ -18,17 +29,93 @@ import { url } from "@spheres-wiki/core/lib/url";
   <h1 class="page-title">Akashic Archetypes</h1>
   <hr class="page-title-rule" />
   <p class="ak-page-intro">
-    Flat, filterable directory of Pathfinder 1e class archetypes and class options (such as
-    <em>Rageshaper</em>, <em>Akashic Warrior</em>, <em>Prism Mage</em>, <em>Aegis Customizations</em>,
-    and <em>Akashic Rogue Talents</em>).
+    Directory of all <strong>{catalog.archetypes.length} Akashic class archetypes</strong> plus
+    related class options from <em>Akashic Mysteries</em>.
   </p>
 
-  <div class="ak-notice-panel">
-    <h2>Archetype Catalog Rollout</h2>
-    <p>
-      The 16 archived archetype and class-option files decompose into structured PF1e
-      archetype entries with <code>ArchetypeSwapper</code> support in PR 2, expanding to full
-      Library of Metzofitz coverage in PR 4.
+  <div data-ak-filter-root data-ak-noun="archetypes">
+    <div class="ak-filter-bar">
+      <div class="ak-filter-field">
+        <label for="arch-search">Search Archetypes</label>
+        <input
+          id="arch-search"
+          type="search"
+          placeholder="Archetype or parent class…"
+          data-ak-search
+        />
+      </div>
+      <div class="ak-filter-field">
+        <label for="arch-class-filter">Parent Class</label>
+        <select id="arch-class-filter" data-ak-filter="parent">
+          <option value="">All classes</option>
+          {parentClasses.map((cls) => (
+            <option value={cls}>{capitalizeLabel(cls)}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div class="ak-filter-summary">
+      <span data-ak-count>Showing all {catalog.archetypes.length} archetypes</span>
+      <button type="button" class="btn" data-ak-reset>Reset filters</button>
+    </div>
+
+    <div class="ak-data-table-wrap">
+      <table class="ak-data-table">
+        <thead>
+          <tr>
+            <th scope="col">Archetype</th>
+            <th scope="col">Parent Class</th>
+            <th scope="col">Summary</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {catalog.archetypes.map((arch) => {
+            const bookTitle = getBookTitle(catalog.books, arch.sourceBook) ?? arch.sourceBook;
+            const searchBlob = [arch.name, arch.className, arch.summary ?? "", bookTitle]
+              .join(" ")
+              .toLowerCase();
+            return (
+              <tr data-ak-row data-search={searchBlob} data-parent={arch.className}>
+                <td>
+                  <a href={url(`/archetypes/${arch.id}/`)} data-astro-prefetch="hover">
+                    {arch.name}
+                  </a>
+                </td>
+                <td>{capitalizeLabel(arch.className)}</td>
+                <td>{arch.summary ?? "—"}</td>
+                <td>{bookTitle}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="ak-empty-note" data-ak-empty hidden>
+      No archetypes match the active filters.
     </p>
   </div>
+
+  <SectionHeading label="Additional Class Options" />
+  <div class="ak-dir-grid">
+    <a href={url("/rules/aegis-customizations/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Aegis Customizations</span>
+      <span class="ak-dir-card-meta">20 Akashic Customizations</span>
+      <span class="ak-dir-card-desc">
+        Astral suit customizations that unlock veilweaving and essence receptacles.
+      </span>
+    </a>
+    <a href={url("/rules/akashic-rogue-talents/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Akashic Rogue Talents</span>
+      <span class="ak-dir-card-meta">13 Talents</span>
+      <span class="ak-dir-card-desc">
+        Standard and advanced rogue talents powered by essence.
+      </span>
+    </a>
+  </div>
 </AkashicWikiPage>
+
+<script>
+  import "@/akashic/lib/akashicFilterClient";
+</script>

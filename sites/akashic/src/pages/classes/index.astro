@@ -1,18 +1,23 @@
 ---
 import AkashicWikiPage from "@/akashic/layouts/AkashicWikiPage.astro";
+import {
+  getBookTitle,
+  getVeilsForClass,
+  loadAkashicCatalog,
+} from "@/akashic/lib/akashicCatalog";
 import Breadcrumb from "@spheres-wiki/core/components/Breadcrumb.astro";
 import SectionHeading from "@spheres-wiki/core/components/SectionHeading.astro";
 import { url } from "@spheres-wiki/core/lib/url";
 
-const coreClasses = [
-  { id: "vizier", name: "Vizier", role: "Arcane-style master of veil versatility (DSP)" },
-  { id: "daevic", name: "Daevic", role: "Full-BAB warrior bonded to an emotional daeva (DSP)" },
-  { id: "guru", name: "Guru", role: "Philosophy-driven mystic & nonlethal combatant (DSP)" },
-  { id: "rajah", name: "Rajah", role: "Title veils, vassalage & Radiant Dawn martial maneuvers (DSP)" },
-  { id: "zodiac", name: "Zodiac", role: "Manifests celestial constellations as weapons, armor & champions (LSP)" },
-  { id: "eclipse", name: "Eclipse", role: "Shadow & occultation veilweaver from Akashic Trinity (LSP)" },
-  { id: "nexus", name: "Nexus", role: "Planar convergence veilweaver from Akashic Trinity (LSP)" },
-  { id: "radiant", name: "Radiant", role: "Support & healing veilweaver from Akashic Trinity (LSP)" },
+const catalog = await loadAkashicCatalog();
+const baseClasses = catalog.classes.filter((cls) => !cls.isPrestige);
+const prestigeClasses = catalog.classes.filter((cls) => cls.isPrestige);
+const races = [
+  { id: "albedo", name: "Albedo", desc: "Pale, essence-touched descendants of ancient akashic experiments." },
+  { id: "buraq", name: "Buraq", desc: "Graceful equine-featured nomads linked to akashic legends." },
+  { id: "gamla", name: "Gamla", desc: "Enduring desert dwellers attuned to essence and survival." },
+  { id: "sobek", name: "Sobek", desc: "Powerful crocodilian folk with deep ancestral resonance." },
+  { id: "suqur", name: "Suqur", desc: "Avian warriors whose traditions weave feathers and akasha." },
 ];
 ---
 
@@ -29,43 +34,106 @@ const coreClasses = [
   <h1 class="page-title">Classes &amp; Paths</h1>
   <hr class="page-title-rule" />
   <p class="ak-page-intro">
-    Base veilweaving classes, prestige classes, races, and favored class bonuses. Each class
-    page pairs its full PF1e progression table with an inline <strong>Veil List</strong> tab
-    grouped by chakra slot.
+    Explore all <strong>{baseClasses.length} base veilweaving classes</strong>,{" "}
+    <strong>{prestigeClasses.length} prestige classes</strong>,{" "}
+    <strong>{catalog.archetypes.length} archetypes</strong>, races, and favored class bonuses.
+    Each class page includes its full PF1e progression table and an inline <strong>Veil List</strong> tab.
   </p>
 
-  <SectionHeading label="Core Veilweaving Classes (PR 2 Launch Set)" />
+  <SectionHeading label={`Base Veilweaving Classes (${baseClasses.length})`} />
   <div class="ak-dir-grid">
-    {coreClasses.map((cls) => (
-      <div id={cls.id} class="ak-dir-card">
-        <span class="ak-dir-card-title">{cls.name}</span>
-        <span class="ak-dir-card-desc">{cls.role}</span>
-      </div>
-    ))}
+    {baseClasses.map((cls) => {
+      const veilCount = getVeilsForClass(catalog.veils, cls.id).length;
+      const bookTitle = getBookTitle(catalog.books, cls.sourceBook) ?? cls.sourceBook;
+      return (
+        <a
+          id={cls.id}
+          href={url(`/classes/${cls.id}/`)}
+          class="ak-dir-card"
+          data-astro-prefetch="hover"
+        >
+          <span class="ak-dir-card-title">{cls.name}</span>
+          <span class="ak-dir-card-meta">
+            d{cls.hitDie ?? 8} · {cls.skillRanks ?? 2}+Int · {veilCount} veils · {bookTitle}
+          </span>
+          <span class="ak-dir-card-desc">{cls.summary}</span>
+        </a>
+      );
+    })}
   </div>
 
-  <SectionHeading label="Prestige Classes, Archetypes & Races" />
+  <SectionHeading label={`Prestige Classes (${prestigeClasses.length})`} />
+  <div id="prestige" class="ak-dir-grid">
+    {prestigeClasses.map((cls) => {
+      const bookTitle = getBookTitle(catalog.books, cls.sourceBook) ?? cls.sourceBook;
+      return (
+        <a
+          id={cls.id}
+          href={url(`/classes/${cls.id}/`)}
+          class="ak-dir-card"
+          data-astro-prefetch="hover"
+        >
+          <span class="ak-dir-card-title">{cls.name}</span>
+          <span class="ak-dir-card-meta">
+            d{cls.hitDie ?? 8} · {cls.maxLevel ?? 5} levels · {bookTitle}
+          </span>
+          <span class="ak-dir-card-desc">{cls.summary}</span>
+        </a>
+      );
+    })}
+  </div>
+
+  <SectionHeading label="Archetypes & Class Options" />
   <div class="ak-dir-grid">
     <a href={url("/archetypes/")} class="ak-dir-card" data-astro-prefetch="hover">
       <span class="ak-dir-card-title">Akashic Archetypes</span>
-      <span class="ak-dir-card-meta">PF1e &amp; 3PP Class Archetypes</span>
+      <span class="ak-dir-card-meta">{catalog.archetypes.length} Class Archetypes</span>
       <span class="ak-dir-card-desc">
         Browse archetypes that grant veilweaving or essence pools to Pathfinder classes.
       </span>
     </a>
-    <div id="prestige" class="ak-dir-card">
-      <span class="ak-dir-card-title">Prestige Classes</span>
-      <span class="ak-dir-card-meta">Amplifier, Black Templar &amp; More</span>
+    <a href={url("/rules/aegis-customizations/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Aegis Customizations</span>
+      <span class="ak-dir-card-meta">20 Akashic Customizations</span>
       <span class="ak-dir-card-desc">
-        Dedicated Akashic prestige classes populate in PR 2 and expand in PR 4.
+        Akashic astral suit customizations allowing an aegis to weave veils and essence.
       </span>
-    </div>
-    <div id="races" class="ak-dir-card">
-      <span class="ak-dir-card-title">Races &amp; Favored Class Bonuses</span>
-      <span class="ak-dir-card-meta">Gamla, Sobek, Suqur &amp; FCBs</span>
+    </a>
+    <a href={url("/rules/akashic-rogue-talents/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Akashic Rogue Talents</span>
+      <span class="ak-dir-card-meta">13 Talents</span>
       <span class="ak-dir-card-desc">
-        Akashic races, racial traits, and favored class bonuses across veilweaving classes.
+        Standard and advanced rogue talents granting essence receptacles and stealth veils.
       </span>
-    </div>
+    </a>
+    <a href={url("/rules/akashic-animal-companions/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Akashic Animal Companions</span>
+      <span class="ak-dir-card-meta">Companion Archetypes &amp; Stats</span>
+      <span class="ak-dir-card-desc">
+        Companion options and essence-investable traits for veilweaving characters.
+      </span>
+    </a>
+    <a href={url("/rules/akashic-favored-class-bonuses/")} class="ak-dir-card" data-astro-prefetch="hover">
+      <span class="ak-dir-card-title">Favored Class Bonuses</span>
+      <span class="ak-dir-card-meta">Multi-Race FCBs</span>
+      <span class="ak-dir-card-desc">
+        Favored class bonuses for core and Akashic races across veilweaving classes.
+      </span>
+    </a>
+  </div>
+
+  <SectionHeading label="Akashic Races" />
+  <div id="races" class="ak-dir-grid">
+    {races.map((race) => (
+      <a
+        href={url(`/rules/${race.id}/`)}
+        class="ak-dir-card"
+        data-astro-prefetch="hover"
+      >
+        <span class="ak-dir-card-title">{race.name}</span>
+        <span class="ak-dir-card-meta">Akashic Mysteries Race</span>
+        <span class="ak-dir-card-desc">{race.desc}</span>
+      </a>
+    ))}
   </div>
 </AkashicWikiPage>
