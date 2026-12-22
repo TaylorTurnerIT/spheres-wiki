@@ -8,9 +8,12 @@
 import {
   loadKnownTagIds,
   prepareParserInput,
+  readExistingEntryTags,
   resolveEditionField,
+  resolveExistingFeatIdentity,
   resolveTabBook,
   resolveUniqueExistingBook,
+  scanExistingFeatCategories,
 } from "../core/edition.mjs";
 import {
   ABILITY_BRACKET_TAGS,
@@ -736,22 +739,38 @@ function emitFeatEntry(node, sectionTitle, tabCtx) {
     ? ["dual-sphere"]
     : [];
   const tags = [...new Set([...parsed.tags, ...extraTags])].sort();
-  const category = resolveFeatCategory(sectionTitle, tags, tabCtx.sphereId);
-  recordFeatCategoryFlags(category, tags, tabCtx);
+  const fallbackCategory = resolveFeatCategory(
+    sectionTitle,
+    tags,
+    tabCtx.sphereId,
+  );
+  const { category, featId } = resolveExistingFeatIdentity({
+    existingFeatCategories: tabCtx.existingFeatCategories,
+    bookSlug: resolved.bookSlug,
+    systemDir: tabCtx.systemDir,
+    featId: parsed.id,
+    isMythic: tags.includes("mythic") || fallbackCategory === "mythic",
+    fallbackCategory,
+  });
+  const relPath = `${resolved.bookSlug}/${tabCtx.systemDir}/feats/${category}/${featId}.md`;
+  const mergedTags = [
+    ...new Set([...tags, ...readExistingEntryTags(tabCtx.contentDir, relPath)]),
+  ].sort();
+  recordFeatCategoryFlags(category, mergedTags, tabCtx);
 
   const dualSphere = detectDualSphere(
     body,
     tabCtx.sphereId,
-    tags.includes("dual-sphere"),
+    mergedTags.includes("dual-sphere"),
   );
   const editionField = resolveItemEdition(resolved.bookSlug, tabCtx);
   addPlannedItem(tabCtx, {
-    relPath: `${resolved.bookSlug}/${tabCtx.systemDir}/feats/${category}/${parsed.id}.md`,
+    relPath,
     frontmatter: buildItemFrontmatter({
-      id: parsed.id,
+      id: featId,
       name: parsed.name,
       editionField,
-      tags,
+      tags: mergedTags,
       extra: {
         sphere: tabCtx.sphereId,
         ...(dualSphere ? { dualSphere } : {}),
@@ -1291,6 +1310,7 @@ export function parseSpherePage(input = {}) {
     prepareParserInput(input);
   const { classification, contentDir } = input;
   const knownTags = loadKnownTagIds(contentDir);
+  const existingFeatCategories = scanExistingFeatCategories(contentDir);
   const { sphereId, sphereName, isContinuation, isMultiAdvanced } =
     deriveSphereIdentity(cleanSlug, header.title);
   const defaultBook =
@@ -1340,6 +1360,7 @@ export function parseSpherePage(input = {}) {
       linkResolver: activeResolver,
       contentDir,
       knownTags,
+      existingFeatCategories,
       itemsByPath,
       quarantined,
       overviewParts: [],
