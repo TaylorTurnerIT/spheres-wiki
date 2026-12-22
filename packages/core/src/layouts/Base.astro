@@ -562,7 +562,9 @@ const cspContent = buildContentSecurityPolicy(
       };
 
       const clearRestoring = () => {
-        document.documentElement.classList.remove("scroll-restoring");
+        if (document.documentElement.classList.contains("scroll-restoring")) {
+          document.documentElement.classList.remove("scroll-restoring");
+        }
       };
 
       window.addEventListener("scroll", saveScroll, { passive: true });
@@ -603,7 +605,9 @@ const cspContent = buildContentSecurityPolicy(
         }
       }
     } catch {} finally {
-      document.documentElement.classList.remove("scroll-restoring");
+      if (document.documentElement.classList.contains("scroll-restoring")) {
+        document.documentElement.classList.remove("scroll-restoring");
+      }
     }
   </script>
 </html>

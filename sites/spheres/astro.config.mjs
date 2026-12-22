@@ -207,7 +207,7 @@ export default defineConfig({
             groups: [
               {
                 name: "core-runtime",
-                test: /packages\/core\/src\/(?:lib\/pageLifecycle|contracts\/entryPolicy)\.ts$/,
+                test: /(?:packages\/core\/src\/(?:lib\/(?:pageLifecycle|preferencesUi|recentPages)|contracts\/(?:entryPolicy|searchRegistry))|sites\/spheres\/src\/spheres\/(?:clientEntryPolicy|searchConfig|lib\/(?:contentPreferences|preferenceConstants|preferencesDomClient)))\.ts$/,
               },
               {
                 name: "client-utils",

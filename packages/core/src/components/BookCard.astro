@@ -47,9 +47,10 @@ const relAttr =
     ? 'noopener noreferrer sponsored'
     : 'noopener noreferrer';
 
+const buyHost = book.buyUrl ? storeHost(book.buyUrl) : undefined;
 const CardTag = book.buyUrl && buyHref && !comingSoon ? 'a' : 'div';
 const cardProps = book.buyUrl && buyHref && !comingSoon
-  ? { href: buyHref, target: "_blank", rel: relAttr, class: "store-card is-link", "aria-label": `${book.title} — buy on ${storeHost(book.buyUrl)} (opens in new tab)` }
+  ? { href: buyHref, target: "_blank", rel: relAttr, class: "store-card is-link" }
   : { class: `store-card${comingSoon ? ' coming-soon-card' : ''}` };
 
 let coverImg: ImageMetadata | undefined;
@@ -68,10 +69,11 @@ if (coverKey) {
       ? (
         <Image
           src={coverImg}
-          alt={book.title}
+          alt=""
           widths={[184, 360]}
           sizes="(max-width: 768px) 162px, 182px"
           width={360}
+          quality={70}
           class="store-card-cover"
           loading={coverLoading}
           decoding={coverDecoding}
@@ -96,7 +98,7 @@ if (coverKey) {
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
             <use href="#ui-cart" />
           </svg>
-          Buy
+          Buy{buyHost && <span class="sr-only"> on {buyHost} (opens in new tab)</span>}
         </div>
       )}
     </div>

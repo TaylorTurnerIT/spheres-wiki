@@ -6,7 +6,9 @@ import {
   resolveSearchClientConfig,
   type SearchClientConfig,
 } from "../contracts/searchRegistry";
+import recentJumpStripCssUrl from "../styles/components/recent-jump-strip.css?url";
 import { escapeHtml } from "./html";
+import { ensureStylesheet } from "./loadStylesheet";
 import { readStoredShowRecentHistory } from "./preferencesUi";
 import {
   clearRecentInStorage,
@@ -68,6 +70,7 @@ function hasOpacityTransition(container: HTMLElement): boolean {
 function renderRecentJumpStripHtml(
   items: readonly RecentPageItem[],
   config: SearchClientConfig = getSearchClientConfig(),
+  isHero = false,
 ): string {
   if (items.length === 0) return "";
   const chips = items
@@ -90,6 +93,9 @@ function renderRecentJumpStripHtml(
     .join("");
 
   const clearBtn = `<button type="button" class="recent-jump-clear-btn" data-recent-jump-clear aria-label="Clear recent pages" data-tooltip="Clear recent pages"><svg class="recent-jump-clear-icon" width="14" height="14" viewBox="0 0 512 512" aria-hidden="true"><use href="#ui-broom"/></svg></button>`;
+  if (isHero) {
+    return `<div class="recent-jump-header"><span class="recent-jump-label">Recent</span>${clearBtn}</div><div class="recent-jump-list">${chips}</div>`;
+  }
   return `<div class="recent-jump-list">${chips}${clearBtn}</div>`;
 }
 
@@ -116,6 +122,13 @@ function trimOverflowingHeroChips(container: HTMLElement): void {
   if (
     !container.classList.contains("recent-jump-strip--hero") ||
     typeof getComputedStyle !== "function"
+  ) {
+    return;
+  }
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(max-width: 768px)").matches
   ) {
     return;
   }
@@ -217,9 +230,15 @@ export function syncRecentJumpStrip(
     return;
   }
 
+  const isHero = container.classList.contains("recent-jump-strip--hero");
   const wasHidden = container.hidden || container.dataset.fadingOut === "true";
+  ensureStylesheet(recentJumpStripCssUrl);
   cancelStripTransitions(container);
-  container.innerHTML = renderRecentJumpStripHtml(visible, resolvedConfig);
+  container.innerHTML = renderRecentJumpStripHtml(
+    visible,
+    resolvedConfig,
+    isHero,
+  );
   container.hidden = false;
   trimOverflowingHeroChips(container);
   revealStrip(container, wasHidden);
@@ -235,7 +254,7 @@ export function attachRecentJumpStrip(
   let activeLimit = getMaxVisibleRecentPages(
     typeof window !== "undefined" ? window.innerWidth : 1280,
   );
-  let lastParentWidth = container.parentElement?.clientWidth ?? 0;
+  let lastParentWidth = -1;
 
   render();
 
@@ -261,11 +280,13 @@ export function attachRecentJumpStrip(
       const nextParentWidth = container.parentElement?.clientWidth ?? 0;
       if (
         nextLimit !== activeLimit ||
-        (isHero && nextParentWidth !== lastParentWidth)
+        (isHero && lastParentWidth >= 0 && nextParentWidth !== lastParentWidth)
       ) {
         activeLimit = nextLimit;
         lastParentWidth = nextParentWidth;
         render();
+      } else if (lastParentWidth < 0) {
+        lastParentWidth = nextParentWidth;
       }
     },
     { signal, passive: true },

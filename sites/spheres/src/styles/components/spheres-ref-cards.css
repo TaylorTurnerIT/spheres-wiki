@@ -29,6 +29,7 @@
     font-family: var(--font-body);
     font-weight: 600;
     line-height: 1.15;
+    min-height: 24px;
     margin-bottom: 1px;
     padding: 2px 4px;
     min-width: 0;

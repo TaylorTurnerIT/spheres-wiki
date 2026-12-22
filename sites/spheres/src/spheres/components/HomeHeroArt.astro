@@ -392,11 +392,6 @@ const artStyle = maskSrc2x
 </div>
 
 <script>
-  import {
-    deriveHeroLogoVars,
-    HERO_LOGO_VAR_NAMES,
-  } from "@/spheres/lib/heroLogoPalette";
-
   const SYSTEM_TOKENS = [
     "--clr-power",
     "--clr-might",
@@ -405,15 +400,35 @@ const artStyle = maskSrc2x
   ] as const;
 
   let cleanupObserver: (() => void) | null = null;
+  let paletteModPromise: Promise<typeof import("@/spheres/lib/heroLogoPalette")> | null = null;
+  let appliedVarNames: string[] = [];
+  let syncSeq = 0;
+
+  function loadHeroLogoPalette() {
+    if (!paletteModPromise) {
+      paletteModPromise = import("@/spheres/lib/heroLogoPalette").catch((err) => {
+        paletteModPromise = null;
+        throw err;
+      });
+    }
+    return paletteModPromise;
+  }
+
+  function clearCustomHeroLogos(heroArt: HTMLElement): void {
+    if (appliedVarNames.length === 0) return;
+    for (const name of appliedVarNames) {
+      heroArt.style.removeProperty(name);
+    }
+    appliedVarNames = [];
+  }
 
   function syncCustomHeroLogos(): void {
     const heroArt = document.querySelector<HTMLElement>(".hero-art");
     if (!heroArt) return;
+    const seq = ++syncSeq;
     const root = document.documentElement;
     if (root.dataset.theme !== "custom") {
-      for (const name of HERO_LOGO_VAR_NAMES) {
-        heroArt.style.removeProperty(name);
-      }
+      clearCustomHeroLogos(heroArt);
       return;
     }
     const tokens: Record<string, string> = {};
@@ -421,15 +436,27 @@ const artStyle = maskSrc2x
       const val = root.style.getPropertyValue(key).trim();
       if (val) tokens[key] = val;
     }
-    const derived = deriveHeroLogoVars(tokens);
-    for (const [name, hex] of Object.entries(derived)) {
-      heroArt.style.setProperty(name, hex);
-    }
+    void loadHeroLogoPalette()
+      .then(({ deriveHeroLogoVars }) => {
+        if (seq !== syncSeq || !heroArt.isConnected) return;
+        if (document.documentElement.dataset.theme !== "custom") {
+          clearCustomHeroLogos(heroArt);
+          return;
+        }
+        const derived = deriveHeroLogoVars(tokens);
+        const names = Object.keys(derived);
+        for (const name of names) {
+          heroArt.style.setProperty(name, derived[name]);
+        }
+        appliedVarNames = names;
+      })
+      .catch(() => {});
   }
 
   function bindHeroLogoSync(): void {
     cleanupObserver?.();
     cleanupObserver = null;
+    appliedVarNames = [];
     if (!document.querySelector(".hero-art")) return;
     syncCustomHeroLogos();
     const observer = new MutationObserver(syncCustomHeroLogos);
@@ -437,7 +464,10 @@ const artStyle = maskSrc2x
       attributes: true,
       attributeFilter: ["data-theme", "style"],
     });
-    cleanupObserver = () => observer.disconnect();
+    cleanupObserver = () => {
+      syncSeq += 1;
+      observer.disconnect();
+    };
   }
 
   document.addEventListener("astro:before-swap", () => {
