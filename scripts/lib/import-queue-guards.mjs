@@ -3,7 +3,7 @@
  * for `scripts/promote-import-queue.mjs` (#267).
  */
 import path from "node:path";
-import { parse as parseYaml } from "yaml";
+import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import { findContentSecurityViolations } from "./content-security.mjs";
 
 const SAFE_SEGMENT_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
@@ -16,8 +16,10 @@ const ALLOWED_VERDICT_KEYS = new Set([
   "archiveSha",
   "verdict",
   "notes",
+  "summaries",
 ]);
 const MAX_REVIEW_NOTES_LEN = 2000;
+const MAX_ENTRY_SUMMARY_LEN = 220;
 
 function isPlainObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -63,6 +65,73 @@ export function assertSafePromotedEntryPath(rawRel) {
   return { contentRel, gitPath: normalized };
 }
 
+/**
+ * Return `true` when a content Markdown path requires a curated frontmatter
+ * `summary:` before promotion. Tag definitions and sphere overview files
+ * (`spheres/<id>.md` or `spheres/<id>/<id>.md`) use `description:` instead.
+ */
+export function requiresEntrySummary(rawPath) {
+  const normalized = String(rawPath ?? "").replaceAll("\\", "/");
+  if (!normalized.endsWith(".md") || normalized.includes("/tags/")) {
+    return false;
+  }
+  if (/\/spheres\/([^/]+)\/\1\.md$/.test(normalized)) return false;
+  if (/\/spheres\/[^/]+\.md$/.test(normalized)) return false;
+  return true;
+}
+
+/** Validate a single LLM-authored 1-line frontmatter summary string. */
+export function assertValidEntrySummary(summary, label = "summary") {
+  if (typeof summary !== "string") {
+    throw new Error(`Summary for "${label}" must be a string.`);
+  }
+  if (/[\r\n]/.test(summary)) {
+    throw new Error(`Summary for "${label}" must be a single line.`);
+  }
+  const trimmed = summary.trim();
+  if (!trimmed) {
+    throw new Error(`Summary for "${label}" must be non-empty.`);
+  }
+  if (trimmed.length > MAX_ENTRY_SUMMARY_LEN) {
+    throw new Error(
+      `Summary for "${label}" exceeds ${MAX_ENTRY_SUMMARY_LEN} character limit.`,
+    );
+  }
+  const violations = findContentSecurityViolations(trimmed, label);
+  if (violations.length > 0) {
+    const names = violations.map((v) => v.name).join(", ");
+    throw new Error(
+      `Summary for "${label}" failed security validation: ${names}.`,
+    );
+  }
+  return trimmed;
+}
+
+/**
+ * Set or replace `frontmatter.summary` in a Markdown entry while preserving
+ * all other frontmatter keys and the exact body text.
+ */
+export function upsertMarkdownFrontmatterSummary(
+  rawMarkdown,
+  summary,
+  gitPath,
+) {
+  const cleanSummary = assertValidEntrySummary(summary, gitPath);
+  const normalized = String(rawMarkdown ?? "").replace(/\r\n?/g, "\n");
+  const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!match) {
+    throw new Error(`Entry "${gitPath}" is missing YAML frontmatter.`);
+  }
+  const parsed = parseYaml(match[1]);
+  if (!isPlainObject(parsed)) {
+    throw new Error(`Entry "${gitPath}" has invalid YAML frontmatter.`);
+  }
+  const nextFm = { ...parsed, summary: cleanSummary };
+  const yamlBlock = stringifyYaml(nextFm).trimEnd();
+  const body = match[2].replace(/^\n+/, "");
+  return `---\n${yamlBlock}\n---\n\n${body}`;
+}
+
 function parseMarkdownFrontmatter(content, gitPath) {
   const match = String(content ?? "").match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) {
@@ -101,12 +170,18 @@ function assertValidFrontmatterFields(fm, gitPath) {
       `Promoted entry "${gitPath}" is missing a non-empty name/label.`,
     );
   }
+  if (requiresEntrySummary(gitPath)) {
+    if (typeof fm.summary !== "string" || !fm.summary.trim()) {
+      throw new Error(
+        `Promoted entry "${gitPath}" is missing a required LLM-authored frontmatter summary.`,
+      );
+    }
+    assertValidEntrySummary(fm.summary, gitPath);
+  }
 }
 
-/** Validate frontmatter schema and content security before promoting a `.md` file. */
+/** Validate content security and frontmatter schema before promoting a `.md` file. */
 export function validatePromotedMarkdown(content, gitPath) {
-  const fm = parseMarkdownFrontmatter(content, gitPath);
-  assertValidFrontmatterFields(fm, gitPath);
   const violations = findContentSecurityViolations(content, gitPath);
   if (violations.length > 0) {
     const names = violations.map((v) => v.name).join(", ");
@@ -114,6 +189,8 @@ export function validatePromotedMarkdown(content, gitPath) {
       `Security validation failed for promoted file "${gitPath}": ${names}.`,
     );
   }
+  const fm = parseMarkdownFrontmatter(content, gitPath);
+  assertValidFrontmatterFields(fm, gitPath);
 }
 
 function isHttpsUrl(rawUrl) {
@@ -205,9 +282,24 @@ function parseOptionalArchiveSha(rawSha) {
   return rawSha;
 }
 
+function parseOptionalSummaries(rawSummaries) {
+  if (rawSummaries === undefined) return {};
+  if (!isPlainObject(rawSummaries)) {
+    throw new Error(
+      "Verification verdict summaries must be a JSON object mapping file paths to summary strings.",
+    );
+  }
+  const out = {};
+  for (const [rawKey, rawVal] of Object.entries(rawSummaries)) {
+    const { gitPath } = assertSafePromotedEntryPath(rawKey);
+    out[gitPath] = assertValidEntrySummary(rawVal, gitPath);
+  }
+  return out;
+}
+
 /**
  * Parse and strictly validate structured JSON output from an isolated,
- * read-only, toolless LLM verifier: `{ verdict, notes, slug?, archiveSha? }`.
+ * read-only, toolless LLM verifier: `{ verdict, notes, slug?, archiveSha?, summaries? }`.
  */
 export function parseVerificationVerdict(raw) {
   const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
@@ -231,5 +323,6 @@ export function parseVerificationVerdict(raw) {
     archiveSha: parseOptionalArchiveSha(parsed.archiveSha),
     verdict: parsed.verdict,
     notes,
+    summaries: parseOptionalSummaries(parsed.summaries),
   };
 }

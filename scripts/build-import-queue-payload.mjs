@@ -291,6 +291,10 @@ async function renderQueueEntryFile(relPath, item, ctx) {
     system: pathMeta.system ?? item.system ?? null,
     edition: strOrFallback(frontmatter.edition, item.edition ?? null),
     tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
+    summary:
+      typeof frontmatter.summary === "string" && frontmatter.summary.trim()
+        ? frontmatter.summary.trim()
+        : null,
     frontmatter,
     bodyHtml,
   };
@@ -384,8 +388,9 @@ async function buildSingleItemPayload(item, ctx) {
   assertSafeSlug(item.slug);
   const renderedEntries = await renderItemEntries(item, ctx);
   const bookTitle = resolveBookTitle(item.bookSlug, ctx);
-  const summary = renderedEntries[0]
-    ? htmlToSummary(renderedEntries[0].bodyHtml)
+  const firstEntry = renderedEntries[0];
+  const summary = firstEntry
+    ? (firstEntry.summary ?? htmlToSummary(firstEntry.bodyHtml))
     : "";
   const itemPayload = buildItemPayloadRecord(item, bookTitle, renderedEntries);
 

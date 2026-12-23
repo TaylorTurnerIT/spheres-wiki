@@ -545,4 +545,118 @@ describe("scripts/sync-wikidot-rolling", () => {
       env.cleanup();
     }
   });
+
+  it("preserves curated summary, skips semantically unchanged sibling files, and queues only changed files", () => {
+    const env = setupTempSyncEnv();
+    try {
+      const queueFile = path.join(env.root, "import-queue.json");
+      const unchangedPath = path.join(
+        env.contentDir,
+        "ultimate-spheres-of-power/power/spheres/sample/talents/steady-step.md",
+      );
+      const updatedPath = path.join(
+        env.contentDir,
+        "ultimate-spheres-of-power/power/spheres/sample/talents/quick-step.md",
+      );
+      fs.mkdirSync(path.dirname(unchangedPath), { recursive: true });
+      const originalUnchanged = [
+        "---",
+        'id: "steady-step"',
+        'name: "Steady Step"',
+        'tags: ["utility"]',
+        "tier: basic",
+        'summary: "Curated steady summary."',
+        "---",
+        "",
+        "Move 10 feet without provoking.",
+        "",
+      ].join("\n");
+      fs.writeFileSync(unchangedPath, originalUnchanged, "utf8");
+      fs.writeFileSync(
+        updatedPath,
+        [
+          "---",
+          'id: "quick-step"',
+          'name: "Quick Step"',
+          "tier: basic",
+          "tags: []",
+          'summary: "Curated quick summary."',
+          "---",
+          "",
+          "Move 5 feet as a swift action.",
+          "",
+        ].join("\n"),
+        "utf8",
+      );
+
+      fs.writeFileSync(
+        path.join(env.pagesDir, "sample-2.txt"),
+        [
+          "title:sample-2",
+          "+ Sample Talents",
+          "++++ Steady Step [utility]",
+          "Move 10 feet without provoking.",
+          "++++ Quick Step",
+          "Move 15 feet as a swift action.",
+          "++++ Brand New Step",
+          "Teleport 20 feet.",
+          "[[include sop-template]]",
+        ].join("\n"),
+        "utf8",
+      );
+      env.git(["add", "."]);
+      env.git(["commit", "-m", "update sample-2 talents"]);
+
+      const result = runRollingSync({
+        archiveDir: env.pagesDir,
+        stateFile: env.stateFile,
+        queueFile,
+        contentDir: env.contentDir,
+        write: true,
+        summaryOut: env.summaryOut,
+      });
+
+      expect(result.ok).toBe(true);
+      expect(result.createdPaths).toEqual([
+        "ultimate-spheres-of-power/power/spheres/sample/talents/brand-new-step.md",
+      ]);
+      expect(result.updatedPaths).toEqual([
+        "ultimate-spheres-of-power/power/spheres/sample/talents/quick-step.md",
+      ]);
+      expect(result.unchanged).toBe(1);
+      expect(fs.readFileSync(unchangedPath, "utf8")).toBe(originalUnchanged);
+
+      const updatedRaw = fs.readFileSync(updatedPath, "utf8");
+      expect(updatedRaw).toContain("summary: Curated quick summary.");
+      expect(updatedRaw).toContain("Move 15 feet as a swift action.");
+
+      const newTalentRaw = fs.readFileSync(
+        path.join(
+          env.contentDir,
+          "ultimate-spheres-of-power/power/spheres/sample/talents/brand-new-step.md",
+        ),
+        "utf8",
+      );
+      expect(newTalentRaw).not.toContain("summary:");
+
+      expect(result.missingSummaries).toEqual([
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/sample/talents/brand-new-step.md",
+      ]);
+      expect(fs.readFileSync(env.summaryOut, "utf8")).toContain(
+        "### Missing LLM Summaries (1)",
+      );
+
+      const queue = JSON.parse(fs.readFileSync(queueFile, "utf8"));
+      expect(queue.items).toHaveLength(1);
+      expect(queue.items[0].files).toEqual([
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/sample/talents/brand-new-step.md",
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/sample/talents/quick-step.md",
+      ]);
+      expect(queue.items[0].missingSummaries).toEqual([
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/sample/talents/brand-new-step.md",
+      ]);
+    } finally {
+      env.cleanup();
+    }
+  });
 });

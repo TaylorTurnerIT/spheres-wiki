@@ -19,6 +19,7 @@ import {
   assertCleanReviewNotes,
   assertSafePromotedEntryPath,
   parseVerificationVerdict,
+  upsertMarkdownFrontmatterSummary,
   validatePromotedBookYaml,
   validatePromotedMarkdown,
 } from "./lib/import-queue-guards.mjs";
@@ -241,6 +242,57 @@ function handleMarkStatusMode(opts, status, slugs, reviewNotes) {
   };
 }
 
+function mapSummaryKeysToQueueFiles(rawSummaries, existingFiles, slug) {
+  const byContentRel = new Map();
+  for (const file of existingFiles ?? []) {
+    const { contentRel } = toGitAndContentPaths(file);
+    byContentRel.set(contentRel, file);
+  }
+  const resolved = {};
+  for (const [rawPath, summary] of Object.entries(rawSummaries ?? {})) {
+    const { contentRel } = assertSafePromotedEntryPath(rawPath);
+    const canonical = byContentRel.get(contentRel);
+    if (!canonical) {
+      throw new Error(
+        `Verification verdict summary path "${rawPath}" is not in queued files for "${slug}".`,
+      );
+    }
+    resolved[canonical] = summary;
+  }
+  return resolved;
+}
+
+function findEntrySummary(entry, contentRel, gitPath) {
+  const map = entry.summaries;
+  if (!map || typeof map !== "object") return null;
+  if (typeof map[gitPath] === "string") return map[gitPath];
+  for (const [key, value] of Object.entries(map)) {
+    if (typeof value !== "string") continue;
+    if (toGitAndContentPaths(key).contentRel === contentRel) return value;
+  }
+  return null;
+}
+
+function applyVerdictSummariesToDisk(summaries, contentDir, dryRun) {
+  let written = 0;
+  for (const [relPath, summary] of Object.entries(summaries)) {
+    const { contentRel, gitPath } = assertSafePromotedEntryPath(relPath);
+    const destPath = resolveSafeContentDest(
+      contentDir,
+      contentRel,
+      "entry file",
+    );
+    if (!fs.existsSync(destPath)) continue;
+    const raw = fs.readFileSync(destPath, "utf8");
+    const updated = upsertMarkdownFrontmatterSummary(raw, summary, gitPath);
+    if (!dryRun && updated !== raw) {
+      fs.writeFileSync(destPath, updated, "utf8");
+      written++;
+    }
+  }
+  return written;
+}
+
 function handleApplyVerdictMode(opts) {
   const rawJson = fs.readFileSync(opts.applyVerdict, "utf8");
   const verdict = parseVerificationVerdict(rawJson);
@@ -260,9 +312,32 @@ function handleApplyVerdictMode(opts) {
       `Stale verification verdict for "${slug}": expected archiveSha "${existing.archiveSha}", got "${verdict.archiveSha}".`,
     );
   }
+  const mappedSummaries = mapSummaryKeysToQueueFiles(
+    verdict.summaries,
+    existing.files,
+    slug,
+  );
+  const mergedSummaries = {
+    ...(existing.summaries ?? {}),
+    ...mappedSummaries,
+  };
+  const coveredContentRels = new Set(
+    Object.keys(mergedSummaries).map((p) => toGitAndContentPaths(p).contentRel),
+  );
+  const remainingMissingSummaries = (existing.missingSummaries ?? []).filter(
+    (p) => !coveredContentRels.has(toGitAndContentPaths(p).contentRel),
+  );
+  if (verdict.verdict === "validated" && remainingMissingSummaries.length > 0) {
+    throw new Error(
+      `Cannot mark "${slug}" as validated while required summaries are missing: ${remainingMissingSummaries.join(", ")}. Include them in verdict.summaries.`,
+    );
+  }
+  applyVerdictSummariesToDisk(mappedSummaries, opts.contentDir, opts.dryRun);
   const nextQueue = updateQueueEntryStatus(queue, slug, {
     status: verdict.verdict,
     reviewNotes: verdict.notes || null,
+    summaries: mergedSummaries,
+    missingSummaries: remainingMissingSummaries,
   });
   if (!opts.dryRun) {
     writeImportQueue(opts.queueFile, nextQueue);
@@ -272,6 +347,7 @@ function handleApplyVerdictMode(opts) {
     dryRun: opts.dryRun,
     updatedSlugs: [slug],
     verdict: verdict.verdict,
+    summariesApplied: Object.keys(mappedSummaries).length,
     counts: summarizeCounts(nextQueue.items),
   };
 }
@@ -305,10 +381,18 @@ function promoteEntryFiles(entry, ctx) {
       dryRun,
     });
 
-    const content = gitShow(repoDir, queueRef, gitPath);
+    let content = gitShow(repoDir, queueRef, gitPath);
     if (content === null) {
       throw new Error(
         `Missing file "${gitPath}" on ref "${queueRef}" for slug "${entry.slug}".`,
+      );
+    }
+    const verdictSummary = findEntrySummary(entry, contentRel, gitPath);
+    if (verdictSummary !== null) {
+      content = upsertMarkdownFrontmatterSummary(
+        content,
+        verdictSummary,
+        gitPath,
       );
     }
     validatePromotedMarkdown(content, gitPath);
@@ -351,12 +435,44 @@ function resolveTargetStateSha(queue, promotedSlugs, remainingCount, opts) {
     : null;
 }
 
+function mergeLocalQueueSummaries(queue, queueFile) {
+  if (!fs.existsSync(queueFile)) return queue;
+  const localQueue = readImportQueue(queueFile);
+  if (localQueue.items.length === 0) return queue;
+  const localBySlug = new Map(
+    localQueue.items.map((item) => [item.slug, item]),
+  );
+  return {
+    ...queue,
+    items: queue.items.map((item) => {
+      const local = localBySlug.get(item.slug);
+      if (!local?.summaries || Object.keys(local.summaries).length === 0) {
+        return item;
+      }
+      if (
+        item.archiveSha &&
+        local.archiveSha &&
+        local.archiveSha !== item.archiveSha
+      ) {
+        return item;
+      }
+      return {
+        ...item,
+        summaries: { ...(item.summaries ?? {}), ...local.summaries },
+      };
+    }),
+  };
+}
+
 function handlePromoteMode(opts) {
-  const queue = loadQueueFromRefOrFile({
-    repoDir: opts.repoDir,
-    queueRef: opts.queueRef,
-    queueFile: opts.queueFile,
-  });
+  const queue = mergeLocalQueueSummaries(
+    loadQueueFromRefOrFile({
+      repoDir: opts.repoDir,
+      queueRef: opts.queueRef,
+      queueFile: opts.queueFile,
+    }),
+    opts.queueFile,
+  );
   const targets = resolvePromoteTargets(queue, opts);
   const promotedSlugs = targets.map((t) => t.slug);
   const promotedSet = new Set(promotedSlugs);
@@ -457,7 +573,7 @@ function handleReconcileMainMode(opts) {
 /**
  * @typedef {{ mode: "list", archiveHead: string | null, updatedAt: string | null, counts: { pending: number, needsReview: number, validated: number, total: number }, items: import("./lib/import-queue.mjs").ImportQueueItem[] }} PromoteListResult
  * @typedef {{ mode: "mark-needs-review" | "mark-validated", dryRun: boolean, updatedSlugs: string[], counts: { pending: number, needsReview: number, validated: number, total: number } }} PromoteMarkResult
- * @typedef {{ mode: "apply-verdict", dryRun: boolean, updatedSlugs: string[], verdict: "validated" | "needs-review", counts: { pending: number, needsReview: number, validated: number, total: number } }} PromoteVerdictResult
+ * @typedef {{ mode: "apply-verdict", dryRun: boolean, updatedSlugs: string[], verdict: "validated" | "needs-review", summariesApplied: number, counts: { pending: number, needsReview: number, validated: number, total: number } }} PromoteVerdictResult
  * @typedef {{ mode: "promote", dryRun: boolean, queueRef: string, promotedSlugs: string[], promotedFiles: string[], copiedBookYamls: string[], queuePruned: boolean, stateUpdated: boolean, advancedStateSha: string | null, remainingCount: number }} PromoteRunResult
  * @typedef {{ mode: "reconcile-main", dryRun: boolean, reconcileRef: string, prunedSlugs: string[], remainingCount: number, queueUpdated: boolean }} PromoteReconcileResult
  */
@@ -556,8 +672,13 @@ function formatTextResult(result) {
       `Import queue: ${counts.total} total (${counts.pending} pending, ${counts.needsReview} needs-review, ${counts.validated} validated)`,
     ];
     for (const item of items) {
+      const missingCount = item.missingSummaries?.length ?? 0;
+      const summaryNote =
+        missingCount > 0
+          ? `, ${missingCount} missing ${missingCount === 1 ? "summary" : "summaries"}`
+          : "";
       lines.push(
-        `- ${item.slug} [${item.status}] (${item.category}/${item.system ?? "none"}, ${item.files?.length ?? 0} files)`,
+        `- ${item.slug} [${item.status}] (${item.category}/${item.system ?? "none"}, ${item.files?.length ?? 0} files${summaryNote})`,
       );
     }
     return `${lines.join("\n")}\n`;

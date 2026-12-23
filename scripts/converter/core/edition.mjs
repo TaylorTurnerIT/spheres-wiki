@@ -384,25 +384,23 @@ export function resolveExistingFeatIdentity({
 }
 
 /**
- * Read existing frontmatter `tags` from an on-disk Markdown entry, returning
- * an empty array when the file does not exist or has no array `tags` field.
+ * Read existing frontmatter from an on-disk Markdown entry, returning `null`
+ * when the file does not exist or has no valid YAML frontmatter block.
  * @param {string | null | undefined} contentDir
  * @param {string | null | undefined} relPath
- * @returns {string[]}
+ * @returns {Record<string, unknown> | null}
  */
-export function readExistingEntryTags(contentDir, relPath) {
-  if (!contentDir || !relPath) return [];
+export function readExistingEntryFrontmatter(contentDir, relPath) {
+  if (!contentDir || !relPath) return null;
   const filePath = path.join(path.resolve(contentDir), relPath);
-  if (!fs.existsSync(filePath)) return [];
-  const head = fs.readFileSync(filePath, "utf8").slice(0, 2048);
+  if (!fs.existsSync(filePath)) return null;
+  const head = fs.readFileSync(filePath, "utf8").slice(0, 4096);
   const fmMatch = head.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!fmMatch) return [];
+  if (!fmMatch) return null;
   try {
-    const fm = parseYaml(fmMatch[1]) ?? {};
-    return Array.isArray(fm.tags)
-      ? fm.tags.filter((tag) => typeof tag === "string" && tag.trim())
-      : [];
+    const fm = parseYaml(fmMatch[1]);
+    return fm && typeof fm === "object" && !Array.isArray(fm) ? fm : null;
   } catch {
-    return [];
+    return null;
   }
 }

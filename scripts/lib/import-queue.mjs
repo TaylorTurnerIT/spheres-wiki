@@ -48,6 +48,8 @@ const CANONICAL_ARTICLE_ROUTES = new Map(
  * @property {string} archiveSha
  * @property {string} wikidotUrl
  * @property {string[]} files
+ * @property {string[]} [missingSummaries]
+ * @property {Record<string, string>} [summaries]
  * @property {string | null} liveHref
  * @property {QueueItemMetrics} metrics
  * @property {string | null} reviewNotes
@@ -260,6 +262,9 @@ function resolveReviewFields(prev, archiveSha) {
   return {
     reviewNotes: prev.reviewNotes ?? null,
     reviewedAt: prev.reviewedAt ?? null,
+    ...(prev.summaries && Object.keys(prev.summaries).length > 0
+      ? { summaries: { ...prev.summaries } }
+      : {}),
   };
 }
 
@@ -269,6 +274,7 @@ function resolveOptionalString(value, fallback = null) {
 
 function normalizeQueueEntry(entry, prev, defaultUpdatedAt) {
   const files = [...new Set(entry.files ?? [])].sort();
+  const missingSummaries = [...new Set(entry.missingSummaries ?? [])].sort();
   return {
     slug: entry.slug,
     title: resolveOptionalString(entry.title, entry.slug),
@@ -285,6 +291,7 @@ function normalizeQueueEntry(entry, prev, defaultUpdatedAt) {
       `https://spheresofpower.wikidot.com/${entry.slug}`,
     ),
     files,
+    ...(missingSummaries.length > 0 ? { missingSummaries } : {}),
     liveHref: resolveOptionalString(entry.liveHref),
     metrics: normalizeMetrics(entry.metrics),
     ...resolveReviewFields(prev, entry.archiveSha),
@@ -324,13 +331,13 @@ export function upsertQueueEntries(
  * Update status and optional review metadata for a queued slug.
  * @param {ImportQueueLedger} queue
  * @param {string} slug
- * @param {{ status: QueueItemStatus, reviewNotes?: string | null, reviewedAt?: string }} update
+ * @param {{ status: QueueItemStatus, reviewNotes?: string | null, reviewedAt?: string, summaries?: Record<string, string>, missingSummaries?: string[] }} update
  * @returns {ImportQueueLedger}
  */
 export function updateQueueEntryStatus(
   queue,
   slug,
-  { status, reviewNotes, reviewedAt },
+  { status, reviewNotes, reviewedAt, summaries, missingSummaries },
 ) {
   if (!VALID_STATUS_SET.has(status)) {
     throw new Error(
@@ -346,13 +353,25 @@ export function updateQueueEntryStatus(
   const timestamp = reviewedAt ?? new Date().toISOString();
   const nextItems = items.map((item, idx) => {
     if (idx !== targetIndex) return item;
-    return {
+    const next = {
       ...item,
       status,
       reviewNotes:
         reviewNotes !== undefined ? reviewNotes : (item.reviewNotes ?? null),
       reviewedAt: timestamp,
     };
+    if (summaries !== undefined) {
+      if (Object.keys(summaries).length > 0) next.summaries = summaries;
+      else delete next.summaries;
+    }
+    if (missingSummaries !== undefined) {
+      if (missingSummaries.length > 0) {
+        next.missingSummaries = [...new Set(missingSummaries)].sort();
+      } else {
+        delete next.missingSummaries;
+      }
+    }
+    return next;
   });
 
   return {
