@@ -196,27 +196,14 @@ const coreEarlyBootBody = String.raw`
           )
             ? legacyThemeAliases[trimmed]
             : trimmed;
-          if (normalized && darkIdSet.has(normalized)) {
-            root.dataset.theme = normalized;
-            root.dataset.polarity = 'dark';
-            root.dataset.themeIcon = parchmentIdSet.has(normalized) ? 'parchment' : 'night';
-            applyContrastAttr(root, highContrastIdSet.has(normalized));
-            clearInlineTheme(root);
-            return;
-          }
-          if (normalized && lightIdSet.has(normalized)) {
-            root.dataset.theme = normalized;
-            root.dataset.polarity = 'light';
-            root.dataset.themeIcon = 'light';
-            applyContrastAttr(root, highContrastIdSet.has(normalized));
-            clearInlineTheme(root);
-            return;
-          }
-          var fallbackId = prefersDark ? defaultDarkTheme : defaultLightTheme;
-          root.dataset.theme = fallbackId;
-          root.dataset.polarity = prefersDark ? 'dark' : 'light';
-          root.dataset.themeIcon = prefersDark ? (parchmentIdSet.has(fallbackId) ? 'parchment' : 'night') : 'light';
-          applyContrastAttr(root, highContrastIdSet.has(fallbackId));
+          var id = normalized && (darkIdSet.has(normalized) || lightIdSet.has(normalized))
+            ? normalized
+            : (prefersDark ? defaultDarkTheme : defaultLightTheme);
+          var isDark = darkIdSet.has(id);
+          root.dataset.theme = id;
+          root.dataset.polarity = isDark ? 'dark' : 'light';
+          root.dataset.themeIcon = isDark ? (parchmentIdSet.has(id) ? 'parchment' : 'night') : 'light';
+          applyContrastAttr(root, highContrastIdSet.has(id));
           clearInlineTheme(root);
         } catch {}
       }

@@ -1,14 +1,5 @@
 // Spheres-specific early-boot inline script concatenated into Base.astro's single CSP-hashed script.
 export const SPHERES_EARLY_BOOT_SCRIPT = String.raw`
-      function bindSwap(flag, fn) {
-        if (window[flag]) return;
-        window[flag] = true;
-        document.addEventListener('astro:before-swap', function(e) {
-          var r = e && e.newDocument && e.newDocument.documentElement;
-          if (r) fn(r);
-        });
-        document.addEventListener('astro:after-swap', function() { fn(); });
-      }
       function applyStoredUnverifiedImports(r) {
         try {
           var root = r || document.documentElement;
@@ -20,7 +11,7 @@ export const SPHERES_EARLY_BOOT_SCRIPT = String.raw`
         } catch {}
       }
       applyStoredUnverifiedImports();
-      bindSwap('__spheresUnverifiedImportsRuntime', applyStoredUnverifiedImports);
+      onRootSwap('__spheresUnverifiedImportsRuntime', applyStoredUnverifiedImports);
       function readsDrsHidden() {
         try {
           var raw = localStorage.getItem('pref:hidden-publishers');
@@ -58,5 +49,5 @@ export const SPHERES_EARLY_BOOT_SCRIPT = String.raw`
         else delete root.dataset.drsHidden;
       }
       applyStoredPowerEdition();
-      bindSwap('__spheresPowerEditionRuntime', applyStoredPowerEdition);
+      onRootSwap('__spheresPowerEditionRuntime', applyStoredPowerEdition);
 `;
