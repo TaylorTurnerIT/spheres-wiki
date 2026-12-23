@@ -3,7 +3,7 @@
 // the color-math modules here — they belong to /preferences/ only.
 
 import { wikiThemeConfig } from "virtual:wiki-config/theme";
-import { ensureStylesheet } from "../lib/loadStylesheet";
+import { ensureStylesheet, isStylesheetPending } from "../lib/loadStylesheet";
 import { mountPersistentRuntime } from "../lib/pageLifecycle";
 import modalCssUrl from "../styles/components/theme-picker-modal.css?url";
 import type { CustomThemeRecord } from "./themeRuntime";
@@ -216,7 +216,21 @@ export function initThemeModal(): () => void {
 
   const controller = new AbortController();
   const { signal } = controller;
-  button.addEventListener("click", () => openModal(dialog, button), { signal });
+  button.addEventListener(
+    "click",
+    () => {
+      if (isStylesheetPending(modalCssUrl)) {
+        void ensureStylesheet(modalCssUrl).then(() => {
+          if (dialog.isConnected && button.isConnected && !dialog.open) {
+            openModal(dialog, button);
+          }
+        });
+        return;
+      }
+      openModal(dialog, button);
+    },
+    { signal },
+  );
   dialog.addEventListener(
     "click",
     (event) => handleDialogClick(dialog, event),
@@ -292,13 +306,14 @@ export function startThemeRuntime(): void {
 }
 
 /** Lazy entry point for header button clicks: boot runtime and open the dialog. */
-export function openThemeModalNow(): void {
+export async function openThemeModalNow(): Promise<void> {
   startThemeRuntime();
+  await ensureStylesheet(modalCssUrl);
   const button = document.getElementById("theme-cycle-btn");
   const dialog = document.getElementById(
     "theme-modal",
   ) as HTMLDialogElement | null;
-  if (button && dialog && !dialog.open) {
+  if (button && dialog?.isConnected && !dialog.open) {
     openModal(dialog, button);
   }
 }

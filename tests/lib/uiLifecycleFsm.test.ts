@@ -650,6 +650,7 @@ describe("Base.astro & earlyBoot.ts View Transition bootstrap idempotency (#280)
 
     const script = `(function(){\n${vars}\n${bodyMatch[1]}\n${SPHERES_EARLY_BOOT_SCRIPT}\n})();`;
 
+    let beforeSwapListeners = 0;
     let afterSwapListeners = 0;
     const origAddDoc = document.addEventListener.bind(document);
     vi.spyOn(document, "addEventListener").mockImplementation(((
@@ -657,6 +658,7 @@ describe("Base.astro & earlyBoot.ts View Transition bootstrap idempotency (#280)
       listener: EventListenerOrEventListenerObject,
       options?: boolean | AddEventListenerOptions,
     ) => {
+      if (type === "astro:before-swap") beforeSwapListeners += 1;
       if (type === "astro:after-swap") afterSwapListeners += 1;
       return origAddDoc(type, listener, options);
     }) as typeof document.addEventListener);
@@ -676,19 +678,21 @@ describe("Base.astro & earlyBoot.ts View Transition bootstrap idempotency (#280)
 
     // Execute bootstrap once, then re-execute to confirm runtime flags prevent duplicate listeners.
     runInThisContext(script);
+    expect(beforeSwapListeners).toBe(5);
     expect(afterSwapListeners).toBe(5);
     runInThisContext(script);
+    expect(beforeSwapListeners).toBe(5);
     expect(afterSwapListeners).toBe(5);
 
-    const snapshotRoot = () => ({
-      theme: document.documentElement.dataset.theme,
-      polarity: document.documentElement.dataset.polarity,
-      contrast: document.documentElement.dataset.contrast,
-      cardView: document.documentElement.dataset.sphereCardView,
-      powerEdition: document.documentElement.dataset.powerEdition,
-      drsHidden: document.documentElement.dataset.drsHidden,
-      unverified: document.documentElement.dataset.unverifiedImports,
-      scale: document.documentElement.style.getPropertyValue("--content-scale"),
+    const snapshotRoot = (root: HTMLElement = document.documentElement) => ({
+      theme: root.dataset.theme,
+      polarity: root.dataset.polarity,
+      contrast: root.dataset.contrast,
+      cardView: root.dataset.sphereCardView,
+      powerEdition: root.dataset.powerEdition,
+      drsHidden: root.dataset.drsHidden,
+      unverified: root.dataset.unverifiedImports,
+      scale: root.style.getPropertyValue("--content-scale"),
     });
 
     const baseline = snapshotRoot();
@@ -703,16 +707,28 @@ describe("Base.astro & earlyBoot.ts View Transition bootstrap idempotency (#280)
       scale: "1.15",
     });
 
-    // Simulate N View Transition cycles resetting root attributes on swap.
+    // Simulate N View Transition cycles: astro:before-swap must stamp newDocument.documentElement
+    // so swapRootAttributes preserves every root attribute before moveToLocation / fragment scroll.
     for (let i = 0; i < 10; i++) {
-      document.dispatchEvent(new Event("astro:before-swap"));
-      delete document.documentElement.dataset.theme;
-      delete document.documentElement.dataset.polarity;
-      delete document.documentElement.dataset.sphereCardView;
-      delete document.documentElement.dataset.powerEdition;
-      delete document.documentElement.dataset.drsHidden;
-      delete document.documentElement.dataset.unverifiedImports;
-      document.documentElement.style.removeProperty("--content-scale");
+      const incoming = new DOMParser().parseFromString(
+        '<!doctype html><html lang="en"><body></body></html>',
+        "text/html",
+      );
+      document.dispatchEvent(
+        Object.assign(new Event("astro:before-swap"), {
+          newDocument: incoming,
+        }),
+      );
+      expect(snapshotRoot(incoming.documentElement)).toEqual(baseline);
+
+      // Simulate Astro swapRootAttributes(incoming) copying attributes from incoming root.
+      for (const attr of [...document.documentElement.attributes]) {
+        document.documentElement.removeAttribute(attr.name);
+      }
+      for (const attr of [...incoming.documentElement.attributes]) {
+        document.documentElement.setAttribute(attr.name, attr.value);
+      }
+      expect(snapshotRoot()).toEqual(baseline);
 
       document.dispatchEvent(new Event("astro:after-swap"));
       expect(snapshotRoot()).toEqual(baseline);
