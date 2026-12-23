@@ -194,4 +194,19 @@ describe("converter/core/markup — blocks, tabs & trees", () => {
     expect(md).not.toContain("https://tracker.example/pixel.png");
     expect(findBodyArtifacts(md)).toEqual([]);
   });
+
+  it("strips stray leading spaces on prose lines while keeping nested bullet indentation", () => {
+    const raw = [
+      "* Top item",
+      "-- Nested bullet",
+      "",
+      " **Special - 10 ranks:** You may act as an immediate action.",
+    ].join("\n");
+    const md = convertWikidotToMarkdown(raw);
+    expect(md).toContain("- Top item\n  - Nested bullet");
+    expect(md).toContain(
+      "\n\n**Special - 10 ranks:** You may act as an immediate action.",
+    );
+    expect(md).not.toContain("\n **Special");
+  });
 });

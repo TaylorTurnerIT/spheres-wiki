@@ -8,7 +8,7 @@
 import {
   loadKnownTagIds,
   prepareParserInput,
-  readExistingEntryTags,
+  readExistingEntryFrontmatter,
   resolveEditionField,
   resolveExistingFeatIdentity,
   resolveTabBook,
@@ -130,12 +130,14 @@ function deriveSphereIdentity(cleanSlug, rawTitle) {
     .replace(/\s*\[[^\]]+\]/g, "")
     .replace(/\s+(?:Sphere|Legendary Talents|Talents|Packages)$/i, "")
     .trim();
-  const sphereName =
-    cleanedTitle ||
-    sphereId
-      .split("-")
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" ");
+  const useCleanedTitle =
+    cleanedTitle && !(isContinuation && slugifyId(cleanedTitle) === cleanSlug);
+  const sphereName = useCleanedTitle
+    ? cleanedTitle
+    : sphereId
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ");
   return { sphereId, sphereName, isContinuation, isMultiAdvanced };
 }
 
@@ -753,16 +755,31 @@ function emitFeatEntry(node, sectionTitle, tabCtx) {
     fallbackCategory,
   });
   const relPath = `${resolved.bookSlug}/${tabCtx.systemDir}/feats/${category}/${featId}.md`;
-  const mergedTags = [
-    ...new Set([...tags, ...readExistingEntryTags(tabCtx.contentDir, relPath)]),
-  ].sort();
+  const existingFm = readExistingEntryFrontmatter(tabCtx.contentDir, relPath);
+  const existingTags = Array.isArray(existingFm?.tags)
+    ? existingFm.tags.filter((tag) => typeof tag === "string" && tag.trim())
+    : [];
+  const mergedTags = [...new Set([...tags, ...existingTags])].sort();
   recordFeatCategoryFlags(category, mergedTags, tabCtx);
 
-  const dualSphere = detectDualSphere(
+  const detectedDualSphere = detectDualSphere(
     body,
     tabCtx.sphereId,
     mergedTags.includes("dual-sphere"),
   );
+  const existingSphere =
+    typeof existingFm?.sphere === "string" && existingFm.sphere.trim()
+      ? existingFm.sphere.trim()
+      : null;
+  const existingDualSphere =
+    typeof existingFm?.dualSphere === "string" && existingFm.dualSphere.trim()
+      ? existingFm.dualSphere.trim()
+      : undefined;
+  const sphere = existingSphere ?? tabCtx.sphereId;
+  const dualSphere =
+    existingSphere && existingSphere !== tabCtx.sphereId
+      ? existingDualSphere
+      : (detectedDualSphere ?? existingDualSphere);
   const editionField = resolveItemEdition(resolved.bookSlug, tabCtx);
   addPlannedItem(tabCtx, {
     relPath,
@@ -772,7 +789,7 @@ function emitFeatEntry(node, sectionTitle, tabCtx) {
       editionField,
       tags: mergedTags,
       extra: {
-        sphere: tabCtx.sphereId,
+        sphere,
         ...(dualSphere ? { dualSphere } : {}),
         tier: "feat",
       },
