@@ -1,0 +1,77 @@
+@layer reset, tokens, base, prose, layout, components, utilities, overrides;
+@layer components {
+  /* ── Spheres Wiki crest dial (crowned active system + 360° world-lit spin) ── */
+  .site-header-wrap:has(~ .layout .content-area[data-system="power"]) {
+    --logo-dial-angle: 45deg;
+  }
+  .site-header-wrap:has(~ .layout .content-area[data-system="guile"]) {
+    --logo-dial-angle: 135deg;
+  }
+  .site-header-wrap:has(~ .layout .content-area[data-system="champions"]) {
+    --logo-dial-angle: 225deg;
+  }
+  .site-header-wrap:has(~ .layout .content-area[data-system="might"]) {
+    --logo-dial-angle: 315deg;
+  }
+
+  .spheres-site-logo {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .site-title:hover .spheres-site-logo {
+    transform: none;
+  }
+
+  .spheres-site-logo .logo-dial {
+    transform-box: view-box;
+    transform-origin: 64px 64px;
+    transform: rotate(var(--logo-dial-angle, 0deg));
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .spheres-site-logo .logo-orb {
+    transform-box: view-box;
+    transform: rotate(calc(-1 * var(--logo-dial-angle, 0deg)));
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .spheres-site-logo .logo-orb-power {
+    transform-origin: 40px 40px;
+  }
+  .spheres-site-logo .logo-orb-might {
+    transform-origin: 88px 40px;
+  }
+  .spheres-site-logo .logo-orb-guile {
+    transform-origin: 40px 88px;
+  }
+  .spheres-site-logo .logo-orb-champ {
+    transform-origin: 88px 88px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-title:hover .spheres-site-logo .logo-dial {
+      transform: rotate(calc(var(--logo-dial-angle, 0deg) + 360deg));
+    }
+
+    .site-title:hover .spheres-site-logo .logo-orb {
+      transform: rotate(calc(-1 * var(--logo-dial-angle, 0deg) - 360deg));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spheres-site-logo .logo-dial,
+    .spheres-site-logo .logo-orb {
+      transition: none;
+    }
+
+    .site-title:hover .spheres-site-logo .logo-dial {
+      transform: rotate(var(--logo-dial-angle, 0deg));
+    }
+
+    .site-title:hover .spheres-site-logo .logo-orb {
+      transform: rotate(calc(-1 * var(--logo-dial-angle, 0deg)));
+    }
+  }
+}
