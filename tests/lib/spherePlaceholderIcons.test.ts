@@ -233,12 +233,30 @@ describe("Game-icons.net placeholder sphere medallions", () => {
       "sites/spheres/src/spheres/components/SiteHeader.astro",
     );
     for (const cls of [
+      "spheres-site-logo",
+      "logo-dial",
       "logo-orb-power",
       "logo-orb-might",
       "logo-orb-guile",
       "logo-orb-champ",
     ]) {
       expect(siteHeaderSource).toContain(cls);
+    }
+
+    const siteLogoCss = readComponent(
+      "sites/spheres/src/styles/components/site-logo.css",
+    );
+    for (const expected of [
+      '.site-header-wrap:has(~ .layout .content-area[data-system="power"])',
+      "--logo-dial-angle: 45deg",
+      "--logo-dial-angle: 135deg",
+      "--logo-dial-angle: 225deg",
+      "--logo-dial-angle: 315deg",
+      "transform: rotate(calc(var(--logo-dial-angle, 0deg) + 360deg))",
+      "transform: rotate(calc(-1 * var(--logo-dial-angle, 0deg) - 360deg))",
+      "0.7s cubic-bezier(0.22, 1, 0.36, 1)",
+    ]) {
+      expect(siteLogoCss).toContain(expected);
     }
 
     const faviconSvg = readComponent("sites/spheres/public/favicon.svg");
