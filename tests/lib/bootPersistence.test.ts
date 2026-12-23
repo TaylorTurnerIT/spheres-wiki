@@ -190,6 +190,65 @@ describe("Base.astro early boot cookie cache and scroll-restoring fail-safe", ()
     expect(document.documentElement.dataset.sphereCardView).toBeUndefined();
   });
 
+  it("stamps preset and custom theme, scale, and card-view attributes onto event.newDocument on astro:before-swap", () => {
+    localStorage.setItem(wikiThemeConfig.storageKey, "dark-night");
+    localStorage.setItem("pref:content-scale", "115");
+    localStorage.setItem("pref:sphere-card-view", "compact");
+
+    runCoreEarlyBoot();
+
+    const presetDoc = new DOMParser().parseFromString(
+      '<!doctype html><html lang="en"><body></body></html>',
+      "text/html",
+    );
+    const presetSwapEvent = Object.assign(new Event("astro:before-swap"), {
+      newDocument: presetDoc,
+    });
+    document.dispatchEvent(presetSwapEvent);
+
+    expect(presetDoc.documentElement.dataset.theme).toBe("dark-night");
+    expect(presetDoc.documentElement.dataset.polarity).toBe("dark");
+    expect(presetDoc.documentElement.dataset.themeIcon).toBe("night");
+    expect(presetDoc.documentElement.dataset.sphereCardView).toBe("compact");
+    expect(
+      presetDoc.documentElement.style.getPropertyValue("--content-scale"),
+    ).toBe("1.15");
+
+    // Verify custom dark themes also stamp inline CSS tokens and color-scheme pre-swap.
+    const customTokens = Object.fromEntries(
+      wikiThemeConfig.tokenKeys.map((key) => [key, "#112233"]),
+    );
+    localStorage.setItem(wikiThemeConfig.storageKey, "custom");
+    localStorage.setItem(
+      wikiThemeConfig.customStorageKey,
+      JSON.stringify({
+        version: 1,
+        name: "Test Dark",
+        polarity: "dark",
+        tokens: customTokens,
+      }),
+    );
+
+    const customDoc = new DOMParser().parseFromString(
+      '<!doctype html><html lang="en"><body></body></html>',
+      "text/html",
+    );
+    const customSwapEvent = Object.assign(new Event("astro:before-swap"), {
+      newDocument: customDoc,
+    });
+    document.dispatchEvent(customSwapEvent);
+
+    expect(customDoc.documentElement.dataset.theme).toBe("custom");
+    expect(customDoc.documentElement.dataset.polarity).toBe("dark");
+    expect(customDoc.documentElement.style.colorScheme).toBe("dark");
+    expect(customDoc.documentElement.style.getPropertyValue("--clr-bg")).toBe(
+      "#112233",
+    );
+    expect(
+      customDoc.documentElement.style.getPropertyValue("--content-scale"),
+    ).toBe("1.15");
+  });
+
   it("treats whitespace-only localStorage theme as unset and falls back to sw_ui cookie", () => {
     localStorage.setItem(wikiThemeConfig.storageKey, "   ");
     vi.spyOn(document, "cookie", "get").mockReturnValue(

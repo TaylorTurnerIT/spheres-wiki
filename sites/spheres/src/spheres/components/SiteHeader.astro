@@ -298,6 +298,7 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
       if (!searchInput || !resultsDiv) return;
 
       const mod = await loadQuickSearch();
+      await mod.preloadQuickSearchStyles();
       if (!searchInput.isConnected) return;
 
       if (attachedInput !== searchInput) {

@@ -154,9 +154,18 @@ const coreEarlyBootBody = String.raw`
           return null;
         }
       }
-      function applyStoredTheme() {
+      function onRootSwap(flag, fn) {
+        if (window[flag]) return;
+        window[flag] = true;
+        document.addEventListener('astro:before-swap', function(e) {
+          var r = e && e.newDocument && e.newDocument.documentElement;
+          if (r) fn(r);
+        });
+        document.addEventListener('astro:after-swap', function() { fn(); });
+      }
+      function applyStoredTheme(r) {
         try {
-          var root = document.documentElement;
+          var root = r || document.documentElement;
           var stored = localStorage.getItem(themeStorageKey);
           var trimmedStored = typeof stored === 'string' ? stored.trim() : '';
           var cookieUi = trimmedStored ? null : getC();
@@ -187,37 +196,22 @@ const coreEarlyBootBody = String.raw`
           )
             ? legacyThemeAliases[trimmed]
             : trimmed;
-          if (normalized && darkIdSet.has(normalized)) {
-            root.dataset.theme = normalized;
-            root.dataset.polarity = 'dark';
-            root.dataset.themeIcon = parchmentIdSet.has(normalized) ? 'parchment' : 'night';
-            applyContrastAttr(root, highContrastIdSet.has(normalized));
-            clearInlineTheme(root);
-            return;
-          }
-          if (normalized && lightIdSet.has(normalized)) {
-            root.dataset.theme = normalized;
-            root.dataset.polarity = 'light';
-            root.dataset.themeIcon = 'light';
-            applyContrastAttr(root, highContrastIdSet.has(normalized));
-            clearInlineTheme(root);
-            return;
-          }
-          var fallbackId = prefersDark ? defaultDarkTheme : defaultLightTheme;
-          root.dataset.theme = fallbackId;
-          root.dataset.polarity = prefersDark ? 'dark' : 'light';
-          root.dataset.themeIcon = prefersDark ? (parchmentIdSet.has(fallbackId) ? 'parchment' : 'night') : 'light';
-          applyContrastAttr(root, highContrastIdSet.has(fallbackId));
+          var id = normalized && (darkIdSet.has(normalized) || lightIdSet.has(normalized))
+            ? normalized
+            : (prefersDark ? defaultDarkTheme : defaultLightTheme);
+          var isDark = darkIdSet.has(id);
+          root.dataset.theme = id;
+          root.dataset.polarity = isDark ? 'dark' : 'light';
+          root.dataset.themeIcon = isDark ? (parchmentIdSet.has(id) ? 'parchment' : 'night') : 'light';
+          applyContrastAttr(root, highContrastIdSet.has(id));
           clearInlineTheme(root);
         } catch {}
       }
       applyStoredTheme();
-      if (!window.__spheresThemeBootstrapRuntime) {
-        window.__spheresThemeBootstrapRuntime = true;
-        document.addEventListener('astro:after-swap', applyStoredTheme);
-      }
-      function applyStoredContentScale() {
+      onRootSwap('__spheresThemeBootstrapRuntime', applyStoredTheme);
+      function applyStoredContentScale(r) {
         try {
+          var root = r || document.documentElement;
           var rawScale = localStorage.getItem('pref:content-scale');
           if (!rawScale) {
             var cookieScale = getC().scale;
@@ -225,20 +219,17 @@ const coreEarlyBootBody = String.raw`
           }
           var n = rawScale && /^\d+$/.test(rawScale.trim()) ? parseInt(rawScale, 10) : 100;
           if (n >= 85 && n <= 125 && n % 5 === 0 && n !== 100) {
-            document.documentElement.style.setProperty('--content-scale', String(n / 100));
+            root.style.setProperty('--content-scale', String(n / 100));
           } else {
-            document.documentElement.style.removeProperty('--content-scale');
+            root.style.removeProperty('--content-scale');
           }
         } catch {}
       }
       applyStoredContentScale();
-      if (!window.__spheresContentScaleRuntime) {
-        window.__spheresContentScaleRuntime = true;
-        document.addEventListener('astro:after-swap', applyStoredContentScale);
-      }
-      function applyStoredSphereCardView() {
+      onRootSwap('__spheresContentScaleRuntime', applyStoredContentScale);
+      function applyStoredSphereCardView(r) {
         try {
-          var root = document.documentElement;
+          var root = r || document.documentElement;
           var storedView = localStorage.getItem('pref:sphere-card-view');
           if (!storedView) {
             var cookieView = getC().cardView;
@@ -254,10 +245,7 @@ const coreEarlyBootBody = String.raw`
       applyStoredSphereCardView();
       useC = 0;
       uiC = undefined;
-      if (!window.__spheresSphereCardViewRuntime) {
-        window.__spheresSphereCardViewRuntime = true;
-        document.addEventListener('astro:after-swap', applyStoredSphereCardView);
-      }
+      onRootSwap('__spheresSphereCardViewRuntime', applyStoredSphereCardView);
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       function clrS() {
         document.documentElement.classList.remove('scroll-restoring');
