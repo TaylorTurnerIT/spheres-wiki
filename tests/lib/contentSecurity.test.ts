@@ -121,6 +121,7 @@ describe("scripts/lib/import-queue-guards", () => {
       "id: valid-entry",
       "name: Valid Entry",
       "tags: []",
+      'summary: "Concise verified rule summary."',
       "---",
       "",
       "Clean rules text.",
@@ -132,6 +133,13 @@ describe("scripts/lib/import-queue-guards", () => {
         "src/content/book/power/articles/valid-entry.md",
       ),
     ).not.toThrow();
+
+    expect(() =>
+      validatePromotedMarkdown(
+        valid.replace('summary: "Concise verified rule summary."\n', ""),
+        "src/content/book/power/articles/valid-entry.md",
+      ),
+    ).toThrow(/missing a required LLM-authored frontmatter summary/);
 
     expect(() =>
       validatePromotedMarkdown(
@@ -193,7 +201,36 @@ describe("scripts/lib/import-queue-guards", () => {
       archiveSha: "abc1234",
       verdict: "validated",
       notes: "Verified against archive source.",
+      summaries: {},
     });
+
+    expect(
+      parseVerificationVerdict({
+        verdict: "validated",
+        notes: "Verified.",
+        summaries: {
+          "sites/spheres/src/content/book/power/articles/valid-entry.md":
+            "Concise verified rule summary.",
+        },
+      }),
+    ).toEqual({
+      slug: null,
+      archiveSha: null,
+      verdict: "validated",
+      notes: "Verified.",
+      summaries: {
+        "sites/spheres/src/content/book/power/articles/valid-entry.md":
+          "Concise verified rule summary.",
+      },
+    });
+
+    expect(() =>
+      parseVerificationVerdict({
+        verdict: "validated",
+        notes: "ok",
+        summaries: { "../outside.md": "Bad path." },
+      }),
+    ).toThrow(/Unsafe entry file path/);
 
     expect(() =>
       parseVerificationVerdict({

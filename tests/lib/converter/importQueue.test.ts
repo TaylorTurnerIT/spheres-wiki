@@ -19,6 +19,12 @@ import {
   writeImportQueue,
 } from "../../../scripts/lib/import-queue.mjs";
 import {
+  assertValidEntrySummary,
+  parseVerificationVerdict,
+  requiresEntrySummary,
+  validatePromotedMarkdown,
+} from "../../../scripts/lib/import-queue-guards.mjs";
+import {
   parsePromoteCli,
   runPromoteCli,
 } from "../../../scripts/promote-import-queue.mjs";
@@ -468,6 +474,7 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
           "id: validated-page",
           "name: Validated Page",
           "tags: []",
+          'summary: "Reference article covering validated sample rules."',
           "---",
           "",
           "Validated rule text.",
@@ -490,6 +497,9 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
             queuedAt: "2026-12-05T00:00:00Z",
             archiveSha: "arch-1",
             files: ["src/content/new-apoc-book/power/articles/pending-page.md"],
+            missingSummaries: [
+              "src/content/new-apoc-book/power/articles/pending-page.md",
+            ],
             liveHref: "/power/articles/pending-page/",
           },
           {
@@ -669,7 +679,26 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
       git(repoDir, ["commit", "-m", "clean pending page"]);
       git(repoDir, ["checkout", "main"]);
 
+      // Promoting pending-page before LLM summary is authored is blocked deterministically.
+      expect(() =>
+        runPromoteCli(
+          parsePromoteCli([
+            "--promote",
+            "pending-page",
+            "--queue-ref",
+            "import-queue",
+            "--repo-dir",
+            repoDir,
+            "--content-dir",
+            path.join(repoDir, "src/content"),
+            "--queue-file",
+            qFile,
+          ]),
+        ),
+      ).toThrow(/missing a required LLM-authored frontmatter summary/);
+
       const verdictFile = path.join(repoDir, "verdict.json");
+      // Marking validated while missingSummaries remain uncovered is rejected.
       fs.writeFileSync(
         verdictFile,
         JSON.stringify({
@@ -677,6 +706,56 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
           archiveSha: "arch-1",
           verdict: "validated",
           notes: "Clean prose verified.",
+        }),
+      );
+      expect(() =>
+        runPromoteCli(
+          parsePromoteCli([
+            "--apply-verdict",
+            verdictFile,
+            "--queue-file",
+            qFile,
+          ]),
+        ),
+      ).toThrow(/required summaries are missing/);
+
+      // Out-of-scope summary path in verdict is rejected.
+      fs.writeFileSync(
+        verdictFile,
+        JSON.stringify({
+          slug: "pending-page",
+          archiveSha: "arch-1",
+          verdict: "validated",
+          notes: "Clean prose verified.",
+          summaries: {
+            "src/content/new-apoc-book/power/articles/other-page.md":
+              "Should be rejected.",
+          },
+        }),
+      );
+      expect(() =>
+        runPromoteCli(
+          parsePromoteCli([
+            "--apply-verdict",
+            verdictFile,
+            "--queue-file",
+            qFile,
+          ]),
+        ),
+      ).toThrow(/is not in queued files/);
+
+      // Valid isolated-verifier verdict with LLM-authored summary clears missingSummaries and injects summary on promotion.
+      fs.writeFileSync(
+        verdictFile,
+        JSON.stringify({
+          slug: "pending-page",
+          archiveSha: "arch-1",
+          verdict: "validated",
+          notes: "Clean prose verified.",
+          summaries: {
+            "src/content/new-apoc-book/power/articles/pending-page.md":
+              "Reviewed rule entry detailing safe pending mechanics.",
+          },
         }),
       );
       const verdictRes = runPromoteCli(
@@ -691,6 +770,7 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
         throw new Error(`Expected apply-verdict mode, got ${verdictRes.mode}`);
       }
       expect(verdictRes.verdict).toBe("validated");
+      expect(verdictRes.summariesApplied).toBe(1);
 
       // Stale archiveSha verdict must be rejected.
       fs.writeFileSync(
@@ -737,6 +817,16 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
       }
       expect(promoteRest.stateUpdated).toBe(true);
       expect(promoteRest.advancedStateSha).toBe("arch-1");
+      const promotedPendingRaw = fs.readFileSync(
+        path.join(
+          repoDir,
+          "src/content/new-apoc-book/power/articles/pending-page.md",
+        ),
+        "utf8",
+      );
+      expect(promotedPendingRaw).toContain(
+        "summary: Reviewed rule entry detailing safe pending mechanics.",
+      );
       const finalState = JSON.parse(
         fs.readFileSync(
           path.join(repoDir, "docs/wikidot-sync-state.json"),
@@ -746,6 +836,143 @@ describe("scripts/promote-import-queue and scripts/build-import-queue-payload", 
       expect(finalState.lastSyncedSha).toBe("arch-1");
     } finally {
       fs.rmSync(repoDir, { recursive: true, force: true });
+    }
+  });
+
+  it("enforces LLM-only summary guards, exempts tags/sphere overviews, and writes verdict summaries on disk", () => {
+    expect(
+      requiresEntrySummary(
+        "sites/spheres/src/content/__built-in__/tags/spell.md",
+      ),
+    ).toBe(false);
+    expect(
+      requiresEntrySummary(
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/warp/warp.md",
+      ),
+    ).toBe(false);
+    expect(
+      requiresEntrySummary(
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/warp.md",
+      ),
+    ).toBe(false);
+    expect(
+      requiresEntrySummary(
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/warp/talents/quick-teleport.md",
+      ),
+    ).toBe(true);
+    expect(
+      requiresEntrySummary(
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/articles/origins.md",
+      ),
+    ).toBe(true);
+
+    expect(assertValidEntrySummary("  Clean single-line summary.  ")).toBe(
+      "Clean single-line summary.",
+    );
+    expect(() => assertValidEntrySummary("   ")).toThrow(/must be non-empty/);
+    expect(() => assertValidEntrySummary("Line 1\nLine 2")).toThrow(
+      /must be a single line/,
+    );
+    expect(() => assertValidEntrySummary("a".repeat(221))).toThrow(
+      /character limit/,
+    );
+    expect(() =>
+      assertValidEntrySummary("Inject <script>alert(1)</script>"),
+    ).toThrow(/failed security validation/);
+    expect(() =>
+      parseVerificationVerdict({
+        verdict: "validated",
+        notes: "Checked.",
+        summaries: {
+          "sites/spheres/src/content/book/power/articles/a.md": "Bad\u200Btext",
+        },
+      }),
+    ).toThrow(/failed security validation/);
+
+    // Tag definitions and sphere overview files promote cleanly without `summary:`.
+    expect(() =>
+      validatePromotedMarkdown(
+        "---\nid: custom-tag\nlabel: Custom Tag\ndescription: A tag.\n---\n",
+        "sites/spheres/src/content/__built-in__/tags/custom-tag.md",
+      ),
+    ).not.toThrow();
+    expect(() =>
+      validatePromotedMarkdown(
+        "---\nid: warp\nname: Warp\ndescription: Teleportation magic.\n---\n\nOverview body.\n",
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/warp/warp.md",
+      ),
+    ).not.toThrow();
+
+    // Applying a verdict with --content-dir containing the queued file updates its frontmatter on disk.
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "spheres-iq-disk-"));
+    try {
+      const contentDir = path.join(tmpDir, "content");
+      const entryRel =
+        "sites/spheres/src/content/apoc/power/spheres/warp/talents/blink-step.md";
+      const entryPath = path.join(
+        contentDir,
+        "apoc/power/spheres/warp/talents/blink-step.md",
+      );
+      fs.mkdirSync(path.dirname(entryPath), { recursive: true });
+      fs.writeFileSync(
+        entryPath,
+        "---\nid: blink-step\nname: Blink Step\ntags: []\n---\n\nTeleport 10 feet as a swift action.\n",
+      );
+      const qFile = path.join(tmpDir, "import-queue.json");
+      writeImportQueue(
+        qFile,
+        upsertQueueEntries(
+          createEmptyQueue("sha-disk"),
+          [
+            {
+              slug: "blink-step-page",
+              title: "Blink Step",
+              category: "sphere",
+              system: "power",
+              archiveSha: "sha-disk",
+              files: [entryRel],
+              missingSummaries: [entryRel],
+            },
+          ],
+          { archiveHead: "sha-disk", updatedAt: "2026-12-07T00:00:00Z" },
+        ),
+      );
+      const verdictFile = path.join(tmpDir, "verdict.json");
+      fs.writeFileSync(
+        verdictFile,
+        JSON.stringify({
+          slug: "blink-step-page",
+          archiveSha: "sha-disk",
+          verdict: "validated",
+          notes: "Verified text and authored summary.",
+          summaries: {
+            [entryRel]: "Teleport up to 10 feet as a swift action.",
+          },
+        }),
+      );
+      const res = runPromoteCli(
+        parsePromoteCli([
+          "--apply-verdict",
+          verdictFile,
+          "--queue-file",
+          qFile,
+          "--content-dir",
+          contentDir,
+        ]),
+      );
+      expect(res.mode).toBe("apply-verdict");
+      const updatedDisk = fs.readFileSync(entryPath, "utf8");
+      expect(updatedDisk).toContain(
+        "summary: Teleport up to 10 feet as a swift action.",
+      );
+      expect(updatedDisk).toContain("Teleport 10 feet as a swift action.");
+      const updatedQueue = readImportQueue(qFile);
+      expect(updatedQueue.items[0].missingSummaries).toBeUndefined();
+      expect(updatedQueue.items[0].summaries?.[entryRel]).toBe(
+        "Teleport up to 10 feet as a swift action.",
+      );
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
 

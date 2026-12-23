@@ -170,16 +170,19 @@ Queued entries on `origin/import-queue` originate from an external community wik
 
 Required isolation contract:
 
-1. **Read-only, toolless verifier call:** Pass the converted Markdown and archive slice as delimited untrusted data to a toolless model call configured for structured JSON output only. Disable all file, shell, git, and web tools.
-2. **Strict verdict schema:** Accept only a JSON object with allowlisted keys:
+1. **Read-only, toolless verifier call:** Pass the converted Markdown and archive slice as delimited untrusted data to a toolless model call configured for structured JSON output only. Disable all file, shell, git, and web tools. Deterministic sync scripts (`sync-wikidot-rolling.mjs`) never generate summaries — they only preserve curated summaries on existing files and record files missing summaries in `missingSummaries`.
+2. **Strict verdict schema (including LLM-authored summaries):** Accept only a JSON object with allowlisted keys:
    ```json
    {
      "slug": "example-page",
      "archiveSha": "abc1234",
      "verdict": "validated",
-     "notes": "Matches Wikidot rules text with no markup or security defects."
+     "notes": "Matches Wikidot rules text with no markup or security defects.",
+     "summaries": {
+       "sites/spheres/src/content/book/might/spheres/tinker/talents/example.md": "Spend 1-2 batteries to regain martial focus as a move or swift action; 10 ranks allows immediate or free action."
+     }
    }
    ```
-   `verdict` must be `"validated"` or `"needs-review"`. `"needs-review"` requires non-empty `notes`. Unknown keys, comments, and invisible Unicode characters are rejected.
-3. **Deterministic CLI enforcement:** Apply the structured output with `bun scripts/promote-import-queue.mjs --apply-verdict <verdict.json>`. The CLI verifies `archiveSha` matches the queued item before changing status.
-4. **Deterministic promotion gates:** `scripts/promote-import-queue.mjs --promote` / `--all-validated` independently enforces that every promoted file lives under `src/content/`, ends with `.md` (plus validated `_book.yaml` with `https:`-only `buyUrl`), matches frontmatter schema (V2/V26), and passes `scripts/lib/content-security.mjs` with zero hidden comments, invisible Unicode, dangerous HTML tags, event handlers, unsafe URL protocols, or external hotlinked images. Promotion can never modify workflows, scripts, or site code.
+   `verdict` must be `"validated"` or `"needs-review"`. `"needs-review"` requires non-empty `notes`. For every entry in `missingSummaries` (and any updated entry whose mechanical rules changed), the verifier must supply a single-line plain-text mechanical summary (<= 220 chars, action/cost + core effect + key restriction, no Markdown syntax) under `summaries`. Unknown keys, out-of-scope file paths, comments, and invisible Unicode characters are rejected.
+3. **Deterministic CLI enforcement:** Apply the structured output with `bun scripts/promote-import-queue.mjs --apply-verdict <verdict.json>`. The CLI verifies `archiveSha` matches the queued item, validates every entry in `summaries` against `item.files` and content security rules, refuses `"validated"` while required `missingSummaries` remain uncovered, updates queued Markdown frontmatter on disk when present, and stores verified `summaries` in `docs/import-queue.json`.
+4. **Deterministic promotion gates:** `scripts/promote-import-queue.mjs --promote` / `--all-validated` injects any verified `summaries` from `docs/import-queue.json`, then independently enforces that every promoted file lives under `src/content/`, ends with `.md` (plus validated `_book.yaml` with `https:`-only `buyUrl`), matches frontmatter schema (V2/V26), includes a non-empty, single-line LLM-authored `summary:` on all content entries (excluding tags and sphere overview files), and passes `scripts/lib/content-security.mjs` with zero hidden comments, invisible Unicode, dangerous HTML tags, event handlers, unsafe URL protocols, or external hotlinked images. Promotion can never modify workflows, scripts, or site code.
