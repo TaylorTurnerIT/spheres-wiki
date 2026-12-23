@@ -630,11 +630,30 @@ describe("scripts/sync-wikidot-rolling", () => {
       expect(updatedRaw).toContain("summary: Curated quick summary.");
       expect(updatedRaw).toContain("Move 15 feet as a swift action.");
 
+      const newTalentRaw = fs.readFileSync(
+        path.join(
+          env.contentDir,
+          "ultimate-spheres-of-power/power/spheres/sample/talents/brand-new-step.md",
+        ),
+        "utf8",
+      );
+      expect(newTalentRaw).not.toContain("summary:");
+
+      expect(result.missingSummaries).toEqual([
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/sample/talents/brand-new-step.md",
+      ]);
+      expect(fs.readFileSync(env.summaryOut, "utf8")).toContain(
+        "### Missing LLM Summaries (1)",
+      );
+
       const queue = JSON.parse(fs.readFileSync(queueFile, "utf8"));
       expect(queue.items).toHaveLength(1);
       expect(queue.items[0].files).toEqual([
         "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/sample/talents/brand-new-step.md",
         "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/sample/talents/quick-step.md",
+      ]);
+      expect(queue.items[0].missingSummaries).toEqual([
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/spheres/sample/talents/brand-new-step.md",
       ]);
     } finally {
       env.cleanup();

@@ -26,6 +26,7 @@ import {
   upsertQueueEntries,
   writeImportQueue,
 } from "./lib/import-queue.mjs";
+import { requiresEntrySummary } from "./lib/import-queue-guards.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -219,6 +220,13 @@ function formatRollingSummary(report) {
       "pages",
     ),
   );
+  lines.push(
+    ...formatCollapsibleList(
+      "Missing LLM Summaries",
+      (report.missingSummaries ?? []).map((relPath) => `- \`${relPath}\``),
+      "files",
+    ),
+  );
   const skippedLines = [
     ...report.skippedOutOfScope.map((p) => `- \`${p.slug}\` (out-of-scope)`),
     ...report.skippedMeta.map((p) => `- \`${p.slug}\` (meta)`),
@@ -248,6 +256,7 @@ function buildEmptyReport(base) {
     queueEnabled: Boolean(base.queueEnabled),
     queueUpdated: false,
     queuedSlugs: [],
+    missingSummaries: [],
     changedPages: 0,
     inScope: [],
     skippedMeta: [],
@@ -272,6 +281,25 @@ function finalizeReport(report, summaryOut) {
   return report;
 }
 
+function findMissingSummaryPaths(items, changedPaths) {
+  const changedSet = new Set(changedPaths);
+  return [
+    ...new Set(
+      items
+        .filter((item) => {
+          if (!changedSet.has(item.relPath)) return false;
+          const contentPath = toContentRelPath(item.relPath);
+          const summary = item.frontmatter?.summary;
+          return (
+            requiresEntrySummary(contentPath) &&
+            !(typeof summary === "string" && summary.trim())
+          );
+        })
+        .map((item) => toContentRelPath(item.relPath)),
+    ),
+  ].sort();
+}
+
 function applyConversionOutcome(report, conversion, missingErrors) {
   const missingFileErrors = conversion.missingFiles.map(
     (f) => `Missing archive file: ${f}`,
@@ -290,6 +318,10 @@ function applyConversionOutcome(report, conversion, missingErrors) {
   report.written = pipeline.written;
   report.warnings = pipeline.warnings;
   report.quarantined = pipeline.quarantined;
+  report.missingSummaries = findMissingSummaryPaths(pipeline.planned, [
+    ...conversion.createdPaths,
+    ...conversion.updatedPaths,
+  ]);
   report.errors = [...missingErrors, ...missingFileErrors, ...pipeline.errors];
 }
 
@@ -395,6 +427,10 @@ function buildQueueEntryForPage(cls, pageItems, ctx) {
   const files = [
     ...new Set(changedPageItems.map((item) => toContentRelPath(item.relPath))),
   ].sort();
+  const missingSummaries = findMissingSummaryPaths(
+    changedPageItems,
+    changedSet,
+  );
   const meta = resolvePageMetadata(cls, pageItems, files);
   const pipeline = conversion.pipelineResult ?? {
     warnings: [],
@@ -414,6 +450,7 @@ function buildQueueEntryForPage(cls, pageItems, ctx) {
     archiveSha: archiveHead,
     wikidotUrl: `https://spheresofpower.wikidot.com/${cls.slug}`,
     files,
+    ...(missingSummaries.length > 0 ? { missingSummaries } : {}),
     liveHref: computeLiveHref({
       category: cls.category,
       system: cls.system,
@@ -456,6 +493,9 @@ function updateImportQueueIfRequested(ctx, classified, conversion) {
   writeImportQueue(queueFile, nextQueue);
   report.queueUpdated = true;
   report.queuedSlugs = entries.map((entry) => entry.slug);
+  report.missingSummaries = [
+    ...new Set(entries.flatMap((entry) => entry.missingSummaries ?? [])),
+  ].sort();
 }
 
 function executeRollingSyncCore(ctx) {
