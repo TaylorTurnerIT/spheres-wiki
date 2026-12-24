@@ -1,6 +1,122 @@
 {
   "schemaVersion": 1,
-  "updatedAt": null,
-  "archiveHead": "b065422644335aa4252faa082298232b108d03bb",
-  "items": []
+  "updatedAt": "2026-11-01T23:29:16Z",
+  "archiveHead": "45020e884898154241a73a232b5707408bfcd9a6",
+  "items": [
+    {
+      "slug": "nature-2",
+      "title": "nature-2",
+      "category": "sphere",
+      "system": "power",
+      "edition": "ultimate",
+      "bookSlug": "ultimate-spheres-of-power",
+      "changeType": "updated",
+      "status": "pending",
+      "queuedAt": "2026-11-01T23:29:16Z",
+      "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
+      "wikidotUrl": "https://spheresofpower.wikidot.com/nature-2",
+      "files": [
+        "sites/spheres/src/content/ultimate-spheres-of-power/power/articles/wild-magic-nature.md"
+      ],
+      "liveHref": "/power/nature-2/",
+      "metrics": {
+        "recall": 1,
+        "changedNumbers": [],
+        "changedNegations": [],
+        "warnings": [],
+        "quarantinedCount": 0
+      },
+      "reviewNotes": null,
+      "reviewedAt": null
+    },
+    {
+      "slug": "origins",
+      "title": "Origins",
+      "category": "article",
+      "system": "power",
+      "edition": null,
+      "bookSlug": "spheres-of-origin",
+      "changeType": "new",
+      "status": "pending",
+      "queuedAt": "2026-11-01T23:29:16Z",
+      "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
+      "wikidotUrl": "https://spheresofpower.wikidot.com/origins",
+      "files": [
+        "sites/spheres/src/content/spheres-of-origin/power/articles/origins.md"
+      ],
+      "missingSummaries": [
+        "sites/spheres/src/content/spheres-of-origin/power/articles/origins.md"
+      ],
+      "liveHref": "/power/articles/origins/",
+      "metrics": {
+        "recall": 1,
+        "changedNumbers": [],
+        "changedNegations": [],
+        "warnings": [],
+        "quarantinedCount": 0
+      },
+      "reviewNotes": null,
+      "reviewedAt": null
+    },
+    {
+      "slug": "tinker-legendary-talents",
+      "title": "Tinker Legendary Talents",
+      "category": "sphere",
+      "system": "might",
+      "edition": null,
+      "bookSlug": "ultimate-engineering",
+      "changeType": "updated",
+      "status": "pending",
+      "queuedAt": "2026-11-01T23:29:16Z",
+      "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
+      "wikidotUrl": "https://spheresofpower.wikidot.com/tinker-legendary-talents",
+      "files": [
+        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/workaround-craftsmanship.md"
+      ],
+      "missingSummaries": [
+        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/workaround-craftsmanship.md"
+      ],
+      "liveHref": "/might/tinker/",
+      "metrics": {
+        "recall": 1,
+        "changedNumbers": [],
+        "changedNegations": [],
+        "warnings": [],
+        "quarantinedCount": 0
+      },
+      "reviewNotes": null,
+      "reviewedAt": null
+    },
+    {
+      "slug": "tinker-talents",
+      "title": "Tinker Talents",
+      "category": "sphere",
+      "system": "might",
+      "edition": null,
+      "bookSlug": "ultimate-engineering",
+      "changeType": "updated",
+      "status": "pending",
+      "queuedAt": "2026-11-01T23:29:16Z",
+      "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
+      "wikidotUrl": "https://spheresofpower.wikidot.com/tinker-talents",
+      "files": [
+        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/lock-in.md",
+        "sites/spheres/src/content/ultimate-engineering/might/spheres/tinker/talents/aviation-set.md",
+        "sites/spheres/src/content/ultimate-engineering/might/spheres/tinker/talents/multifunctional-gizmos.md"
+      ],
+      "missingSummaries": [
+        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/lock-in.md"
+      ],
+      "liveHref": "/might/tinker/",
+      "metrics": {
+        "recall": 1,
+        "changedNumbers": [],
+        "changedNegations": [],
+        "warnings": [],
+        "quarantinedCount": 0
+      },
+      "reviewNotes": null,
+      "reviewedAt": null
+    }
+  ]
 }
