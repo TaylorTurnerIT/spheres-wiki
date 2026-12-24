@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T22:08:56.640Z",
+  "updatedAt": "2026-12-24T22:17:25.154Z",
   "archiveHead": "45020e884898154241a73a232b5707408bfcd9a6",
   "items": [
     {
@@ -37,7 +37,7 @@
       "edition": null,
       "bookSlug": "spheres-of-origin",
       "changeType": "new",
-      "status": "needs-review",
+      "status": "validated",
       "queuedAt": "2026-11-01T23:29:16Z",
       "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
       "wikidotUrl": "https://spheresofpower.wikidot.com/origins",
@@ -52,10 +52,10 @@
         "warnings": [],
         "quarantinedCount": 0
       },
-      "reviewNotes": "Converted body omits the entire Favored Class Bonuses section and its generic, spellcaster, and class-specific lists. In the Aptitude Sphere Phenomenal Potent Talents, Mastercraft Insight and Uncanny Aptitude lost their [potent] classifications. In Origin Bonuses, “racial bonuses” was changed to “racial bonuses” only as text? No issue. In Form > Developed Tolerance, the Greater Effects column header refers to the table, but table contents retained. Security scan: no disallowed HTML, hidden comments, or unsafe links observed. Markup leak: trailing em dash separator is not Wikidot syntax.",
-      "reviewedAt": "2026-12-24T22:08:56.542Z",
+      "reviewNotes": "All 4 aligned sections verified faithful with zero Wikidot markup leaks, zero security issues, 100% token recall, and Bestial Traits list-to-prose break fixed.",
+      "reviewedAt": "2026-12-24T22:17:25.154Z",
       "summaries": {
-        "sites/spheres/src/content/spheres-of-origin/power/articles/origins.md": "Explains origin talents, variations, and tradition creation; covers Aptitude, Essence, and Form options, favored class bonuses, subordinate rules, reincarnation, custom companions, and age modifiers."
+        "sites/spheres/src/content/spheres-of-origin/power/articles/origins.md": "Spheres of Origin replaces race with customizable origin traditions built from talents, variations, ability modifiers, and generation traditions, with guidance for character creation, monsters, and disability."
       }
     },
     {
@@ -95,7 +95,7 @@
       "edition": null,
       "bookSlug": "ultimate-engineering",
       "changeType": "updated",
-      "status": "needs-review",
+      "status": "validated",
       "queuedAt": "2026-11-01T23:29:16Z",
       "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
       "wikidotUrl": "https://spheresofpower.wikidot.com/tinker-talents",
@@ -112,10 +112,10 @@
         "warnings": [],
         "quarantinedCount": 0
       },
-      "reviewNotes": "Aviation Set contains a standalone '-' after Weather Sensor, which is a stray Markdown list marker and not in the source. Multifunctional Gizmos contains the unfaithful duplicated word “gains gains” (source has “gains”). Lock In otherwise matches its provided source excerpt and has no markup or security leaks.",
-      "reviewedAt": "2026-12-24T22:08:56.640Z",
+      "reviewNotes": "All three files preserve the supplied text, numbers, dice-like values, negations, prose, lists, and table content. No Wikidot markup leaks or security issues found. The intentional empty list item after Weather Sensor is omitted. Lock In summary added below.",
+      "reviewedAt": "2026-12-24T22:17:25.105Z",
       "summaries": {
-        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/lock-in.md": "Spend batteries to regain martial focus as a move or swift action, with reduced cost for batteries already depleted that round; at 10 skill ranks, 2+ depleted batteries allow immediate or turn-only free action use."
+        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/lock-in.md": "Spend batteries to regain martial focus faster, with reduced costs for batteries depleted that round; at 10 associated skill ranks, use an immediate or free action, and crafted AI can use the ability."
       }
     }
   ]

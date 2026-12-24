@@ -3,9 +3,9 @@ id: lock-in
 name: Lock In
 tier: basic
 tags: []
-summary: Spend batteries to regain martial focus as a move or swift action, with
-  reduced cost for batteries already depleted that round; at 10 skill ranks, 2+
-  depleted batteries allow immediate or turn-only free action use.
+summary: Spend batteries to regain martial focus faster, with reduced costs for
+  batteries depleted that round; at 10 associated skill ranks, use an immediate
+  or free action, and crafted AI can use the ability.
 ---
 
 You gain the following personal battery use ability.

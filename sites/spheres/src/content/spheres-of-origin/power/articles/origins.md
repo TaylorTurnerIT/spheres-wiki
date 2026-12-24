@@ -2,9 +2,9 @@
 id: origins
 name: Origins
 tags: []
-summary: Explains origin talents, variations, and tradition creation; covers
-  Aptitude, Essence, and Form options, favored class bonuses, subordinate rules,
-  reincarnation, custom companions, and age modifiers.
+summary: Spheres of Origin replaces race with customizable origin traditions
+  built from talents, variations, ability modifiers, and generation traditions,
+  with guidance for character creation, monsters, and disability.
 ---
 
 ## Spheres of Origin
@@ -1766,8 +1766,8 @@ For each bonus or penalty a character possesses to Strength, Dexterity, or Const
 First, the character loses all Form sphere talents, Form sphere variations, and any talents granted by Form sphere variations.
 
 - For each Form sphere talent replaced that wasn't granted by a variation, replace it with another random talent of the same category that the character could fit into that slot (replacing a potent talent with a potent talent, a utility talent with a utility talent). Roll randomly to determine which talents replace the previous talents.
- - If a character selected 2 potent talents with their origin tradition, there is a 25% chance that one of these potent talents is replaced by 3 auxiliary talents and a utility talent.
- - If a character selected 1 potent talent with their origin tradition, there is a 20% chance that their auxiliary and utility talents are replaced by a second potent talent.
+  - If a character selected 2 potent talents with their origin tradition, there is a 25% chance that one of these potent talents is replaced by 3 auxiliary talents and a utility talent.
+  - If a character selected 1 potent talent with their origin tradition, there is a 20% chance that their auxiliary and utility talents are replaced by a second potent talent.
 - The character gains 1d6-3 Form sphere variations (minimum 0), with new talents and bonuses granted from these Form sphere variations being determined randomly from among selectable options.
 - New Form sphere talents granted from non-Form sphere variations are determined randomly from among selectable options.
 - At GM discretion, certain Aptitude or Essence sphere talents and variations may also be replaced or added as if they were Form talents and variations.
@@ -1881,6 +1881,7 @@ A character who selects the Improved Animal Companion legendary talent may creat
 
 - Aptitude sphere (Scent x2)
 - Form sphere (Focused Mauler, Improved Natural Attack (bite), Natural Attack (bite))
+
 **Bestial Traits:** Grab (bite)
 
 ### Custom Familiar Base
@@ -1933,6 +1934,7 @@ A character who gains an Improved Familiar through a feat, talent, or class feat
 
 - Aptitude sphere (Keen Senses, Scent x2)
 - Form sphere (Fleet Movement, Natural Attack (bite))
+
 **Familiar Bonus:** +2 to Will saves
 
 ### Cohorts and Origin Traditions
@@ -2106,6 +2108,7 @@ Some mascots are even smaller than the average. These trade out Specialized Trai
 
 - Lost To Oblivion
 - Slow Maturation 2x
+
 **Boons:**
 
 - Long-Lived 3x

@@ -40,7 +40,7 @@ Rather than use a weight limitation, GMs are encouraged to abstract creature and
 **Transmission**: You learn how to craft the following *detector*:
 
 - **Weather Sensor (gizmo)**: This *detector* can determine future weather patterns within its signal area up to 1 day per gizmo level. This forecasts the weather, including type of weather, temperature, rainfall, dangerous or adverse conditions, etc. This *detector* cannot forecast magical or unnatural weather conditions, but when sensing an area under magical or unnatural weather conditions, indicates the direction of the weather's influence.
--
+
 **Transportation**: You learn to craft *mechanoids* with the following upgrades:
 
 - **Transport Flight (upgrade)**: The *mechanoid* gains an innate glider. In addition, the *mechanoid* gains a number of ranks in Fly equal to its gizmo level. If the *mechanoid's* gizmo level is 5 or greater, the *mechanoid* also gains an innate personal aviation gizmo.
