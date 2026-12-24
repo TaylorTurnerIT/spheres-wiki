@@ -26,9 +26,15 @@ Four player-facing systems: **Power**, **Might**, **Guile**, **Champions**. Path
 - **Bun ≥ 1.1.0**
 - Deployed to **GitHub Pages** at `https://spheres.wiki/` (root base path `/`, `astro.config.mjs`)
 
-## Development Isolation
+## Development Isolation & Storage Hygiene
 
 All agents and contributors **MUST** use git worktrees for development isolation (e.g. `git worktree add -b <branch> .worktrees/<branch>`). Do not make active development changes or run scratch scripts directly in the root workspace. Always perform work in an isolated worktree branch and merge back.
+
+To prevent local disk bloat and leaked processes across worktrees:
+- **Stop local servers before handoff**: Terminate every `astro dev`, `astro preview`, or other local HTTP server started during a task before finishing. Never leave detached (`ppid=1`) background servers running.
+- **Retire merged worktrees immediately**: After a PR merges, remove its worktree and prune stale git worktree records (`git worktree remove <path> && git worktree prune`) so duplicate `node_modules/`, `dist/`, `dist-akashic/`, and `.astro/` directories do not accumulate.
+- **Prevent ephemeral Node compile-cache leaks**: `flake.nix` exports a single shared `NODE_COMPILE_CACHE` path (`${XDG_CACHE_HOME:-$HOME/.cache}/spheres-wiki/node-compile-cache`). When invoking ephemeral `nix-shell` or Nix Node wrappers outside `nix develop`, always set a shared `NODE_COMPILE_CACHE` path or `NODE_DISABLE_COMPILE_CACHE=1` so `/private/tmp/nix-shell.*` does not leak ~179 MiB compile caches per run.
+- **Offload "for later" artifacts**: Follow `/Users/taylor/.agents/skills/homelab-artifact-offload/SKILL.md` for any visual captures, build evidence, or retired worktree outputs kept for later instead of accumulating them on local disk.
 
 ## Commands
 
