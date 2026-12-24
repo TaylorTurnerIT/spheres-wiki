@@ -1,11 +1,11 @@
 ---
-id: sylvan-necromancy
+id: "sylvan-necromancy"
 name: Sylvan Necromancy
 sphere: nature
 dualSphere: death
 tier: feat
-tags:
-  - dual-sphere
+
+summary: "Use (plant) geomancing abilities on corpses and reanimate dead plant life as zombies or skeletons with the grab special ability."
 ---
 
 Plant and animal matter are equally suitable focuses for your magic.

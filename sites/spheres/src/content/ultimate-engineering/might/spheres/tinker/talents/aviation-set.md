@@ -1,9 +1,9 @@
 ---
-id: aviation-set
-name: Aviation Set
-tier: basic
-tags:
-  - gizmo
+id: "aviation-set"
+name: "Aviation Set"
+tier: "basic"
+tags: ["gizmo"]
+summary: "Craft gliders, elevation lifters, personal flight gizmos, wing prosthetics, aerial routines, targeted lifters, and weather sensors."
 ---
 
 *You learn methods for flying and navigating in the air.*
@@ -38,19 +38,18 @@ Rather than use a weight limitation, GMs are encouraged to abstract creature and
 **Transmission**: You learn how to craft the following *detector*:
 
 - **Weather Sensor (gizmo)**: This *detector* can determine future weather patterns within its signal area up to 1 day per gizmo level. This forecasts the weather, including type of weather, temperature, rainfall, dangerous or adverse conditions, etc. This *detector* cannot forecast magical or unnatural weather conditions, but when sensing an area under magical or unnatural weather conditions, indicates the direction of the weather's influence.
--
 **Transportation**: You learn to craft *mechanoids* with the following upgrades:
 
 - **Transport Flight (upgrade)**: The *mechanoid* gains an innate glider. In addition, the *mechanoid* gains a number of ranks in Fly equal to its gizmo level. If the *mechanoid's* gizmo level is 5 or greater, the *mechanoid* also gains an innate personal aviation gizmo.
 
-## Table: Lifter Type
+##### Table: Lifter Type
 
 | Type | Speed | Maneuverability | Duration |
-| --- | --- | --- | --- |
+|---|---|---|---|
 | Hover<sup>1</sup> | 20 ft., +10 ft. per 4 gizmo levels | Perfect | 10 minutes per gizmo level |
 | Floater | 20 ft., +10 ft. per 4 gizmo levels | Good | 1 minute per gizmo level |
 | Spinner | 30 ft., +10 ft. per 4 gizmo levels | Average | 4 rounds per gizmo level |
 | Thruster<sup>2</sup> | 40 ft., +20 ft. per 4 gizmo levels | Clumsy | 1 round per gizmo level |
 
-<sup>1: This flight is limited to being up to 3 feet off the ground. When hovering this way, Fly checks are not required to hover or change direction. When not above a solid or liquid surface the user glides down as if using a glider gizmo.</sup>
-<sup>2: This flight is limited to moving in straight lines each time the movement is used.</sup>
+*1: This flight is limited to being up to 3 feet off the ground. When hovering this way, Fly checks are not required to hover or change direction. When not above a solid or liquid surface the user glides down as if using a glider gizmo.*
+*2: This flight is limited to moving in straight lines each time the movement is used.*

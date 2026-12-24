@@ -1,14 +1,14 @@
 ---
-id: grappling-hook
-name: Grappling Hook
-tier: basic
-tags:
-  - gizmo
+id: "grappling-hook"
+name: "Grappling Hook"
+tier: "basic"
+tags: ["gizmo"]
+summary: "Craft winch-driven grappling hooks, extendable prosthetics, weapon hookshots, cable-linked transmitters, and hooked mechanoids."
 ---
 
 *You can craft powerful grappling hooks and other similar technology.*
 
-This talent makes extensive use of the Tethered Combat rules (see **[Section 1.1: Introduction & Sphere Basics, Tethered Combat](@might:article:using-spheres-of-might)** for more).
+This talent makes extensive use of the Tethered Combat rules (see **Section 1.1: Introduction & Sphere Basics, Tethered Combat** for more).
 
 **Grappling Hook (gizmo)**: This grappling hook is connected to an automatic winch by a strong cable. **Section 1.1: Introduction & Sphere Basics, Tethered Combat** for basic information on using a grappling hook. This talent lists additional information unique to the grappling hook gizmo.
 
@@ -36,7 +36,7 @@ While extended, the user can manipulate objects at a distance, use their legs li
 
 The user may also make attacks with the extendo *prosthetic*, treating the "square" the extendo limbs have extended into as the point of origin for the user's attack (such as when making a ranged attack, determining cover, threatened squares, etc.). While the user threatens attacks of opportunity, may flank, and otherwise threatens from the extendo *prosthetic's* square, effects that increase the user's threatened area (such as the Combat Patrol feat, Guardian sphere *patrol*, and similar) do not modify or affect the extendo *prosthetic's* threatened area (and apply to the user as normal).
 
- - **Battery Use**: The user may deplete 1 battery as a free action to improve this gizmo's functions for 1 minute per gizmo level. For the gizmo's duration, the extendo *prosthetic* may be extended or retracted as a free action during the user's turn (and does not require a move action to initially extend).
+  - **Battery Use**: The user may deplete 1 battery as a free action to improve this gizmo's functions for 1 minute per gizmo level. For the gizmo's duration, the extendo *prosthetic* may be extended or retracted as a free action during the user's turn (and does not require a move action to initially extend).
 
 **Special - Sensory Set**: When this secondary function is granted to a sensory *prosthetic*, the *prosthetic* can be extended in such a way that allows the user to determine their senses from the square their senses extend into (such as extending their eyes around a corner).
 

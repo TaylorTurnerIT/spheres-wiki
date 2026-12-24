@@ -259,99 +259,78 @@ describe("Base.astro early boot cookie cache and scroll-restoring fail-safe", ()
     expect(document.documentElement.dataset.theme).toBe("dark-aon");
   });
 
-  it("removes .scroll-restoring via fail-safe timer if module reveal never runs", () => {
-    vi.useFakeTimers();
+  it("does not hide the document with .scroll-restoring even if legacy scroll-y storage exists", () => {
     sessionStorage.setItem(`scroll-y:${window.location.pathname}`, "420");
 
     runCoreEarlyBoot();
     expect(
       document.documentElement.classList.contains("scroll-restoring"),
-    ).toBe(true);
-
-    vi.advanceTimersByTime(800);
-    expect(
-      document.documentElement.classList.contains("scroll-restoring"),
     ).toBe(false);
+    expect(baseAstroSrc).not.toContain(".scroll-restoring");
+    expect(baseAstroSrc).not.toContain("scroll-y:");
   });
 
-  it("removes .scroll-restoring on error event even before fail-safe timer expires", () => {
-    vi.useFakeTimers();
-    sessionStorage.setItem(`scroll-y:${window.location.pathname}`, "300");
+  it("stamps data-has-recent pre-paint from localStorage and respects sw_ui.showRecentHistory=false", () => {
+    localStorage.setItem(
+      "spheres-wiki-recent-pages",
+      JSON.stringify([{ path: "/power/alteration/", title: "Alteration" }]),
+    );
+    runCoreEarlyBoot();
+    expect(document.documentElement.dataset.hasRecent).toBe("true");
+
+    vi.spyOn(document, "cookie", "get").mockReturnValue(
+      formatSharedUiCookie({ showRecentHistory: false }, null).split(";")[0],
+    );
+    runCoreEarlyBoot();
+    expect(document.documentElement.dataset.hasRecent).toBeUndefined();
+  });
+
+  it("stamps and clears validated custom heroLogoVars pre-paint and syncs on pageshow", () => {
+    const customTokens = Object.fromEntries(
+      wikiThemeConfig.tokenKeys.map((k) => [k, "#112233"]),
+    );
+    localStorage.setItem(wikiThemeConfig.storageKey, "custom");
+    localStorage.setItem(
+      wikiThemeConfig.customStorageKey,
+      JSON.stringify({
+        version: 1,
+        name: "Night Test",
+        polarity: "dark",
+        tokens: customTokens,
+        heroLogoVars: {
+          "--hero-p-disc-65": "#224488",
+          "--not-hero": "#ffffff",
+          "--hero-bad-value": "rgb(1,2,3)",
+        },
+      }),
+    );
 
     runCoreEarlyBoot();
+    expect(document.documentElement.dataset.theme).toBe("custom");
     expect(
-      document.documentElement.classList.contains("scroll-restoring"),
-    ).toBe(true);
-
-    window.dispatchEvent(new Event("error"));
-    expect(
-      document.documentElement.classList.contains("scroll-restoring"),
-    ).toBe(false);
-  });
-
-  it("throttles scroll saves to sessionStorage and flushes captured path before navigation", () => {
-    vi.useFakeTimers();
-    const scrollModuleMatch = baseAstroSrc.match(
-      /(const scrollKey =[\s\S]*?)<\/script>/,
+      document.documentElement.style.getPropertyValue("--hero-p-disc-65"),
+    ).toBe("#224488");
+    expect(document.documentElement.style.getPropertyValue("--not-hero")).toBe(
+      "",
     );
-    if (!scrollModuleMatch) {
-      throw new Error("Could not extract scroll module script from Base.astro");
-    }
-    Reflect.deleteProperty(window, "__spheresWikiScrollRuntime");
-    const origScrollY = window.scrollY;
-    const setItemSpy = vi.spyOn(sessionStorage, "setItem");
+    expect(
+      document.documentElement.style.getPropertyValue("--hero-bad-value"),
+    ).toBe("");
 
-    try {
-      let currentY = 100;
-      const origUrl = window.location.href;
-      window.history.replaceState(null, "", "/page-a/");
-      Object.defineProperty(window, "scrollY", {
-        get: () => currentY,
-        configurable: true,
-      });
-
-      const runnable = scrollModuleMatch[1]
-        .replace(
-          "window as typeof window & {\n      [scrollRuntimeKey]?: { save: () => void; flush: () => void };\n    }",
-          "window",
-        )
-        .replace(
-          /\s*const TOOLTIP_STUB_SEL =[\s\S]*?let pendingTimer:/,
-          "\n      let pendingTimer:",
-        )
-        .replace(/\(pathname: string, y: number\)/, "(pathname, y)")
-        .replace(/: ReturnType<typeof setTimeout> \| null/g, "")
-        .replace(/: string \| null/g, "")
-        .replace(/: number \| null/g, "")
-        .replace(/<HTMLAnchorElement>/g, "")
-        .replace(/prefetch\(target\.href\);/g, "");
-      new Function(runnable)();
-
-      window.dispatchEvent(new Event("scroll"));
-      currentY = 240;
-      window.dispatchEvent(new Event("scroll"));
-      currentY = 380;
-      window.dispatchEvent(new Event("scroll"));
-      expect(setItemSpy).not.toHaveBeenCalled();
-
-      // Simulate navigation before throttle timer fires: must flush old path & Y.
-      window.history.replaceState(null, "", "/page-b/");
-      document.dispatchEvent(new Event("astro:before-preparation"));
-      expect(setItemSpy).toHaveBeenCalledTimes(1);
-      expect(setItemSpy).toHaveBeenCalledWith("scroll-y:/page-a/", "380");
-
-      // After throttle window passes, no duplicate write happens for /page-b/.
-      vi.advanceTimersByTime(300);
-      expect(setItemSpy).toHaveBeenCalledTimes(1);
-      expect(sessionStorage.getItem("scroll-y:/page-b/")).toBeNull();
-      window.history.replaceState(null, "", origUrl);
-    } finally {
-      Object.defineProperty(window, "scrollY", {
-        value: origScrollY,
-        configurable: true,
-      });
-      Reflect.deleteProperty(window, "__spheresWikiScrollRuntime");
-    }
+    // Switching back to a built-in preset clears inline --hero-* vars on bfcache restore
+    localStorage.setItem(
+      wikiThemeConfig.storageKey,
+      wikiThemeConfig.defaultLightTheme,
+    );
+    const persistedShow = new Event("pageshow") as PageTransitionEvent;
+    Object.defineProperty(persistedShow, "persisted", { value: true });
+    window.dispatchEvent(persistedShow);
+    expect(document.documentElement.dataset.theme).toBe(
+      wikiThemeConfig.defaultLightTheme,
+    );
+    expect(
+      document.documentElement.style.getPropertyValue("--hero-p-disc-65"),
+    ).toBe("");
   });
 });
 

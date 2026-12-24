@@ -16,17 +16,39 @@
   font-weight: 700;
   src:
     local("Times New Roman Bold"), local("Liberation Serif Bold"),
-    local("Times Bold"), local("Times New Roman"), local("Liberation Serif");
+    local("Times Bold"), local("Noto Serif Bold"), local("Droid Serif Bold"),
+    local("DejaVu Serif Bold"), local("Times New Roman"),
+    local("Liberation Serif"), local("Noto Serif"), local("Droid Serif"),
+    local("DejaVu Serif");
   size-adjust: 124%;
   ascent-override: 78.71%;
   descent-override: 30%;
+  line-gap-override: 0%;
+}
+/* Dedicated metric-adjusted fallback for uppercase Cinzel headings/labels so
+   text-transform: uppercase does not overshoot by +21-33% and wrap to 2 lines. */
+@font-face {
+  font-family: "Cinzel Uppercase Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src:
+    local("Times New Roman Bold"), local("Liberation Serif Bold"),
+    local("Times Bold"), local("Noto Serif Bold"), local("Droid Serif Bold"),
+    local("DejaVu Serif Bold"), local("Times New Roman"),
+    local("Liberation Serif"), local("Noto Serif"), local("Droid Serif"),
+    local("DejaVu Serif");
+  size-adjust: 100%;
+  ascent-override: 97.6%;
+  descent-override: 37.2%;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: "Crimson Text Fallback";
   font-style: normal;
   font-weight: 400;
-  src: local("Times New Roman"), local("Liberation Serif");
+  src:
+    local("Times New Roman"), local("Liberation Serif"), local("Noto Serif"),
+    local("Droid Serif"), local("DejaVu Serif");
   size-adjust: 97.2%;
   ascent-override: 97.65%;
   descent-override: 36.07%;
@@ -38,7 +60,10 @@
   font-weight: 400;
   src:
     local("Times New Roman Italic"), local("Liberation Serif Italic"),
-    local("Times New Roman"), local("Liberation Serif");
+    local("Noto Serif Italic"), local("Droid Serif Italic"),
+    local("DejaVu Serif Italic"), local("Times New Roman"),
+    local("Liberation Serif"), local("Noto Serif"), local("Droid Serif"),
+    local("DejaVu Serif");
   size-adjust: 87.5%;
   ascent-override: 108.48%;
   descent-override: 40.07%;
@@ -50,7 +75,10 @@
   font-weight: 600;
   src:
     local("Times New Roman Bold"), local("Liberation Serif Bold"),
-    local("Times New Roman"), local("Liberation Serif");
+    local("Noto Serif Bold"), local("Droid Serif Bold"),
+    local("DejaVu Serif Bold"), local("Times New Roman"),
+    local("Liberation Serif"), local("Noto Serif"), local("Droid Serif"),
+    local("DejaVu Serif");
   size-adjust: 95.3%;
   ascent-override: 99.6%;
   descent-override: 36.79%;
@@ -62,7 +90,10 @@
   font-weight: 600;
   src:
     local("Times New Roman Bold Italic"), local("Liberation Serif Bold Italic"),
-    local("Times New Roman Bold"), local("Liberation Serif Bold");
+    local("Noto Serif Bold Italic"), local("Droid Serif Bold Italic"),
+    local("DejaVu Serif Bold Italic"), local("Times New Roman Bold"),
+    local("Liberation Serif Bold"), local("Noto Serif Bold"),
+    local("Droid Serif Bold"), local("DejaVu Serif Bold");
   size-adjust: 84.5%;
   ascent-override: 112.33%;
   descent-override: 41.49%;
@@ -74,7 +105,10 @@
   font-weight: 700;
   src:
     local("Times New Roman Bold"), local("Liberation Serif Bold"),
-    local("Times New Roman"), local("Liberation Serif");
+    local("Noto Serif Bold"), local("Droid Serif Bold"),
+    local("DejaVu Serif Bold"), local("Times New Roman"),
+    local("Liberation Serif"), local("Noto Serif"), local("Droid Serif"),
+    local("DejaVu Serif");
   size-adjust: 98.3%;
   ascent-override: 96.56%;
   descent-override: 35.66%;
@@ -86,7 +120,10 @@
   font-weight: 700;
   src:
     local("Times New Roman Bold Italic"), local("Liberation Serif Bold Italic"),
-    local("Times New Roman Bold"), local("Liberation Serif Bold");
+    local("Noto Serif Bold Italic"), local("Droid Serif Bold Italic"),
+    local("DejaVu Serif Bold Italic"), local("Times New Roman Bold"),
+    local("Liberation Serif Bold"), local("Noto Serif Bold"),
+    local("Droid Serif Bold"), local("DejaVu Serif Bold");
   size-adjust: 86.6%;
   ascent-override: 109.61%;
   descent-override: 40.48%;

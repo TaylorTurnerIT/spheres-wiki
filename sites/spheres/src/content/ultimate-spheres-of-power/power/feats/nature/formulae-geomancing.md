@@ -1,9 +1,10 @@
 ---
-id: formulae-geomancing
-name: Formulae Geomancing
+id: "formulae-geomancing"
+name: "Formulae Geomancing"
 sphere: nature
-tier: feat
 tags: []
+tier: feat
+summary: "Create extracts from an alchemist's formulae book using your Nature caster level and spell points."
 ---
 
 **Prerequisites:** Nature sphere (three or more packages).

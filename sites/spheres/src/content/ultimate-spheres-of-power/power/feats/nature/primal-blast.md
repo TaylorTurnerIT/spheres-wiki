@@ -1,11 +1,11 @@
 ---
-id: primal-blast
+id: "primal-blast"
 name: Primal Blast
 sphere: nature
 dualSphere: destruction
 tier: feat
-tags:
-  - dual-sphere
+
+summary: "Add your casting modifier instead of other ability modifiers to attack and damage rolls of destructive blasts (or blast-infused attacks) matching your geomancing."
 ---
 
 **Prerequisites:** Destruction sphere (any (blast type) talent), Nature sphere (any package).
@@ -13,7 +13,7 @@ tags:
 **Benefit:** When using a (blast type) talent from a blast type category corresponding to a geomancing talent you possess, you may add your casting ability modifier to any attack rolls and damage rolls of the destructive blast. If you do so, you do not modify attack rolls and damage rolls with your destructive blasts with your Strength modifier, Dexterity modifier, or any other ability score (if you have an ability that allows you to modify attack rolls and/or damage rolls with that ability score). On any individual attacks of which a destructive blast is being applied to a natural or weapon attack (such as with the Energy Strike talent or similar ability), Primal Blast instead modifies the attack and damage rolls of the natural or weapon attack (replacing any other ability modifier bonuses with your casting ability modifier as normal).
 
 | Geomancing Package | Blast Type Category |
-| --- | --- |
+|---|---|
 | (Air) package | Air, electric, sonic |
 | (Earth) package | Crystal, stone |
 | (Fire) package | Fire, light |

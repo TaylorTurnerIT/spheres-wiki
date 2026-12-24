@@ -1,11 +1,11 @@
 ---
-id: elemental-eye
-name: Elemental Eye
+id: "elemental-eye"
+name: "Elemental Eye"
 sphere: nature
 dualSphere: divination
+tags: []
 tier: feat
-tags:
-  - dual-sphere
+summary: "Reduce a viewing sensor's spell point cost by anchoring its appearance and movement to a nearby element you command."
 ---
 
 **Prerequisites:** Divination Sphere (viewing), Nature Sphere

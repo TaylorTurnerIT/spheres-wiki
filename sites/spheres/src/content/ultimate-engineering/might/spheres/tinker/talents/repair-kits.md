@@ -1,9 +1,9 @@
 ---
-id: repair-kits
-name: Repair Kits
-tier: basic
-tags:
-  - gizmo
+id: "repair-kits"
+name: "Repair Kits"
+tier: "basic"
+tags: ["gizmo"]
+summary: "Craft jumper and patch repair kits to restore martial focus, grant new saves, or heal objects and constructs 3 + practitioner mod times/day."
 ---
 
 *You can craft easy to use and apply repair kits as gizmos for fast maintenance on the battlefield.*

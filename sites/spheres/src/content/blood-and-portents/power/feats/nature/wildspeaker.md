@@ -1,9 +1,10 @@
 ---
-id: wildspeaker
-name: Wildspeaker
+id: "wildspeaker"
+name: "Wildspeaker"
 sphere: nature
-tier: feat
 tags: []
+tier: feat
+summary: "Make Speak With Wildlife constant and gain optional animal-focused Divination, Illusion, or Mind sphere effects."
 ---
 
 **Prerequisites:** Nature sphere (Speak With Wildlife (spirit)).

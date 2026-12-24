@@ -1,1 +1,9 @@
-@layer reset, tokens, base, prose, layout, components, utilities, overrides;
+@layer reset,
+  tokens,
+  astro,
+  base,
+  prose,
+  layout,
+  components,
+  utilities,
+  overrides;

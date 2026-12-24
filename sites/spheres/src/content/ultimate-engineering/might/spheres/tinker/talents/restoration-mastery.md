@@ -1,9 +1,9 @@
 ---
-id: restoration-mastery
-name: Restoration Mastery
-tier: advanced
-tags:
-  - gizmo
+id: "restoration-mastery"
+name: "Restoration Mastery"
+tier: "advanced"
+tags: ["gizmo"]
+summary: "Preserve corpses indefinitely in body bags, restore destroyed technology with restoration kits, and raise the dead with reanimation kits."
 ---
 
 *You develop improved techniques to repair, preserve, and restore both objects and living beings alike.*

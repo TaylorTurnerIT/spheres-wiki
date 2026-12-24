@@ -9,6 +9,20 @@
     padding: 12px 14px;
     font-size: var(--fs-sm);
   }
+  @media (min-width: 1025px) {
+    :root[data-initial-hash="true"]
+      .toc:not(.article-toc):not([data-toc-ready="true"]),
+    :root[data-initial-hash="true"]
+      .toc:not(.article-toc):not([data-toc-ready="true"])
+      ~ * {
+      visibility: hidden;
+    }
+    :root[data-initial-hash="true"]
+      .toc:not(.article-toc):not([data-toc-ready="true"])
+      .toc-sub-list {
+      transition: none;
+    }
+  }
   .toc-title {
     font-family: var(--font-display);
     font-size: var(--fs-3xs);

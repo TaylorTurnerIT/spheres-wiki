@@ -1,9 +1,9 @@
 ---
-id: disguised-gizmo
-name: Disguised Gizmo
-tier: basic
-tags:
-  - utility
+id: "disguised-gizmo"
+name: "Disguised Gizmo"
+tier: "basic"
+tags: ["utility"]
+summary: "Disguise crafted gizmos as normal objects with +1/2 ranks circumstance bonus (take 10, no type/material penalties) until activated."
 ---
 
 *You are a master of disguising your gizmos as otherwise normal objects that only expose their true functionality while used.*

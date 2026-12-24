@@ -1,4 +1,6 @@
 ---
+import recentJumpStripCssUrl from "../styles/components/recent-jump-strip.css?url";
+
 interface Props {
   id?: string;
   variant?: "hero" | "search";
@@ -10,140 +12,39 @@ const { id = "recent-jump-strip", variant = "hero" } = Astro.props;
   id={id}
   class:list={["recent-jump-strip", `recent-jump-strip--${variant}`]}
   data-recent-jump-strip
+  data-css-href={recentJumpStripCssUrl}
   aria-label="Pinned and recent pages"
   hidden
 ></nav>
 
-<script>
-  type RecentJumpStripModule = typeof import("../lib/recentJumpStrip");
-  interface TransitionBeforePreparationLike extends Event {
-    defaultPrevented: boolean;
-    loader?: () => Promise<void>;
-    newDocument?: Document;
-    signal?: AbortSignal;
-  }
-
-  const PREPARE_TIMEOUT_MS = 220;
-  let cleanupStrips = () => {};
-  let stripMod: RecentJumpStripModule | null = null;
-  let stripModPromise: Promise<RecentJumpStripModule> | null = null;
-  let stylesReady = false;
-  let mountedNode: HTMLElement | null = null;
-
-  function hasStoredRecent(): boolean {
-    try {
-      return (
-        Boolean(localStorage.getItem("spheres-wiki-recent-pages")) &&
-        localStorage.getItem("pref:show-recent-history") !== "false"
-      );
-    } catch {
-      return false;
-    }
-  }
-
-  function loadStripModule(): Promise<RecentJumpStripModule> {
-    if (!stripModPromise) {
-      stripModPromise = import("../lib/recentJumpStrip")
-        .then((mod) => {
-          stripMod = mod;
-          return mod;
-        })
-        .catch((err) => {
-          stripModPromise = null;
-          throw err;
-        });
-    }
-    return stripModPromise;
-  }
-
-  async function ensureStripAssets(): Promise<RecentJumpStripModule> {
-    const mod = stripMod ?? (await loadStripModule());
-    if (!stylesReady) {
-      await mod.preloadRecentJumpStripStyles();
-      stylesReady = true;
-    }
-    return mod;
-  }
-
-  function mountStrips(fromSwap: boolean): void {
-    const strips = document.querySelectorAll<HTMLElement>("[data-recent-jump-strip]");
-    if (strips.length === 0) return;
-    if (!fromSwap && mountedNode && mountedNode.isConnected && mountedNode === strips[0]) {
-      return;
+<style is:global>
+  @layer components {
+    .recent-jump-strip[hidden] {
+      display: none;
     }
 
-    cleanupStrips();
-    const controller = new AbortController();
-    const { signal } = controller;
-    let loaded = false;
+    :root[data-has-recent="true"] .recent-jump-strip--search[hidden] {
+      display: flex;
+      visibility: hidden;
+      pointer-events: none;
+      min-height: max(27px, calc(var(--fs-sm) * 1.25 + var(--sp-1) * 2 + 2px));
+      margin-bottom: var(--sp-4);
+    }
 
-    const attachAll = (mod: RecentJumpStripModule) => {
-      if (signal.aborted) return;
-      mountedNode = strips[0];
-      for (const strip of strips) {
-        mod.attachRecentJumpStrip(strip, signal);
+    @media (max-width: 768px) {
+      :root[data-has-recent="true"] .recent-jump-strip--hero[hidden] {
+        display: flex;
+        visibility: hidden;
+        pointer-events: none;
+        width: 100%;
+        min-height: 99px;
+        margin-top: var(--sp-3);
+        border: 1px solid transparent;
       }
-    };
 
-    const mount = () => {
-      if (loaded || signal.aborted) return;
-      loaded = true;
-      if (stripMod && stylesReady) {
-        attachAll(stripMod);
-        return;
+      :root[data-has-recent="true"] .recent-jump-strip--search[hidden] {
+        min-height: 44px;
       }
-      void ensureStripAssets()
-        .then((mod) => attachAll(mod))
-        .catch(() => {});
-    };
-
-    if (hasStoredRecent()) {
-      mount();
-    } else if (!fromSwap) {
-      document.addEventListener("spheres:recent-pages-changed", mount, {
-        once: true,
-        signal,
-      });
     }
-
-    cleanupStrips = () => {
-      mountedNode = null;
-      controller.abort();
-    };
   }
-
-  document.addEventListener("astro:before-preparation", (rawEvent) => {
-    const event = rawEvent as TransitionBeforePreparationLike;
-    if (typeof event.loader !== "function" || !hasStoredRecent()) return;
-    const originalLoader = event.loader;
-    event.loader = async () => {
-      await originalLoader();
-      if (
-        event.defaultPrevented ||
-        event.signal?.aborted ||
-        !event.newDocument?.querySelector("[data-recent-jump-strip]")
-      ) {
-        return;
-      }
-      await Promise.race([
-        ensureStripAssets().catch(() => {}),
-        new Promise<void>((resolve) => setTimeout(resolve, PREPARE_TIMEOUT_MS)),
-      ]);
-    };
-  });
-
-  document.addEventListener("astro:before-swap", () => {
-    cleanupStrips();
-    cleanupStrips = () => {};
-  });
-
-  document.addEventListener("astro:after-swap", () => {
-    if (stripMod && stylesReady) {
-      mountStrips(true);
-    }
-  });
-
-  document.addEventListener("astro:page-load", () => {
-    mountStrips(false);
-  });
-</script>
+</style>

@@ -228,8 +228,8 @@ describe("themeRuntime", () => {
     );
     expect(scriptMatch).not.toBeNull();
     const inlineScript = scriptMatch?.[1] ?? "";
-    expect(inlineScript).toContain(
-      "Object.prototype.hasOwnProperty.call(\n            legacyThemeAliases,\n            trimmed,\n          )",
+    expect(inlineScript).toMatch(
+      /Object\.prototype\.hasOwnProperty\.call\(\s*legacyThemeAliases\s*,/,
     );
 
     const originalMatchMedia = window.matchMedia;

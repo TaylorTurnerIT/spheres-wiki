@@ -312,6 +312,9 @@ const extraEarlyBootScripts = site?.extraEarlyBootScripts;
     };
 
     const hasStoredCompactView = (): boolean => {
+      if (document.documentElement.dataset.sphereCardView === "compact") {
+        return true;
+      }
       try {
         return localStorage.getItem("pref:sphere-card-view") === "compact";
       } catch {

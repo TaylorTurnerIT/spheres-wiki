@@ -6,6 +6,8 @@ tags:
   - extraordinary
 replaces:
   - bravo-unfettered-alacrity
+alters:
+  - bravo-spontaneous-technique
 summary: "At 17th level, spend 10% dodge pool for an extra prepared talent with spontaneous technique, or 20% dodge pool instead of a daily use."
 ---
 

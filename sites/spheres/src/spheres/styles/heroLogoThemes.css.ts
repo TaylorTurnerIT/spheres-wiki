@@ -14,7 +14,7 @@ import { deriveHeroLogoVars } from "@/spheres/lib/heroLogoPalette";
  */
 const defaultLight = THEME_BY_ID[wikiThemeConfig.defaultLightTheme];
 if (defaultLight) {
-  globalStyle(".hero-art", {
+  globalStyle(":root", {
     "@layer": {
       [tokensLayer]: {
         vars: deriveHeroLogoVars(defaultLight.tokens),
@@ -23,8 +23,19 @@ if (defaultLight) {
   });
 }
 
+const defaultDark = THEME_BY_ID[wikiThemeConfig.defaultDarkTheme];
+if (defaultDark) {
+  globalStyle(':root[data-theme="custom"][data-polarity="dark"]', {
+    "@layer": {
+      [tokensLayer]: {
+        vars: deriveHeroLogoVars(defaultDark.tokens),
+      },
+    },
+  });
+}
+
 for (const theme of THEMES) {
-  globalStyle(`:root[data-theme="${theme.id}"] .hero-art`, {
+  globalStyle(`:root[data-theme="${theme.id}"]`, {
     "@layer": {
       [tokensLayer]: {
         vars: deriveHeroLogoVars(theme.tokens),

@@ -1,10 +1,9 @@
 ---
-id: extra-automatons
-name: Extra Automatons
-tier: advanced
-tags:
-  - computation
-  - transportation
+id: "extra-automatons"
+name: "Extra Automatons"
+tier: "advanced"
+tags: ["computation", "transportation"]
+summary: "Increase crafted AI count by +1 and total mechanoid gizmo levels by +1 per associated skill rank; may be taken up to 3 times."
 ---
 
 **Prerequisites**: Tinker sphere ((computation) package or (transportation) package).

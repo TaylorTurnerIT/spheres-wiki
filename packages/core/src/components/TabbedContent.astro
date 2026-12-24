@@ -466,6 +466,14 @@ const deferredAnchorsJson =
     margin-top: var(--tab-nav-clearance, 65px);
   }
 
+  /* When a URL arrives with a #hash targeting a non-default tab, keep the
+     default SSR panel and its TOC hidden until tabbedContentClient activates
+     the target tab so the wrong tab and sidebar BookCard never flash or shift. */
+  :global(:root[data-initial-hash="true"]) .tabbed-content:not([data-tabs-ready="true"]) .tab-panel.active,
+  :global(:root[data-initial-hash="true"] .article-content:has(.tabbed-content:not([data-tabs-ready="true"])) .article-sidebar) {
+    display: none;
+  }
+
   .tabbed-mobile-toc {
     margin: 0 0 var(--sp-4);
   }

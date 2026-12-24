@@ -1,9 +1,9 @@
 ---
-id: advanced-arsenal
-name: Advanced Arsenal
-tier: advanced
-tags:
-  - gizmo
+id: "advanced-arsenal"
+name: "Advanced Arsenal"
+tier: "advanced"
+tags: ["gizmo"]
+summary: "Craft complex/special-material arsenal gizmos, area disruptors, force/positive/negative/sonic energy options, and extended-range disruptors and blasters."
 ---
 
 **Prerequisite**: Tinker sphere.
@@ -26,7 +26,7 @@ When crafting an arsenal gizmo, you may supply special materials, crafting the r
 
 At GM discretion, powerful items available through this talent should also be treated as an advanced minor gizmo (such as certain alchemical or technological items, expensive siege weapons, etc.).
 
-**Note - Expensive Equipment, Exotic Equipment, and More**: This ability grants potentially wide, carte-blanche access to weaponry and equipment that may not otherwise be available. For equipment that would not exist in the GM's setting, the GM should restrict a character from crafting such equipment. When crafting expensive equipment, the GM may restrict the total cost of such equipment, such as with the suggested formula 50 x (associated ranks)@@^@@2; allowing 50 gp at 1st level and 20,000 gp at 20th level, or another formula as the GM sees fit.
+**Note - Expensive Equipment, Exotic Equipment, and More**: This ability grants potentially wide, carte-blanche access to weaponry and equipment that may not otherwise be available. For equipment that would not exist in the GM's setting, the GM should restrict a character from crafting such equipment. When crafting expensive equipment, the GM may restrict the total cost of such equipment, such as with the suggested formula 50 x (associated ranks)^2; allowing 50 gp at 1st level and 20,000 gp at 20th level, or another formula as the GM sees fit.
 
 For especially higher-technology settings and games, GMs may permit crafting Starfinder weaponry using this talent (treating a Starfinder weapon as a full gizmo). A character should not be able to craft a Starfinder weapon whose weapon level is higher than the character's ranks in the associated skill. Starfinder weapons use their own rules; GMs should be prepared to adjudicate, adjust, or convert such weapons where conflicts may arise.
 

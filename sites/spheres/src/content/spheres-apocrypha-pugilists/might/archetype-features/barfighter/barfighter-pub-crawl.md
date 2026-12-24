@@ -3,8 +3,8 @@ id: barfighter-pub-crawl
 name: Pub Crawl
 archetypeId: barfighter
 level: 1
-replaces:
-  - striker-striker-art
+alters:
+  - striker-tension-techniques
 tags:
   - extraordinary
 summary: "Spend a swift action with 1 tension for +10 feet speed and difficult-terrain movement, or 3 tension for an advantaged, non-provoking combat maneuver."

@@ -152,6 +152,11 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 240px;
   }
+  :root[data-initial-hash="true"] .class-feature,
+  :root[data-initial-hash="true"] .class-feature .entry-card-block,
+  :root[data-initial-hash="true"] .trait-catalog .entry-card-block {
+    content-visibility: visible;
+  }
   .entry-card--collapsible {
     --entry-card-bg: var(--clr-bg);
     background: var(--entry-card-bg);

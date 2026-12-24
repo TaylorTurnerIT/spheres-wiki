@@ -6,9 +6,7 @@ import {
   resolveSearchClientConfig,
   type SearchClientConfig,
 } from "../contracts/searchRegistry";
-import recentJumpStripCssUrl from "../styles/components/recent-jump-strip.css?url";
 import { escapeHtml } from "./html";
-import { ensureStylesheet } from "./loadStylesheet";
 import { readStoredShowRecentHistory } from "./preferencesUi";
 import {
   clearRecentInStorage,
@@ -118,7 +116,7 @@ function resolveHeroMaxChipsWidth(container: HTMLElement): number {
  * Keeps the hero recent strip strictly within the search bar width on a single
  * row by dropping trailing chips that would overflow.
  */
-function trimOverflowingHeroChips(container: HTMLElement): void {
+export function trimOverflowingHeroChips(container: HTMLElement): void {
   if (
     !container.classList.contains("recent-jump-strip--hero") ||
     typeof getComputedStyle !== "function"
@@ -165,15 +163,19 @@ function trimOverflowingHeroChips(container: HTMLElement): void {
 
 function hideStrip(container: HTMLElement): void {
   cancelStripTransitions(container);
+  if (typeof document !== "undefined") {
+    delete document.documentElement.dataset.hasRecent;
+  }
   const isShown =
     !container.hidden && container.classList.contains("is-visible");
   if (!isShown || !hasOpacityTransition(container)) {
-    container.classList.remove("is-visible");
+    container.classList.remove("is-visible", "is-instant");
     container.innerHTML = "";
     container.hidden = true;
     return;
   }
 
+  container.classList.remove("is-instant");
   container.dataset.fadingOut = "true";
   container.classList.remove("is-visible");
 
@@ -192,7 +194,16 @@ function hideStrip(container: HTMLElement): void {
   stripTransitions.set(container, { hideTimer, onHideEnd });
 }
 
-function revealStrip(container: HTMLElement, wasHidden: boolean): void {
+function revealStrip(
+  container: HTMLElement,
+  wasHidden: boolean,
+  immediate = false,
+): void {
+  if (immediate) {
+    container.classList.add("is-instant", "is-visible");
+    return;
+  }
+  container.classList.remove("is-instant");
   if (!wasHidden && container.classList.contains("is-visible")) return;
   if (
     !hasOpacityTransition(container) ||
@@ -212,8 +223,9 @@ function revealStrip(container: HTMLElement, wasHidden: boolean): void {
   stripTransitions.set(container, state);
 }
 
-export function preloadRecentJumpStripStyles(): Promise<void> {
-  return ensureStylesheet(recentJumpStripCssUrl);
+export interface RecentJumpStripOptions {
+  /** Stamp visible synchronously without double-rAF opacity fade (cold load / View Transition swap). */
+  immediate?: boolean;
 }
 
 export function syncRecentJumpStrip(
@@ -222,6 +234,7 @@ export function syncRecentJumpStrip(
   viewportWidth: number = typeof window !== "undefined"
     ? window.innerWidth
     : 1280,
+  options: RecentJumpStripOptions = {},
 ): void {
   if (!readStoredShowRecentHistory()) {
     hideStrip(container);
@@ -236,31 +249,38 @@ export function syncRecentJumpStrip(
 
   const isHero = container.classList.contains("recent-jump-strip--hero");
   const wasHidden = container.hidden || container.dataset.fadingOut === "true";
-  ensureStylesheet(recentJumpStripCssUrl);
+  if (typeof document !== "undefined") {
+    document.documentElement.dataset.hasRecent = "true";
+  }
   cancelStripTransitions(container);
   container.innerHTML = renderRecentJumpStripHtml(
     visible,
     resolvedConfig,
     isHero,
   );
+  if (options.immediate) {
+    container.classList.add("is-instant", "is-visible");
+  }
   container.hidden = false;
   trimOverflowingHeroChips(container);
-  revealStrip(container, wasHidden);
+  revealStrip(container, wasHidden, Boolean(options.immediate));
 }
 
 export function attachRecentJumpStrip(
   container: HTMLElement,
   signal: AbortSignal,
   config?: SearchClientConfig,
+  options: RecentJumpStripOptions = {},
 ): void {
-  const render = () => syncRecentJumpStrip(container, config);
+  const render = (immediate = false) =>
+    syncRecentJumpStrip(container, config, undefined, { immediate });
   const isHero = container.classList.contains("recent-jump-strip--hero");
   let activeLimit = getMaxVisibleRecentPages(
     typeof window !== "undefined" ? window.innerWidth : 1280,
   );
   let lastParentWidth = -1;
 
-  render();
+  render(Boolean(options.immediate));
 
   container.addEventListener(
     "click",
@@ -276,7 +296,9 @@ export function attachRecentJumpStrip(
     { signal },
   );
 
-  document.addEventListener(RECENT_PAGES_CHANGED_EVENT, render, { signal });
+  document.addEventListener(RECENT_PAGES_CHANGED_EVENT, () => render(false), {
+    signal,
+  });
   window.addEventListener(
     "resize",
     () => {
@@ -288,7 +310,7 @@ export function attachRecentJumpStrip(
       ) {
         activeLimit = nextLimit;
         lastParentWidth = nextParentWidth;
-        render();
+        render(true);
       } else if (lastParentWidth < 0) {
         lastParentWidth = nextParentWidth;
       }

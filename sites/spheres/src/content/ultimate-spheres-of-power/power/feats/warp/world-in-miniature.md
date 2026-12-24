@@ -1,9 +1,10 @@
 ---
-id: world-in-miniature
-name: World In Miniature
-sphere: nature
-tier: feat
+id: "world-in-miniature"
+name: "World In Miniature"
+sphere: warp
 tags: []
+tier: feat
+summary: "Your extradimensional spaces become a tiny world that generates natural elements and resources based on your known geomancing packages."
 ---
 
 **Prerequisites:** Nature sphere, Warp sphere (Extradimensional Room (space) or Extradimensional Storage (space)).
@@ -21,5 +22,3 @@ tags: []
 **Plant:** Your world grows plantlife that produces enough food to sustain a Medium-sized creature for a day. These plants can be used for the entangle and harvest abilities any number of times per day, but they are not large enough to count as a tree.
 
 **Water:** Your world contains rivers and oceans. It produces enough clean water to sustain a Medium-sized creature for a day. You may generate fog from this water any number of times per day, though it is not large enough to produce effects such as a vortex.
-
----

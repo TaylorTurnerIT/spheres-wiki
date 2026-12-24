@@ -1,15 +1,15 @@
 ---
-id: radiation-set
-name: Radiation Set
-tier: advanced
-tags:
-  - gizmo
+id: "radiation-set"
+name: "Radiation Set"
+tier: "advanced"
+tags: ["gizmo"]
+summary: "Carbon-date samples, add radiation saves/healing, inflict radiation with infusers, sense radiation, and shield mechanoid enclosures."
 ---
 
 *You learn how to interact with dangerous radiation effects, depending on your other Tinker packages.*
 **Prerequisites**: Associated skill 5 ranks, Tinker sphere.
 
-The full rules and reference table for radiation is located in **Table: Radiation Effects** (see **[Mastering Gizmos, Detector Reference Tables](@might:article:mastering-gizmos)**):
+The full rules and reference table for radiation is located in **Table: Radiation Effects** (see **Mastering Gizmos, Detector Reference Tables**):
 
 **Radiocarbon Analyzer (requires Medical Set)**: Your chemalyzer gizmo can now carbon date a sample from any living or organic substance (usually a "carbon-based" sample). The user may spend a swift action to carbon date the sample (determining its age) with a margin of error of 1 per 100 years.
 
@@ -21,6 +21,6 @@ The full rules and reference table for radiation is located in **Table: Radiatio
 
 If the attack would target or affect an area (such as a scatter weapon, or an area of effect created by a blaster gizmo), the affected area is irradiated for 1 minute per gizmo level with low radiation.
 
-**Transmission: Radiation Sensor (gizmo)**: This *detector* gizmo senses radiation levels within its signal range. Determine the radiation level using **Table: Radiation Effects** (see **[Mastering Gizmos, Detector Reference Tables](@might:article:mastering-gizmos)**). The user may pinpoint detected targets that are irradiated more than 1 radiation level step compared to the square they occupy.
+**Transmission: Radiation Sensor (gizmo)**: This *detector* gizmo senses radiation levels within its signal range. Determine the radiation level using **Table: Radiation Effects** (see **Mastering Gizmos, Detector Reference Tables**). The user may pinpoint detected targets that are irradiated more than 1 radiation level step compared to the square they occupy.
 
 **Transportation: Radiation Resistant Enclosure**: You improve the enclosure upgrade. It now blocks the harmful effects of radiation. Creatures within the *mechanoid's* enclosure treat radiation originating from outside the sealed enclosure as 1 step less severe, +1 step per 5 gizmo levels after 5th (reducing medium to none at 10, high to none at 15, and severe to none at 20). In addition, passengers gain a +2 circumstance bonus on saving throws against radiation effects, increasing by +1 per 4 gizmo levels.

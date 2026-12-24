@@ -1,9 +1,9 @@
 ---
-id: defensive-set
-name: Defensive Set
-tier: basic
-tags:
-  - gizmo
+id: "defensive-set"
+name: "Defensive Set"
+tier: "basic"
+tags: ["gizmo"]
+summary: "Craft portable walls, reactive DR plating, saving-throw routines, hardness/shield modifications, and armored or fortified mechanoids."
 ---
 
 *You gain new methods to defend and reinforce creatures and objects alike.*
@@ -15,10 +15,10 @@ An expanded portable wall is damaged and destroyed as an unattended object, and 
 - **Battery Use**: The user may deplete 1 battery as a move action to collapse, disassemble, and make the gizmo portable again (requiring knowledge of how to set up and disassemble the portable wall or a successful proficiency check).
 - **Advanced Gizmo**: An advanced portable wall, when expanded, fills up to 1 contiguous 5 feet by 5 feet edge per gizmo level (or stops expanding once it has filled up to the space designated by the user). When expanding an advanced portable wall, the contiguous space can make corners and "turn". A creature that would be trapped or fully contained within the resulting space an advanced portable wall creates (that is unwilling) may immediately move to the nearest unoccupied space outside of the portable wall.
 
-## Table: Portable Wall
+##### Table: Portable Wall
 
 | Type | Blocks Movement | Blocks Line of Sight | Blocks Line of Effect |
-| --- | --- | --- | --- |
+|---|---|---|---|
 | Wall | Yes | Yes | Yes |
 | Fence | Yes | No | No |
 | Pane | Yes | No | Yes |
@@ -32,7 +32,7 @@ An expanded portable wall is damaged and destroyed as an unattended object, and 
 
 **Modification: Endurance Modifier (gizmo, minor)**: This *modification* is attached to an object (including other gizmos but never another endurance modifier *modification*). The attached object treats its hardness as being equal to the gizmo's hardness, or its own hardness +5, whichever is higher. This *modification* can be attached to objects of up to Medium size + 1 size category larger per 3 gizmo levels.
 
-**Modification: Expanding Shield (gizmo, minor)**: This *modification* is attached to a shield. The attached shield may be used as though it were a portable wall minor gizmo (activating and setting the portable wall down as normal). The attached shield cannot be used as a shield while it is expanded this way (and must be collapsed and made portable again to use normally as a shield.
+**Modification: Expanding Shield (gizmo, minor)**: This *modification* is attached to a shield. The attached shield may be used as though it were a portable wall minor gizmo (activating and setting the portable wall down as normal). The attached shield cannot be used as a shield while it is expanded this way (and must be collapsed and made portable again to use normally as a shield).
 
 - **Advanced Gizmo**: An advanced expanding shield functions as an advanced portable wall gizmo. In addition, the user may spend a swift action to have the attached shield change its form between a buckler, light shield, heavy shield, or tower shield; the attached shield returns to its original form if the *modification* is ever removed.
 

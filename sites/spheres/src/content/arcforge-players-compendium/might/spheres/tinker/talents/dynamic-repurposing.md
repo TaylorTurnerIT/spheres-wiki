@@ -1,8 +1,9 @@
 ---
-id: dynamic-repurposing
-name: Dynamic Repurposing
-tier: advanced
+id: "dynamic-repurposing"
+name: "Dynamic Repurposing"
+tier: "advanced"
 tags: []
+summary: "Attach Tinker batteries to charged technological items and deplete batteries to grant 1 charge per battery depleted."
 ---
 
 **Prerequisite:** Tinker sphere.

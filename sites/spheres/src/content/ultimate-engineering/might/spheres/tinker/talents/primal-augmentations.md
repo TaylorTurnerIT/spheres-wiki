@@ -1,10 +1,9 @@
 ---
-id: primal-augmentations
-name: Primal Augmentations
-tier: basic
-tags:
-  - augmentation
-  - gizmo
+id: "primal-augmentations"
+name: "Primal Augmentations"
+tier: "basic"
+tags: ["augmentation", "gizmo"]
+summary: "Craft arachnid, aquatic, ophidian, and tail prosthetics plus animal-inspired leg, natural-attack, and scent secondary functions."
 ---
 
 *You learn to create augmentations that take inspiration from animals and nature.*
@@ -17,7 +16,7 @@ tags:
 
 **Augmentation: Ophidian Prosthetic (gizmo, prosthetic)**: Ophidian *prosthetic* is a leg *prosthetic*. The user's legs are bound together into a snake-like torso ending in a tail; the user's legs become nonfunctional and the user cannot benefit from any additional legs while using the ophidian *prosthetic's* movement (including other *prosthetics*). Ophidian *prosthetic* grants the user a base land speed of 20 feet, +10 feet per 4 gizmo level, the user is treated as a quadruped for the purposes of carrying capacity, and cannot be tripped (but may still be knocked prone by other means).
 
-**Augmentation: Tail Prosthetic (gizmo, prosthetic)**: You can craft a *prosthetic* tail; a *prosthetic* tail is treated as an arm *prosthetic* for other abilities and effects (such as secondary functions). This tail can be used to hold objects as if it were a hand and can be used to retrieve objects from a belt, pouch, or other similar container as a swift action; a *prosthetic* tail cannot cannot wield weapons or shields or make attacks.
+**Augmentation: Tail Prosthetic (gizmo, prosthetic)**: You can craft a *prosthetic* tail; a *prosthetic* tail is treated as an arm *prosthetic* for other abilities and effects (such as secondary functions). This tail can be used to hold objects as if it were a hand and can be used to retrieve objects from a belt, pouch, or other similar container as a swift action; a *prosthetic* tail cannot wield weapons or shields or make attacks.
 
 **Augmentation**: You learn to craft *prosthetics* with the following secondary functions:
 

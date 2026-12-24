@@ -231,6 +231,7 @@ describe("CI build contract (deploy.yml + reusable verify-wiki.yml)", () => {
         "steps.static-build.outcome == 'success' && " +
         "steps.perf-stats.outcome == 'success' && " +
         "steps.browser-smoke.outcome == 'success' && " +
+        "steps.flash-invariants.outcome == 'success' && " +
         "steps.ux-fuzz.outcome == 'success' && " +
         "steps.perf-browser.outcome == 'success' && " +
         "steps.lighthouse.outcome == 'success'",

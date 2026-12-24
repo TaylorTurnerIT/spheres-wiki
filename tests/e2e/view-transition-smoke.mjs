@@ -169,7 +169,9 @@ export const SPHERES_SMOKE_CONFIG = {
             const frames = [];
             let active = true;
             client.on("Page.screencastFrame", ({ data, sessionId }) => {
-              void client.send("Page.screencastFrameAck", { sessionId });
+              void client
+                .send("Page.screencastFrameAck", { sessionId })
+                .catch(() => {});
               if (!active) return;
               frames.push(Buffer.from(data, "base64"));
             });

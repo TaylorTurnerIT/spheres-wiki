@@ -1,10 +1,9 @@
 ---
-id: exploration-set
-name: Exploration Set
-tier: basic
-tags:
-  - gizmo
-  - utility
+id: "exploration-set"
+name: "Exploration Set"
+tier: "basic"
+tags: ["gizmo", "utility"]
+summary: "Craft multi-movement mobility gear, altitude/fatigue enhancers, darkvision, 3D-mapping GPS, environmental armor, and locator chips."
 ---
 
 *You gain new ways to survive and succeed in dangerous environments.*

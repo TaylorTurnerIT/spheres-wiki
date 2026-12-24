@@ -2,9 +2,10 @@
 id: mage-of-spore-and-fungus
 name: Mage of Spore and Fungus
 sphere: nature
-tier: feat
 tags:
   - general
+tier: feat
+summary: "Use fungi and dead plants for plant abilities; grow mushrooms, add acid damage to entangle or barkskin, and release a sickening spore cone."
 ---
 
 **Prerequisites:** Nature sphere ((plant) package), Plant Mastery.

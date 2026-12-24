@@ -1,10 +1,9 @@
 ---
-id: advanced-field-projectors
-name: Advanced Field Projectors
-tier: advanced
-tags:
-  - gizmo
-  - modification
+id: "advanced-field-projectors"
+name: "Advanced Field Projectors"
+tier: "advanced"
+tags: ["gizmo", "modification"]
+summary: "Craft displacement, gizmo resistance, hardness, and retaliation fields, and upgrade basic personal field projectors."
 ---
 
 **Prerequisites**: Associated skill 5 ranks, Tinker sphere ((modification) package, Personal Field Projector).
@@ -12,16 +11,16 @@ tags:
 **Modification: Advanced Field Projectors**: When crafting a field projector, you may now also select from the following options:
 
 - **Modification: Displacement Field**: The user gains 20% concealment.
- - **Battery Use**: The user may deplete 1 battery as a move action to improve this gizmo's functions for 1 minute per gizmo level. For the gizmo's duration, the concealment granted to the user increases to 25%, +5% per 3 gizmo levels (maximum 50%).
+  - **Battery Use**: The user may deplete 1 battery as a move action to improve this gizmo's functions for 1 minute per gizmo level. For the gizmo's duration, the concealment granted to the user increases to 25%, +5% per 3 gizmo levels (maximum 50%).
 - **Modification: Gizmo Resistance Field (requires 5 ranks in associated skill)**: A gizmo resistance field grants the user gizmo resistance equal to 5 + gizmo level. This gizmo resistance may be raised or lowered as a move action.
- - **Battery Use**: The user may deplete 1 battery as a move action to improve this gizmo's functions for 1 minute per gizmo level. For the gizmo's duration, the gizmo resistance granted to the user is increased to 11 + gizmo level.
+  - **Battery Use**: The user may deplete 1 battery as a move action to improve this gizmo's functions for 1 minute per gizmo level. For the gizmo's duration, the gizmo resistance granted to the user is increased to 11 + gizmo level.
 - **Modification: Hardness Field (requires 10 ranks in associated skill)**: The user gains hardness 1, +1 per 4 gizmo levels.
- - **Battery Use**: The user may deplete 1 battery as a move action to improve this gizmo's functions for 1 minute per gizmo level. For the gizmo's duration, the hardness granted to the user is increased to 1, +1 per 2 gizmo levels.
+  - **Battery Use**: The user may deplete 1 battery as a move action to improve this gizmo's functions for 1 minute per gizmo level. For the gizmo's duration, the hardness granted to the user is increased to 1, +1 per 2 gizmo levels.
 
 **Note - Creatures with Hardness**: Reminder, a creature with hardness is not the same as an object with hardness. Creatures with hardness do not further reduce damage from energy attacks, ranged attacks, or other types of attacks as objects typically do (see Bestiary 5).
 
 - **Modification: Retaliation Field**: Whenever a creature damages the wearer with a melee attack, the attacker takes 1 nonlethal damage per gizmo level (minimum 1) (this damage can only affect a creature once per round). A creature suffering from damage (lethal or nonlethal) dealt by this gizmo takes a penalty on attack rolls against the user equal to 2, +1 per 10 gizmo levels.
- - **Battery Use**: Whenever a creature would take damage from this gizmo, the user can deplete 1 battery as an immediate action. The damage is increased to 3 nonlethal damage per gizmo level; a successful Fortitude saving throw reduces this to 1 nonlethal damage per gizmo level. In addition, the user may choose to have this damage be lethal damage.
+  - **Battery Use**: Whenever a creature would take damage from this gizmo, the user can deplete 1 battery as an immediate action. The damage is increased to 3 nonlethal damage per gizmo level; a successful Fortitude saving throw reduces this to 1 nonlethal damage per gizmo level. In addition, the user may choose to have this damage be lethal damage.
 
 **Special - Arsenal Set**: If you possess the Tinker sphere Arsenal Set talent, you may craft a retaliation field to deal either physical damage (bludgeoning, piercing, or slashing) or energy damage of a type you could choose with an elemental infuser.
 

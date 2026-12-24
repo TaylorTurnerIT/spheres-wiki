@@ -1,9 +1,9 @@
 ---
-id: advanced-excavation
-name: Advanced Excavation
-tier: advanced
-tags:
-  - gizmo
+id: "advanced-excavation"
+name: "Advanced Excavation"
+tier: "advanced"
+tags: ["gizmo"]
+summary: "Dig permanent tunnels with excavators, burrow through stone/metal up to hardness 15+, and burrow through enemies with explosive killer drills."
 ---
 
 *You learn to apply your excavation effects to more long term ends.*

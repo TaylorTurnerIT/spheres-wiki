@@ -1,9 +1,10 @@
 ---
-id: terrain-strider
-name: Terrain Strider
+id: "terrain-strider"
+name: "Terrain Strider"
 sphere: nature
-tier: feat
 tags: []
+tier: feat
+summary: "Gain a +4 circumstance bonus to saving throws against any Nature sphere talents or abilities from a package you possess."
 ---
 
 **Prerequisite:** Nature sphere.

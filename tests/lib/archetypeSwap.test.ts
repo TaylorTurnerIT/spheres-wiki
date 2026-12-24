@@ -419,6 +419,38 @@ describe("archetypes of real class pages", () => {
     });
     expect(missing).toEqual([]);
   });
+
+  it("blocks incompatible Bravo archetype stacks while keeping Dynamo + Eclectic compatible", () => {
+    const bravoById = new Map(
+      archetypes
+        .filter(({ key }) => key.startsWith("guile/bravo/"))
+        .map(({ key, features }) => [key.split("/")[2], features]),
+    );
+    const pairFeatures = (a: string, b: string) => [
+      ...(bravoById.get(a) ?? []),
+      ...(bravoById.get(b) ?? []),
+    ];
+    expect(
+      findArchetypeConflict(pairFeatures("allusionist", "eclectic")),
+    ).toEqual({
+      kind: "replace-alter",
+      target: "bravo-spontaneous-technique",
+      first: "eclectic",
+      second: "allusionist",
+    });
+    expect(
+      findArchetypeConflict(pairFeatures("allusionist", "quicksilver")),
+    ).not.toBeNull();
+    expect(
+      findArchetypeConflict(pairFeatures("quicksilver", "smasher")),
+    ).not.toBeNull();
+    expect(
+      findArchetypeConflict(pairFeatures("serendipitist", "daredevil")),
+    ).not.toBeNull();
+    expect(
+      findArchetypeConflict(pairFeatures("dynamo", "eclectic")),
+    ).toBeNull();
+  });
 });
 
 describe("boundLevels", () => {
@@ -519,6 +551,16 @@ describe("boundLevels", () => {
       "Bestial Trait",
       "This replaces the bestial talent gained at 8th level.",
       [8],
+    ],
+    [
+      "Scholar's Knack (Ex)",
+      "This replaces the scholar's knack chosen at 6th level and mastered imposition.",
+      [6],
+    ],
+    [
+      "Material Imposition",
+      "This replaces the material impositions at 3rd, 9th, and 15th levels as well as mastered imposition.",
+      [3, 9, 15],
     ],
   ])("reads the levels of %s", (baseName, rules, levels) => {
     expect(boundLevels(`<p>${rules}</p>`, baseName)).toEqual(levels);

@@ -1,8 +1,9 @@
 ---
-id: zoetic-geomancy
-name: Zoetic Geomancy
+id: "zoetic-geomancy"
+name: "Zoetic Geomancy"
 tier: advanced
 tags: []
+summary: "Spend 10 minutes and 3 SP to instantaneously create a friendly Huge geomancy-born elemental (or treant for plant) from a 15-ft. cube or Huge material."
 ---
 
 **Prerequisites:** Nature sphere (Deep Nature), caster level 10th.
@@ -14,7 +15,7 @@ The creature created is friendly toward you, and while you have no special empat
 **Table: Zoetic Geomancy**
 
 | Geomancing Package Required | Target | Creature |
-| --- | --- | --- |
+|---|---|---|
 | Air | 15-ft. cube of air | Huge geomancy born air elemental |
 | Earth | 15-ft. cube of dirt, sand, or stone | Huge geomancy born earth elemental |
 | Fire | 15-ft. cube of fire or lava | Huge geomancy born fire elemental |
@@ -22,5 +23,3 @@ The creature created is friendly toward you, and while you have no special empat
 | Plant | Huge vegetation | Wyrgrove treant |
 | Water | 15-ft. cube of water | Huge geomancy born water elemental |
 | Weather | 15-ft. cube of air | Huge geomancy born air elemental |
-
----

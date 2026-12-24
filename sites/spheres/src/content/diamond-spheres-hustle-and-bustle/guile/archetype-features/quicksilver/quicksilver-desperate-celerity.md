@@ -5,6 +5,8 @@ level: 6
 tags: []
 replaces:
   - bravo-uncanny-dodge
+alters:
+  - bravo-cunning-celerity
 summary: "Lets you spend 10% dodge pool at 6th level to reuse cunning celerity against an attack that still hit, with no limit beyond attacks of opportunity and dodge pool."
 ---
 

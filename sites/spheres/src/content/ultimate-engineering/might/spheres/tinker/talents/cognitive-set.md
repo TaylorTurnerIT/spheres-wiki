@@ -1,10 +1,9 @@
 ---
-id: cognitive-set
-name: Cognitive Set
-tier: basic
-tags:
-  - gizmo
-  - utility
+id: "cognitive-set"
+name: "Cognitive Set"
+tier: "basic"
+tags: ["gizmo", "utility"]
+summary: "Craft mental augmentors, memory-storing brain jacks, self-training translator routines, and mental-skill tutor routines."
 ---
 
 *You learn to craft gizmos which interface, improve, or teach new cognitive functions.*
@@ -23,10 +22,10 @@ A translator can be trained to learn new languages. A gizmo with a translator ne
 
 If the translator's host gizmo has a way to display or repeat back information (such as a display and input accommodation, audibly repeated to the user with a playback device, and so on), the translator can translate for the user in real-time (allowing them to understand the spoken language, as though they knew the language).
 
-## Table: Translator Fluency
+##### Table: Translator Fluency
 
 | Fluency | Translation Accuracy | Required Text (250 Words/Page) | Required Time (Hours) |
-| --- | --- | --- | --- |
+|---|---|---|---|
 | Basic | Content basics | 10 pages | 0.1 (6 minutes) |
 | Developed | Most content, but details are missed | 100 pages | 10 hours |
 | Fluent | As an average speaker | 1,000 pages | 100 hours |

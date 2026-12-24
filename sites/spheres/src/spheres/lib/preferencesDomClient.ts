@@ -15,9 +15,9 @@ function pushMapItem<T>(map: Map<string, T[]>, key: string, item: T): void {
   else map.set(key, [item]);
 }
 
-function indexLegacySidebarLinks(): Map<string, HTMLElement[]> {
+function indexLegacySidebarLinks(doc: Document): Map<string, HTMLElement[]> {
   const map = new Map<string, HTMLElement[]>();
-  document
+  doc
     .querySelectorAll<HTMLAnchorElement>(
       '.toc-sidebar a[href^="#"], .sphere-mobile-toc a[href^="#"]',
     )
@@ -29,9 +29,9 @@ function indexLegacySidebarLinks(): Map<string, HTMLElement[]> {
   return map;
 }
 
-function indexMainTocLinks(): Map<string, HTMLElement[]> {
+function indexMainTocLinks(doc: Document): Map<string, HTMLElement[]> {
   const map = new Map<string, HTMLElement[]>();
-  document
+  doc
     .querySelectorAll<HTMLElement>('.toc a[data-toc-item], .toc a[href^="#"]')
     .forEach((link) => {
       const itemKey = link.dataset.tocItem;
@@ -65,17 +65,17 @@ function isTargetSectionHidden(target: HTMLElement | null): boolean {
   return target.closest('[hidden]:not([hidden="until-found"])') !== null;
 }
 
-function syncMobileTocVisibility(): void {
-  document
+function syncMobileTocVisibility(doc: Document): void {
+  doc
     .querySelectorAll<HTMLElement>(".sphere-mobile-toc a[href^='#']")
     .forEach((link) => {
       const id = link.getAttribute("href")?.slice(1);
       if (!id) return;
-      const target = document.getElementById(id);
+      const target = doc.getElementById(id);
       if (!target) return;
       link.hidden = isTargetSectionHidden(target);
     });
-  document
+  doc
     .querySelectorAll<HTMLElement>(".sphere-mobile-toc-group")
     .forEach((group) => {
       const links = Array.from(
@@ -86,8 +86,8 @@ function syncMobileTocVisibility(): void {
     });
 }
 
-function syncTocCategoriesAndGroups(): void {
-  document
+function syncTocCategoriesAndGroups(doc: Document): void {
+  doc
     .querySelectorAll<HTMLElement>(".toc .toc-category")
     .forEach((category) => {
       const catLink = category.querySelector<HTMLElement>(".toc-cat-link");
@@ -98,7 +98,7 @@ function syncTocCategoriesAndGroups(): void {
         // Keep class-feature TOC categories visible when their own section is
         // still visible on the page, even if all child traits are filtered out.
         const targetId = category.dataset.tocSection;
-        const target = targetId ? document.getElementById(targetId) : null;
+        const target = targetId ? doc.getElementById(targetId) : null;
         if (target?.classList.contains("class-feature") && !target.hidden) {
           category.hidden = false;
           return;
@@ -110,14 +110,14 @@ function syncTocCategoriesAndGroups(): void {
         category.hidden = catLink.hidden;
       } else {
         const targetId = category.dataset.tocSection;
-        const target = targetId ? document.getElementById(targetId) : null;
+        const target = targetId ? doc.getElementById(targetId) : null;
         if (target) {
           category.hidden = isTargetSectionHidden(target);
         }
       }
     });
 
-  document.querySelectorAll<HTMLElement>(".toc .toc-group").forEach((group) => {
+  doc.querySelectorAll<HTMLElement>(".toc .toc-group").forEach((group) => {
     const categories = Array.from(
       group.querySelectorAll<HTMLElement>(".toc-category"),
     );
@@ -125,14 +125,15 @@ function syncTocCategoriesAndGroups(): void {
     group.hidden = !categories.some((cat) => !cat.hidden);
   });
 
-  syncMobileTocVisibility();
+  syncMobileTocVisibility(doc);
 }
 
 function syncEmptyContainers(
+  doc: Document,
   selector: string,
   itemSelector = ".entry-card-block",
 ): void {
-  document.querySelectorAll<HTMLElement>(selector).forEach((container) => {
+  doc.querySelectorAll<HTMLElement>(selector).forEach((container) => {
     if (container.dataset.prefHidden === "true") {
       container.hidden = true;
       return;
@@ -162,8 +163,8 @@ function restoreCatalogWrapper(
   }
 }
 
-function syncTraitCatalogVisibility(): void {
-  document
+function syncTraitCatalogVisibility(doc: Document): void {
+  doc
     .querySelectorAll<HTMLElement>(".trait-catalog-wrapper")
     .forEach((wrapper) => {
       const items = Array.from(
@@ -173,7 +174,7 @@ function syncTraitCatalogVisibility(): void {
       const allPrefHidden = items.every(
         (item) => item.dataset.prefHidden === "true",
       );
-      const toggle = document.querySelector<HTMLElement>(
+      const toggle = doc.querySelector<HTMLElement>(
         `.trait-catalog-toggle[aria-controls="${wrapper.id}"]`,
       );
       if (toggle) toggle.hidden = allPrefHidden;
@@ -181,22 +182,23 @@ function syncTraitCatalogVisibility(): void {
     });
 }
 
-function syncCollapsibleSections(): void {
-  syncEmptyContainers(".collapsible-section");
-  syncEmptyContainers(".dual-sphere-card", ".dual-sphere-entries > li");
+function syncCollapsibleSections(doc: Document): void {
+  syncEmptyContainers(doc, ".collapsible-section");
+  syncEmptyContainers(doc, ".dual-sphere-card", ".dual-sphere-entries > li");
   syncEmptyContainers(
+    doc,
     ".section-block",
     ".entry-card-block, .dual-sphere-card, .associated-archetype-card",
   );
-  syncEmptyContainers(".section-group", ".section-block");
-  syncEmptyContainers("[data-sphere-related]", ".section-group");
-  syncEmptyContainers(".class-archetypes-group", "li");
-  syncEmptyContainers(".class-archetypes", "li");
-  syncEmptyContainers(".arc-class-group", ".arc-entry");
+  syncEmptyContainers(doc, ".section-group", ".section-block");
+  syncEmptyContainers(doc, "[data-sphere-related]", ".section-group");
+  syncEmptyContainers(doc, ".class-archetypes-group", "li");
+  syncEmptyContainers(doc, ".class-archetypes", "li");
+  syncEmptyContainers(doc, ".arc-class-group", ".arc-entry");
   // Reads the class groups' hidden state, so it must run after the line above.
-  syncEmptyContainers(".arc-system-block", ".arc-class-group");
-  syncEmptyContainers(".arc-section", ".arc-class-group");
-  syncTraitCatalogVisibility();
+  syncEmptyContainers(doc, ".arc-system-block", ".arc-class-group");
+  syncEmptyContainers(doc, ".arc-section", ".arc-class-group");
+  syncTraitCatalogVisibility(doc);
 }
 
 /** Provenance tokens that the default Polished mode can hide or reveal. */
@@ -209,10 +211,13 @@ const EDITION_TOKEN_SELECTOR = [
   .map((token) => `[data-pref-provenance~="${token}"]`)
   .join(", ");
 
-function needsPreferencePass(prefs: ContentPreferences): boolean {
+function needsPreferencePass(
+  doc: Document,
+  prefs: ContentPreferences,
+): boolean {
   if (hasActivePreferenceExclusions(prefs)) return true;
-  if (document.querySelector('[data-pref-hidden="true"]') !== null) return true;
-  return document.querySelector(EDITION_TOKEN_SELECTOR) !== null;
+  if (doc.querySelector('[data-pref-hidden="true"]') !== null) return true;
+  return doc.querySelector(EDITION_TOKEN_SELECTOR) !== null;
 }
 
 /**
@@ -223,17 +228,18 @@ export function applyDomPreferenceFilters(
   prefs: ContentPreferences = readPreferences(undefined, {
     includeUiCookie: false,
   }),
-  options: { notify?: boolean } = {},
+  options: { notify?: boolean; doc?: Document } = {},
 ): number {
-  if (!needsPreferencePass(prefs)) return 0;
+  const doc = options.doc ?? document;
+  if (!needsPreferencePass(doc, prefs)) return 0;
 
-  const cards = document.querySelectorAll<HTMLElement>(
+  const cards = doc.querySelectorAll<HTMLElement>(
     "[data-pref-system][data-pref-provenance]",
   );
   if (cards.length === 0) return 0;
 
-  const legacyLinks = indexLegacySidebarLinks();
-  const mainLinks = indexMainTocLinks();
+  const legacyLinks = indexLegacySidebarLinks(doc);
+  const mainLinks = indexMainTocLinks(doc);
   let hiddenCount = 0;
 
   cards.forEach((card) => {
@@ -254,9 +260,9 @@ export function applyDomPreferenceFilters(
     syncTocLinkVisibility(card, !visible, legacyLinks, mainLinks);
   });
 
-  syncCollapsibleSections();
-  syncTocCategoriesAndGroups();
-  if (options.notify !== false) {
+  syncCollapsibleSections(doc);
+  syncTocCategoriesAndGroups(doc);
+  if (options.notify !== false && doc === document) {
     document.dispatchEvent(new CustomEvent("spheres:preferences-applied"));
   }
   return hiddenCount;

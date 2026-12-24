@@ -490,6 +490,8 @@ function renderResults(
   syncActiveFilterBar();
   setLoadMoreBusy(false);
 
+  resultsEl.removeAttribute("aria-busy");
+
   if (filteredTotal === 0) {
     resultsEl.innerHTML = renderEmptyStateHtml();
     loadMoreEl.hidden = true;
@@ -713,6 +715,7 @@ function showSearchError(): void {
   status.classList.remove("loading");
   status.textContent =
     "Search could not be loaded. Change the query or filters to retry.";
+  results.removeAttribute("aria-busy");
   results.innerHTML = `<div class="sp-empty" role="alert"><p>Search could not be loaded.</p><div class="sp-empty-actions"><button type="button" class="btn sp-empty-reset" data-sp-retry>Retry</button></div></div>`;
   setLoadMoreBusy(false);
   requireSearchElement<HTMLElement>("sp-load-more").hidden = true;
@@ -874,7 +877,11 @@ async function runManifestSearch(
   }
 }
 
-async function search(query: string | null, signal: AbortSignal) {
+async function search(
+  query: string | null,
+  signal: AbortSignal,
+  options: { silentStatus?: boolean } = {},
+) {
   const requestSerial = serialRunner.next();
   if (signal.aborted) return;
   lastSearchQuery = query;
@@ -888,12 +895,14 @@ async function search(query: string | null, signal: AbortSignal) {
   pageLoadState = { status: "idle" };
   syncSortControl(!useManifest);
 
-  statusEl.hidden = false;
-  statusEl.classList.add("loading");
-  statusEl.textContent = query === null ? "Loading" : "Searching";
+  if (!options.silentStatus) {
+    statusEl.hidden = false;
+    statusEl.classList.add("loading");
+    statusEl.textContent = query === null ? "Loading" : "Searching";
+  }
   syncActiveFilterBar();
   if (query !== null) {
-    resultsEl.innerHTML = "";
+    resultsEl.setAttribute("aria-busy", "true");
     requireSearchElement<HTMLElement>("sp-load-more").hidden = true;
   }
 
@@ -1047,7 +1056,7 @@ function scheduleDeferredInitialBrowse(
     ) {
       return;
     }
-    void search(null, signal);
+    void search(null, signal, { silentStatus: true });
   };
   if ("requestIdleCallback" in window) {
     const handle = window.requestIdleCallback(initialBrowse, {

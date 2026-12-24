@@ -1,9 +1,9 @@
 ---
-id: peace-and-love
-name: Peace And Love
+id: "peace-and-love"
+name: "Peace And Love"
 tier: advanced
-tags:
-  - spirit
+tags: ["spirit"]
+summary: "Project a 30-ft. (+30 ft./10 CL) mind-affecting aura giving enemies -1 to attacks; spend 1 SP as a free action for 1 round/CL to deal 1d6/4 CL nonlethal on damage."
 ---
 
 **Prerequisites:** Nature sphere, Mind sphere.

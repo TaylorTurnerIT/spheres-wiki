@@ -36,8 +36,6 @@ interface Props {
   crumbs: { label: string; href?: string }[];
   /** Entry display name (page h1) */
   name: string;
-  /** View-transition name for the title (pairs with EntryCard transitionName) */
-  transitionName?: string;
   tagIds: string[];
   tagMap: ReadonlyMap<string, CoreTagEntry>;
   bookMetaMap: ReadonlyMap<string, CoreBookMeta>;
@@ -79,7 +77,6 @@ const {
   title,
   crumbs,
   name,
-  transitionName,
   tagIds,
   tagMap,
   bookMetaMap,
@@ -168,7 +165,6 @@ const coreSpriteVariant = hasNoteCallout
       <h1
         class={`page-title ${sysConfig.cssKey}`}
         id="overview"
-        transition:name={transitionName}
         data-pagefind-weight="2.0"
       >
         {name}

@@ -4,6 +4,7 @@ name: Steal Face
 archetypeId: clone
 level: 1
 replaces:
+  - troubadour-performers-synergy
   - troubadour-master-of-disguise
 alters:
   - troubadour-personas

@@ -1,9 +1,9 @@
 ---
-id: pressure-jack
-name: Pressure Jack
-tier: basic
-tags:
-  - gizmo
+id: "pressure-jack"
+name: "Pressure Jack"
+tier: "basic"
+tags: ["gizmo"]
+summary: "Craft lifting pressure jacks, load-bearing and jump augmentations, push-back weapon mods, hazard pressure sensors, and mechanoid jacks."
 ---
 
 *You can craft pressurized gizmos that can push, launch, and manipulate with ease.*
@@ -33,7 +33,7 @@ As a move action, the user may pressurize the spring boots and build pressure; p
 **Transmission**: You learn how to craft the following *detector*:
 
 - **Pressure Sensor (gizmo)**: This *detector* searches for structural weaknesses. The user gains a +2 circumstance bonus, +1 per 4 gizmo levels, to skill checks to detect ground-based hazards, such as ground-based traps and hazards and ground-based environmental hazards (such as pressure plates, trip wires, unstable or weak floors, quicksand, etc.). The user is automatically granted a Perception check to notice such hazards whenever the *detector's* signal range would detect a hazard, regardless of whether the user was actively looking for such hazards, and is granted a new Perception check each round the *detector's* signal range would detect a hazard.
- - **Advanced Gizmo**: An advanced pressure sensor can detect more subtle movements, gaining the following battery use:
+  - **Advanced Gizmo**: An advanced pressure sensor can detect more subtle movements, gaining the following battery use:
   - **Battery Use**: The user may deplete 1 battery as a move action to improve this gizmo's functions for 1 round per gizmo level. For the gizmo's duration, the user gains tremorsense with a range out to the gizmo's signal range. The user may choose to automatically deplete an additional battery without an action to renew the gizmo duration when it would end.
 
 **Transportation**: You learn to craft *mechanoids* with the following upgrades:

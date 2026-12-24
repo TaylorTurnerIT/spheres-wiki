@@ -154,9 +154,4 @@ export function initSystemCollageShuffle(): void {
   document.addEventListener("astro:page-load", () => {
     shuffleAllCollageGrids();
   });
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) {
-      shuffleAllCollageGrids({ force: true });
-    }
-  });
 }
