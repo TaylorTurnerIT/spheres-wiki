@@ -4,6 +4,7 @@ name: Forsaken Lore
 archetypeId: fell-archaeologist
 level: 3
 replaces:
+  - scholar-material-imposition
   - scholar-mastered-imposition
 tags:
   - supernatural

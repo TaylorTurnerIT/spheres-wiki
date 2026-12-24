@@ -15,6 +15,8 @@ replaces:
   - bravo-capricious
 alters:
   - bravo-cunning-celerity
+  - bravo-confounding-strike
+  - bravo-incredible-stunt
 summary: "Spend kismet points instead of a dodge pool at 2nd level and perform level-gated luck deeds from 3rd to 19th level in place of dodge features."
 ---
 

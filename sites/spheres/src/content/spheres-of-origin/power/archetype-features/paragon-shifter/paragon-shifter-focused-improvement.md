@@ -5,6 +5,8 @@ archetypeId: paragon-shifter
 level: 8
 alters:
   - shifter-immunity-to-poison-ex
+  - shifter-immunity-to-disease-ex
+mutuallyExclusive: false
 tags:
   - extraordinary
 summary: "Choose between poison immunity or an origin talent at 8th level, forfeiting disease immunity at 12th if taking the origin talent."

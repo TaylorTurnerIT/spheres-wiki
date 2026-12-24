@@ -8,6 +8,8 @@ replaces:
   - bravo-quicksilver-celerity
   - bravo-dynamic-dodge
   - bravo-skirt-death
+alters:
+  - bravo-spontaneous-technique
 summary: "Spend an attack of opportunity and 10% dodge pool (+10% per 3 levels after 4th) to add identified talents (and combat feats at 7th) to spontaneous technique."
 ---
 

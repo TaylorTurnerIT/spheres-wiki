@@ -7,6 +7,8 @@ replaces:
   - agent-just-a-bad-dream
   - agent-you-do-not-know-me
   - agent-ghost
+alters:
+  - agent-discerning-strike
 tags:
   - extraordinary
 summary: "At 8th level and every 4 levels thereafter, gain a vigilante social talent using agent levels as vigilante levels."
