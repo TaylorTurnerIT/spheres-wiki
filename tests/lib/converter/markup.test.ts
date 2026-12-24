@@ -199,14 +199,23 @@ describe("converter/core/markup — blocks, tabs & trees", () => {
     const raw = [
       "* Top item",
       "-- Nested bullet",
-      "",
+      "\u00a0* Wikidot single-space nested bullet",
+      "* ",
       " **Special - 10 ranks:** You may act as an immediate action.",
+      "* Form sphere (Natural Attack)",
+      "**Bestial Traits:** Grab (bite)",
     ].join("\n");
     const md = convertWikidotToMarkdown(raw);
-    expect(md).toContain("- Top item\n  - Nested bullet");
+    expect(md).toContain(
+      "- Top item\n  - Nested bullet\n  - Wikidot single-space nested bullet",
+    );
     expect(md).toContain(
       "\n\n**Special - 10 ranks:** You may act as an immediate action.",
     );
+    expect(md).toContain(
+      "- Form sphere (Natural Attack)\n\n**Bestial Traits:** Grab (bite)",
+    );
     expect(md).not.toContain("\n **Special");
+    expect(md).not.toMatch(/^\s*-\s*$/m);
   });
 });
