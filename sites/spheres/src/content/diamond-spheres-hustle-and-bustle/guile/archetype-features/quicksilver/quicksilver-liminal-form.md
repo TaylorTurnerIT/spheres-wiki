@@ -7,6 +7,8 @@ tags:
 replaces:
   - bravo-careful-footwork
   - bravo-sudden-shift
+alters:
+  - bravo-capricious
 summary: "Spends 20% extra dodge pool on cunning celerity at 3rd level to create a movable decoy you can swap with as a swift action, or immediate at 9th with 20% miss."
 ---
 

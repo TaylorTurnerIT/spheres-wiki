@@ -406,7 +406,7 @@ function compiledBoundLevelPatterns(baseName: string): readonly RegExp[] {
   const cached = BOUND_LEVEL_PATTERNS_CACHE.get(baseName);
   if (cached) return cached;
   const name = targetNamePattern(baseName);
-  const atTarget = `\\b${name}s?(?: ability| class feature)?(?: normally)?(?: (?:gained|selected)(?: by [^.;]*?)?)? at`;
+  const atTarget = `\\b${name}s?(?: ability| class feature)?(?: normally)?(?: (?:gained|selected|chosen)(?: by [^.;]*?)?)? at`;
   const compiled = [
     `${atTarget} (${ORDINALS}) levels?`,
     `${atTarget} levels (${CARDINALS})\\b`,

@@ -4,6 +4,7 @@ name: Self Care
 archetypeId: harmacist
 level: 6
 replaces:
+  - scholar-scholars-knack
   - scholar-mastered-imposition
 tags:
   - extraordinary
