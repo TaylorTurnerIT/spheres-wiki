@@ -28,6 +28,10 @@
           shellHook = ''
             echo "🪐 Spheres Wiki dev shell  •  Bun $(bun --version)"
 
+            # Reuse one persistent Node compile cache instead of writing ~179 MiB
+            # into each ephemeral /private/tmp/nix-shell.* TMPDIR.
+            export NODE_COMPILE_CACHE="''${NODE_COMPILE_CACHE:-''${XDG_CACHE_HOME:-$HOME/.cache}/spheres-wiki/node-compile-cache}"
+
             if [ ! -d node_modules ]; then
               echo "📦 Installing bun dependencies (one-time)…"
               bun install
