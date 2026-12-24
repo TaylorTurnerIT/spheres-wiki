@@ -876,7 +876,12 @@ function isSourceOnlyLine(trimmed) {
 }
 
 function normalizeBulletMarker(rawLine) {
-  if (/^\s*\* /.test(rawLine)) return rawLine.replace(/^(\s*)\* /, "$1- ");
+  const starMatch = rawLine.match(/^([ \t]*)\* (.*)$/);
+  if (starMatch) {
+    const spaces = starMatch[1].replace(/\t/g, "  ").length;
+    const indent = spaces === 1 ? "  " : " ".repeat(spaces);
+    return `${indent}- ${starMatch[2]}`;
+  }
   if (/^--[ \t]+/.test(rawLine)) {
     return `  - ${rawLine.replace(/^--[ \t]+/, "")}`;
   }
@@ -897,16 +902,21 @@ function appendOrderedLine(orderedMatch, state, out, options) {
   out.push(state.inNote ? `> ${line}` : line);
 }
 
-function shouldSeparateBullet(cleaned, prev) {
-  return (
-    /^\s*- /.test(cleaned) &&
-    prev.trim() !== "" &&
-    !/^\s*- /.test(prev) &&
-    !prev.startsWith("|")
-  );
+function shouldSeparateListTransition(cleaned, prev) {
+  const isBullet = /^\s*- /.test(cleaned);
+  const prevIsList = /^\s*(?:- |\d+\. )/.test(prev);
+  if (isBullet && prev.trim() !== "" && !prevIsList && !prev.startsWith("|")) {
+    return true;
+  }
+  return !isBullet && cleaned.trim() !== "" && prevIsList;
 }
 
 function processListOrProseLine(rawLine, state, out, options) {
+  if (/^\s*(?:\*|#)\s*$/.test(rawLine)) {
+    state.orderedCount = 0;
+    out.push("");
+    return;
+  }
   const orderedMatch = rawLine.match(/^(\s*)#\s+(.+)$/);
   if (orderedMatch) {
     appendOrderedLine(orderedMatch, state, out, options);
@@ -920,7 +930,9 @@ function processListOrProseLine(rawLine, state, out, options) {
   const cleaned = /^\s*(?:[-*] |\d+\. )/.test(rawCleaned)
     ? rawCleaned
     : rawCleaned.replace(/^[ \t]+/, "");
-  if (shouldSeparateBullet(cleaned, out[out.length - 1] ?? "")) out.push("");
+  if (shouldSeparateListTransition(cleaned, out[out.length - 1] ?? "")) {
+    out.push("");
+  }
   out.push(state.inNote && cleaned.trim() ? `> ${cleaned.trim()}` : cleaned);
 }
 
