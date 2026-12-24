@@ -107,6 +107,7 @@ function createApplyActive(nav: HTMLElement, cached: CachedCategory[]) {
       }
     }
     if (nav.dataset.tocReady !== 'true') {
+      void nav.offsetHeight;
       nav.dataset.tocReady = 'true';
     }
   };
@@ -157,6 +158,9 @@ mountOncePerPage('core:table-of-contents', (ctx) => {
         keepActiveLinkInRailView(rail, activeSub);
       },
     });
+    if (!engine || getComputedStyle(nav).display === 'none') {
+      nav.dataset.tocReady = 'true';
+    }
   };
 
   start();

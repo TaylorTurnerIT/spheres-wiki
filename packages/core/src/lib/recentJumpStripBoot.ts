@@ -4,7 +4,11 @@
 // `astro:before-preparation` and populate `event.newDocument` synchronously
 // during `astro:before-swap` before the View Transition captures its snapshot.
 
-import { ensureStylesheet, isStylesheetPending } from "./loadStylesheet";
+import {
+  ensureStylesheet,
+  isStylesheetLoaded,
+  isStylesheetPending,
+} from "./loadStylesheet";
 
 type RecentJumpStripModule = typeof import("./recentJumpStrip");
 
@@ -80,13 +84,7 @@ function canMountSynchronously(cssHref: string): boolean {
   if (!stripMod) return false;
   if (!cssHref) return true;
   if (isStylesheetPending(cssHref)) return false;
-  const links = document.head.querySelectorAll<HTMLLinkElement>(
-    'link[rel="stylesheet"]',
-  );
-  for (const link of links) {
-    if (link.getAttribute("href") === cssHref && link.sheet) return true;
-  }
-  return false;
+  return isStylesheetLoaded(cssHref);
 }
 
 function mountStrips(targetDoc: Document, fromSwap: boolean): void {

@@ -104,10 +104,20 @@ function seedStorageOnNewDocument(page, scenario) {
         new PerformanceObserver((list) => {
           for (const entry of list.getEntries()) {
             window.__flashShiftSum += entry.value || 0;
+            const sources = (entry.sources || []).slice(0, 3).map((s) => {
+              const n = s.node;
+              const tag = n ? `${n.tagName}${n.id ? `#${n.id}` : ""}` : "null";
+              const cls =
+                n && typeof n.className === "string" && n.className.trim()
+                  ? `.${n.className.trim().split(/\s+/).slice(0, 2).join(".")}`
+                  : "";
+              return `${tag}${cls}(${Math.round(s.previousRect.top)}->${Math.round(s.currentRect.top)})`;
+            });
             window.__flashShiftEntries.push({
               value: entry.value,
-              startTime: entry.startTime,
+              startTime: Math.round(entry.startTime),
               hadRecentInput: entry.hadRecentInput,
+              sources,
             });
           }
         }).observe({ type: "layout-shift", buffered: true });
@@ -373,15 +383,17 @@ async function runBarrierScenario(browser, origin, scenario) {
     const pngB = pngA ? await page.screenshot() : null;
     const pixelDiffPct =
       pngA && pngB ? comparePngBuffers(pngA, pngB).diffPercentage : null;
-    const unfilteredCls = await page.evaluate(
-      () => window.__flashShiftSum || 0,
-    );
+    const { unfilteredCls, shiftEntries } = await page.evaluate(() => ({
+      unfilteredCls: window.__flashShiftSum || 0,
+      shiftEntries: window.__flashShiftEntries || [],
+    }));
 
     return {
       stateA,
       stateB,
       missingWaitSelectors,
       unfilteredCls,
+      shiftEntries,
       maxLandmarkDeltaPx: computeMaxLandmarkDelta(
         stateA.landmarks,
         stateB.landmarks,
@@ -747,13 +759,14 @@ async function main() {
     distDir: opts.distDir,
     baseUrl: opts.baseUrl,
   });
-  const browser = await puppeteer.launch({
-    executablePath: chromePath,
-    headless: true,
-    args: CHROME_ARGS,
-  });
+  let browser = null;
 
   try {
+    browser = await puppeteer.launch({
+      executablePath: chromePath,
+      headless: true,
+      args: CHROME_ARGS,
+    });
     const barrierResults = [];
     for (const scenario of FLASH_BARRIER_SCENARIOS) {
       const result = await runBarrierScenario(browser, server.origin, scenario);
@@ -805,7 +818,7 @@ async function main() {
       process.exitCode = 1;
     }
   } finally {
-    await browser.close();
+    if (browser) await browser.close();
     await server.close();
   }
 }

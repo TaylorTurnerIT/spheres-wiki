@@ -608,11 +608,15 @@ export function evaluateBarrierResult(scenario, result) {
   }
   const clsLimit = scenario.maxUnfilteredCls ?? 0;
   if ((result.unfilteredCls ?? 0) > clsLimit) {
+    const srcNote = (result.shiftEntries ?? [])
+      .slice(0, 2)
+      .map((e) => `[${(e.sources ?? []).join(", ")}]`)
+      .join(" ");
     pushFailure(
       failures,
       scenario.id,
       "unfilteredCls",
-      `${scenario.id}: unfiltered CLS ${result.unfilteredCls.toFixed(6)} exceeds ${clsLimit}`,
+      `${scenario.id}: unfiltered CLS ${result.unfilteredCls.toFixed(6)} exceeds ${clsLimit}${srcNote ? ` ${srcNote}` : ""}`,
       result.unfilteredCls,
       clsLimit,
     );

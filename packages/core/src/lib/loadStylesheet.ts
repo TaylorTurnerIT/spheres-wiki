@@ -58,6 +58,18 @@ function findHeadStylesheet(href: string): HTMLLinkElement | null {
   return null;
 }
 
+export function isStylesheetLoaded(href: string): boolean {
+  if (!href) return true;
+  if (typeof document === "undefined") return false;
+  const existing = findHeadStylesheet(href);
+  if (existing?.sheet) {
+    loadedHrefs.add(href);
+    pendingHrefs.delete(href);
+    return true;
+  }
+  return loadedHrefs.has(href);
+}
+
 export function isStylesheetPending(href: string): boolean {
   if (!href || typeof document === "undefined") return false;
   const existing = findHeadStylesheet(href);
@@ -101,7 +113,14 @@ export function ensureStylesheet(href: string): Promise<boolean> {
       link.removeEventListener("load", onLoad);
       link.removeEventListener("error", onError);
       pendingHrefs.delete(href);
-      if (markLoaded) loadedHrefs.add(href);
+      if (markLoaded) {
+        loadedHrefs.add(href);
+      } else if (
+        !link.sheet &&
+        (!existing || link.getAttribute(LAZY_ATTR) === "true")
+      ) {
+        link.remove();
+      }
       resolve(markLoaded);
     };
     const onLoad = () => finish(true);
