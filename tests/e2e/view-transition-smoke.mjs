@@ -151,6 +151,150 @@ export const SPHERES_SMOKE_CONFIG = {
       },
     },
     {
+      label:
+        "/ -> /contact/#drs-discord (dark-mode hash transition without white flash)",
+      async run(page, baseUrl, { assert }) {
+        await page.setViewport({
+          width: 1280,
+          height: 900,
+          deviceScaleFactor: 1,
+        });
+        await page.emulateMediaFeatures([
+          { name: "prefers-color-scheme", value: "dark" },
+        ]);
+        try {
+          await page.goto(`${baseUrl}/`, { waitUntil: "load" });
+          const assertDarkHashTransition = async (label) => {
+            const client = await page.createCDPSession();
+            const frames = [];
+            let active = true;
+            client.on("Page.screencastFrame", ({ data, sessionId }) => {
+              void client.send("Page.screencastFrameAck", { sessionId });
+              if (!active) return;
+              frames.push(Buffer.from(data, "base64"));
+            });
+            await client.send("Page.startScreencast", {
+              format: "png",
+              maxWidth: 640,
+              maxHeight: 450,
+              everyNthFrame: 1,
+            });
+            try {
+              const swapState = await page.evaluate(
+                () =>
+                  new Promise((resolve, reject) => {
+                    const timer = setTimeout(
+                      () =>
+                        reject(
+                          new Error(
+                            "Timed out waiting for /contact/#drs-discord transition",
+                          ),
+                        ),
+                      15_000,
+                    );
+                    let afterSwap = null;
+                    document.addEventListener(
+                      "astro:after-swap",
+                      () => {
+                        afterSwap = {
+                          theme: document.documentElement.dataset.theme ?? null,
+                          polarity:
+                            document.documentElement.dataset.polarity ?? null,
+                          bodyBg: getComputedStyle(document.body)
+                            .backgroundColor,
+                        };
+                      },
+                      { once: true },
+                    );
+                    document.addEventListener(
+                      "astro:page-load",
+                      () => {
+                        clearTimeout(timer);
+                        resolve({
+                          afterSwap,
+                          pageLoad: {
+                            href: location.pathname + location.hash,
+                            theme:
+                              document.documentElement.dataset.theme ?? null,
+                            polarity:
+                              document.documentElement.dataset.polarity ?? null,
+                            bodyBg: getComputedStyle(document.body)
+                              .backgroundColor,
+                          },
+                        });
+                      },
+                      { once: true },
+                    );
+                    const link = document.querySelector(
+                      'a[href="/contact/#drs-discord"]',
+                    );
+                    if (!link) {
+                      clearTimeout(timer);
+                      reject(
+                        new Error(
+                          "Missing sidebar DRS Discord link to /contact/#drs-discord",
+                        ),
+                      );
+                      return;
+                    }
+                    link.click();
+                  }),
+              );
+              await new Promise((resolve) => setTimeout(resolve, 350));
+              assert(
+                swapState.afterSwap?.polarity === "dark",
+                `${label}: polarity dropped at after-swap (${JSON.stringify(swapState.afterSwap)})`,
+              );
+              assert(
+                swapState.afterSwap?.bodyBg !== "rgb(227, 221, 214)",
+                `${label}: light-theme body background leaked at after-swap (${swapState.afterSwap?.bodyBg})`,
+              );
+              assert(
+                swapState.pageLoad.href === "/contact/#drs-discord",
+                `${label}: expected /contact/#drs-discord, got ${swapState.pageLoad.href}`,
+              );
+              assert(
+                swapState.pageLoad.polarity === "dark",
+                `${label}: polarity dropped at page-load (${JSON.stringify(swapState.pageLoad)})`,
+              );
+            } finally {
+              active = false;
+              await client.send("Page.stopScreencast").catch(() => {});
+              await client.detach().catch(() => {});
+            }
+
+            const { PNG } = await import("pngjs");
+            for (let i = 0; i < frames.length; i += 1) {
+              const png = PNG.sync.read(frames[i]);
+              let sumLum = 0;
+              const total = png.width * png.height;
+              for (let p = 0; p < png.data.length; p += 4) {
+                sumLum +=
+                  0.2126 * png.data[p] +
+                  0.7152 * png.data[p + 1] +
+                  0.0722 * png.data[p + 2];
+              }
+              const avgLum = sumLum / total;
+              assert(
+                avgLum < 120,
+                `${label}: bright light-theme flash frame #${i} detected (avg luminance ${avgLum.toFixed(1)})`,
+              );
+            }
+          };
+
+          await assertDarkHashTransition("home -> /contact/#drs-discord");
+          await page.click('a[href="/about/"]');
+          await page.waitForFunction(() => location.pathname === "/about/", {
+            timeout: 15_000,
+          });
+          await new Promise((resolve) => setTimeout(resolve, 250));
+          await assertDarkHashTransition("about -> /contact/#drs-discord");
+        } finally {
+          await page.emulateMediaFeatures([]);
+        }
+      },
+    },
+    {
       label: "/404.html",
       async run(page, baseUrl, { assert }) {
         await page.setViewport({

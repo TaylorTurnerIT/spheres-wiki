@@ -193,6 +193,7 @@ const homeTopics = buildHomeTopics({ articleMap, classMap, bookMetaMap });
     const ensureHeroQuickSearch = async (replay?: 'focus' | 'input' | 'icon' | 'open') => {
       if (signal.aborted) return;
       const mod = await warmHeroQuickSearch();
+      await mod.preloadQuickSearchStyles();
       if (signal.aborted) return;
       if (!heroModAttached) {
         heroModAttached = true;

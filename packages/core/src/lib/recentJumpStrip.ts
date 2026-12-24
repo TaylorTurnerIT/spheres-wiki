@@ -212,6 +212,10 @@ function revealStrip(container: HTMLElement, wasHidden: boolean): void {
   stripTransitions.set(container, state);
 }
 
+export function preloadRecentJumpStripStyles(): Promise<void> {
+  return ensureStylesheet(recentJumpStripCssUrl);
+}
+
 export function syncRecentJumpStrip(
   container: HTMLElement,
   config?: SearchClientConfig,

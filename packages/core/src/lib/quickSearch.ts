@@ -477,6 +477,10 @@ interface QuickSearchOptions {
   config?: SearchClientConfig;
 }
 
+export function preloadQuickSearchStyles(): Promise<void> {
+  return ensureStylesheet(searchDropdownCssUrl);
+}
+
 export function attachQuickSearch({
   input,
   resultsDiv,

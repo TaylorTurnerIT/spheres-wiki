@@ -1,8 +1,8 @@
 // Spheres-specific early-boot inline script concatenated into Base.astro's single CSP-hashed script.
 export const SPHERES_EARLY_BOOT_SCRIPT = String.raw`
-      function applyStoredUnverifiedImports() {
+      function applyStoredUnverifiedImports(r) {
         try {
-          var root = document.documentElement;
+          var root = r || document.documentElement;
           if (localStorage.getItem('pref:show-unverified-imports') === 'true') {
             root.dataset.unverifiedImports = 'on';
           } else {
@@ -11,10 +11,7 @@ export const SPHERES_EARLY_BOOT_SCRIPT = String.raw`
         } catch {}
       }
       applyStoredUnverifiedImports();
-      if (!window.__spheresUnverifiedImportsRuntime) {
-        window.__spheresUnverifiedImportsRuntime = true;
-        document.addEventListener('astro:after-swap', applyStoredUnverifiedImports);
-      }
+      onRootSwap('__spheresUnverifiedImportsRuntime', applyStoredUnverifiedImports);
       function readsDrsHidden() {
         try {
           var raw = localStorage.getItem('pref:hidden-publishers');
@@ -32,8 +29,8 @@ export const SPHERES_EARLY_BOOT_SCRIPT = String.raw`
         } catch {}
         return false;
       }
-      function applyStoredPowerEdition() {
-        var root = document.documentElement;
+      function applyStoredPowerEdition(r) {
+        var root = r || document.documentElement;
         var edition = 'polished';
         try {
           var storedEdition = localStorage.getItem('pref:power-edition');
@@ -52,8 +49,5 @@ export const SPHERES_EARLY_BOOT_SCRIPT = String.raw`
         else delete root.dataset.drsHidden;
       }
       applyStoredPowerEdition();
-      if (!window.__spheresPowerEditionRuntime) {
-        window.__spheresPowerEditionRuntime = true;
-        document.addEventListener('astro:after-swap', applyStoredPowerEdition);
-      }
+      onRootSwap('__spheresPowerEditionRuntime', applyStoredPowerEdition);
 `;
