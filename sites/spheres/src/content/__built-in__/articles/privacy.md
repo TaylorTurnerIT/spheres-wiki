@@ -81,14 +81,8 @@ This site writes small values to your browser's local and session storage to rem
     <tr>
       <td><code>spheres-wiki-custom-theme</code></td>
       <td>localStorage</td>
-      <td>Stores the validated JSON payload of user-created custom palette tokens from the Theme Builder (schema version, display name, polarity, hex tokens, and optional recipe parameters; contains no personal information or rendered HTML)</td>
+      <td>Stores the validated JSON payload of user-created custom palette tokens from the Theme Builder (schema version, display name, polarity, hex tokens, optional derived hero-emblem hex tokens, and optional recipe parameters; contains no personal information or rendered HTML)</td>
       <td>Indefinite until cleared via Reset/Delete in the Theme Builder or browser data clear</td>
-    </tr>
-    <tr>
-      <td><code>scroll-y:*</code></td>
-      <td>sessionStorage</td>
-      <td>Restores scroll position on page transitions</td>
-      <td>Current browser session only</td>
     </tr>
     <tr>
       <td><code>spheres-wiki:saved-casting-traditions</code></td>

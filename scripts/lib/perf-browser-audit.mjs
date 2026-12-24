@@ -493,6 +493,22 @@ function evaluateVtSuite(state, vt, invariants, timingVt) {
     for (const [hopId, entry] of Object.entries(profile.perHop ?? {})) {
       const label = `vt[${profileId}] ${hopId}`;
       checkErrorInvariants(state, label, entry.invariants ?? {}, invariants);
+      recordCeiling(
+        state,
+        "invariant",
+        `${label} incompleteEagerImages`,
+        entry.summary?.incompleteEagerImages?.max,
+        invariants.maxIncompleteEagerImagesAtLoad,
+        String,
+      );
+      recordCeiling(
+        state,
+        "invariant",
+        `${label} cls`,
+        entry.summary?.cls?.max,
+        invariants.maxCls,
+        (v) => v.toFixed(4),
+      );
       const hopLimits = {
         ...profileTiming.default,
         ...profileTiming.hops?.[hopId],

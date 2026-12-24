@@ -143,7 +143,7 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(preloadMatches).toHaveLength(4);
     expect(
       preloadMatches.some((tag) => tag.includes('media="(min-width: 1025px)"')),
-    ).toBe(true);
+    ).toBe(false);
     for (const tag of preloadMatches) {
       expect(tag).toContain('type="font/woff2"');
       expect(tag).toContain("crossorigin");
@@ -180,8 +180,10 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(fontsNoComments).not.toContain("font-display: optional;");
     expect(fontsNoComments).not.toContain("font-display: block;");
 
-    // Metric-adjusted fallback faces keep swap CLS near zero.
+    // Metric-adjusted fallback faces keep swap CLS near zero (including uppercase Cinzel & Android).
     expect(fonts).toContain('font-family: "Cinzel Fallback";');
+    expect(fonts).toContain('font-family: "Cinzel Uppercase Fallback";');
+    expect(fonts).toContain('local("Noto Serif")');
     expect(fonts).toContain('font-family: "Crimson Text Fallback";');
     expect(fonts).toContain("size-adjust:");
     expect(fonts).toContain("ascent-override:");
@@ -189,6 +191,9 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
     expect(fonts).toContain("line-gap-override:");
     expect(globalCss).toContain(
       '--font-display: "Cinzel", "Cinzel Fallback", Georgia, serif;',
+    );
+    expect(globalCss).toContain(
+      '--font-display-upper: "Cinzel", "Cinzel Uppercase Fallback", Georgia, serif;',
     );
     expect(globalCss).toContain(
       '--font-body: "Crimson Text", "Crimson Text Fallback", Georgia, serif;',
@@ -591,14 +596,14 @@ describe("UI and route regressions (#19, #20, #43, #48)", () => {
       "{(displayBook || Astro.slots.has('sidebar') || hasToc || hasErrata) && (",
     );
     expect(articlePage).toContain(
-      "{displayBook && <BookCard book={displayBook} />}",
+      "{displayBook && <BookCard book={displayBook} eager />}",
     );
 
     expect(callout).toContain("isDisplayableSourceBook");
     expect(callout).toContain(
       "const displayBook = isDisplayableSourceBook(book) ? book : undefined;",
     );
-    expect(callout).toContain("<BookCard book={displayBook} />");
+    expect(callout).toContain("<BookCard book={displayBook} eager />");
 
     // The rail needs a displayable book or its own content. The callout
     // inside it hides internal books by itself.

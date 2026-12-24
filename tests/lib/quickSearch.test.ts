@@ -536,9 +536,9 @@ describe("quickSearch home type-to-search and global / shortcut", () => {
     const resultsDiv = document.getElementById("search-results") as HTMLElement;
 
     attachFreshQuickSearch({ input, resultsDiv, signal: controller.signal });
-    expect(
-      document.getElementById("quick-search-narrow-styles"),
-    ).not.toBeNull();
+    // Narrow-viewport rules live in search-dropdown.css (persisted across View Transitions)
+    // rather than an injected <style> node that Astro swapHeadElements would evict.
+    expect(document.getElementById("quick-search-narrow-styles")).toBeNull();
 
     input.value = "al";
     input.dispatchEvent(new Event("input", { bubbles: true }));

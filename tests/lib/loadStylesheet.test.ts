@@ -30,11 +30,11 @@ describe("loadStylesheet", () => {
     expect(isStylesheetPending(href)).toBe(true);
 
     link.dispatchEvent(new Event("load"));
-    await p1;
+    expect(await p1).toBe(true);
     expect(isStylesheetPending(href)).toBe(false);
 
     // Subsequent calls resolve immediately without duplicating the <link>.
-    await ensureStylesheet(href);
+    expect(await ensureStylesheet(href)).toBe(true);
     expect(
       document.head.querySelectorAll(`link[rel="stylesheet"][href="${href}"]`),
     ).toHaveLength(1);
@@ -76,14 +76,14 @@ describe("loadStylesheet", () => {
     link.setAttribute("href", href);
     document.head.appendChild(link);
 
-    let resolved = false;
-    const p = ensureStylesheet(href).then(() => {
-      resolved = true;
+    let resolved: boolean | undefined;
+    const p = ensureStylesheet(href).then((loaded) => {
+      resolved = loaded;
     });
     expect(isStylesheetPending(href)).toBe(true);
     await vi.advanceTimersByTimeAsync(1500);
     await p;
-    expect(resolved).toBe(true);
+    expect(resolved).toBe(false);
     expect(isStylesheetPending(href)).toBe(false);
   });
 });

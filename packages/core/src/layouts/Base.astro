@@ -78,251 +78,29 @@ const earlyBootVars = [
 ].join("\n");
 
 const coreEarlyBootBody = String.raw`
-      var strictHexRe = /^#[0-9a-f]{6}$/i;
-      var darkIdSet = new Set(darkThemeIds);
-      var lightIdSet = new Set(lightThemeIds);
-      var parchmentIdSet = new Set(typeof parchmentThemeIds !== 'undefined' ? parchmentThemeIds : []);
-      var highContrastIdSet = new Set(highContrastThemeIds);
-      var uiC = undefined;
-      var useC = 1;
-      function readSharedUiCookie() {
-        try {
-          var rawCookie = document.cookie || '';
-          var parts = rawCookie.split(';');
-          for (var i = 0; i < parts.length; i++) {
-            var part = parts[i].trim();
-            if (part.indexOf('sw_ui=') === 0) {
-              var parsed = JSON.parse(decodeURIComponent(part.slice(6)));
-              return parsed && typeof parsed === 'object' ? parsed : {};
-            }
-          }
-        } catch {}
-        return {};
-      }
-      function getC() {
-        if (!useC) return readSharedUiCookie();
-        if (uiC === undefined) uiC = readSharedUiCookie();
-        return uiC;
-      }
-      function applyContrastAttr(root, isHigh) {
-        if (isHigh) {
-          root.dataset.contrast = 'high';
-        } else {
-          delete root.dataset.contrast;
-        }
-      }
-      function clearInlineTheme(root) {
-        root.style.removeProperty('color-scheme');
-        for (var i = 0; i < themeTokenKeys.length; i++) {
-          root.style.removeProperty(themeTokenKeys[i]);
-        }
-      }
-      function readValidCustomTheme() {
-        try {
-          var raw = localStorage.getItem(customThemeStorageKey);
-          if (!raw) return null;
-          var parsed = JSON.parse(raw);
-          if (
-            !parsed ||
-            typeof parsed !== 'object' ||
-            parsed.version !== 1 ||
-            typeof parsed.name !== 'string' ||
-            !parsed.name.trim() ||
-            (parsed.polarity !== 'light' && parsed.polarity !== 'dark') ||
-            !parsed.tokens ||
-            typeof parsed.tokens !== 'object'
-          ) {
-            return null;
-          }
-          var cleanTokens = {};
-          for (var i = 0; i < themeTokenKeys.length; i++) {
-            var key = themeTokenKeys[i];
-            var val = parsed.tokens[key];
-            if (typeof val !== 'string' || !strictHexRe.test(val.trim())) {
-              return null;
-            }
-            cleanTokens[key] = val.trim().toLowerCase();
-          }
-          var highContrast = !!(
-            parsed.spec &&
-            typeof parsed.spec === 'object' &&
-            typeof parsed.spec.minContrast === 'number' &&
-            parsed.spec.minContrast >= 7
-          );
-          return { polarity: parsed.polarity, tokens: cleanTokens, highContrast: highContrast };
-        } catch {
-          return null;
-        }
-      }
-      function onRootSwap(flag, fn) {
-        if (window[flag]) return;
-        window[flag] = true;
-        document.addEventListener('astro:before-swap', function(e) {
-          var r = e && e.newDocument && e.newDocument.documentElement;
-          if (r) fn(r);
-        });
-        document.addEventListener('astro:after-swap', function() { fn(); });
-      }
-      function applyStoredTheme(r) {
-        try {
-          var root = r || document.documentElement;
-          var stored = localStorage.getItem(themeStorageKey);
-          var trimmedStored = typeof stored === 'string' ? stored.trim() : '';
-          var cookieUi = trimmedStored ? null : getC();
-          var rawTheme = trimmedStored || (cookieUi && typeof cookieUi.theme === 'string' ? cookieUi.theme : '');
-          var trimmed = typeof rawTheme === 'string' ? rawTheme.trim() : '';
-          var prefersDark = !!(
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches
-          );
-          if (trimmed === 'custom') {
-            var custom = readValidCustomTheme();
-            if (custom) {
-              root.dataset.theme = 'custom';
-              root.dataset.polarity = custom.polarity;
-              root.dataset.themeIcon = custom.polarity === 'light' ? 'light' : 'night';
-              applyContrastAttr(root, custom.highContrast);
-              root.style.colorScheme = custom.polarity;
-              for (var i = 0; i < themeTokenKeys.length; i++) {
-                var key = themeTokenKeys[i];
-                root.style.setProperty(key, custom.tokens[key]);
-              }
-              return;
-            }
-          }
-          var normalized = Object.prototype.hasOwnProperty.call(
-            legacyThemeAliases,
-            trimmed,
-          )
-            ? legacyThemeAliases[trimmed]
-            : trimmed;
-          var id = normalized && (darkIdSet.has(normalized) || lightIdSet.has(normalized))
-            ? normalized
-            : (prefersDark ? defaultDarkTheme : defaultLightTheme);
-          var isDark = darkIdSet.has(id);
-          root.dataset.theme = id;
-          root.dataset.polarity = isDark ? 'dark' : 'light';
-          root.dataset.themeIcon = isDark ? (parchmentIdSet.has(id) ? 'parchment' : 'night') : 'light';
-          applyContrastAttr(root, highContrastIdSet.has(id));
-          clearInlineTheme(root);
-        } catch {}
-      }
-      applyStoredTheme();
-      onRootSwap('__spheresThemeBootstrapRuntime', applyStoredTheme);
-      function applyStoredContentScale(r) {
-        try {
-          var root = r || document.documentElement;
-          var rawScale = localStorage.getItem('pref:content-scale');
-          if (!rawScale) {
-            var cookieScale = getC().scale;
-            if (typeof cookieScale === 'number') rawScale = String(cookieScale);
-          }
-          var n = rawScale && /^\d+$/.test(rawScale.trim()) ? parseInt(rawScale, 10) : 100;
-          if (n >= 85 && n <= 125 && n % 5 === 0 && n !== 100) {
-            root.style.setProperty('--content-scale', String(n / 100));
-          } else {
-            root.style.removeProperty('--content-scale');
-          }
-        } catch {}
-      }
-      applyStoredContentScale();
-      onRootSwap('__spheresContentScaleRuntime', applyStoredContentScale);
-      function applyStoredSphereCardView(r) {
-        try {
-          var root = r || document.documentElement;
-          var storedView = localStorage.getItem('pref:sphere-card-view');
-          if (!storedView) {
-            var cookieView = getC().cardView;
-            if (typeof cookieView === 'string') storedView = cookieView;
-          }
-          if (storedView && storedView.trim() === 'compact') {
-            root.dataset.sphereCardView = 'compact';
-          } else {
-            delete root.dataset.sphereCardView;
-          }
-        } catch {}
-      }
-      applyStoredSphereCardView();
-      useC = 0;
-      uiC = undefined;
-      onRootSwap('__spheresSphereCardViewRuntime', applyStoredSphereCardView);
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      function clrS() {
-        document.documentElement.classList.remove('scroll-restoring');
-      }
-      try {
-        if (Number(sessionStorage.getItem('scroll-y:' + location.pathname)) > 0) {
-          document.documentElement.classList.add('scroll-restoring');
-          if (!window.__swSrf) {
-            window.__swSrf = 1;
-            setTimeout(function() { window.__swSrf = 0; clrS(); }, 800);
-            window.addEventListener('error', clrS, { once: true });
-            document.addEventListener('astro:page-load', clrS, { once: true });
-          }
-        }
-      } catch {}
+var D=document,W=window,L=localStorage,hx=/^#[0-9a-f]{6}$/i,dk=new Set(darkThemeIds),lt=new Set(lightThemeIds),pa=new Set(typeof parchmentThemeIds!=='undefined'?parchmentThemeIds:[]),hc=new Set(highContrastThemeIds),uiC,useC=1;
+function rdC(){try{var p=(D.cookie||'').split(';');for(var i=0;i<p.length;i++){var s=p[i].trim();if(s.indexOf('sw_ui=')===0){var o=JSON.parse(decodeURIComponent(s.slice(6)));return o&&typeof o==='object'?o:{}}}}catch{}return{}}
+function getC(){if(!useC)return rdC();if(uiC===undefined)uiC=rdC();return uiC}
+function setAttr(r,k,v){if(v)r.dataset[k]=v;else delete r.dataset[k]}
+function clrH(r){for(var i=r.style.length-1;i>=0;i--){var k=r.style.item(i);if(k&&k.indexOf('--hero-')===0)r.style.removeProperty(k)}}
+function clrT(r){r.style.removeProperty('color-scheme');for(var i=0;i<themeTokenKeys.length;i++)r.style.removeProperty(themeTokenKeys[i]);clrH(r)}
+function rdCT(){try{var raw=L.getItem(customThemeStorageKey);if(!raw)return null;var p=JSON.parse(raw);if(!p||typeof p!=='object'||p.version!==1||typeof p.name!=='string'||!p.name.trim()||(p.polarity!=='light'&&p.polarity!=='dark')||!p.tokens||typeof p.tokens!=='object')return null;var t={},hv=null;for(var i=0;i<themeTokenKeys.length;i++){var k=themeTokenKeys[i],v=p.tokens[k];if(typeof v!=='string'||!hx.test(v.trim()))return null;t[k]=v.trim().toLowerCase()}if(p.heroLogoVars&&typeof p.heroLogoVars==='object'){for(var hk in p.heroLogoVars){var val=p.heroLogoVars[hk];if(/^--hero-[a-z0-9-]+$/.test(hk)&&typeof val==='string'&&hx.test(val.trim())){(hv=hv||{})[hk]=val.trim().toLowerCase()}}}return{p:p.polarity,t:t,hv:hv,hc:!!(p.spec&&p.spec.minContrast>=7)}}catch{return null}}
+function onRootSwap(f,fn){if(W[f])return;W[f]=1;(W.__spheresBootReappliers=W.__spheresBootReappliers||[]).push(fn);D.addEventListener('astro:before-swap',function(e){var r=e&&e.newDocument&&e.newDocument.documentElement;if(r)fn(r,e.to)});D.addEventListener('astro:after-swap',function(){fn()})}
+if(!W.__spheresBfcacheBootSync){W.__spheresBfcacheBootSync=1;var ra=function(){var l=W.__spheresBootReappliers;if(l)for(var i=0;i<l.length;i++)l[i]()};W.addEventListener('pageshow',function(e){if(e&&e.persisted)ra()});W.addEventListener('storage',ra)}
+function applyT(r){try{var root=r||D.documentElement,st=L.getItem(themeStorageKey),ts=typeof st==='string'?st.trim():'',raw=ts||(getC().theme||''),tr=typeof raw==='string'?raw.trim():'',pd=!!(W.matchMedia&&W.matchMedia('(prefers-color-scheme: dark)').matches);if(tr==='custom'){var c=rdCT();if(c){root.dataset.theme='custom';root.dataset.polarity=c.p;root.dataset.themeIcon=c.p==='light'?'light':'night';setAttr(root,'contrast',c.hc?'high':'');root.style.colorScheme=c.p;for(var i=0;i<themeTokenKeys.length;i++)root.style.setProperty(themeTokenKeys[i],c.t[themeTokenKeys[i]]);clrH(root);if(c.hv)for(var hk in c.hv)root.style.setProperty(hk,c.hv[hk]);return}}var norm=Object.prototype.hasOwnProperty.call(legacyThemeAliases,tr)?legacyThemeAliases[tr]:tr,id=norm&&(dk.has(norm)||lt.has(norm))?norm:(pd?defaultDarkTheme:defaultLightTheme),isD=dk.has(id);root.dataset.theme=id;root.dataset.polarity=isD?'dark':'light';root.dataset.themeIcon=isD?(pa.has(id)?'parchment':'night'):'light';setAttr(root,'contrast',hc.has(id)?'high':'');clrT(root)}catch{}}
+applyT();onRootSwap('__spheresThemeBootstrapRuntime',applyT);
+function applyS(r){try{var root=r||D.documentElement,s=L.getItem('pref:content-scale')||(typeof getC().scale==='number'?String(getC().scale):''),n=s&&/^\d+$/.test(s.trim())?parseInt(s,10):100;if(n>=85&&n<=125&&n%5===0&&n!==100)root.style.setProperty('--content-scale',String(n/100));else root.style.removeProperty('--content-scale')}catch{}}
+applyS();onRootSwap('__spheresContentScaleRuntime',applyS);
+function applyStoredSphereCardView(r){try{var root=r||D.documentElement,v=L.getItem('pref:sphere-card-view')||(typeof getC().cardView==='string'?getC().cardView:'');if(v&&v.trim()==='compact')root.dataset.sphereCardView = 'compact';else delete root.dataset.sphereCardView}catch{}}
+applyStoredSphereCardView();
+function applyRH(r,u){try{var root=r||D.documentElement,p=L.getItem('pref:show-recent-history'),off=p==='false'||(p===null&&getC().showRecentHistory===false),raw=!off&&L.getItem('spheres-wiki-recent-pages');setAttr(root,'hasRecent',raw&&/"path"\s*:\s*"[^"]/.test(raw)?'true':'');var h=u&&typeof u.hash==='string'?u.hash:location.hash;setAttr(root,'initialHash',h&&h.length>1?'true':'')}catch{}}
+applyRH();useC=0;uiC=undefined;
+onRootSwap('__spheresSphereCardViewRuntime',applyStoredSphereCardView);
+onRootSwap('__spheresBootStateRuntime',applyRH);
 `;
 
 const collageEarlyBootBody = String.raw`
-      if (document.querySelector('meta[name="spheres-collage-shuffle"]')) {
-        (function shuffleEarlyCollage() {
-          function hasAdj(list, cols) {
-            for (var i = 0; i < list.length; i++) {
-              var s = list[i].getAttribute('src');
-              var r = Math.floor(i / cols);
-              var c = i % cols;
-              if (c > 0 && list[i - 1].getAttribute('src') === s) return true;
-              if (r > 0) {
-                var up = (r - 1) * cols + c;
-                if (list[up].getAttribute('src') === s) return true;
-                if (c > 0 && list[up - 1].getAttribute('src') === s) return true;
-                if (c + 1 < cols && list[up + 1].getAttribute('src') === s) return true;
-              }
-            }
-            return false;
-          }
-          function tryShuffle() {
-            var grid = document.querySelector('.system-collage-grid');
-            if (!grid || grid.dataset.collageShuffled === 'true') return Boolean(grid);
-            var expected = Number(grid.getAttribute('data-collage-count')) || 0;
-            var imgs = Array.prototype.filter.call(grid.children, function (el) {
-              return el.tagName === 'IMG';
-            });
-            if (imgs.length < 2 || (expected > 0 && imgs.length < expected)) return false;
-            var cols = window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? 3 : 5;
-            var seen = {};
-            var unique = 0;
-            for (var k = 0; k < imgs.length; k++) {
-              var src = imgs[k].getAttribute('src') || '';
-              if (src && !seen[src]) { seen[src] = true; unique++; }
-            }
-            if (unique < 2) { grid.dataset.collageShuffled = 'true'; return true; }
-            for (var attempt = 0; attempt < 20; attempt++) {
-              var order = imgs.slice();
-              for (var i = order.length - 1; i > 0; i--) {
-                var j = Math.floor(Math.random() * (i + 1));
-                var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
-              }
-              if (unique === imgs.length || !hasAdj(order, cols)) {
-                for (var n = 0; n < order.length; n++) grid.appendChild(order[n]);
-                grid.dataset.collageShuffled = 'true';
-                return true;
-              }
-            }
-            return true;
-          }
-          if (!tryShuffle() && typeof MutationObserver !== 'undefined') {
-            var obs = new MutationObserver(function () {
-              if (tryShuffle()) obs.disconnect();
-            });
-            obs.observe(document.documentElement, { childList: true, subtree: true });
-            document.addEventListener('DOMContentLoaded', function () {
-              tryShuffle();
-              obs.disconnect();
-            }, { once: true });
-          }
-        })();
-      }
+if(D.querySelector('meta[name="spheres-collage-shuffle"]')){(function(){function adj(l,c){for(var i=0;i<l.length;i++){var s=l[i].getAttribute('src'),r=Math.floor(i/c),x=i%c;if(x>0&&l[i-1].getAttribute('src')===s)return true;if(r>0){var u=(r-1)*c+x;if(l[u].getAttribute('src')===s||(x>0&&l[u-1].getAttribute('src')===s)||(x+1<c&&l[u+1].getAttribute('src')===s))return true}}return false}function run(){var g=D.querySelector('.system-collage-grid');if(!g||g.dataset.collageShuffled==='true')return Boolean(g);var exp=Number(g.getAttribute('data-collage-count'))||0,imgs=Array.prototype.filter.call(g.children,function(e){return e.tagName==='IMG'});if(imgs.length<2||(exp>0&&imgs.length<exp))return false;var c=W.matchMedia&&W.matchMedia('(max-width: 768px)').matches?3:5,seen={},uniq=0;for(var k=0;k<imgs.length;k++){var s=imgs[k].getAttribute('src')||'';if(s&&!seen[s]){seen[s]=true;uniq++}}if(uniq<2){g.dataset.collageShuffled='true';return true}for(var a=0;a<20;a++){var o=imgs.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t}if(uniq===imgs.length||!adj(o,c)){for(var n=0;n<o.length;n++)g.appendChild(o[n]);g.dataset.collageShuffled='true';return true}}g.dataset.collageShuffled='true';return true}if(!run()&&typeof MutationObserver!=='undefined'){var o=new MutationObserver(function(){if(run())o.disconnect()});o.observe(D.documentElement,{childList:true,subtree:true});D.addEventListener('DOMContentLoaded',function(){run();o.disconnect()},{once:true})}})()}
 `;
 
 const buildEarlyBootVariant = (withCollage: boolean) => {
@@ -385,12 +163,11 @@ const cspContent = buildContentSecurityPolicy(
     <link rel="preload" href={cinzel700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={crimson400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={crimson600} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={crimson700} as="font" type="font/woff2" media="(min-width: 1025px)" crossorigin />
+    <link rel="preload" href={crimson700} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <ClientRouter />
     <style is:inline>
-      @layer reset, tokens, base, prose, layout, components, utilities, overrides;
-      .scroll-restoring { opacity: 0; }
+      @layer reset, tokens, astro, base, prose, layout, components, utilities, overrides;
     </style>
     <slot name="head-style" />
     <slot name="head" />
@@ -410,19 +187,20 @@ const cspContent = buildContentSecurityPolicy(
   </body>
   <script>
     import { prefetch } from "astro:prefetch";
+    import { initRecentJumpStripRuntime } from "../lib/recentJumpStripBoot";
     import { initSystemCollageShuffle } from "../lib/systemCollageShuffle";
     import { initTransitionImagePreload } from "../lib/transitionImagePreload";
 
+    initRecentJumpStripRuntime();
     initSystemCollageShuffle();
     initTransitionImagePreload();
 
-    const scrollKey = (pathname = location.pathname) => `scroll-y:${pathname}`;
-    const scrollRuntimeKey = "__spheresWikiScrollRuntime";
-    const SCROLL_SAVE_THROTTLE_MS = 150;
+    const coreShellRuntimeKey = "__spheresWikiCoreShellRuntime";
     const win = window as typeof window & {
-      [scrollRuntimeKey]?: { save: () => void; flush: () => void };
+      [coreShellRuntimeKey]?: boolean;
     };
-    if (!win[scrollRuntimeKey]) {
+    if (!win[coreShellRuntimeKey]) {
+      win[coreShellRuntimeKey] = true;
       const TOOLTIP_STUB_SEL =
         ".tag-wrapper[data-tt-ref], .tag-wrapper[data-tt-name], [data-tooltip], .info-tooltip, .pref-segmented";
       const tooltipStubCtrl = new AbortController();
@@ -527,50 +305,6 @@ const cspContent = buildContentSecurityPolicy(
         { signal: tooltipStubCtrl.signal },
       );
 
-      let pendingTimer: ReturnType<typeof setTimeout> | null = null;
-      let pendingPath: string | null = null;
-      let pendingY: number | null = null;
-
-      const writeScroll = (pathname: string, y: number) => {
-        try {
-          sessionStorage.setItem(scrollKey(pathname), String(y));
-        } catch {}
-      };
-
-      const flushScroll = () => {
-        if (pendingTimer !== null) {
-          clearTimeout(pendingTimer);
-          pendingTimer = null;
-        }
-        if (pendingPath !== null && pendingY !== null) {
-          const path = pendingPath;
-          const y = pendingY;
-          pendingPath = null;
-          pendingY = null;
-          writeScroll(path, y);
-        }
-      };
-
-      const saveScroll = () => {
-        pendingPath = location.pathname;
-        pendingY = window.scrollY;
-        if (pendingTimer !== null) return;
-        pendingTimer = setTimeout(flushScroll, SCROLL_SAVE_THROTTLE_MS);
-      };
-
-      const clearRestoring = () => {
-        if (document.documentElement.classList.contains("scroll-restoring")) {
-          document.documentElement.classList.remove("scroll-restoring");
-        }
-      };
-
-      window.addEventListener("scroll", saveScroll, { passive: true });
-      window.addEventListener("pagehide", flushScroll);
-      document.addEventListener("astro:before-preparation", flushScroll);
-      document.addEventListener("astro:before-swap", flushScroll);
-      document.addEventListener("astro:after-swap", clearRestoring);
-      document.addEventListener("astro:page-load", clearRestoring);
-
       // Delegated pointerdown fallback so hover-annotated links still warm on tap start.
       document.addEventListener(
         "pointerdown",
@@ -586,25 +320,6 @@ const cspContent = buildContentSecurityPolicy(
         },
         { passive: true },
       );
-
-      win[scrollRuntimeKey] = {
-        save: saveScroll,
-        flush: flushScroll,
-      };
-    }
-
-    try {
-      const saved = sessionStorage.getItem(scrollKey());
-      if (saved !== null) {
-        const y = Number(saved);
-        if (Number.isFinite(y) && y > 0 && !location.hash) {
-          window.scrollTo(0, y);
-        }
-      }
-    } catch {} finally {
-      if (document.documentElement.classList.contains("scroll-restoring")) {
-        document.documentElement.classList.remove("scroll-restoring");
-      }
     }
   </script>
 </html>

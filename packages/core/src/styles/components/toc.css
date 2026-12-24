@@ -9,6 +9,13 @@
     padding: 12px 14px;
     font-size: var(--fs-sm);
   }
+  :root[data-initial-hash="true"]
+    .toc:not(.article-toc):not([data-toc-ready="true"]),
+  :root[data-initial-hash="true"]
+    .toc:not(.article-toc):not([data-toc-ready="true"])
+    ~ * {
+    visibility: hidden;
+  }
   .toc-title {
     font-family: var(--font-display);
     font-size: var(--fs-3xs);

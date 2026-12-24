@@ -88,7 +88,7 @@ function buildCategoryCache(nav: HTMLElement): CachedCategory[] {
 
 // Accordion presentation: batch all DOM reads (aria-expanded, scrollHeight)
 // before mutating classList / inline maxHeight to avoid interleaved layout thrash.
-function createApplyActive(cached: CachedCategory[]) {
+function createApplyActive(nav: HTMLElement, cached: CachedCategory[]) {
   return (_categories: HTMLElement[], active: HTMLElement | null) => {
     const plans = cached.map((entry) => {
       const isActive = entry.cat === active;
@@ -105,6 +105,9 @@ function createApplyActive(cached: CachedCategory[]) {
         entry.subList.style.maxHeight = nextMaxHeight;
         entry.lastMaxHeight = nextMaxHeight;
       }
+    }
+    if (nav.dataset.tocReady !== 'true') {
+      nav.dataset.tocReady = 'true';
     }
   };
 }
@@ -147,7 +150,7 @@ mountOncePerPage('core:table-of-contents', (ctx) => {
     engine = createTocEngine({
       nav,
       deferInitial: true,
-      applyActive: createApplyActive(cached),
+      applyActive: createApplyActive(nav, cached),
       onChange: (_active, activeSub) => {
         if (activeSub === lastScrolledSub) return;
         lastScrolledSub = activeSub;

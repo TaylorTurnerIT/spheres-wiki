@@ -112,6 +112,9 @@
   }
 
   /* ── Base typography ────────────────────────────────────── */
+  html {
+    scrollbar-gutter: stable;
+  }
   html,
   ::view-transition {
     background-color: var(--clr-bg);

@@ -72,7 +72,7 @@ const homeTopics = buildHomeTopics({ articleMap, classMap, bookMetaMap });
     as="image"
     href={heroLandscapeMask2x.src}
     type="image/webp"
-    media="(min-width: 769px) and (min-resolution: 1.5dppx), (min-width: 1400px)"
+    media="(min-width: 768.01px) and (min-resolution: 1.5dppx), (min-width: 1400px)"
     fetchpriority="high"
     crossorigin="anonymous"
     slot="head"
@@ -253,6 +253,11 @@ const homeTopics = buildHomeTopics({ articleMap, classMap, bookMetaMap });
     const heroSearchWrap = document.getElementById('hero-search');
 
     if (headerAnchor && heroSearchWrap) {
+      const syncInitialScrolledState = () => {
+        const rect = heroSearchWrap.getBoundingClientRect();
+        headerAnchor.classList.toggle('is-scrolled-in', rect.bottom <= 56);
+      };
+      syncInitialScrolledState();
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {

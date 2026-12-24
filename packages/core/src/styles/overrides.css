@@ -283,7 +283,7 @@
       align-items: center;
     }
     .ts-control > input {
-      min-height: 44px;
+      min-height: 42px;
       padding: 8px 0;
     }
     #sp-load-more,

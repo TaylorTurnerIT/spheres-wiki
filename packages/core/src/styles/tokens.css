@@ -6,6 +6,7 @@
   :root {
     /* Typography */
     --font-display: "Cinzel", "Cinzel Fallback", Georgia, serif;
+    --font-display-upper: "Cinzel", "Cinzel Uppercase Fallback", Georgia, serif;
     --font-body: "Crimson Text", "Crimson Text Fallback", Georgia, serif;
 
     /* Type scale */

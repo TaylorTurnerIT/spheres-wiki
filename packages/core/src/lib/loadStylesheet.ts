@@ -14,7 +14,7 @@ const PERSIST_HOOK_KEY = Symbol.for("spheres-wiki:lazy-stylesheet-persist");
 const FALLBACK_TIMEOUT_MS = 1500;
 
 const loadedHrefs = new Set<string>();
-const pendingHrefs = new Map<string, Promise<void>>();
+const pendingHrefs = new Map<string, Promise<boolean>>();
 
 function ensureBeforeSwapPersistence(): void {
   if (typeof document === "undefined" || typeof globalThis === "undefined") {
@@ -69,8 +69,8 @@ export function isStylesheetPending(href: string): boolean {
   return pendingHrefs.has(href);
 }
 
-export function ensureStylesheet(href: string): Promise<void> {
-  if (!href || typeof document === "undefined") return Promise.resolve();
+export function ensureStylesheet(href: string): Promise<boolean> {
+  if (!href || typeof document === "undefined") return Promise.resolve(true);
   ensureBeforeSwapPersistence();
 
   const existing = findHeadStylesheet(href);
@@ -78,7 +78,7 @@ export function ensureStylesheet(href: string): Promise<void> {
     if (existing.sheet || loadedHrefs.has(href)) {
       loadedHrefs.add(href);
       pendingHrefs.delete(href);
-      return Promise.resolve();
+      return Promise.resolve(true);
     }
     const inFlight = pendingHrefs.get(href);
     if (inFlight) return inFlight;
@@ -92,7 +92,7 @@ export function ensureStylesheet(href: string): Promise<void> {
   }
 
   let settled = false;
-  const promise = new Promise<void>((resolve) => {
+  const promise = new Promise<boolean>((resolve) => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const finish = (markLoaded: boolean) => {
       if (settled) return;
@@ -102,7 +102,7 @@ export function ensureStylesheet(href: string): Promise<void> {
       link.removeEventListener("error", onError);
       pendingHrefs.delete(href);
       if (markLoaded) loadedHrefs.add(href);
-      resolve();
+      resolve(markLoaded);
     };
     const onLoad = () => finish(true);
     const onError = () => finish(false);

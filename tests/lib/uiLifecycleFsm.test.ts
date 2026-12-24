@@ -617,8 +617,10 @@ describe("Base.astro & earlyBoot.ts View Transition bootstrap idempotency (#280)
       "__spheresThemeBootstrapRuntime",
       "__spheresContentScaleRuntime",
       "__spheresSphereCardViewRuntime",
-      "__spheresUnverifiedImportsRuntime",
+      "__spheresBootStateRuntime",
       "__spheresPowerEditionRuntime",
+      "__spheresBfcacheBootSync",
+      "__spheresBootReappliers",
     ]) {
       Reflect.deleteProperty(window, key);
     }

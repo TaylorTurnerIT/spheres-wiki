@@ -40,6 +40,7 @@
     "check-performance": "bun scripts/check-performance.mjs",
     "check:perf-stats": "bun scripts/check-perf-stats.mjs",
     "check:perf-browser": "node scripts/check-perf-browser.mjs --mode ci",
+    "check:flash-invariants": "node scripts/check-flash-invariants.mjs",
     "perf:audit": "bun run check:perf-stats -- --json test-results/perf-static.json --markdown test-results/perf-static.md && node scripts/check-perf-browser.mjs --mode full --json test-results/perf-browser.json --markdown test-results/perf-browser.md",
     "check:visual-diff": "node scripts/check-visual-diff.mjs",
     "test:browser": "node tests/e2e/view-transition-smoke.mjs",

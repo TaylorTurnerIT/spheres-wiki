@@ -13,6 +13,6 @@ const displayBook = isDisplayableSourceBook(book) ? book : undefined;
 {displayBook && (
   <div class="source-callout-wrapper">
     <span class="source-callout-label">Source</span>
-    <BookCard book={displayBook} />
+    <BookCard book={displayBook} eager />
   </div>
 )}

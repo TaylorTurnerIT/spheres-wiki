@@ -220,8 +220,13 @@ export function initThemeModal(): () => void {
     "click",
     () => {
       if (isStylesheetPending(modalCssUrl)) {
-        void ensureStylesheet(modalCssUrl).then(() => {
-          if (dialog.isConnected && button.isConnected && !dialog.open) {
+        void ensureStylesheet(modalCssUrl).then((loaded) => {
+          if (
+            loaded &&
+            dialog.isConnected &&
+            button.isConnected &&
+            !dialog.open
+          ) {
             openModal(dialog, button);
           }
         });

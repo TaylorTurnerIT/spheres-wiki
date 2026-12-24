@@ -25,7 +25,10 @@ export interface CustomThemeRecord {
   polarity: ThemePolarity;
   tokens: ThemeTokenRecord;
   spec?: ValidatedThemeSpec;
+  heroLogoVars?: Record<string, string>;
 }
+
+const HERO_LOGO_VAR_KEY_RE = /^--hero-[a-z0-9-]+$/;
 
 type ThemeMode = "system" | "preset" | "custom";
 
@@ -130,6 +133,22 @@ function parseRawObject(raw: unknown): unknown {
   }
 }
 
+function sanitizeHeroLogoVars(
+  raw: unknown,
+): Record<string, string> | undefined {
+  if (!isRecord(raw)) return undefined;
+  const clean: Record<string, string> = {};
+  let count = 0;
+  for (const [key, value] of Object.entries(raw)) {
+    if (!HERO_LOGO_VAR_KEY_RE.test(key)) continue;
+    const hex = sanitizeHex(value);
+    if (!hex) continue;
+    clean[key] = hex;
+    count += 1;
+  }
+  return count > 0 ? clean : undefined;
+}
+
 /**
  * Parse and strictly validate a custom theme JSON string or object.
  * Returns null if oversized, missing a token, or failing strict #rrggbb validation.
@@ -154,6 +173,10 @@ export function parseCustomTheme(raw: unknown): CustomThemeRecord | null {
   const spec = sanitizeSpec(parsed.spec);
   if (spec) {
     record.spec = spec;
+  }
+  const heroLogoVars = sanitizeHeroLogoVars(parsed.heroLogoVars);
+  if (heroLogoVars) {
+    record.heroLogoVars = heroLogoVars;
   }
   return record;
 }
@@ -259,23 +282,42 @@ export function clearCustomTheme(): void {
   }
 }
 
+function clearHeroInlineVars(root: HTMLElement): void {
+  for (let i = root.style.length - 1; i >= 0; i -= 1) {
+    const prop = root.style.item(i);
+    if (prop.startsWith("--hero-")) {
+      root.style.removeProperty(prop);
+    }
+  }
+}
+
 function clearInlineThemeStyles(root: HTMLElement): void {
   root.style.removeProperty("color-scheme");
   for (const key of wikiThemeConfig.tokenKeys) {
     root.style.removeProperty(key);
   }
+  clearHeroInlineVars(root);
 }
 
 function applyCustomInlineTokens(
   root: HTMLElement,
   polarity: ThemePolarity,
   tokens: Readonly<Record<ThemeTokenKey, string>>,
+  heroLogoVars?: Readonly<Record<string, string>>,
 ): void {
   root.style.colorScheme = polarity;
   for (const key of wikiThemeConfig.tokenKeys) {
     const clean = sanitizeHex(tokens[key]);
     if (clean) {
       root.style.setProperty(key, clean);
+    }
+  }
+  clearHeroInlineVars(root);
+  if (heroLogoVars) {
+    for (const [key, value] of Object.entries(heroLogoVars)) {
+      if (!HERO_LOGO_VAR_KEY_RE.test(key)) continue;
+      const clean = sanitizeHex(value);
+      if (clean) root.style.setProperty(key, clean);
     }
   }
 }
@@ -315,7 +357,12 @@ export function applyThemeToDocument(
     delete root.dataset.contrast;
   }
   if (selection.themeId === "custom" && customRecord) {
-    applyCustomInlineTokens(root, selection.polarity, customRecord.tokens);
+    applyCustomInlineTokens(
+      root,
+      selection.polarity,
+      customRecord.tokens,
+      customRecord.heroLogoVars,
+    );
     return;
   }
   clearInlineThemeStyles(root);

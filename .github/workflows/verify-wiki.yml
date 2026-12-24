@@ -172,6 +172,10 @@ jobs:
         id: browser-smoke
         shell: bash
         run: bun run test:browser 2>&1 | tee test-results/view-transition/browser.log
+      - name: Deterministic flash & layout-shift invariant gate
+        id: flash-invariants
+        shell: bash
+        run: FLASH_INVARIANTS_BASE_URL=http://127.0.0.1:4321 node scripts/check-flash-invariants.mjs --json test-results/flash-invariants.json --markdown test-results/flash-invariants.md
       - name: UX and micro-interaction fuzzer
         id: ux-fuzz
         shell: bash
@@ -197,6 +201,8 @@ jobs:
             test-results/perf-static.md
             test-results/perf-browser.json
             test-results/perf-browser.md
+            test-results/flash-invariants.json
+            test-results/flash-invariants.md
             .lighthouseci/
           include-hidden-files: true
           retention-days: 7
@@ -206,6 +212,7 @@ jobs:
           steps.static-build.outcome == 'success' &&
           steps.perf-stats.outcome == 'success' &&
           steps.browser-smoke.outcome == 'success' &&
+          steps.flash-invariants.outcome == 'success' &&
           steps.ux-fuzz.outcome == 'success' &&
           steps.perf-browser.outcome == 'success' &&
           steps.lighthouse.outcome == 'success'

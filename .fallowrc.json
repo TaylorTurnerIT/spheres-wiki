@@ -19,6 +19,7 @@
     "scripts/check-cross-sphere.mjs",
     "scripts/check-feat-category-membership.mjs",
     "scripts/check-feat-category-tags.mjs",
+    "scripts/check-flash-invariants.mjs",
     "scripts/check-heading-hierarchy.mjs",
     "scripts/check-identity-collisions.mjs",
     "scripts/check-idioms.mjs",

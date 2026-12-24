@@ -369,7 +369,8 @@ const classProvenanceOf = (cls: ClassEntry) =>
 </WikiPage>
 
 <style>
-  .ledger-wrap {
+  @layer components {
+    .ledger-wrap {
     container: ledger / inline-size;
     margin-bottom: var(--sp-7, 30px);
   }
@@ -568,7 +569,7 @@ const classProvenanceOf = (cls: ClassEntry) =>
     align-items: baseline;
     gap: 1px;
     white-space: nowrap;
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: var(--fs-3xs);
     font-weight: 600;
     font-style: italic;
@@ -587,5 +588,6 @@ const classProvenanceOf = (cls: ClassEntry) =>
   }
   .ql-parts .dot {
     opacity: 0.5;
+  }
   }
 </style>

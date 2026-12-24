@@ -169,19 +169,15 @@ describe("collageGrid & systemCollageShuffle", () => {
     document.dispatchEvent(new Event("astro:after-swap"));
     expect(grid2.dataset.collageShuffled).toBe("true");
 
-    // Simulate bfcache restoration (`pageshow` with `persisted: true`)
+    // Simulate bfcache restoration (`pageshow` with `persisted: true`):
+    // already-shuffled grids must stay stable instead of scrambling post-paint.
     const beforeBfcache = readGridSrcs(grid2);
     const pageShow = new Event("pageshow") as PageTransitionEvent;
     Object.defineProperty(pageShow, "persisted", { value: true });
-    let changedAcrossRetries = false;
     for (let i = 0; i < 5; i++) {
       window.dispatchEvent(pageShow);
-      if (readGridSrcs(grid2).join("|") !== beforeBfcache.join("|")) {
-        changedAcrossRetries = true;
-        break;
-      }
+      expect(readGridSrcs(grid2)).toEqual(beforeBfcache);
     }
-    expect(changedAcrossRetries).toBe(true);
 
     // Directly calling shuffleAllCollageGrids handles multiple unshuffled grids
     document.body.innerHTML = "";
