@@ -1,9 +1,10 @@
 ---
-id: "multifunctional-gizmos"
-name: "Multifunctional Gizmos"
-tier: "basic"
+id: multifunctional-gizmos
+name: Multifunctional Gizmos
+tier: basic
 tags: []
-summary: "Craft multi-option gizmos, activate bundled routines together, gain +1 mechanoid upgrade, and swap transforming parts via battery."
+summary: Craft multi-option gizmos, activate bundled routines together, gain +1
+  mechanoid upgrade, and swap transforming parts via battery.
 ---
 
 *You learn how to make gizmos which contain multiple sets of options as a compact bundle.*
@@ -14,7 +15,7 @@ summary: "Craft multi-option gizmos, activate bundled routines together, gain +1
 
 A *prosthetic* cannot have multiple selected options and is always a *prosthetic* of the selected kind; instead, your *prosthetics's* secondary functions are considered multiple options by this ability, allowing you to select multiple secondary functions and change between them as though they were different options. If you could craft a *prosthetic* with more than 1 secondary function, only a single secondary function may have multiple options selected.
 
-**Computation: Multifunctional Routines**: Any number of *routines* installed into the same host gizmo may be activated simultaneously, using the longest gizmo ability action required (such as activating multiple *routines* as a swift action). Any battery costs for *routines* combined this way are still used independently. This allows the crafter to place multiple AI into a single host gizmo (see **Mastering Gizmos, Using Installed AI** for more details about multiple AI in a single gizmo).
+**Computation: Multifunctional Routines**: Any number of *routines* installed into the same host gizmo may be activated simultaneously, using the longest gizmo ability action required (such as activating multiple *routines* as a swift action). Any battery costs for *routines* combined this way are still used independently. This allows the crafter to place multiple AI into a single host gizmo (see **[Mastering Gizmos, Using Installed AI](@might:article:mastering-gizmos)** for more details about multiple AI in a single gizmo).
 
 AI you craft gain +1 skill rank per gizmo level. Your AI classifications that would gain tasks gain an additional 2 tasks, +1 additional task per 4 ranks in the associated skill. In addition, the action required to command an AI is reduced by 1 step (from move to swift).
 
