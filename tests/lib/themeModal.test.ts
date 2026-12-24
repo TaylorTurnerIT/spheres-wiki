@@ -7,7 +7,7 @@ import {
   startThemeRuntime,
 } from "@spheres-wiki/core/theme/themeModalClient";
 import { saveCustomTheme } from "@spheres-wiki/core/theme/themeRuntime";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   DARK_THEMES,
   LIGHT_THEMES,
@@ -61,6 +61,7 @@ describe("header theme modal", () => {
     prefersDark = false;
     window.matchMedia = fakeMatchMedia;
     localStorage.clear();
+    document.head.innerHTML = "";
     document.body.innerHTML = `
       <button type="button" id="theme-cycle-btn" aria-haspopup="dialog" aria-expanded="false"></button>
       <dialog id="theme-modal" class="theme-modal" data-builder-href="${BUILDER_HREF}"></dialog>
@@ -70,12 +71,14 @@ describe("header theme modal", () => {
 
   afterEach(() => {
     cleanup();
+    vi.restoreAllMocks();
     window.matchMedia = originalMatchMedia;
     localStorage.clear();
     document.cookie = "sw_ui=; Path=/; Max-Age=0";
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.removeAttribute("data-polarity");
     document.documentElement.removeAttribute("style");
+    document.head.innerHTML = "";
     document.body.innerHTML = "";
   });
 
@@ -215,6 +218,29 @@ describe("header theme modal", () => {
     expect(document.documentElement.dataset.polarity).toBe("dark");
     button().click();
     expect(card("dark-aon").getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("refuses to open an unstyled dialog when lazy modal CSS fails to load", async () => {
+    cleanup();
+    vi.resetModules();
+    const fakeCssHref = `/_astro/theme-modal-fail-${Math.random().toString(36).slice(2)}.css`;
+    vi.doMock(
+      "@spheres-wiki/core/styles/components/theme-picker-modal.css?url",
+      () => ({ default: fakeCssHref }),
+    );
+    document.head.innerHTML = "";
+
+    const fresh = await import("@spheres-wiki/core/theme/themeModalClient");
+    await fresh.openThemeModalNow();
+    expect(dialog().open).toBe(false);
+
+    // Subsequent click retries CSS load rather than falling through to unstyled openModal.
+    button().click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(dialog().open).toBe(false);
+    vi.doUnmock(
+      "@spheres-wiki/core/styles/components/theme-picker-modal.css?url",
+    );
   });
 });
 

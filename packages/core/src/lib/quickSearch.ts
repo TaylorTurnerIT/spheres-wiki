@@ -190,20 +190,6 @@ function getLoadedManifest(): LoadedQuickManifest | null {
   return state.status === "loaded" ? state.data : null;
 }
 
-function ensureNarrowSearchStyles(): void {
-  if (
-    typeof document === "undefined" ||
-    document.getElementById("quick-search-narrow-styles")
-  ) {
-    return;
-  }
-  const style = document.createElement("style");
-  style.id = "quick-search-narrow-styles";
-  style.textContent =
-    "@media (max-width: 420px) { .search-panel-footer { flex-wrap: wrap; gap: 6px 10px; } .search-panel-hints { display: none; } }";
-  document.head.appendChild(style);
-}
-
 async function fetchPagefind(): Promise<{
   client: PagefindClient | null;
   ok: boolean;
@@ -478,7 +464,7 @@ interface QuickSearchOptions {
 }
 
 export function preloadQuickSearchStyles(): Promise<void> {
-  return ensureStylesheet(searchDropdownCssUrl);
+  return ensureStylesheet(searchDropdownCssUrl).then(() => {});
 }
 
 export function attachQuickSearch({
@@ -489,7 +475,6 @@ export function attachQuickSearch({
   config: explicitConfig,
 }: QuickSearchOptions): void {
   ensureStylesheet(searchDropdownCssUrl);
-  ensureNarrowSearchStyles();
   const resolveConfig = () => explicitConfig ?? readSearchConfigFromDom(input);
   const optionIdPrefix = resultsDiv.id || input.id || "qs";
   const sphereIconTemplates: Record<string, string> = Object.create(null);

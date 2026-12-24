@@ -682,7 +682,11 @@ function initTabsContainer(
     hash = window.location.hash.slice(1);
     const slug = resolveInitialTabSlug(container, tabs, hash);
     if (slug && selectionSerial === 0) {
-      void switchTab(slug, false);
+      void Promise.resolve(switchTab(slug, false)).finally(() => {
+        if (!signal.aborted) container.dataset.tabsReady = "true";
+      });
+    } else {
+      container.dataset.tabsReady = "true";
     }
   };
   animationFrames.push(requestAnimationFrame(activateInitialTab));

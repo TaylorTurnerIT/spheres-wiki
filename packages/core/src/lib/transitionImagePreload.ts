@@ -25,6 +25,8 @@ export interface PreloadDocumentImagesOptions {
 
 interface PriorityImageEntry {
   url: string;
+  srcset: string | null;
+  sizes: string | null;
   crossOrigin: string | null;
 }
 
@@ -48,6 +50,70 @@ function matchesMedia(media: string | null, win?: MediaWindow): boolean {
   }
 }
 
+function makeImageDedupeKey(
+  url: string,
+  srcset: string | null,
+  sizes: string | null,
+): string {
+  return srcset ? `${url}|${srcset}|${sizes ?? ""}` : url;
+}
+
+function firstSrcsetUrl(srcset: string | null): string {
+  return srcset?.split(",")[0]?.trim().split(/\s+/)[0] || "";
+}
+
+function collectPreloadLinkEntries(
+  doc: Document,
+  seen: Set<string>,
+  win?: MediaWindow,
+): PriorityImageEntry[] {
+  const entries: PriorityImageEntry[] = [];
+  for (const link of doc.querySelectorAll<HTMLLinkElement>(
+    'link[rel="preload"][as="image"]',
+  )) {
+    const href = link.getAttribute("href")?.trim() ?? "";
+    const srcset = link.getAttribute("imagesrcset")?.trim() || null;
+    const sizes = link.getAttribute("imagesizes")?.trim() || null;
+    const dedupeKey = makeImageDedupeKey(href, srcset, sizes);
+    if ((!href && !srcset) || seen.has(dedupeKey)) continue;
+    if (!matchesMedia(link.getAttribute("media"), win)) continue;
+    seen.add(dedupeKey);
+    entries.push({
+      url: href || firstSrcsetUrl(srcset),
+      srcset,
+      sizes,
+      crossOrigin: normalizeCrossOrigin(link.getAttribute("crossorigin")),
+    });
+  }
+  return entries;
+}
+
+function collectEagerImgEntries(
+  doc: Document,
+  seen: Set<string>,
+): PriorityImageEntry[] {
+  const entries: PriorityImageEntry[] = [];
+  for (const img of doc.querySelectorAll<HTMLImageElement>(
+    'img[loading="eager"][src], img[fetchpriority="high"][src]',
+  )) {
+    if (entries.length >= MAX_EAGER_IMAGES) break;
+    const src = img.getAttribute("src")?.trim();
+    if (!src) continue;
+    const srcset = img.getAttribute("srcset")?.trim() || null;
+    const sizes = img.getAttribute("sizes")?.trim() || null;
+    const dedupeKey = makeImageDedupeKey(src, srcset, sizes);
+    if (seen.has(dedupeKey) || seen.has(src)) continue;
+    seen.add(dedupeKey);
+    entries.push({
+      url: src,
+      srcset,
+      sizes,
+      crossOrigin: normalizeCrossOrigin(img.getAttribute("crossorigin")),
+    });
+  }
+  return entries;
+}
+
 function collectPriorityImages(
   doc: Document,
   win?: MediaWindow,
@@ -56,36 +122,10 @@ function collectPriorityImages(
   eagerEntries: PriorityImageEntry[];
 } {
   const seen = new Set<string>();
-  const preloadEntries: PriorityImageEntry[] = [];
-  const eagerEntries: PriorityImageEntry[] = [];
-
-  for (const link of doc.querySelectorAll<HTMLLinkElement>(
-    'link[rel="preload"][as="image"][href]',
-  )) {
-    const href = link.getAttribute("href")?.trim();
-    if (!href || seen.has(href)) continue;
-    if (!matchesMedia(link.getAttribute("media"), win)) continue;
-    seen.add(href);
-    preloadEntries.push({
-      url: href,
-      crossOrigin: normalizeCrossOrigin(link.getAttribute("crossorigin")),
-    });
-  }
-
-  for (const img of doc.querySelectorAll<HTMLImageElement>(
-    'img[loading="eager"][src], img[fetchpriority="high"][src]',
-  )) {
-    if (eagerEntries.length >= MAX_EAGER_IMAGES) break;
-    const src = img.getAttribute("src")?.trim();
-    if (!src || seen.has(src)) continue;
-    seen.add(src);
-    eagerEntries.push({
-      url: src,
-      crossOrigin: normalizeCrossOrigin(img.getAttribute("crossorigin")),
-    });
-  }
-
-  return { preloadEntries, eagerEntries };
+  return {
+    preloadEntries: collectPreloadLinkEntries(doc, seen, win),
+    eagerEntries: collectEagerImgEntries(doc, seen),
+  };
 }
 
 /**
@@ -112,11 +152,10 @@ function pinImage(key: string, img: HTMLImageElement): void {
 }
 
 function decodeSingleImage(
-  src: string,
+  entry: PriorityImageEntry,
   pin: boolean,
-  crossOrigin: string | null = null,
 ): Promise<void> {
-  const cacheKey = `${crossOrigin ?? ""}\0${src}`;
+  const cacheKey = `${entry.crossOrigin ?? ""}\0${entry.url}\0${entry.srcset ?? ""}\0${entry.sizes ?? ""}`;
   if (pin) {
     const cached = pinnedImages.get(cacheKey);
     if (cached?.complete && cached.naturalWidth > 0) {
@@ -127,10 +166,18 @@ function decodeSingleImage(
 
   const img = new Image();
   img.decoding = "sync";
-  if (crossOrigin !== null) {
-    img.crossOrigin = crossOrigin;
+  if (entry.crossOrigin !== null) {
+    img.crossOrigin = entry.crossOrigin;
   }
-  img.src = src;
+  if (entry.sizes) {
+    img.sizes = entry.sizes;
+  }
+  if (entry.srcset) {
+    img.srcset = entry.srcset;
+  }
+  if (entry.url) {
+    img.src = entry.url;
+  }
   if (pin) pinImage(cacheKey, img);
 
   if (img.complete && img.naturalWidth > 0) {
@@ -167,7 +214,7 @@ export function pinDocumentPreloadImages(
 ): void {
   const { preloadEntries } = collectPriorityImages(doc, win);
   for (const entry of preloadEntries) {
-    void decodeSingleImage(entry.url, true, entry.crossOrigin);
+    void decodeSingleImage(entry, true);
   }
 }
 
@@ -188,12 +235,8 @@ export async function preloadDocumentImages(
   if (preloadEntries.length === 0 && eagerEntries.length === 0) return;
 
   const decodeAll = Promise.all([
-    ...preloadEntries.map((entry) =>
-      decodeSingleImage(entry.url, true, entry.crossOrigin),
-    ),
-    ...eagerEntries.map((entry) =>
-      decodeSingleImage(entry.url, false, entry.crossOrigin),
-    ),
+    ...preloadEntries.map((entry) => decodeSingleImage(entry, true)),
+    ...eagerEntries.map((entry) => decodeSingleImage(entry, false)),
   ]).then(() => {});
 
   if (timeoutMs <= 0) {

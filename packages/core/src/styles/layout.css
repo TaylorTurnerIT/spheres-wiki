@@ -251,6 +251,9 @@
       opacity 0.25s ease,
       visibility 0.25s ease;
   }
+  :root[data-astro-transition] .header-search-anchor {
+    transition: none;
+  }
   .header-search-anchor.header-search--fade {
     opacity: 0;
     visibility: hidden;
@@ -333,15 +336,20 @@
     white-space: nowrap;
   }
   .header-nav-queue {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    padding-right: 26px;
   }
   .header-nav-queue[hidden],
   .header-queue-count[hidden] {
     display: none;
   }
   .header-queue-count {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -584,6 +592,7 @@
     top: calc(var(--header-h) + 16px);
     max-height: calc(100vh - var(--header-h) - 32px);
     overflow-y: auto;
+    scrollbar-gutter: stable;
   }
   @media (max-width: 1024px) {
     .content-columns {

@@ -52,6 +52,7 @@ import { url } from "../lib/url";
     });
     document.addEventListener("spheres:theme-change", (e) => {
       if (runtimeStarted) return;
+      e.preventDefault();
       void loadModal().then((mod) => {
         runtimeStarted = true;
         mod.handleLazyThemeRequest(e);

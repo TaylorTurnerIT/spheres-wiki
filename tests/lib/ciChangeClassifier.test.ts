@@ -239,6 +239,7 @@ describe("classifyChangedFiles", () => {
         site: true,
       },
       "scripts/check-feat-category-tags.mjs": { content: true, site: true },
+      "scripts/check-flash-invariants.mjs": { content: false, site: true },
       "scripts/check-identity-collisions.mjs": { content: true, site: true },
       "scripts/check-idioms.mjs": { content: false, site: true },
       "scripts/check-links.mjs": { content: false, site: true },

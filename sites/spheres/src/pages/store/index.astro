@@ -114,7 +114,7 @@ const publisherGroups = groupByPublisher(storeBooks);
     </p>
   </aside>
 
-  <StoreBar coreBooks={featuredCoreBooks} showHeader={false} eagerCoreBooks>
+  <StoreBar coreBooks={featuredCoreBooks} showHeader={false} eagerCoreBooks={6}>
     <SectionHeading slot="core-heading" level="eyebrow" label="Core Books" size="md" />
   </StoreBar>
 
@@ -122,7 +122,7 @@ const publisherGroups = groupByPublisher(storeBooks);
     <section class="store-arrivals" aria-label="New Arrivals">
       <SectionHeading level="eyebrow" label="New Arrivals" size="md" />
       <StoreCarousel>
-        {latestArrivals.map(book => <BookCard book={book} />)}
+        {latestArrivals.map((book, index) => <BookCard book={book} eager={index < 8} />)}
       </StoreCarousel>
     </section>
   )}

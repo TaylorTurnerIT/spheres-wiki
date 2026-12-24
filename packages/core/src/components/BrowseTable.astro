@@ -416,6 +416,11 @@ const jumpLetters = [...new Set(allNames.map(letterOf))].sort(compareLetters);
     contain-intrinsic-size: auto 72px;
     scroll-margin-top: calc(var(--header-h) + 8px);
   }
+  @media (max-width: 768px) {
+    .browse-row {
+      contain-intrinsic-size: auto 180px;
+    }
+  }
   .browse-row:hover {
     background: color-mix(in srgb, var(--clr-ns, var(--clr-active)) 5%, var(--clr-surface));
   }

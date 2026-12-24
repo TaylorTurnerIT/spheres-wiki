@@ -353,4 +353,15 @@
       padding: var(--sp-2) var(--sp-3);
     }
   }
+
+  @media (max-width: 420px) {
+    .search-panel-footer {
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+
+    .search-panel-hints {
+      display: none;
+    }
+  }
 }

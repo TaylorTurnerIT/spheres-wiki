@@ -29,7 +29,13 @@
 :root:not([data-power-edition="ultimate"]):not(
     [data-power-edition="original"]
   ):not([data-drs-hidden="true"])
-  [data-provenance~="superseded:polished"] {
+  [data-provenance~="superseded:polished"],
+:root[data-drs-hidden="true"]
+  [data-pref-provenance~="pub:diamond-recreational-studios"],
+:root[data-drs-hidden="true"]
+  [data-provenance~="pub:diamond-recreational-studios"],
+:root[data-hide-april-fools="true"] [data-pref-provenance~="april-fools"],
+:root[data-hide-april-fools="true"] [data-provenance~="april-fools"] {
   display: none;
 }
 :root:not([data-unverified-imports="on"]) [data-unverified-imports-nav] {
@@ -45,4 +51,62 @@
   .entry-card--collapsible
   > .entry-card-body {
   display: none;
+}
+@supports (content-visibility: hidden) {
+  :root[data-sphere-card-view="compact"]
+    .sphere-catalog:not([data-sphere-ready="true"])
+    .entry-card--collapsible
+    > .entry-card-body,
+  :root[data-sphere-card-view="compact"]
+    .sphere-page:not([data-sphere-ready="true"])
+    .sphere-overview
+    .entry-card--collapsible
+    > .entry-card-body {
+    display: block;
+    padding: 0;
+    content-visibility: hidden;
+  }
+}
+:root[data-sphere-card-view="compact"]
+  .sphere-page:not([data-sphere-ready="true"])
+  .entry-card--collapsible
+  > .entry-card-preview {
+  display: -webkit-box;
+}
+:root[data-sphere-card-view="compact"]
+  .sphere-page:not([data-sphere-ready="true"])
+  .entry-card--collapsible
+  .entry-chevron::before {
+  transform: translateY(-1.5px) rotate(45deg);
+}
+:root[data-sphere-card-view="compact"]
+  .sphere-page:not([data-sphere-ready="true"])
+  .talent-list {
+  gap: var(--sp-2);
+}
+:root[data-sphere-card-view="compact"]
+  .sphere-page:not([data-sphere-ready="true"])
+  .entry-card--collapsible {
+  contain-intrinsic-size: auto 84px;
+}
+@media (max-width: 768px) {
+  :root[data-sphere-card-view="compact"]
+    .sphere-page:not([data-sphere-ready="true"])
+    .entry-card--collapsible {
+    contain-intrinsic-size: auto 160px;
+  }
+}
+:root[data-sphere-card-view="compact"]
+  .sphere-page:not([data-sphere-ready="true"])
+  .sphere-seg-option:has(input[name="sphere-view"][value="full"])
+  > span {
+  background: transparent;
+  color: var(--clr-muted);
+}
+:root[data-sphere-card-view="compact"]
+  .sphere-page:not([data-sphere-ready="true"])
+  .sphere-seg-option:has(input[name="sphere-view"][value="compact"])
+  > span {
+  background: var(--clr-active);
+  color: var(--clr-bg);
 }

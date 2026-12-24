@@ -141,7 +141,7 @@ const pageDescription =
           {patchBookTitles.map((bookTitle) => (
             <ErrataNotice bookTitle={bookTitle} />
           ))}
-          {displayBook && <BookCard book={displayBook} />}
+          {displayBook && <BookCard book={displayBook} eager />}
         </aside>
       )}
     </div>

@@ -61,7 +61,7 @@
     justify-content: center;
   }
   .ref-card-btn {
-    font-family: var(--font-display);
+    font-family: var(--font-display-upper);
     font-size: var(--fs-3xs);
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -112,7 +112,7 @@
     border-top: 0.5px solid var(--clr-border);
   }
   .ref-subsection-label {
-    font-family: var(--font-display);
+    font-family: var(--font-display-upper);
     font-size: var(--fs-3xs);
     font-weight: 700;
     letter-spacing: 0.06em;

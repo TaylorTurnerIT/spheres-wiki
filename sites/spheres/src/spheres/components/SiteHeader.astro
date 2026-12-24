@@ -193,7 +193,6 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
         data-unverified-imports-nav
         data-import-queue-manifest={url("/import-queue/manifest.json")}
         data-import-queue-href={url("/import-queue/")}
-        hidden
         data-astro-prefetch="hover"
       >Import Queue<span class="header-queue-count" data-unverified-imports-count hidden></span></a>
     </nav>
@@ -258,21 +257,32 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
       return win.__spheresQuickSearchModulePromise;
     };
 
-    const isHomePath = () => {
+    const isHomePath = (pathname = location.pathname) => {
       const base = import.meta.env.BASE_URL || "/";
-      const path = location.pathname;
-      return path === base || path === "/" || `${path}/` === base;
+      return pathname === base || pathname === "/" || `${pathname}/` === base;
     };
 
-    const syncHeaderRouteState = () => {
+    const syncHeaderRouteState = (pathname = location.pathname) => {
       const anchor = document.querySelector<HTMLElement>(".header-search-anchor");
       if (!anchor) return;
-      const onHome = isHomePath();
+      const onHome = isHomePath(pathname);
       anchor.classList.toggle("header-search--fade", onHome);
-      if (!onHome) anchor.classList.remove("is-scrolled-in");
+      if (!onHome) {
+        anchor.classList.remove("is-scrolled-in");
+      } else {
+        const heroSearch = document.getElementById("hero-search");
+        if (heroSearch) {
+          anchor.classList.toggle(
+            "is-scrolled-in",
+            heroSearch.getBoundingClientRect().bottom <= 56,
+          );
+        } else {
+          anchor.classList.remove("is-scrolled-in");
+        }
+      }
     };
 
-    const resetTransientHeaderUi = () => {
+    const resetTransientHeaderUi = (nextPathname?: string) => {
       for (const details of document.querySelectorAll<HTMLDetailsElement>("[data-network-switcher][open]")) {
         details.open = false;
       }
@@ -280,7 +290,16 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
       const resultsDiv = document.getElementById("search-results") as HTMLElement | null;
       if (resultsDiv) resultsDiv.hidden = true;
       searchInput?.setAttribute("aria-expanded", "false");
-      document.querySelector<HTMLElement>(".header-search-anchor")?.classList.remove("is-scrolled-in");
+      if (nextPathname !== undefined) {
+        const anchor = document.querySelector<HTMLElement>(".header-search-anchor");
+        if (anchor) {
+          const toHome = isHomePath(nextPathname);
+          anchor.classList.toggle("header-search--fade", toHome);
+          anchor.classList.remove("is-scrolled-in");
+        }
+      } else {
+        document.querySelector<HTMLElement>(".header-search-anchor")?.classList.remove("is-scrolled-in");
+      }
     };
 
     const isEditable = (el: EventTarget | null) => {
@@ -369,8 +388,9 @@ const isHome = Astro.url.pathname === url('/') || Astro.url.pathname === '/';
       }, { signal });
     };
 
-    document.addEventListener("astro:before-swap", () => {
-      resetTransientHeaderUi();
+    document.addEventListener("astro:before-swap", (event) => {
+      const to = (event as Event & { to?: URL }).to;
+      resetTransientHeaderUi(to?.pathname);
     });
 
     document.addEventListener("astro:after-swap", () => {

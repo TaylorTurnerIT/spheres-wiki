@@ -332,6 +332,10 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 240px;
   }
+  :root[data-initial-hash="true"] .sphere-catalog .entry-card--collapsible,
+  :root[data-initial-hash="true"] .sphere-related .entry-card--collapsible {
+    content-visibility: visible;
+  }
   .sphere-catalog .entry-card--collapsible[data-open="false"],
   .sphere-related .entry-card--collapsible[data-open="false"] {
     contain-intrinsic-size: auto 84px;

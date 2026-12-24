@@ -692,6 +692,7 @@ function installVtPageProbe() {
   if (window.__perfVtInstalled) return;
   window.__perfVtInstalled = true;
   window.__perfVtLongTasks = [];
+  window.__perfVtShifts = [];
   window.__perfVtActive = null;
 
   try {
@@ -703,6 +704,18 @@ function installVtPageProbe() {
         });
       }
     }).observe({ type: "longtask", buffered: false });
+  } catch {}
+
+  try {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        window.__perfVtShifts.push({
+          startTime: entry.startTime,
+          value: entry.value || 0,
+          hadRecentInput: Boolean(entry.hadRecentInput),
+        });
+      }
+    }).observe({ type: "layout-shift", buffered: false });
   } catch {}
 
   const mark = (field) => () => {
@@ -746,6 +759,7 @@ function triggerVtNavigate(page, targetPath) {
         30000,
       );
       window.__perfVtLongTasks = [];
+      window.__perfVtShifts = [];
       window.__perfVtActive = {
         tBeforePrep: null,
         tAfterPrep: null,
@@ -787,6 +801,17 @@ function readVtMeasurement() {
   );
   let tbtMs = 0;
   for (const task of tasks) tbtMs += Math.max(0, task.duration - 50);
+  const shifts = (window.__perfVtShifts || []).filter(
+    (shift) =>
+      shift.startTime >= active.tBeforeSwap - 1 &&
+      shift.startTime <= active.tPageLoad + 32,
+  );
+  let cls = 0;
+  let unfilteredShiftSum = 0;
+  for (const shift of shifts) {
+    unfilteredShiftSum += shift.value;
+    if (!shift.hadRecentInput) cls += shift.value;
+  }
 
   return {
     pathname: location.pathname,
@@ -796,6 +821,8 @@ function readVtMeasurement() {
     hydrationMs: active.tPageLoad - active.tAfterSwap,
     incompleteEagerImages: active.incompleteEagerImages,
     incompleteEagerSrcs: active.incompleteEagerSrcs,
+    cls,
+    unfilteredShiftSum,
     longTasks: tasks.length,
     tbtMs,
   };
@@ -809,6 +836,8 @@ const VT_SUMMARY_KEYS = [
   "tbtMs",
   "longTasks",
   "incompleteEagerImages",
+  "cls",
+  "unfilteredShiftSum",
   "wireKb",
   "wireBytes",
   "consoleErrors",
