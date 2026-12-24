@@ -2,6 +2,9 @@
 id: origins
 name: Origins
 tags: []
+summary: Explains origin talents, variations, and tradition creation; covers
+  Aptitude, Essence, and Form options, favored class bonuses, subordinate rules,
+  reincarnation, custom companions, and age modifiers.
 ---
 
 ## Spheres of Origin

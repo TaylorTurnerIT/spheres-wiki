@@ -3,6 +3,9 @@ id: workaround-craftsmanship
 name: Workaround Craftsmanship
 tier: advanced
 tags: []
+summary: Choose one Tinker tradition drawback to suppress when creating Tinker
+  effects; effects relying on that drawback must be included in a Tinker effect,
+  and each taking selects a new drawback.
 ---
 
 **Prerequisites:** Tinker sphere, must possess a Tinker sphere tradition.

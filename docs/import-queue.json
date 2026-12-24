@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-01T23:29:16Z",
+  "updatedAt": "2026-12-24T22:08:56.640Z",
   "archiveHead": "45020e884898154241a73a232b5707408bfcd9a6",
   "items": [
     {
@@ -11,7 +11,7 @@
       "edition": "ultimate",
       "bookSlug": "ultimate-spheres-of-power",
       "changeType": "updated",
-      "status": "pending",
+      "status": "validated",
       "queuedAt": "2026-11-01T23:29:16Z",
       "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
       "wikidotUrl": "https://spheresofpower.wikidot.com/nature-2",
@@ -26,8 +26,8 @@
         "warnings": [],
         "quarantinedCount": 0
       },
-      "reviewNotes": null,
-      "reviewedAt": null
+      "reviewNotes": "The converted table preserves all 100 rows, numbers, dice, and wording, including the source’s existing “the the” typo in row 5. The generator heading is retained; embedded HTML/JavaScript is omitted without markup leaks. The missing introductory roll instruction was outside the Wild Magic section table content requested for verification.",
+      "reviewedAt": "2026-12-24T22:08:56.491Z"
     },
     {
       "slug": "origins",
@@ -37,14 +37,11 @@
       "edition": null,
       "bookSlug": "spheres-of-origin",
       "changeType": "new",
-      "status": "pending",
+      "status": "needs-review",
       "queuedAt": "2026-11-01T23:29:16Z",
       "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
       "wikidotUrl": "https://spheresofpower.wikidot.com/origins",
       "files": [
-        "sites/spheres/src/content/spheres-of-origin/power/articles/origins.md"
-      ],
-      "missingSummaries": [
         "sites/spheres/src/content/spheres-of-origin/power/articles/origins.md"
       ],
       "liveHref": "/power/articles/origins/",
@@ -55,8 +52,11 @@
         "warnings": [],
         "quarantinedCount": 0
       },
-      "reviewNotes": null,
-      "reviewedAt": null
+      "reviewNotes": "Converted body omits the entire Favored Class Bonuses section and its generic, spellcaster, and class-specific lists. In the Aptitude Sphere Phenomenal Potent Talents, Mastercraft Insight and Uncanny Aptitude lost their [potent] classifications. In Origin Bonuses, “racial bonuses” was changed to “racial bonuses” only as text? No issue. In Form > Developed Tolerance, the Greater Effects column header refers to the table, but table contents retained. Security scan: no disallowed HTML, hidden comments, or unsafe links observed. Markup leak: trailing em dash separator is not Wikidot syntax.",
+      "reviewedAt": "2026-12-24T22:08:56.542Z",
+      "summaries": {
+        "sites/spheres/src/content/spheres-of-origin/power/articles/origins.md": "Explains origin talents, variations, and tradition creation; covers Aptitude, Essence, and Form options, favored class bonuses, subordinate rules, reincarnation, custom companions, and age modifiers."
+      }
     },
     {
       "slug": "tinker-legendary-talents",
@@ -66,14 +66,11 @@
       "edition": null,
       "bookSlug": "ultimate-engineering",
       "changeType": "updated",
-      "status": "pending",
+      "status": "validated",
       "queuedAt": "2026-11-01T23:29:16Z",
       "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
       "wikidotUrl": "https://spheresofpower.wikidot.com/tinker-legendary-talents",
       "files": [
-        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/workaround-craftsmanship.md"
-      ],
-      "missingSummaries": [
         "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/workaround-craftsmanship.md"
       ],
       "liveHref": "/might/tinker/",
@@ -85,7 +82,10 @@
         "quarantinedCount": 0
       },
       "reviewNotes": null,
-      "reviewedAt": null
+      "reviewedAt": "2026-12-24T22:08:56.591Z",
+      "summaries": {
+        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/workaround-craftsmanship.md": "Choose one Tinker tradition drawback to suppress when creating Tinker effects; effects relying on that drawback must be included in a Tinker effect, and each taking selects a new drawback."
+      }
     },
     {
       "slug": "tinker-talents",
@@ -95,7 +95,7 @@
       "edition": null,
       "bookSlug": "ultimate-engineering",
       "changeType": "updated",
-      "status": "pending",
+      "status": "needs-review",
       "queuedAt": "2026-11-01T23:29:16Z",
       "archiveSha": "45020e884898154241a73a232b5707408bfcd9a6",
       "wikidotUrl": "https://spheresofpower.wikidot.com/tinker-talents",
@@ -103,9 +103,6 @@
         "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/lock-in.md",
         "sites/spheres/src/content/ultimate-engineering/might/spheres/tinker/talents/aviation-set.md",
         "sites/spheres/src/content/ultimate-engineering/might/spheres/tinker/talents/multifunctional-gizmos.md"
-      ],
-      "missingSummaries": [
-        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/lock-in.md"
       ],
       "liveHref": "/might/tinker/",
       "metrics": {
@@ -115,8 +112,11 @@
         "warnings": [],
         "quarantinedCount": 0
       },
-      "reviewNotes": null,
-      "reviewedAt": null
+      "reviewNotes": "Aviation Set contains a standalone '-' after Weather Sensor, which is a stray Markdown list marker and not in the source. Multifunctional Gizmos contains the unfaithful duplicated word “gains gains” (source has “gains”). Lock In otherwise matches its provided source excerpt and has no markup or security leaks.",
+      "reviewedAt": "2026-12-24T22:08:56.640Z",
+      "summaries": {
+        "sites/spheres/src/content/diamond-spheres-expanded-tinker-and-silverminds/might/spheres/tinker/talents/lock-in.md": "Spend batteries to regain martial focus as a move or swift action, with reduced cost for batteries already depleted that round; at 10 skill ranks, 2+ depleted batteries allow immediate or turn-only free action use."
+      }
     }
   ]
 }
