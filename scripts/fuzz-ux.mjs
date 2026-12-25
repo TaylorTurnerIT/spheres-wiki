@@ -97,6 +97,7 @@ const MICRO_INTERACTION_SELECTOR = [
   "a.pub-btn",
   "a.tab",
   "a.entry-card",
+  "a.build-link",
   '[role="button"]',
   '[role="tab"]',
   "summary",

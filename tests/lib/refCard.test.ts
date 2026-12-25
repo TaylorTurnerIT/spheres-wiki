@@ -98,4 +98,53 @@ describe("home Quick Reference cards", () => {
     expect(Number(iconMatch?.[1])).toBe(28);
     expect(Number(iconMatch?.[2])).toBe(28);
   });
+
+  it("gives the Using ... build link hover, focus-visible, active, arrow-glide, and reduced-motion microinteractions", () => {
+    expect(refCard).toContain(
+      '<span class="build-link-label">{buildLabel}</span>',
+    );
+    expect(refCard).toContain(
+      '<span class="build-link-arrow" aria-hidden="true">→</span>',
+    );
+
+    const baseRule = css.match(/\n[ \t]*\.build-link\s*\{[^}]+\}/)?.[0] ?? "";
+    expect(baseRule).toContain("border-radius: var(--radius)");
+    expect(baseRule).toContain("transition:");
+    expect(baseRule).toContain("background-color");
+    expect(baseRule).toContain("transform");
+
+    const arrowRule =
+      css.match(/\n[ \t]*\.build-link-arrow\s*\{[^}]+\}/)?.[0] ?? "";
+    expect(arrowRule).toContain("display: inline-block");
+    expect(arrowRule).toContain("transition: transform");
+
+    const hoverRule =
+      css.match(
+        /\.build-link:hover,\s*\.build-link:focus-visible\s*\{[^}]+\}/,
+      )?.[0] ?? "";
+    expect(hoverRule).toContain("background-color: color-mix(");
+    expect(hoverRule).toContain("var(--clr-ns, currentColor)");
+    expect(hoverRule).toContain("transform: translateX(");
+
+    const labelHoverRule =
+      css.match(
+        /\.build-link:hover\s+\.build-link-label,\s*\.build-link:focus-visible\s+\.build-link-label\s*\{[^}]+\}/,
+      )?.[0] ?? "";
+    expect(labelHoverRule).toContain("text-decoration: underline");
+
+    const arrowHoverRule =
+      css.match(
+        /\.build-link:hover\s+\.build-link-arrow,\s*\.build-link:focus-visible\s+\.build-link-arrow\s*\{[^}]+\}/,
+      )?.[0] ?? "";
+    expect(arrowHoverRule).toContain("transform: translateX(");
+
+    const activeRule =
+      css.match(/\n[ \t]*\.build-link:active\s*\{[^}]+\}/)?.[0] ?? "";
+    expect(activeRule).toContain("background-color: color-mix(");
+    expect(activeRule).toContain("scale(");
+
+    expect(css).toMatch(
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.build-link,\s*\.build-link-arrow\s*\{[^}]*transition:\s*none;/,
+    );
+  });
 });
