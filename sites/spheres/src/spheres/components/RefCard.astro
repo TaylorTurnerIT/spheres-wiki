@@ -33,6 +33,10 @@ const cfg = sys
       buildText: sys.buildText, buildHref: sys.buildHref, nsRoute: system }
   : { title: system, classLabel: 'Classes',
       buildText: 'Browse →', buildHref: `/${system}/`, nsRoute: system };
+const buildTextHasArrow = /\s*→$/.test(cfg.buildText);
+const buildLabel = buildTextHasArrow
+  ? cfg.buildText.replace(/\s*→$/, '')
+  : cfg.buildText;
 ---
 <div class:list={['ref-card', 'ref-card--system', nsClass]}>
   <div class="ref-card-header">
@@ -70,7 +74,7 @@ const cfg = sys
             ))}
           </div>
           <a href={url(cfg.buildHref)} class:list={['build-link', nsClass]} data-astro-prefetch="hover">
-            {cfg.buildText}
+            <span class="build-link-label">{buildLabel}</span>{buildTextHasArrow && <>{' '}<span class="build-link-arrow" aria-hidden="true">→</span></>}
           </a>
         </div>
       )}
